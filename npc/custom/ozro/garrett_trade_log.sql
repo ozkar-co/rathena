@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS `garrett_trade_log` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `traded_at` DATETIME NOT NULL,
+  `account_id` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+  `char_id` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+  `day` INT(8) UNSIGNED NOT NULL DEFAULT 0,
+  `mode` VARCHAR(16) NOT NULL DEFAULT 'offer',
+  `item_id` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+  `qty` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+  `unit_price` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+  `total_zeny` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+  `daily_cap` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+  `spent_after` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+  `haggle_state` TINYINT(1) NOT NULL DEFAULT 0,
+  `board_size` TINYINT(3) UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  INDEX `idx_garrett_day` (`day`),
+  INDEX `idx_garrett_account` (`account_id`),
+  INDEX `idx_garrett_item_day` (`item_id`, `day`),
+  INDEX `idx_garrett_mode_day` (`mode`, `day`)
+) ENGINE=MyISAM;
