@@ -19,7 +19,12 @@ geffen,143,70,3	script	Garrett	1_M_SIGN1,{
 	callsub L_Greet;
 	next;
 
-	switch (select("¿Qué buscas hoy?:Tengo algo para ti.:¿Algún encargo especial?:Háblame del negocio.:Me voy.")) {
+	.@main = prompt("¿Qué buscas hoy?:Tengo algo para ti.:¿Algún encargo especial?:Háblame del negocio.:Me voy.");
+	if (.@main == 255) {
+		cutin "",255;
+		end;
+	}
+	switch (.@main) {
 	case 1:
 		callsub L_ShowBoard;
 		break;
@@ -38,7 +43,9 @@ geffen,143,70,3	script	Garrett	1_M_SIGN1,{
 		mes "Vuelve con basura buena.";
 		break;
 	}
-	close3;
+	close2;
+	cutin "",255;
+	end;
 
 L_Greet:
 	if (OZRO_KARMA < 0) {
@@ -69,7 +76,11 @@ L_ShowBoard:
 	}
 	next;
 	if (#GARRETT_HAGGLE_DONE == 0 && rand(100) < .haggle_chance) {
-		.@opt = select("Voy a buscar eso.:¿Hablamos del precio?");
+		.@opt = prompt("Voy a buscar eso.:¿Hablamos del precio?");
+		if (.@opt == 255) {
+			cutin "",255;
+			end;
+		}
 		if (.@opt == 1) {
 			mes .npc_name$;
 			mes "Buena suerte.";
@@ -79,7 +90,11 @@ L_ShowBoard:
 		callsub L_HaggleScene;
 		return;
 	}
-	select "Voy a buscar eso.";
+	.@opt = prompt("Voy a buscar eso.");
+	if (.@opt == 255) {
+		cutin "",255;
+		end;
+	}
 	mes .npc_name$;
 	mes "Aqui estaré, vuelve cuando quieras.";
 	return;
@@ -159,7 +174,11 @@ L_TradeOffers:
 	}
 
 	.@menu$ = .@menu$ + "Mejor luego.";
-	.@sel = select(.@menu$);
+	.@sel = prompt(.@menu$);
+	if (.@sel == 255) {
+		cutin "",255;
+		end;
+	}
 	if (.@sel == .@count + 1) return;
 
 	.@choice = .@sel - 1;
@@ -199,7 +218,12 @@ L_TradeOffers:
 	mes callsub(L_MenuItemName, .@item, 24) + " x" + .@amount;
 	mes "Total: " + F_InsertComma(.@total) + " z.";
 	next;
-	if (select("Trato hecho.:Mejor no.") == 2) return;
+	.@deal = prompt("Trato hecho.:Mejor no.");
+	if (.@deal == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@deal == 2) return;
 
 	delitem .@item, .@amount;
 	Zeny += .@total;
@@ -230,7 +254,12 @@ L_MissionMenu:
 		mes "Pago: " + F_InsertComma(#GARRETT_MISSION_PAY) + "z.";
 		mes "Tiempo: 6h.";
 		next;
-		if (select("Me encargo.:Ahora no.") == 2) {
+		.@take = prompt("Me encargo.:Ahora no.");
+		if (.@take == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@take == 2) {
 			mes .npc_name$;
 			mes "Como quieras.";
 			mes "Aqui estaré si cambias de idea.";
@@ -259,7 +288,11 @@ L_MissionMenu:
 	mes "Llevas " + #GARRETT_MISSION_DELIVERED + "/" + #GARRETT_MISSION_QTY + ".";
 	mes "Quedan " + .@hours + "h " + .@mins + "m.";
 	next;
-	.@sel = select("Te entrego lo pedido.:Cancelo el encargo.:Sigo buscando.");
+	.@sel = prompt("Te entrego lo pedido.:Cancelo el encargo.:Sigo buscando.");
+	if (.@sel == 255) {
+		cutin "",255;
+		end;
+	}
 	if (.@sel == 3) return;
 
 	if (.@sel == 2) {
