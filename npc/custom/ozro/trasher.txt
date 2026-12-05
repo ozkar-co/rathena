@@ -19,7 +19,7 @@ geffen,143,70,3	script	Garrett	1_M_SIGN1,{
 	callsub L_Greet;
 	next;
 
-	switch (select("Â¿QuÃ© buscas hoy?:Tengo algo para ti.:Â¿AlgÃºn encargo especial?:HÃ¡blame del negocio.:Me voy.")) {
+	switch (select("¿Qué buscas hoy?:Tengo algo para ti.:¿Algún encargo especial?:Háblame del negocio.:Me voy.")) {
 	case 1:
 		callsub L_ShowBoard;
 		break;
@@ -52,7 +52,7 @@ L_Greet:
 		mes "La basura de uno vale para otro.";
 	}
 	mes "Hoy ando con " + F_InsertComma(#GARRETT_CAP) + " zeny.";
-	mes "En mesa tengo " + #GARRETT_BOARD_SIZE + " cosas.";
+	mes "Tengo en mente " + #GARRETT_BOARD_SIZE + " cosas.";
 	mes "Me quedan " + F_InsertComma(#GARRETT_CAP - #GARRETT_SPENT) + " z.";
 	return;
 
@@ -62,11 +62,14 @@ L_ShowBoard:
 	for (.@i = 0; .@i < #GARRETT_BOARD_SIZE; .@i++) {
 		.@id = #GARRETT_BOARD_ITEM[.@i];
 		if (.@id <= 0) continue;
-		mes "- " + callsub(L_MenuItemName, .@id, 30);
+		.@base = #GARRETT_BOARD_PRICE[.@i];
+		.@p = #GARRETT_BOARD_P[.@i];
+		.@price = callsub(L_EffectivePrice, .@base, .@p);
+		mes "- " + callsub(L_MenuItemName, .@id, 22) + " (" + F_InsertComma(.@price) + "z)";
 	}
 	next;
 	if (#GARRETT_HAGGLE_DONE == 0 && rand(100) < .haggle_chance) {
-		.@opt = select("Voy a buscar eso.:Â¿Hablamos del precio?");
+		.@opt = select("Voy a buscar eso.:¿Hablamos del precio?");
 		if (.@opt == 1) {
 			mes .npc_name$;
 			mes "Buena suerte.";
@@ -78,13 +81,13 @@ L_ShowBoard:
 	}
 	select "Voy a buscar eso.";
 	mes .npc_name$;
-	mes "No tardo en irme.";
+	mes "Aqui estaré, vuelve cuando quieras.";
 	return;
 
 L_HaggleScene:
 	#GARRETT_HAGGLE_DONE = 1;
 	mes .npc_name$;
-	if (rand(3) == 0) mes "Â¿Precio? Ya es generoso.";
+	if (rand(3) == 0) mes "¿Precio? Ya es generoso.";
 	else if (rand(2) == 0) mes "Habla. No me hagas perder tiempo.";
 	else mes "Todo el mundo quiere regatear.";
 	next;
@@ -142,7 +145,7 @@ L_TradeOffers:
 		.@room_slot = #GARRETT_BOARD_LIMIT[.@i] - #GARRETT_BOARD_BOUGHT[.@i];
 		.@room_cap = (#GARRETT_CAP - #GARRETT_SPENT) / max(.@price,1);
 		if (.@room_slot <= 0 || .@room_cap <= 0) continue;
-		.@show$ = callsub(L_MenuItemName, .@item, 18) + "-" + F_InsertComma(.@price) + "z";
+		.@show$ = callsub(L_MenuItemName, .@item, 28);
 		.@menu$ = .@menu$ + .@show$ + ":";
 		.@slot_idx[.@count] = .@i;
 		.@slot_price[.@count] = .@price;
@@ -168,9 +171,10 @@ L_TradeOffers:
 	.@max = min(.@room_slot, .@room_cap);
 
 	mes .npc_name$;
-	mes "Â¿Cuantos me traes?";
+	mes "Te los pagaré a " + F_InsertComma(.@price) + "z.";
+	mes "¿Cuantos me traes?";
 	mes "Llevas " + countitem(.@item) + ".";
-	mes "Hoy me caben " + .@max + ".";
+	mes "Puedo comprar " + .@max + ".";
 	next;
 	input .@amount;
 	if (.@amount <= 0) {
@@ -226,7 +230,12 @@ L_MissionMenu:
 		mes "Pago: " + F_InsertComma(#GARRETT_MISSION_PAY) + "z.";
 		mes "Tiempo: 6h.";
 		next;
-		if (select("Me encargo.:Ahora no.") == 2) return;
+		if (select("Me encargo.:Ahora no.") == 2) {
+			mes .npc_name$;
+			mes "Como quieras.";
+			mes "Aqui estaré si cambias de idea.";
+			return;
+		}
 		#GARRETT_MISSION_ACTIVE = 1;
 		#GARRETT_MISSION_END = gettimetick(2) + .mission_seconds;
 		#GARRETT_MISSION_DELIVERED = 0;
@@ -270,7 +279,7 @@ L_MissionMenu:
 	}
 
 	mes .npc_name$;
-	mes "Â¿Cuanto entregas?";
+	mes "¿Cuanto entregas?";
 	mes "Tienes " + countitem(#GARRETT_MISSION_ITEM) + ".";
 	next;
 	input .@amount;
@@ -299,7 +308,7 @@ L_MissionMenu:
 		mes .npc_name$;
 		mes "Perfecto.";
 		mes "Aqui tienes " + F_InsertComma(#GARRETT_MISSION_PAY) + "z.";
-		mes "Sin otro encargo hasta maÃ±ana.";
+		mes "Sin otro encargo hasta mañana.";
 		return;
 	}
 
