@@ -1,6 +1,7 @@
 // Banquero de Rune-Midgard.
 // Servicio de banco oficial en las ciudades principales.
 prontera,160,320,4	script	Banquero	109,{
+	cutin "ozro_banker",2;
 	mes "[Banquero]";
 	mes "Hola, aventurero. Bienvenido al Banco de Rune-Midgard.";
 	next;
@@ -10,15 +11,22 @@ prontera,160,320,4	script	Banquero	109,{
 	mes "[Banquero]";
 	mes "¿Deseas abrir tu cuenta o revisar tu saldo?";
 	next;
-	menu "Abrir mi cuenta", L_OPEN, "Solo estoy mirando", L_BYE;
-L_OPEN:
-	close2;
-	openbank;
-	end;
-L_BYE:
+	.@choice = prompt("Abrir mi cuenta:Solo estoy mirando");
+	if (.@choice == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@choice == 1) {
+		close2;
+		cutin "",255;
+		openbank;
+		end;
+	}
 	mes "[Banquero]";
 	mes "Que los caminos te sean favorables.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
 
 izlude,135,140,4	duplicate(Banquero)	Banquero#izlude	109
