@@ -30,7 +30,7 @@ Reducir ruido en el árbol del servidor sin perder referencia: lo que no carga e
 
 - **`data/market/` eliminado** (pivote: el diseño del master/pricing se rehará desde cero).
 - **Sigue en el juego:** Garrett (`npc/custom/ozro/trasher.txt`) y datos web en `ozro-site/`.
-- **`tools/market/`** queda en el repo pero apunta a paths ya inexistentes; no usar hasta el rediseño. Ver [13-mercado-npc-tasador.md](./13-mercado-npc-tasador.md) cuando se retome.
+- **`tools/market/` eliminado** (2026-12-04): generadores v2 / Garrett viejo; el modelo vigente vive en `ozro-data` + Enciclopedia. Ver historial de git si hace falta recuperar algo.
 
 ## Cómo usar `trash_bin/`
 

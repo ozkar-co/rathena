@@ -50,9 +50,11 @@ La sección **Comentarios** al final de cada archivo es un borrador libre: se ap
 
 ## Mercado y Garrett
 
-- Diseño mercado (rediseño pendiente): [13-mercado-npc-tasador.md](./13-mercado-npc-tasador.md), briefs en `docs/ozro-market/`
-- Garrett en juego: `npc/custom/ozro/trasher.txt`
-- Datos web Garrett: `ozro-site/assets/items/garrett.json`
+- Tasación / simulador de mercado (modelo vigente): `ozro-data` (`acq_items`, `market_estimate_zeny`, `sell_time_*`) + Enciclopedia en `ozro-site`
+- Briefs históricos de diseño: [13-mercado-npc-tasador.md](./13-mercado-npc-tasador.md), `docs/ozro-market/` (contexto; no son la implementación actual)
+- Garrett en juego: `npc/custom/ozro/trasher.txt` (mesa 2–6/día por cuenta, regateo, cap variable, encargo aparte, log SQL)
+- Pool Garrett: `ozro-site/assets/items/garrett.json` (precios desde tasación; ~470 offers + ~100 misiones)
+- Diseño operativo Garrett: `ozro-data/reports/garrett_npc_design.md`
 
 ## Repos relacionados
 
@@ -78,6 +80,7 @@ La sección **Comentarios** al final de cada archivo es un borrador libre: se ap
 - **2026-11-16:** No hay server de prueba; se prueba directo en producción con los 3 jugadores.
 - **2026-11-16:** Lo implementado se borra de la documentación y queda en el changelog público (general) y en el git log (detalle técnico).
 - **2026-11-17:** Eventos automáticos con recompensa en OzCoin; cronograma semanal en [16-eventos-automaticos.md](./16-eventos-automaticos.md).
-- **2026-11-18:** Mercado v2 cerrado. Master de todos los items en `data/market/master.jsonl`, spec en `data/market/SPEC.md`, proyección SQL en `data/market/sql/` y Garrett fijo en `npc/custom/ozro/trasher.txt` + `garrett.json`. La taxonomía queda como insumo; los generadores específicos de Garrett se eliminaron.
+- **2026-11-18:** Mercado v2 cerrado (histórico). Master/`data/market` luego eliminados en el freeze; no reutilizar.
 - **2026-11-20:** Limpieza freeze: NPC inactivos y capas pre-re/SQL/doc en `trash_bin/`; `data/market/` eliminado (pivote, mercado se rehace). CI/Docker, metadatos upstream y `README.md` OzRo. Ver [18-repo-freeze-y-limpieza.md](./18-repo-freeze-y-limpieza.md).
 - **2026-11-20:** Reemplazo de WoE definido a nivel idea: castillos GvE (conquista/defensa el finde, hub entre semana). No es prioridad. Ver [19-woe-gve-castillos.md](./19-woe-gve-castillos.md).
+- **2026-12-04:** Modelo final de tasación en `ozro-data` + Simulador de mercado en la web (~2.5k ítems). Garrett reescrito: pool desde tasación (~470 offers / ~100 misiones), mesa corta diaria por cuenta, regateo, cap variable, encargo independiente, log SQL. Eliminado `tools/market/` (generadores v2); queda en el historial de git.
