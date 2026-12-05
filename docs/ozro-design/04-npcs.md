@@ -1,6 +1,6 @@
 # NPCs personalizados
 
-**Última revisión:** 2026-11-18
+**Última revisión:** 2026-12-05
 **Config:** `npc/scripts_custom.conf`
 
 > **Regla de documentación:** lo que ya está implementado sale de este archivo y queda registrado en el changelog público y en el git log. Acá solo se mantiene lo pendiente, lo que hay que reformular y las decisiones de diseño.
@@ -49,6 +49,24 @@ python3 tools/npc_textwidth.py --max-lines 8 npc/custom/ozro    # umbral de scro
 ```
 
 Reporta por NPC y por página: líneas y caracteres por `mes`, total de la página y marca `<-- SCROLL (N)` cuando supera el umbral. Al final lista todas las páginas con scroll. Los `mes` que concatenan variables se marcan `<-- dinamico` porque no se pueden calcular estáticamente.
+
+### Encoding: Latin-1 (ISO-8859-1)
+
+Los `.txt` de `npc/custom/ozro/` se sirven al cliente en **Latin-1**, no UTF-8. Si el archivo queda en UTF-8, los acentos se ven mal aunque el script cargue.
+
+- Al editar, guardar/reconvertir a `iso-8859-1` antes de `@reloadscript` o commit.
+- `file -bi ruta.txt` debe decir `charset=iso-8859-1` (o `us-ascii` si no hay no-ASCII).
+- Ver también el playbook de cutins: [20-npc-cutins.md](./20-npc-cutins.md).
+
+### Cutins de diálogo
+
+Si el NPC muestra `cutin "<stem>",2`:
+
+- El BMP vive en el cliente: `data/texture/유저인터페이스/illust/<stem>.bmp` (OzRo: `ozro_cutins.grf`, first-wins).
+- **No uses `select` si el jugador puede Cancel/ESC:** el engine termina el script sin limpiar el cutin. Usá `prompt` y, si retorna `255`, `cutin "",255; end;`.
+- Salida normal: `close2; cutin "",255; end;` (patrón Kafra). No confíes solo en `close3` si hubo ramas sin `mes` activo o cancel de menú.
+
+Playbook Genkit → GRF → NPC: [20-npc-cutins.md](./20-npc-cutins.md).
 
 ### Etiqueta de traducción
 

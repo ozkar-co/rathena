@@ -47,12 +47,14 @@ La sección **Comentarios** al final de cada archivo es un borrador libre: se ap
 | [17-quests-de-job.md](./17-quests-de-job.md) | Quests de cambio de job: estado actual, uso de las quests 1-1 de pre-re y plan de traducción/balance archivo por archivo |
 | [18-repo-freeze-y-limpieza.md](./18-repo-freeze-y-limpieza.md) | Limpieza del repo: `trash_bin`, NPC inactivos, eliminación de `data/market` y trabajo futuro |
 | [19-woe-gve-castillos.md](./19-woe-gve-castillos.md) | Reemplazo de WoE: conquista/defensa GvE de castillos, hub semanal y plan por etapas (no prioridad) |
+| [20-npc-cutins.md](./20-npc-cutins.md) | Cutins de diálogo: Genkit → `ozro_cutins.grf` → NPC (`prompt`/`close2`, Latin-1) |
 
 ## Mercado y Garrett
 
 - Tasación / simulador de mercado (modelo vigente): `ozro-data` (`acq_items`, `market_estimate_zeny`, `sell_time_*`) + Enciclopedia en `ozro-site`
 - Briefs históricos de diseño: [13-mercado-npc-tasador.md](./13-mercado-npc-tasador.md), `docs/ozro-market/` (contexto; no son la implementación actual)
 - Garrett en juego: `npc/custom/ozro/trasher.txt` (mesa 2–6/día por cuenta, regateo, cap variable, encargo aparte, log SQL)
+- Cutin / illust Garrett: [20-npc-cutins.md](./20-npc-cutins.md)
 - Pool Garrett: `ozro-site/assets/items/garrett.json` (precios desde tasación; ~470 offers + ~100 misiones)
 - Diseño operativo Garrett: `ozro-data/reports/garrett_npc_design.md`
 
