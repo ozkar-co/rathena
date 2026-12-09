@@ -8,19 +8,19 @@
 //= 1.0 First version. [Capuche]
 //============================================================
 
--	marketshop	market_soda	-1,1000374:50000:-1
+-	shop	market_soda	-1,1000374:50000
 
 rachel,142,155,3	script	Máquina de Agua Carbonatada#ra	4_VENDING_MACHINE2,{
 	.@item_name$ = getitemname(1000374);
 
 	mes "[Máquina de Agua Carbonatada]";
-	mes "<font color = 2ECCFA>Limpia</font> tu estómago <font color = DF0101>apretado</font> con un vaso de <i>refrescante</i> <b>" + .@item_name$ + "</b>!";
-	mes "Tiene un <b>efecto excelente</b> contra la urgencia, los atracones y la indigestión.";
+	mes "Limpia tu estómago apretado con un vaso de refrescante " + .@item_name$ + "!";
+	mes "Tiene un efecto excelente contra la urgencia, los atracones y la indigestión.";
 	next;
 	mes "[Máquina de Agua Carbonatada]";
-	mes "<font size = 10, color = DF0101>Precaución: hay informes de que el consumo excesivo del producto con fatiga acumulada, por su fuerte efecto de carbonatación, puede causar pérdida temporal de la memoria.</font>";
-	next;
-	callshop "market_soda";
+	mes "Precaución: hay informes de que el consumo excesivo del producto con fatiga acumulada, por su fuerte efecto de carbonatación, puede causar pérdida temporal de la memoria.";
+	close2;
+	callshop "market_soda", 1;
 	end;
 }
 prontera,170,125,3	duplicate(Máquina de Agua Carbonatada#ra)	Máquina de Agua Carbonatada#prt	4_VENDING_MACHINE2
