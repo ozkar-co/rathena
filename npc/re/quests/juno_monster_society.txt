@@ -6,9 +6,42 @@
 //= NPCs that give hunting quests in exchange for experience.
 //===== Changelog: ===========================================
 //= 1.0 First version. [Capuche]
+//= 1.1 ES + travel redesign: hub Juno (gem+zeny), soda gate/bribe,
+//=     free return to Juno. City assistants lore-only.
 //============================================================
 
 -	shop	market_soda	-1,1000374:50000
+
+// 1 soda to start a hunt (gate). close if missing.
+function	script	F_JunoSodaGate	{
+	.@npc_name$ = "[" + strnpcinfo(1) + "]";
+	.@item_name$ = getitemname(1000374);
+
+	if (countitem(1000374) < 1) {
+		mes .@npc_name$;
+		mes "Uff... Estoy agotado y tengo una sed horrible.";
+		mes "Si me traes una " + .@item_name$ + ", podré asignarte la cacería.";
+		close;
+	}
+	delitem 1000374,1;	// Brilliant_Soda
+	mes .@npc_name$;
+	mes "¡Ah, " + .@item_name$ + "! Justo lo que necesitaba...";
+	mes "Con esto recupero un poco de fuerzas. Te asigno la misión.";
+	return;
+}
+
+// Free return to Juno HQ (benefit for helping the Society).
+function	script	F_JunoReturn	{
+	.@npc_name$ = "[" + strnpcinfo(1) + "]";
+
+	mes .@npc_name$;
+	mes "Como estás ayudando a la Sociedad, te envío de vuelta a la sede en Juno.";
+	mes "Sin costo: es un beneficio por colaborar con nosotros.";
+	close2;
+	warp "yuno",177,175;
+	end;
+}
+
 
 rachel,142,155,3	script	Máquina de Agua Carbonatada#ra	4_VENDING_MACHINE2,{
 	.@item_name$ = getitemname(1000374);
@@ -98,7 +131,16 @@ S_Menu:
 		mes " - Disponible solo para niveles superiores a " + getarg(.@s) + " - ";
 		close;
 	}
-	delitem 1000374,1;	// Brilliant_Soda
+	if (Zeny < 10000) {
+		mes " - Necesitas 10.000 zeny. - ";
+		close;
+	}
+	if (countitem(717) < 1) {
+		mes " - Necesitas 1 " + getitemname(717) + ". - ";
+		close;
+	}
+	Zeny -= 10000;
+	delitem 717,1;	// Blue_Gemstone
 	warp getarg(.@s+2), getarg(.@s+3),getarg(.@s+4);
 	end;
 }
@@ -107,69 +149,35 @@ rachel,142,152,5	script	Asistente Mumuz#ra	4_M_CRU_HEAD,{
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 	.@item_name$ = getitemname(1000374);
 
-	if (isbegin_quest(16547) == 0) {
-		mes .@npc_name$;
-		mes "¿Quieres participar en el evento de subyugación de monstruos que organiza la Sociedad de Monstruos de Juno?";
-		mes "¡Te llevaremos directamente al lugar que quieras!";
-		next;
-		mes .@npc_name$;
-		mes "Soy Mumuz, asistente supervisor de la Sociedad de Monstruos de Juno.";
-		mes "Estoy aquí para promocionarte el evento de subyugación de monstruos.";
-		next;
-		select( "¿Subyugación de monstruos?", "¿Sociedad de Monstruos de Juno?" );	// note: same text
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		setquest 16547;
-		completequest 16547;
-		next;
-	}
 	mes .@npc_name$;
-	mes "Oye, soy Mumuz, el asistente de la Sociedad de Monstruos de Juno.";
-	mes "¿En qué puedo ayudarte?";
+	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
+	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
 	next;
-	if (select( "Guíame hasta el Examinador de Mapas.", "Escuchar el trabajo de la Sociedad de Monstruos de Juno." ) == 2) {
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un centro de investigación de monstruos en Juno.";
-		next;
-		mes .@npc_name$;
-		mes "La Sociedad ha determinado hace poco que algunos monstruos regionales se han vuelto demasiado feroces o han aumentado en número.";
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Promociono el trabajo de la Sociedad de Monstruos en la ciudad para ayudar a los Examinadores de Mapas...";
-		mes "Me encargo de gestionar la Máquina de Agua Carbonatada o de guiarte hasta donde está el examinador.";
-		close;
-	}
 	mes .@npc_name$;
-	mes "Bueno, es que resulta un poco difícil...";
-	mes "Sí, si me compras una botella de " + .@item_name$ + ", te teletransporto de una forma fresca y refrescante.";
+	mes "Soy Mumuz, asistente de la Sociedad.";
+	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
 	next;
-	if (select( "Dame una botella de " + .@item_name$ + ".", "Me niego." ) == 2) {
+	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
+	case 1:
 		mes .@npc_name$;
-		mes "¿No vas a ir? Vaya, lo siento..";
+		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
+		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
+		next;
+		mes .@npc_name$;
+		mes "Para más información, visita nuestra sede en Juno.";
+		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
+		close;
+	case 2:
+		mes .@npc_name$;
+		mes "La sede está en Juno.";
+		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
+		close;
+	case 3:
+		mes .@npc_name$;
+		mes "Gracias por tu interés. ¡Buena cacería!";
 		close;
 	}
-	if (countitem(1000374) < 1) {
-		mes .@npc_name$;
-		mes "¿Ya te terminaste " + .@item_name$ + "?";
-		mes "Jaja, puedes comprar más " + .@item_name$ + " usando esta máquina expendedora que está justo a mi lado.";
-		close;
-	}
-	mes .@npc_name$;
-	mes "Wooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo ¡fresco!";
-	mes "Ahora, ¿adónde te llevamos?";
-	callfunc( "F_Brilliant_Soda" );
-	mes .@npc_name$;
-	mes "¿No vas a ir? Huy, te devuelvo " + .@item_name$ + ". Aún no te lo has bebido.";
-	close;
+	end;
 
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
@@ -180,70 +188,35 @@ alberta,124,59,5	script	Asistente Dunea#alb	4_M_CRU_HEAD,{
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 	.@item_name$ = getitemname(1000374);
 
-	if (isbegin_quest(16547) == 0) {
-		mes .@npc_name$;
-		mes "¿Quieres participar en el evento de subyugación de monstruos que organiza la Sociedad de Monstruos de Juno?";
-		mes "¡Te llevaremos directamente al lugar que quieras!";
-		next;
-		mes .@npc_name$;
-		mes "Soy Dunea, asistente supervisor de la Sociedad de Monstruos de Juno.";
-		mes "Estoy aquí para promocionarte el evento de subyugación de monstruos.";
-		next;
-		select( "¿Subyugación de monstruos?", "¿Sociedad de Monstruos de Juno?" );	// note: same text
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		setquest 16547;
-		completequest 16547;
-		next;
-	}
 	mes .@npc_name$;
-	mes "¡Yo, Dunea, asistente de la Sociedad de Monstruos de Juno!";
-	mes "Ayudaré a los aventureros por el bien del mundo.";
+	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
+	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
 	next;
-	if (select( "Guíame hasta el Examinador de Mapas.", "Escuchar el trabajo de la Sociedad de Monstruos de Juno." ) == 2) {
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		close;
-	}
 	mes .@npc_name$;
-	mes "Mmm, me gustaría llevarte ahora mismo, pero ando un poco flojo.";
-	mes "¿Puedo beberme una botella de " + .@item_name$ + "?";
+	mes "Soy Dunea, asistente de la Sociedad.";
+	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
 	next;
-	if (select( "Dame una botella de " + .@item_name$ + ".", "Me niego." ) == 2) {
+	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
+	case 1:
 		mes .@npc_name$;
-		mes "Es por el mundo, ¿no vas a ir?";
+		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
+		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
+		next;
+		mes .@npc_name$;
+		mes "Para más información, visita nuestra sede en Juno.";
+		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
+		close;
+	case 2:
+		mes .@npc_name$;
+		mes "La sede está en Juno.";
+		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
+		close;
+	case 3:
+		mes .@npc_name$;
+		mes "Gracias por tu interés. ¡Buena cacería!";
 		close;
 	}
-	if (countitem(1000374) < 1) {
-		mes .@npc_name$;
-		mes "No tienes " + .@item_name$ + ".";
-		mes "¡Aquí hay una máquina expendedora de agua con gas! ¡Puedes reponerla aquí!";
-		close;
-	}
-	mes .@npc_name$;
-	mes "Me siento fresco solo con recibir " + .@item_name$ + ".";
-	mes "¿Adónde puedo llevarte?";
-	callfunc( "F_Brilliant_Soda" );
-	mes .@npc_name$;
-	mes "Es por el mundo, ¿no vas a ir?";
-	mes "No hay remedio. Te devuelvo " + .@item_name$ + ".";
-	close;
+	end;
 
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
@@ -254,70 +227,35 @@ einbroch,246,186,5	script	Asistente Remain#ein	4_M_CRU_HEAD,{
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 	.@item_name$ = getitemname(1000374);
 
-	if (isbegin_quest(16547) == 0) {
-		mes .@npc_name$;
-		mes "¿Quieres participar en el evento de subyugación de monstruos que organiza la Sociedad de Monstruos de Juno?";
-		mes "¡Te llevaremos directamente al lugar que quieras!";
-		next;
-		mes .@npc_name$;
-		mes "Soy Remain, asistente supervisor de la Sociedad de Monstruos de Juno.";
-		mes "Estoy aquí para promocionarte el evento de subyugación de monstruos.";
-		next;
-		select( "¿Subyugación de monstruos?", "¿Sociedad de Monstruos de Juno?" );	// note: same text
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		setquest 16547;
-		completequest 16547;
-		next;
-	}
 	mes .@npc_name$;
-	mes "¡Soy Remain, el asistente de la Sociedad de Monstruos de Juno!";
-	mes "¿En qué puedo ayudarte?";
+	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
+	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
 	next;
-	if (select( "Guíame hasta el Examinador de Mapas.", "Escuchar el trabajo de la Sociedad de Monstruos de Juno." ) == 2) {
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un centro de investigación de monstruos en Juno.";
-		mes "Según investigaciones recientes, algunos monstruos regionales se han vuelto demasiado feroces o han aumentado en número.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a esa zona para subyugar monstruos.";
-		mes "¡Soy Lemaine, el asistente de los Examinadores de Mapas!";
-		next;
-		mes .@npc_name$;
-		mes "Promociono el trabajo de la Sociedad de Monstruos de Juno, para gente justa como tú, desde la ciudad...";
-		mes "¡Promocionaré la Máquina de Agua Carbonatada o te guiaré hasta donde está el examinador!";
-		close;
-	}
 	mes .@npc_name$;
-	mes "Es un poco difícil enviarte sin más... No puedo cobrar dinero.";
-	mes "¡Sí, dame una botella de " + .@item_name$ + " y te doy un servicio de teletransporte!";
+	mes "Soy Remain, asistente de la Sociedad.";
+	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
 	next;
-	if (select( "Dame una botella de " + .@item_name$ + ".", "Me niego." ) == 2) {
+	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
+	case 1:
 		mes .@npc_name$;
-		mes "¿Eh, ahora no vas? Entonces no me invitas " + .@item_name$ + ". Lo siento.";
+		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
+		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
+		next;
+		mes .@npc_name$;
+		mes "Para más información, visita nuestra sede en Juno.";
+		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
+		close;
+	case 2:
+		mes .@npc_name$;
+		mes "La sede está en Juno.";
+		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
+		close;
+	case 3:
+		mes .@npc_name$;
+		mes "Gracias por tu interés. ¡Buena cacería!";
 		close;
 	}
-	if (countitem(1000374) < 1) {
-		mes .@npc_name$;
-		mes "" + .@item_name$ + " se vende en esta máquina expendedora, tan fresca y refrescante.";
-		mes "Solo tienes que comprar " + .@item_name$ + " bien frío y dármelo.";
-		close;
-	}
-	mes .@npc_name$;
-	mes "¡Guau! Gracias. Una botella de " + .@item_name$ + " te quitará el cansancio.";
-	mes "Entonces, ¿adónde te llevamos?";
-	callfunc( "F_Brilliant_Soda" );
-	mes .@npc_name$;
-	mes "¿Ah, ahora no vas? Entonces te devuelvo " + .@item_name$ + ".";
-	close;
+	end;
 
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
@@ -328,70 +266,35 @@ geffen,151,68,5	script	Asistente Kihana#gef	4_M_CRU_HEAD,{
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 	.@item_name$ = getitemname(1000374);
 
-	if (isbegin_quest(16547) == 0) {
-		mes .@npc_name$;
-		mes "¿Quieres participar en el evento de subyugación de monstruos que organiza la Sociedad de Monstruos de Juno?";
-		mes "¡Te llevaremos directamente al lugar que quieras!";
-		next;
-		mes .@npc_name$;
-		mes "Soy Kihana, asistente supervisor de la Sociedad de Monstruos de Juno.";
-		mes "Estoy aquí para promocionarte el evento de subyugación de monstruos.";
-		next;
-		select( "¿Subyugación de monstruos?", "¿Sociedad de Monstruos de Juno?" );	// note: same text
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		setquest 16547;
-		completequest 16547;
-		next;
-	}
 	mes .@npc_name$;
-	mes "¡Yo, Kihana, asistente de la Sociedad de Monstruos de Juno!";
-	mes "Encantado de conocerte. ¿En qué puedo ayudarte?";
+	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
+	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
 	next;
-	if (select( "Guíame hasta el Examinador de Mapas.", "Escuchar el trabajo de la Sociedad de Monstruos de Juno." ) == 2) {
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		close;
-	}
 	mes .@npc_name$;
-	mes "¡Uf, no puedo enviarte sin más!";
-	mes "Si me das una botella de " + .@item_name$ + ", ¡te teletransporto!";
+	mes "Soy Kihana, asistente de la Sociedad.";
+	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
 	next;
-	if (select( "Dame una botella de " + .@item_name$ + ".", "Me niego." ) == 2) {
+	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
+	case 1:
 		mes .@npc_name$;
-		mes "¿Dices que no vas a ir? Mmm, ¡entonces no hay nada que hacer!";
+		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
+		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
+		next;
+		mes .@npc_name$;
+		mes "Para más información, visita nuestra sede en Juno.";
+		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
+		close;
+	case 2:
+		mes .@npc_name$;
+		mes "La sede está en Juno.";
+		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
+		close;
+	case 3:
+		mes .@npc_name$;
+		mes "Gracias por tu interés. ¡Buena cacería!";
 		close;
 	}
-	if (countitem(1000374) < 1) {
-		mes .@npc_name$;
-		mes "No tienes " + .@item_name$ + " en tu bolsa!";
-		mes "¡Usa la Máquina de Agua Carbonatada que está a mi lado!";
-		close;
-	}
-	mes .@npc_name$;
-	mes "Ajaja, una botella de " + .@item_name$ + ", ¡bien recibida!";
-	mes "¿Adónde puedo llevarte?";
-	callfunc( "F_Brilliant_Soda" );
-	mes .@npc_name$;
-	mes "¿Dices que no vas a ir sin darme " + .@item_name$ + "?";
-	mes "Mmm, ¡entonces no puedes llevarte esto!";
-	close;
+	end;
 
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
@@ -401,70 +304,56 @@ OnInit:
 yuno,177,179,3	script	Asistente Avery#yu	4_M_CRU_HEAD,{
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 	.@item_name$ = getitemname(1000374);
+	.@gem_name$ = getitemname(717);
 
-	if (isbegin_quest(16547) == 0) {
-		mes .@npc_name$;
-		mes "¿Quieres participar en el evento de subyugación de monstruos que organiza la Sociedad de Monstruos de Juno?";
-		mes "¡Te llevaremos directamente al lugar que quieras!";
-		next;
-		mes .@npc_name$;
-		mes "Soy Avery, asistente supervisor de la Sociedad de Monstruos de Juno.";
-		mes "Estoy aquí para promocionarte el evento de subyugación de monstruos.";
-		next;
-		select( "¿Subyugación de monstruos?", "¿Sociedad de Monstruos de Juno?" );	// note: same text
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		setquest 16547;
-		completequest 16547;
-		next;
-	}
 	mes .@npc_name$;
-	mes "¡Soy Avery, el asistente de la Sociedad de Monstruos de Juno!";
-	mes "Oye, ¿en qué puedo ayudarte?";
+	mes "Bienvenido a la sede de la Sociedad de Monstruos de Juno.";
+	mes "Soy Avery. Coordinamos misiones de cacería de distintos niveles.";
 	next;
-	if (select( "Guíame hasta el Examinador de Mapas.", "Escuchar el trabajo de la Sociedad de Monstruos de Juno." ) == 2) {
+	switch( select( "Llevarme con un Examinador de Mapas.", "Escuchar el trabajo de la Sociedad.", "Hasta luego." ) ) {
+	case 2:
 		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
+		mes "Investigamos monstruos desde Juno. Últimamente varios se han vuelto feroces o demasiado numerosos.";
 		next;
 		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
+		mes "Por eso enviamos Examinadores de Mapas al campo. Ellos están agotados y siempre tienen sed:";
+		mes "llévales " + .@item_name$ + " si quieres que te asignen una cacería.";
 		next;
 		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
+		mes "Tres " + .@item_name$ + " también pueden... acelerar el papeleo diario, si llegas cuando ya cerraron por hoy.";
+		close;
+	case 3:
+		mes .@npc_name$;
+		mes "Cuando quieras, aquí estaré.";
 		close;
 	}
 	mes .@npc_name$;
-	mes "Oh, lo siento. No es gratis...";
-	mes "Vale, ¿me das una botella de " + .@item_name$ + "? ¡Entonces te teletransporto!";
+	mes "Puedo llevarte junto a un examinador según tu nivel.";
+	mes "El viaje cuesta 1 " + .@gem_name$ + " y 10.000 zeny.";
 	next;
-	if (select( "Dame una botella de " + .@item_name$ + ".", "Me niego." ) == 2) {
+	mes .@npc_name$;
+	mes "Y no olvides llevar al menos una " + .@item_name$ + ": sin ella el examinador no te asignará la cacería.";
+	next;
+	if (select( "Pagar y viajar.", "Ahora no." ) == 2) {
 		mes .@npc_name$;
-		mes "¿No vas a ir? ¡Es por el bien común!";
+		mes "Sin problema. La sede no se va a ninguna parte.";
 		close;
 	}
-	if (countitem(1000374) < 1) {
+	if (Zeny < 10000) {
 		mes .@npc_name$;
-		mes "No tienes " + .@item_name$ + " en tu bolsa.";
-		mes "Si necesitas más, usa la refrescante Máquina de Agua Carbonatada de aquí.";
+		mes "Te faltan zeny. Necesitas 10.000.";
+		close;
+	}
+	if (countitem(717) < 1) {
+		mes .@npc_name$;
+		mes "Te falta 1 " + .@gem_name$ + ".";
 		close;
 	}
 	mes .@npc_name$;
-	mes "¡Ah! Fresco y frío: " + .@item_name$ + "!";
-	mes "Deberías beberlo con moderación... Eh, ¿adónde te llevo?";
+	mes "Perfecto. ¿A qué zona te envío?";
 	callfunc( "F_Brilliant_Soda" );
 	mes .@npc_name$;
-	mes "¿No vas a ir? ¡Es por el bien común!";
-	mes "Uf... te devuelvo " + .@item_name$ + "...";
+	mes "¿Cambiaste de idea? No cobré nada todavía.";
 	close;
 
 OnInit:
@@ -476,70 +365,35 @@ veins,215,122,5	script	Asistente Eureka#ve	4_M_CRU_HEAD,{
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 	.@item_name$ = getitemname(1000374);
 
-	if (isbegin_quest(16547) == 0) {
-		mes .@npc_name$;
-		mes "¿Quieres participar en el evento de subyugación de monstruos que organiza la Sociedad de Monstruos de Juno?";
-		mes "¡Te llevaremos directamente al lugar que quieras!";
-		next;
-		mes .@npc_name$;
-		mes "Soy Eureka, asistente supervisor de la Sociedad de Monstruos de Juno.";
-		mes "Estoy aquí para promocionarte el evento de subyugación de monstruos.";
-		next;
-		select( "¿Subyugación de monstruos?", "¿Sociedad de Monstruos de Juno?" );	// note: same text
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		setquest 16547;
-		completequest 16547;
-		next;
-	}
 	mes .@npc_name$;
-	mes "Soy Eureka, asistente de la Sociedad de Monstruos de Juno.";
-	mes "¿En qué puedo ayudarte?";
+	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
+	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
 	next;
-	if (select( "Guíame hasta el Examinador de Mapas.", "Escuchar el trabajo de la Sociedad de Monstruos de Juno." ) == 2) {
-		mes .@npc_name$;
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o han aumentado en número.";
-		mes "Así que acudimos a la Sociedad de Monstruos de Juno para coordinar esto.";
-		next;
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es un centro de investigación de monstruos con sede en Juno.";
-		mes "Estamos enviando Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "¿Qué tal? ¿Te interesa?";
-		mes "Me encargo de promover el trabajo de la Sociedad de Monstruos de Juno, de gestionar las máquinas expendedoras de " + .@item_name$ + " y de guiarte hasta los lugares donde están los Examinadores de Mapas.";
-		close;
-	}
 	mes .@npc_name$;
-	mes "Me cuesta enviarte sin más, pero ni siquiera puedo cobrar dinero...";
-	mes "Vale, ¿me das un vaso de " + .@item_name$ + "? Te teletransporto enseguida.";
+	mes "Soy Eureka, asistente de la Sociedad.";
+	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
 	next;
-	if (select( "Dame una botella de " + .@item_name$ + ".", "Me niego." ) == 2) {
+	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
+	case 1:
 		mes .@npc_name$;
-		mes "¿No vas a ir?";
+		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
+		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
+		next;
+		mes .@npc_name$;
+		mes "Para más información, visita nuestra sede en Juno.";
+		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
+		close;
+	case 2:
+		mes .@npc_name$;
+		mes "La sede está en Juno.";
+		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
+		close;
+	case 3:
+		mes .@npc_name$;
+		mes "Gracias por tu interés. ¡Buena cacería!";
 		close;
 	}
-	if (countitem(1000374) < 1) {
-		mes .@npc_name$;
-		mes "Yo gestiono la máquina expendedora de " + .@item_name$ + ".";
-		mes "Puedes comprar todas las que quieras usando la Máquina de Agua Carbonatada que está a mi lado.";
-		close;
-	}
-	mes .@npc_name$;
-	mes "Ah, es refrescante, fresco y de verdad agradable.";
-	mes "Ahora, ¿adónde te llevamos?";
-	callfunc( "F_Brilliant_Soda" );
-	mes .@npc_name$;
-	mes "¿No vas a ir? Entonces, " + .@item_name$ + "... aquí te lo devuelvo.";
-	close;
+	end;
 
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
@@ -550,73 +404,35 @@ lighthalzen,171,106,5	script	Asistente Staff#lig	4_M_CRU_HEAD,{
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 	.@item_name$ = getitemname(1000374);
 
-	if (isbegin_quest(16547) == 0) {
-		mes .@npc_name$;
-		mes "¿Quieres participar en el evento de subyugación de monstruos que organiza la Sociedad de Monstruos de Juno?";
-		mes "¡Te llevaremos directamente al lugar que quieras!";
-		next;
-		mes .@npc_name$;
-		mes "Soy Staff, asistente supervisor de la Sociedad de Monstruos de Juno.";
-		mes "Estoy aquí para promocionarte el evento de subyugación de monstruos.";
-		next;
-		select( "¿Subyugación de monstruos?", "¿Sociedad de Monstruos de Juno?" );	// note: same text
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		setquest 16547;
-		completequest 16547;
-		next;
-	}
 	mes .@npc_name$;
-	mes "¡Staff, el asistente de la Sociedad de Monstruos de Juno!!!";
-	mes "¡¿Necesitas mi ayuda?!";
+	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
+	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
 	next;
-	if (select( "Guíame hasta el Examinador de Mapas.", "Escuchar el trabajo de la Sociedad de Monstruos de Juno." ) == 2) {
-		mes .@npc_name$;
-		mes "¡La Sociedad de Monstruos de Juno es, literalmente, un congreso que estudia monstruos!!!";
-		mes "...y en Juno.";
-		next;
-		mes "¡Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o ha aumentado su número!!!";
-		mes "¡Por eso los Examinadores de Mapas enviados a distintos lugares dan a los aventureros una misión para subyugar monstruos!!!";
-		next;
-		mes .@npc_name$;
-		mes "¡Soy tu asistente, Staff!!";
-		next;
-		mes .@npc_name$;
-		mes "Promociono el trabajo de la Sociedad de Monstruos en la ciudad y reúno aventureros...";
-		mes "¡Y teletransportamos a los aventureros que llegan hasta donde está el Examinador de Mapas!!!";
-		close;
-	}
 	mes .@npc_name$;
-	mes "¡Vale!!! El precio es una botella de " + .@item_name$ + "!!!";
-	mes "¡No pensarías que te teletransportaría gratis!!!";
+	mes "Soy Staff, asistente de la Sociedad.";
+	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
 	next;
-	if (select( "Dame una botella de " + .@item_name$ + ".", "Me niego." ) == 2) {
+	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
+	case 1:
 		mes .@npc_name$;
-		mes "¿Qué...? ¡¡¡No voy a subyugar!!!";
+		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
+		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
+		next;
+		mes .@npc_name$;
+		mes "Para más información, visita nuestra sede en Juno.";
+		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
+		close;
+	case 2:
+		mes .@npc_name$;
+		mes "La sede está en Juno.";
+		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
+		close;
+	case 3:
+		mes .@npc_name$;
+		mes "Gracias por tu interés. ¡Buena cacería!";
 		close;
 	}
-	if (countitem(1000374) < 1) {
-		mes .@npc_name$;
-		mes "Si necesitas " + .@item_name$ + ", ¡mira esta máquina expendedora que yo gestiono!!!";
-		mes "¡Paga el precio y gana!!!";
-		close;
-	}
-	mes .@npc_name$;
-	mes "Tu " + .@item_name$ + ", ¡lo recibo encantado!!!";
-	mes "Ahora, ¿dónde quieres lanzarte a la subyugación de monstruos?";
-	callfunc( "F_Brilliant_Soda" );
-	mes .@npc_name$;
-	mes "¿Qué...? ¡¡¡No voy a subyugar!!!";
-	mes "¡No digas dos cosas a la vez!!! ...Te devuelvo " + .@item_name$ + ".";
-	close;
+	end;
 
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
@@ -627,70 +443,35 @@ prontera,168,125,5	script	Asistente Alonzo#prt	4_M_CRU_HEAD,{
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 	.@item_name$ = getitemname(1000374);
 
-	if (isbegin_quest(16547) == 0) {
-		mes .@npc_name$;
-		mes "¿Quieres participar en el evento de subyugación de monstruos que organiza la Sociedad de Monstruos de Juno?";
-		mes "¡Te llevaremos directamente al lugar que quieras!";
-		next;
-		mes .@npc_name$;
-		mes "Soy Alonzo, asistente supervisor de la Sociedad de Monstruos de Juno.";
-		mes "Estoy aquí para promocionarte el evento de subyugación de monstruos.";
-		next;
-		select( "¿Subyugación de monstruos?", "¿Sociedad de Monstruos de Juno?" );	// note: same text
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		setquest 16547;
-		completequest 16547;
-		next;
-	}
 	mes .@npc_name$;
-	mes "¡Soy Alonzo, asistente de la Sociedad de Monstruos de Juno!";
-	mes "¿En qué puedo ayudarte?";
+	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
+	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
 	next;
-	if (select( "Guíame hasta el Examinador de Mapas.", "Escuchar el trabajo de la Sociedad de Monstruos de Juno." ) == 2) {
-		mes .@npc_name$;
-		mes "La Sociedad de Monstruos de Juno es, literalmente, un congreso que investiga y estudia monstruos con Juno como base.";
-		mes "Últimamente, algunos monstruos de la zona se han vuelto demasiado feroces o son demasiados.";
-		next;
-		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas a distintos lugares para subyugar monstruos.";
-		next;
-		mes .@npc_name$;
-		mes "Me encargaron ayudar a los Examinadores de Mapas a promover la Sociedad de Monstruos en la ciudad y gestionar las máquinas expendedoras de " + .@item_name$ + ".";
-		mes "Sí, puedo llevarte hasta donde está el examinador";
-		close;
-	}
 	mes .@npc_name$;
-	mes "Es un poco difícil enviarte sin más. Yo también estoy cansado.";
-	mes "¿Me das una botella de " + .@item_name$ + "? Eso me dará energía.";
+	mes "Soy Alonzo, asistente de la Sociedad.";
+	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
 	next;
-	if (select( "Dame una botella de " + .@item_name$ + ".", "Me niego." ) == 2) {
+	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
+	case 1:
 		mes .@npc_name$;
-		mes "Oh, ¿no vas a ir?";
+		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
+		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
+		next;
+		mes .@npc_name$;
+		mes "Para más información, visita nuestra sede en Juno.";
+		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
+		close;
+	case 2:
+		mes .@npc_name$;
+		mes "La sede está en Juno.";
+		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
+		close;
+	case 3:
+		mes .@npc_name$;
+		mes "Gracias por tu interés. ¡Buena cacería!";
 		close;
 	}
-	if (countitem(1000374) < 1) {
-		mes .@npc_name$;
-		mes "Si no tienes " + .@item_name$ + ", puedes comprarlo.";
-		mes "Usa la Máquina de Agua Carbonatada de aquí.";
-		close;
-	}
-	mes .@npc_name$;
-	mes "Vale, " + .@item_name$ + " seguro que te da energía.";
-	mes "¿Adónde puedo llevarte?";
-	callfunc( "F_Brilliant_Soda" );
-	mes .@npc_name$;
-	mes "Oh, ¿no vas a ir?";
-	mes "Entonces te devuelvo " + .@item_name$ + ".";
-	close;
+	end;
 
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
@@ -717,7 +498,7 @@ ein_fild06,257,351,4	script	Examinador de Mapas Bast#yma	4_F_CHNDRESS1,{
 		mes .@npc_name$;
 		mes "BNP está agotado por el exceso de trabajo, así que vuelve mañana. Las misiones de subyugación solo se pueden hacer una vez al día.";
 		next;
-		switch( select( "Pareces cansado. ¿Quieres una bebida?", "Teletransporte a una ciudad cercana." ) ) {
+		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -736,20 +517,7 @@ ein_fild06,257,351,4	script	Examinador de Mapas Bast#yma	4_F_CHNDRESS1,{
 			mes "¿Eh? Debo de haberme quedado dormido. ¿Te hablé de la misión de subyugación, eh? ¿Puedes hablarme otra vez cuando me despierte un poco?";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "¿Te llevo a Einbroch? Dame uno " + mesitemlink( 1000374 ) + " y puedo teletransportarte.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "No tienes " + .@item_name$ + ", pero ¿por qué la Sociedad de Monstruos de Juno te pidió que consiguieras esto? Solo es una bebida.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Adiós~ Hasta la próxima.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "einbroch",239,197;
+			callfunc "F_JunoReturn";
 			end;
 		}
 		end;
@@ -764,8 +532,9 @@ ein_fild06,257,351,4	script	Examinador de Mapas Bast#yma	4_F_CHNDRESS1,{
 		mes .@npc_name$;
 		mes "Hola~ Aventurero~ Soy un INPU de la Sociedad de Monstruos de Juno.";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Teletransporte a una ciudad cercana.", "Saludos." ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Regresar a la sede en Juno.", "Saludos." ) ) {
 		case 1:
+			callfunc "F_JunoSodaGate";
 			setquest 5916;
 			mes .@npc_name$;
 			mes "¡Guau! ¿De verdad? La misión es sencilla. Se trata de cazar 80 monstruos aquí, en el campo de Einbroch.";
@@ -787,20 +556,7 @@ ein_fild06,257,351,4	script	Examinador de Mapas Bast#yma	4_F_CHNDRESS1,{
 			mes "Si las colonias con más población chocan, pueden causar daño a los habitantes cercanos.";
 			close;
 		case 3:
-			mes .@npc_name$;
-			mes "¿Te llevo a Einbroch? Dame uno " + mesitemlink( 1000374 ) + " y puedo teletransportarte.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "No tienes " + .@item_name$ + ", pero ¿por qué la Sociedad de Monstruos de Juno te pidió que consiguieras esto? Solo es una bebida.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Adiós~ Hasta la próxima.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "einbroch",239,197;
+			callfunc "F_JunoReturn";
 			end;
 		case 4:
 			mes .@npc_name$;
@@ -831,7 +587,7 @@ OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
 	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "(checkquest(5917,PLAYTIME) == 0 || checkquest(5917,PLAYTIME) == 1) && countitem(1000374) > 2" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 70 && checkquest(5916,HUNTING) == -1 && checkquest(5917,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 70 && checkquest(5916,HUNTING) == -1 && checkquest(5917,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(5916,HUNTING) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(5917,PLAYTIME) == 2" );
 	end;
@@ -854,7 +610,7 @@ gef_fild06,209,31,6	script	Examinador de Mapas Gefil#yma	4_M_MIDDLE,{
 		mes .@npc_name$;
 		mes "Mañana puedes hacer otra vez la misión de subyugación. Debes de estar cansado, así que vuelve a la ciudad y descansa.";
 		next;
-		switch( select( "Pareces cansado. ¿Quieres una bebida?", "Teletransporte a una ciudad cercana." ) ) {
+		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -872,20 +628,7 @@ gef_fild06,209,31,6	script	Examinador de Mapas Gefil#yma	4_M_MIDDLE,{
 			mes "¡¿Eh?! ¿Dónde estás? ¡Ah! ¿Te quedaste dormido? Tienes una visita.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "Dame 1 " + mesitemlink( 1000374 ) + " y puedo teletransportarte a Geffen.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "No tienes " + .@item_name$ + ". Solo es una bebida.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Hasta la próxima. Buen viaje..";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "geffen",119,37;
+			callfunc "F_JunoReturn";
 			end;
 		}
 	case 2:
@@ -899,8 +642,9 @@ gef_fild06,209,31,6	script	Examinador de Mapas Gefil#yma	4_M_MIDDLE,{
 		mes .@npc_name$;
 		mes "La Sociedad de Monstruos de Juno busca gente para encargar misiones de subyugación.";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Teletransporte a una ciudad cercana.", "¿Parece que puedes con ello?" ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Regresar a la sede en Juno.", "¿Parece que puedes con ello?" ) ) {
 		case 1:
+			callfunc "F_JunoSodaGate";
 			setquest 5920;
 			mes .@npc_name$;
 			mes "Gracias. Solo tienes que cazar 80 monstruos aquí, en el campo de Geffen. Si los cazas todos, ven a informarme.";
@@ -916,20 +660,7 @@ gef_fild06,209,31,6	script	Examinador de Mapas Gefil#yma	4_M_MIDDLE,{
 			mes "Es una forma de prevenirlo con antelación.";
 			close;
 		case 3:
-			mes .@npc_name$;
-			mes "Dame 1 " + mesitemlink( 1000374 ) + " y puedo teletransportarte a Geffen.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "No tienes " + .@item_name$ + ". Solo es una bebida.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Hasta la próxima. Buen viaje..";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "geffen",119,37;
+			callfunc "F_JunoReturn";
 			end;
 		case 4:
 			mes .@npc_name$;
@@ -959,7 +690,7 @@ OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
 	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "(checkquest(5921,PLAYTIME) == 0 || checkquest(5921,PLAYTIME) == 1) && countitem(1000374) > 2" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 71 && checkquest(5920,HUNTING) == -1 && checkquest(5921,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 71 && checkquest(5920,HUNTING) == -1 && checkquest(5921,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(5920,HUNTING) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(5921,PLAYTIME) == 2" );
 	end;
@@ -982,7 +713,7 @@ lhz_fild01,240,107,4	script	Examinador de Mapas Lipiri#yma	4_M_HUBOY,{
 		mes .@npc_name$;
 		mes "Mañana puedes hacer otra vez la misión de subyugación del campo de Lighthalzen. Debes de estar cansado; entra y descansa. Yo también estoy un poco cansado.";
 		next;
-		switch( select( "Pareces cansado. ¿Quieres una bebida?", "Teletransporte a una ciudad cercana." ) ) {
+		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -1001,20 +732,7 @@ lhz_fild01,240,107,4	script	Examinador de Mapas Lipiri#yma	4_M_HUBOY,{
 			mes "¡¿Eh?! Ah, es verdad. ¿Estabas de trabajo a tiempo parcial? ¡Ah! Es la Sociedad de Monstruos de Juno. ¡Bienvenido!";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "Si es una ciudad cercana, es Lighthalzen. Dame uno " + mesitemlink( 1000374 ) + " y puedo teletransportarte.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "¿Eh? ¿Dónde está " + .@item_name$ + "?";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Hasta la próxima~";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "lighthalzen",192,314;
+			callfunc "F_JunoReturn";
 			end;
 		}
 		end;
@@ -1029,8 +747,9 @@ lhz_fild01,240,107,4	script	Examinador de Mapas Lipiri#yma	4_M_HUBOY,{
 		mes .@npc_name$;
 		mes "Esto es la Sociedad de Monstruos de Juno.";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Teletransporte a una ciudad cercana.", "¿Por qué eres tan seco?" ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Regresar a la sede en Juno.", "¿Por qué eres tan seco?" ) ) {
 		case 1:
+			callfunc "F_JunoSodaGate";
 			setquest 5918;
 			mes .@npc_name$;
 			mes "Solo tienes que cazar 80 monstruos aquí, en el campo de Lighthalzen.";
@@ -1052,20 +771,7 @@ lhz_fild01,240,107,4	script	Examinador de Mapas Lipiri#yma	4_M_HUBOY,{
 			mes "¿No es lo importante cazar monstruos en el campo de Lighthalzen y recibir recompensas?";
 			close;
 		case 3:
-			mes .@npc_name$;
-			mes "Si es una ciudad cercana, es Lighthalzen. Dame uno " + mesitemlink( 1000374 ) + " y puedo teletransportarte.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "¿Eh? ¿Dónde está " + .@item_name$ + "?";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Hasta la próxima~";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "lighthalzen",192,314;
+			callfunc "F_JunoReturn";
 			end;
 		case 4:
 			mes .@npc_name$;
@@ -1098,7 +804,7 @@ OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
 	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "(checkquest(5919,PLAYTIME) == 0 || checkquest(5919,PLAYTIME) == 1) && countitem(1000374) > 2" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 71 && checkquest(5920,HUNTING) == -1 && checkquest(5921,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 71 && checkquest(5920,HUNTING) == -1 && checkquest(5921,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(5918,HUNTING) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(5919,PLAYTIME) == 2" );
 	end;
@@ -1121,7 +827,7 @@ mal_dun01,141,126,4	script	Examinador de Mapas Mother One#yma	4_F_TAEKWON,{
 		mes .@npc_name$;
 		mes "¿Puedes hacer la misión de subyugación mañana? Estoy cansado, así que ¿puedes no hablarme?";
 		next;
-		switch( select( "Pareces cansado. ¿Quieres una bebida?", "Teletransporte a una ciudad cercana." ) ) {
+		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -1140,20 +846,7 @@ mal_dun01,141,126,4	script	Examinador de Mapas Mother One#yma	4_F_TAEKWON,{
 			mes "¡Ah! Ella... lo dice otra vez. Ay, ¿de qué estás hablando?";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "¿Malangdo? Si quieres ir, dame uno " + .@item_name$ + ". Pero ¿no es mejor ir andando desde aquí?";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Uno " + .@item_name$ + ". Pero te recomiendo ir andando.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "¡Bien! Adiós~ Hasta la próxima~";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "malangdo",141,118;
+			callfunc "F_JunoReturn";
 			end;
 		}
 	case 2:
@@ -1167,8 +860,9 @@ mal_dun01,141,126,4	script	Examinador de Mapas Mother One#yma	4_F_TAEKWON,{
 		mes .@npc_name$;
 		mes "Porque ahora estoy ocupado. Que me hable solo quien quiera hacer una misión de subyugación.";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Teletransporte a una ciudad cercana.", "¿Qué estás haciendo?" ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Regresar a la sede en Juno.", "¿Qué estás haciendo?" ) ) {
 		case 1:
+			callfunc "F_JunoSodaGate";
 			setquest 5926;
 			mes .@npc_name$;
 			mes "¿Eras un cliente? Entonces deberías ser amable.";
@@ -1188,20 +882,7 @@ mal_dun01,141,126,4	script	Examinador de Mapas Mother One#yma	4_F_TAEKWON,{
 			mes "No preguntes por qué. No lo sé, porque trabajo a tiempo parcial. ¡Cliente!";
 			close;
 		case 3:
-			mes .@npc_name$;
-			mes "¿Malangdo? Si quieres ir, dame uno " + .@item_name$ + ". Pero ¿no es mejor ir andando desde aquí?";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Uno " + .@item_name$ + ". Pero te recomiendo ir andando.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "¡Vale! Adiós~ Hasta la próxima~";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "malangdo",141,118;
+			callfunc "F_JunoReturn";
 			end;
 		case 4:
 			mes .@npc_name$;
@@ -1234,7 +915,7 @@ OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
 	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "(checkquest(5927,PLAYTIME) == 0 || checkquest(5927,PLAYTIME) == 1) && countitem(1000374) > 2" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 75 && checkquest(5926,HUNTING) == -1 && checkquest(5927,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 75 && checkquest(5926,HUNTING) == -1 && checkquest(5927,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(5926,HUNTING) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(5927,PLAYTIME) == 2" );
 	end;
@@ -1257,7 +938,7 @@ hu_fild01,133,157,6	script	Examinador de Mapas Huf#yma	4_MAL_CAPTAIN,{
 		mes .@npc_name$;
 		mes "Llevo unos días aquí solo, y espero que mañana venga alguien a relevarme.";
 		next;
-		switch( select( "Pareces cansado. ¿Quieres una bebida?", "Teletransporte a una ciudad cercana." ) ) {
+		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -1276,20 +957,7 @@ hu_fild01,133,157,6	script	Examinador de Mapas Huf#yma	4_MAL_CAPTAIN,{
 			mes "¡¿Eh?! En un abrir y cerrar de ojos llegó una visita.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "¿Vuelves a casa? Hugel es la ciudad más cercana. Necesito 1 " + mesitemlink( 1000374 ) + ".";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Las ciudades cercanas requieren 1 " + .@item_name$ + ".";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Buen viaje.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "hugel",97,154;
+			callfunc "F_JunoReturn";
 			end;
 		}
 		end;
@@ -1304,8 +972,9 @@ hu_fild01,133,157,6	script	Examinador de Mapas Huf#yma	4_MAL_CAPTAIN,{
 		mes .@npc_name$;
 		mes "La Sociedad de Monstruos de Juno está llevando a cabo una misión de subyugación.";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Teletransporte a una ciudad cercana.", "¿Vienes de Puerto Malaya?" ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Regresar a la sede en Juno.", "¿Vienes de Puerto Malaya?" ) ) {
 		case 1:
+			callfunc "F_JunoSodaGate";
 			setquest 5924;
 			mes .@npc_name$;
 			mes "Puedes cazar 80 monstruos en el campo frente a la Torre de Thanatos, en este lugar. Cuando los caces todos, infórmame.";
@@ -1321,20 +990,7 @@ hu_fild01,133,157,6	script	Examinador de Mapas Huf#yma	4_MAL_CAPTAIN,{
 			mes "Antes del trabajo a tiempo parcial, pensaba que la Sociedad de Monstruos era solo un juego, pero parece que funciona.";
 			close;
 		case 3:
-			mes .@npc_name$;
-			mes "¿Vuelves a casa? Hugel es la ciudad más cercana. Necesito 1 " + mesitemlink( 1000374 ) + ".";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Las ciudades cercanas requieren 1 " + .@item_name$ + ".";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Buen viaje.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "hugel",97,154;
+			callfunc "F_JunoReturn";
 			end;
 		case 4:
 			mes .@npc_name$;
@@ -1370,7 +1026,7 @@ OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
 	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "(checkquest(5925,PLAYTIME) == 0 || checkquest(5925,PLAYTIME) == 1) && countitem(1000374) > 2" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 75 && checkquest(5924,HUNTING) == -1 && checkquest(5925,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 75 && checkquest(5924,HUNTING) == -1 && checkquest(5925,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(5924,HUNTING) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(5925,PLAYTIME) == 2" );
 	end;
@@ -1393,7 +1049,7 @@ tur_dun01,159,46,4	script	Examinador de Mapas Tural#yma	4_M_BRZ_MAN1,{
 		mes .@npc_name$;
 		mes "Mañana puedes hacer otra vez la misión de subyugación de la Isla Tortuga. ¿Cuándo podré volver a ser chef?";
 		next;
-		switch( select( "Pareces cansado. ¿Quieres una bebida?", "Teletransporte a una ciudad cercana." ) ) {
+		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -1411,20 +1067,7 @@ tur_dun01,159,46,4	script	Examinador de Mapas Tural#yma	4_M_BRZ_MAN1,{
 			mes "Je, je.. Pensé que eras un monstruo. ¿Por qué estás ahí parado sin avisar?";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "Dame uno " + mesitemlink( 1000374 ) + " y puedo teletransportarte a Alberta.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Si me das " + .@item_name$ + ", te teletransporto a Alberta.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Yo también quiero ir. Entonces, adiós.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "alberta",117,55;
+			callfunc "F_JunoReturn";
 			end;
 		}
 	case 2:
@@ -1438,8 +1081,9 @@ tur_dun01,159,46,4	script	Examinador de Mapas Tural#yma	4_M_BRZ_MAN1,{
 		mes .@npc_name$;
 		mes "Je, je.. Pensé que eras un monstruo. ¿Viniste a recibir una misión de subyugación?";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Teletransporte a una ciudad cercana.", "¿No eres cocinero?" ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Regresar a la sede en Juno.", "¿No eres cocinero?" ) ) {
 		case 1:
+			callfunc "F_JunoSodaGate";
 			setquest 5922;
 			mes .@npc_name$;
 			mes "Salvo la Rana Tara, puedes cazar 80 monstruos en la Isla Tortuga. Si los cazas todos, ven a mí y recibe una recompensa.";
@@ -1452,20 +1096,7 @@ tur_dun01,159,46,4	script	Examinador de Mapas Tural#yma	4_M_BRZ_MAN1,{
 			mes "¡Ah! Por cierto, aunque caces Ranas Tara, no cuenta. Si no la tocas, es un monstruo manso, así que puedes evitarla.";
 			close;
 		case 3:
-			mes .@npc_name$;
-			mes "Dame uno " + mesitemlink( 1000374 ) + " y puedo teletransportarte a Alberta.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Si me das " + .@item_name$ + ", te teletransporto a Alberta.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Yo también quiero ir. Entonces, adiós.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "alberta",117,55;
+			callfunc "F_JunoReturn";
 			end;
 		case 4:
 			mes .@npc_name$;
@@ -1498,7 +1129,7 @@ OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
 	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "(checkquest(5925,PLAYTIME) == 0 || checkquest(5925,PLAYTIME) == 1) && countitem(1000374) > 2" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 75 && checkquest(5922,HUNTING) == -1 && checkquest(5923,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 75 && checkquest(5922,HUNTING) == -1 && checkquest(5923,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(5922,HUNTING) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(5923,PLAYTIME) == 2" );
 	end;
@@ -1525,7 +1156,7 @@ ein_fild03,135,46,5	script	Examinador de Mapas Tailing#tailing	1_M_YOUNGKNIGHT,{
 		mes .@npc_name$;
 		mes "Te agradecería que volvieras mañana y ayudaras a subyugar monstruos!!";
 		next;
-		if (select( "Entregar " + .@item_name$ + ".", "No entregar." ) == 2)
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
 			end;
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
@@ -1555,7 +1186,7 @@ ein_fild03,135,46,5	script	Examinador de Mapas Tailing#tailing	1_M_YOUNGKNIGHT,{
 		mes .@npc_name$;
 		mes "¡Hola!! ¡Otra vez por aquí! ¡Soy el Examinador de Mapas Tailing, de la Sociedad de Monstruos de Juno!";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "Teletransporte a una ciudad cercana.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "Regresar a la sede en Juno.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Oh, ¿quieres un encargo?";
@@ -1563,35 +1194,13 @@ ein_fild03,135,46,5	script	Examinador de Mapas Tailing#tailing	1_M_YOUNGKNIGHT,{
 			mes .@npc_name$;
 			mes "Solo tienes que matar 80 monstruos en este campo donde estoy.";
 			next;
+			callfunc "F_JunoSodaGate";
 			setquest 3471;
 			mes .@npc_name$;
 			mes "Entonces te esperaré; ojalá vuelvas a salvo.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "¡La ciudad más cercana desde aquí es Einbroch!";
-			next;
-			mes .@npc_name$;
-			mes "Si me das uno " + .@item_name$ + ", ¡te envío enseguida!";
-			next;
-			if (select( "Mover", "No mover" ) == 2) {
-				mes .@npc_name$;
-				mes "Sí, avísame si necesitas teletransporte!!";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Oye, ¿no tienes " + .@item_name$ + "~";
-				next;
-				mes .@npc_name$;
-				mes "Para teletransportarte se necesita 1 " + .@item_name$ + ".";
-				close;
-			}
-			mes .@npc_name$;
-			mes "¡Sí! ¡Entonces te moveremos!!";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "einbroch",146,49;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -1639,7 +1248,7 @@ ein_fild03,135,46,5	script	Examinador de Mapas Tailing#tailing	1_M_YOUNGKNIGHT,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 76 && checkquest(3471,HUNTING) == -1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 76 && checkquest(3471,HUNTING) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(3471,HUNTING) == 2" );
 	end;
 }
@@ -1665,7 +1274,7 @@ lhz_fild03,167,344,3	script	Examinador de Mapas Modaka#madaka	4_F_JOB_KNIGHT,{
 		mes .@npc_name$;
 		mes "Te agradecería que volvieras mañana y ayudaras a subyugar monstruos!!";
 		next;
-		if (select( "Entregar " + .@item_name$ + ".", "No entregar." ) == 2)
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
 			end;
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
@@ -1694,7 +1303,7 @@ lhz_fild03,167,344,3	script	Examinador de Mapas Modaka#madaka	4_F_JOB_KNIGHT,{
 		mes .@npc_name$;
 		mes "¡Hola!! ¡Otra vez por aquí! Soy Modaka, Examinador de Mapas enviado por la Sociedad de Monstruos de Juno!";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "Teletransporte a una ciudad cercana.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "Regresar a la sede en Juno.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Oh, ¿quieres aceptar una misión?";
@@ -1702,35 +1311,13 @@ lhz_fild03,167,344,3	script	Examinador de Mapas Modaka#madaka	4_F_JOB_KNIGHT,{
 			mes .@npc_name$;
 			mes "Solo tienes que matar 80 monstruos en este campo donde estoy~";
 			next;
+			callfunc "F_JunoSodaGate";
 			setquest 3473;
 			mes .@npc_name$;
 			mes "Entonces te esperaré aquí, ten cuidado~!";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "La ciudad más cercana desde aquí es Lighthalzen~";
-			next;
-			mes .@npc_name$;
-			mes "Si me das uno " + .@item_name$ + ", ¡te envío enseguida!";
-			next;
-			if (select( "Mover", "No mover" ) == 2) {
-				mes .@npc_name$;
-				mes "Sí, si necesitas teletransporte, ¡avísame!";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Oye, ¿no tienes " + .@item_name$ + "~";
-				next;
-				mes .@npc_name$;
-				mes "Para teletransportarte se necesita 1 " + .@item_name$ + ".";
-				close;
-			}
-			mes .@npc_name$;
-			mes "¡Sí, entonces te moveré!!";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "lighthalzen",214,319;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -1778,7 +1365,7 @@ lhz_fild03,167,344,3	script	Examinador de Mapas Modaka#madaka	4_F_JOB_KNIGHT,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 77 && checkquest(3473,HUNTING) == -1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 77 && checkquest(3473,HUNTING) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(3473,HUNTING) == 2" );
 	end;
 }
@@ -1800,7 +1387,7 @@ tur_dun02,151,256,4	script	Examinador de Mapas Tidun#yma	4_M_NINJA_BLUE,{
 		mes .@npc_name$;
 		mes "Mañana puedes hacer otra vez la misión de subyugar la mazmorra de la Isla Tortuga. Debes de estar cansado, así que vete a casa y descansa.";
 		next;
-		switch( select( "Pareces cansado. ¿Quieres una bebida?", "Teletransporte a una ciudad cercana." ) ) {
+		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -1818,20 +1405,7 @@ tur_dun02,151,256,4	script	Examinador de Mapas Tidun#yma	4_M_NINJA_BLUE,{
 			mes "¡Mmm! Creo que ha llegado una visita.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "Si me das uno " + mesitemlink( 1000374 ) + ", puedo teletransportarte a la ciudad cercana, Alberta.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "El teletransporte a una ciudad cercana cuesta 1 " + .@item_name$ + ", yo te enviaría sin más, pero es la tarifa oficial..";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Buen viaje.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "alberta",117,55;
+			callfunc "F_JunoReturn";
 			end;
 		}
 		end;
@@ -1846,8 +1420,9 @@ tur_dun02,151,256,4	script	Examinador de Mapas Tidun#yma	4_M_NINJA_BLUE,{
 		mes .@npc_name$;
 		mes "La Sociedad de Monstruos de Juno preparó una misión para subyugar la mazmorra de la Isla Tortuga. ¿Qué te parece?";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Teletransporte a una ciudad cercana.", "Tercero" ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Regresar a la sede en Juno.", "Tercero" ) ) {
 		case 1:
+			callfunc "F_JunoSodaGate";
 			setquest 5928;
 			mes .@npc_name$;
 			mes "Tras cazar 80 monstruos en la mazmorra de la Isla Tortuga, ven e infórmame. Te deseo buena suerte.";
@@ -1863,20 +1438,7 @@ tur_dun02,151,256,4	script	Examinador de Mapas Tidun#yma	4_M_NINJA_BLUE,{
 			mes "Quiero volver a casa pronto..";
 			close;
 		case 3:
-			mes .@npc_name$;
-			mes "Si me das uno " + mesitemlink( 1000374 ) + ", puedo teletransportarte a la ciudad cercana, Alberta.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "El teletransporte a una ciudad cercana cuesta 1 " + .@item_name$ + ", yo te enviaría sin más, pero es la tarifa oficial..";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Buen viaje.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "alberta",117,55;
+			callfunc "F_JunoReturn";
 			end;
 		case 4:
 			mes .@npc_name$;
@@ -1906,7 +1468,7 @@ OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
 	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "(checkquest(5929,PLAYTIME) == 0 || checkquest(5929,PLAYTIME) == 1) && countitem(1000374) > 2" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 80 && checkquest(5928,HUNTING) == -1 && checkquest(5929,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 80 && checkquest(5928,HUNTING) == -1 && checkquest(5929,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(5929,PLAYTIME) == 2" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(5928,HUNTING) == 2" );
 	end;
@@ -1929,7 +1491,7 @@ tur_dun03,125,186,6	script	Examinador de Mapas Tsensor#yma	4_M_SIT_NOVICE,{
 		mes .@npc_name$;
 		mes "¿No tienes nada que hacer? Vas a venir mañana, ¿por qué me hablas otra vez?";
 		next;
-		switch( select( "Pareces cansado. ¿Quieres una bebida?", "Teletransporte a una ciudad cercana." ) ) {
+		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -1947,20 +1509,7 @@ tur_dun03,125,186,6	script	Examinador de Mapas Tsensor#yma	4_M_SIT_NOVICE,{
 			mes "¡¿Eh?! Amigos, ¿nos hemos visto? ¿No? Es como si nos viéramos por primera vez...";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "Expreso de Alberta: 1 " + mesitemlink( 1000374 ) + ", salida inmediata.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Lo siento. Si no me das uno " + .@item_name$ + ", no te envío. Buen trabajo.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "El Expreso de Alberta sale. Buen trabajo~";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "alberta",117,55;
+			callfunc "F_JunoReturn";
 			end;
 		}
 		end;
@@ -1975,8 +1524,9 @@ tur_dun03,125,186,6	script	Examinador de Mapas Tsensor#yma	4_M_SIT_NOVICE,{
 		mes .@npc_name$;
 		mes "¡Vamos! ¿Tienes intención de subyugar?";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Teletransporte a una ciudad cercana.", "¿Nobis?" ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "¿Misión de subyugación?", "Regresar a la sede en Juno.", "¿Nobis?" ) ) {
 		case 1:
+			callfunc "F_JunoSodaGate";
 			setquest 5930;
 			mes .@npc_name$;
 			mes "¡Sí! ¡Sí! Te digo que vayas y caces 80 monstruos aquí, en Yanggeochon, y cuando los caces todos, vienes a informarme.";
@@ -1992,20 +1542,7 @@ tur_dun03,125,186,6	script	Examinador de Mapas Tsensor#yma	4_M_SIT_NOVICE,{
 			mes "Qué bien se está matando a todos los monstruos del barrio para que esto no pase, ¿verdad?";
 			close;
 		case 3:
-			mes .@npc_name$;
-			mes "Expreso de Alberta: 1 " + mesitemlink( 1000374 ) + ", salida inmediata.";
-			next;
-			select( "Dame 1 " + .@item_name$ + "." );
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Lo siento. Si no me das uno " + .@item_name$ + ", no te envío. Buen trabajo.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "El Expreso de Alberta sale. Buen trabajo~";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "alberta",117,55;
+			callfunc "F_JunoReturn";
 			end;
 		case 4:
 			mes .@npc_name$;
@@ -2035,7 +1572,7 @@ OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
 	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "(checkquest(5931,PLAYTIME) == 0 || checkquest(5931,PLAYTIME) == 1) && countitem(1000374) > 2" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 80 && checkquest(5930,HUNTING) == -1 && checkquest(5931,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 80 && checkquest(5930,HUNTING) == -1 && checkquest(5931,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(5931,PLAYTIME) == 2" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(5930,HUNTING) == 2" );
 	end;
@@ -2062,7 +1599,7 @@ ra_fild12,50,219,1	script	Examinador de Mapas Chakari#chakari	4_F_JOB_ASSASSIN,{
 		mes .@npc_name$;
 		mes "Si quieres seguir con la subyugación, vuelve mañana!!";
 		next;
-		if (select( "Entregar " + .@item_name$ + ".", "No entregar." ) == 2)
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
 			end;
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
@@ -2092,7 +1629,7 @@ ra_fild12,50,219,1	script	Examinador de Mapas Chakari#chakari	4_F_JOB_ASSASSIN,{
 		mes .@npc_name$;
 		mes "¡Hola! Soy Chakarina, Examinador de Mapas enviado por la Sociedad de Monstruos de Juno~!";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "Teletransporte a una ciudad cercana.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "Regresar a la sede en Juno.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "¡¿Aceptas encargos?!";
@@ -2100,35 +1637,13 @@ ra_fild12,50,219,1	script	Examinador de Mapas Chakari#chakari	4_F_JOB_ASSASSIN,{
 			mes .@npc_name$;
 			mes "¡Solo tienes que matar 80 monstruos en este campo donde estoy!";
 			next;
+			callfunc "F_JunoSodaGate";
 			setquest 3475;
 			mes .@npc_name$;
 			mes "¡Confío en que lo termines pronto!!";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "¡Rachel es lo más cercano desde aquí!!";
-			next;
-			mes .@npc_name$;
-			mes "Si me das uno " + .@item_name$ + ", ¡te lo envío enseguida!";
-			next;
-			if (select( "Mover", "No mover" ) == 2) {
-				mes .@npc_name$;
-				mes "Sí, si necesitas teletransporte, ¡avísame!!";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "¿Eh? ¿No tienes " + .@item_name$ + "!!";
-				next;
-				mes .@npc_name$;
-				mes "Necesitas 1 " + .@item_name$ + " para teletransportarte!";
-				close;
-			}
-			mes .@npc_name$;
-			mes "¡Sí! Entonces prepárate~!!";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "rachel",130,30;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -2174,7 +1689,7 @@ OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
 	// note: ! displayed when playtime ongoing
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 80 && checkquest(3475,HUNTING) == -1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 80 && checkquest(3475,HUNTING) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(3475,HUNTING) == 2" );
 	end;
 }
@@ -2200,7 +1715,7 @@ ice_dun01,161,13,3	script	Examinador de Mapas Dove#dove123	8_F_GIRL,{
 		mes .@npc_name$;
 		mes "Te agradecería que volvieras mañana y ayudaras a subyugar monstruos!!";
 		next;
-		if (select( "Entregar " + .@item_name$ + ".", "No entregar." ) == 2)
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
 			end;
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
@@ -2230,7 +1745,7 @@ ice_dun01,161,13,3	script	Examinador de Mapas Dove#dove123	8_F_GIRL,{
 		mes .@npc_name$;
 		mes "¡Hola!! ¡Otra vez por aquí! Soy Dove, Examinador de Mapas enviado por la Sociedad de Monstruos de Juno!";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "Teletransporte a una ciudad cercana.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "Regresar a la sede en Juno.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Oh, ¿quieres un encargo?";
@@ -2238,35 +1753,13 @@ ice_dun01,161,13,3	script	Examinador de Mapas Dove#dove123	8_F_GIRL,{
 			mes .@npc_name$;
 			mes "Solo tienes que matar 80 monstruos en este campo donde estoy.";
 			next;
+			callfunc "F_JunoSodaGate";
 			setquest 3483;
 			mes .@npc_name$;
 			mes "Entonces te esperaré; ojalá vuelvas a salvo.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "¡La ciudad más cercana desde aquí es Einbroch!";
-			next;
-			mes .@npc_name$;
-			mes "Si me das uno " + .@item_name$ + ", ¡te envío enseguida!";
-			next;
-			if (select( "Mover", "No mover" ) == 2) {
-				mes .@npc_name$;
-				mes "Sí, avísame si necesitas teletransporte!!";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Oye, ¿no tienes " + .@item_name$ + "~";
-				next;
-				mes .@npc_name$;
-				mes "Para teletransportarte se necesita 1 " + .@item_name$ + ".";
-				close;
-			}
-			mes .@npc_name$;
-			mes "¡Sí! ¡Entonces te moveremos!!";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "rachel",130,30;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -2314,7 +1807,7 @@ ice_dun01,161,13,3	script	Examinador de Mapas Dove#dove123	8_F_GIRL,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 85 && checkquest(3483,HUNTING) == -1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 85 && checkquest(3483,HUNTING) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(3483,HUNTING) == 2" );
 	end;
 }
@@ -2340,7 +1833,7 @@ ra_fild08,163,47,5	script	Examinador de Mapas Lucia#rsia	4_F_04,{
 		mes .@npc_name$;
 		mes "Vuelve mañana.";
 		next;
-		if (select( "Entregar " + .@item_name$ + ".", "No entregar." ) == 2)
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
 			end;
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
@@ -2373,7 +1866,7 @@ ra_fild08,163,47,5	script	Examinador de Mapas Lucia#rsia	4_F_04,{
 		mes .@npc_name$;
 		mes "Hasta pronto, soy Lucia, de la Sociedad de Monstruos de Juno.";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "Teletransporte a una ciudad cercana.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "Regresar a la sede en Juno.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Necesitaba desesperadamente una mano.";
@@ -2381,35 +1874,13 @@ ra_fild08,163,47,5	script	Examinador de Mapas Lucia#rsia	4_F_04,{
 			mes .@npc_name$;
 			mes "Mata 80 monstruos que habitan este campo.";
 			next;
+			callfunc "F_JunoSodaGate";
 			setquest 3479;
 			mes .@npc_name$;
 			mes "Espero que vuelvas ileso.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "Rachel es lo más cercano.";
-			next;
-			mes .@npc_name$;
-			mes "Si me das uno " + .@item_name$ + ", te ayudo.";
-			next;
-			if (select( "Mover", "No mover" ) == 2) {
-				mes .@npc_name$;
-				mes "Avísame cuando lo necesites.";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Parece que no tienes " + .@item_name$ + ".";
-				next;
-				mes .@npc_name$;
-				mes "Necesitas 1 " + .@item_name$ + " para teletransportarte.";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Entonces, prepárate.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "rachel",130,30;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -2457,7 +1928,7 @@ ra_fild08,163,47,5	script	Examinador de Mapas Lucia#rsia	4_F_04,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 85 && checkquest(3479,HUNTING) == -1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 85 && checkquest(3479,HUNTING) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(3479,HUNTING) == 2" );
 	end;
 }
@@ -2486,7 +1957,7 @@ ra_fild04,274,69,5	script	Examinador de Mapas Sukumari#85	4_M_MOC_SOLDIER,{
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Te recomiendo " + .@item_name$ + "", "Hasta mañana" ) == 2) {
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
 			close;
@@ -2521,9 +1992,9 @@ ra_fild04,274,69,5	script	Examinador de Mapas Sukumari#85	4_M_MOC_SOLDIER,{
 			mes "Hola. ¡Hoy has venido!";
 		}
 		mes "Estoy pidiendo a los aventureros que pasan por aquí una investigación de subyugación de monstruos, ¿qué te parece?";
-		mes "O, si estás cerca, también ofrecemos servicio de teletransporte.";
+		mes "O, si estás cerca, te puedo enviar gratis de vuelta a la sede en Juno.";
 		next;
-		switch( select( "Misión de subyugación", "Ir a una ciudad cercana", "Parar" ) ) {
+		switch( select( "Misión de subyugación", "Regresar a la sede en Juno", "Parar" ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Si matas 80 monstruos en esta pradera de Audumla, este campo que alcanzo a ver, nuestra sociedad reconocerá tus logros y te dará puntos de experiencia.";
@@ -2533,31 +2004,14 @@ ra_fild04,274,69,5	script	Examinador de Mapas Sukumari#85	4_M_MOC_SOLDIER,{
 				mes "Es beneficioso para los dos, ¿por qué rechazas...?";
 				close;
 			}
+			callfunc "F_JunoSodaGate";
 			setquest 8668;
 			mes .@npc_name$;
 			mes "Me gusta, me gusta.";
 			mes "Voy a comprobar si aquí hay suficiente control de la población.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "El lugar más cercano es ^0033FFRachel^000000,";
-			mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-			mes "Ja~ Está de moda estos días, pero no puedo ir a comprarlo.";
-			next;
-			if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-				mes .@npc_name$;
-				mes "Ah... Entonces, ¿qué puedo hacer?";
-				mes "¿Cuándo lo intentaré otra vez...?";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "¿Acaso no tienes " + .@item_name$ + "?";
-				mes "Sigo aquí de pie... Lo siento.";
-				close;
-			}
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "rachel",113,136;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -2569,27 +2023,9 @@ ra_fild04,274,69,5	script	Examinador de Mapas Sukumari#85	4_M_MOC_SOLDIER,{
 	case 1:
 		mes .@npc_name$;
 		mes "Mata 80 monstruos por aquí.";
-		mes "...¿Sí? ¿Servicio de movilidad?";
+		mes "...¿Sí? ¿Quieres volver a la sede en Juno?";
 		next;
-		mes .@npc_name$;
-		mes "El lugar más cercano es ^0033FFRachel^000000,";
-		mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-		mes "Ja~ Está de moda estos días, pero no puedo ir a comprarlo.";
-		next;
-		if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-			mes .@npc_name$;
-			mes "Ah... Entonces, ¿qué puedo hacer?";
-			mes "¿Cuándo lo intentaré otra vez...?";
-			close;
-		}
-		if (countitem(1000374) < 1) {
-			mes .@npc_name$;
-			mes "¿Acaso no tienes " + .@item_name$ + "?";
-			mes "Sigo aquí de pie... Lo siento.";
-			close;
-		}
-		delitem 1000374,1;	// Brilliant_Soda
-		warp "rachel",113,136;
+		callfunc "F_JunoReturn";
 		end;
 	case 2:
 		mes .@npc_name$;
@@ -2607,7 +2043,7 @@ ra_fild04,274,69,5	script	Examinador de Mapas Sukumari#85	4_M_MOC_SOLDIER,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 86 && checkquest(8668,HUNTING) == -1 && checkquest(8667,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 86 && checkquest(8668,HUNTING) == -1 && checkquest(8667,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8667,PLAYTIME) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8668,HUNTING) == 2" );
 
@@ -2636,7 +2072,7 @@ ve_fild07,158,354,3	script	Examinador de Mapas Shevko#chevco	2_M_DYEINGER,{
 		mes .@npc_name$;
 		mes "Lo retomaré mañana, así que nos vemos entonces.";
 		next;
-		if (select( "Entregar " + .@item_name$ + ".", "No entregar." ) == 2)
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
 			end;
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
@@ -2669,7 +2105,7 @@ ve_fild07,158,354,3	script	Examinador de Mapas Shevko#chevco	2_M_DYEINGER,{
 		mes .@npc_name$;
 		mes "Encantado, soy Shevko, Examinador de Mapas de la Sociedad de Monstruos de Juno.";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "Teletransporte a una ciudad cercana.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "Regresar a la sede en Juno.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "¿Quieres recibir una misión de subyugación?";
@@ -2677,35 +2113,13 @@ ve_fild07,158,354,3	script	Examinador de Mapas Shevko#chevco	2_M_DYEINGER,{
 			mes .@npc_name$;
 			mes "Solo tienes que matar 80 monstruos en este campo donde estamos ahora.";
 			next;
+			callfunc "F_JunoSodaGate";
 			setquest 3477;
 			mes .@npc_name$;
 			mes "Entonces te deseo buena suerte.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "La ciudad más cercana es Veins.";
-			next;
-			mes .@npc_name$;
-			mes "Si me das 1 " + .@item_name$ + ", te muevo enseguida.";
-			next;
-			if (select( "Mover", "No mover" ) == 2) {
-				mes .@npc_name$;
-				mes "Si necesitas algo, avísame.";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "No tienes " + .@item_name$ + ".";
-				next;
-				mes .@npc_name$;
-				mes "Para teletransportarte se necesita 1 " + .@item_name$ + ".";
-				close;
-			}
-			mes .@npc_name$;
-			mes "Muy bien, vamos.";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "veins",146,32;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -2753,7 +2167,7 @@ ve_fild07,158,354,3	script	Examinador de Mapas Shevko#chevco	2_M_DYEINGER,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 86 && checkquest(3477,HUNTING) == -1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 86 && checkquest(3477,HUNTING) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(3477,HUNTING) == 2" );
 	end;
 }
@@ -2782,7 +2196,7 @@ ra_fild03,368,183,5	script	Examinador de Mapas Lauren#85	4_M_MOC_SOLDIER,{
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Te recomiendo " + .@item_name$ + "", "Hasta mañana" ) == 2) {
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
 			close;
@@ -2815,9 +2229,9 @@ ra_fild03,368,183,5	script	Examinador de Mapas Lauren#85	4_M_MOC_SOLDIER,{
 			mes "Hola. ¡Hoy has venido!";
 			mes "Estoy pidiendo a los aventureros que pasan por aquí una investigación de subyugación de monstruos, ¿qué te parece?";
 		}
-		mes "O, si estás cerca, también ofrecemos servicio de teletransporte.";
+		mes "O, si estás cerca, te puedo enviar gratis de vuelta a la sede en Juno.";
 		next;
-		switch( select( "Misión de subyugación", "Ir a una ciudad cercana", "Parar" ) ) {
+		switch( select( "Misión de subyugación", "Regresar a la sede en Juno", "Parar" ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Llanura de Ida: si matas 80 monstruos en este campo que alcanzo a ver, nuestra sociedad reconocerá tus logros y te dará puntos de experiencia.";
@@ -2827,29 +2241,14 @@ ra_fild03,368,183,5	script	Examinador de Mapas Lauren#85	4_M_MOC_SOLDIER,{
 				mes "Si no se puede...";
 				close;
 			}
+			callfunc "F_JunoSodaGate";
 			setquest 8665;
 			mes .@npc_name$;
 			mes "Me gusta, me gusta.";
 			mes "Voy a comprobar si aquí hay suficiente control de la población.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "El lugar más cercano es ^0033FFRachel^000000,";
-			mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-			mes "Estar aquí es lo más triste.";
-			next;
-			if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-				mes .@npc_name$;
-				mes "Ah... Entonces, ¿qué puedo hacer?";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "¿Acaso no tienes " + .@item_name$ + "?";
-				close;
-			}
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "rachel",113,136;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -2861,26 +2260,9 @@ ra_fild03,368,183,5	script	Examinador de Mapas Lauren#85	4_M_MOC_SOLDIER,{
 	case 1:
 		mes .@npc_name$;
 		mes "Mata 80 monstruos por aquí.";
-		mes "...¿Sí? ¿Servicio de movilidad?";
+		mes "...¿Sí? ¿Quieres volver a la sede en Juno?";
 		next;
-		mes .@npc_name$;
-		mes "El lugar más cercano es ^0033FFRachel^000000,";
-		mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-		mes "Ja~ Está de moda estos días, pero no puedo ir a comprarlo.";
-		next;
-		if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-			mes .@npc_name$;
-			mes "Ah... Entonces, ¿qué puedo hacer?";
-			mes "¿Cuándo lo intentaré otra vez...?";
-			close;
-		}
-		if (countitem(1000374) < 1) {
-			mes .@npc_name$;
-			mes "¿Acaso no tienes " + .@item_name$ + "?";
-			close;
-		}
-		delitem 1000374,1;	// Brilliant_Soda
-		warp "rachel",113,136;
+		callfunc "F_JunoReturn";
 		end;
 	case 2:
 		mes .@npc_name$;
@@ -2898,7 +2280,7 @@ ra_fild03,368,183,5	script	Examinador de Mapas Lauren#85	4_M_MOC_SOLDIER,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 86 && checkquest(8665,HUNTING) == -1 && checkquest(8664,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 86 && checkquest(8665,HUNTING) == -1 && checkquest(8664,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8664,PLAYTIME) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8665,HUNTING) == 2" );
 
@@ -2930,7 +2312,7 @@ ra_fild05,48,356,5	script	Examinador de Mapas Valenzela#85	4_M_MOC_SOLDIER,{
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Te recomiendo " + .@item_name$ + "", "Hasta mañana" ) == 2) {
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
 			close;
@@ -2963,9 +2345,9 @@ ra_fild05,48,356,5	script	Examinador de Mapas Valenzela#85	4_M_MOC_SOLDIER,{
 			mes "Hola. ¡Hoy has venido!";
 		}
 		mes "Estoy pidiendo a los aventureros que pasan por aquí una investigación de subyugación de monstruos, ¿qué te parece?";
-		mes "O, si estás cerca, también ofrecemos servicio de teletransporte.";
+		mes "O, si estás cerca, te puedo enviar gratis de vuelta a la sede en Juno.";
 		next;
-		switch( select( "Misión de subyugación", "Ir a una ciudad cercana", "Parar" ) ) {
+		switch( select( "Misión de subyugación", "Regresar a la sede en Juno", "Parar" ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Si matas 80 monstruos en esta pradera de Audumla, este campo que alcanzo a ver, nuestra sociedad reconocerá tus logros y te dará puntos de experiencia.";
@@ -2975,31 +2357,14 @@ ra_fild05,48,356,5	script	Examinador de Mapas Valenzela#85	4_M_MOC_SOLDIER,{
 				mes "Es beneficioso para los dos, ¿por qué rechazas...?";
 				close;
 			}
+			callfunc "F_JunoSodaGate";
 			setquest 8671;
 			mes .@npc_name$;
 			mes "Me gusta, me gusta.";
 			mes "Voy a comprobar si aquí hay suficiente control de la población.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "El lugar más cercano es ^0033FFRachel^000000,";
-			mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-			mes "Ja~ Está de moda estos días, pero no puedo ir a comprarlo.";
-			next;
-			if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-				mes .@npc_name$;
-				mes "Ah... Entonces, ¿qué puedo hacer?";
-				mes "¿Cuándo lo intentaré otra vez...?";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "¿Acaso no tienes " + .@item_name$ + "?";
-				mes "Sigo aquí de pie... Lo siento.";
-				close;
-			}
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "rachel",113,136;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -3011,27 +2376,9 @@ ra_fild05,48,356,5	script	Examinador de Mapas Valenzela#85	4_M_MOC_SOLDIER,{
 	case 1:
 		mes .@npc_name$;
 		mes "Mata 80 monstruos por aquí.";
-		mes "...¿Sí? ¿Servicio de movilidad?";
+		mes "...¿Sí? ¿Quieres volver a la sede en Juno?";
 		next;
-		mes .@npc_name$;
-		mes "El lugar más cercano es ^0033FFRachel^000000,";
-		mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-		mes "Ja~ Está de moda estos días, pero no puedo ir a comprarlo.";
-		next;
-		if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-			mes .@npc_name$;
-			mes "Ah... Entonces, ¿qué puedo hacer?";
-			mes "¿Cuándo lo intentaré otra vez...?";
-			close;
-		}
-		if (countitem(1000374) < 1) {
-			mes .@npc_name$;
-			mes "¿Acaso no tienes " + .@item_name$ + "?";
-			mes "Sigo aquí de pie... Lo siento.";
-			close;
-		}
-		delitem 1000374,1;	// Brilliant_Soda
-		warp "rachel",113,136;
+		callfunc "F_JunoReturn";
 		end;
 	case 2:
 		mes .@npc_name$;
@@ -3049,7 +2396,7 @@ ra_fild05,48,356,5	script	Examinador de Mapas Valenzela#85	4_M_MOC_SOLDIER,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 87 && checkquest(8671,HUNTING) == -1 && checkquest(8670,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 87 && checkquest(8671,HUNTING) == -1 && checkquest(8670,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8670,PLAYTIME) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8671,HUNTING) == 2" );
 
@@ -3081,7 +2428,7 @@ ra_fild01,224,319,5	script	Examinador de Mapas Ciara#85	4_M_MOC_SOLDIER,{
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Te recomiendo " + .@item_name$ + "", "Hasta mañana" ) == 2) {
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
 			close;
@@ -3115,9 +2462,9 @@ ra_fild01,224,319,5	script	Examinador de Mapas Ciara#85	4_M_MOC_SOLDIER,{
 			mes "Hola. ¡Hoy has venido!";
 			mes "Estoy pidiendo a los aventureros que pasan por aquí una investigación de subyugación de monstruos, ¿qué te parece?";
 		}
-		mes "O, si estás cerca, también ofrecemos servicio de teletransporte.";
+		mes "O, si estás cerca, te puedo enviar gratis de vuelta a la sede en Juno.";
 		next;
-		switch( select( "Misión de subyugación", "Ir a una ciudad cercana", "Parar" ) ) {
+		switch( select( "Misión de subyugación", "Regresar a la sede en Juno", "Parar" ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Si matas 80 monstruos en esta pradera de Audumla, este campo que alcanzo a ver, nuestra sociedad reconocerá tus logros y te dará puntos de experiencia.";
@@ -3127,31 +2474,14 @@ ra_fild01,224,319,5	script	Examinador de Mapas Ciara#85	4_M_MOC_SOLDIER,{
 				mes "Es beneficioso para los dos, ¿por qué rechazas...?";
 				close;
 			}
+			callfunc "F_JunoSodaGate";
 			setquest 8662;
 			mes .@npc_name$;
 			mes "Me gusta, me gusta.";
 			mes "Voy a comprobar si aquí hay suficiente control de la población.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "El lugar más cercano es ^0033FFRachel^000000,";
-			mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-			mes "Ja~ Está de moda estos días, pero no puedo ir a comprarlo.";
-			next;
-			if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-				mes .@npc_name$;
-				mes "Oh... Entonces, ¿qué puedo hacer?";
-				mes "¿Cuándo lo intentaré otra vez...?";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "¿Acaso no tienes " + .@item_name$ + "?";
-				mes "Sigo aquí de pie... Lo siento.";
-				close;
-			}
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "rachel",113,136;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -3163,27 +2493,9 @@ ra_fild01,224,319,5	script	Examinador de Mapas Ciara#85	4_M_MOC_SOLDIER,{
 	case 1:
 		mes .@npc_name$;
 		mes "Mata 80 monstruos por aquí.";
-		mes "...¿Sí? ¿Servicio de movilidad?";
+		mes "...¿Sí? ¿Quieres volver a la sede en Juno?";
 		next;
-		mes .@npc_name$;
-		mes "El lugar más cercano es ^0033FFRachel^000000,";
-		mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-		mes "Ja~ Está de moda estos días, pero no puedo ir a comprarlo.";
-		next;
-		if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-			mes .@npc_name$;
-			mes "Ah... Entonces, ¿qué puedo hacer?";
-			mes "¿Cuándo lo intentaré otra vez...?";
-			close;
-		}
-		if (countitem(1000374) < 1) {
-			mes .@npc_name$;
-			mes "¿Acaso no tienes " + .@item_name$ + "?";
-			mes "Sigo aquí de pie... Lo siento.";
-			close;
-		}
-		delitem 1000374,1;	// Brilliant_Soda
-		warp "rachel",113,136;
+		callfunc "F_JunoReturn";
 		end;
 	case 2:
 		mes .@npc_name$;
@@ -3201,7 +2513,7 @@ ra_fild01,224,319,5	script	Examinador de Mapas Ciara#85	4_M_MOC_SOLDIER,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 88 && checkquest(8662,HUNTING) == -1 && checkquest(8661,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 88 && checkquest(8662,HUNTING) == -1 && checkquest(8661,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8661,PLAYTIME) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8662,HUNTING) == 2" );
 
@@ -3230,7 +2542,7 @@ ve_fild01,354,280,3	script	Examinador de Mapas Yirun Seo#suiroon	4_F_SISTER,{
 		mes .@npc_name$;
 		mes "Te agradecería que volvieras mañana y ayudaras a subyugar monstruos!!";
 		next;
-		if (select( "Entregar " + .@item_name$ + ".", "No entregar." ) == 2)
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
 			end;
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
@@ -3260,7 +2572,7 @@ ve_fild01,354,280,3	script	Examinador de Mapas Yirun Seo#suiroon	4_F_SISTER,{
 		mes .@npc_name$;
 		mes "¡Hola!! Me llamo Irun Seo, Examinador de Mapas enviado por la Sociedad de Monstruos de Juno!";
 		next;
-		switch( select( "Aceptar una misión de subyugación.", "Teletransporte a una ciudad cercana.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
+		switch( select( "Aceptar una misión de subyugación.", "Regresar a la sede en Juno.", "Preguntar por la misión de subyugación.", "En otro momento." ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Oh, ¿quieres un encargo?";
@@ -3268,35 +2580,13 @@ ve_fild01,354,280,3	script	Examinador de Mapas Yirun Seo#suiroon	4_F_SISTER,{
 			mes .@npc_name$;
 			mes "Solo tienes que matar 80 monstruos en este campo donde estoy.";
 			next;
+			callfunc "F_JunoSodaGate";
 			setquest 3481;
 			mes .@npc_name$;
 			mes "Entonces te esperaré; ojalá vuelvas a salvo.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "¡La ciudad más cercana desde aquí es Einbroch!";
-			next;
-			mes .@npc_name$;
-			mes "Si me das uno " + .@item_name$ + ", ¡te envío enseguida!";
-			next;
-			if (select( "Mover", "No mover" ) == 2) {
-				mes .@npc_name$;
-				mes "Sí, avísame si necesitas teletransporte!!";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "Oye, ¿no tienes " + .@item_name$ + "~";
-				next;
-				mes .@npc_name$;
-				mes "Para teletransportarte se necesita 1 " + .@item_name$ + ".";
-				close;
-			}
-			mes .@npc_name$;
-			mes "¡Sí! ¡Entonces te moveremos!!";
-			close2;
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "veins",146,32;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -3344,7 +2634,7 @@ ve_fild01,354,280,3	script	Examinador de Mapas Yirun Seo#suiroon	4_F_SISTER,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 90 && checkquest(3481,HUNTING) == -1 && checkquest(3482,PLAYTIME) == -1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 90 && checkquest(3481,HUNTING) == -1 && checkquest(3482,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(3482,PLAYTIME) == 2" );
 	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(3481,HUNTING) == 2" );
 
@@ -3377,7 +2667,7 @@ ve_fild04,52,242,5	script	Examinador de Mapas Rana#85	4_M_MOC_SOLDIER,{
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Te recomiendo " + .@item_name$ + "", "Hasta mañana" ) == 2) {
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
 			close;
@@ -3410,7 +2700,7 @@ ve_fild04,52,242,5	script	Examinador de Mapas Rana#85	4_M_MOC_SOLDIER,{
 		case 1:
 			mes .@npc_name$;
 			mes "Mata 80 monstruos por aquí.";
-			mes "...¿Sí? ¿Servicio de movilidad?";
+			mes "...¿Sí? ¿Quieres volver a la sede en Juno?";
 			next;
 			callsub( S_Warp );
 		case 2:
@@ -3429,7 +2719,7 @@ ve_fild04,52,242,5	script	Examinador de Mapas Rana#85	4_M_MOC_SOLDIER,{
 	case 1:
 		mes .@npc_name$;
 		mes "Mata 80 monstruos por aquí.";
-		mes "...¿Sí? ¿Servicio de movilidad?";
+		mes "...¿Sí? ¿Quieres volver a la sede en Juno?";
 		next;
 		callsub( S_Warp );
 	case 2:
@@ -3460,9 +2750,9 @@ S_Quest:
 	case 2:	// quest 8677 but no text
 		break;
 	}
-	mes "O, si estás cerca, también ofrecemos servicio de teletransporte.";
+	mes "O, si estás cerca, te puedo enviar gratis de vuelta a la sede en Juno.";
 	next;
-	switch( select( "Escuchar la situación", "Ir a una ciudad cercana", "Parar" ) ) {
+	switch( select( "Escuchar la situación", "Regresar a la sede en Juno", "Parar" ) ) {
 	case 1:
 		if (.@quest_id == 8675) {
 			mes .@npc_name$;
@@ -3486,6 +2776,7 @@ S_Quest:
 			mes "Es beneficioso para los dos, ¿por qué rechazas...?";
 			close;
 		}
+		callfunc "F_JunoSodaGate";
 		setquest .@quest_id;
 		mes .@npc_name$;
 		mes "Bien. Esperaré aquí.";
@@ -3500,32 +2791,14 @@ S_Quest:
 	end;
 
 S_Warp:
-	.@npc_name$ = "[" + strnpcinfo(1) + "]";
-	.@item_name$ = getitemname(1000374);
-
-	mes .@npc_name$;
-	mes "El lugar más cercano es ^0033FFVeins^000000,";
-	mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-	next;
-	if (select( "Dame 1 " + .@item_name$ + " hacia Veins", "No" ) == 2) {
-		mes .@npc_name$;
-		mes "Ah... Entonces, ¿qué puedo hacer?";
-		close;
-	}
-	if (countitem(1000374) < 1) {
-		mes .@npc_name$;
-		mes "¿Acaso no tienes " + .@item_name$ + "?";
-		close;
-	}
-	delitem 1000374,1;	// Brilliant_Soda
-	warp "veins",208,124;
+	callfunc "F_JunoReturn";
 	end;
 
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 90 && checkquest(8675,HUNTING) == -1" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8675) == 2 && checkquest(8677,HUNTING) == -1 && checkquest(8676,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 90 && checkquest(8675,HUNTING) == -1 && countitem(1000374) > 0" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8675) == 2 && checkquest(8677,HUNTING) == -1 && checkquest(8676,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8676,PLAYTIME) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8675,HUNTING) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8677,HUNTING) == 2" );
@@ -3558,7 +2831,7 @@ ra_fild06,292,39,5	script	Examinador de Mapas Kantu#85	4_M_MOC_SOLDIER,{
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Te recomiendo " + .@item_name$ + "", "Hasta mañana" ) == 2) {
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
 			close;
@@ -3598,7 +2871,7 @@ ra_fild06,292,39,5	script	Examinador de Mapas Kantu#85	4_M_MOC_SOLDIER,{
 		}
 		mes "O, si estás cerca, te ayudaremos con un servicio de teletransporte.";
 		next;
-		switch( select( "Escuchar la situación", "Ir a una ciudad cercana", "Parar" ) ) {
+		switch( select( "Escuchar la situación", "Regresar a la sede en Juno", "Parar" ) ) {
 		case 1:
 			if (.@quest_id == 8672) {
 				mes .@npc_name$;
@@ -3619,30 +2892,14 @@ ra_fild06,292,39,5	script	Examinador de Mapas Kantu#85	4_M_MOC_SOLDIER,{
 				mes "Ah... ¿puedes ayudarnos?";
 				close;
 			}
+			callfunc "F_JunoSodaGate";
 			setquest .@quest_id;
 			mes .@npc_name$;
 			mes "¡Sí, ya te he registrado!";
 			mes "Voy a comprobar si aquí se está conteniendo la población.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "El lugar más cercano es ^0033FFRachel^000000,";
-			mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-			mes "Ja~ Está de moda estos días, pero no puedo ir a comprarlo.";
-			next;
-			if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-				mes .@npc_name$;
-				mes "No hay remedio.";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "¿Acaso no tienes " + .@item_name$ + "?";
-				mes "Sigo aquí de pie... Lo siento.";
-				close;
-			}
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "rachel",113,136;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -3654,25 +2911,9 @@ ra_fild06,292,39,5	script	Examinador de Mapas Kantu#85	4_M_MOC_SOLDIER,{
 	case 1:
 		mes .@npc_name$;
 		mes "Mata 80 monstruos por aquí.";
-		mes "...¿Sí? ¿Servicio de movilidad?";
+		mes "...¿Sí? ¿Quieres volver a la sede en Juno?";
 		next;
-		mes .@npc_name$;
-		mes "El lugar más cercano es ^0033FFRachel^000000,";
-		mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-		next;
-		if (select( "Dame 1 " + .@item_name$ + ", a Rachel", "No" ) == 2) {
-			mes .@npc_name$;
-			mes "No hay remedio.";
-			close;
-		}
-		if (countitem(1000374) < 1) {
-			mes .@npc_name$;
-			mes "¿Acaso no tienes " + .@item_name$ + "?";
-			mes "Sigo aquí de pie... Lo siento.";
-			close;
-		}
-		delitem 1000374,1;	// Brilliant_Soda
-		warp "rachel",113,136;
+		callfunc "F_JunoReturn";
 		end;
 	case 2:
 		mes .@npc_name$;
@@ -3694,8 +2935,8 @@ ra_fild06,292,39,5	script	Examinador de Mapas Kantu#85	4_M_MOC_SOLDIER,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 93 && checkquest(8672,HUNTING) == -1 && checkquest(8673,PLAYTIME) == -1" );
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8672) == 2 && checkquest(8674,HUNTING) == -1 && checkquest(8673,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 93 && checkquest(8672,HUNTING) == -1 && checkquest(8673,PLAYTIME) == -1 && countitem(1000374) > 0" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8672) == 2 && checkquest(8674,HUNTING) == -1 && checkquest(8673,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8673,PLAYTIME) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8672,HUNTING) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8674,HUNTING) == 2" );
@@ -3727,7 +2968,7 @@ ve_fild03,348,230,5	script	Examinador de Mapas Dew#85	4_M_MOC_SOLDIER,{
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Te recomiendo " + .@item_name$ + "", "Hasta mañana" ) == 2) {
+		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
 			close;
@@ -3759,9 +3000,9 @@ ve_fild03,348,230,5	script	Examinador de Mapas Dew#85	4_M_MOC_SOLDIER,{
 			mes "Hola. ¡Hoy has venido!";
 			mes "Estoy pidiendo a los aventureros que pasan por aquí una investigación de subyugación de monstruos, ¿qué te parece?";
 		}
-		mes "O, si estás cerca, también ofrecemos servicio de teletransporte.";
+		mes "O, si estás cerca, te puedo enviar gratis de vuelta a la sede en Juno.";
 		next;
-		switch( select( "Misión de subyugación", "Ir a una ciudad cercana", "Parar" ) ) {
+		switch( select( "Misión de subyugación", "Regresar a la sede en Juno", "Parar" ) ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Si matas 80 monstruos en este campo de Veins, este campo que alcanzo a ver, nuestra sociedad reconocerá tus logros y te dará puntos de experiencia.";
@@ -3771,28 +3012,14 @@ ve_fild03,348,230,5	script	Examinador de Mapas Dew#85	4_M_MOC_SOLDIER,{
 				mes "Lo siento";
 				close;
 			}
+			callfunc "F_JunoSodaGate";
 			setquest 8680;
 			mes .@npc_name$;
 			mes "Bien.";
 			mes "Estoy comprobando si aquí se está controlando la población.";
 			close;
 		case 2:
-			mes .@npc_name$;
-			mes "El lugar más cercano es ^0033FF Veins^000000,";
-			mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-			next;
-			if (select( "Dame 1 " + .@item_name$ + " hacia Veins", "No" ) == 2) {
-				mes .@npc_name$;
-				mes "Ah... Entonces, ¿qué puedo hacer?";
-				close;
-			}
-			if (countitem(1000374) < 1) {
-				mes .@npc_name$;
-				mes "¿Acaso no tienes " + .@item_name$ + "?";
-				close;
-			}
-			delitem 1000374,1;	// Brilliant_Soda
-			warp "veins",208,124;
+			callfunc "F_JunoReturn";
 			end;
 		case 3:
 			mes .@npc_name$;
@@ -3804,25 +3031,9 @@ ve_fild03,348,230,5	script	Examinador de Mapas Dew#85	4_M_MOC_SOLDIER,{
 	case 1:
 		mes .@npc_name$;
 		mes "Mata 80 monstruos por aquí.";
-		mes "...¿Sí? ¿Servicio de movilidad?";
+		mes "...¿Sí? ¿Quieres volver a la sede en Juno?";
 		next;
-		mes .@npc_name$;
-		mes "El lugar más cercano es ^0033FFVeins^000000,";
-		mes "Si tienes " + .@item_name$ + ", dame uno... y te teletransporto.";
-		mes "Ja~ Está de moda estos días, pero no puedo ir a comprarlo.";
-		next;
-		if (select( "Dame 1 " + .@item_name$ + " hacia Veins", "No" ) == 2) {
-			mes .@npc_name$;
-			mes "Ah... Entonces, ¿qué puedo hacer?";
-			close;
-		}
-		if (countitem(1000374) < 1) {
-			mes .@npc_name$;
-			mes "¿Acaso no tienes " + .@item_name$ + "?";
-			close;
-		}
-		delitem 1000374,1;	// Brilliant_Soda
-		warp "veins",208,124;
+		callfunc "F_JunoReturn";
 		end;
 	case 2:
 		mes .@npc_name$;
@@ -3840,7 +3051,7 @@ ve_fild03,348,230,5	script	Examinador de Mapas Dew#85	4_M_MOC_SOLDIER,{
 OnInit:
 	setunittitle getnpcid(0), "<Sociedad de Monstruos>";
 
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 95 && checkquest(8680,HUNTING) == -1 && checkquest(8679,PLAYTIME) == -1" );
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 95 && checkquest(8680,HUNTING) == -1 && checkquest(8679,PLAYTIME) == -1 && countitem(1000374) > 0" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8679,PLAYTIME) == 2" );
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "checkquest(8680,HUNTING) == 2" );
 	end;
