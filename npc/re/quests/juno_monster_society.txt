@@ -20,13 +20,14 @@ function	script	F_JunoSodaGate	{
 	if (countitem(1000374) < 1) {
 		mes .@npc_name$;
 		mes "Uff... Estoy agotado y tengo una sed horrible.";
-		mes "Si me traes una " + .@item_name$ + ", podré asignarte la cacería.";
+		mes "Si me trajeras una " + .@item_name$ + ", te estaría muy agradecido.";
 		close;
 	}
 	delitem 1000374,1;	// Brilliant_Soda
 	mes .@npc_name$;
 	mes "¡Ah, " + .@item_name$ + "! Justo lo que necesitaba...";
-	mes "Con esto recupero un poco de fuerzas. Te asigno la misión.";
+	mes "Ya estoy recuperado. Ahora sí vuelvo al trabajo.";
+	mes "¿Te interesaría ayudarme?";
 	return;
 }
 
@@ -35,8 +36,7 @@ function	script	F_JunoReturn	{
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 
 	mes .@npc_name$;
-	mes "Como estás ayudando a la Sociedad, te envío de vuelta a la sede en Juno.";
-	mes "Sin costo: es un beneficio por colaborar con nosotros.";
+	mes "Gracias por ayudarnos. Te envío de vuelta a la sede en Juno.";
 	close2;
 	warp "yuno",177,175;
 	end;
@@ -47,11 +47,11 @@ rachel,142,155,3	script	Máquina de Agua Carbonatada#ra	4_VENDING_MACHINE2,{
 	.@item_name$ = getitemname(1000374);
 
 	mes "[Máquina de Agua Carbonatada]";
-	mes "Limpia tu estómago apretado con un vaso de refrescante " + .@item_name$ + "!";
-	mes "Tiene un efecto excelente contra la urgencia, los atracones y la indigestión.";
+	mes "¿Sed? Un vaso bien frío de " + .@item_name$ + " te deja como nuevo.";
+	mes "También alivia un poco el estómago, de propina.";
 	next;
 	mes "[Máquina de Agua Carbonatada]";
-	mes "Precaución: hay informes de que el consumo excesivo del producto con fatiga acumulada, por su fuerte efecto de carbonatación, puede causar pérdida temporal de la memoria.";
+	mes "Aviso: con fatiga acumulada, abusar de la carbonatación puede dejarte... confuso un rato.";
 	close2;
 	callshop "market_soda", 1;
 	end;
@@ -145,38 +145,47 @@ S_Menu:
 	end;
 }
 
-rachel,142,152,5	script	Asistente Mumuz#ra	4_M_CRU_HEAD,{
+
+// Asistentes fuera de Juno: lore + invitan a la sede (sin TP).
+function	script	F_JunoCityAssist	{
+	.@who$ = getarg(0);
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
 	.@item_name$ = getitemname(1000374);
 
 	mes .@npc_name$;
-	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
-	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
+	mes "La Sociedad de Monstruos investiga desde hace tiempo los cambios en la fauna.";
+	mes "Hay criaturas más feroces... o simplemente demasiadas.";
 	next;
 	mes .@npc_name$;
-	mes "Soy Mumuz, asistente de la Sociedad.";
-	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
+	mes "Soy " + .@who$ + ". Coordinamos examinadores por toda la República de Schwartzvald.";
+	mes "La sede principal está en Juno: allí te reciben mejor que yo desde un puesto de paso.";
 	next;
-	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
+	switch( select( "Cuéntame más.", "¿Cómo puedo ayudar?", "Hasta luego." ) ) {
 	case 1:
 		mes .@npc_name$;
-		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
-		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
+		mes "Los Examinadores de Mapas recorren campos y rutas midiendo poblaciones.";
+		mes "El trabajo bajo el sol deja sed y cansancio; a veces apenas pueden seguir hablando.";
 		next;
 		mes .@npc_name$;
-		mes "Para más información, visita nuestra sede en Juno.";
-		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
+		mes "Si te cruzas con uno, una " + .@item_name$ + " bien fría les cae del cielo.";
+		mes "Y si quieres el panorama completo, ve a Juno.";
 		close;
 	case 2:
 		mes .@npc_name$;
-		mes "La sede está en Juno.";
-		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
+		mes "Tu ayuda nos vendría bien.";
+		mes "Pasa por la sede en Juno y, si sales al campo, no olvides llevarles a los examinadores una " + .@item_name$ + ".";
+		mes "Pobres: trabajan todo el día con sed.";
 		close;
 	case 3:
 		mes .@npc_name$;
-		mes "Gracias por tu interés. ¡Buena cacería!";
+		mes "Gracias por tu interés. Que el camino te sea claro.";
 		close;
 	}
+	end;
+}
+
+rachel,142,152,5	script	Asistente Mumuz#ra	4_M_CRU_HEAD,{
+	callfunc "F_JunoCityAssist","Mumuz";
 	end;
 
 OnInit:
@@ -185,37 +194,7 @@ OnInit:
 }
 
 alberta,124,59,5	script	Asistente Dunea#alb	4_M_CRU_HEAD,{
-	.@npc_name$ = "[" + strnpcinfo(1) + "]";
-	.@item_name$ = getitemname(1000374);
-
-	mes .@npc_name$;
-	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
-	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
-	next;
-	mes .@npc_name$;
-	mes "Soy Dunea, asistente de la Sociedad.";
-	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
-	next;
-	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
-	case 1:
-		mes .@npc_name$;
-		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
-		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
-		next;
-		mes .@npc_name$;
-		mes "Para más información, visita nuestra sede en Juno.";
-		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
-		close;
-	case 2:
-		mes .@npc_name$;
-		mes "La sede está en Juno.";
-		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
-		close;
-	case 3:
-		mes .@npc_name$;
-		mes "Gracias por tu interés. ¡Buena cacería!";
-		close;
-	}
+	callfunc "F_JunoCityAssist","Dunea";
 	end;
 
 OnInit:
@@ -224,37 +203,7 @@ OnInit:
 }
 
 einbroch,246,186,5	script	Asistente Remain#ein	4_M_CRU_HEAD,{
-	.@npc_name$ = "[" + strnpcinfo(1) + "]";
-	.@item_name$ = getitemname(1000374);
-
-	mes .@npc_name$;
-	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
-	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
-	next;
-	mes .@npc_name$;
-	mes "Soy Remain, asistente de la Sociedad.";
-	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
-	next;
-	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
-	case 1:
-		mes .@npc_name$;
-		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
-		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
-		next;
-		mes .@npc_name$;
-		mes "Para más información, visita nuestra sede en Juno.";
-		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
-		close;
-	case 2:
-		mes .@npc_name$;
-		mes "La sede está en Juno.";
-		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
-		close;
-	case 3:
-		mes .@npc_name$;
-		mes "Gracias por tu interés. ¡Buena cacería!";
-		close;
-	}
+	callfunc "F_JunoCityAssist","Remain";
 	end;
 
 OnInit:
@@ -263,37 +212,7 @@ OnInit:
 }
 
 geffen,151,68,5	script	Asistente Kihana#gef	4_M_CRU_HEAD,{
-	.@npc_name$ = "[" + strnpcinfo(1) + "]";
-	.@item_name$ = getitemname(1000374);
-
-	mes .@npc_name$;
-	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
-	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
-	next;
-	mes .@npc_name$;
-	mes "Soy Kihana, asistente de la Sociedad.";
-	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
-	next;
-	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
-	case 1:
-		mes .@npc_name$;
-		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
-		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
-		next;
-		mes .@npc_name$;
-		mes "Para más información, visita nuestra sede en Juno.";
-		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
-		close;
-	case 2:
-		mes .@npc_name$;
-		mes "La sede está en Juno.";
-		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
-		close;
-	case 3:
-		mes .@npc_name$;
-		mes "Gracias por tu interés. ¡Buena cacería!";
-		close;
-	}
+	callfunc "F_JunoCityAssist","Kihana";
 	end;
 
 OnInit:
@@ -308,31 +227,32 @@ yuno,177,179,3	script	Asistente Avery#yu	4_M_CRU_HEAD,{
 
 	mes .@npc_name$;
 	mes "Bienvenido a la sede de la Sociedad de Monstruos de Juno.";
-	mes "Soy Avery. Coordinamos misiones de cacería de distintos niveles.";
+	mes "Soy Avery. Desde aquí seguimos el pulso de las criaturas en toda Schwartzvald.";
 	next;
 	switch( select( "Llevarme con un Examinador de Mapas.", "Escuchar el trabajo de la Sociedad.", "Hasta luego." ) ) {
 	case 2:
 		mes .@npc_name$;
-		mes "Investigamos monstruos desde Juno. Últimamente varios se han vuelto feroces o demasiado numerosos.";
+		mes "Investigamos cambios en poblaciones y comportamiento. A veces el campo se vuelve peligroso sin aviso.";
 		next;
 		mes .@npc_name$;
-		mes "Por eso enviamos Examinadores de Mapas al campo. Ellos están agotados y siempre tienen sed:";
-		mes "llévales " + .@item_name$ + " si quieres que te asignen una cacería.";
+		mes "Por eso tenemos Examinadores de Mapas repartidos por la República.";
+		mes "Ellos viven en la ruta: sol, polvo y mucha sed.";
 		next;
 		mes .@npc_name$;
-		mes "Tres " + .@item_name$ + " también pueden... acelerar el papeleo diario, si llegas cuando ya cerraron por hoy.";
+		mes "Si sales a echarles una mano, una " + .@item_name$ + " bien fría les alegra el día.";
+		mes "Y si llegas cuando ya no dan abasto... unas cuantas más nunca sobran.";
 		close;
 	case 3:
 		mes .@npc_name$;
-		mes "Cuando quieras, aquí estaré.";
+		mes "Gracias por pasarte. Cuando quieras, aquí estaremos.";
 		close;
 	}
 	mes .@npc_name$;
-	mes "Puedo llevarte junto a un examinador según tu nivel.";
-	mes "El viaje cuesta 1 " + .@gem_name$ + " y 10.000 zeny.";
+	mes "Puedo acercarte a un examinador según tu nivel.";
+	mes "El viaje pide 1 " + .@gem_name$ + " y 10.000 zeny.";
 	next;
 	mes .@npc_name$;
-	mes "Y no olvides llevar al menos una " + .@item_name$ + ": sin ella el examinador no te asignará la cacería.";
+	mes "Y no olvides llevar una " + .@item_name$ + " bien fría: nuestros pobres examinadores trabajan todo el día bajo el sol.";
 	next;
 	if (select( "Pagar y viajar.", "Ahora no." ) == 2) {
 		mes .@npc_name$;
@@ -362,37 +282,7 @@ OnInit:
 }
 
 veins,215,122,5	script	Asistente Eureka#ve	4_M_CRU_HEAD,{
-	.@npc_name$ = "[" + strnpcinfo(1) + "]";
-	.@item_name$ = getitemname(1000374);
-
-	mes .@npc_name$;
-	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
-	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
-	next;
-	mes .@npc_name$;
-	mes "Soy Eureka, asistente de la Sociedad.";
-	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
-	next;
-	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
-	case 1:
-		mes .@npc_name$;
-		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
-		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
-		next;
-		mes .@npc_name$;
-		mes "Para más información, visita nuestra sede en Juno.";
-		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
-		close;
-	case 2:
-		mes .@npc_name$;
-		mes "La sede está en Juno.";
-		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
-		close;
-	case 3:
-		mes .@npc_name$;
-		mes "Gracias por tu interés. ¡Buena cacería!";
-		close;
-	}
+	callfunc "F_JunoCityAssist","Eureka";
 	end;
 
 OnInit:
@@ -401,37 +291,7 @@ OnInit:
 }
 
 lighthalzen,171,106,5	script	Asistente Staff#lig	4_M_CRU_HEAD,{
-	.@npc_name$ = "[" + strnpcinfo(1) + "]";
-	.@item_name$ = getitemname(1000374);
-
-	mes .@npc_name$;
-	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
-	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
-	next;
-	mes .@npc_name$;
-	mes "Soy Staff, asistente de la Sociedad.";
-	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
-	next;
-	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
-	case 1:
-		mes .@npc_name$;
-		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
-		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
-		next;
-		mes .@npc_name$;
-		mes "Para más información, visita nuestra sede en Juno.";
-		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
-		close;
-	case 2:
-		mes .@npc_name$;
-		mes "La sede está en Juno.";
-		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
-		close;
-	case 3:
-		mes .@npc_name$;
-		mes "Gracias por tu interés. ¡Buena cacería!";
-		close;
-	}
+	callfunc "F_JunoCityAssist","Staff";
 	end;
 
 OnInit:
@@ -440,37 +300,7 @@ OnInit:
 }
 
 prontera,168,125,5	script	Asistente Alonzo#prt	4_M_CRU_HEAD,{
-	.@npc_name$ = "[" + strnpcinfo(1) + "]";
-	.@item_name$ = getitemname(1000374);
-
-	mes .@npc_name$;
-	mes "La Sociedad de Monstruos de Juno está reclutando cazadores y voluntarios";
-	mes "que lleven " + .@item_name$ + " a nuestros Examinadores de Mapas en el campo.";
-	next;
-	mes .@npc_name$;
-	mes "Soy Alonzo, asistente de la Sociedad.";
-	mes "Los examinadores trabajan agotados y con sed: tu ayuda (y una soda) les viene de maravilla.";
-	next;
-	switch( select( "¿Cómo puedo ayudar?", "¿Dónde está la sede?", "Hasta luego." ) ) {
-	case 1:
-		mes .@npc_name$;
-		mes "Compra " + .@item_name$ + " en la máquina de al lado, viaja hasta un Examinador de Mapas";
-		mes "y ofrécesela: con eso podrán asignarte misiones de cacería.";
-		next;
-		mes .@npc_name$;
-		mes "Para más información, visita nuestra sede en Juno.";
-		mes "Allí te orientan según tu nivel y, si hace falta, te acercan al examinador.";
-		close;
-	case 2:
-		mes .@npc_name$;
-		mes "La sede está en Juno.";
-		mes "Busca allí a nuestro asistente: te explicará las misiones de distintos niveles.";
-		close;
-	case 3:
-		mes .@npc_name$;
-		mes "Gracias por tu interés. ¡Buena cacería!";
-		close;
-	}
+	callfunc "F_JunoCityAssist","Alonzo";
 	end;
 
 OnInit:
@@ -498,7 +328,7 @@ ein_fild06,257,351,4	script	Examinador de Mapas Bast#yma	4_F_CHNDRESS1,{
 		mes .@npc_name$;
 		mes "BNP está agotado por el exceso de trabajo, así que vuelve mañana. Las misiones de subyugación solo se pueden hacer una vez al día.";
 		next;
-		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
+		switch( select( "Ofrecer más sodas.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -610,7 +440,7 @@ gef_fild06,209,31,6	script	Examinador de Mapas Gefil#yma	4_M_MIDDLE,{
 		mes .@npc_name$;
 		mes "Mañana puedes hacer otra vez la misión de subyugación. Debes de estar cansado, así que vuelve a la ciudad y descansa.";
 		next;
-		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
+		switch( select( "Ofrecer más sodas.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -713,7 +543,7 @@ lhz_fild01,240,107,4	script	Examinador de Mapas Lipiri#yma	4_M_HUBOY,{
 		mes .@npc_name$;
 		mes "Mañana puedes hacer otra vez la misión de subyugación del campo de Lighthalzen. Debes de estar cansado; entra y descansa. Yo también estoy un poco cansado.";
 		next;
-		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
+		switch( select( "Ofrecer más sodas.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -827,7 +657,7 @@ mal_dun01,141,126,4	script	Examinador de Mapas Mother One#yma	4_F_TAEKWON,{
 		mes .@npc_name$;
 		mes "¿Puedes hacer la misión de subyugación mañana? Estoy cansado, así que ¿puedes no hablarme?";
 		next;
-		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
+		switch( select( "Ofrecer más sodas.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -938,7 +768,7 @@ hu_fild01,133,157,6	script	Examinador de Mapas Huf#yma	4_MAL_CAPTAIN,{
 		mes .@npc_name$;
 		mes "Llevo unos días aquí solo, y espero que mañana venga alguien a relevarme.";
 		next;
-		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
+		switch( select( "Ofrecer más sodas.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -1049,7 +879,7 @@ tur_dun01,159,46,4	script	Examinador de Mapas Tural#yma	4_M_BRZ_MAN1,{
 		mes .@npc_name$;
 		mes "Mañana puedes hacer otra vez la misión de subyugación de la Isla Tortuga. ¿Cuándo podré volver a ser chef?";
 		next;
-		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
+		switch( select( "Ofrecer más sodas.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -1387,7 +1217,7 @@ tur_dun02,151,256,4	script	Examinador de Mapas Tidun#yma	4_M_NINJA_BLUE,{
 		mes .@npc_name$;
 		mes "Mañana puedes hacer otra vez la misión de subyugar la mazmorra de la Isla Tortuga. Debes de estar cansado, así que vete a casa y descansa.";
 		next;
-		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
+		switch( select( "Ofrecer más sodas.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
@@ -1491,7 +1321,7 @@ tur_dun03,125,186,6	script	Examinador de Mapas Tsensor#yma	4_M_SIT_NOVICE,{
 		mes .@npc_name$;
 		mes "¿No tienes nada que hacer? Vas a venir mañana, ¿por qué me hablas otra vez?";
 		next;
-		switch( select( "Ofrecer 3 sodas para acelerar el proceso.", "Regresar a la sede en Juno." ) ) {
+		switch( select( "Ofrecer más sodas.", "Regresar a la sede en Juno." ) ) {
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
