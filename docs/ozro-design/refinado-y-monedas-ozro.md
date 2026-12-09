@@ -1,96 +1,82 @@
 # Refinado OzRo + monedas (WIP)
 
-Estado: **WIP** — diseño cerrado en dirección; falta implementar faucets y tickets. No es roadmap.
+Estado: **WIP** — dirección simplificada. Sin tickets por tramo como eje; el costo alto sale de la suerte + Blessings que escalan.
 
-## Qué ya existe en el servidor
+## Piezas oficiales que reutilizamos
 
-| Pieza | Estado |
-| --- | --- |
-| Monedas OzRo (`OzRo_Coin` … `OzRo_Coin_IV`, 35001–35004) | Definidas en `item_db_ozro.yml`; **sin faucet** aún |
-| Refinado oficial RE | Activo vía `db/re/refine.yml` + NPCs (Normal / HD / Enriched + Blessing) |
-| Tickets anti-break / gacha por tramo | **No existen** (hay que crearlos) |
-| Quests/eventos que den monedas | **Pendiente** |
-
-## Auditoría: Normal vs HD vs Enriched vs Blessing
-
-Fuente: `db/re/refine.yml` (grupo arma típico LV1; patrón similar en armadura).
-
-| Tipo | Probabilidad vs Normal | Si falla | Material típico |
+| Tipo | Rate | Si falla | Rol en OzRo |
 | --- | --- | --- | --- |
-| **Normal** | Base | **Rompe** el equipo (`BreakBonus` / rate de destroy) | Oridecon / Phracon / Bradium… |
-| **HD** | **Misma** rate que Normal | **No rompe**: baja **1** nivel (`DowngradeAmount: 1`) | `HD_*` (más caro / raro) |
-| **Enriched** | **Más alta** que Normal (ej. +8: 90% vs 60%; +9: 70% vs 40%; +10: 30% vs 19%) | **Rompe** igual que Normal | `Enriched_*` |
-| **Blacksmith Blessing** (6635) | No cambia la rate | En fail: **mantiene el nivel** (no rompe ni baja); se consume la cantidad pedida por tramo (`BlacksmithBlessingAmount`) | Item aparte + el mineral del intento |
+| **Normal** | base | rompe | vía barata / riesgosa |
+| **Enriched** | más alta (sigue rompiendo) | rompe | mats farmeables/craft → menos frustración |
+| **HD** | = Normal | baja 1 (no rompe) | alternativa **económica** al Blessing |
+| **Blacksmith Blessing** (6635) | no cambia rate | nivel intacto; se gasta N blessings | sink principal de monedas |
 
-Resumen práctico:
+Cantidades oficiales de Blessing por salto (arma típica, desde el tramo donde aplica): **1 → 2 → 4 → 7 → 11 → 16 → 22**. Eso ya es el “rango”: +alto = más blessings por intento = más monedas, sin items custom por salto.
 
-- **HD** = mismo riesgo de fail, **soft fail** (bajas 1).
-- **Enriched** = más chance de éxito, **hard fail** (rompes).
-- **Blessing** = “escudo” oficial: el equipo **no pierde nivel** en fail; el blessing se gasta.
+HD + Blessing **no se usan juntos** (no tiene sentido: Blessing ya evita bajar). El jugador elige:
 
-### ¿Item que “absorbe el daño” y se rompe en lugar del equipo?
+- **Enriched** (más chance, puede romper) ± **Blessing** (caro, equipo intacto), o
+- **HD** (barato, soft fail −1), o
+- **Normal** puro (apuesta).
 
-Sí, el sistema actual lo permite de dos formas:
-
-1. **Reusar Blessing** (6635 o copia custom): ya es exactamente “falla → equipo intacto, se consume el escudo”.
-2. **Item sacrificial custom** en un NPC OzRo: en script, si fail → `delitem` el escudo / no tocar refine del equipo. No hace falta tocar el core si el flujo pasa por NPC custom.
-
-HD ya cubre “no quiero perder el item, acepto bajar 1”. Blessing/sacrificio cubre “no quiero ni bajar”. Para OzRo casual, el “safe try costoso” encaja mejor como **Blessing-like + monedas por tramo** (o ticket de tramo), no como HD puro (HD no gasta monedas y la rate no mejora).
-
-## Dirección acordada (sesión diseño)
+## Dirección acordada
 
 ### Sí
 
-- Refinado **más accesible / menos frustrante / más barato** (aceptable llegar alto en poco tiempo si se farmea).
-- **Safe try costoso** que gaste **monedas OzRo** (+ zeny / mats), **más valiosas por rango**.
-- El jugador elige: farmear **muchos items fáciles** (ej. katana) vs farmear **monedas** para proteger un item raro (ej. Orc Archer Bow).
-- **Tickets gacha custom por tramo** (anti-break +6→+7 solo sirve en ese salto; lo mismo para otros rangos).
-- Misión/quest da tickets **random** → acumular → **duplicados canjeables** por más tiradas gacha.
-- Faucet de monedas: **quests de cacería/exploración**, recompensas de **eventos**, etc. (hoy no hay fuentes).
-- Seguir habiendo dificultad y necesidad de farmear (costo escala; no hay garantía de techo).
+- **Enriched** farmeable y/o fabricable (abrir supply; hoy están trade-locked en item_db).
+- **Blessings comprables con monedas OzRo** (tienda NPC). El gate caro son los niveles altos: rate baja + más blessings por intento.
+- **HD** como vía económica opcional (no favorita, pero útil).
+- Refinado accesible/casual: llegar alto en días/semana OK si se farmea; sigue habiendo suerte y grind.
+- **Faucet de monedas**: NPC con lore + evento temporal de drop en mapa aleatorio (ver abajo).
+- Sin **+N garantizado**, sin **cooldown**.
 
-### No
+### No (o aparcado)
 
-- **Salto a +N garantizado** (rompe economía / sensación de progreso).
-- **Cooldown** entre intentos (el loop deseado es juntar mats y “ver hasta dónde llega”).
+- Tickets anti-break / gacha **por tramo** como sistema principal (se “pierden los rangos” custom; el escalado oficial de Blessing basta). Se puede retomar luego si hace falta otro sink/gacha.
+- Safe try que cobre monedas *en el momento del refine* además de comprar Blessings (redundante si Blessing ya se paga en monedas).
 
-### Aún abierto (implementación)
+### Aún abierto (números / implementación)
 
-- Costos exactos por tramo (monedas I–IV × nivel de refine).
-- Si el safe try es: solo anti-break, anti-break+rate, o menú (Normal / HD-like / Blessing-like / ticket).
-- Tabla de tickets: IDs, tramos (+7, +8, +9…), rate de drop en gacha, tasa de canje de dupes.
-- Dónde vive el NPC (¿junto a refinadores oficiales o hub OzRo?).
-- Si Blacksmith Blessing oficial queda disponible en paralelo o se sustituye en el flujo OzRo.
+- Precio en monedas por Blessing (¿1 coin? ¿tier de coin según pack?).
+- Receta/drop de Enriched (cuántos Oridecon/Elunium, qué mobs, craft NPC).
+- Supply de HD (¿mismo faucet craft barato? ¿drop menor?).
+- Cuántas monedas I–IV existen en el drop event (¿solo Coin I al inicio?).
+- Si hay que relajar `Trade:` de Enriched/HD/Blessing para economía de jugadores.
 
-## Borrador de economía (sin números finales)
+## Faucet: “bolsa / carroza perdida”
+
+Lore (borrador): un NPC perdió la bolsa de monedas OzRo / se le rompió la carroza; las monedas se esparcieron y los monstruos las están recogiendo. Pide ayuda.
+
+Loop:
+
+1. Hablar con el NPC → activa (o informa) un **mapa aleatorio** por un tiempo.
+2. En ese mapa, los mobs tienen **drop adicional temporal** de monedas OzRo.
+3. Al acabar el timer → otro mapa / cooldown global / “vuelve mañana”.
+4. Opcional: el NPC vende Blessings a cambio de monedas (mismo hub = lore + sink).
+
+Encaja con eventos y no requiere quests largas al día 1. Cacería/exploración/eventos mayores pueden sumar después.
+
+## Economía (borrador)
 
 ```
-Intento normal     → mats + zeny (oficial o OzRo wrapper)
-Safe try           → mats + zeny + N monedas del tier del tramo
-                     (fail: no rompe; ¿baja 1 o se queda? → preferencia casual: Blessing-like)
-Ticket anti-break  → obligatorio en gacha de ese tramo; no sirve en otro salto
-Monedas            ← quests cacería / exploración / eventos (faucet a crear)
-Tickets            ← gacha de quest; dupes → más gacha
+Enriched     ← farm / craft (abrir supply)
+HD           ← supply barato (opcional; soft fail)
+Blessing     ← tienda por monedas OzRo  ←── sink
+Monedas      ← NPC lore + drop temporal en mapa RNG
+Intento      → mineral (Normal|Enriched|HD) + zeny
+             + Blessings si el jugador las equipa al intento (oficial)
 ```
-
-Tramos sugeridos (ajustables):
-
-| Salto | Moneda sugerida | Ticket |
-| --- | --- | --- |
-| … → +7 | Coin I | Anti-break +7 |
-| → +8 / +9 | Coin II | Anti-break +8 / +9 |
-| → +10 / +11 | Coin III | Anti-break +10 / +11 |
-| → +12+ | Coin IV | Anti-break por tramo |
 
 ## Riesgos
 
 | Riesgo | Mitigación |
 | --- | --- |
-| Safe demasiado barato → +20 trivial | Escalar fuerte monedas/tickets por tramo; tickets no transferibles entre saltos |
-| Safe demasiado caro → nadie lo usa | Empezar barato (servidor casual); subir si sobra supply |
-| Monedas sin sink → inflación | Safe refine + (luego) shops/otros sinks |
-| Blessing oficial + OzRo safe = doble vía | Decidir si el NPC OzRo es la única vía “protegida” o conviven |
+| Blessing muy barata → +20 trivial | Subir precio coin; el N oficial ya escala 1…22 |
+| Enriched abundante + Blessing barata | Empezar Enriched “molesto de craftar”, no free |
+| Drop event farmeable AFK | Cap de tiempo, mapa con mobs activos, rate baja |
+| Inflación de monedas sin sink | Tienda Blessing primero; luego otros sinks |
+| HD + Blessing confusion | UI/NPC: explicar exclusión; no bundlear |
 
 ## Fuera de este doc
 
-Cutins, roadmap cerrado, tiendas de monedas sin faucet, +N garantizado, cooldowns.
+Cutins, roadmap cerrado, +N garantizado, cooldowns, tickets por tramo (aparcados).

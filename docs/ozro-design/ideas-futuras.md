@@ -47,7 +47,7 @@ Referencia: `trash_bin/npc/custom/ozro/hunting_missions.txt` (+ genérico en `tr
 |------|--------|
 | Resurrect con costo de item | Caro, no prohibitivo |
 | Extra storage (`openstorage2`) con OzRo coins | |
-| Blessed Ores con lore (vs safe tickets puros) | Encaja con [refinado](./refinado-y-monedas-ozro.md) |
+| Blessed Ores / lore extra de minerals | Opcional; el eje ya es Blessing por monedas + Enriched farm ([refinado](./refinado-y-monedas-ozro.md)) |
 | Pergaminos de skill craftables | Reducir doble cuenta |
 | Simplificar UI (quitar barter, etc.) | Evaluar sin tocar client si se puede |
 
