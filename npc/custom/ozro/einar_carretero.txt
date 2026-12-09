@@ -1,62 +1,83 @@
 //===== OzRo ================================================
-//= Einar el Carretero - faucet temporal de monedas OzRo
-//= Lore: carroza volcada; mobs recogieron las monedas
+//= Einar el Carretero - faucet diario Rune-Midgard
+//= Ventanas: 15:00 y 19:00 (reloj map-server / America/Bogota)
+//= 30 min | Bronce 5% Plata 1% Oro 0.1%
 //============================================================
 
 alberta,186,155,4	script	Einar el Carretero	85,{
+	callsub S_EnsureDayMap;
 	mes "[Einar el Carretero]";
-	mes "¡Maldita piedra del camino! La carroza de la Cofradía de la Botella volcó y las monedas OzRo rodaron al monte.";
-	mes "Los monstruos las están recogiendo como urracas.";
+	mes "Llegué a Alberta y vi la carreta hecha astillas. Las monedas OzRo se fueron con la ruta...";
+	mes "Cada día cruzo campos distintos de Rune-Midgard. Hoy pasé por ^0000FF"+$OzRo_CoinMap$+"^000000.";
 	next;
 	if ($OzRo_CoinUntil > gettimetick(2)) {
-		.@left = $OzRo_CoinUntil - gettimetick(2);
-		.@min = .@left / 60;
-		if (.@min < 1) .@min = 1;
+		.@min = ($OzRo_CoinUntil - gettimetick(2) + 59) / 60;
 		mes "[Einar el Carretero]";
-		mes "Todavía hay monedas sueltas en ^0000FF"+$OzRo_CoinMap$+"^000000.";
-		mes "Calcula unos ^0000FF"+.@min+"^000000 minuto(s) antes de que se las acaben... o las escondan.";
-		close;
+		mes "Justo ahora los bichos de ese mapa todavía tintinean.";
+		mes "Te quedan unos ^0000FF"+.@min+"^000000 minuto(s) de ventana.";
+		next;
+	} else {
+		mes "[Einar el Carretero]";
+		mes "Cuando termino la ruta -a las ^0000FF15:00^000000 y otra vez a las ^0000FF19:00^000000- media hora sueltan monedas:";
+		mes "bronce fácil, algo de plata, casi nada de oro.";
+		next;
 	}
 	mes "[Einar el Carretero]";
-	mes "Puedo señalarte dónde se oye el tintineo ahora. No te garantizo fortuna, solo un rastro.";
-	next;
-	if (select("Señálame el mapa:Luego paso") == 2) {
-		mes "[Einar el Carretero]";
-		mes "Si ves a Sigrid en Geffen, dile que el bronce sigue en las garras del monte.";
-		close;
-	}
-	callsub S_StartHunt;
+	mes "Si quieres bronce para Sigrid, caza donde yo pasé hoy. No invento mapas: Rune-Midgard y nada de tierras lejanas.";
+	close;
+
+S_EnsureDayMap:
+	.@day = gettime(7) * 512 + gettime(6) * 32 + gettime(5);
+	if ($OzRo_CoinDay == .@day && $OzRo_CoinMap$ != "")
+		return;
+	$OzRo_CoinDay = .@day;
+	setarray .@maps$[0],
+		"prt_fild00","prt_fild01","prt_fild02","prt_fild03","prt_fild04",
+		"prt_fild05","prt_fild06","prt_fild07","prt_fild08","prt_fild09",
+		"prt_fild10","prt_fild11",
+		"pay_fild01","pay_fild02","pay_fild03","pay_fild04","pay_fild06",
+		"pay_fild07","pay_fild08","pay_fild09","pay_fild10",
+		"gef_fild00","gef_fild01","gef_fild02","gef_fild03","gef_fild04",
+		"gef_fild05","gef_fild06","gef_fild07","gef_fild08","gef_fild09",
+		"gef_fild10","gef_fild11",
+		"moc_fild01","moc_fild02","moc_fild03","moc_fild07","moc_fild11",
+		"moc_fild12","moc_fild13","moc_fild16","moc_fild17","moc_fild18",
+		"mjolnir_01","mjolnir_02","mjolnir_03","mjolnir_04","mjolnir_05",
+		"mjolnir_06","mjolnir_07","mjolnir_08","mjolnir_09","mjolnir_10",
+		"mjolnir_11","mjolnir_12",
+		"cmd_fild01","cmd_fild02","cmd_fild03","cmd_fild04","cmd_fild06",
+		"cmd_fild08","cmd_fild09";
+	.@idx = .@day % getarraysize(.@maps$);
+	$OzRo_CoinMap$ = .@maps$[.@idx];
+	return;
+
+S_Pulse:
+	callsub S_EnsureDayMap;
+	$OzRo_CoinUntil = gettimetick(2) + 1800;
+	announce "[Einar] Fin de ruta: monedas OzRo en "+$OzRo_CoinMap$+" (30 min).",bc_all,0xFFD27F;
 	end;
 
-S_StartHunt:
-	setarray .@maps$[0],
-		"pay_fild01","pay_fild02","pay_fild07",
-		"prt_fild05","prt_fild08","prt_fild11",
-		"gef_fild00","gef_fild04","gef_fild07",
-		"moc_fild01","moc_fild02","moc_fild07",
-		"mjolnir_01","mjolnir_04","mjolnir_09",
-		"cmd_fild01","cmd_fild06","yuno_fild01";
-	.@i = rand(getarraysize(.@maps$));
-	$OzRo_CoinMap$ = .@maps$[.@i];
-	$OzRo_CoinUntil = gettimetick(2) + 1800; // 30 min
-	$OzRo_CoinRate = 250; // 2.5% por kill
-	announce "[Einar] Monedas OzRo vistas en "+$OzRo_CoinMap$+" (aprox. 30 min).",bc_all,0xFFD27F;
-	mes "[Einar el Carretero]";
-	mes "Sígueme el dedo... ^0000FF"+$OzRo_CoinMap$+"^000000.";
-	mes "Mientras los bichos sigan inquietos, puede caerte ^0000FFMoneda de Bronce OzRo^000000. Luego se muda el rumor.";
-	close;
+OnClock1500:
+	callsub S_Pulse;
+	end;
+
+OnClock1900:
+	callsub S_Pulse;
+	end;
 
 OnNPCKillEvent:
 	if ($OzRo_CoinUntil <= gettimetick(2)) end;
-	if ($OzRo_CoinMap$ == "") end;
-	if (strcharinfo(3) != $OzRo_CoinMap$) end;
-	if (rand(10000) >= $OzRo_CoinRate) end;
-	if (!checkweight(35004,1)) end;
-	getitem 35004,1; // Ozro_Bronze_Coin
+	if ($OzRo_CoinMap$ == "" || strcharinfo(3) != $OzRo_CoinMap$) end;
+	// 5% bronce, 1% plata, 0.1% oro (tiradas independientes)
+	if (rand(10000) < 500)
+		if (checkweight(35004,1)) getitem 35004,1;
+	if (rand(10000) < 100)
+		if (checkweight(35003,1)) getitem 35003,1;
+	if (rand(10000) < 10)
+		if (checkweight(35002,1)) getitem 35002,1;
 	end;
 
 OnInit:
-	if ($OzRo_CoinRate < 1)
-		$OzRo_CoinRate = 250;
+	callsub S_EnsureDayMap;
 	end;
 }

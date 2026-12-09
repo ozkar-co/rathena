@@ -1,89 +1,61 @@
 # Refinado OzRo + monedas (WIP)
 
-Estado: **WIP** — implementación en rama `feat/ozro-refine-monedas-da09`.
+Estado: **WIP** — rama `feat/ozro-refine-monedas-da09`.
 
-## Piezas oficiales
+## Economía
 
-| Tipo | Rate | Si falla | Rol OzRo |
-| --- | --- | --- | --- |
-| **Normal** | base | rompe | vía riesgosa |
-| **Enriched** | más alta | rompe | farmeable/craft (abrir supply) |
-| **HD** | = Normal | baja 1 | alternativa económica (no + Blessing) |
-| **Blacksmith Blessing** (6635) | igual | nivel intacto | sink: **2× Moneda de Bronce** (`35004`) c/u |
-
-Blessings oficiales por salto (arma típica): **1 → 2 → 4 → 7 → 11 → 16 → 22**. Eso escala el costo sin tickets por tramo.
-
-## Lore oficial (base)
-
-Texto de cliente / iRO: *“The earnest hearts of every blacksmith in this world are contained within this bottle.”*  
-Es item de **cash/eventos**: no hay quest, dios ni NPC canónico detrás. Solo la metáfora de la botella con el anhelo de los herreros. **Sirve de semilla**; lo demás lo inventamos.
-
-## Brainstorm de lore (mini-quest + viaje)
-
-Objetivo: 2–3 NPCs que **obliguen a moverse** (Alberta/barcos, dungeons calientes, items raros), den sentido a Blessings y al faucet de monedas.
-
-### Opción A — Cofradía de la Botella (recomendada)
-
-Tres oficios, una mentira piadosa que se volvió oficio:
-
-1. **Sigrid del Yunque** (forjadora errante, raíces Geffen/Einbroch) — vende Blessings; cuenta que cada frasco guarda el *anhelo* de un herrero que no pudo terminar su obra.
-2. **Kael Vidriería** (alquimista, pasa por Al De Baran / Alberta) — sopla y sella las botellas; necesita vidrio de marea, sales y catalizadores.
-3. **Nerí de la Chispa** (chamán) — “encierra” en el frasco una chispa de forja antigua. No hace falta nombrarla como dios cash: en Midgard puede ser eco de **Völundr / el Forjador Encadenado** (leyenda nórdica de herrero, no Thor). Las chispas “vivas” salen de lugares donde el metal aún grita: Magma Dungeon, Thor Volcano, forjas de Einbroch, etc.
-
-**Faucet:** **Einar el Carretero** (Alberta) — la carroza de la cofradía volcó en ruta; monedas OzRo de la caja de viaje las están recogiendo los monstruos. Activa drop temporal en **mapa aleatorio**.
-
-**Mini-quests que empujan viaje:**
-
-| Paso | Qué pide | Dónde (ej.) | Para qué |
-| --- | --- | --- | --- |
-| 1 | Frascos vacíos / Glass Bottle | Alberta muelle / farm simple | “sin vaso no hay bendición” |
-| 2 | Vidrio de marea / coral / perlas | barco → Byalan / Sunken Ship | sello de Kael |
-| 3 | Ascua viva / Flame Heart / Burn_Stone | Magma / Thor / Einbroch | chispa de Nerí |
-| 4 | Reliquia rara de herrero (item medio-raro) | dungeon más duro o MVP menor | “anhelo” que llena el frasco |
-
-Recompensa: Blessings, monedas, o descuento one-shot. Repeatable semanal o por “viaje de la cofradía”.
-
-### Opción B — Un solo legendario
-
-Un blacksmith maldito/bendito (Völundr light) que deja botellas a cambio de que el jugador complete encargos en cada puerto de Alberta. Menos cast, más monólogo. Más fácil de codear; menos “compañía”.
-
-### Opción C — Solo sink + faucet, quest después
-
-Tienda Blessing + Einar/drop ya. Lore corto en mes. Mini-quest cuando haya tiempo. Menos rico, ship más rápido.
-
-### Por qué A encaja
-
-- Respeta el texto oficial de la botella.
-- Tres voces = tres hubs (Geffen forja, Alberta mar, Al De Baran/Juno alquimia).
-- Barcos de Alberta salen naturalmente en el paso 2.
-- HD puede venderlo Sigrid como “temple barato” (baja 1) frente a la botella cara en anhelo/monedas.
-
-## Economía acordada
-
-```
-Blessing (6635)  ←  2× Ozro_Bronze_Coin (35004)   // se gastan a montones
-Monedas          ←  Einar + drop temporal mapa RNG
-Enriched         ←  farm/craft (siguiente slice)
-HD               ←  supply barato opcional (slice posterior)
-```
-
-Sin +N garantizado, sin cooldown, sin tickets por tramo (aparcados).
-
-## Implementación (esta rama)
-
-| Pieza | Estado |
+| Pieza | Rol |
 | --- | --- |
-| Doc traducción | `traduccion-npc.md` |
-| Tienda Blessing (2 bronce) | NPC Sigrid |
-| Faucet monedas (Einar + OnNPCKillEvent) | NPC Alberta |
-| Mini-quest cadena A | pendiente (lore cerrado → script) |
-| Enriched craft/farm | pendiente |
-| HD shop | pendiente |
+| **Blacksmith Blessing** (6635) | Sink: **2× Moneda de Bronce** (`35004`) vía barter de Sigrid (tras quest) |
+| **Enriched** | Abrir farm/craft (slice posterior) |
+| **HD** | Alternativa económica (soft fail −1); no junto con Blessing |
+| **Einar** | Faucet diario de monedas en campos de **Rune-Midgard** |
 
-## API database
+Blessings oficiales por salto (arma típica): **1 → 2 → 4 → 7 → 11 → 16 → 22**.
 
-`https://ro.ozkr.net/database` (y su API) tienen el item_db vivo del server. Desde el agente cloud a veces Cloudflare bloquea; si hace falta validar drops/names, usar la web en local o el YAML del repo (`db/import/item_db.yml`, `db/re/…`).
+## Lore (cerrado con matices)
 
-## Fuera de este doc
+- **No** “Cofradía de la Botella”. **No** “embotellar el anhelo”.
+- Cast: **Sigrid** (forja, Geffen) + **Kael** (alquimista). Sin Nerí.
+- Sigrid conoció a **Volundr** y aprendió sus técnicas; puede contar su historia si el jugador quiere oírla.
+- Para fabricar bendiciones necesita una **ascua** (progreso espiritual / var de quest, no item de cliente por ahora) + poder usar el **taller / alambique** de un alquimista (Kael).
 
-Cutins de estos NPCs (ver cutins WIP), tickets gacha por tramo, +N garantizado.
+### Flujo de quest
+
+1. **Sigrid** (Geffen) — ofrece historia de Volundr; pide la ascua para poder trabajar a su modo.
+2. **Brasa** (imp, `thor_v01`) — quiz sobre Volundr. Acierto → concede la ascua. Fallo → **cooldown**.
+3. **Kael** (`alb2trea`, isla de Alberta; barco desde Alberta) — investiga muestras; el jugador le ayuda → Kael debe un favor: **permiso de usar su taller**.
+4. Vuelta a **Sigrid** → desbloquea **barter** Blessing ↔ 2 bronces.
+
+### Einar el Carretero (Alberta)
+
+Al llegar a Alberta ve la carreta rota. Cada día sigue una **ruta distinta** solo por campos de **Rune-Midgard** (sin Schwartzvald, Arunafeltz, islas ni zonas lejanas).
+
+- Ventanas de “fin de ruta”: **15:00 y 19:00** (reloj del map-server; objetivo **America/Bogota**), **30 min** cada una.
+- Ese día, un mapa fijo (seed por fecha). Hablar con Einar = saber **por dónde pasó hoy**.
+- Durante la ventana, kills en ese mapa:
+  - Bronce `35004` **5%**
+  - Plata `35003` **1%**
+  - Oro `35002` **0.1%**
+
+Mapas elegidos vía API `ro.ozkr.net` (`category=Field`, `isAccessible`, filtros RM).
+
+## Variables / scripts
+
+| Var | Uso |
+| --- | --- |
+| `ozro_volund` | 0..5 progreso quest Sigrid |
+| `ozro_brasa_cd` | `gettimetick(2)` hasta poder reintentar quiz |
+| `$OzRo_CoinMap$` | mapa del día |
+| `$OzRo_CoinUntil` | fin de la ventana activa |
+| `$OzRo_CoinDay` | clave de fecha del mapa |
+
+NPCs: `sigrid_yunque.txt`, `brasa_imp.txt`, `kael_alquimista.txt`, `einar_carretero.txt`.
+
+## API
+
+Base: `https://ro.ozkr.net/api/…` (maps, items, mobs). Si Cloudflare vuelve a bloquear el agente, hace falta proxy.
+
+## Fuera / después
+
+Enriched craft, HD shop, cutins, item físico “Ascua eterna” (sprite cliente), ajustar TZ si el map-server no está en Bogota.
