@@ -1,0 +1,70 @@
+//===== OzRo ================================================
+//= Sigrid del Yunque - Bendicion del Herrero por monedas
+//= Precio: 2x Ozro_Bronze_Coin (35004) por Blacksmith_Blessing (6635)
+//= Lore: Cofradia de la Botella (WIP mini-quest)
+//============================================================
+
+geffen,176,72,4	script	Sigrid del Yunque	63,{
+	mes "[Sigrid del Yunque]";
+	mes "El yunque canta igual en Geffen que en un barco de Alberta.";
+	mes "Yo solo embotello el anhelo de quienes forjan... y lo vendo barato, porque se gasta a montones.";
+	next;
+	mes "[Sigrid del Yunque]";
+	mes "Cada ^0000FFBendición del Herrero^000000 son dos ^0000FFMonedas de Bronce OzRo^000000.";
+	mes "Úsala al refinar: si fallas, el equipo no se rompe ni baja de nivel. Se consume igual si aciertas.";
+	next;
+	mes "[Sigrid del Yunque]";
+	mes "Mis compañeros Kael y Nerí aún reúnen frascos y chispas por el continente. Cuando vuelvan, habrá encargos de verdad.";
+	next;
+	switch (select("Comprar bendiciones:Solo estoy mirando:¿Y lo HD?:Despedida")) {
+	case 1:
+		mes "[Sigrid del Yunque]";
+		mes "¿Cuántas botellas quieres?";
+		next;
+		switch (select("1 (2 bronces):10 (20 bronces):50 (100 bronces):Cancelar")) {
+		case 1: callsub S_BuyBless,1; break;
+		case 2: callsub S_BuyBless,10; break;
+		case 3: callsub S_BuyBless,50; break;
+		case 4:
+			mes "[Sigrid del Yunque]";
+			mes "El metal espera.";
+			close;
+		}
+		end;
+	case 2:
+		mes "[Sigrid del Yunque]";
+		mes "Cuando quieras arriesgar menos, vuelve. El fuego no perdona ego.";
+		close;
+	case 3:
+		mes "[Sigrid del Yunque]";
+		mes "El mineral HD es otro temple: misma suerte que el normal, pero si fallas ^FF0000solo bajas un nivel^000000.";
+		mes "No combina con la bendición: o embotellas el anhelo, o aceptas el golpe suave. Yo me quedo con las botellas.";
+		close;
+	case 4:
+		mes "[Sigrid del Yunque]";
+		mes "Que el yunque te guarde el pulso.";
+		close;
+	}
+	end;
+
+S_BuyBless:
+	.@n = getarg(0);
+	.@cost = .@n * 2;
+	.@bronze = 35004; // Ozro_Bronze_Coin
+	.@bless = 6635;   // Blacksmith_Blessing
+	if (countitem(.@bronze) < .@cost) {
+		mes "[Sigrid del Yunque]";
+		mes "Te faltan monedas de bronce. Einar, el carretero, anda en Alberta... dice que su carroza derramó el sueldo de la cofradía.";
+		close;
+	}
+	if (!checkweight(.@bless,.@n)) {
+		mes "[Sigrid del Yunque]";
+		mes "Libera peso o espacio. No voy a embotellar tu inventario.";
+		close;
+	}
+	delitem .@bronze,.@cost;
+	getitem .@bless,.@n;
+	mes "[Sigrid del Yunque]";
+	mes "Listo: ^0000FF"+.@n+"^000000 bendición(es). Refina con cuidado... o con muchas botellas.";
+	close;
+}

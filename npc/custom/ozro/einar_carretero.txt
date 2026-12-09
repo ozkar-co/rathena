@@ -1,0 +1,62 @@
+//===== OzRo ================================================
+//= Einar el Carretero - faucet temporal de monedas OzRo
+//= Lore: carroza volcada; mobs recogieron las monedas
+//============================================================
+
+alberta,186,155,4	script	Einar el Carretero	85,{
+	mes "[Einar el Carretero]";
+	mes "¡Maldita piedra del camino! La carroza de la Cofradía de la Botella volcó y las monedas OzRo rodaron al monte.";
+	mes "Los monstruos las están recogiendo como urracas.";
+	next;
+	if ($OzRo_CoinUntil > gettimetick(2)) {
+		.@left = $OzRo_CoinUntil - gettimetick(2);
+		.@min = .@left / 60;
+		if (.@min < 1) .@min = 1;
+		mes "[Einar el Carretero]";
+		mes "Todavía hay monedas sueltas en ^0000FF"+$OzRo_CoinMap$+"^000000.";
+		mes "Calcula unos ^0000FF"+.@min+"^000000 minuto(s) antes de que se las acaben... o las escondan.";
+		close;
+	}
+	mes "[Einar el Carretero]";
+	mes "Puedo señalarte dónde se oye el tintineo ahora. No te garantizo fortuna, solo un rastro.";
+	next;
+	if (select("Señálame el mapa:Luego paso") == 2) {
+		mes "[Einar el Carretero]";
+		mes "Si ves a Sigrid en Geffen, dile que el bronce sigue en las garras del monte.";
+		close;
+	}
+	callsub S_StartHunt;
+	end;
+
+S_StartHunt:
+	setarray .@maps$[0],
+		"pay_fild01","pay_fild02","pay_fild07",
+		"prt_fild05","prt_fild08","prt_fild11",
+		"gef_fild00","gef_fild04","gef_fild07",
+		"moc_fild01","moc_fild02","moc_fild07",
+		"mjolnir_01","mjolnir_04","mjolnir_09",
+		"cmd_fild01","cmd_fild06","yuno_fild01";
+	.@i = rand(getarraysize(.@maps$));
+	$OzRo_CoinMap$ = .@maps$[.@i];
+	$OzRo_CoinUntil = gettimetick(2) + 1800; // 30 min
+	$OzRo_CoinRate = 250; // 2.5% por kill
+	announce "[Einar] Monedas OzRo vistas en "+$OzRo_CoinMap$+" (aprox. 30 min).",bc_all,0xFFD27F;
+	mes "[Einar el Carretero]";
+	mes "Sígueme el dedo... ^0000FF"+$OzRo_CoinMap$+"^000000.";
+	mes "Mientras los bichos sigan inquietos, puede caerte ^0000FFMoneda de Bronce OzRo^000000. Luego se muda el rumor.";
+	close;
+
+OnNPCKillEvent:
+	if ($OzRo_CoinUntil <= gettimetick(2)) end;
+	if ($OzRo_CoinMap$ == "") end;
+	if (strcharinfo(3) != $OzRo_CoinMap$) end;
+	if (rand(10000) >= $OzRo_CoinRate) end;
+	if (!checkweight(35004,1)) end;
+	getitem 35004,1; // Ozro_Bronze_Coin
+	end;
+
+OnInit:
+	if ($OzRo_CoinRate < 1)
+		$OzRo_CoinRate = 250;
+	end;
+}
