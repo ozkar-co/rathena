@@ -1,6 +1,6 @@
 // i18n: es 2026-11-18
 //===== Atlantis Script ======================================
-//= iRO Bounty Boards
+//= iRO Tablones de Recompensas
 //===== By: ==================================================
 //= Ragno / AtlantisRO
 //===== Actual Version: ======================================
@@ -13,7 +13,7 @@
 //= Hunting Quest designed by iRO:
 //=    http://irowiki.org/wiki/Bounty_Board_Quests
 //===== How to Use: ==========================================
-//= Uses function "F_Bounty_Board" to manage the Bounty Boards
+//= Uses function "F_Bounty_Board" to manage the Tablones de Recompensas
 //= npc on cities.
 //= The function arguments are this:
 //= 	callfunc "F_Bounty_Board", MinLevel, MaxLevel, MsgHuntPlace, MsgOutLevel,
@@ -25,7 +25,7 @@ function	script	F_Bounty_Board	{
 	if (BaseLevel < getarg(0) || (BaseLevel > getarg(1) && getarg(1))){
 		for (.@i = 5; .@i < getargcount(); .@i += 4){
 			if (checkquest(getarg(.@i)) != -1){
-				mes "[Bounty Board]";
+				mes "[Tablón de Recompensas]";
 				mes "Estás listo para cobrar tu recompensa.";
 				mes "¿Qué recompensa quieres cobrar?";
 				next;
@@ -46,16 +46,16 @@ function	script	F_Bounty_Board	{
 		}
 		close;
 	}
-	mes "[Bounty Board]";
+	mes "[Tablón de Recompensas]";
 	mes "Has encontrado un tablón de anuncios lleno de carteles de búsqueda.";
 	mes "¿Quieres mirar más de cerca?";
 	next;
-	mes "[Bounty Board]";
+	mes "[Tablón de Recompensas]";
 	mes "Hay muchos anuncios de caza de monstruos.";
 	next;
 	switch(select("Revisar misiones de recompensa", "Cobrar recompensas", "¿Dónde voy a cazar?", "Busca a otros cazadores de recompensas.", "Quiero DEJAR de cazar", "No me interesa.")){
 	case 1:	// Check bounty missions
-		mes "[Bounty Board]";
+		mes "[Tablón de Recompensas]";
 		mes "Hay una lista de monstruos en el tablón.";
 		mes "Al revisarla, decides aceptar una tarea de caza.";
 		next;
@@ -64,33 +64,33 @@ function	script	F_Bounty_Board	{
 		.@menu$ = .@menu$ + "Cazar todo:Cancelar";
 		.@bounty = (select(.@menu$) * 4) + 1;
 		if (.@bounty > getargcount()+1){
-			mes "[Bounty Board]";
+			mes "[Tablón de Recompensas]";
 			mes "Has decidido no aceptar ninguna recompensa.";
 			close;
 		} else if (.@bounty == getargcount()+1){
 			for (.@i = 5; .@i < getargcount(); .@i += 4){
 				if (checkquest(getarg(.@i)) == -1)
 					setquest getarg(.@i);
-				.@HuntAllList$ = .@HuntAllList$ + (.@i+4 > getargcount()?" and ":(.@i > 5?", ":"")) + getmonsterinfo(getarg(.@i-1),MOB_NAME);
+				.@HuntAllList$ = .@HuntAllList$ + (.@i+4 > getargcount()?" y ":(.@i > 5?", ":"")) + getmonsterinfo(getarg(.@i-1),MOB_NAME);
 			}
-			mes "[Bounty Board]";
+			mes "[Tablón de Recompensas]";
 			mes "Hay una recompensa por cazar 150 " + .@HuntAllList$ + " cazarlos a todos.";
 			close;
 		}
 		.@monster$ = getmonsterinfo(getarg(.@bounty-1),MOB_NAME);
-		mes "[Bounty Board]";
+		mes "[Tablón de Recompensas]";
 		mes "Hay una recompensa por cazar 150 " + .@monster$ + "";
 		next;
 		if (select("Lo haré.", "Uhh, en realidad déjalo.") == 1){
 			if (checkquest(getarg(.@bounty),HUNTING) == -1)
 				setquest getarg(.@bounty);
-			mes "[Bounty Board]";
+			mes "[Tablón de Recompensas]";
 			mes "Has aceptado esta recompensa:";
 			mes .@monster$ + "";
 		}
 		close;
 	case 2:	// Collect bounty rewards
-		mes "[Bounty Board]";
+		mes "[Tablón de Recompensas]";
 		mes "Estás listo para cobrar tu recompensa.";
 		mes "¿Qué recompensa quieres cobrar?";
 		next;
@@ -100,7 +100,7 @@ function	script	F_Bounty_Board	{
 			case 3: close;
 		}
 	case 3:	// Where do I go to hunt?
-		mes "[Bounty Board]";
+		mes "[Tablón de Recompensas]";
 		switch(getarg(2)){
 			case 1: mes "Puedes cazarlos en la mazmorra. ¡Está justo frente a ti!"; break;
 			case 2: mes "Puedes cazarlos en los bosques que rodean Payon y en la Cueva al norte de Archer Village."; break;
@@ -113,7 +113,7 @@ function	script	F_Bounty_Board	{
 				.@bounty = (select("Golem", "Stalactic Golem", "Medusa", "Cancelar") * 4) + 1;
 				if (.@bounty > getargcount())
 					close;
-				mes "[Bounty Board]";
+				mes "[Tablón de Recompensas]";
 				if (checkquest(getarg(.@bounty),HUNTING) == -1){
 					mes "Actualmente no estás cazando "+getmonsterinfo(getarg(.@bounty-1),MOB_NAME)+"";
 					close;
@@ -138,24 +138,24 @@ function	script	F_Bounty_Board	{
 		}
 		close;
 	case 4:	// Search for other bounty hunters.
-		mes "[Bounty Board]";
+		mes "[Tablón de Recompensas]";
 		mes "Para encontrar jugadores con quienes formar grupo, haz clic en el botón [Booking] de tu menú de usuario o escribe \"/booking\" en el cuadro de chat para abrir la ventana.";
 		next;
-		mes "[Bounty Board]";
+		mes "[Tablón de Recompensas]";
 		mes "Luego haz clic en \"Search\" para ver todos los anuncios de grupos.";
 		mes "Para publicar un anuncio de búsqueda de grupo, escribe \"/recruit\" en el cuadro de chat.";
 		close;
 	case 5:	// I want to QUIT hunting
 		goto L_BountyDel;
 	case 6:	// Not interested.
-		mes "[Bounty Board]";
+		mes "[Tablón de Recompensas]";
 		mes "La vida está llena de peligros.";
 		mes "No vives la vida a menos que te pongas en peligro de vez en cuando.";
 		close;
 	}
 
 L_BountyOne:
-	mes "[Bounty Board]";
+	mes "[Tablón de Recompensas]";
 	mes "Recibirás ^FF00001 Eden Merit Badge si cobras todas juntas.^000000";
 	mes "Si no, zeny y EXP/JEXP se entregan por separado.";
 	mes "^FF0000Las cuentas VIP eligen cómo repartir la experiencia^000000.";
@@ -165,13 +165,13 @@ L_BountyOne:
 	.@menu$ = .@menu$ + "Cancelar";
 	.@bounty = (select(.@menu$) * 4) + 1;
 	if (.@bounty > getargcount()){
-		mes "^000000[Bounty Board]^000000";
+		mes "^000000[Tablón de Recompensas]^000000";
 		mes "Vuelve cuando tengas una recompensa completada.";
 		close;
 	}
 	if (checkquest(getarg(.@bounty),HUNTING) == 2){
 		if (vip_status(1)){
-			mes "^000000[Bounty Board]^000000";
+			mes "^000000[Tablón de Recompensas]^000000";
 			mes "¿Cómo distribuirás tu nueva experiencia?";
 			next;
 			.@vip_reward = select("^FF0000Tanto Base EXP como Job EXP^000000", "^0000FFSolo quiero Base EXP.^000000", "^FFA400Solo quiero Job EXP.^000000");
@@ -195,26 +195,26 @@ L_BountyOne:
 				break;
 		}
 	} else {
-		mes "^000000[Bounty Board]^000000";
+		mes "^000000[Tablón de Recompensas]^000000";
 		mes "La recompensa por cazar "+getmonsterinfo(getarg(.@bounty-1),MOB_NAME)+" no se ha completado.";
 	}
 	close;
 
 L_BountyAll:
-	mes "[Bounty Board]";
+	mes "[Tablón de Recompensas]";
 	mes "Vaya, ¿te crees un buen cazador, eh?";
 	mes "Déjame ver si realmente has cazado todos los monstruos que dijiste.";
 	next;
 	for (.@i = 5; .@i < getargcount(); .@i += 4){
 		if (checkquest(getarg(.@i),HUNTING) < 2){
-			mes "[Bounty Board]";
+			mes "[Tablón de Recompensas]";
 			mes "La recompensa por cazar todo no se ha completado.";
 			mes "No se tolerarán las mentiras.";
 			close;
 		}
 	}
 	if (vip_status(1)){
-		mes "^000000[Bounty Board]^000000";
+		mes "^000000[Tablón de Recompensas]^000000";
 		mes "¿Cómo distribuirás tu nueva experiencia?";
 		next;
 		.@vip_reward = select("^FF0000Tanto Base EXP como Job EXP^000000", "^0000FFSolo quiero Base EXP.^000000", "^FFA400Solo quiero Job EXP.^000000");
@@ -241,25 +241,25 @@ L_BountyAll:
 		}
 	}
 	getitem "Para_Logro_Badge",1;
-	mes "[Bounty Board]";
+	mes "[Tablón de Recompensas]";
 	mes "Aquí está tu recompensa.";
 	close;
 
 L_BountyDel:
-	mes "[Bounty Board]";
+	mes "[Tablón de Recompensas]";
 	mes "Revisaré qué misiones has aceptado hasta ahora.";
 	mes "¿Cuáles quieres abandonar?";
 	next;
 	for (.@i = 5; .@i < getargcount(); .@i += 4){
 		if (checkquest(getarg(.@i),HUNTING) == 1){
 			.@monster$ = getmonsterinfo(getarg(.@i-1),MOB_NAME);
-			mes "[Bounty Board]";
+			mes "[Tablón de Recompensas]";
 			mes "NO has completado la " + .@monster$ + " misión de caza.";
 			mes "¿Quieres continuar o abandonar?";
 			next;
 			if (select("Sigue cazando "+.@monster$, "^FF0000Deshazte de mi misión^000000") == 2){
 				erasequest getarg(.@i);
-				mes "[Bounty Board]";
+				mes "[Tablón de Recompensas]";
 				mes "Todos tus registros de esta misión se han borrado.";
 				close2;
 				.@questerased = 1;
