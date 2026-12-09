@@ -1,0 +1,64 @@
+//===== OzRo ================================================
+//= Logi - imp del Volcan de Thor; quiz Volundr -> ascua
+//= Fallo: cooldown ozro_brasa_cd (1 hora) - var legacy
+//============================================================
+
+thor_v01,150,150,4	script	Logi#ozro	1837,{
+	mes "[Logi]";
+	if (ozro_volund >= 2) {
+		mes "Ya llevas mi ascua, amigo de Volundr.";
+		mes "No quiero volver a verte. Al menos... no por ahora.";
+		close;
+	}
+	if (ozro_volund < 1) {
+		mes "Piérdete.";
+		mes "Que la espada incandescente de Surtr te queme el orgullo antes de que vuelvas a molestarme.";
+		close;
+	}
+	if (ozro_brasa_cd > gettimetick(2)) {
+		mes "Las mentiras huelen peor que el azufre.";
+		mes "No quiero volver a verte. Al menos... no por ahora.";
+		close;
+	}
+	mes "Volundr fue mi amigo. Quien es amigo suyo... puede serlo mío.";
+	mes "Demuestra que lo que dices es cierto: que de verdad conoces a mi amigo Volundr.";
+	next;
+	if (select("Acepto la prueba:Mejor luego") == 2) {
+		mes "[Logi]";
+		mes "Huye, entonces, como la humareda ante el viento. El fuego no espera cobardes.";
+		close;
+	}
+	.@ok = 0;
+	mes "[Logi]";
+	mes "Uno: ¿Quién encadenó a Volundr y lo forzó a trabajar?";
+	next;
+	.@a = select("El rey Nidud:El dios Odín:Un dragón de Mjolnir:El gremio de Geffen");
+	if (.@a == 1) .@ok += 1;
+	mes "[Logi]";
+	mes "Dos: ¿Cómo escapó de su prisión en la isla?";
+	next;
+	.@a = select("Sobornó a los guardias:Se hizo alas y voló:Invocó a Thor:Nadó hasta Alberta");
+	if (.@a == 2) .@ok += 1;
+	mes "[Logi]";
+	mes "Tres: ¿Qué oficio lo hizo leyenda en Midgard?";
+	next;
+	.@a = select("Pescador de sirenas:Bardo de Niflheim:Maestro herrero:Minero de gemas");
+	if (.@a == 3) .@ok += 1;
+
+	if (.@ok < 3) {
+		ozro_brasa_cd = gettimetick(2) + 3600;
+		mes "[Logi]";
+		mes "¡Cómo te atreves a mentirme!";
+		mes "Más te vale huir de aquí antes de que este cráter te trague entero.";
+		close;
+	}
+	ozro_volund = 2;
+	ozro_brasa_cd = 0;
+	mes "[Logi]";
+	mes "Lleva esta ascua cerca de tu corazón.";
+	mes "Que la voluntad de Volundr te acompañe.";
+	next;
+	mes "[Logi]";
+	mes "Lárgate antes de que yo mismo te arroje dentro del volcán.";
+	close;
+}

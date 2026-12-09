@@ -1,30 +1,74 @@
 //===== OzRo ================================================
-//= Einar el Carretero - faucet diario Rune-Midgard
-//= Ventanas: 15:00 y 19:00 (reloj map-server / America/Bogota)
-//= 30 min | Bronce 5% Plata 1% Oro 0.1%
+//= Einar el Carretero - faucet diario campos RM
+//= Ventanas 15:00 y 19:00 | 30 min drops | fases pre/evento/post
+//= Presente: 1h antes, evento, 1h despues. Resto: oculto.
 //============================================================
 
 alberta,186,155,4	script	Einar el Carretero	85,{
 	callsub S_EnsureDayMap;
-	mes "[Einar el Carretero]";
-	mes "Llegué a Alberta y vi la carreta hecha astillas. Las monedas OzRo se fueron con la ruta...";
-	mes "Cada día cruzo campos distintos de Rune-Midgard. Hoy pasé por ^0000FF"+$OzRo_CoinMap$+"^000000.";
-	next;
-	if ($OzRo_CoinUntil > gettimetick(2)) {
-		.@min = ($OzRo_CoinUntil - gettimetick(2) + 59) / 60;
-		mes "[Einar el Carretero]";
-		mes "Justo ahora los bichos de ese mapa todavía tintinean.";
-		mes "Te quedan unos ^0000FF"+.@min+"^000000 minuto(s) de ventana.";
-		next;
-	} else {
-		mes "[Einar el Carretero]";
-		mes "Cuando termino la ruta -a las ^0000FF15:00^000000 y otra vez a las ^0000FF19:00^000000- media hora sueltan monedas:";
-		mes "bronce fácil, algo de plata, casi nada de oro.";
-		next;
+	.@phase = callsub(S_Phase);
+
+	if (.@phase == 0) {
+		// No deberia verse; por si acaso
+		close;
 	}
+
+	if (.@phase == 1) {
+		mes "[Einar el Carretero]";
+		mes "Acabo de llegar. Estoy revisando la mercancía...";
+		mes "La carreta otra vez hecha un desastre. Tendré que repararla antes de seguir.";
+		close;
+	}
+
+	if (.@phase == 3) {
+		mes "[Einar el Carretero]";
+		mes "Ya debe ser demasiado tarde.";
+		mes "Mis preciosas monedas se perdieron para siempre...";
+		close;
+	}
+
+	// Fase evento
 	mes "[Einar el Carretero]";
-	mes "Si quieres bronce para Sigrid, caza donde yo pasé hoy. No invento mapas: Rune-Midgard y nada de tierras lejanas.";
-	close;
+	mes "No sé si se me perdieron algunas monedas en el camino...";
+	mes "Y encima tengo que reparar la carreta. Menudo día.";
+	next;
+	switch (select("¿Por dónde pasaste?:Dejarlo en paz")) {
+	case 1:
+		mes "[Einar el Carretero]";
+		mes "Los monstruos se llevaron lo mío. Seguro que aún andan por ahí, tintineando.";
+		mes "Hoy pasé cerca de ^0000FF"+$OzRo_CoinMap$+"^000000. Si encuentras algo... bueno, ya no es mío.";
+		close;
+	case 2:
+		mes "[Einar el Carretero]";
+		mes "Sí, sí. Yo sigo con la carreta.";
+		close;
+	}
+	end;
+
+S_Phase:
+	// 0 ausente | 1 pre (1h) | 2 evento (30m) | 3 post (1h)
+	.@t = gettime(3) * 60 + gettime(2);
+	setarray .@start[0], 15 * 60, 19 * 60;
+	.@i = 0;
+	while (.@i < 2) {
+		.@s = .@start[.@i];
+		if (.@t >= .@s - 60 && .@t < .@s)
+			return 1;
+		if (.@t >= .@s && .@t < .@s + 30)
+			return 2;
+		if (.@t >= .@s + 30 && .@t < .@s + 90)
+			return 3;
+		.@i++;
+	}
+	return 0;
+
+S_ApplyVisibility:
+	.@phase = callsub(S_Phase);
+	if (.@phase == 0)
+		hideonnpc "Einar el Carretero";
+	else
+		hideoffnpc "Einar el Carretero";
+	return;
 
 S_EnsureDayMap:
 	.@day = gettime(7) * 512 + gettime(6) * 32 + gettime(5);
@@ -54,21 +98,34 @@ S_EnsureDayMap:
 S_Pulse:
 	callsub S_EnsureDayMap;
 	$OzRo_CoinUntil = gettimetick(2) + 1800;
-	announce "[Einar] Fin de ruta: monedas OzRo en "+$OzRo_CoinMap$+" (30 min).",bc_all,0xFFD27F;
+	announce "Parece que un mercader ha perdido algunas monedas; serán del primero que las encuentre.",bc_all,0xFFD27F;
+	hideoffnpc "Einar el Carretero";
+	end;
+
+OnClock1400:
+OnClock1800:
+	hideoffnpc "Einar el Carretero";
 	end;
 
 OnClock1500:
+OnClock1900:
 	callsub S_Pulse;
 	end;
 
-OnClock1900:
-	callsub S_Pulse;
+OnClock1530:
+OnClock1930:
+	$OzRo_CoinUntil = 0;
+	hideoffnpc "Einar el Carretero";
+	end;
+
+OnClock1630:
+OnClock2030:
+	hideonnpc "Einar el Carretero";
 	end;
 
 OnNPCKillEvent:
 	if ($OzRo_CoinUntil <= gettimetick(2)) end;
 	if ($OzRo_CoinMap$ == "" || strcharinfo(3) != $OzRo_CoinMap$) end;
-	// 5% bronce, 1% plata, 0.1% oro (tiradas independientes)
 	if (rand(10000) < 500)
 		if (checkweight(35004,1)) getitem 35004,1;
 	if (rand(10000) < 100)
@@ -79,5 +136,6 @@ OnNPCKillEvent:
 
 OnInit:
 	callsub S_EnsureDayMap;
+	callsub S_ApplyVisibility;
 	end;
 }

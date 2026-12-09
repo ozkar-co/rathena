@@ -1,51 +1,49 @@
 //===== OzRo ================================================
 //= Kael - alquimista en isla Alberta (alb2trea)
-//= Favor: muestras del Barco Hundido -> permiso de taller
+//= Muestras Barco Hundido -> confianza / taller
 //============================================================
 
 alb2trea,72,78,4	script	Kael	754,{
-	mes "[Kael]";
-	mes "Cuidado con ese frasco... bueno, ya se evaporó la mitad. Soy Kael.";
-	mes "Estoy midiendo cómo el mar muerde al metal. Alberta paga el viaje; yo pongo el estómago.";
-	next;
-
 	if (ozro_volund >= 4) {
 		mes "[Kael]";
-		mes "Tu favor está saldado. Dile a Sigrid que puede usar mi taller y el alambique cuando quiera.";
-		mes "Y si rompe algo, que no me busque.";
+		mes "Amigo mío, gracias por tu ayuda. Sabes que puedes contar conmigo para lo que necesites.";
+		mes "Mi taller es tuyo cuando lo requieras.";
 		close;
 	}
 	if (ozro_volund < 2) {
 		mes "[Kael]";
-		mes "Si Sigrid te mandó, primero arregla lo suyo del fuego. Luego hablamos de talleres.";
+		mes "...";
+		mes "Está demasiado concentrado en sus experimentos.";
 		close;
 	}
 	if (ozro_volund == 2) {
-		mes "[Kael]";
-		mes "Ah, la herrera. Claro que conoce mi nombre: me debe una discusión de hace años.";
 		ozro_volund = 3;
 	}
 	if (ozro_volund == 3) {
 		mes "[Kael]";
-		mes "Puedo dejarle el taller... si me traes muestras del ^0000FFBarco Hundido^000000 (entrada aquí en la isla).";
-		mes "Necesito ^0000FF20 Huesos de Esqueleto^000000 y ^0000FF10 Mucosas Pegajosas^000000. Corrosión y resto de tripulación: datos perfectos.";
+		mes "Estoy investigando el naufragio... y a los monstruos que hicieron de ese lugar su hogar.";
+		mes "Necesito algunas muestras para mi investigación.";
+		next;
+		mes "[Kael]";
+		mes "^0000FF20 Huesos de Esqueleto^000000 y ^0000FF10 Mucosas Pegajosas^000000.";
+		mes "Si me pudieras ayudar, te estaría eternamente agradecido.";
 		next;
 		if (select("Entregar muestras:Ahora no") == 2) {
 			mes "[Kael]";
-			mes "El mar no se apura. Yo sí un poco.";
+			mes "Cuando puedas, entonces. Yo seguiré aquí.";
 			close;
 		}
 		if (countitem(932) < 20 || countitem(938) < 10) {
 			mes "[Kael]";
-			mes "Todavía te faltan piezas. Pirate Skeleton y lo que se les pegue en treasure01, suele bastar.";
+			mes "Aún me faltan piezas. Cuando las tengas, tráemelas.";
 			close;
 		}
 		delitem 932,20;
 		delitem 938,10;
 		ozro_volund = 4;
 		mes "[Kael]";
-		mes "Excelente. Con esto cierro la bitácora de la semana.";
-		mes "Favor cobrado: Sigrid puede usar mi taller. Vuelve con ella; yo seguiré con la marea.";
+		mes "Amigo mío, gracias por tu ayuda. Sabes que puedes contar conmigo para lo que necesites.";
+		mes "Mi taller es tuyo cuando lo requieras.";
 		close;
 	}
 	end;

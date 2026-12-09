@@ -9,7 +9,7 @@ Estado: **WIP** — rama `feat/ozro-refine-monedas-da09`.
 | **Blacksmith Blessing** (6635) | Sink: **2× Moneda de Bronce** (`35004`) vía barter de Sigrid (tras quest) |
 | **Enriched** | Abrir farm/craft (slice posterior) |
 | **HD** | Alternativa económica (soft fail −1); no junto con Blessing |
-| **Einar** | Faucet diario de monedas en campos de **Rune-Midgard** |
+| **Einar** | Faucet diario de monedas en campos (pool acotado en script) |
 
 Blessings oficiales por salto (arma típica): **1 → 2 → 4 → 7 → 11 → 16 → 22**.
 
@@ -22,23 +22,24 @@ Blessings oficiales por salto (arma típica): **1 → 2 → 4 → 7 → 11 → 1
 
 ### Flujo de quest
 
-1. **Sigrid** (Geffen) — ofrece historia de Volundr; pide la ascua para poder trabajar a su modo.
-2. **Brasa** (imp, `thor_v01`) — quiz sobre Volundr. Acierto → concede la ascua. Fallo → **cooldown**.
-3. **Kael** (`alb2trea`, isla de Alberta; barco desde Alberta) — investiga muestras; el jugador le ayuda → Kael debe un favor: **permiso de usar su taller**.
-4. Vuelta a **Sigrid** → desbloquea **barter** Blessing ↔ 2 bronces.
+1. **Sigrid** (Geffen) — historia de Volundr; necesita ascua + taller.
+2. **Logi** (imp, `thor_v01`) — amigo de Volundr; quiz. Acierto → ascua. Fallo → cooldown (Sigrid avisa que se calme).
+3. **Kael** (`alb2trea`) — investiga el naufragio; el jugador trae muestras → confianza / taller.
+4. Vuelta a **Sigrid** → barter Blessing ↔ 2 bronces.
 
 ### Einar el Carretero (Alberta)
 
-Al llegar a Alberta ve la carreta rota. Cada día sigue una **ruta distinta** solo por campos de **Rune-Midgard** (sin Schwartzvald, Arunafeltz, islas ni zonas lejanas).
+Visible solo en franjas alrededor de las ventanas. Rutas del día = pool de campos en el script (**autor:** no ampliar el pool sin decisión; no verbalizar esa regla en diálogo).
 
-- Ventanas de “fin de ruta”: **15:00 y 19:00** (reloj del map-server; objetivo **America/Bogota**), **30 min** cada una.
-- Ese día, un mapa fijo (seed por fecha). Hablar con Einar = saber **por dónde pasó hoy**.
-- Durante la ventana, kills en ese mapa:
+- **1 h antes** (14:00 / 18:00): llegó; revisa mercancía / carreta.
+- **Evento** 15:00 y 19:00, **30 min**: monedas “regadas”; el jugador puede preguntar por dónde pasó.
+- **1 h después**: lamenta que ya es tarde; monedas perdidas.
+- **Resto del tiempo:** oculto.
+- Anuncio global al abrir ventana: tono de chisme (sin marca de servidor).
+- Drops en el mapa del día mientras dura la ventana:
   - Bronce `35004` **5%**
   - Plata `35003` **1%**
   - Oro `35002` **0.1%**
-
-Mapas elegidos vía API `ro.ozkr.net` (`category=Field`, `isAccessible`, filtros RM).
 
 ## Variables / scripts
 
@@ -50,7 +51,7 @@ Mapas elegidos vía API `ro.ozkr.net` (`category=Field`, `isAccessible`, filtros
 | `$OzRo_CoinUntil` | fin de la ventana activa |
 | `$OzRo_CoinDay` | clave de fecha del mapa |
 
-NPCs: `sigrid_yunque.txt`, `brasa_imp.txt`, `kael_alquimista.txt`, `einar_carretero.txt`.
+NPCs: `sigrid.txt`, `logi_imp.txt`, `kael_alquimista.txt`, `einar_carretero.txt`.
 
 ## API
 
