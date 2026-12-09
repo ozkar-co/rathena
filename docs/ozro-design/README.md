@@ -4,6 +4,12 @@ Documentación viva de ideas, sistemas y decisiones para el servidor privado OzR
 
 > **Filosofía:** No esperar a tener el servidor balanceado y listo para disfrutarlo. Ir armando, probando y ajustando mientras se juega. La retroalimentación de cada sesión alimenta el diseño.
 
+## En curso
+
+| Archivo | Qué |
+|---------|-----|
+| [hunting-missions-ozro.md](./hunting-missions-ozro.md) | Hunting Missions rewrite: ciudad/día, plata, gacha hats |
+
 ## Cómo usar estos documentos
 
 Cada archivo es independiente y editable. Convenciones:
