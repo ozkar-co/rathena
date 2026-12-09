@@ -21,6 +21,7 @@ Estado: **en curso** — reglas para escribir o revisar diálogos custom. No es 
 - Bloques cortos: una idea por `mes`; `next` entre beats.
 - Cabecera estable: `mes "[Nombre]";`.
 - Menús con `select` / `prompt` en español claro; opción de salir visible.
+- Las opciones de `select` son **acciones que toma el jugador** o **cosas que el jugador dice**.
 - Lore sí; wall of text no.
 
 ## Estilo de escritura (invariantes)
@@ -37,6 +38,10 @@ Estas líneas son para quien escribe. **No son diálogo.** No las cites ni las d
 8. **Nombres y epítetos solo aprobados.**
 9. **Sin marca de servidor** en boca del NPC ni en anuncios.
 10. **El texto debe cumplir lo que el script hace**; no inventar mecánicas en el diálogo.
+11. **Estado o deseo ≠ contraprestación.** La necesidad del NPC se expresa como estado o deseo en personaje, no como trueque declarado de sistema.
+12. **Sutileza sobre justificación.** Una sugerencia en el mundo basta; no explicar por qué el jugador debería actuar.
+13. **Dato de autor no se recita.** Descripciones de ítem, docs y notas sirven para decidir qué omitir; no para citarlas en el diálogo.
+14. **Lore multi-beat cuando el diseño lo pide.** Recortar mecánica no autoriza vaciar el contexto del mundo.
 
 ## Flujo al escribir
 
