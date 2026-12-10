@@ -3,8 +3,9 @@
 //= Aldebaran - elaboración de pociones por encargo
 //===== Description: =========================================
 //= Recibe materiales de Pharmacy + fee bajo.
-//= Intenta cada poción al 60% con efectos EF_PHARMACY_OK/FAIL.
+//= Resuelve el lote en silencio; un FX final OK/FAIL (>50% éxitos).
 //= Encoding: Latin-1 (ISO-8859-1)
+//= Frasco: Empty Potion Bottle (1093), como AM_PHARMACY.
 //============================================================
 
 aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
@@ -48,11 +49,12 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		mes .npc$;
 		mes "Éxito base: ^0000FF" + .success_rate + "%^000000.";
 		mes "Puedo hacer hasta " + .max_batch + " intentos seguidos.";
-		mes "Verás el efecto de Pharmacy en cada uno.";
+		mes "Al terminar verás un solo efecto de Pharmacy,";
+		mes "según si salió más de la mitad bien.";
 		next;
 		mes .npc$;
-		mes "Importante: el frasco es ^0000FFEmpty Bottle^000000";
-		mes "o ^0000FFEmpty Potion Bottle^000000. Cualquiera de los dos vale.";
+		mes "El frasco es el de Pharmacy: ^0000FFEmpty Potion Bottle^000000.";
+		mes "El Medicine Bowl se compra en el gremio.";
 		next;
 		mes .npc$;
 		mes "Recetas por intento:";
@@ -89,16 +91,16 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 	.@have_mat2 = 0;
 	if (.mat2_id[.@r] > 0)
 		.@have_mat2 = countitem(.mat2_id[.@r]);
-	.@have_bottle = countitem(.bottle_id) + countitem(.bottle_alt_id);
+	.@have_bottle = countitem(.bottle_id);
 	.@have_bowl = countitem(.bowl_id);
 
 	mes .npc$;
 	mes "Resumen para ^0000FF" + .@qty + "^000000 intentos:";
-	mes "- " + getitemname(.mat1_id[.@r]) + " x" + .@need_mat1 + " (tienes " + .@have_mat1 + ")";
+	mes "- " + getitemname(.mat1_id[.@r]) + " x" + .@need_mat1;
 	if (.mat2_id[.@r] > 0)
-		mes "- " + getitemname(.mat2_id[.@r]) + " x" + .@need_mat2 + " (tienes " + .@have_mat2 + ")";
-	mes "- Empty Bottle / Empty Potion Bottle x" + .@need_bottle + " (tienes " + .@have_bottle + ")";
-	mes "- " + getitemname(.bowl_id) + " x" + .@need_bowl + " (tienes " + .@have_bowl + ")";
+		mes "- " + getitemname(.mat2_id[.@r]) + " x" + .@need_mat2;
+	mes "- " + getitemname(.bottle_id) + " x" + .@need_bottle;
+	mes "- " + getitemname(.bowl_id) + " x" + .@need_bowl;
 	mes "- Fee: " + F_InsertComma(.@cost) + "z";
 	next;
 
@@ -133,13 +135,13 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		if (.mat2_id[.@r] > 0 && .@have_mat2 < .@need_mat2)
 			mes "^FF0000- " + getitemname(.mat2_id[.@r]) + ": " + .@have_mat2 + "/" + .@need_mat2 + "^000000";
 		if (.@have_bottle < .@need_bottle)
-			mes "^FF0000- Empty Bottle / Empty Potion Bottle: " + .@have_bottle + "/" + .@need_bottle + "^000000";
+			mes "^FF0000- " + getitemname(.bottle_id) + ": " + .@have_bottle + "/" + .@need_bottle + "^000000";
 		if (.@have_bowl < .@need_bowl)
 			mes "^FF0000- " + getitemname(.bowl_id) + ": " + .@have_bowl + "/" + .@need_bowl + "^000000";
 		next;
 		mes .npc$;
-		mes "El Medicine Bowl se compra en el gremio de alquimistas.";
-		mes "Los frascos pueden ser Empty Bottle o Empty Potion Bottle.";
+		mes "Empty Potion Bottle es el frasco de Pharmacy.";
+		mes "Medicine Bowl se compra en el gremio de alquimistas.";
 		close;
 	}
 
@@ -153,17 +155,7 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 	delitem .mat1_id[.@r], .@need_mat1;
 	if (.mat2_id[.@r] > 0)
 		delitem .mat2_id[.@r], .@need_mat2;
-	// Prefer Empty Potion Bottle, then Empty Bottle
-	.@left = .@need_bottle;
-	.@from_potion = countitem(.bottle_alt_id);
-	if (.@from_potion > .@left)
-		.@from_potion = .@left;
-	if (.@from_potion > 0) {
-		delitem .bottle_alt_id, .@from_potion;
-		.@left -= .@from_potion;
-	}
-	if (.@left > 0)
-		delitem .bottle_id, .@left;
+	delitem .bottle_id, .@need_bottle;
 	delitem .bowl_id, .@need_bowl;
 
 	mes .npc$;
@@ -171,17 +163,16 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 	close2;
 
 	.@ok = 0;
-	.@fail = 0;
 	for (.@i = 0; .@i < .@qty; .@i++) {
-		if (rand(100) < .success_rate) {
-			specialeffect EF_PHARMACY_OK;
+		if (rand(100) < .success_rate)
 			.@ok++;
-		} else {
-			specialeffect EF_PHARMACY_FAIL;
-			.@fail++;
-		}
-		sleep2 .delay_ms;
 	}
+	.@fail = .@qty - .@ok;
+
+	if (.@ok * 2 > .@qty)
+		specialeffect EF_PHARMACY_OK;
+	else
+		specialeffect EF_PHARMACY_FAIL;
 
 	if (.@ok > 0)
 		getitem .result_id[.@r], .@ok;
@@ -199,10 +190,8 @@ OnInit:
 	.npc$ = "[Maretta]";
 	.success_rate = 60; // percent
 	.max_batch = 50;
-	.delay_ms = 450;
-	.bowl_id = 7134;       // Medicine_Bowl
-	.bottle_id = 713;      // Empty_Bottle (comun)
-	.bottle_alt_id = 1093; // Empty_Potion (Pharmacy)
+	.bowl_id = 7134;   // Medicine_Bowl
+	.bottle_id = 1093; // Empty_Potion (Pharmacy)
 
 	// Red Potion - Red Herb
 	.name$[0] = "Red Potion";
@@ -210,7 +199,7 @@ OnInit:
 	.fee[0] = 10;
 	.mat1_id[0] = 507; .mat1_amt[0] = 1; // Red_Herb
 	.mat2_id[0] = 0;   .mat2_amt[0] = 0;
-	.req_desc$[0] = "1 Red Herb, 1 Empty Bottle, 1 Medicine Bowl";
+	.req_desc$[0] = "1 Red Herb, 1 Empty Potion Bottle, 1 Medicine Bowl";
 
 	// Yellow Potion - Yellow Herb
 	.name$[1] = "Yellow Potion";
@@ -218,7 +207,7 @@ OnInit:
 	.fee[1] = 50;
 	.mat1_id[1] = 508; .mat1_amt[1] = 1; // Yellow_Herb
 	.mat2_id[1] = 0;   .mat2_amt[1] = 0;
-	.req_desc$[1] = "1 Yellow Herb, 1 Empty Bottle, 1 Medicine Bowl";
+	.req_desc$[1] = "1 Yellow Herb, 1 Empty Potion Bottle, 1 Medicine Bowl";
 
 	// White Potion - White Herb
 	.name$[2] = "White Potion";
@@ -226,7 +215,7 @@ OnInit:
 	.fee[2] = 150;
 	.mat1_id[2] = 509; .mat1_amt[2] = 1; // White_Herb
 	.mat2_id[2] = 0;   .mat2_amt[2] = 0;
-	.req_desc$[2] = "1 White Herb, 1 Empty Bottle, 1 Medicine Bowl";
+	.req_desc$[2] = "1 White Herb, 1 Empty Potion Bottle, 1 Medicine Bowl";
 
 	// Blue Potion - Blue Herb + Scell
 	.name$[3] = "Blue Potion";
@@ -234,7 +223,7 @@ OnInit:
 	.fee[3] = 400;
 	.mat1_id[3] = 510; .mat1_amt[3] = 1; // Blue_Herb
 	.mat2_id[3] = 911; .mat2_amt[3] = 1; // Scell
-	.req_desc$[3] = "1 Blue Herb, 1 Scell, 1 Empty Bottle, 1 Medicine Bowl";
+	.req_desc$[3] = "1 Blue Herb, 1 Scell, 1 Empty Potion Bottle, 1 Medicine Bowl";
 
 	.recipe_count = 4;
 	end;
