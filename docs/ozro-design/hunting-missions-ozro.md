@@ -8,16 +8,18 @@ Script: `npc/custom/ozro/hunting_rastreadores.txt`
 Tras una **rencilla** con gremio/oficiales trabaja **fuera del radar**.  
 **Othman** — socio: tratos, trofeos (gacha) y el que la convence cuando alguien vale.
 
-## Gate (cuenta)
+## Gate (cuenta) — autor
+
+Flujo interno (el diálogo **no** lo narra como tutorial):
 
 | Paso | Qué |
 | --- | --- |
-| 1 | Liora te echa: *búscame mañana* (aprende que viajan). `#ozro_hunt_day` |
-| 2 | Otro día: aún no confía → habla con Othman |
-| 3 | Othman cuenta la rencilla / el negocio → vuelve a convencerla |
-| 4 | Intentas convencer a Liora → te manda a la prueba de Othman |
-| 5 | Othman asigna **encargo aleatorio** del pool mid |
-| 6 | Entregas → Othman habla con ella → `#ozro_hunt_ok` → contratos |
+| 1 | Liora desconfía; *mañana* + viajan. `#ozro_hunt_day` |
+| 2 | Otro día: rencilla; deja entrever a Othman sin mandarte |
+| 3 | Othman mide / cuenta a medias → ella otra vez |
+| 4 | Conflicto con Liora → deuda con Othman |
+| 5 | Encargo aleatorio mid (sin pistas de farm) |
+| 6 | Entrega → `#ozro_hunt_ok` → contratos |
 
 ## Pool de encargo (elige 1 al azar)
 
