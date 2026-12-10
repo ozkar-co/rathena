@@ -3,6 +3,7 @@
 //= Lore A+B: contratos fuera del radar tras rencilla
 //= Gate multi-dia + encargo aleatorio mid (pool)
 //= 7 ciudades | plata 35003 | Latin-1 | tuteo
+//= Cutins: ozro_liora / ozro_othman (ozro_cutins.grf)
 //= Pool errand: IDs/qty en script; farm spots = dato de autor, no dialogo
 //============================================================
 
@@ -52,6 +53,7 @@ function	script	F_OzRo_HuntDay	{
 }
 
 function	script	F_OzRo_Liora	{
+	cutin "ozro_liora",2;
 	.@n$ = "[Liora]";
 	mes .@n$;
 	mes "Si buscas reconocimiento, te equivocaste de persona.";
@@ -63,9 +65,13 @@ function	script	F_OzRo_Liora	{
 		mes "Hoy paramos aquí. El mercader de al lado ya está oliendo negocio.";
 		next;
 		if (!#ozro_hunt_mob)
-			.@m = select("Busco trabajo:Cuéntame de ustedes:Me largo");
+			.@m = prompt("Busco trabajo:Cuéntame de ustedes:Me largo");
 		else
-			.@m = select("¿Cómo va el contrato?:Quiero abandonar:Cuéntame de ustedes:Me largo");
+			.@m = prompt("¿Cómo va el contrato?:Quiero abandonar:Cuéntame de ustedes:Me largo");
+		if (.@m == 255) {
+			cutin "",255;
+			end;
+		}
 		if (!#ozro_hunt_mob) {
 			if (.@m == 1) { callfunc "F_OzRo_HuntNew"; end; }
 			if (.@m == 2) {
@@ -79,35 +85,52 @@ function	script	F_OzRo_Liora	{
 				next;
 				mes .@n$;
 				mes "Te recomiendo que no nos pierdas el rastro.";
-				close;
+				close2;
+				cutin "",255;
+				end;
 			}
 			mes .@n$;
 			mes "Como quieras.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		if (.@m == 1) { callfunc "F_OzRo_HuntStatus"; end; }
 		if (.@m == 2) {
 			mes .@n$;
 			mes "Si abandonas, te arrepentirás...";
 			next;
-			if (select("Aun así, lo dejo:Mejor sigo") == 2) {
+			.@a = prompt("Aun así, lo dejo:Mejor sigo");
+			if (.@a == 255) {
+				cutin "",255;
+				end;
+			}
+			if (.@a == 2) {
 				mes .@n$;
 				mes "Entonces deja de perder el tiempo.";
-				close;
+				close2;
+				cutin "",255;
+				end;
 			}
 			#ozro_hunt_mob = 0; #ozro_hunt_need = 0; #ozro_hunt_have = 0; #ozro_hunt_zeny = 0; #ozro_hunt_map$ = "";
 			mes .@n$;
 			mes "Cuando quieras otro contrato, ya sabes dónde encontrarme... o quizás no.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		if (.@m == 3) {
 			mes .@n$;
 			mes "Un trabajo a la vez. Cobras unas monedas. Cada día, otro rincón del mapa.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		mes .@n$;
 		mes "Largo.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate < 1) {
@@ -118,19 +141,24 @@ function	script	F_OzRo_Liora	{
 		mes "He visto demasiados héroes de feria. Gente que jura poder y se quiebra al primer aullido.";
 		mes "Yo no firmo con desconocidos. Y menos con un novato que todavía huele a Poring.";
 		next;
-		switch (select("No soy un novato:Solo quiero trabajo:Mejor me voy")) {
-		case 3:
+		.@m = prompt("No soy un novato:Solo quiero trabajo:Mejor me voy");
+		if (.@m == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@m == 3) {
 			mes .@n$;
 			mes "Sabia decisión. El camino es largo y yo no soy hospitalaria.";
-			close;
-		case 1:
+			close2;
+			cutin "",255;
+			end;
+		}
+		if (.@m == 1) {
 			mes .@n$;
 			mes "Eso dicen todos. Las palabras no pesan; las botas, sí.";
-			break;
-		case 2:
+		} else {
 			mes .@n$;
 			mes "Trabajo hay. Confianza, no.";
-			break;
 		}
 		next;
 		mes .@n$;
@@ -138,7 +166,9 @@ function	script	F_OzRo_Liora	{
 		mes "Y reza por encontrarme. No somos un puesto fijo.";
 		#ozro_hunt_gate = 1;
 		#ozro_hunt_day = callfunc("F_OzRo_HuntDay");
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate == 1) {
@@ -147,7 +177,9 @@ function	script	F_OzRo_Liora	{
 			mes .@n$;
 			mes "Todavía no. Dije mañana, no 'en un rato'.";
 			mes "Si no me encuentras aquí, quizás esté en otro lugar...";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		mes .@n$;
 		mes "Miren nada más. Volviste. Eso no te hace útil... solo terco.";
@@ -160,33 +192,42 @@ function	script	F_OzRo_Liora	{
 		mes "Ese que trafica a mi sombra ya te está midiendo. No le digas que te mandé.";
 		mes "Si te acerca, será porque le conviene. A mí aún no.";
 		#ozro_hunt_gate = 2;
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate == 2) {
 		mes .@n$;
 		mes "¿Otra vez? No estoy de humor para promesas.";
 		mes "Si tienes algo que demostrar, no es delante de mí... todavía.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate == 3) {
 		mes .@n$;
 		mes "Ah. Ya te soltó veneno al oído. Se te nota en la cara.";
 		next;
-		switch (select("Sé lo del gremio:Quiero cazar contigo:Esto no vale la pena")) {
-		case 3:
+		.@m = prompt("Sé lo del gremio:Quiero cazar contigo:Esto no vale la pena");
+		if (.@m == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@m == 3) {
 			mes .@n$;
 			mes "Entonces desaparece. Menos ruido para mí.";
-			close;
-		case 1:
+			close2;
+			cutin "",255;
+			end;
+		}
+		if (.@m == 1) {
 			mes .@n$;
 			mes "¿Lo 'sabes'? No sabes nada. Ellos sonríen y firman, y cuando ya no sirves te dejan fuera del mapa.";
-			break;
-		case 2:
+		} else {
 			mes .@n$;
 			mes "Cazar conmigo no es gloria. Es sucio, es pago, y a veces es correr antes de que llegue una insignia.";
-			break;
 		}
 		next;
 		mes .@n$;
@@ -196,22 +237,29 @@ function	script	F_OzRo_Liora	{
 		mes .@n$;
 		mes "Si sobrevives a su idea de 'favor', hablamos. Si no, al menos habrás entretenido al mercader.";
 		#ozro_hunt_gate = 4;
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate == 4 || #ozro_hunt_gate == 5) {
 		mes .@n$;
 		mes "Mientras él tenga cuentas abiertas contigo, yo no.";
 		mes "No me mires como si pudiera saltarme eso. Así sobrevivimos.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	mes .@n$;
 	mes "...";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
 
 function	script	F_OzRo_Othman	{
+	cutin "ozro_othman",2;
 	.@n$ = "[Othman]";
 	mes .@n$;
 	mes "Othman. Yo vendo lo que el camino deja... y a veces lo que la gente no quiere admitir que necesita.";
@@ -222,18 +270,26 @@ function	script	F_OzRo_Othman	{
 		mes "Trofeos de campaña. Sombreros, rarezas de ruta. Nada santo.";
 		mes "Se pagan con ^0000FFMonedas de Plata^000000. Tú eliges cuánto arriesgar.";
 		next;
-		.@t = select("1 de plata:2 de plata:3 de plata:5 de plata:8 de plata:10 de plata:Solo miro");
+		.@t = prompt("1 de plata:2 de plata:3 de plata:5 de plata:8 de plata:10 de plata:Solo miro");
+		if (.@t == 255) {
+			cutin "",255;
+			end;
+		}
 		if (.@t == 7) {
 			mes .@n$;
 			mes "Cuando pique la curiosidad, aquí estaré... si es el día de esta ciudad.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		setarray .@cost[1],0,1,2,3,5,8,10;
 		.@pay = .@cost[.@t];
 		if (countitem(35003) < .@pay) {
 			mes .@n$;
 			mes "Sin plata no hay trato. Las monedas no caen del cielo: se ganan.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		switch (.@t) {
 		case 1: setarray .@pool[0],5315,5312,5815,5076,5062,5023,5060; break;
@@ -247,28 +303,36 @@ function	script	F_OzRo_Othman	{
 		if (!checkweight(.@item,1)) {
 			mes .@n$;
 			mes "Libera peso. No cargo yo tu codicia.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		delitem 35003,.@pay;
 		getitem .@item,1;
 		mes .@n$;
 		mes "Sale... ^0000FF"+getitemname(.@item)+"^000000.";
 		mes "La plata no vuelve. Tú sí... si sigues vivo.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate < 1) {
 		mes .@n$;
 		mes "¿Ella? Muerde. Yo solo llevo la cuenta.";
 		mes "Si vienes a cotillear, trae monedas. Si vienes a impresionarla... suerte.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate == 1) {
 		mes .@n$;
 		mes "Te dijo mañana y ya estás aquí. Impaciente. A ella eso le da asco.";
 		mes "A mí me divierte. Vuelve cuando el sol diga otra cosa... o no la encuentres.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate == 2) {
@@ -279,32 +343,41 @@ function	script	F_OzRo_Othman	{
 		mes "Liora no cobra para coronas. Tuvo su guerra chiquita con el gremio y con ^0000FFoficiales^000000 de sonrisa fácil.";
 		mes "Desde entonces andamos fuera del radar. Ella caza. Yo limpio el rastro... y las deudas.";
 		next;
-		switch (select("¿Y tú qué ganas?:Quiero entrar:No me interesa")) {
-		case 3:
+		.@m = prompt("¿Y tú qué ganas?:Quiero entrar:No me interesa");
+		if (.@m == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@m == 3) {
 			mes .@n$;
 			mes "Entonces no ocupes espacio. El aire aquí es caro.";
-			close;
-		case 1:
+			close2;
+			cutin "",255;
+			end;
+		}
+		if (.@m == 1) {
 			mes .@n$;
 			mes "Yo gano cuando ella cobra, y cuando alguien cree que un sombrero vale más que su plata.";
-			break;
-		case 2:
+		} else {
 			mes .@n$;
 			mes "Todo el mundo 'quiere entrar'. Pocos aceptan que primero se debe algo.";
-			break;
 		}
 		next;
 		mes .@n$;
 		mes "Vuelve a mirarla a los ojos. Sin papeles. Sin 'me mandó Othman'.";
 		mes "Si sobrevive esa charla... entonces hablamos de lo que me debes a mí.";
 		#ozro_hunt_gate = 3;
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate == 3) {
 		mes .@n$;
 		mes "¿Todavía crees que basta con sonreírle? Ve. Yo ya dije lo mío.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate == 4) {
@@ -318,22 +391,33 @@ function	script	F_OzRo_Othman	{
 		mes .@n$;
 		mes "Tráeme ^0000FF"+#ozro_hunt_iqty+"x "+getitemname(#ozro_hunt_item)+"^000000.";
 		mes "No preguntes por qué. Si preguntas, sube el precio.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (#ozro_hunt_gate == 5) {
 		mes .@n$;
 		mes "La deuda sigue: ^0000FF"+#ozro_hunt_iqty+"x "+getitemname(#ozro_hunt_item)+"^000000.";
 		next;
-		if (select("Traje lo que pediste:Aún no") == 2) {
+		.@m = prompt("Traje lo que pediste:Aún no");
+		if (.@m == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@m == 2) {
 			mes .@n$;
 			mes "Entonces deja de ensuciar mi sombra.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		if (countitem(#ozro_hunt_item) < #ozro_hunt_iqty) {
 			mes .@n$;
 			mes "Te faltan piezas. No me intentes vender cuentos.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		delitem #ozro_hunt_item, #ozro_hunt_iqty;
 		#ozro_hunt_ok = 1;
@@ -347,12 +431,16 @@ function	script	F_OzRo_Othman	{
 		mes .@n$;
 		mes "Ya le hablé. A mi modo. Si te da trabajo, no le saques el tema del gremio...";
 		mes "a menos que te guste cazar sin dedos.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	mes .@n$;
 	mes "...";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
 
 function	script	F_OzRo_HuntNew	{
@@ -374,12 +462,17 @@ function	script	F_OzRo_HuntNew	{
 		.@menu$ += ((.@menu$!="")?":":"") + .@lab$;
 		.@bands[.@bi++] = .@b;
 	}
-	.@menu$ += ":Cancelar";
-	.@c = select(.@menu$);
-	if (.@c > .@bi) {
+	.@c = prompt(.@menu$);
+	if (.@c == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@c < 1 || .@c > .@bi) {
 		mes .@n$;
 		mes "Luego, entonces.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	.@band = .@bands[.@c-1];
 	.@pool = 0;
@@ -390,7 +483,9 @@ function	script	F_OzRo_HuntNew	{
 	if (.@pool < 1) {
 		mes .@n$;
 		mes "Por ahora no tengo trabajos de esos. Elige otra opción.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	.@p = .@idx[rand(.@pool)];
 	#ozro_hunt_mob = getvariableofnpc(.mob_id[.@p],"OzRo_HuntCtrl");
@@ -406,7 +501,9 @@ function	script	F_OzRo_HuntNew	{
 	next;
 	mes .@n$;
 	mes "No vuelvas sin el cupo. Buena caza.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
 
 function	script	F_OzRo_HuntStatus	{
@@ -417,13 +514,17 @@ function	script	F_OzRo_HuntStatus	{
 	mes " > Zona: "+#ozro_hunt_map$;
 	if (#ozro_hunt_have < #ozro_hunt_need) {
 		mes "Aún no. El contrato no se paga a medias.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	next;
 	if (!checkweight(35003,1)) {
 		mes .@n$;
 		mes "¡Pero si ya traes las bolsas llenas! Aligera tu carga y vuelves a cobrar.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	mes .@n$;
 	mes "Hecho. Tu parte:";
@@ -431,7 +532,9 @@ function	script	F_OzRo_HuntStatus	{
 	Zeny += #ozro_hunt_zeny;
 	getitem 35003,1;
 	#ozro_hunt_mob = 0; #ozro_hunt_need = 0; #ozro_hunt_have = 0; #ozro_hunt_zeny = 0; #ozro_hunt_map$ = "";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
 
 prontera,202,247,5	script	Liora#prt	4_F_EDEN_MASTER,{
