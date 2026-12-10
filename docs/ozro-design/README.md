@@ -4,6 +4,15 @@ Documentación viva de ideas, sistemas y decisiones para el servidor privado OzR
 
 > **Filosofía:** No esperar a tener el servidor balanceado y listo para disfrutarlo. Ir armando, probando y ajustando mientras se juega. La retroalimentación de cada sesión alimenta el diseño.
 
+
+## En curso (refine / voz)
+
+| Archivo | Qué |
+|---------|-----|
+| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Refine + monedas: Sigrid/Logi/Kael/Volundr + faucet Einar |
+| [traduccion-npc.md](./traduccion-npc.md) | Reglas de diálogos ES (tuteo, Latin-1) |
+
+
 ## Cómo usar estos documentos
 
 Cada archivo es independiente y editable. Convenciones:

@@ -1,0 +1,162 @@
+//===== OzRo ================================================
+//= Sigrid - tecnicas de Volundr + barter Blessing
+//= Quest: ozro_volund 0..5 | Precio: 2x Moneda Bronce (35004)
+//= Ver docs/ozro-design/refinado-y-monedas-ozro.md
+//============================================================
+
+geffen,176,72,4	script	Sigrid	63,{
+	mes "[Sigrid]";
+	mes "Si buscas aceros comunes, sobran yunques en esta ciudad.";
+	mes "Yo trabajo con lo que me enseñó Volundr... cuando el mundo aún escuchaba a los herreros de verdad.";
+	next;
+
+	if (ozro_volund >= 5) {
+		mes "[Sigrid]";
+		mes "Puedo fabricar Bendiciones del Herrero.";
+		mes "Cada una: dos ^0000FFMonedas de Bronce^000000.";
+		next;
+		switch (select("Fabricar bendiciones:Historia de Volundr:Sobre minerales especiales:Despedida")) {
+		case 1: callsub S_Shop; end;
+		case 2: callsub S_Story; end;
+		case 3: callsub S_Minerals; end;
+		case 4:
+			mes "[Sigrid]";
+			mes "Que la voluntad de Volundr te acompañe. Vuelve cuando quieras.";
+			close;
+		}
+	}
+
+	mes "[Sigrid]";
+	mes "¿Viniste a oír hablar de Volundr, o buscas una Bendición del Herrero?";
+	next;
+	switch (select("Quiero bendiciones:Cuéntame de Volundr:Solo paso")) {
+	case 1:
+		callsub S_QuestGate;
+		end;
+	case 2:
+		callsub S_Story;
+		end;
+	case 3:
+		mes "[Sigrid]";
+		mes "Que la voluntad de Volundr te acompañe. Vuelve cuando quieras.";
+		close;
+	}
+	end;
+
+S_QuestGate:
+	if (ozro_volund == 0) {
+		mes "[Sigrid]";
+		mes "Para forjar una Bendición necesito un ^0000FFascua^000000 digna de Volundr...";
+		mes "y un taller de alquimista decente.";
+		next;
+		mes "[Sigrid]";
+		mes "En el Volcán de Thor vive ^0000FFLogi^000000. Fue amigo de Volundr; no se fía de cualquiera.";
+		mes "Cuando tengas el ascua, busca a ^0000FFKael^000000: tiene un taller excelente y lo utiliza muy poco.";
+		ozro_volund = 1;
+		close;
+	}
+	if (ozro_volund == 1) {
+		mes "[Sigrid]";
+		mes "Veo que Logi aún no se fía de ti... ¿o es que no lo has encontrado?";
+		mes "Debería estar rondando por el Volcán de Thor, o nadando en un charco de magma.";
+		next;
+		mes "[Sigrid]";
+		mes "Es un diablillo gruñón y engreído, pero se calma tan fácil como se enoja.";
+		mes "Si lo enfureces, solo espera una o dos horas a que se calme.";
+		close;
+	}
+	if (ozro_volund == 2) {
+		mes "[Sigrid]";
+		mes "Veo que ya tienes la chispa. Espero que Logi no te diera muchos problemas.";
+		mes "Ahora solo necesitamos un buen taller.";
+		next;
+		mes "[Sigrid]";
+		mes "Busca a Kael. Estoy segura de que si lo ayudas nos dejará usar ese estupendo taller.";
+		mes "Me dijeron que andaba en una isla cerca de Alberta.";
+		ozro_volund = 3;
+		close;
+	}
+	if (ozro_volund == 3) {
+		mes "[Sigrid]";
+		mes "Sin el equipamiento adecuado no hay mucho que podamos hacer.";
+		mes "Pídele amablemente a Kael que te deje usar su taller; debe estar en la isla frente a Alberta.";
+		close;
+	}
+	if (ozro_volund == 4) {
+		mes "[Sigrid]";
+		mes "Perfecto. Si Kael te dio permiso, y con el ascua de Logi...";
+		mes "ya tenemos todo para empezar.";
+		next;
+		ozro_volund = 5;
+		mes "[Sigrid]";
+		mes "Desde ahora puedes venir a fabricar las Bendiciones conmigo.";
+		mes "Mi comisión son solamente dos moneditas de bronce.";
+		close;
+	}
+	end;
+
+S_Shop:
+	mes "[Sigrid]";
+	mes "¿Cuántas Bendiciones fabrico?";
+	next;
+	switch (select("1 (2 bronces):10 (20 bronces):50 (100 bronces):Cancelar")) {
+	case 1: callsub S_Buy,1; end;
+	case 2: callsub S_Buy,10; end;
+	case 3: callsub S_Buy,50; end;
+	case 4:
+		mes "[Sigrid]";
+		mes "Cuando quieras, aquí estaré.";
+		close;
+	}
+	end;
+
+S_Buy:
+	.@n = getarg(0);
+	.@cost = .@n * 2;
+	if (countitem(35004) < .@cost) {
+		mes "[Sigrid]";
+		mes "Si te faltan monedas... por todo Midgard hay gente que te dará algunas si trabajas diligentemente.";
+		next;
+		mes "[Sigrid]";
+		mes "O si no, el viejo Einar a cada rato pierde algunas. Si andas detrás de él, seguro las encuentras.";
+		close;
+	}
+	if (!checkweight(6635,.@n)) {
+		mes "[Sigrid]";
+		mes "Aligera el inventario. No apilo bendiciones sobre tu espalda.";
+		close;
+	}
+	delitem 35004,.@cost;
+	getitem 6635,.@n;
+	mes "[Sigrid]";
+	mes "Listo: ^0000FF"+.@n+"^000000. Refina con pulso... o con muchas de estas.";
+	close;
+
+S_Minerals:
+	mes "[Sigrid]";
+	mes "El mineral HD es otro camino: misma suerte que el normal, pero si fallas ^FF0000solo bajas un nivel^000000.";
+	mes "No lo combines con la Bendición.";
+	next;
+	mes "[Sigrid]";
+	mes "El Enriched da más chance de éxito y sí va con la Bendición...";
+	mes "pero es muy difícil de encontrar.";
+	close;
+
+S_Story:
+	mes "[Sigrid]";
+	mes "Volundr. Príncipe de los herreros, según algunos; cautivo de un rey mezquino, según todos.";
+	next;
+	mes "[Sigrid]";
+	mes "El rey Nidud lo encadenó en una isla y lo obligó a forjar maravillas. Volundr pagó esa afrenta con ingenio cruel...";
+	mes "y al final se hizo alas de metal y pluma, y se echó a volar lejos de su cárcel.";
+	next;
+	mes "[Sigrid]";
+	mes "Yo lo vi trabajar una sola noche. No me dejó su rencor: me dejó el pulso.";
+	mes "Si quieres su fuego de verdad, no basta oírme. Logi te pondrá a prueba.";
+	if (ozro_volund == 0) {
+		next;
+		mes "[Sigrid]";
+		mes "Cuando quieras empezar de verdad, pídeme fabricar una Bendición.";
+	}
+	close;
+}
