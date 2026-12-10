@@ -21,7 +21,7 @@ Tras una **rencilla** con gremio/oficiales trabaja **fuera del radar**.
 
 ## Pool de encargo (elige 1 al azar)
 
-Nivel “venda de Mummy / scale de Side Winder”: raro pero farmable. Cantidad según rareza.
+Pool mid (cantidad según rareza). **Autor:** saber de dónde sale cada ítem; **no** recitar farm spots ni rareza en el diálogo de Othman.
 
 | ID | Qty | Item (pista) |
 | --: | --: | --- |

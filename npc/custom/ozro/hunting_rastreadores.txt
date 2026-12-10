@@ -3,6 +3,7 @@
 //= Lore A+B: contratos fuera del radar tras rencilla
 //= Gate multi-dia + encargo aleatorio mid (pool)
 //= 7 ciudades | plata 35003 | Latin-1 | tuteo
+//= Pool errand: IDs/qty en script; farm spots = dato de autor, no dialogo
 //============================================================
 
 -	script	OzRo_HuntCtrl	-1,{
@@ -15,7 +16,6 @@ OnInit:
 	.mob_len = getarraysize(.mob_id);
 	setarray .err_id[0],930,926,954,937,943,934,928,1058,941,953,1043,1044,1012,958,7002,1022,7110,7153;
 	setarray .err_qty[0],18,15,12,12,15,12,15,12,12,12,15,12,12,10,8,5,10,8;
-	setarray .err_hint$[0],"Vendaje Roto - las momias de la pirámide suelen cargar de esos.","Escama de Serpiente - Side Winders de la playa o la cueva.","Escama Brillante - también de víboras grandes; menos comunes.","Colmillo Venenoso - si matas Side Winders, aparecen.","Caparazón Sólido - Mantis en los campos de Prontera/Mjolnir.","Memento - otro resto de Mummy; a Othman le sirve para bargains.","Antena de Insecto - Dustiness en las minas/montañas.","Alas de Polilla - Dustiness otra vez; no son adorno.","Aro de Nariz - Minorous del volcán/desierto.","Corazón de Piedra - Horong; calientes y molestos.","Garra de Orco - Orc Zombie en la aldea orca.","Colmillo de Zenorc - Zenorc, mismo vecindario oscuro.","Frill - Driller en Mjolnir.","Boca Horrible - Requiem; no es un paseo de domingo.","Diente de Ogro - High Orc; ya es territorio serio.","Nueve Colas - Nine Tail; escaso, por eso pide pocos.","Espada Rota - Pasana en la pirámide más profunda.","Kimono Gastado - Miyabi Doll; raro pero farmable.";
 	.err_len = getarraysize(.err_id);
 	callsub S_Rotate;
 	end;
@@ -60,18 +60,22 @@ function	script	F_OzRo_Liora	{
 
 	if (#ozro_hunt_ok) {
 		mes .@n$;
-		mes "El puesto de hoy está aquí. Othman husmea trofeos a unos pasos.";
+		mes "Hoy paramos aquí. Othman anda cerca, como siempre.";
 		next;
 		if (!#ozro_hunt_mob)
-			.@m = select("Pedir contrato:Información:Despedida");
+			.@m = select("Pedir un contrato:¿Cómo trabajan?:Despedida");
 		else
-			.@m = select("Estado / cobrar:Abandonar contrato:Información:Despedida");
+			.@m = select("Estado del contrato:Abandonar el contrato:¿Cómo trabajan?:Despedida");
 		if (!#ozro_hunt_mob) {
 			if (.@m == 1) { callfunc "F_OzRo_HuntNew"; end; }
 			if (.@m == 2) {
 				mes .@n$;
-				mes "Un contrato a la vez, por cuenta. Matas la plaga, cobras zeny y una plata.";
-				mes "Nos movemos cada dia: Dom Prontera, Lun Izlude, Mar Geffen, Mié Payon, Jue Morocc, Vie Alberta, Sáb Al De Baran.";
+				mes "Un trabajo a la vez. Matas la plaga, cobras zeny y una plata.";
+				mes "No nos quedamos fijos: cada día otra ciudad.";
+				next;
+				mes .@n$;
+				mes "Domingo Prontera, lunes Izlude, martes Geffen, miércoles Payon...";
+				mes "jueves Morocc, viernes Alberta, sábado Al De Baran.";
 				close;
 			}
 			mes .@n$;
@@ -81,9 +85,9 @@ function	script	F_OzRo_Liora	{
 		if (.@m == 1) { callfunc "F_OzRo_HuntStatus"; end; }
 		if (.@m == 2) {
 			mes .@n$;
-			mes "Abandonar borra el progreso. Sin lloriqueos.";
+			mes "Si lo dejas, el rastro se enfría. Sin lloriqueos.";
 			next;
-			if (select("Sí, abandonar:No") == 2) {
+			if (select("Sí, lo dejo:Mejor no") == 2) {
 				mes .@n$;
 				mes "Entonces deja de perder el tiempo.";
 				close;
@@ -95,7 +99,7 @@ function	script	F_OzRo_Liora	{
 		}
 		if (.@m == 3) {
 			mes .@n$;
-			mes "Un contrato a la vez. Cobras zeny + 1 plata. Viajamos cada dia de ciudad.";
+			mes "Un trabajo a la vez. Cobras zeny y una plata. Cada día, otra ciudad.";
 			close;
 		}
 		mes .@n$;
@@ -110,7 +114,7 @@ function	script	F_OzRo_Liora	{
 		next;
 		mes .@n$;
 		mes "Si de verdad quieres trabajo, ^0000FFbúscame mañana^000000.";
-		mes "No en el mismo sitio necesariamente: seguimos la ruta. Aprende a encontrarnos.";
+		mes "No necesariamente aquí: seguimos la ruta. Aprende a encontrarnos.";
 		#ozro_hunt_gate = 1;
 		#ozro_hunt_day = callfunc("F_OzRo_HuntDay");
 		close;
@@ -125,7 +129,7 @@ function	script	F_OzRo_Liora	{
 			close;
 		}
 		mes .@n$;
-		mes "Volviste. Bien: al menos no eres un fantasma de un solo diálogo.";
+		mes "Volviste. Bien: al menos sabes esperar.";
 		mes "Aún así... no me caes de confianza. Habla con ^0000FFOthman^000000 antes de seguirme la corriente.";
 		#ozro_hunt_gate = 2;
 		close;
@@ -133,7 +137,7 @@ function	script	F_OzRo_Liora	{
 
 	if (#ozro_hunt_gate == 2) {
 		mes .@n$;
-		mes "Othman primero. El sabe cuando alguien miente con la boca y cuando miente con las manos.";
+		mes "Othman primero. Él sabe cuando alguien miente con la boca y cuando miente con las manos.";
 		close;
 	}
 
@@ -152,7 +156,7 @@ function	script	F_OzRo_Liora	{
 		next;
 		mes .@n$;
 		mes "Ahora cobro en plata y en silencio. Si Othman dice que vales, lo pienso. Si no, sigues siendo aire.";
-		mes "Vuelve con el. Que te ponga a prueba como corresponde.";
+		mes "Vuelve con él. Que te ponga a prueba como corresponde.";
 		#ozro_hunt_gate = 4;
 		close;
 	}
@@ -176,13 +180,13 @@ function	script	F_OzRo_Othman	{
 
 	if (#ozro_hunt_ok) {
 		mes .@n$;
-		mes "Trofeos de campaña. Sombreros y rarezas de ruta - no endgame, no milagros.";
-		mes "Se pagan con ^0000FFMonedas de Plata OzRo^000000, por tier.";
+		mes "Trofeos de campaña. Sombreros y rarezas de ruta.";
+		mes "Se pagan con ^0000FFMonedas de Plata^000000.";
 		next;
 		mes .@n$;
-		mes "Elige tier:";
+		mes "¿Qué tanto quieres arriesgar?";
 		next;
-		.@t = select("Tier 1 (1 plata):Tier 2 (2):Tier 3 (3):Tier 4 (5):Tier 5 (8):Tier 6 (10):Solo miro");
+		.@t = select("1 plata:2 platas:3 platas:5 platas:8 platas:10 platas:Solo miro");
 		if (.@t == 7) {
 			mes .@n$;
 			mes "Cuando quieras arriesgar plata, si es el día de esta ciudad, aquí estoy.";
@@ -192,7 +196,7 @@ function	script	F_OzRo_Othman	{
 		.@pay = .@cost[.@t];
 		if (countitem(35003) < .@pay) {
 			mes .@n$;
-			mes "Sin plata no hay tirada. Completa contratos con Liora.";
+			mes "Sin plata no hay trato. Habla con Liora si quieres ganar alguna.";
 			close;
 		}
 		switch (.@t) {
@@ -228,10 +232,11 @@ function	script	F_OzRo_Othman	{
 		mes "¿Te manda ella? Figuras.";
 		next;
 		mes .@n$;
-		mes "Liora no trabaja para coronas. Tuvo su rencilla con gremio y ^0000FFoficiales^000000; desde entonces cobramos afuera del radar.";
-		mes "Ella caza plagas por contrato. Yo vendo lo que el camino deja.";
+		mes "Liora no trabaja para coronas. Tuvo su rencilla con el gremio y con ^0000FFoficiales^000000;";
+		mes "desde entonces cobramos afuera del radar.";
 		next;
 		mes .@n$;
+		mes "Ella caza plagas por contrato. Yo vendo lo que el camino deja.";
 		mes "Si quieres entrar, vuelve con ella e intenta convencerla. Escucha más de lo que hablas.";
 		#ozro_hunt_gate = 3;
 		close;
@@ -245,28 +250,23 @@ function	script	F_OzRo_Othman	{
 
 	if (#ozro_hunt_gate == 4) {
 		mes .@n$;
-		mes "¿Convincente? No del todo. Perfecto: a mi me debes un favor práctico.";
+		mes "¿Convincente? No del todo. Perfecto: a mí me debes un favor práctico.";
 		next;
 		.@i = rand(getvariableofnpc(.err_len,"OzRo_HuntCtrl"));
 		#ozro_hunt_item = getvariableofnpc(.err_id[.@i],"OzRo_HuntCtrl");
 		#ozro_hunt_iqty = getvariableofnpc(.err_qty[.@i],"OzRo_HuntCtrl");
-		#ozro_hunt_ihint$ = getvariableofnpc(.err_hint$[.@i],"OzRo_HuntCtrl");
 		#ozro_hunt_gate = 5;
 		mes .@n$;
 		mes "Tráeme ^0000FF"+#ozro_hunt_iqty+"x "+getitemname(#ozro_hunt_item)+"^000000.";
-		mes #ozro_hunt_ihint$;
-		next;
-		mes .@n$;
-		mes "Nada de basura de novato. Si me lo traes, yo le hablo al oído a Liora.";
+		mes "Cuando las tengas, hablamos.";
 		close;
 	}
 
 	if (#ozro_hunt_gate == 5) {
 		mes .@n$;
 		mes "El encargo sigue en pie: ^0000FF"+#ozro_hunt_iqty+"x "+getitemname(#ozro_hunt_item)+"^000000.";
-		mes #ozro_hunt_ihint$;
 		next;
-		if (select("Entregar:Aún no") == 2) {
+		if (select("Entregar lo que pediste:Aún no") == 2) {
 			mes .@n$;
 			mes "El camino no se va a cazar solo.";
 			close;
@@ -279,12 +279,15 @@ function	script	F_OzRo_Othman	{
 		delitem #ozro_hunt_item, #ozro_hunt_iqty;
 		#ozro_hunt_ok = 1;
 		#ozro_hunt_gate = 6;
-		#ozro_hunt_item = 0; #ozro_hunt_iqty = 0; #ozro_hunt_ihint$ = "";
+		#ozro_hunt_item = 0;
+		#ozro_hunt_iqty = 0;
+		#ozro_hunt_ihint$ = "";
 		mes .@n$;
 		mes "Bien. Esto sirve.";
 		next;
 		mes .@n$;
-		mes "Ya hablé con ella - a mi modo. Pregúntale por un contrato. Y no le saques el tema del gremio si quieres conservar dedos.";
+		mes "Ya hablé con ella - a mi modo. Pregúntale por un contrato.";
+		mes "Y no le saques el tema del gremio si quieres conservar dedos.";
 		close;
 	}
 
@@ -339,7 +342,7 @@ function	script	F_OzRo_HuntNew	{
 	mes .@n$;
 	mes "Contrato:";
 	mes " > ^0000FF"+getmonsterinfo(#ozro_hunt_mob,MOB_NAME)+"^000000 x "+#ozro_hunt_need;
-	mes " > Pista: ^0000FF"+#ozro_hunt_map$+"^000000";
+	mes " > Zona: ^0000FF"+#ozro_hunt_map$+"^000000";
 	mes " > Pago: ^0000FF"+#ozro_hunt_zeny+"^000000 zeny + 1 plata";
 	next;
 	mes .@n$;
@@ -352,7 +355,7 @@ function	script	F_OzRo_HuntStatus	{
 	mes .@n$;
 	mes "Progreso:";
 	mes " > "+getmonsterinfo(#ozro_hunt_mob,MOB_NAME)+" ^0000FF"+#ozro_hunt_have+"/"+#ozro_hunt_need+"^000000";
-	mes " > Pista: "+#ozro_hunt_map$;
+	mes " > Zona: "+#ozro_hunt_map$;
 	if (#ozro_hunt_have < #ozro_hunt_need) {
 		mes "Aún no. El contrato no se paga a medias.";
 		close;
@@ -365,7 +368,7 @@ function	script	F_OzRo_HuntStatus	{
 	}
 	mes .@n$;
 	mes "Hecho. Tu parte:";
-	mes " ^0000FF"+#ozro_hunt_zeny+"^000000 zeny y una Moneda de Plata OzRo.";
+	mes " ^0000FF"+#ozro_hunt_zeny+"^000000 zeny y una Moneda de Plata.";
 	Zeny += #ozro_hunt_zeny;
 	getitem 35003,1;
 	#ozro_hunt_mob = 0; #ozro_hunt_need = 0; #ozro_hunt_have = 0; #ozro_hunt_zeny = 0; #ozro_hunt_map$ = "";
