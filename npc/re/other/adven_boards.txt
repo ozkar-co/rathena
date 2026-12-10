@@ -2,12 +2,12 @@
 //= Dungeon Signposts - Monster Info
 //===== Description: =========================================
 //= [Official Conversion]
-//= Informations Boards about monsters.
+//= Carteles informativos de mazmorras (monstruos por piso).
 //===== Changelogs: ==========================================
 //= 1.0 Initial release. [Capuche] [Cydh]
 //= 1.0.1 Typos clean up. [Aleos]
 //===== OzRo ================================================
-//= ES: sin búsqueda de mobs; carteles informativos por piso.
+//= ES: sin búsqueda de mobs; carteles y menús de todos los dungeons.
 //============================================================
 
 function	script	F_AvenBoard	{
@@ -30,19 +30,19 @@ function	script	F_InfoBoard	{
 
 cmd_fild08,326,357,0	script	Signpost#Ant Hell 1	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Ant Hell]";
+		mes "[Infierno de Hormigas]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Ant Hell]";
-			mes "Ant Hell dungeon is infested with gigantic insects, when one is attacked others may join the fight.";
+			mes "[Infierno de Hormigas]";
+			mes "El Infierno de Hormigas está lleno de insectos enormes. Si atacas a uno, otros pueden meterse en la pelea.";
 			next;
 			while(1) {
-				switch( select( "Ant Hell B1","Ant Hell B2","Cancelar" ) ) {
+				switch( select( "Infierno de Hormigas B1","Infierno de Hormigas B2","Cancelar" ) ) {
 				case 1:
-					mes "[Ant Hell B1]";
+					mes "[Infierno de Hormigas B1]";
 					mes "------------ Monstruos ------------";
 					mes "Familiar(24)";
 					mes "Ant Egg(28)";
@@ -54,11 +54,11 @@ cmd_fild08,326,357,0	script	Signpost#Ant Hell 1	2_BULLETIN_BOARD,{
 					mes "Maya Purple(81)";
 					mes "--------------------------------";
 					next;
-					mes "<Maya Purple? What the hell difference with Maya! Hand who knows--I wonder Grape killing explorer.>";
+					mes "<¿Maya Purple? ¿Qué demonios cambia con Maya? Quién sabe... - Explorador Grape, matando de curiosidad>";
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Ant Hell B2]";
+					mes "[Infierno de Hormigas B2]";
 					mes "------------ Monstruos ------------";
 					mes "Familiar(24)";
 					mes "Ant Egg(28)";
@@ -69,7 +69,7 @@ cmd_fild08,326,357,0	script	Signpost#Ant Hell 1	2_BULLETIN_BOARD,{
 					mes "Giearth(42)";
 					mes "--------------------------------";
 					next;
-					mes "<The Queen of ants! Boss Monster Maya! I view it's disgusting - huh? Maya did not get two? Okay I got it. Drop the rock! - Maya love grape explorer>";
+					mes "<¡La reina de las hormigas! ¡Boss Maya! Qué asco... ¿eh? ¿Maya no son dos? Ya entendí. ¡Suelta la piedra! - Explorador Grape, fan de Maya>";
 					F_InfoBoard;
 					continue;
 				}
@@ -82,19 +82,19 @@ cmd_fild08,341,84,0	duplicate(Signpost#Ant Hell 1)	Signposts#Ant Hell2	2_BULLETI
 
 gef_tower,55,142,0	script	Signposts#Geffen Dungeon	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Geffen Dungeon]";
-		mes "Caution! Geffen Dungeon consists of 3 levels that are too dangerous for new adventurers. Please provide information tips to the adventurer group to revise the information.";
-		mes "Recommended for players around level 60~70.";
+		mes "[Mazmorra de Geffen]";
+		mes "¡Cuidado! La mazmorra de Geffen tiene 3 pisos demasiado peligrosos para novatos. Si tienes datos nuevos, pásaselos al Grupo de Aventureros.";
+		mes "Pensado para niveles alrededor de 60~70.";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Geffen Dungeon]";
-			mes "Which part of the dungeon would you like to read about?";
+			mes "[Mazmorra de Geffen]";
+			mes "¿De qué piso quieres leer?";
 			next;
 			while(1) {
-				switch( select( "Geffen Dungeon B1","Geffen Dungeon B2","Geffen Dungeon B3","Cancelar" ) ) {
+				switch( select( "Mazmorra de Geffen B1","Mazmorra de Geffen B2","Mazmorra de Geffen B3","Cancelar" ) ) {
 				case 1:
-					mes "[Geffen Dungeon B1]";
+					mes "[Mazmorra de Geffen B1]";
 					mes "------------ Monstruos ------------";
 					mes "Poison Spore(26)";
 					mes "PoPoring(30),";
@@ -103,7 +103,7 @@ gef_tower,55,142,0	script	Signposts#Geffen Dungeon	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Geffen Dungeon B2]";
+					mes "[Mazmorra de Geffen B2]";
 					mes "------------ Monstruos ------------";
 					mes "Zombie(17)";
 					mes "Drainliar(47)";
@@ -113,11 +113,11 @@ gef_tower,55,142,0	script	Signposts#Geffen Dungeon	2_BULLETIN_BOARD,{
 					mes "Ogretooth(114)";
 					mes "--------------------------------";
 					next;
-					mes "<This dungeon is home to the rare spawn sword monster Ogretooth.>";
+					mes "<Aquí aparece a veces Ogretooth, el monstruo espada.>";
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Geffen Dungeon B3]";
+					mes "[Mazmorra de Geffen B3]";
 					mes "------------ Monstruos ------------";
 					mes "Whisper(34)";
 					mes "Ghoul(61)";
@@ -127,7 +127,7 @@ gef_tower,55,142,0	script	Signposts#Geffen Dungeon	2_BULLETIN_BOARD,{
 					mes "Marionette(90)";
 					mes "--------------------------------";
 					next;
-					mes "<The home of demonic ponies, cute demons and puppet demons. If you like demons, you should get in here.>";
+					mes "<Casa de ponis demoníacos, demonios monos y demonios marioneta. Si te gustan los demonios, entra.>";
 					F_InfoBoard;
 					continue;
 				}
@@ -139,19 +139,19 @@ gef_tower,55,142,0	script	Signposts#Geffen Dungeon	2_BULLETIN_BOARD,{
 
 glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Glastheim]";
-		mes "Glast Heim is an enormous dungeon with countless levels. Recommended for adventurers levels 70~130.";
+		mes "[Glast Heim]";
+		mes "Glast Heim es una mazmorra enorme, con más pisos de los que caben en una nota. Pensada para niveles 70~130.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Glastheim]";
-			mes "The dungeons consist of several underground levels connected by ancient tunnels. Be prepared for attacks from Undead or demonic monsters within.";
+			mes "[Glast Heim]";
+			mes "Varios niveles subterráneos unidos por túneles viejos. Dentro esperan no-muertos y demonios; no bajes distraído.";
 			next;
 			while(1) {
-				switch( select( "Cancelar","Glastheim Indoor","Glastheim Level B1","Glastheim Level B2","Glastheim Chivalry B1","Glastheim Chivalry B2","Glastheim St. Abbey","Glastheim Churchyard","Glastheim Cave B1","Glastheim Cave B2","Glast Heim Underprison B1","Glast Heim Underprison B2","Glastheim Culvert B1","Glastheim Culvert B2","Glastheim Culvert B3","Glastheim Culvert B4","Glastheim Staircase" ) ) {
+				switch( select( "Cancelar","Glast Heim Interior","Glast Heim Nivel B1","Glast Heim Nivel B2","Glast Heim Caballería B1","Glast Heim Caballería B2","Glast Heim Abadía","Glast Heim Cementerio","Glast Heim Cueva B1","Glast Heim Cueva B2","Glast Heim Bajo Prisión B1","Glast Heim Bajo Prisión B2","Glast Heim Cloaca B1","Glast Heim Cloaca B2","Glast Heim Cloaca B3","Glast Heim Cloaca B4","Glast Heim Escalera" ) ) {
 				case 2:
-					mes "[Glastheim Indoor]";
+					mes "[Glast Heim Interior]";
 					mes "------------ Monstruos ------------";
 					mes "Sageworm(70)";
 					mes "Rideword(74)";
@@ -163,7 +163,7 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Glastheim Level B1]";
+					mes "[Glast Heim Nivel B1]";
 					mes "------------ Monstruos ------------";
 					mes "Whisper(34)";
 					mes "Sageworm(70)";
@@ -174,12 +174,12 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 					mes "Carat(103)";
 					mes "Owl Baron(120)";
 					mes "--------------------------------";
-					mes "Middle 6 o'clock - Level B2";
-					mes "Middle 9 o'clock, 3 o'clock, Big 1 o'clock - Under Prison B1";
+					mes "Medio a las 6 - Nivel B2";
+					mes "Medio a las 9 y a las 3, Grande a la 1 - Bajo Prisión B1";
 					F_InfoBoard;
 					continue;
 				case 4:
-					mes "[Glastheim Level B2]";
+					mes "[Glast Heim Nivel B2]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(59)";
 					mes "Chimera(70)";
@@ -194,11 +194,11 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 					mes "Abysmal Knight(122)";
 					mes "Mysteltainn(130)";
 					mes "--------------------------------";
-					mes "Big 6 o'clock - Level B1";
+					mes "Grande a las 6 - Nivel B1";
 					F_InfoBoard;
 					continue;
 				case 5:
-					mes "[Glastheim Chivalry B1]";
+					mes "[Glast Heim Caballería B1]";
 					mes "------------ Monstruos ------------";
 					mes "GiantWhisper(66)";
 					mes "Rideword(74)";
@@ -208,12 +208,12 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 					mes "Khalitzburg(118)";
 					mes "Abysmal Knight(122)";
 					mes "--------------------------------";
-					mes "Big 9 o'clock, 12 o'clock, 3 o'clock - Chivalry B2";
-					mes "Middle 2 o'clock - Culvert B2";
+					mes "Grande a las 9, 12 y 3 - Caballería B2";
+					mes "Medio a las 2 - Cloaca B2";
 					F_InfoBoard;
 					continue;
 				case 6:
-					mes "[Glastheim Chivalry B2]";
+					mes "[Glast Heim Caballería B2]";
 					mes "------------ Monstruos ------------";
 					mes "Raydric Archer(82)";
 					mes "Alice(100)";
@@ -223,11 +223,11 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 					mes "Abysmal Knight(122)";
 					mes "Mysteltainn(130)";
 					mes "--------------------------------";
-					mes "Big 9 o'clock, 12 o'clock, 3 o'clock - Chivalry B1";
+					mes "Grande a las 9, 12 y 3 - Caballería B1";
 					F_InfoBoard;
 					continue;
 				case 7:
-					mes "[Glastheim St. Abbey]";
+					mes "[Glast Heim Abadía]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Ghoul(61)";
@@ -236,11 +236,11 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 					mes "Dark Illusion(96)";
 					mes "Dark Priest(98)";
 					mes "--------------------------------";
-					mes "Big 11 o'clock, 5 o'clock - Churchyard";
+					mes "Grande a las 11 y a las 5 - Cementerio";
 					F_InfoBoard;
 					continue;
 				case 8:
-					mes "[Glastheim Churchyard]";
+					mes "[Glast Heim Cementerio]";
 					mes "------------ Monstruos ------------";
 					mes "Zombie(17)";
 					mes "Mimic(56)";
@@ -250,45 +250,45 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 					mes "Evil Druid(80)";
 					mes "Dark Lord(96)MVP";
 					mes "--------------------------------";
-					mes "Big 12 o'clock, 6 o'clock - St. Abbey";
-					mes "Big 9 o'clock - Culvert B2";
+					mes "Grande a las 12 y a las 6 - Abadía";
+					mes "Grande a las 9 - Cloaca B2";
 					next;
-					mes "<Dark Lord is quite tall. Dark Illusion is also tall. ... Damn.. - Short Explorer Grape>";
+					mes "<Dark Lord es alto. Dark Illusion también. ... Maldición.. - Explorador Grape, bajito>";
 					F_InfoBoard;
 					continue;
 				case 9:
-					mes "[Glastheim Cave B1]";
+					mes "[Glast Heim Cueva B1]";
 					mes "------------ Monstruos ------------";
 					mes "Sting(104)";
 					mes "Arclouze(107)";
 					mes "--------------------------------";
-					mes "Big 11 o'clock - Culvert B4";
-					mes "Big 5 o'clock - Cave B2";
+					mes "Grande a las 11 - Cloaca B4";
+					mes "Grande a las 5 - Cueva B2";
 					F_InfoBoard;
 					continue;
 				case 10:
-					mes "[Glastheim Cave B2]";
+					mes "[Glast Heim Cueva B2]";
 					mes "------------ Monstruos ------------";
 					mes "Gargoyle(100)";
 					mes "Majoruros(107)";
 					mes "--------------------------------";
-					mes "Big 2 o'clock - Cave B1";
+					mes "Grande a las 2 - Cueva B1";
 					F_InfoBoard;
 					continue;
 				case 11:
-					mes "[Glast Heim Underprison B1]";
+					mes "[Glast Heim Bajo Prisión B1]";
 					mes "------------ Monstruos ------------";
 					mes "Hunter Fly(63)";
 					mes "Zombie Prisoner(89)";
 					mes "Injustice(95)";
 					mes "Rybio(98)";
 					mes "--------------------------------";
-					mes "Big 1 o'clock - Under Prison B2";
-					mes "Big 8 o'clock - Level B1";
+					mes "Grande a la 1 - Bajo Prisión B2";
+					mes "Grande a las 8 - Nivel B1";
 					F_InfoBoard;
 					continue;
 				case 12:
-					mes "[Glast Heim Underprison B2]";
+					mes "[Glast Heim Bajo Prisión B2]";
 					mes "------------ Monstruos ------------";
 					mes "Hunter Fly(63)";
 					mes "Cramp(82)";
@@ -298,65 +298,65 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 					mes "Phendark(102)";
 					mes "Zealotus(105)";
 					mes "--------------------------------";
-					mes "Big 11 o'clock - Culvert B1";
-					mes "Big 5 o'clock - Under Prison B1";
+					mes "Grande a las 11 - Cloaca B1";
+					mes "Grande a las 5 - Bajo Prisión B1";
 					F_InfoBoard;
 					continue;
 				case 13:
-					mes "[Glastheim Culvert B1]";
+					mes "[Glast Heim Cloaca B1]";
 					mes "------------ Monstruos ------------";
 					mes "Whisper(34)";
 					mes "Gargoyle(100)";
 					mes "Arclouze(107)";
 					mes "--------------------------------";
-					mes "Big 1 o'clock - Under Prison B2";
-					mes "Big 8 o'clock - Culvert B2";
+					mes "Grande a la 1 - Bajo Prisión B2";
+					mes "Grande a las 8 - Cloaca B2";
 					F_InfoBoard;
 					continue;
 				case 14:
-					mes "[Glastheim Culvert B2]";
+					mes "[Glast Heim Cloaca B2]";
 					mes "------------ Monstruos ------------";
 					mes "Cramp(82)";
 					mes "Gargoyle(100)";
 					mes "--------------------------------";
-					mes "Big 11 o'clock - Culvert B1";
-					mes "Big 1 o'clock - Culvert B3";
-					mes "Big 3 o'clock - Staircase Dungeon";
-					mes "Big 5 o'clock - Chivalry B1";
-					mes "Big 7 o'clock - Under Prison B2";
-					mes "Big 10 o'clock - Churchyard";
+					mes "Grande a las 11 - Cloaca B1";
+					mes "Grande a la 1 - Cloaca B3";
+					mes "Grande a las 3 - Escalera";
+					mes "Grande a las 5 - Caballería B1";
+					mes "Grande a las 7 - Bajo Prisión B2";
+					mes "Grande a las 10 - Cementerio";
 					F_InfoBoard;
 					continue;
 				case 15:
-					mes "[Glastheim Culvert B3]";
+					mes "[Glast Heim Cloaca B3]";
 					mes "------------ Monstruos ------------";
 					mes "Gargoyle(100)";
 					mes "Sting(104)";
 					mes "--------------------------------";
-					mes "Big 12 o'clock - Culvert B2";
-					mes "Big 7 o'clock - Culvert B4";
+					mes "Grande a las 12 - Cloaca B2";
+					mes "Grande a las 7 - Cloaca B4";
 					F_InfoBoard;
 					continue;
 				case 16:
-					mes "[Glastheim Culvert B4]";
+					mes "[Glast Heim Cloaca B4]";
 					mes "------------ Monstruos ------------";
 					mes "Drainliar(47)";
 					mes "Gargoyle(100)";
 					mes "Anolian(109)";
 					mes "--------------------------------";
-					mes "Big 11 o'clock - Culvert B3";
-					mes "Middle 7 o'clock - Cave B1";
+					mes "Grande a las 11 - Cloaca B3";
+					mes "Medio a las 7 - Cueva B1";
 					F_InfoBoard;
 					continue;
 				case 17:
-					mes "[Glastheim Staircase]";
+					mes "[Glast Heim Escalera]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Wind Ghost(80)";
 					mes "Raydric Archer(82)";
 					mes "--------------------------------";
-					mes "Middle - Culvert B2";
-					mes "Big 7 o'clock - Glastheim Field";
+					mes "Medio - Cloaca B2";
+					mes "Grande a las 7 - Campo de Glast Heim";
 					F_InfoBoard;
 					continue;
 				}
@@ -368,19 +368,19 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 
 yuno_fild03,37,143,0	script	Signposts#Nogg Road	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Magma Dungeon]";
+		mes "[Mazmorra de Magma]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Magma Dungeon]";
-			mes "Nogg road is a B2 dungeon that houses fierce monsters. Inexperienced adventurer should not enter this place. Furthermore roads within the dungeon are very narrow, so be careful to not cause inconvenience to other players.";
+			mes "[Mazmorra de Magma]";
+			mes "El Camino de Nogg tiene 2 pisos y monstruos duros. Si estás empezando, no entres. Los pasillos son estrechos: no te quedes bloqueando el paso.";
 			next;
 			while(1) {
-				switch( select( "Magma Dungeon B1","Magma Dungeon B2","Cancelar" ) ) {
+				switch( select( "Mazmorra de Magma B1","Mazmorra de Magma B2","Cancelar" ) ) {
 				case 1:
-					mes "[Magma Dungeon B1]";
+					mes "[Mazmorra de Magma B1]";
 					mes "------------ Monstruos ------------";
 					mes "Grizzly(66)";
 					mes "Kaho(98)";
@@ -391,7 +391,7 @@ yuno_fild03,37,143,0	script	Signposts#Nogg Road	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Magma Dungeon B2]";
+					mes "[Mazmorra de Magma B2]";
 					mes "------------ Monstruos ------------";
 					mes "Gig(100)";
 					mes "Blazer(101)";
@@ -401,7 +401,7 @@ yuno_fild03,37,143,0	script	Signposts#Nogg Road	2_BULLETIN_BOARD,{
 					mes "Nightmare terror(107)";
 					mes "--------------------------------";
 					next;
-					mes "<B1 is too hot.. B2 is also hot, but not hot as B1~ - Melted Explorer Grape>";
+					mes "<B1 quema demasiado.. B2 también, pero menos que B1~ - Explorador Grape, derretido>";
 					F_InfoBoard;
 					continue;
 				}
@@ -413,19 +413,19 @@ yuno_fild03,37,143,0	script	Signposts#Nogg Road	2_BULLETIN_BOARD,{
 
 mjolnir_02,76,362,0	script	Signposts#Mjolnir Dead	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Mjolnir Dead Pit]";
+		mes "[Foso Muerto de Mjolnir]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Mjolnir Dead Pit]";
-			mes "Mjolnir Dead Pit is a dungeon comprised of B3 levels. This place is designed for beginner to intermediate adventurers. Adventurers may want to visit this dungeon to obtain Various ores can be found in this dungeon.";
+			mes "[Foso Muerto de Mjolnir]";
+			mes "El Foso Muerto de Mjolnir tiene 3 pisos. Sirve de principiante a intermedio, y aquí se consiguen minerales varios.";
 			next;
 			while(1) {
-				switch( select( "Mjolnir Dead Pit B1","Mjolnir Dead Pit B2","Mjolnir Dead Pit B3","Cancelar" ) ) {
+				switch( select( "Foso Muerto de Mjolnir B1","Foso Muerto de Mjolnir B2","Foso Muerto de Mjolnir B3","Cancelar" ) ) {
 				case 1:
-					mes "[Mjolnir Dead Pit B1]";
+					mes "[Foso Muerto de Mjolnir B1]";
 					mes "------------ Monstruos ------------";
 					mes "Tarou(22)";
 					mes "Familiar(24)";
@@ -434,7 +434,7 @@ mjolnir_02,76,362,0	script	Signposts#Mjolnir Dead	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Mjolnir Dead Pit B2]";
+					mes "[Foso Muerto de Mjolnir B2]";
 					mes "------------ Monstruos ------------";
 					mes "Martin(39)";
 					mes "Giearth(42)";
@@ -442,11 +442,11 @@ mjolnir_02,76,362,0	script	Signposts#Mjolnir Dead	2_BULLETIN_BOARD,{
 					mes "Drainliar(47)";
 					mes "--------------------------------";
 					next;
-					mes "<B2 of the dungeon is practically a labyrinth of tunnels created by Skel Workers. Be careful to not to get lost in the labyrinth. I didn't have any problem, but you might have some. - Expert Navigator Explorer Grape>";
+					mes "<El B2 es un laberinto de túneles de Skel Workers. No te pierdas. Yo no tuve problema; tú a lo mejor sí. - Explorador Grape, navegador experto>";
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Mjolnir Dead Pit B3]";
+					mes "[Foso Muerto de Mjolnir B3]";
 					mes "------------ Monstruos ------------";
 					mes "Martin(39)";
 					mes "Giearth(42)";
@@ -455,7 +455,7 @@ mjolnir_02,76,362,0	script	Signposts#Mjolnir Dead	2_BULLETIN_BOARD,{
 					mes "Cramp(82)";
 					mes "--------------------------------";
 					next;
-					mes "<Monsters regularly surround you in mass numbers. It happens all the time !! I'm glad I brought flywings. Phew ~ - Ragged Explorer Grape>";
+					mes "<Te rodean en masa todo el rato!! Menos mal que traje alas de mosca. Uff ~ - Explorador Grape, hecho trizas>";
 					F_InfoBoard;
 					continue;
 				}
@@ -467,19 +467,19 @@ mjolnir_02,76,362,0	script	Signposts#Mjolnir Dead	2_BULLETIN_BOARD,{
 
 prt_fild01,139,369,0	script	Signposts#Prontera_Laby	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Forest of Labyrinth]";
-		mes "A twisty, turny maze with varying levels of monsters within.";
+		mes "[Bosque del Laberinto]";
+		mes "Un laberinto retorcido, con monstruos de distinto calibre según el piso.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Forest of Labyrinth]";
-			mes "Forest of Labyrinth is comprised of B3 floors, where various monsters reside in 1, 2, B3. Be well prepared before venturing to this dungeon.";
+			mes "[Bosque del Laberinto]";
+			mes "El Bosque del Laberinto tiene 3 pisos, cada uno con su propia fauna. Prepara bien la entrada.";
 			next;
 			while(1) {
-				switch( select( "Forest of Labyrinth B1","Forest of Labyrinth B2","Forest of Labyrinth B3","Cancelar" ) ) {
+				switch( select( "Bosque del Laberinto B1","Bosque del Laberinto B2","Bosque del Laberinto B3","Cancelar" ) ) {
 				case 1:
-					mes "[Forest of Labyrinth B1]";
+					mes "[Bosque del Laberinto B1]";
 					mes "------------ Monstruos ------------";
 					mes "Poring(1)";
 					mes "Lunatic(3)";
@@ -513,7 +513,7 @@ prt_fild01,139,369,0	script	Signposts#Prontera_Laby	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Forest of Labyrinth B2]";
+					mes "[Bosque del Laberinto B2]";
 					mes "------------ Monstruos ------------";
 					mes "Bigfoot(29)";
 					mes "PoPoring(30)";
@@ -523,7 +523,7 @@ prt_fild01,139,369,0	script	Signposts#Prontera_Laby	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Forest of Labyrinth B3]";
+					mes "[Bosque del Laberinto B3]";
 					mes "------------ Monstruos ------------";
 					mes "Vocal(18)";
 					mes "PoPoring(30)";
@@ -539,7 +539,7 @@ prt_fild01,139,369,0	script	Signposts#Prontera_Laby	2_BULLETIN_BOARD,{
 					mes "Vagabond Wolf(93)";
 					mes "--------------------------------";
 					next;
-					mes "<Looking at all those Baphomet Jr., Don't you think Baphomet is vigorous? No? - Jealous Explorer Grape>";
+					mes "<Con tantos Baphomet Jr., ¿no crees que Baphomet está en forma? ¿No? - Explorador Grape, envidioso>";
 					F_InfoBoard;
 					continue;
 				}
@@ -551,19 +551,19 @@ prt_fild01,139,369,0	script	Signposts#Prontera_Laby	2_BULLETIN_BOARD,{
 
 mjolnir_12,40,18,0	script	Signposts#Alde_Laby	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Forest of Labyrinth]";
+		mes "[Bosque del Laberinto]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Forest of Labyrinth]";
-			mes "Forest of Labyrinth is comprised of B3 floors, where various monsters reside in 1, 2, B3. Be well prepared before venturing to this dungeon.";
+			mes "[Bosque del Laberinto]";
+			mes "El Bosque del Laberinto tiene 3 pisos, cada uno con su propia fauna. Prepara bien la entrada.";
 			next;
 			while(1) {
-				switch( select( "Forest of Labyrinth B1","Forest of Labyrinth B2","Forest of Labyrinth B3","Cancelar" ) ) {
+				switch( select( "Bosque del Laberinto B1","Bosque del Laberinto B2","Bosque del Laberinto B3","Cancelar" ) ) {
 				case 1:
-					mes "[Forest of Labyrinth B1]";
+					mes "[Bosque del Laberinto B1]";
 					mes "------------ Monstruos ------------";
 					mes "Poring(1)";
 					mes "Lunatic(3)";
@@ -597,7 +597,7 @@ mjolnir_12,40,18,0	script	Signposts#Alde_Laby	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Forest of Labyrinth B2]";
+					mes "[Bosque del Laberinto B2]";
 					mes "------------ Monstruos ------------";
 					mes "Smokie(29)";
 					mes "PoPoring(30)";
@@ -607,7 +607,7 @@ mjolnir_12,40,18,0	script	Signposts#Alde_Laby	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Forest of Labyrinth B3]";
+					mes "[Bosque del Laberinto B3]";
 					mes "------------ Monstruos ------------";
 					mes "Vocal(18)";
 					mes "PoPoring(30)";
@@ -623,7 +623,7 @@ mjolnir_12,40,18,0	script	Signposts#Alde_Laby	2_BULLETIN_BOARD,{
 					mes "Vagabond Wolf(93)";
 					mes "--------------------------------";
 					next;
-					mes "<Looking at all those Baphomet Jr., Don't you think Baphomet is vigorous? No? - Jealous Explorer Grape>";
+					mes "<Con tantos Baphomet Jr., ¿no crees que Baphomet está en forma? ¿No? - Explorador Grape, envidioso>";
 					F_InfoBoard;
 					continue;
 				}
@@ -635,19 +635,19 @@ mjolnir_12,40,18,0	script	Signposts#Alde_Laby	2_BULLETIN_BOARD,{
 
 moc_fild19,107,101,0	script	Signposts#Sphinx	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Sphinx]";
+		mes "[Esfinge]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Sphinx]";
-			mes "Sphinx is comprised of 5 underground floors. This dungeon's difficulty is appropriate for intermediate to expert adventurers. All monsters in this dungeon are aggressive, so adventurers are advised to have a method to escape in emergencies.";
+			mes "[Esfinge]";
+			mes "La Esfinge tiene 5 pisos bajo tierra. De intermedio a experto. Todo ahí ataca; lleva forma de salir corriendo.";
 			next;
 			while(1) {
-				switch( select( "Sphinx B1","Sphinx B2","Sphinx B3","Sphinx B4","Sphinx B5","Cancelar" ) ) {
+				switch( select( "Esfinge B1","Esfinge B2","Esfinge B3","Esfinge B4","Esfinge B5","Cancelar" ) ) {
 				case 1:
-					mes "[Sphinx B1]";
+					mes "[Esfinge B1]";
 					mes "------------ Monstruos ------------";
 					mes "Drainliar(47)";
 					mes "Matyr(58)";
@@ -657,7 +657,7 @@ moc_fild19,107,101,0	script	Signposts#Sphinx	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Sphinx B2]";
+					mes "[Esfinge B2]";
 					mes "------------ Monstruos ------------";
 					mes "Drainliar(47)";
 					mes "Matyr(58)";
@@ -667,7 +667,7 @@ moc_fild19,107,101,0	script	Signposts#Sphinx	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Sphinx B3]";
+					mes "[Esfinge B3]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Matyr(58)";
@@ -677,7 +677,7 @@ moc_fild19,107,101,0	script	Signposts#Sphinx	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 4:
-					mes "[Sphinx B4]";
+					mes "[Esfinge B4]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Minorous(58)";
@@ -687,7 +687,7 @@ moc_fild19,107,101,0	script	Signposts#Sphinx	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 5:
-					mes "[Sphinx B5]";
+					mes "[Esfinge B5]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Matyr(58)";
@@ -697,7 +697,7 @@ moc_fild19,107,101,0	script	Signposts#Sphinx	2_BULLETIN_BOARD,{
 					mes "Anubis(105)";
 					mes "--------------------------------";
 					next;
-					mes "<Selling Pharaoh Mask~ Oops.. Sorry, when I saw Pharaoh, I remembered a bard's farfetched story. - Frozen Explorer Grape>";
+					mes "<Vendo máscara de Pharaoh~ Ups.. Perdón, al verlo me acordé de un cuento absurdo de un bardo. - Explorador Grape, congelado>";
 					F_InfoBoard;
 					continue;
 				}
@@ -709,19 +709,19 @@ moc_fild19,107,101,0	script	Signposts#Sphinx	2_BULLETIN_BOARD,{
 
 aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Clock Tower Dungeon]";
+		mes "[Torre del Reloj]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Clock Tower Dungeon]";
-			mes "Clock Tower Dungeon is comprised of B4 ground floors and B4 underground floors. Warp points inside the dungeon are complex, sending adventurers to random locations. Exercise caution to not get lost inside the dungeon.";
+			mes "[Torre del Reloj]";
+			mes "La Torre del Reloj tiene 4 pisos arriba y 4 abajo. Los warps son un lío y te tiran a sitios raros. No te pierdas.";
 			next;
 			while(1) {
-				switch( select( "Ground Floor B1","Ground Floor B2","Ground Floor B3","Ground Floor B4","Underground Floor B1","Underground Floor B2","Underground Floor B3","Underground Floor B4","Cancelar" ) ) {
+				switch( select( "Superficie B1","Superficie B2","Superficie B3","Superficie B4","Subsuelo B1","Subsuelo B2","Subsuelo B3","Subsuelo B4","Cancelar" ) ) {
 				case 1:
-					mes "[Clock Tower Dungeon Ground Floor B1]";
+					mes "[Torre del Reloj Superficie B1]";
 					mes "------------ Monstruos ------------";
 					mes "Rideword(74)";
 					mes "Punk(82)";
@@ -731,7 +731,7 @@ aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Clock Tower Dungeon Ground Floor B2]";
+					mes "[Torre del Reloj Superficie B2]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Rideword(74)";
@@ -743,7 +743,7 @@ aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Clock Tower Dungeon Ground Floor B3]";
+					mes "[Torre del Reloj Superficie B3]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Rideword(74)";
@@ -753,7 +753,7 @@ aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 4:
-					mes "[Clock Tower Dungeon Ground Floor B4]";
+					mes "[Torre del Reloj Superficie B4]";
 					mes "------------ Monstruos ------------";
 					mes "Whisper(34)";
 					mes "Mimic(56)";
@@ -765,11 +765,11 @@ aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 					mes "Elder(92)";
 					mes "--------------------------------";
 					next;
-					mes "<Owl Duke's lightning bolt hurts! - Bankrupt Explorer Grape>";
+					mes "<¡El rayo de Owl Duke duele! - Explorador Grape, en la ruina>";
 					F_InfoBoard;
 					continue;
 				case 5:
-					mes "[Clock Tower Dungeon Underground Floor B1]";
+					mes "[Torre del Reloj Subsuelo B1]";
 					mes "------------ Monstruos ------------";
 					mes "Drainliar(47)";
 					mes "Arclouze(107)";
@@ -777,7 +777,7 @@ aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 6:
-					mes "[Clock Tower Dungeon Underground Floor B2]";
+					mes "[Torre del Reloj Subsuelo B2]";
 					mes "------------ Monstruos ------------";
 					mes "Brilight(71)";
 					mes "Orc Archer(78)";
@@ -787,7 +787,7 @@ aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 7:
-					mes "[Clock Tower Dungeon Underground Floor B3]";
+					mes "[Torre del Reloj Subsuelo B3]";
 					mes "------------ Monstruos ------------";
 					mes "Drainliar(47)";
 					mes "Cramp(82)";
@@ -796,14 +796,14 @@ aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 8:
-					mes "[Clock Tower Dungeon Underground Floor B4]";
+					mes "[Torre del Reloj Subsuelo B4]";
 					mes "------------ Monstruos ------------";
 					mes "Whisper(34)";
 					mes "Bathory(86)";
 					mes "Joker(90)";
 					mes "--------------------------------";
 					next;
-					mes "<Bathory.. is it a grandma? girl? it'd be better if it was a girl? Don't you agree? - Starsand hunting Explorer Grape>";
+					mes "<Bathory.. ¿abuela? ¿chica? Mejor si fuera chica, ¿no? - Explorador Grape, cazando Starsand>";
 					F_InfoBoard;
 					continue;
 				}
@@ -815,19 +815,19 @@ aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 
 gef_fild10,69,340,0	script	Signposts#Orc Dungeon	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Orc Dungeon]";
+		mes "[Mazmorra de Orcos]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Orc Dungeon]";
-			mes "Orc Dungeon is comprised of 2 floors. Monsters that appear in this dungeon are not strong individually, but adventurers may be overwhelmed by the number. Holy element weapons will make adventurer's life easier in this dungeon. You can also utilize Priest skill, Aspersio.";
+			mes "[Mazmorra de Orcos]";
+			mes "La mazmorra de orcos tiene 2 pisos. Uno a uno no son terribles; en masa, sí. Armas sagradas ayudan, y Aspersio también.";
 			next;
 			while(1) {
-				switch( select( "Orc Dungeon B1","Orc Dungeon B2","Cancelar" ) ) {
+				switch( select( "Mazmorra de Orcos B1","Mazmorra de Orcos B2","Cancelar" ) ) {
 				case 1:
-					mes "[Orc Dungeon B1]";
+					mes "[Mazmorra de Orcos B1]";
 					mes "------------ Monstruos ------------";
 					mes "Familiar(24)";
 					mes "Drainliar(47)";
@@ -838,7 +838,7 @@ gef_fild10,69,340,0	script	Signposts#Orc Dungeon	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Orc Dungeon B2]";
+					mes "[Mazmorra de Orcos B2]";
 					mes "------------ Monstruos ------------";
 					mes "Drainliar(47)";
 					mes "Steel Chonchon(48)";
@@ -847,7 +847,7 @@ gef_fild10,69,340,0	script	Signposts#Orc Dungeon	2_BULLETIN_BOARD,{
 					mes "Orc Archer(78)";
 					mes "--------------------------------";
 					next;
-					mes "<Why are there so many monsters?? There are way too many... - Irritated Explorer Grape>";
+					mes "<¿Por qué hay tantísimos monstruos?? Son demasiados... - Explorador Grape, irritado>";
 					F_InfoBoard;
 					continue;
 				}
@@ -859,19 +859,19 @@ gef_fild10,69,340,0	script	Signposts#Orc Dungeon	2_BULLETIN_BOARD,{
 
 jupe_cave,35,57,0	script	Signposts#Juperos Ruins	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Juperos Ruins]";
+		mes "[Ruinas de Juperos]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Juperos Ruins]";
-			mes "Juperos Ruins is comprised to 2 floors that can be accessed normally, and 1 center floor that can only be accessed by completing specific challenges.";
+			mes "[Ruinas de Juperos]";
+			mes "Las Ruinas de Juperos tienen 2 pisos de acceso normal y un centro al que solo se llega cumpliendo ciertos retos.";
 			next;
 			while(1) {
-				switch( select( "Juperos Ruins B1","Juperos Ruins B2","Juperos Ruins Center","Cancelar" ) ) {
+				switch( select( "Ruinas de Juperos B1","Ruinas de Juperos B2","Ruinas de Juperos Centro","Cancelar" ) ) {
 				case 1:
-					mes "[Juperos Ruins B1]";
+					mes "[Ruinas de Juperos B1]";
 					mes "------------ Monstruos ------------";
 					mes "Venatu (Green)(113)";
 					mes "Venatu (Purple)(113)";
@@ -885,7 +885,7 @@ jupe_cave,35,57,0	script	Signposts#Juperos Ruins	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Juperos Ruins B2]";
+					mes "[Ruinas de Juperos B2]";
 					mes "------------ Monstruos ------------";
 					mes "Venatu (Green)(113)";
 					mes "Venatu (Purple)(113)";
@@ -896,7 +896,7 @@ jupe_cave,35,57,0	script	Signposts#Juperos Ruins	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Juperos Ruins Center]";
+					mes "[Ruinas de Juperos Centro]";
 					mes "------------ Monstruos ------------";
 					mes "Venatu (Green)(113)";
 					mes "Venatu (Purple)(113)";
@@ -908,7 +908,7 @@ jupe_cave,35,57,0	script	Signposts#Juperos Ruins	2_BULLETIN_BOARD,{
 					mes "Archdam(119)";
 					mes "--------------------------------";
 					next;
-					mes "<Whoever that's reading this! Have you seen MVP monster, Vesper?? I can't understand! How is that a brute? Just how could it be... - Conspiracy suspecting Explorer Grape>";
+					mes "<¡Quien lea esto! ¿Has visto al MVP Vesper?? ¡No lo entiendo! ¿Cómo va a ser bruto? Cómo puede ser... - Explorador Grape, oliendo conspiración>";
 					F_InfoBoard;
 					continue;
 				}
@@ -920,19 +920,19 @@ jupe_cave,35,57,0	script	Signposts#Juperos Ruins	2_BULLETIN_BOARD,{
 
 izlu2dun,111,87,0	script	Signposts#Izlude	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Izlude Undersea Tunnel]";
+		mes "[Túnel Submarino de Izlude]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Izlude Undersea Tunnel]";
-			mes "Byalan Island's Undersea Tunnel is comprised of 6 floors. This dungeon is appropriate for beginners to expert adventurers. Most monsters in this dungeon are water element, therefore having wind element weapons will prove to be helpful.";
+			mes "[Túnel Submarino de Izlude]";
+			mes "El Túnel Submarino de Byalan tiene 6 pisos: de principiante a experto. Casi todo es elemento agua; armas de viento ayudan.";
 			next;
 			while(1) {
-				switch( select( "Izlude Undersea Tunnel B1","Izlude Undersea Tunnel B2","Izlude Undersea Tunnel B3","Izlude Undersea Tunnel B4","Izlude Undersea Tunnel B5","Izlude Undersea Tunnel B6","Cancelar" ) ) {
+				switch( select( "Túnel Submarino de Izlude B1","Túnel Submarino de Izlude B2","Túnel Submarino de Izlude B3","Túnel Submarino de Izlude B4","Túnel Submarino de Izlude B5","Túnel Submarino de Izlude B6","Cancelar" ) ) {
 				case 1:
-					mes "[Izlude Undersea Tunnel B1]";
+					mes "[Túnel Submarino de Izlude B1]";
 					mes "------------ Monstruos ------------";
 					mes "Hydra(34)";
 					mes "Plankton(40)";
@@ -943,7 +943,7 @@ izlu2dun,111,87,0	script	Signposts#Izlude	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Izlude Undersea Tunnel B2]";
+					mes "[Túnel Submarino de Izlude B2]";
 					mes "------------ Monstruos ------------";
 					mes "Hydra(34)";
 					mes "Plankton(40)";
@@ -955,7 +955,7 @@ izlu2dun,111,87,0	script	Signposts#Izlude	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Izlude Undersea Tunnel B3]";
+					mes "[Túnel Submarino de Izlude B3]";
 					mes "------------ Monstruos ------------";
 					mes "Hydra(34)";
 					mes "Marse(47)";
@@ -966,7 +966,7 @@ izlu2dun,111,87,0	script	Signposts#Izlude	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 4:
-					mes "[Izlude Undersea Tunnel B4]";
+					mes "[Túnel Submarino de Izlude B4]";
 					mes "------------ Monstruos ------------";
 					mes "Hydra(34)";
 					mes "Marine Sphere(51)";
@@ -978,7 +978,7 @@ izlu2dun,111,87,0	script	Signposts#Izlude	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 5:
-					mes "[Izlude Undersea Tunnel B5]";
+					mes "[Túnel Submarino de Izlude B5]";
 					mes "------------ Monstruos ------------";
 					mes "Hydra(34)";
 					mes "Marine Sphere(51)";
@@ -988,11 +988,11 @@ izlu2dun,111,87,0	script	Signposts#Izlude	2_BULLETIN_BOARD,{
 					mes "Strouf(61)";
 					mes "--------------------------------";
 					next;
-					mes "<Where is this? You don't know? Are you scared? This is definitely underwater, but I can breathe. Did I just grow gills out of nowhere? - Silly Explorer Grape>";
+					mes "<¿Dónde estoy? ¿No lo sabes? ¿Tienes miedo? Estoy bajo el agua, pero respiro. ¿Me salieron branquias de la nada? - Explorador Grape, tonto>";
 					F_InfoBoard;
 					continue;
 				case 6:
-					mes "[Izlude Undersea Tunnel B6]";
+					mes "[Túnel Submarino de Izlude B6]";
 					mes "------------ Monstruos ------------";
 					mes "Lamp Rey(110)";
 					mes "Squidgitte(113)";
@@ -1000,7 +1000,7 @@ izlu2dun,111,87,0	script	Signposts#Izlude	2_BULLETIN_BOARD,{
 					mes "King Kray(117)";
 					mes "--------------------------------";
 					next;
-					mes "<Kraken is a squid? But why does it have octopus legs?! A.. Amazing..? - Visiting Explorer Grape>";
+					mes "<¿Kraken es un calamar? ¿Y por qué tiene patas de pulpo?! A.. ¿Increíble..? - Explorador Grape, de visita>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1012,19 +1012,19 @@ izlu2dun,111,87,0	script	Signposts#Izlude	2_BULLETIN_BOARD,{
 
 xmas,147,311,0	script	Signposts#Toy Factory	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Toy Factory]";
+		mes "[Fábrica de Juguetes]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Toy Factory]";
-			mes "Toy Factory is comprised of 2 floors. Strong monsters sometimes appear within the dungeon. This dungeon is appropriate for leisure adventure experience, however some caution should be exercised.";
+			mes "[Fábrica de Juguetes]";
+			mes "La Fábrica de Juguetes tiene 2 pisos. A veces salen monstruos duros. Sirve para una aventura ligera... con un ojo abierto.";
 			next;
 			while(1) {
-				switch( select( "Toy Factory B1","Toy Factory B2","Cancelar" ) ) {
+				switch( select( "Fábrica de Juguetes B1","Fábrica de Juguetes B2","Cancelar" ) ) {
 				case 1:
-					mes "[Toy Factory B1]";
+					mes "[Fábrica de Juguetes B1]";
 					mes "------------ Monstruos ------------";
 					mes "Poring(1)";
 					mes "Drops(2)";
@@ -1038,11 +1038,11 @@ xmas,147,311,0	script	Signposts#Toy Factory	2_BULLETIN_BOARD,{
 					mes "Angeling(77)";
 					mes "--------------------------------";
 					next;
-					mes "<Do you think Porings are cute? Would you change your mind if you met Angeling? It loves harassing people. Be wary of Angeling beginners! Be wary! That's all~ - Orc masked explorer grape>";
+					mes "<¿Crees que los Poring son monas? ¿Cambiarías de opinión con un Angeling? Le encanta molestar. ¡Novatos, ojo con Angeling! ¡Ojo! Eso es todo~ - Explorador Grape, con máscara de orco>";
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Toy Factory B2]";
+					mes "[Fábrica de Juguetes B2]";
 					mes "------------ Monstruos ------------";
 					mes "Cookie (Green)(35)";
 					mes "Cookie (Red)(37)";
@@ -1050,7 +1050,7 @@ xmas,147,311,0	script	Signposts#Toy Factory	2_BULLETIN_BOARD,{
 					mes "Cruiser(41)";
 					mes "--------------------------------";
 					next;
-					mes "<I approached a new monster out of sheer curiosity. I actually witnessed it. Stormy Knight with red nose with christmas stockings on its feet, commandeering cookie monsters!! I might just become its fan. - Thick glove-wearing explorer Grape>";
+					mes "<Me acerqué por curiosidad y lo vi: Stormy Knight con nariz roja y calcetines navideños, mandando a monstruos galleta!! Casi me hago su fan. - Explorador Grape, con guantes gruesos>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1111,16 +1111,16 @@ alb2trea,75,101,0	script	Signposts#Sunken Ship	2_BULLETIN_BOARD,{
 
 comodo,327,177,0	script	Signposts#Comodo East	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Comodo East Cave, Mao]";
+		mes "[Cueva Este de Comodo, Mao]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");		
 		if (.@mo_board == 1) {
-			mes "[Comodo East Cave, Mao]";
-			mes "East Cave, Mao is a tunnel that leads to Papuchicha Forest. This place is popular for highly sought after cards, Thara Frog and Hydra. Visit this place if you are in dire need of zeny.";
+			mes "[Cueva Este de Comodo, Mao]";
+			mes "La Cueva Este, Mao, lleva al Bosque Papuchicha. Buscan mucho las cartas de Thara Frog e Hydra. Si te falta zeny, por aquí.";
 			next;
-			mes "[Comodo East Cave, Mao]";
+			mes "[Cueva Este de Comodo, Mao]";
 			mes "------------ Monstruos ------------";
 			mes "Hydra(34)";
 			mes "Thara Frog(40)";
@@ -1128,7 +1128,7 @@ comodo,327,177,0	script	Signposts#Comodo East	2_BULLETIN_BOARD,{
 			mes "Nereid(98)";
 			mes "--------------------------------";
 			next;
-			mes "<Thara Frog.. It's just a frog right? Ew.. It looks hideous.. - Frog loving Explorer Grape>";
+			mes "<Thara Frog.. ¿es solo una rana, no? Puaj.. qué horror.. - Explorador Grape, amante de ranas>";
 			next;
 		}
 	}
@@ -1136,16 +1136,16 @@ comodo,327,177,0	script	Signposts#Comodo East	2_BULLETIN_BOARD,{
 
 comodo,31,217,0	script	Signposts#Comodo West	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Comodo West Cave, Karu]";
+		mes "[Cueva Oeste de Comodo, Karu]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Comodo West Cave, Karu]";
-			mes "This dungeon introduces Medusa monster that will surely cause you to turn to stone if you look at it in the eyes. There are no other exits in this cave.";
+			mes "[Cueva Oeste de Comodo, Karu]";
+			mes "Aquí aparece Medusa: mira sus ojos y te quedas de piedra. No hay otra salida en esta cueva.";
 			next;
-			mes "[Comodo West Cave, Karu]";
+			mes "[Cueva Oeste de Comodo, Karu]";
 			mes "------------ Monstruos ------------";
 			mes "Merman(60)";
 			mes "Pest(89)";
@@ -1153,7 +1153,7 @@ comodo,31,217,0	script	Signposts#Comodo West	2_BULLETIN_BOARD,{
 			mes "Medusa(102)";
 			mes "--------------------------------";
 			next;
-			mes "<Tao Gunka? That monster with huge face? How strong is it? It's weak.. very weak.. Oh!! It might be strong for you.. - Trolling Explorer Grape>";
+			mes "<¿Tao Gunka? ¿El de la cara enorme? ¿Qué tan fuerte es? Débil.. muy débil.. ¡Ah!! A lo mejor para ti sí.. - Explorador Grape, troleando>";
 			next;
 		}
 	}
@@ -1161,16 +1161,16 @@ comodo,31,217,0	script	Signposts#Comodo West	2_BULLETIN_BOARD,{
 
 comodo,178,354,0	script	Signposts#Comodo North	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Comodo North Cave, Ruande]";
+		mes "[Cueva Norte de Comodo, Ruande]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Comodo North Cave, Ruande]";
-			mes "Adventurers can reach Umbala by going through Ruande cave. Stalactic Golem monster can only be seen in this cave.";
+			mes "[Cueva Norte de Comodo, Ruande]";
+			mes "Por la cueva Ruande se llega a Umbala. El Stalactic Golem solo se ve aquí.";
 			next;
-			mes "[Comodo North Cave, Ruande]";
+			mes "[Cueva Norte de Comodo, Ruande]";
 			mes "------------ Monstruos ------------";
 			mes "Hydra(34)";
 			mes "Megalith(65)";
@@ -1179,7 +1179,7 @@ comodo,178,354,0	script	Signposts#Comodo North	2_BULLETIN_BOARD,{
 			mes "Nereid(98)";
 			mes "--------------------------------";
 			next;
-			mes "<Stalactic Golem? Phew~ Why did I come here? Ah! That's right I came here to go to Umbala..!! - Passing explorer Grape>";
+			mes "<¿Stalactic Golem? Uff~ ¿Para qué vine? ¡Ah! Claro, para ir a Umbala..!! - Explorador Grape, de paso>";
 			next;
 		}
 	}
@@ -1187,19 +1187,19 @@ comodo,178,354,0	script	Signposts#Comodo North	2_BULLETIN_BOARD,{
 
 pay_arche,39,134,0	script	Signposts#Payon Cave	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Payon Cave]";
+		mes "[Cueva de Payon]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");		
 		if (.@mo_board == 1) {
-			mes "[Payon Cave]";
-			mes "Payon Cave is comprised of 5 floors. Most monsters are Undead or Demon. Holy property weapons will prove to be useful in this dungeon.";
+			mes "[Cueva de Payon]";
+			mes "La Cueva de Payon tiene 5 pisos. Casi todo es no-muerto o demonio; armas sagradas ayudan.";
 			next;
 			while(1) {
-				switch( select( "Payon Cave B1","Payon Cave B2","Payon Cave B3","Payon Cave B4","Payon Cave B5","Cancelar" ) ) {
+				switch( select( "Cueva de Payon B1","Cueva de Payon B2","Cueva de Payon B3","Cueva de Payon B4","Cueva de Payon B5","Cancelar" ) ) {
 				case 1:
-					mes "[Payon Cave B1]";
+					mes "[Cueva de Payon B1]";
 					mes "------------ Monstruos ------------";
 					mes "Zombie(17)";
 					mes "Familiar(24)";
@@ -1209,7 +1209,7 @@ pay_arche,39,134,0	script	Signposts#Payon Cave	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Payon Cave B2]";
+					mes "[Cueva de Payon B2]";
 					mes "------------ Monstruos ------------";
 					mes "Soldier Skeleton(34)";
 					mes "Drainliar(47)";
@@ -1219,7 +1219,7 @@ pay_arche,39,134,0	script	Signposts#Payon Cave	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Payon Cave B3]";
+					mes "[Cueva de Payon B3]";
 					mes "------------ Monstruos ------------";
 					mes "Mandragora(13)";
 					mes "PoPoring(30)";
@@ -1233,7 +1233,7 @@ pay_arche,39,134,0	script	Signposts#Payon Cave	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 4:
-					mes "[Payon Cave B4]";
+					mes "[Cueva de Payon B4]";
 					mes "------------ Monstruos ------------";
 					mes "Mandragora(13)";
 					mes "Hydra(34)";
@@ -1247,7 +1247,7 @@ pay_arche,39,134,0	script	Signposts#Payon Cave	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 5:
-					mes "[Payon Cave B5]";
+					mes "[Cueva de Payon B5]";
 					mes "------------ Monstruos ------------";
 					mes "Archer Skeleton(50)";
 					mes "Greatest General(55)";
@@ -1258,7 +1258,7 @@ pay_arche,39,134,0	script	Signposts#Payon Cave	2_BULLETIN_BOARD,{
 					mes "Skeleton General(88)";
 					mes "--------------------------------";
 					next;
-					mes "<Cat O'Nine Tails wears an underwear, but I'm not wearing one. Hey you over there, don't just watch!! - Extremely embarrassed Explorer Grape>";
+					mes "<Cat O'Nine Tails lleva ropa interior y yo no. ¡Oye, tú ahí, no te quedes mirando!! - Explorador Grape, muy avergonzado>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1270,19 +1270,19 @@ pay_arche,39,134,0	script	Signposts#Payon Cave	2_BULLETIN_BOARD,{
 
 moc_ruins,61,164,0	script	Signposts#Pyramid	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Pyramid]";
+		mes "[Pirámide]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Pyramid]";
-			mes "Pyramid is comprised of B4 ground floors and B3 underground floors. This dungeon is appropriate for beginner to expert adventurers. Thief Guild is located in underground B1 floor.";
+			mes "[Pirámide]";
+			mes "La Pirámide tiene 4 pisos en superficie y 3 bajo tierra. De principiante a experto. El Gremio de Ladrones está en el subsuelo B1.";
 			next;
 			while(1) {
-				switch( select( "Pyramid Ground Floor B1","Pyramid Ground Floor B2","Pyramid Ground Floor B3","Pyramid Ground Floor B4","Pyramid Underground Floor B2","Pyramid Underground Floor B3","Cancelar" ) ) {
+				switch( select( "Pirámide Superficie B1","Pirámide Superficie B2","Pirámide Superficie B3","Pirámide Superficie B4","Pirámide Subsuelo B2","Pirámide Subsuelo B3","Cancelar" ) ) {
 				case 1:
-					mes "[Pyramid Ground Floor B1]";
+					mes "[Pirámide Superficie B1]";
 					mes "------------ Monstruos ------------";
 					mes "Familiar(24)";
 					mes "PoPoring(30)";
@@ -1290,7 +1290,7 @@ moc_ruins,61,164,0	script	Signposts#Pyramid	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Pyramid Ground Floor B2]";
+					mes "[Pirámide Superficie B2]";
 					mes "------------ Monstruos ------------";
 					mes "PoPoring(30)";
 					mes "Soldier Skeleton(34)";
@@ -1302,7 +1302,7 @@ moc_ruins,61,164,0	script	Signposts#Pyramid	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Pyramid Ground Floor B3]";
+					mes "[Pirámide Superficie B3]";
 					mes "------------ Monstruos ------------";
 					mes "Drainliar(47)";
 					mes "Verit(52)";
@@ -1313,7 +1313,7 @@ moc_ruins,61,164,0	script	Signposts#Pyramid	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 4:
-					mes "[Pyramid Ground Floor B4]";
+					mes "[Pirámide Superficie B4]";
 					mes "------------ Monstruos ------------";
 					mes "Mummy(55)";
 					mes "Mimic(56)";
@@ -1322,11 +1322,11 @@ moc_ruins,61,164,0	script	Signposts#Pyramid	2_BULLETIN_BOARD,{
 					mes "Ancient Mummy(114)";
 					mes "--------------------------------";
 					next;
-					mes "<King of the pyramid! I should change his bandages. His bandages have turned purple over the ages. He's dangerous? It's ok~ It's ok~ - Bandage carrying Explorer Grape>";
+					mes "<¡Rey de la pirámide! Debería cambiarle las vendas; con los años se volvieron moradas. ¿Es peligroso? Tranquilo~ Tranquilo~ - Explorador Grape, con vendas>";
 					F_InfoBoard;
 					continue;
 				case 5:
-					mes "[Pyramid Underground Floor B2]";
+					mes "[Pirámide Subsuelo B2]";
 					mes "------------ Monstruos ------------";
 					mes "Verit(52)";
 					mes "Mummy(55)";
@@ -1335,7 +1335,7 @@ moc_ruins,61,164,0	script	Signposts#Pyramid	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 6:
-					mes "[Pyramid Underground Floor B3]";
+					mes "[Pirámide Subsuelo B3]";
 					mes "------------ Monstruos ------------";
 					mes "Verit(52)";
 					mes "Mimic(56)";
@@ -1343,7 +1343,7 @@ moc_ruins,61,164,0	script	Signposts#Pyramid	2_BULLETIN_BOARD,{
 					mes "Ancient Mummy(114)";
 					mes "--------------------------------";
 					next;
-					mes "<There's an MVP monster that attacks while sitting on its chair. He must have been very lazy. It didn't even move from the spot. That happens to be sometimes. - Lazy Explorer Grape>";
+					mes "<Hay un MVP que ataca sentado en su silla. Qué vago. Ni se movió del sitio. A veces pasa. - Explorador Grape, vago>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1357,19 +1357,19 @@ moc_ruins,61,164,0	script	Signposts#Pyramid	2_BULLETIN_BOARD,{
 
 hu_fild05,188,210,0	script	Signpost#Abyss Lake	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Abyss Lake Dungeon]";
+		mes "[Mazmorra del Lago Abisal]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Abyss Lake Dungeon]";
-			mes "Abyss Lake Dungeon is comprised of B3 floors, and monsters in this dungeon are mostly Dragon race. Prepare yourself before venturing into this dungeon.";
+			mes "[Mazmorra del Lago Abisal]";
+			mes "El Lago Abisal tiene 3 pisos; casi todo es raza dragón. Prepárate antes de bajar.";
 			next;
 			while(1) {
-				switch( select( "Abyss Lake Dungeon B1","Abyss Lake Dungeon B2","Abyss Lake Dungeon B3","Cancelar" ) ) {
+				switch( select( "Mazmorra del Lago Abisal B1","Mazmorra del Lago Abisal B2","Mazmorra del Lago Abisal B3","Cancelar" ) ) {
 				case 1:
-					mes "[Abyss Lake Dungeon B1]";
+					mes "[Mazmorra del Lago Abisal B1]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Novus (Red)(84)";
@@ -1383,7 +1383,7 @@ hu_fild05,188,210,0	script	Signpost#Abyss Lake	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Abyss Lake Dungeon B2]";
+					mes "[Mazmorra del Lago Abisal B2]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Novus (Red)(84)";
@@ -1397,7 +1397,7 @@ hu_fild05,188,210,0	script	Signpost#Abyss Lake	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Abyss Lake Dungeon B3]";
+					mes "[Mazmorra del Lago Abisal B3]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Ancient Mimic(112)";
@@ -1409,7 +1409,7 @@ hu_fild05,188,210,0	script	Signpost#Abyss Lake	2_BULLETIN_BOARD,{
 					mes "Acidus (Blue)(130)";
 					mes "--------------------------------";
 					next;
-					mes "<Detardeurus is so big!! Doesn't it look strong? If you are not interested, nevermind. - Eager to ride the dragon, Explorer Grape>";
+					mes "<¡¡Detardeurus es enorme!! ¿No se ve fuerte? Si no te interesa, olvídalo. - Explorador Grape, queriendo montar el dragón>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1421,19 +1421,19 @@ hu_fild05,188,210,0	script	Signpost#Abyss Lake	2_BULLETIN_BOARD,{
 
 einbech,142,250,0	script	Signpost#Einbech Dungeon	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Einbech Dungeon]";
+		mes "[Mazmorra de Einbech]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Einbech Dungeon]";
-			mes "Einbech Dungeon is comprised of 2 floors, and most of the monsters that appear in this dungeon are Formless. Prepare before venturing into this dungeon.";
+			mes "[Mazmorra de Einbech]";
+			mes "La mazmorra de Einbech tiene 2 pisos; casi todo es sin forma. Prepárate antes de entrar.";
 			next;
 			while(1) {
-				switch( select( "Einbech Dungeon 1f","Einbech Dungeon 2f","Cancelar" ) ) {
+				switch( select( "Mazmorra de Einbech 1F","Mazmorra de Einbech 2F","Cancelar" ) ) {
 				case 1:
-					mes "[Einbech Dungeon 1f]";
+					mes "[Mazmorra de Einbech 1F]";
 					mes "------------ Monstruos ------------";
 					mes "Porcellio(85)";
 					mes "Noxious(87)";
@@ -1445,7 +1445,7 @@ einbech,142,250,0	script	Signpost#Einbech Dungeon	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Einbech Dungeon 2f]";
+					mes "[Mazmorra de Einbech 2F]";
 					mes "------------ Monstruos ------------";
 					mes "Teddy Bear(91)";
 					mes "Waste Stove(92)";
@@ -1453,7 +1453,7 @@ einbech,142,250,0	script	Signpost#Einbech Dungeon	2_BULLETIN_BOARD,{
 					mes "Obsidian(97)";
 					mes "--------------------------------";
 					next;
-					mes "<RSX-0806 ... That name is complex. - Intelligent Explorer Grape>";
+					mes "<RSX-0806 ... Qué nombre más complicado. - Explorador Grape, inteligente>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1465,19 +1465,19 @@ einbech,142,250,0	script	Signpost#Einbech Dungeon	2_BULLETIN_BOARD,{
 
 ra_fild01,228,330,0	script	Signpost#Ice Cave	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Ice Cave]";
+		mes "[Cueva de Hielo]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Ice Cave]";
-			mes "Ice Cave is comprised of B3 floors, and most monsters within the dungeon are Water element. Prepare before venturing into this dungeon.";
+			mes "[Cueva de Hielo]";
+			mes "La Cueva de Hielo tiene 3 pisos; casi todo es elemento agua. Prepárate antes de entrar.";
 			next;
 			while(1) {
-				switch( select( "Ice Cave B1","Ice Cave B2","Ice Cave B3","Cancelar" ) ) {
+				switch( select( "Cueva de Hielo B1","Cueva de Hielo B2","Cueva de Hielo B3","Cancelar" ) ) {
 				case 1:
-					mes "[Ice Cave B1]";
+					mes "[Cueva de Hielo B1]";
 					mes "------------ Monstruos ------------";
 					mes "Roween(95)";
 					mes "Siroma(98)";
@@ -1487,7 +1487,7 @@ ra_fild01,228,330,0	script	Signpost#Ice Cave	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Ice Cave B2]";
+					mes "[Cueva de Hielo B2]";
 					mes "------------ Monstruos ------------";
 					mes "Siroma(98)";
 					mes "Iceicle(100)";
@@ -1498,7 +1498,7 @@ ra_fild01,228,330,0	script	Signpost#Ice Cave	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Ice Cave B3]";
+					mes "[Cueva de Hielo B3]";
 					mes "------------ Monstruos ------------";
 					mes "Iceicle(100)";
 					mes "Snowier(103)";
@@ -1506,7 +1506,7 @@ ra_fild01,228,330,0	script	Signpost#Ice Cave	2_BULLETIN_BOARD,{
 					mes "Ice Titan(110)";
 					mes "--------------------------------";
 					next;
-					mes "<Rare monster Ktullanux.. Sigh.. Even it's name is complex.. How would Ktullanux ice shave taste like? - Ice shave hungering Explorer Grape>";
+					mes "<Monstruo raro Ktullanux.. Suspiro.. Hasta el nombre es complicado.. ¿A qué sabrá un raspado de Ktullanux? - Explorador Grape, con antojo de hielo>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1518,19 +1518,19 @@ ra_fild01,228,330,0	script	Signpost#Ice Cave	2_BULLETIN_BOARD,{
 
 ve_fild03,172,239,0	script	Signpost#Thor Volcano	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Thor Volcano Dungeon]";
+		mes "[Volcán Thor]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Thor Volcano Dungeon]";
-			mes "Thor Volcano Dungeon is comprised of B3 floors, and the monsters that appear in this dungeon are mostly Fire element. Prepare before venturing into this dungeon.";
+			mes "[Volcán Thor]";
+			mes "El Volcán Thor tiene 3 pisos; casi todo es elemento fuego. Prepárate antes de entrar.";
 			next;
 			while(1) {
-				switch( select( "Thor Volcano Dungeon B1","Thor Volcano Dungeon B2","Thor Volcano Dungeon B3","Cancelar" ) ) {
+				switch( select( "Volcán Thor B1","Volcán Thor B2","Volcán Thor B3","Cancelar" ) ) {
 				case 1:
-					mes "[Thor Volcano Dungeon B1]";
+					mes "[Volcán Thor B1]";
 					mes "------------ Monstruos ------------";
 					mes "Magmaring(110)";
 					mes "Imp(129)";
@@ -1543,7 +1543,7 @@ ve_fild03,172,239,0	script	Signpost#Thor Volcano	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Thor Volcano Dungeon B2]";
+					mes "[Volcán Thor B2]";
 					mes "------------ Monstruos ------------";
 					mes "Kaho(98)";
 					mes "Magmaring(110)";
@@ -1556,7 +1556,7 @@ ve_fild03,172,239,0	script	Signpost#Thor Volcano	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Thor Volcano Dungeon B3]";
+					mes "[Volcán Thor B3]";
 					mes "------------ Monstruos ------------";
 					mes "Bow Guardian(132)";
 					mes "Sword Guardian(133)";
@@ -1565,7 +1565,7 @@ ve_fild03,172,239,0	script	Signpost#Thor Volcano	2_BULLETIN_BOARD,{
 					mes "Salamander(138)";
 					mes "--------------------------------";
 					next;
-					mes "<Young explorer~ Why are you here in Thor Volcano Dungeon~ Why are you crying~ Wah~ Wah~ Ifrit is scalding hot~ - Thor Sauna representative explorer Grape>";
+					mes "<Joven explorador~ ¿Por qué estás en el Volcán Thor~ ¿Por qué lloras~ Wah~ Wah~ Ifrit quema~ - Explorador Grape, de la sauna Thor>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1577,19 +1577,19 @@ ve_fild03,172,239,0	script	Signpost#Thor Volcano	2_BULLETIN_BOARD,{
 
 odin_tem01,111,141,0	script	Signpost#Odin Temple	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Odin Temple]";
+		mes "[Templo de Odín]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Odin Temple]";
-			mes "Odin Temple is comprised of 3 areas , and most monsters that appear here have fast movement speed. Be prepared to get ambushed by multiple monsters.";
+			mes "[Templo de Odín]";
+			mes "El Templo de Odín tiene 3 zonas. Muchos monstruos se mueven rápido; espera emboscadas en grupo.";
 			next;
 			while(1) {
-				switch( select( "Odin Temple West","Odin Temple South","Odin Temple North","Cancelar" ) ) {
+				switch( select( "Templo de Odín Oeste","Templo de Odín Sur","Templo de Odín Norte","Cancelar" ) ) {
 				case 1:
-					mes "[Odin Temple West]";
+					mes "[Templo de Odín Oeste]";
 					mes "------------ Monstruos ------------";
 					mes "Breeze(92)";
 					mes "Plasma (Blue)(115)";
@@ -1603,7 +1603,7 @@ odin_tem01,111,141,0	script	Signpost#Odin Temple	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Odin Temple South]";
+					mes "[Templo de Odín Sur]";
 					mes "------------ Monstruos ------------";
 					mes "Plasma (Yellow)(119)";
 					mes "Skogul(126)";
@@ -1615,7 +1615,7 @@ odin_tem01,111,141,0	script	Signpost#Odin Temple	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Odin Temple North]";
+					mes "[Templo de Odín Norte]";
 					mes "------------ Monstruos ------------";
 					mes "Plasma (Yellow)(119)";
 					mes "Skogul(126)";
@@ -1625,7 +1625,7 @@ odin_tem01,111,141,0	script	Signpost#Odin Temple	2_BULLETIN_BOARD,{
 					mes "Valkyrie(141)";
 					mes "--------------------------------";
 					next;
-					mes "<Valkyrie Randgris, how I wish to be wrapped around your soft wings - Dreamy explorer Grape>";
+					mes "<Valkyrie Randgris, cómo quisiera enrollarme en tus alas suaves - Explorador Grape, soñador>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1637,19 +1637,19 @@ odin_tem01,111,141,0	script	Signpost#Odin Temple	2_BULLETIN_BOARD,{
 
 malangdo,77,238,0	script	Signpost#Starlight Reef	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Starlight Reef]";
+		mes "[Arrecife Estelar]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Starlight Reef]";
-			mes "Starlight Reef introduces rather weak monsters. Be careful around Red Eruma monsters as it will assist other monsters in its vicinity. Prepare before venturing into this dungeon.";
+			mes "[Arrecife Estelar]";
+			mes "En el Arrecife Estelar los monstruos son más bien débiles. Ojo con Red Eruma: llama a los de alrededor.";
 			next;
 			while(1) {
-				if (select( "Starlight Reef","Cancelar" ) == 2)
+				if (select( "Arrecife Estelar","Cancelar" ) == 2)
 					break;
-				mes "[Starlight Reef]";
+				mes "[Arrecife Estelar]";
 				mes "------------ Monstruos ------------";
 				mes "Crab(43)";
 				mes "Shellfish(50)";
@@ -1659,7 +1659,7 @@ malangdo,77,238,0	script	Signpost#Starlight Reef	2_BULLETIN_BOARD,{
 				mes "Wild Rider(95)";
 				mes "--------------------------------";
 				next;
-				mes "<Wild Rider..? Huh? Is it a cat? Why is a cat riding on a swordfish? - Mounted on picky, explorer Grape>";
+				mes "<¿Wild Rider..? ¿Eh? ¿Es un gato? ¿Por qué un gato monta un pez espada? - Explorador Grape, montado en picky>";
 				F_InfoBoard;
 			}
 		}
@@ -1677,12 +1677,12 @@ gefenia01,61,173,0	script	Signpost#Geffenia1	2_BULLETIN_BOARD,{
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
 			mes "[Geffenia Section "+ charat( strnpcinfo(2),8 ) +"]";
-			mes "Ancient Elf's lost city, Geffenia is comprised of 4 sections. Most monsters that appear in this dungeon are strong, so be prepared before you venture into this dungeon.";
+			mes "Geffenia, la ciudad perdida de los elfos, tiene 4 secciones. Los monstruos son duros; no entres a la ligera.";
 			next;
 			while(1) {
-				switch( select( "Geffenia Section 1","Geffenia Section 2","Geffenia Section 3","Geffenia Section 4","Cancelar" ) ) {
+				switch( select( "Geffenia Sección 1","Geffenia Sección 2","Geffenia Sección 3","Geffenia Sección 4","Cancelar" ) ) {
 				case 1:
-					mes "[Geffenia Section 1]";
+					mes "[Geffenia Sección 1]";
 					mes "------------ Monstruos ------------";
 					mes "Executioner(101)";
 					mes "False Angel(105)";
@@ -1698,7 +1698,7 @@ gefenia01,61,173,0	script	Signpost#Geffenia1	2_BULLETIN_BOARD,{
 					next;
 					continue;
 				case 2:
-					mes "[Geffenia Section 2]";
+					mes "[Geffenia Sección 2]";
 					mes "------------ Monstruos ------------";
 					mes "Executioner(101)";
 					mes "False Angel(105)";
@@ -1714,7 +1714,7 @@ gefenia01,61,173,0	script	Signpost#Geffenia1	2_BULLETIN_BOARD,{
 					next;
 					continue;
 				case 3:
-					mes "[Geffenia Section 3]";
+					mes "[Geffenia Sección 3]";
 					mes "------------ Monstruos ------------";
 					mes "Executioner(101)";
 					mes "False Angel(105)";
@@ -1730,7 +1730,7 @@ gefenia01,61,173,0	script	Signpost#Geffenia1	2_BULLETIN_BOARD,{
 					next;
 					continue;
 				case 4:
-					mes "[Geffenia Section 4]";
+					mes "[Geffenia Sección 4]";
 					mes "------------ Monstruos ------------";
 					mes "Executioner(101)";
 					mes "False Angel(105)";
@@ -1744,7 +1744,7 @@ gefenia01,61,173,0	script	Signpost#Geffenia1	2_BULLETIN_BOARD,{
 					mes "Mysteltainn(130)";
 					mes "--------------------------------";
 					next;
-					mes "<Hey Incubus~ Look at... Ugh... - Embarrassed Explorer Grape>";
+					mes "<Eh Incubus~ Mira... Ugh... - Explorador Grape, avergonzado>";
 					next;
 					continue;
 				}
@@ -1759,19 +1759,19 @@ gefenia04,130,95,0	duplicate(Signpost#Geffenia1)	Signpost#Geffenia4	2_BULLETIN_B
 
 nameless_n,259,213,0	script	Signpost#Nameless Island	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Nameless Island St. Abbey]";
+		mes "[Abadía de la Isla Sin Nombre]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Nameless Island St. Abbey]";
-			mes "Nameless Island St. Abbey is comprised of 3 floors, and most monsters that appear in this dungeon are Undead or demon. Prepare before venturing into this dungeon.";
+			mes "[Abadía de la Isla Sin Nombre]";
+			mes "La Abadía de la Isla Sin Nombre tiene 3 pisos; casi todo es no-muerto o demonio. Prepárate antes de entrar.";
 			next;
 			while(1) {
-				switch( select( "Nameless Island St. Abbey 1F","Nameless Island St. Abbey 2F","Nameless Island St. Abbey 3F","Cancelar" ) ) {
+				switch( select( "Abadía de la Isla Sin Nombre 1F","Abadía de la Isla Sin Nombre 2F","Abadía de la Isla Sin Nombre 3F","Cancelar" ) ) {
 				case 1:
-					mes "[Nameless Island St. Abbey 1F]";
+					mes "[Abadía de la Isla Sin Nombre 1F]";
 					mes "------------ Monstruos ------------";
 					mes "Ghoul(61)";
 					mes "Hell Poodle(115)";
@@ -1783,7 +1783,7 @@ nameless_n,259,213,0	script	Signpost#Nameless Island	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Nameless Island St. Abbey 2F]";
+					mes "[Abadía de la Isla Sin Nombre 2F]";
 					mes "------------ Monstruos ------------";
 					mes "Flame Skull(121)";
 					mes "Ragged Zombie(123)";
@@ -1791,18 +1791,18 @@ nameless_n,259,213,0	script	Signpost#Nameless Island	2_BULLETIN_BOARD,{
 					mes "Necromancer(133)";
 					mes "--------------------------------";
 					next;
-					mes "<Do you know how scary a Bishop can be when it becomes fallen..? Hibram.. I saw it.. - All knowing Explorer Grape>";
+					mes "<¿Sabes lo aterrador que es un Bishop caído..? Hibram.. Lo vi.. - Explorador Grape, todopoderoso>";
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Nameless Island St. Abbey 3F]";
+					mes "[Abadía de la Isla Sin Nombre 3F]";
 					mes "------------ Monstruos ------------";
 					mes "Flame Skull(121)";
 					mes "Banshee(130)";
 					mes "Necromancer(133)";
 					mes "--------------------------------";
 					next;
-					mes "<Beelzebub is not a Steel Chonchon, because Chonchons are weak. ... ... ... Run away! - Fleeing Explorer Grape>";
+					mes "<Beelzebub no es un Steel Chonchon; los Chonchon son débiles. ... ... ... ¡Huye! - Explorador Grape, huyendo>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1814,19 +1814,19 @@ nameless_n,259,213,0	script	Signpost#Nameless Island	2_BULLETIN_BOARD,{
 
 lhz_cube,234,97,0	script	Signpost#Somatology	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Somatology Laboratory]";
+		mes "[Laboratorio de Somatología]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Somatology Laboratory]";
-			mes "Somatology Laboratory is comprised of 3 floors, and monsters that appear are mostly Demi-human. These monsters are very powerful so be sure to explore with another adventurer.";
+			mes "[Laboratorio de Somatología]";
+			mes "El Laboratorio de Somatología tiene 3 pisos; casi todo es demihumano. Son fuertes: mejor no ir solo.";
 			next;
 			while(1) {
-				switch( select( "Somatology Laboratory 1F","Somatology Laboratory 2F","Somatology Laboratory 3F","Cancelar" ) ) {
+				switch( select( "Laboratorio de Somatología 1F","Laboratorio de Somatología 2F","Laboratorio de Somatología 3F","Cancelar" ) ) {
 				case 1:
-					mes "[Somatology Laboratory 1F]";
+					mes "[Laboratorio de Somatología 1F]";
 					mes "------------ Monstruos ------------";
 					mes "Metaling(81)";
 					mes "Anopheles(95)";
@@ -1842,7 +1842,7 @@ lhz_cube,234,97,0	script	Signpost#Somatology	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Somatology Laboratory 2F]";
+					mes "[Laboratorio de Somatología 2F]";
 					mes "------------ Monstruos ------------";
 					mes "Remover(121)";
 					mes "Wickebine Tres(132)";
@@ -1855,11 +1855,11 @@ lhz_cube,234,97,0	script	Signpost#Somatology	2_BULLETIN_BOARD,{
 					mes "Eremes Guile(140)";
 					mes "--------------------------------";
 					next;
-					mes "<There are even places like these.. Conducting experiments on human specimen.. MVP Egnigem Cenia... She's.. - Tearful Explorer Grape>";
+					mes "<Hasta hay sitios así.. Experimentos con humanos.. MVP Egnigem Cenia... Ella.. - Explorador Grape, entre lágrimas>";
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Somatology Laboratory 3F]";
+					mes "[Laboratorio de Somatología 3F]";
 					mes "------------ Monstruos ------------";
 					mes "Eremes Guile(140)";
 					mes "Margaretha Sorin(140)";
@@ -1869,7 +1869,7 @@ lhz_cube,234,97,0	script	Signpost#Somatology	2_BULLETIN_BOARD,{
 					mes "Howard Alt-Eisen(142)";
 					mes "--------------------------------";
 					next;
-					mes "<I've finally reached here.. Who's conducting these experiments.. What did they do to these people? Eremes.. Margaretha.. Cecil.. Kathryne.. Seyren.. Howard.. ... - Extremely tearful explorer Grape>";
+					mes "<Por fin llegué.. ¿Quién hace estos experimentos..? ¿Qué les hicieron? Eremes.. Margaretha.. Cecil.. Kathryne.. Seyren.. Howard.. ... - Explorador Grape, hecho un mar de lágrimas>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1881,24 +1881,24 @@ lhz_cube,234,97,0	script	Signpost#Somatology	2_BULLETIN_BOARD,{
 
 ra_temin,31,316,0	script	Signpost#Holy Ground	2_BULLETIN_BOARD,{
 	if ((MISC_QUEST & 8192) == 0) {
-		mes "Holy Ground";
-		mes "- High Priest Zhed -";
+		mes "Tierra Santa";
+		mes "- Sumo Sacerdote Zhed -";
 		close;
 	}
 	while(1) {
-		mes "[Holy Ground]";
-		mes "Only those that have requested permission from High Priest Zhed may enter this dungeon. Please provide information tips to the adventurer group to revise the information.";
+		mes "[Tierra Santa]";
+		mes "Solo entran quienes pidieron permiso al Sumo Sacerdote Zhed. Si tienes datos nuevos, pásaselos al Grupo de Aventureros.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Holy Ground]";
-			mes "Holy Ground is comprised of 5 floors, and monsters that appear in this dungeon use magic skills. Prepare before venturing into this dungeon.";
+			mes "[Tierra Santa]";
+			mes "La Tierra Santa tiene 5 pisos; aquí usan magia. Prepárate antes de entrar.";
 			next;
 			while(1) {
-				switch( select( "Holy Ground 1F","Holy Ground 2F","Holy Ground 3F","Holy Ground 4F","Holy Ground 5F","Cancelar" ) ) {
+				switch( select( "Tierra Santa 1F","Tierra Santa 2F","Tierra Santa 3F","Tierra Santa 4F","Tierra Santa 5F","Cancelar" ) ) {
 				case 1:
-					mes "[Holy Ground 1F]";
+					mes "[Tierra Santa 1F]";
 					mes "------------ Monstruos ------------";
 					mes "Gremlin(118)";
 					mes "Beholder(120)";
@@ -1909,7 +1909,7 @@ ra_temin,31,316,0	script	Signpost#Holy Ground	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Holy Ground 2F]";
+					mes "[Tierra Santa 2F]";
 					mes "------------ Monstruos ------------";
 					mes "Gremlin(118)";
 					mes "Beholder(120)";
@@ -1921,7 +1921,7 @@ ra_temin,31,316,0	script	Signpost#Holy Ground	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Holy Ground 3F]";
+					mes "[Tierra Santa 3F]";
 					mes "------------ Monstruos ------------";
 					mes "Gremlin(118)";
 					mes "Beholder(120)";
@@ -1931,7 +1931,7 @@ ra_temin,31,316,0	script	Signpost#Holy Ground	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 4:
-					mes "[Holy Ground 4F]";
+					mes "[Tierra Santa 4F]";
 					mes "------------ Monstruos ------------";
 					mes "Hodremlin(122)";
 					mes "Seeker(124)";
@@ -1941,7 +1941,7 @@ ra_temin,31,316,0	script	Signpost#Holy Ground	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 5:
-					mes "[Holy Ground 5F]";
+					mes "[Tierra Santa 5F]";
 					mes "------------ Monstruos ------------";
 					mes "Hodremlin(122)";
 					mes "Isilla(124)";
@@ -1950,7 +1950,7 @@ ra_temin,31,316,0	script	Signpost#Holy Ground	2_BULLETIN_BOARD,{
 					mes "Agav(128)";
 					mes "--------------------------------";
 					next;
-					mes "<Gloom Under Night's eyes are so round and cute. I want to make it my pet.. But what's its taming item? I probably can't tame it then.. - Hopeful Explorer Grape>";
+					mes "<Los ojos de Gloom Under Night son redondos y monas. Quiero domesticarlo.. ¿Cuál es el ítem? Seguramente no se puede.. - Explorador Grape, esperanzado>";
 					F_InfoBoard;
 					continue;
 				}
@@ -1962,27 +1962,27 @@ ra_temin,31,316,0	script	Signpost#Holy Ground	2_BULLETIN_BOARD,{
 
 yuno_fild08,82,178,2	script	Signpost#Robot Factory	4_BULLETIN_BOARD2,{
 	if (countitem(7509) > 0) {// Luxurious Keycard
-		mes "- Your ^0000FFLuxurious Keycard^000000resonates with Signpost and uncovers new information. -";
+		mes "- Tu ^0000FFTarjeta Llave Lujosa^000000 resuena con el cartel y revela información nueva. -";
 		next;
 	}
 	else {
-		mes "Kiel Hyre Academy students cannot enter here.";
+		mes "Los alumnos de la Academia Kiel Hyre no pueden entrar aquí.";
 		close;
 	}
 	while(1) {
-		mes "[Robot Factory]";
+		mes "[Fábrica de Robots]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Robot Factory]";
-			mes "Robot Factory is comprised of 2 floors, and monsters that appear here are mostly formless. Constant monster self destructs to repel any invaders, so be cautious.";
+			mes "[Fábrica de Robots]";
+			mes "La Fábrica de Robots tiene 2 pisos; casi todo es sin forma. Hay monstruos que se autodestruyen para echar invasores: ve con cuidado.";
 			next;
 			while(1) {
-				switch( select( "Robot Factory 1F","Robot Factory 2F","Cancelar" ) ) {
+				switch( select( "Fábrica de Robots 1F","Fábrica de Robots 2F","Cancelar" ) ) {
 				case 1:
-					mes "[Robot Factory 1F]";
+					mes "[Fábrica de Robots 1F]";
 					mes "------------ Monstruos ------------";
 					mes "Alice(100)";
 					mes "Constant(108)";
@@ -1993,7 +1993,7 @@ yuno_fild08,82,178,2	script	Signpost#Robot Factory	4_BULLETIN_BOARD2,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Robot Factory 2F]";
+					mes "[Fábrica de Robots 2F]";
 					mes "------------ Monstruos ------------";
 					mes "Kiel(90)";
 					mes "Constant(108)";
@@ -2002,7 +2002,7 @@ yuno_fild08,82,178,2	script	Signpost#Robot Factory	4_BULLETIN_BOARD2,{
 					mes "Alicel(115)";
 					mes "--------------------------------";
 					next;
-					mes "<I don't know why but there are 2 types of Kiel. Kiel and Kiel-D-01... Kiel-D-01 is the newer version of the two.. Should I request Kiel to make me a robot too? - Greedy Explorer Grape>";
+					mes "<No sé por qué hay 2 Kiel. Kiel y Kiel-D-01... Kiel-D-01 es la versión nueva.. ¿Le pido a Kiel que me haga un robot también? - Explorador Grape, codicioso>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2013,37 +2013,37 @@ yuno_fild08,82,178,2	script	Signpost#Robot Factory	4_BULLETIN_BOARD2,{
 }
 
 tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
-	mes "[Thanatos Tower Guide]";
+	mes "[Guía de la Torre de Thanatos]";
 	if (thana_tower == 0) {
-		mes "Thanatos Tower is comprised of 12 floors, but only 3 floors are open to the public. If you wish to progress, you must have signed a contract with '^0000FFRenkenber^000000'.";
+		mes "La Torre de Thanatos tiene 12 pisos, pero solo 3 están abiertos al público. Para seguir, hace falta contrato con '^0000FFRenkenber^000000'.";
 		next;
-		mes "[Thanatos Tower Guide]";
-		mes "According to the information there are a total of 12 floors. Prepare for all kinds of situation before venturing in this dungeon....";
+		mes "[Guía de la Torre de Thanatos]";
+		mes "Según las notas, hay 12 pisos en total. Prepárate para de todo antes de entrar....";
 		next;
-		mes "[Public Announcement]";
-		mes "Please don't touch it. Only those that have a contract with '^0000FFRenkenber^000000' can progress.";
+		mes "[Aviso público]";
+		mes "No lo toques. Solo avanza quien tiene contrato con '^0000FFRenkenber^000000'.";
 		emotion ET_HUK;
 		close;
 	}
-	mes "Thanatos Tower is comprised of 12 floors, but only 3 floors are open to the public. If you wish to progress, you must have signed a contract with'^0000FFRenkenber^000000'.";
+	mes "La Torre de Thanatos tiene 12 pisos, pero solo 3 están abiertos al público. Para seguir, hace falta contrato con'^0000FFRenkenber^000000'.";
 	next;
-	mes "[Thanatos Tower Guide]";
-	mes "According to the information there are a total of 12 floors. Prepare for all kinds of situation before venturing in this dungeon.";
+	mes "[Guía de la Torre de Thanatos]";
+	mes "Según las notas, hay 12 pisos en total. Prepárate para de todo antes de entrar.";
 	next;
 	while(1) {
-		mes "[Thanatos Tower Guide]";
-		mes "You have signed the contract with '^0000FFRenkenber^000000', the following information are now available. To revise the information, contact Adventurer Group or '^0000FFRenkenber^000000'with information tip.";
+		mes "[Guía de la Torre de Thanatos]";
+		mes "Firmaste el contrato con '^0000FFRenkenber^000000'; ahora puedes ver lo siguiente. Para corregir datos, habla con el Grupo de Aventureros o con '^0000FFRenkenber^000000'.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Thanatos Tower Guide]";
-			mes "Please choose an appropriate floor for monster information.";
+			mes "[Guía de la Torre de Thanatos]";
+			mes "Elige el piso del que quieres leer.";
 			next;
 			while(1) {
-				switch( select( "Cancelar","Thanatos Tower 1F","Thanatos Tower 2F","Thanatos Tower 3F","Thanatos Tower 4F","Thanatos Tower 5F","Thanatos Tower 6F","Thanatos Tower 7F","Thanatos Tower 8F","Thanatos Tower 9F","Thanatos Tower 10F","Thanatos Tower 11F","Thanatos Tower 12F","Thanatos Tower Top Floor" ) ) {
+				switch( select( "Cancelar","Torre de Thanatos 1F","Torre de Thanatos 2F","Torre de Thanatos 3F","Torre de Thanatos 4F","Torre de Thanatos 5F","Torre de Thanatos 6F","Torre de Thanatos 7F","Torre de Thanatos 8F","Torre de Thanatos 9F","Torre de Thanatos 10F","Torre de Thanatos 11F","Torre de Thanatos 12F","Torre de Thanatos Cima" ) ) {
 				case 2:
-					mes "[Thanatos Tower 1F]";
+					mes "[Torre de Thanatos 1F]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Rideword(74)";
@@ -2054,7 +2054,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Thanatos Tower 2F]";
+					mes "[Torre de Thanatos 2F]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Rideword(74)";
@@ -2068,7 +2068,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 4:
-					mes "[Thanatos Tower 3F]";
+					mes "[Torre de Thanatos 3F]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Rideword(74)";
@@ -2081,7 +2081,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 5:
-					mes "[Thanatos Tower 4F]";
+					mes "[Torre de Thanatos 4F]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Rideword(74)";
@@ -2096,7 +2096,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 6:
-					mes "[Thanatos Tower 5F]";
+					mes "[Torre de Thanatos 5F]";
 					mes "------------ Monstruos ------------";
 					mes "Owl Duke(92)";
 					mes "Elder(92)";
@@ -2112,7 +2112,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 7:
-					mes "[Thanatos Tower 6F]";
+					mes "[Torre de Thanatos 6F]";
 					mes "------------ Monstruos ------------";
 					mes "Owl Duke(92)";
 					mes "Elder(92)";
@@ -2128,7 +2128,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 8:
-					mes "[Thanatos Tower 7F]";
+					mes "[Torre de Thanatos 7F]";
 					mes "------------ Monstruos ------------";
 					mes "Ancient Mimic(112)";
 					mes "Death Word(114)";
@@ -2141,7 +2141,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 9:
-					mes "[Thanatos Tower 8F]";
+					mes "[Torre de Thanatos 8F]";
 					mes "------------ Monstruos ------------";
 					mes "Ancient Mimic(112)";
 					mes "Death Word(114)";
@@ -2154,7 +2154,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 10:
-					mes "[Thanatos Tower 9F]";
+					mes "[Torre de Thanatos 9F]";
 					mes "------------ Monstruos ------------";
 					mes "Plasma (Red)(118)";
 					mes "Baroness of Retribution(121)";
@@ -2166,7 +2166,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 11:
-					mes "[Thanatos Tower 10F]";
+					mes "[Torre de Thanatos 10F]";
 					mes "------------ Monstruos ------------";
 					mes "Plasma (Blue)(115)";
 					mes "Baroness of Retribution(121)";
@@ -2178,7 +2178,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 12:
-					mes "[Thanatos Tower 11F]";
+					mes "[Torre de Thanatos 11F]";
 					mes "------------ Monstruos ------------";
 					mes "Plasma (Green)(116)";
 					mes "Baroness of Retribution(121)";
@@ -2190,7 +2190,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 13:
-					mes "[Thanatos Tower 12F]";
+					mes "[Torre de Thanatos 12F]";
 					mes "------------ Monstruos ------------";
 					mes "Plasma (Yellow)(119)";
 					mes "Baroness of Retribution(121)";
@@ -2201,12 +2201,12 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 					F_InfoBoard;
 					continue;
 				case 14:
-					mes "[Thanatos Tower Top Floor]";
+					mes "[Torre de Thanatos Cima]";
 					mes "------------ Monstruos ------------";
-					mes "- Adventurer's tips are needed -";
+					mes "- Se necesitan notas de aventureros -";
 					mes "--------------------------------";
 					next;
-					mes "<It's so empty.. I came all the way up here but there's nothing here.. - Angry Explorer Grape>";
+					mes "<Qué vacío.. Subí hasta aquí y no hay nada.. - Explorador Grape, enfadado>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2219,36 +2219,36 @@ tha_t01,156,78,0	duplicate(Guide#Thanatos1)	Guide#Thanatos2	CLEAR_NPC
 
 prt_fild05,278,220,0	script	Signpost#Culvert	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Prontera Culvert]";
-		mes "Prontera Culvert can only be accessed by adventurers who have the permission from Rune-Midgarts Kingdom.";
+		mes "[Alcantarilla de Prontera]";
+		mes "A la Alcantarilla de Prontera solo entran con permiso del Reino de Rune-Midgarts.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		if ((MISC_QUEST & 8) == 0) {
-			mes "[Prontera Culvert]";
-			mes "Prontera Culvert can only be accessed by adventurers who have signed a volunteer form at Prontera Chivalry. Would you like to go sign the volunteer form?";
+			mes "[Alcantarilla de Prontera]";
+			mes "Solo entran quienes firmaron el voluntariado en la Caballería de Prontera. ¿Quieres ir a firmar?";
 			next;
-			switch( select( "Volunteer","Do not volunteer" ) ) {
+			switch( select( "Apuntarme","No, gracias" ) ) {
 			case 1:
-				mes "[Prontera Culvert]";
-				mes "You will be warped to Prontera Chivalry.";
+				mes "[Alcantarilla de Prontera]";
+				mes "Te teletransportarán a la Caballería de Prontera.";
 				next;
 				warp "prontera",49,342;
 				break;
 			case 2:
-				mes "[Prontera Culvert]";
-				mes "Prontera Chivalry is looking to enlist brave adventurers.";
+				mes "[Alcantarilla de Prontera]";
+				mes "La Caballería de Prontera busca aventureros valientes.";
 				close;
 			}
 		}
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Prontera Culvert]";
-			mes "Prontera Culvert is comprised of B4 floors. This dungeon is appropriate for beginner adventurers and most monsters that appear here will assist others monsters with the same name.";
+			mes "[Alcantarilla de Prontera]";
+			mes "La Alcantarilla de Prontera tiene 4 pisos. Sirve a principiantes; muchos monstruos llaman a otros del mismo nombre.";
 			next;
 			while(1) {
-				switch( select( "Prontera Culvert 1F","Prontera Culvert 2F","Prontera Culvert 3F","Prontera Culvert 4F","Cancelar" ) ) {
+				switch( select( "Alcantarilla de Prontera 1F","Alcantarilla de Prontera 2F","Alcantarilla de Prontera 3F","Alcantarilla de Prontera 4F","Cancelar" ) ) {
 				case 1:
-					mes "[Prontera Culvert 1F]";
+					mes "[Alcantarilla de Prontera 1F]";
 					mes "------------ Monstruos ------------";
 					mes "Thief Bug Egg(20)";
 					mes "Thief Bug(21)";
@@ -2258,7 +2258,7 @@ prt_fild05,278,220,0	script	Signpost#Culvert	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Prontera Culvert 2F]";
+					mes "[Alcantarilla de Prontera 2F]";
 					mes "------------ Monstruos ------------";
 					mes "Spore(18)";
 					mes "Thief Bug Egg(20)";
@@ -2271,7 +2271,7 @@ prt_fild05,278,220,0	script	Signpost#Culvert	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Prontera Culvert 3F]";
+					mes "[Alcantarilla de Prontera 3F]";
 					mes "------------ Monstruos ------------";
 					mes "Thief Bug Egg(20)";
 					mes "Thief Bug(21)";
@@ -2284,7 +2284,7 @@ prt_fild05,278,220,0	script	Signpost#Culvert	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 4:
-					mes "[Prontera Culvert 4F]";
+					mes "[Alcantarilla de Prontera 4F]";
 					mes "------------ Monstruos ------------";
 					mes "Thief Bug Egg(20)";
 					mes "Thief Bug(21)";
@@ -2295,7 +2295,7 @@ prt_fild05,278,220,0	script	Signpost#Culvert	2_BULLETIN_BOARD,{
 					mes "Cramp(82)";
 					mes "--------------------------------";
 					next;
-					mes "<There is a shiny bug living in Prontera Culvert 4F. It's called Golden Thief Bug. Prontera Sewage system regularly blocked by this monster. Ew~ It's nasty. - Irritated Explorer Grape>";
+					mes "<Hay un bicho brillante en la Alcantarilla de Prontera 4F: Golden Thief Bug. Atasca el alcantarillado. Puaj~ Qué asco. - Explorador Grape, irritado>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2307,19 +2307,19 @@ prt_fild05,278,220,0	script	Signpost#Culvert	2_BULLETIN_BOARD,{
 
 tur_dun01,158,241,0	script	Signpost#Turtle Island	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Turtle Island]";
+		mes "[Isla Tortuga]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Turtle Island]";
-			mes "Turtle Island is comprised of 3 floors, and the monsters that appear here are mostly brute. Prepare before venturing into this dungeon.";
+			mes "[Isla Tortuga]";
+			mes "La Isla Tortuga tiene 3 pisos; casi todo es raza bruto. Prepárate antes de entrar.";
 			next;
 			while(1) {
-				switch( select( "Turtle Island","Turtles Village","Turtle Palace","Cancelar" ) ) {
+				switch( select( "Isla Tortuga","Aldea Tortuga","Palacio Tortuga","Cancelar" ) ) {
 				case 1:
-					mes "[Turtle Island]";
+					mes "[Isla Tortuga]";
 					mes "------------ Monstruos ------------";
 					mes "Pest(89)";
 					mes "Permeter(90)";
@@ -2329,7 +2329,7 @@ tur_dun01,158,241,0	script	Signpost#Turtle Island	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Turtle Island - Turtle Village]";
+					mes "[Isla Tortuga - Aldea Tortuga]";
 					mes "------------ Monstruos ------------";
 					mes "Permeter(90)";
 					mes "Freezer(94)";
@@ -2339,7 +2339,7 @@ tur_dun01,158,241,0	script	Signpost#Turtle Island	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Turtle Island - Turtle Palace]";
+					mes "[Isla Tortuga - Palacio Tortuga]";
 					mes "------------ Monstruos ------------";
 					mes "Permeter(90)";
 					mes "Freezer(94)";
@@ -2347,7 +2347,7 @@ tur_dun01,158,241,0	script	Signpost#Turtle Island	2_BULLETIN_BOARD,{
 					mes "Assaulter(100)";
 					mes "--------------------------------";
 					next;
-					mes "<Turtles are known for their longevity right? How old is Turtle General? - Young explorer Grape>";
+					mes "<Las tortugas viven mucho, ¿no? ¿Cuántos años tiene Turtle General? - Explorador Grape, joven>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2361,19 +2361,19 @@ tur_dun01,158,241,0	script	Signpost#Turtle Island	2_BULLETIN_BOARD,{
 
 ama_dun01,233,14,0	script	Signpost#Amatsu Dungeon	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Amatsu Dungeon]";
+		mes "[Mazmorra de Amatsu]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Amatsu Dungeon]";
-			mes "Amatsu Dungeon is comprised of 3 floors. This dungeon's maze is very complex and fly wings cannot be used. Prepare before venturing into this dungeon.";
+			mes "[Mazmorra de Amatsu]";
+			mes "La mazmorra de Amatsu tiene 3 pisos. El laberinto es un embrollo y no se pueden usar alas de mosca. Prepárate bien.";
 			next;
 			while(1) {
-				switch( select( "Amatsu Dungeon - Tatami Maze","Amatsu Dungeon - Battle Field in the Underground Forest","Amatsu Dungeon - Amatsu Underground Shrine","Cancelar" ) ) {
+				switch( select( "Amatsu - Laberinto Tatami","Amatsu - Campo del Bosque Subterráneo","Amatsu - Santuario Subterráneo","Cancelar" ) ) {
 				case 1:
-					mes "[Amatsu Dungeon - Tatami Maze]";
+					mes "[Amatsu - Laberinto Tatami]";
 					mes "------------ Monstruos ------------";
 					mes "Miyabi Doll(85)";
 					mes "Firelock Soldier(88)";
@@ -2382,7 +2382,7 @@ ama_dun01,233,14,0	script	Signpost#Amatsu Dungeon	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Amatsu Dungeon - Battle Field in the Underground Forest]";
+					mes "[Amatsu - Campo del Bosque Subterráneo]";
 					mes "------------ Monstruos ------------";
 					mes "Horong(66)";
 					mes "Miyabi Doll(85)";
@@ -2394,7 +2394,7 @@ ama_dun01,233,14,0	script	Signpost#Amatsu Dungeon	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Amatsu Dungeon - Amatsu Underground Shrine]";
+					mes "[Amatsu - Santuario Subterráneo]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Miyabi Doll(85)";
@@ -2404,7 +2404,7 @@ ama_dun01,233,14,0	script	Signpost#Amatsu Dungeon	2_BULLETIN_BOARD,{
 					mes "Tengu(98)";
 					mes "--------------------------------";
 					next;
-					mes "<Samurai Specter is very rude. I wanted to introduce myself to him by giving him my name card, but he wasn't happy about it.. Pfft - Dejected Explorer Grape>";
+					mes "<Samurai Specter es un maleducado. Quería presentarme con mi tarjeta y no le hizo gracia.. Pfft - Explorador Grape, abatido>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2416,19 +2416,19 @@ ama_dun01,233,14,0	script	Signpost#Amatsu Dungeon	2_BULLETIN_BOARD,{
 
 gonryun,155,198,0	script	Signpost#Kunlun Dungeon	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Kunlun Dungeon]";
+		mes "[Mazmorra de Kunlun]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Kunlun Dungeon]";
-			mes "Kunlun Dungeon is comprised of 3 floors. Royal Jelly and Dead Branch items can be obtained from monsters in this dungeon.";
+			mes "[Mazmorra de Kunlun]";
+			mes "La mazmorra de Kunlun tiene 3 pisos. De sus monstruos salen Royal Jelly y Dead Branch.";
 			next;
 			while(1) {
-				switch( select( "Kunlun Dungeon - Shrine of Kunlun Queen","Kunlun Dungeon - Hermit's Checkers","Kunlun Dungeon - Arcadia","Cancelar" ) ) {
+				switch( select( "Kunlun - Santuario de la Reina","Kunlun - Damas del Ermitaño","Kunlun - Arcadia","Cancelar" ) ) {
 				case 1:
-					mes "[Kunlun Dungeon - Shrine of Kunlun Queen]";
+					mes "[Kunlun - Santuario de la Reina]";
 					mes "------------ Monstruos ------------";
 					mes "Zipper Bear(90)";
 					mes "Enchanted Peach Tree(92)";
@@ -2437,7 +2437,7 @@ gonryun,155,198,0	script	Signpost#Kunlun Dungeon	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Kunlun Dungeon - Hermit's Checkers]";
+					mes "[Kunlun - Damas del Ermitaño]";
 					mes "------------ Monstruos ------------";
 					mes "Baby Leopard(68)";
 					mes "Enchanted Peach Tree(92)";
@@ -2447,14 +2447,14 @@ gonryun,155,198,0	script	Signpost#Kunlun Dungeon	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Kunlun Dungeon - Arcadia]";
+					mes "[Kunlun - Arcadia]";
 					mes "------------ Monstruos ------------";
 					mes "Hermit Plant(90)";
 					mes "Taoist Hermit(96)";
 					mes "Evil Nymph(97)";
 					mes "--------------------------------";
 					next;
-					mes "<Is it true that Evil Snake Lord's caligraphy is phenomenal? I went there to take a look at it.. But I couldn't see its caligraphy.. - Forgetful Explorer Grape>";
+					mes "<¿Es verdad que la caligrafía de Evil Snake Lord es fenomenal? Fui a verla.. Y no vi nada.. - Explorador Grape, olvidadizo>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2466,19 +2466,19 @@ gonryun,155,198,0	script	Signpost#Kunlun Dungeon	2_BULLETIN_BOARD,{
 
 louyang,37,276,0	script	Signpost#Luoyang Dungeon	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Luoyang Dungeon]";
+		mes "[Mazmorra de Luoyang]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Luoyang Dungeon]";
-			mes "Luoyang Dungeon is comprised of 3 floors and the monsters that appear here tend to overpower adventurers in mass numbers. Prepare before venturing into this dungeon.";
+			mes "[Mazmorra de Luoyang]";
+			mes "La mazmorra de Luoyang tiene 3 pisos; aquí te aplastan en manada. Prepárate antes de entrar.";
 			next;
 			while(1) {
-				switch( select( "Luoyang Dungeon - Suei Long Gon","Luoyang Dungeon - The Royal Tomb","Luoyang Dungeon - Inside the Royal Tomb","Cancelar" ) ) {
+				switch( select( "Luoyang - Suei Long Gon","Luoyang - Tumba Real","Luoyang - Interior de la Tumba Real","Cancelar" ) ) {
 				case 1:
-					mes "[Luoyang Dungeon - Suei Long Gon]";
+					mes "[Luoyang - Suei Long Gon]";
 					mes "------------ Monstruos ------------";
 					mes "Horong(66)";
 					mes "Grizzly(66)";
@@ -2490,7 +2490,7 @@ louyang,37,276,0	script	Signpost#Luoyang Dungeon	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Luoyang Dungeon - The Royal Tomb]";
+					mes "[Luoyang - Tumba Real]";
 					mes "------------ Monstruos ------------";
 					mes "Mimic(56)";
 					mes "Munak(58)";
@@ -2500,7 +2500,7 @@ louyang,37,276,0	script	Signpost#Luoyang Dungeon	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Luoyang Dungeon - Inside the Royal Tomb]";
+					mes "[Luoyang - Interior de la Tumba Real]";
 					mes "------------ Monstruos ------------";
 					mes "Zhu Po Long(82)";
 					mes "Green Maiden(82)";
@@ -2508,7 +2508,7 @@ louyang,37,276,0	script	Signpost#Luoyang Dungeon	2_BULLETIN_BOARD,{
 					mes "Mao Guai(89)";
 					mes "--------------------------------";
 					next;
-					mes "<White Lady.. She's.. Beautiful.. She's Kind.. If it wasn't for Green Maidens.. Pfft - Dejected Explorer Grape>";
+					mes "<White Lady.. Es.. Hermosa.. Es amable.. Si no fueran por las Green Maiden.. Pfft - Explorador Grape, abatido>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2520,19 +2520,19 @@ louyang,37,276,0	script	Signpost#Luoyang Dungeon	2_BULLETIN_BOARD,{
 
 ayo_fild02,279,147,0	script	Signpost#Ayothaya	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Ayothaya Dungeon]";
+		mes "[Mazmorra de Ayothaya]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Ayothaya Dungeon]";
-			mes "Ayothaya Dungeon is comprised of 2 floors. Monsters in this dungeon can be found hiding in the labyrinth.";
+			mes "[Mazmorra de Ayothaya]";
+			mes "La mazmorra de Ayothaya tiene 2 pisos. Los monstruos se esconden en el laberinto.";
 			next;
 			while(1) {
-				switch( select( "Ayothaya Dungeon - Ancient Shrine Maze","Ayothaya Dungeon - Inside Ancient Shrine","Cancelar" ) ) {
+				switch( select( "Ayothaya - Laberinto del Santuario Antiguo","Ayothaya - Interior del Santuario Antiguo","Cancelar" ) ) {
 				case 1:
-					mes "[Ayothaya Dungeon - Ancient Shrine Maze]";
+					mes "[Ayothaya - Laberinto del Santuario Antiguo]";
 					mes "------------ Monstruos ------------";
 					mes "Whisper(34)";
 					mes "Ghoul(61)";
@@ -2542,14 +2542,14 @@ ayo_fild02,279,147,0	script	Signpost#Ayothaya	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Ayothaya Dungeon - Inside Ancient Shrine]";
+					mes "[Ayothaya - Interior del Santuario Antiguo]";
 					mes "------------ Monstruos ------------";
 					mes "Whisper(34)";
 					mes "Kraben(70)";
 					mes "Tamruan(73)";
 					mes "--------------------------------";
 					next;
-					mes "<Oh Lady Tanee, don't be so shy and run away~ - Catch me ~ Explorer Grape>";
+					mes "<Oh Lady Tanee, no seas tímida y no huyas~ - Atrápame ~ Explorador Grape>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2561,19 +2561,19 @@ ayo_fild02,279,147,0	script	Signpost#Ayothaya	2_BULLETIN_BOARD,{
 
 mosk_fild02,187,251,0	script	Signpost#Moscovia	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Moscovia Dungeon]";
+		mes "[Mazmorra de Moscovia]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Moscovia Dungeon]";
-			mes "Moscovia Dungeon is comprised of 3 areas, introducing passive and aggressive monsters in each areas. Prepare before venturing into this area.";
+			mes "[Mazmorra de Moscovia]";
+			mes "La mazmorra de Moscovia tiene 3 zonas, con monstruos pasivos y agresivos. Prepárate antes de entrar.";
 			next;
 			while(1) {
-				switch( select( "Moscovia Dungeon - Forest","Moscovia Dungeon - Deep within the Forest","Moscovia Dungeon - Extremely Deep within the forest","Cancelar" ) ) {
+				switch( select( "Moscovia - Bosque","Moscovia - Profundidades del Bosque","Moscovia - Lo más profundo del Bosque","Cancelar" ) ) {
 				case 1:
-					mes "[Moscovia Dungeon - Forest]";
+					mes "[Moscovia - Bosque]";
 					mes "------------ Monstruos ------------";
 					mes "PoPoring(30)";
 					mes "Mantis(65)";
@@ -2583,7 +2583,7 @@ mosk_fild02,187,251,0	script	Signpost#Moscovia	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Moscovia Dungeon - Deep within the Forest]";
+					mes "[Moscovia - Profundidades del Bosque]";
 					mes "------------ Monstruos ------------";
 					mes "Wood Goblin(81)";
 					mes "Les(82)";
@@ -2593,14 +2593,14 @@ mosk_fild02,187,251,0	script	Signpost#Moscovia	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 3:
-					mes "[Moscovia Dungeon - Extremely Deep within the Forest]";
+					mes "[Moscovia - Lo más profundo del Bosque]";
 					mes "------------ Monstruos ------------";
 					mes "Mavka(84)";
 					mes "Uzhas(85)";
 					mes "Baba Yaga(87)";
 					mes "--------------------------------";
 					next;
-					mes "<Gopinch is 3 headed yah? Yes, well just telling you that it has 3 heads. - One headed Explorer Grape>";
+					mes "<Gopinch tiene 3 cabezas, ¿sí? Sí, solo te aviso: tiene 3 cabezas. - Explorador Grape, de una sola cabeza>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2612,19 +2612,19 @@ mosk_fild02,187,251,0	script	Signpost#Moscovia	2_BULLETIN_BOARD,{
 
 bra_dun01,208,109,0	script	Signpost#Brasilis	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Brasilis Dungeon]";
+		mes "[Mazmorra de Brasilis]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Brasilis Dungeon]";
-			mes "Brasilis Dungeon is comprised of 2 floors, and the monsters that appear in this dungeon are mostly water element. Wind element weapon will prove to be exceptional useful in this dungeon.";
+			mes "[Mazmorra de Brasilis]";
+			mes "La mazmorra de Brasilis tiene 2 pisos; casi todo es elemento agua. Un arma de viento ayuda mucho.";
 			next;
 			while(1) {
-				switch( select( "Brasilis Dungeon Entrance","Brasilis Dungeon Interior","Cancelar" ) ) {
+				switch( select( "Brasilis - Entrada","Brasilis - Interior","Cancelar" ) ) {
 				case 1:
-					mes "[Brasilis Dungeon Entrance]";
+					mes "[Brasilis - Entrada]";
 					mes "------------ Monstruos ------------";
 					mes "Hydra(34)";
 					mes "Kukre(42)";
@@ -2635,7 +2635,7 @@ bra_dun01,208,109,0	script	Signpost#Brasilis	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Brasilis Dungeon Interior]";
+					mes "[Brasilis - Interior]";
 					mes "------------ Monstruos ------------";
 					mes "Hydra(34)";
 					mes "Kukre(42)";
@@ -2644,7 +2644,7 @@ bra_dun01,208,109,0	script	Signpost#Brasilis	2_BULLETIN_BOARD,{
 					mes "Iara(79)";
 					mes "--------------------------------";
 					next;
-					mes "<There is a monster named Boitata making a bell sound. Why is it making such noise? - Misperceiving it as a pet dog - Explorer Grape>";
+					mes "<Hay un monstruo llamado Boitata que suena a campana. ¿Por qué hace ese ruido? - Confundiéndolo con un perro - Explorador Grape>";
 					F_InfoBoard;
 					continue;
 				}
@@ -2656,23 +2656,23 @@ bra_dun01,208,109,0	script	Signpost#Brasilis	2_BULLETIN_BOARD,{
 
 dew_dun01,294,158,0	script	Signpost#Dewata_Krakatau	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Krakatau Volcano]";
+		mes "[Volcán Krakatau]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Krakatau Volcano]";
-			mes "Dewata Volcano can only be accessed by adventurers who have received permission from the Jati tribe. All of the monsters that appear in this place are aggressive. Only experienced adventurers should venture here.";
+			mes "[Volcán Krakatau]";
+			mes "Al volcán de Dewata solo se entra con permiso de la tribu Jati. Todo aquí ataca. Solo para aventureros con experiencia.";
 			next;
-			mes "[Krakatau Volcano]";
+			mes "[Volcán Krakatau]";
 			mes "------------ Monstruos ------------";
 			mes "Comodo(81)";
 			mes "Ancient Worm(83)";
 			mes "Gullinbursti(89)";
 			mes "--------------------------------";
 			next;
-			mes "<Scary MVP Leak lives in Krakatau Volcano.. What's so scary about it though? - It's more cute than scary(?) Explorer Grape>";
+			mes "<El MVP Leak vive en el Volcán Krakatau.. ¿Y qué tiene de miedo? - Más mono que aterrador(?) Explorador Grape>";
 			next;
 			mes "[Grupo de Aventureros]";
 			mes "Estas notas las dejan quienes ya bajaron.";
@@ -2684,16 +2684,16 @@ dew_dun01,294,158,0	script	Signpost#Dewata_Krakatau	2_BULLETIN_BOARD,{
 
 dew_fild01,51,61,0	script	Signpost#Dewata_Istana	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Istana Cave]";
+		mes "[Cueva Istana]";
 		mes "Notas reunidas por aventureros que ya pasaron por aquí. Sirven para saber qué te espera... no para que bajes sin miedo.";
 		mes "-- Grupo de Aventureros --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Istana Cave]";
-			mes "Monsters that appear in Istana Cave are all aggressive. Only experienced adventurers should venture here.";
+			mes "[Cueva Istana]";
+			mes "En la Cueva Istana todo ataca. Solo para aventureros con experiencia.";
 			next;
-			mes "[Istana Cave]";
+			mes "[Cueva Istana]";
 			mes "------------ Monstruos ------------";
 			mes "Am Mut(76)";
 			mes "Gajomart(81)";
@@ -2701,7 +2701,7 @@ dew_fild01,51,61,0	script	Signpost#Dewata_Istana	2_BULLETIN_BOARD,{
 			mes "Butoijo(88)";
 			mes "--------------------------------";
 			next;
-			mes "Dewata's Jaty tribe holds their trial of strength here. - Brave Explorer Grape>";
+			mes "La tribu Jaty de Dewata hace aquí su prueba de fuerza. - Explorador Grape, valiente>";
 			next;
 			mes "[Grupo de Aventureros]";
 			mes "Estas notas las dejan quienes ya bajaron.";
@@ -2715,19 +2715,19 @@ dew_fild01,51,61,0	script	Signpost#Dewata_Istana	2_BULLETIN_BOARD,{
 
 dic_dun01,30,208,0	script	Signpost#Kamidal	2_BULLETIN_BOARD,{
 	while(1) {
-		mes "[Kamidal Tunnel]";
+		mes "[Túnel Kamidal]";
 		mes "Notas reunidas por quienes ya pasaron por aquí.";
 		mes "-- Consejo de aventurero --";
 		next;
 		.@mo_board = callfunc("F_AvenBoard");
 		if (.@mo_board == 1) {
-			mes "[Kamidal Tunnel]";
-			mes "This tunnel consists of two floors, and most monsters that appear here are insect-type.";
+			mes "[Túnel Kamidal]";
+			mes "Este túnel tiene dos pisos; casi todo es tipo insecto.";
 			next;
 			while(1) {
-				switch( select( "Kamidal Tunnel","Scaraba Hall","Cancelar" ) ) {
+				switch( select( "Túnel Kamidal","Sala de Scaraba","Cancelar" ) ) {
 				case 1:
-					mes "[Kamidal Tunnel]";
+					mes "[Túnel Kamidal]";
 					mes "------------ Monstruos ------------";
 					mes "Uni-horn Scaraba Egg(125)";
 					mes "Horn Scaraba Egg(126)";
@@ -2737,7 +2737,7 @@ dic_dun01,30,208,0	script	Signpost#Kamidal	2_BULLETIN_BOARD,{
 					F_InfoBoard;
 					continue;
 				case 2:
-					mes "[Scaraba Hall]";
+					mes "[Sala de Scaraba]";
 					mes "------------ Monstruos ------------";
 					mes "Antler Scaraba Egg(127)";
 					mes "Rake Scaraba Egg(128)";
@@ -2745,7 +2745,7 @@ dic_dun01,30,208,0	script	Signpost#Kamidal	2_BULLETIN_BOARD,{
 					mes "Rake Scaraba(139)";
 					mes "--------------------------------";
 					next;
-					mes "<MVP Queen Scaraba... You'll have to explore to find it.>";
+					mes "<MVP Queen Scaraba... Tendrás que explorar para encontrarla.>";
 					F_InfoBoard;
 					continue;
 				}
