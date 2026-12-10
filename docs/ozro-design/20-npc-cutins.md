@@ -104,6 +104,22 @@ data/texture/유저인터페이스/illust/<stem>.bmp
 
 El cliente resuelve cutins bajo `illust/`. Paths coreanos van en **CP949** dentro del GRF; `ozro-cli/tools/grf_pack.py` normaliza componentes.
 
+### Formato BMP (obligatorio)
+
+El Ragexe 2019 **no** carga BMP con header V4/V5 (GIMP/Photoshop/Pillow reciente). Tiene que ser BMP clásico:
+
+| Campo | Valor |
+|---|---|
+| DIB | **40** (`BITMAPINFOHEADER`) |
+| bpp | 24 |
+| compresión | `BI_RGB` (0) |
+| offset píxeles | **54** |
+| tamaño 320×480 | **460854** bytes |
+
+Si el archivo pesa `460938` (u otro) con DIB 124/`BGRs`, el cliente tira `Resource File Loading fail` aunque el path en el GRF sea correcto. Tras retocar en un editor, **re-guardar vía** `genkit` (`ro_cutin_bmp` / `pack_pregenerated_cutin.py`) o convertir a BMP clásico antes de empaquetar.
+
+`@reloadscript` solo recarga el NPC en el server: hay que **actualizar `ozro_cutins.grf` en el cliente** (y reiniciar el cliente si ya estaba abierto).
+
 ### Stack first-wins
 
 `ozro-cli/patch/data.ini` (clave menor gana):
