@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Eden Group Quests - Mission [86 - 90]
+//= OzRo ES: diálogo Grupo Eden (misiones 86-90)
 //===== By: ==================================================
 //= Chilly
 //===== Current Version: =====================================
@@ -15,53 +16,53 @@
 //= 1.3 Updated to match the official script. [Euphy]
 //= 1.4 Added support to Para_Team_Mark_ in Eden Group. [Ragno]
 //= 1.5 Added use of F_HasEdenGroupMark function. [Ragno]
+//= OzRo ES: Latin-1, tuteo LATAM.
 //============================================================
 
-moc_para01,48,175,3	script	86-90 Mission Board	857,{
+moc_para01,48,175,3	script	Tablero 86-90	857,{
 	if (!callfunc("F_HasEdenGroupMark")) {
-		mes "Wait a minute!";
-		mes "-You need to have an-";
-		mes "-^4d4dff'Eden Group Mark'^000000-";
-		mes "-to receive these missions.-";
+		mes "¡Un momento!";
+		mes "-Necesitas tener una-";
+		mes "-^4d4dff'Marca del Grupo Eden'^000000-";
+		mes "-para recibir estas misiones.-";
 		next;
-		switch(select("Just walk away.:^0000FFEden Group^000000 missions?:How can I be a member of the ^0000FFEden Group^000000?")) {
+		switch(select("Mejor me voy.:¿Misiones del ^0000FFGrupo Eden^000000?:¿Cómo ser miembro del ^0000FFGrupo Eden^000000?")) {
 		case 1:
 			close;
 		case 2:
-			mes "::The Eden Group Missions";
-			mes "::are basically missions";
-			mes "::requested by";
-			mes "::people from all around the kingdom.";
-			mes "::We just categorize them.";
+			mes "::Las misiones del Grupo Eden";
+			mes "::son encargos pedidos";
+			mes "::por gente de todo el reino.";
+			mes "::Nosotros solo las organizamos.";
 			next;
-			mes "::In the Eden Group,";
-			mes "::we sorted out the missions";
-			mes "::according to the level of difficulty.";
-			mes "::According to this level,";
-			mes "::you can find";
-			mes "::missions that";
-			mes "::suit you.";
+			mes "::En el Grupo Eden,";
+			mes "::ordenamos las misiones";
+			mes "::según su dificultad.";
+			mes "::Según ese nivel,";
+			mes "::puedes encontrar";
+			mes "::misiones que";
+			mes "::te convengan.";
 			next;
-			mes "::When you are done,";
-			mes "::you can come back";
-			mes "::to the mission board.";
+			mes "::Cuando termines,";
+			mes "::puedes volver";
+			mes "::al tablón de misiones.";
 			next;
-			mes "::Then you will be";
-			mes "::rewarded!!";
-			mes "::Simple, isn't it!!";
-			mes "::No commission required!!";
+			mes "::¡Y recibirás";
+			mes "::tu recompensa!!";
+			mes "::¡Simple, verdad!!";
+			mes "::¡Sin comisión!!";
 			close;
 		case 3:
-			mes "::You can become a member";
-			mes "::of the Eden Group";
-			mes "::to ^0000FFLaime Evenor^000000,";
-			mes "::who is waiting on the 1st floor.";
+			mes "::Puedes hacerte miembro";
+			mes "::del Grupo Eden";
+			mes "::con ^0000FFLime Evenor^000000,";
+			mes "::que espera en el primer piso.";
 			next;
-			mes "::If you become a member,";
-			mes "::you will get an";
-			mes "::\"^006400Eden Group Mark^000000\".";
-			mes "::Then you will be able";
-			mes "::to see the mission board.";
+			mes "::Si te unes,";
+			mes "::recibirás una";
+			mes "::\"^006400Marca del Grupo Eden^000000\".";
+			mes "::Entonces podrás";
+			mes "::ver el tablón de misiones.";
 			close;
 		}
 	}
@@ -71,32 +72,32 @@ moc_para01,48,175,3	script	86-90 Mission Board	857,{
 		setarray .@names$[0],
 			"Dragon Tail","Spring Rabbit","Pest",
 			"Bathory","Alarm",
-			"Baba Yaga","Yao Jun","Firelock Soldier","Zipper Bear",
+			"Baba Yaga","Yaojun","Firelock Soldier","Zipper Bear",
 			"Ground Petite","Rafflesia","Venomous","Pitman","Yellow Novus";
 		setarray .@exp[0],
 			76000,82000,82000,
 			72000,76000,
 			72000,78000,82000,80000,
 			72000,72000,72000,86000,80000;
-		mes "You must be within level 86-90 to accept these missions.";
+		mes "Debes estar entre los niveles 86 y 90 para aceptar estas misiones.";
 		for(set .@quest,4167; .@quest<=4180; set .@quest,.@quest+1) {
 			set .@hunting, checkquest(.@quest,HUNTING);
 			if (.@hunting == 0 || .@hunting == 1) {
 				next;
-				mes ":: You cannot proceed in";
-				mes ":: ^0000FF"+.@names$[.@quest-4167]+" Hunting^000000.";
-				mes ":: The registration to the mission";
-				mes ":: is cancelled.";
+				mes ":: No puedes continuar con";
+				mes ":: ^0000FFCaza de "+.@names$[.@quest-4167]+"^000000.";
+				mes ":: Se cancela";
+				mes ":: el registro de la misión.";
 				erasequest .@quest;
 				close;
 			} else if (.@hunting == 2) {
 				next;
-				mes ":: You added information";
-				mes ":: about the mission";
-				mes ":: ^0000FF"+.@names$[.@quest-4167]+" Hunting^000000";
-				mes ":: on the mission board.";
-				mes ":: You've got a";
-				mes ":: salutary experience.";
+				mes ":: Registraste el informe";
+				mes ":: de la misión";
+				mes ":: ^0000FFCaza de "+.@names$[.@quest-4167]+"^000000";
+				mes ":: en el tablón.";
+				mes ":: Ganaste una";
+				mes ":: valiosa experiencia.";
 				erasequest .@quest;
 				getexp .@exp[.@quest-4167],0;
 				close;
@@ -104,48 +105,48 @@ moc_para01,48,175,3	script	86-90 Mission Board	857,{
 		}
 		close;
 	}
-	mes "[86-90 Mission Board]";
-	mes "There are several requests on this board.";
+	mes "[Tablón 86-90]";
+	mes "Hay varias solicitudes en este tablón.";
 	next;
-	switch(select("^8B4513Turtle Island^000000:^8B4513Clock Tower Dungeon^000000:^8B4513Expansion Towns^000000:^8B4513Other Regions^000000")) {
+	switch(select("^8B4513Isla Tortuga^000000:^8B4513Mazmorra de la Torre del Reloj^000000:^8B4513Ciudades de expansión^000000:^8B4513Otras regiones^000000")) {
 	case 1:
-		mes "^8B4513Turtle Island^000000.";
-		mes "Which monster will you hunt or have you finished hunting?";
+		mes "^8B4513Isla Tortuga^000000.";
+		mes "¿Qué monstruo vas a cazar o ya terminaste de cazar?";
 		next;
 		switch(select("^0000FFDragon Tail^000000:^0000FFSpring Rabbit^000000:^0000FFPest^000000")) {
-			case 1: callsub L_Quest,4167,"Dragon Tail",76000,"µå·¡°ïÅ×ÀÏÄ«µå","There is a monster that only can be found on ^8B4513Turtle Island^000000.","s";
-			case 2: callsub L_Quest,4168,"Spring Rabbit",82000,"½ºÇÁ¸µ·¡ºøÄ«µå","There is a monster that only can be found on ^8B4513Turtle Island^000000.","s";
-			case 3: callsub L_Quest,4169,"Pest",82000,"Æä½ºÆ®Ä«µå","There is a monster that only can be found on ^8B4513Turtle Island^000000.","s";
+			case 1: callsub L_Quest,4167,"Dragon Tail",76000,"µå·¡°ïÅ×ÀÏÄ«µå","Hay un monstruo que solo se encuentra en la ^8B4513Isla Tortuga^000000.";
+			case 2: callsub L_Quest,4168,"Spring Rabbit",82000,"½ºÇÁ¸µ·¡ºøÄ«µå","Hay un monstruo que solo se encuentra en la ^8B4513Isla Tortuga^000000.";
+			case 3: callsub L_Quest,4169,"Pest",82000,"Æä½ºÆ®Ä«µå","Hay un monstruo que solo se encuentra en la ^8B4513Isla Tortuga^000000.";
 		}
 	case 2:
-		mes "^8B4513Clock Tower Dungeon^000000.";
-		mes "Which monster will you hunt or have you finished hunting?";
+		mes "^8B4513Mazmorra de la Torre del Reloj^000000.";
+		mes "¿Qué monstruo vas a cazar o ya terminaste de cazar?";
 		next;
 		switch(select("^0000FFBathory^000000:^0000FFAlarm^000000")) {
-			case 1: callsub L_Quest,4170,"Bathory",72000,"¹Ù¼Ò¸®Ä«µå","The Clock Tower Dungeon is full of dangerous monsters.";
-			case 2: callsub L_Quest,4171,"Alarm",76000,"¾Ë¶÷Ä«µå","The Clock Tower Dungeon is full of dangerous monsters.";
+			case 1: callsub L_Quest,4170,"Bathory",72000,"¹Ù¼Ò¸®Ä«µå","La Mazmorra de la Torre del Reloj está llena de monstruos peligrosos.";
+			case 2: callsub L_Quest,4171,"Alarm",76000,"¾Ë¶÷Ä«µå","La Mazmorra de la Torre del Reloj está llena de monstruos peligrosos.";
 		}
 	case 3:
-		mes "^8B4513Expansion Cities^000000";
-		mes "Which monster will you hunt or have you finished hunting?";
+		mes "^8B4513Ciudades de expansión^000000";
+		mes "¿Qué monstruo vas a cazar o ya terminaste de cazar?";
 		next;
-		switch(select("^0000FFBaba Yaga^000000:^0000FFYao Jun^000000:^0000FFFirelock Soldier^000000:^0000FFZipper Bear^000000")) {
-			case 1: callsub L_Quest,4172,"Baba Yaga",72000,"","The witch Baba Yaga can be found in the outskirts of Moscovia.";
-			case 2: callsub L_Quest,4173,"Yao Jun",117000,"Çý±ºÄ«µå","There are human-like monsters that roam around the dungeon in Luoyang.";
-			case 3: callsub L_Quest,4174,"Firelock Soldier",82000,"±¸½ÄÁ¶ÃÑº´Ä«µå","There are human-like monsters that roam around the dungeon in Amatsu.","s";
-			case 4: callsub L_Quest,4175,"Zipper Bear",120000,"ÁöÆÛº£¾îÄ«µå","There are bear monsters swarming in the Kunlun dungeon.";
+		switch(select("^0000FFBaba Yaga^000000:^0000FFYaojun^000000:^0000FFFirelock Soldier^000000:^0000FFZipper Bear^000000")) {
+			case 1: callsub L_Quest,4172,"Baba Yaga",72000,"","La bruja Baba Yaga se encuentra en las afueras de Moscovia.";
+			case 2: callsub L_Quest,4173,"Yaojun",117000,"Çý±ºÄ«µå","Hay monstruos de aspecto humano que merodean por la mazmorra de Louyang.";
+			case 3: callsub L_Quest,4174,"Firelock Soldier",82000,"±¸½ÄÁ¶ÃÑº´Ä«µå","Hay monstruos de aspecto humano que merodean por la mazmorra de Amatsu.";
+			case 4: callsub L_Quest,4175,"Zipper Bear",120000,"ÁöÆÛº£¾îÄ«µå","Hay osos monstruosos infestando la mazmorra de Kunlun.";
 		}
 	case 4:
-		mes "[86-90 Mission Board]";
-		mes "Here is a list of random requests to hunt monsters in other regions of Midgard.";
-		mes "Which monster will you hunt or have you finished hunting?";
+		mes "[Tablón 86-90]";
+		mes "Aquí hay una lista de encargos al azar para cazar monstruos en otras regiones de Midgard.";
+		mes "¿Qué monstruo vas a cazar o ya terminaste de cazar?";
 		next;
 		switch(select("^0000FFGround Petite^000000:^0000FFRafflesia^000000:^0000FFVenomous^000000:^0000FFPitman^000000:^0000FFYellow Novus^000000")) {
-			case 1: callsub L_Quest,4176,"Ground Petite",72000,"Áö»ó»Ú¶ìÄ«µå","There are dragon type monsters swarming the western region of Geffen.";
-			case 2: callsub L_Quest,4177,"Rafflesia",72000,"¶óÇÃ·¹½Ã¾ÆÄ«µå","There are plant type monsters infesting the fields of Lighthalzen.";
-			case 3: callsub L_Quest,4178,"Venomous",72000,"º£³ë¸Ó½º","There are formless monsters floating around the fields of Einbroch.";
-			case 4: callsub L_Quest,4179,"Pitman",86000,"ÇÍ¸Ç","There are undead monsters pushing a cart around the fields and dungeons of Einbroch.";
-			case 5: callsub L_Quest,4180,"Yellow Novus",80000,"¿»·Î¿ì³ë¹ö½º","There are yellow dragon type monsters terrorizing the fields of Hugel.";
+			case 1: callsub L_Quest,4176,"Ground Petite",72000,"Áö»ó»Ú¶ìÄ«µå","Hay monstruos tipo dragón infestando la región oeste de Geffen.";
+			case 2: callsub L_Quest,4177,"Rafflesia",72000,"¶óÇÃ·¹½Ã¾ÆÄ«µå","Hay monstruos tipo planta infestando los campos de Lighthalzen.";
+			case 3: callsub L_Quest,4178,"Venomous",72000,"º£³ë¸Ó½º","Hay monstruos sin forma flotando por los campos de Einbroch.";
+			case 4: callsub L_Quest,4179,"Pitman",86000,"ÇÍ¸Ç","Hay monstruos no muertos empujando un carrito por los campos y mazmorras de Einbroch.";
+			case 5: callsub L_Quest,4180,"Yellow Novus",80000,"¿»·Î¿ì³ë¹ö½º","Hay monstruos tipo dragón amarillos aterrorizando los campos de Hugel.";
 		}
 	}
 	end;
@@ -157,19 +158,19 @@ L_Quest:
 	.@cutin$ = getarg(3);
 	set .@playtime, checkquest(.@quest2,PLAYTIME);
 	if (.@playtime == 0 || .@playtime == 1) {
-		mes "[86-90 Mission Board]";
-		mes "You need to wait 3 hours before you can take this mission again.";
+		mes "[Tablón 86-90]";
+		mes "Debes esperar 3 horas antes de volver a tomar esta misión.";
 		close;
 	}
 	set .@hunting, checkquest(.@quest1,HUNTING);
 	if (.@hunting == 0 || .@hunting == 1) {
-		mes "[86-90 Mission Board]";
-		mes "Have you finished hunting all 30 "+getarg(1)+getarg(5,"")+" yet?";
+		mes "[Tablón 86-90]";
+		mes "¿Ya cazaste los 30 "+getarg(1)+"?";
 		close;
 	} else if (.@hunting == 2) {
-		mes "[86-90 Mission Board]";
-		mes "You have completed the hunting.";
-		mes "Please accept this reward as a compensation.";
+		mes "[Tablón 86-90]";
+		mes "Completaste la cacería.";
+		mes "Acepta esta recompensa como compensación.";
 		erasequest .@quest1;
 		if (.@playtime > -1) erasequest .@quest2;
 		setquest .@quest2;
@@ -178,21 +179,21 @@ L_Quest:
 	}/* else if (.@hunting == 3) {
 //		recall_completequest .@quest1
 		erasequest .@quest1;
-		mes "[86-90 Mission Board]";
-		mes "You have re-accepted the "+getarg(1)+" Hunting mission.";
+		mes "[Tablón 86-90]";
+		mes "Volviste a aceptar la misión de Caza de "+getarg(1)+".";
 		close;
 	}*/ else {
-		mes "[86-90 Mission Board]";
+		mes "[Tablón 86-90]";
 		mes getarg(4);
 		next;
 		if (.@cutin$ != "") cutin .@cutin$,3;
-		mes "[86-90 Mission Board]";
-		mes "Hunt 30 "+getarg(1)+" monsters there and post your success on this board.";
+		mes "[Tablón 86-90]";
+		mes "Caza 30 "+getarg(1)+" allí y publica tu éxito en este tablón.";
 		next;
 		if (.@cutin$ != "") cutin .@cutin$,255;
-		if(select("I'll hunt them.:No thanks.") == 1) {
-			mes "[86-90 Mission Board]";
-			mes "When you have completed the mission, post it on this board and collect your reward.";
+		if(select("Los cazaré.:No, gracias.") == 1) {
+			mes "[Tablón 86-90]";
+			mes "Cuando termines la misión, publícala en este tablón y cobra tu recompensa.";
 			if (.@playtime > -1) erasequest .@quest2;
 			setquest .@quest1;
 		}

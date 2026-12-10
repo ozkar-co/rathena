@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Eden Group Quests - Mission [26 - 40]
+//= Traduccion ES (neutro LATAM, tuteo) - OzRo
 //===== By: ==================================================
 //= L0ne_W0lf
 //===== Current Version: =====================================
@@ -16,58 +17,58 @@
 //= 1.4 Added use of F_HasEdenGroupMark function. [Ragno]
 //============================================================
 
-moc_para01,38,38,3	script	Mission [26 - 40]	857,{
+moc_para01,38,38,3	script	Misión [26 - 40]	857,{
 	if (!callfunc("F_HasEdenGroupMark")) {
-		mes "You are not a qualified member. You can not use the bulletin board.";
+		mes "No eres un miembro calificado. No puedes usar el tablón de anuncios.";
 		close;
 	}
-	mes "[26 ~ 40 Lv. Mission Board]";
-	mes "- Many missions are -";
-	mes "- on the bulletin board. -";
+	mes "[Tablón de misiones Nv. 26 ~ 40]";
+	mes "- Hay muchas misiones -";
+	mes "- en el tablón de anuncios. -";
 	next;
 	if ((BaseLevel < 26) || (BaseLevel > 40)) {
-		mes "Your level is not qualified. You can not use the bulletin board.";
+		mes "Tu nivel no es el adecuado. No puedes usar el tablón de anuncios.";
 		close;
 	}
-	switch(select("Hunting Mission:Delivery Mission:Gathering Mission:Escort Mission")) {
+	switch(select("Misión de caza:Misión de entrega:Misión de recolección:Misión de escolta")) {
 	case 1:
-		mes "[Hunting Mission Board]";
-		mes "- Hunting Mission details -";
-		mes "- are on the board. -";
+		mes "[Tablón de misiones de caza]";
+		mes "- Los detalles de la -";
+		mes "- misión de caza están en el tablón. -";
 		next;
-		switch(select("Hunting Poison Spore:Hunting Smokie:Hunting Elder Willow(Above Lv.30):Hunting Coco(Above Lv.35):Hunting Thara Frog(Above Lv.38)")) {
-			case 1: callsub L_Quest,8266,0,"Hunting Poison Spore","Sponiac","Geffen","Hunt 10 Poison Spores";
-			case 2: callsub L_Quest,8267,0,"Hunting Smokie","Sponiac","Geffen","Hunt 10 Smokies";
-			case 3: callsub L_Quest,8268,30,"Hunting Elder Willow","Sponiac","Geffen","Hunt 10 Elder Willows";
-			case 4: callsub L_Quest,8269,35,"Hunting Coco","Sponiac","Geffen","Hunt 10 Cocos";
-			case 5: callsub L_Quest,8270,38,"Hunting Thara Frog","Sponiac","Geffen","Hunt 10 Thara Frogs";
+		switch(select("Cazar Poison Spore:Cazar Smokie:Cazar Elder Willow (Nv. 30 o más):Cazar Coco (Nv. 35 o más):Cazar Thara Frog (Nv. 38 o más)")) {
+			case 1: callsub L_Quest,8266,0,"Cazar Poison Spore","Sponiac","Geffen","Caza 10 Poison Spores";
+			case 2: callsub L_Quest,8267,0,"Cazar Smokie","Sponiac","Geffen","Caza 10 Smokies";
+			case 3: callsub L_Quest,8268,30,"Cazar Elder Willow","Sponiac","Geffen","Caza 10 Elder Willows";
+			case 4: callsub L_Quest,8269,35,"Cazar Coco","Sponiac","Geffen","Caza 10 Cocos";
+			case 5: callsub L_Quest,8270,38,"Cazar Thara Frog","Sponiac","Geffen","Caza 10 Thara Frogs";
 		}
 	case 2:
-		mes "[Delivery Mission Board]";
-		mes "- Delivery Mission details -";
-		mes "- are on the board. -";
+		mes "[Tablón de misiones de entrega]";
+		mes "- Los detalles de la -";
+		mes "- misión de entrega están en el tablón. -";
 		next;
-		switch(select("Deliver an Insecticide:Deliver Honey:Deliver Blanket(Above Lv.35)")) {
-			case 1: callsub L_Quest,8271,0,"Deliver an Insecticide","Dieshin Man","Morocc Ruins","Get an 'Insecticide' from Dieshin Man and deliver it south east of Payon";
-			case 2: callsub L_Quest,8272,0,"Deliver Honey","Dieshin Man","Morocc Ruins","Get 'Honey' from Dieshin Man and deliver it west of St. Capitolina Abbey";
-			case 3: callsub L_Quest,8273,35,"Deliver Blanket","Dieshin Man","Morocc Ruins","Get Blankets from Dieshin Man and deliver to the field south of Lutie";
+		switch(select("Entregar un insecticida:Entregar miel:Entregar mantas (Nv. 35 o más)")) {
+			case 1: callsub L_Quest,8271,0,"Entregar un insecticida","Hombre Dieshin","Ruinas de Morocc","Consigue un 'Insecticida' del Hombre Dieshin y entrégalo al sureste de Payon";
+			case 2: callsub L_Quest,8272,0,"Entregar miel","Hombre Dieshin","Ruinas de Morocc","Consigue 'Miel' del Hombre Dieshin y entrégala al oeste de la Abadía St. Capitolina";
+			case 3: callsub L_Quest,8273,35,"Entregar mantas","Hombre Dieshin","Ruinas de Morocc","Consigue mantas del Hombre Dieshin y entrégalas al campo al sur de Lutie";
 		}
 	case 3:
-		mes "[Gathering Mission Board]";
-		mes "- Gathering Mission details -";
-		mes "- are on the board. -";
+		mes "[Tablón de misiones de recolección]";
+		mes "- Los detalles de la -";
+		mes "- misión de recolección están en el tablón. -";
 		next;
-		switch(select("Gather Bones:Gather Animal Skins:Gather Peelings(Above Lv.30):Gather Tails(Above Lv.32):Gather Cookies(Above Lv.35):Gather Mustaches(Above Lv.35)")) {
-			case 1: callsub L_Quest,8274,0,"Gather Bones","Dashia","Payon","Gather '10 Skel-Bones' and give them to Dashia";
-			case 2: callsub L_Quest,8275,0,"Gather Animal Skins","Dashia","Payon","Gather '10 Bear's Footskins' and '5 Animal Skins' and give them to Dashia";
-			case 3: callsub L_Quest,8276,30,"Gather Peelings","Dashia","Payon","Gather '20 Worm Peelings' and '20 Garlets' and give them to Dashia";
-			case 4: callsub L_Quest,8277,32,"Gather Tails","Dashia","Payon","Gather '10 Yoyo Tails', '10 Acorns' and '10 Raccon Leafs' and give them to Dashia";
-			case 5: callsub L_Quest,8278,35,"Gather Cookies","Dashia","Payon","Gather '5 Well-baked Cookies' and '1 Piece of Cake' and give them to Dashia";
-			case 6: callsub L_Quest,8279,35,"Gather Mustaches","Dashia","Payon","Gather '5 Mole Whiskers' and '3 Mole Claws' and give them to Dashia";
+		switch(select("Recolectar huesos:Recolectar pieles de animal:Recolectar cáscaras (Nv. 30 o más):Recolectar colas (Nv. 32 o más):Recolectar galletas (Nv. 35 o más):Recolectar bigotes (Nv. 35 o más)")) {
+			case 1: callsub L_Quest,8274,0,"Recolectar huesos","Dashia","Payon","Reúne '10 Skel-Bones' y dáselos a Dashia";
+			case 2: callsub L_Quest,8275,0,"Recolectar pieles de animal","Dashia","Payon","Reúne '10 Bear's Footskins' y '5 Animal Skins' y dáselos a Dashia";
+			case 3: callsub L_Quest,8276,30,"Recolectar cáscaras","Dashia","Payon","Reúne '20 Worm Peelings' y '20 Garlets' y dáselos a Dashia";
+			case 4: callsub L_Quest,8277,32,"Recolectar colas","Dashia","Payon","Reúne '10 Yoyo Tails', '10 Acorns' y '10 Raccoon Leafs' y dáselos a Dashia";
+			case 5: callsub L_Quest,8278,35,"Recolectar galletas","Dashia","Payon","Reúne '5 Well-baked Cookies' y '1 Piece of Cake' y dáselos a Dashia";
+			case 6: callsub L_Quest,8279,35,"Recolectar bigotes","Dashia","Payon","Reúne '5 Mole Whiskers' y '3 Mole Claws' y dáselos a Dashia";
 		}
 	case 4:
-		mes "[Escort Mission Board]";
-		mes "There are currently no Escort Missions registered on the board.";
+		mes "[Tablón de misiones de escolta]";
+		mes "Por ahora no hay misiones de escolta registradas en el tablón.";
 		close;
 	}
 	end;
@@ -75,66 +76,66 @@ L_Quest:
 	//QuestID,ReqLvl,Quest,Client,Loc,Desc
 	.@string$ = getarg(2);
 	if (BaseLevel < getarg(1,26)) {
-		mes "Your level doesn't meet the requirements. You can't take the '"+ .@string$ +"' mission.";
+		mes "Tu nivel no cumple los requisitos. No puedes tomar la misión '"+ .@string$ +"'.";
 		close;
 	}
 	mes "["+ .@string$ +" !!]";
-	mes "Client : "+getarg(3);
-	mes "Client Location : "+getarg(4);
-	mes "Requested Mission : "+getarg(5);
+	mes "Cliente : "+getarg(3);
+	mes "Ubicación del cliente : "+getarg(4);
+	mes "Misión solicitada : "+getarg(5);
 	mes " ";
-	mes "Will you accept this mission?";
+	mes "¿Aceptas esta misión?";
 	next;
-	if(select("No, I won't accept it.:Yes, I will accept it.") == 1) {
-		mes "You have declined the "+ .@string$ +" mission.";
+	if(select("No, no la acepto.:Sí, la acepto.") == 1) {
+		mes "Rechazaste la misión "+ .@string$ +".";
 		close;
 	}
-	if (checkquest(getarg(0)) > -1) mes "You are already doing this mission.";
+	if (checkquest(getarg(0)) > -1) mes "Ya estás haciendo esta misión.";
 	else {
 		setquest getarg(0);
-		mes "You have accepted the "+ .@string$ +" mission.";
+		mes "Aceptaste la misión "+ .@string$ +".";
 	}
-	mes "You can get a reward from the client after you finish the mission.";
+	mes "Puedes recibir una recompensa del cliente cuando termines la misión.";
 	next;
-	mes "For more details, please press 'Alt + U', to get more information from the Quest Window.";
+	mes "Para más detalles, pulsa 'Alt + U' y revisa la Ventana de Misiones.";
 	close;
 }
 
 geffen,103,42,5	script	Sponiac	99,{
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 3500) {
 		mes "[Sponiac]";
-		mes "Why are you carrying so many items?";
-		mes "Are you in a training course or something?";
+		mes "¿Por qué llevas tantas cosas?";
+		mes "¿Estás en un curso de entrenamiento o algo así?";
 		close;
 	}
 	mes "[Sponiac]";
 	mes "Lu~lu~lu~lu~";
-	mes "Lu~ Huh?";
+	mes "Lu~ ¿Eh?";
 	next;
 	mes "[Sponiac]";
-	mes "Wow, you must be a beginner, right?";
-	mes "What an innocent face! Ha~ hahaha.";
+	mes "Vaya, debes de ser un principiante, ¿verdad?";
+	mes "¡Qué cara tan inocente! Ja~ jajaja.";
 	emotion ET_KIK;
 	next;
 	mes "[Sponiac]";
-	mes "Why don't you do some hunting outside instead of walking around and wasting your time?";
+	mes "¿Por qué no sales a cazar un rato en vez de andar por ahí perdiendo el tiempo?";
 	next;
-	if(select("I am about to leave now.:I've got a Hunting Mission.") == 1) {
+	if(select("Estoy a punto de irme.:Tengo una misión de caza.") == 1) {
 		mes "[Sponiac]";
-		mes "Oh, well. Then, go figure.";
-		mes "Bye~ bye.";
+		mes "Ah, bueno. Entonces, tú sabrás.";
+		mes "Chao~ chao.";
 		close;
 	}
 	mes "[Sponiac]";
-	mes "Oh, you are from the Eden Group?";
-	mes "What mission do you have?";
+	mes "Oh, ¿vienes del Grupo Eden?";
+	mes "¿Qué misión tienes?";
 	next;
-	switch(select("Hunting Poison Spore:Hunting Smokie:Hunting Elder Willow:Hunting Coco:Hunting Thara Frog")) {
-		case 1: callsub L_Quest,8266,"Hunting Poison Spore",1000,0,100,"You can find Poison Spores on the Geffen Dungeon 1F or northeast of Prontera. There are other spots but I'll leave it up to you to find out.";
-		case 2: callsub L_Quest,8267,"Hunting Smokie",1000,0,100,"You can find Smokies northeast and northwest of Geffen. Oh, also the field east of Ayothaya is good spot to find them.";
-		case 3: callsub L_Quest,8268,"Hunting Elder Willow",1000,100,110,"You can find Elder Willows northeast of Geffen, east of payon and southwest of Prontera.";
-		case 4: callsub L_Quest,8269,"Hunting Coco",1000,200,150,"You can find Cocos around the east of Payon, southwest of Prontera and the field east of Ayothaya.";
-		case 5: callsub L_Quest,8270,"Hunting Thara Frog",1500,300,200,"You can find Thara Frogs in the Cave east of Comodo or on Turtle Island.";
+	switch(select("Cazar Poison Spore:Cazar Smokie:Cazar Elder Willow:Cazar Coco:Cazar Thara Frog")) {
+		case 1: callsub L_Quest,8266,"Cazar Poison Spore",1000,0,100,"Puedes encontrar Poison Spores en el Piso 1 de la Mazmorra de Geffen o al noreste de Prontera. Hay otros sitios, pero te dejo que los descubras tú.";
+		case 2: callsub L_Quest,8267,"Cazar Smokie",1000,0,100,"Puedes encontrar Smokies al noreste y al noroeste de Geffen. Ah, y el campo al este de Ayothaya también es un buen lugar.";
+		case 3: callsub L_Quest,8268,"Cazar Elder Willow",1000,100,110,"Puedes encontrar Elder Willows al noreste de Geffen, al este de Payon y al suroeste de Prontera.";
+		case 4: callsub L_Quest,8269,"Cazar Coco",1000,200,150,"Puedes encontrar Cocos al este de Payon, al suroeste de Prontera y en el campo al este de Ayothaya.";
+		case 5: callsub L_Quest,8270,"Cazar Thara Frog",1500,300,200,"Puedes encontrar Thara Frogs en la cueva al este de Comodo o en Turtle Island.";
 	}
 	end;
 L_Quest:
@@ -144,71 +145,71 @@ L_Quest:
 		if (checkquest(.@quest_id,HUNTING) == 2) {
 			mes "[Sponiac]";
 			mes getarg(1)+"!";
-			mes "Wow, I didn't expect you would do that mission. I was just about to give up. But you did good job. I appreciate it!";
+			mes "Vaya, no esperaba que completaras esa misión. Yo ya estaba por rendirme. Pero lo hiciste bien. ¡Te lo agradezco!";
 			next;
 			mes "[Sponiac]";
-			mes "Well, I requested the mission and you did an excellent job.";
-			mes "I will give you a reward as I promised.";
+			mes "Bueno, yo pedí la misión y tú la hiciste excelente.";
+			mes "Te daré la recompensa que te prometí.";
 			next;
 			mes "[Sponiac]";
-			mes "Here it is. Thank you very much. God bless you!";
+			mes "Aquí tienes. Muchas gracias. ¡Que te vaya bien!";
 			getitem 569,getarg(4); //Novice_Potion
 			getexp getarg(2),getarg(3);
 			erasequest .@quest_id;
 			close;
 		}
 		mes "[Sponiac]";
-		mes "Oh, you are right.";
+		mes "Oh, tienes razón.";
 		next;
 		mes "[Sponiac]";
-		mes "But, you haven't done the mission yet. Why did you come to me now? You haven't completed the mission!";
-		mes "I will give you a reward if you complete the mission. Ok? Are we good?";
+		mes "Pero todavía no terminaste la misión. ¿Por qué vienes ahora? ¡Aún no la completaste!";
+		mes "Te daré una recompensa cuando la completes. ¿De acuerdo? ¿Estamos bien?";
 		next;
 		mes "[Sponiac]";
 		mes getarg(5);
-		mes "You can check the world map by pressing 'ctrl + ~' key.";
+		mes "Puedes ver el mapa del mundo pulsando 'Ctrl + ~'.";
 		next;
 		mes "[Sponiac]";
-		mes "Anyway, I will be here waiting for you. Please come back when you finish the mission!";
+		mes "En fin, te estaré esperando aquí. ¡Vuelve cuando termines la misión!";
 		close;
 	}
 	mes "[Sponiac]";
-	mes "Huh? Are you sure? Something is wrong...";
+	mes "¿Eh? ¿Estás seguro? Algo no cuadra...";
 	next;
 	mes "[Sponiac]";
-	mes "It is weird.";
-	mes "Please check your Quest Window by pressing 'alt + u'.";
+	mes "Qué raro.";
+	mes "Revisa tu Ventana de Misiones pulsando 'Alt + U'.";
 	close;
 }
 
-moc_ruins,173,55,3	script	Dieshin Man	89,{
+moc_ruins,173,55,3	script	Hombre Dieshin	89,{
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 3500) {
-		mes "[Dieshin Man]";
-		mes "Why are you carrying so many items?";
-		mes "Are you in a training course or something?";
+		mes "[Hombre Dieshin]";
+		mes "¿Por qué llevas tantas cosas?";
+		mes "¿Estás en un curso de entrenamiento o algo así?";
 		close;
 	}
-	mes "[Dieshin Man]";
-	mes "Hu hu~~ we are delivery men~";
-	mes "We are faster than any flight~!";
+	mes "[Hombre Dieshin]";
+	mes "Ju ju~~ ¡somos repartidores~";
+	mes "¡Más rápidos que cualquier vuelo~!";
 	next;
-	mes "[Dieshin Man]";
-	mes "Welcome~ welcome!";
-	mes "We are the fastest delivery company, Dieshin Corperation.";
+	mes "[Hombre Dieshin]";
+	mes "¡Bienvenido~ bienvenido!";
+	mes "Somos la empresa de entregas más rápida, Dieshin Corporation.";
 	next;
-	mes "[Dieshin Man]";
-	mes "How can I help you?";
+	mes "[Hombre Dieshin]";
+	mes "¿En qué puedo ayudarte?";
 	next;
-	if(select("I don't need help.:I've got a Delivery Mission.") == 1) {
-		mes "[Dieshin Man]";
-		mes "Oh, well. Then, go figure. Bye~!";
+	if(select("No necesito ayuda.:Tengo una misión de entrega.") == 1) {
+		mes "[Hombre Dieshin]";
+		mes "Ah, bueno. Entonces, tú sabrás. ¡Chao~!";
 		close;
 	}
-	mes "[Dieshin Man]";
-	mes "Oh, you are from the Eden Group?";
-	mes "What mission do you have?";
+	mes "[Hombre Dieshin]";
+	mes "Oh, ¿vienes del Grupo Eden?";
+	mes "¿Qué misión tienes?";
 	next;
-	switch(select("Deliver an Insecticide.:Deliver Honey.:Deliver Blankets.")) {
+	switch(select("Entregar un insecticida.:Entregar miel.:Entregar mantas.")) {
 		case 1: callsub L_Quest,8271;
 		case 2: callsub L_Quest,8272;
 		case 3: callsub L_Quest,8273;
@@ -216,279 +217,279 @@ moc_ruins,173,55,3	script	Dieshin Man	89,{
 	end;
 L_Quest:
 	if (checkquest(getarg(0)) != 1) {
-		mes "[Dieshin Man]";
-		mes "Huh? Are you sure? Something is wrong...";
+		mes "[Hombre Dieshin]";
+		mes "¿Eh? ¿Estás seguro? Algo no cuadra...";
 		next;
-		mes "[Dieshin Man]";
-		mes "It is weird.";
-		mes "Please check your Quest Window by pressing 'alt + u'.";
+		mes "[Hombre Dieshin]";
+		mes "Qué raro.";
+		mes "Revisa tu Ventana de Misiones pulsando 'Alt + U'.";
 		close;
 	}
 	if (countitem(6218) > 0) {
-		mes "[Dieshin Man]";
-		mes "Wait, but you already have a delivery box.";
+		mes "[Hombre Dieshin]";
+		mes "Espera, pero ya tienes una caja de entrega.";
 		next;
-		mes "[Dieshin Man]";
-		mes "We can't allow you to deliver two boxes at once. So, please finish your delivery first.";
+		mes "[Hombre Dieshin]";
+		mes "No podemos dejarte entregar dos cajas a la vez. Así que, por favor, termina primero tu entrega.";
 		next;
-		mes "[Dieshin Man]";
-		mes "If you forgot where to deliver, then please check Quest Window by pressing 'alt + u'.";
+		mes "[Hombre Dieshin]";
+		mes "Si olvidaste adónde debes entregar, revisa la Ventana de Misiones pulsando 'Alt + U'.";
 		close;
 	}
 	switch(getarg(0)) {
 	case 8271:
-		mes "[Dieshin Man]";
-		mes "Ah ha! I got it!";
-		mes "The insecticide? It must be the Zoologist on the southeast of Payon who ordered the Insecticide.";
+		mes "[Hombre Dieshin]";
+		mes "¡Ajá! ¡Ya entendí!";
+		mes "¿El insecticida? Debe ser el Zoólogo del sureste de Payon quien pidió el Insecticida.";
 		break;
 	case 8272:
-		mes "[Dieshin Man]";
-		mes "Ah ha! I got it!";
-		mes "Honey? It must be the Entomologist at the west of St. Capitolina Abbey, wich is northeast of Prontera who ordered the Honey.";
+		mes "[Hombre Dieshin]";
+		mes "¡Ajá! ¡Ya entendí!";
+		mes "¿Miel? Debe ser el Entomólogo al oeste de la Abadía St. Capitolina, al noreste de Prontera, quien pidió la Miel.";
 		break;
 	case 8273:
-		mes "[Dieshin Man]";
-		mes "Oh, Right!";
-		mes "The blankets! It must be the biologist in the south of Lutie field who ordered the blankets.";
+		mes "[Hombre Dieshin]";
+		mes "¡Ah, claro!";
+		mes "¡Las mantas! Debe ser el Biólogo en el campo al sur de Lutie quien pidió las mantas.";
 		next;
-		mes "[Dieshin Man]";
-		mes "You can can go to Lutie by asking Mr. Claus in the northeastern part of Al De Baran.";
+		mes "[Hombre Dieshin]";
+		mes "Puedes ir a Lutie preguntándole al Sr. Claus en la parte noreste de Al De Baran.";
 		break;
 	}
 	next;
-	mes "[Dieshin Man]";
-	mes "Dieshin's cooperation motive is to give the fastest and credited delivery. So please deliver it now without any delay.";
+	mes "[Hombre Dieshin]";
+	mes "El lema de Dieshin es dar la entrega más rápida y confiable. Así que por favor entrégalo ya, sin demora.";
 	next;
-	mes "[Dieshin Man]";
-	mes "If you forgot where to make the delivery, then please check the Quest Window by pressing 'alt + u'.";
+	mes "[Hombre Dieshin]";
+	mes "Si olvidaste adónde hacer la entrega, revisa la Ventana de Misiones pulsando 'Alt + U'.";
 	getitem 6218,1; //Disin_Delivery_Box
 	close;
 }
 
-pay_fild07,83,89,7	script	Zoologist	89,{
+pay_fild07,83,89,7	script	Zoólogo	89,{
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 3500) {
-		mes "[Zoologist]";
-		mes "Why are you carrying so many items?";
-		mes "Are you in a training course or something?";
+		mes "[Zoólogo]";
+		mes "¿Por qué llevas tantas cosas?";
+		mes "¿Estás en un curso de entrenamiento o algo así?";
 		close;
 	}
-	mes "[Zoologist]";
-	mes "Have you heard of a monster named Bigfoot?";
-	mes "It looks like a bear with red fur and has a 'X' shape scar on his shoulder.";
+	mes "[Zoólogo]";
+	mes "¿Has oído hablar de un monstruo llamado Bigfoot?";
+	mes "Parece un oso de pelaje rojo y tiene una cicatriz en forma de 'X' en el hombro.";
 	next;
-	mes "[Zoologist]";
-	mes "According to the recent research, flies and Bigfoot monsters have a symbiotic relationship.";
+	mes "[Zoólogo]";
+	mes "Según investigaciones recientes, las moscas y los monstruos Bigfoot tienen una relación simbiótica.";
 	next;
-	mes "[Zoologist]";
-	mes "I am currently studying about it and try to prove the theory. So I plan to kill the flies around Bigfoot and observe his reaction.";
+	mes "[Zoólogo]";
+	mes "Ahora mismo lo estoy estudiando para demostrar la teoría. Planeo matar las moscas alrededor de Bigfoot y observar su reacción.";
 	next;
-	if(select("...I am not interested.:Here is the Insecticide.") == 1) {
-		mes "[Zoologist]";
-		mes "Oh, I need an Insecticide to continue the study.";
+	if(select("...No me interesa.:Aquí está el insecticida.") == 1) {
+		mes "[Zoólogo]";
+		mes "Oh, necesito un Insecticida para continuar el estudio.";
 		close;
 	}
 	if (checkquest(8271) != 1) {
-		mes "[Zoologist]";
-		mes "Huh?";
-		mes "You are not Dieshin's delivery man?";
+		mes "[Zoólogo]";
+		mes "¿Eh?";
+		mes "¿No eres el repartidor de Dieshin?";
 		next;
-		mes "[Zoologist]";
-		mes "I am waiting for a special delivery.";
+		mes "[Zoólogo]";
+		mes "Estoy esperando una entrega especial.";
 		close;
 	}
 	if (countitem(6218) > 0) {
-		mes "[Zoologist]";
-		mes "Oh ho! Yes! That one!";
+		mes "[Zoólogo]";
+		mes "¡Oh ho! ¡Sí! ¡Esa!";
 		next;
-		mes "[Zoologist]";
-		mes "That is the Insecticide that I ordered! You were sent by Dieshin right?";
+		mes "[Zoólogo]";
+		mes "¡Ese es el Insecticida que pedí! Te envió Dieshin, ¿verdad?";
 		next;
-		mes "[Zoologist]";
-		mes "I have been waiting for this!";
-		mes "Give it to me!";
+		mes "[Zoólogo]";
+		mes "¡Lo he estado esperando!";
+		mes "¡Dámelo!";
 		next;
-		mes "[Zoologist]";
-		mes "It arrived much faster than I thought. I want to test it right away!";
+		mes "[Zoólogo]";
+		mes "Llegó mucho más rápido de lo que pensaba. ¡Quiero probarlo de inmediato!";
 		next;
-		mes "[Zoologist]";
-		mes "Well done. Good Job! Thank you so much! Here is a little gift for you.";
+		mes "[Zoólogo]";
+		mes "¡Bien hecho! ¡Buen trabajo! ¡Muchas gracias! Aquí tienes un pequeño regalo.";
 		delitem 6218,1; //Disin_Delivery_Box
 		erasequest 8271;
 		getitem 569,100; //Novice_Potion
 		getexp 1000,0;
 		close;
 	}
-	mes "[Zoologist]";
-	mes "I appreciate your kindness.";
-	mes "But, what did you bring?";
+	mes "[Zoólogo]";
+	mes "Agradezco tu amabilidad.";
+	mes "Pero, ¿qué trajiste?";
 	next;
-	mes "[Zoologist]";
-	mes "Hmm, I thought that Dieshin was fast and accurate, but you brought me an empty box. How disappointing.";
+	mes "[Zoólogo]";
+	mes "Hmm, pensé que Dieshin era rápido y preciso, pero me trajiste una caja vacía. Qué decepción.";
 	next;
-	mes "[Zoologist]";
-	mes "Please bring my order. Dieshin will give you my product.";
+	mes "[Zoólogo]";
+	mes "Por favor, trae mi pedido. Dieshin te dará mi producto.";
 	close;
 }
 
-prt_fild03,30,254,3	script	Entomologist	83,{
+prt_fild03,30,254,3	script	Entomólogo	83,{
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 3500) {
-		mes "[Entomologist]";
-		mes "Why are you carrying so many items?";
-		mes "Are you in a training course or something?";
+		mes "[Entomólogo]";
+		mes "¿Por qué llevas tantas cosas?";
+		mes "¿Estás en un curso de entrenamiento o algo así?";
 		close;
 	}
-	mes "[Entomologist]";
-	mes "Have you heard about the Horn monster?";
-	mes "It's shaped like an insect with black sleek skin and it has a giant horn it's head.";
+	mes "[Entomólogo]";
+	mes "¿Has oído hablar del monstruo Horn?";
+	mes "Tiene forma de insecto, con piel negra brillante, y un cuerno gigante en la cabeza.";
 	next;
-	mes "[Entomologist]";
-	mes "Recent research came out and showed that this monster can be tamed and trained by Honey.";
+	mes "[Entomólogo]";
+	mes "Una investigación reciente mostró que este monstruo puede domesticarse y entrenarse con Miel.";
 	next;
-	mes "[Entomologist]";
-	mes "I am currently studying about it and trying to prove the theory. So I plan to set a Honey trap on the places he usually passes and observe his reaction.";
+	mes "[Entomólogo]";
+	mes "Ahora mismo lo estoy estudiando para demostrar la teoría. Planeo poner una trampa de Miel en los lugares por donde suele pasar y observar su reacción.";
 	next;
-	if(select("...I am not interested.:Here is the Honey.") == 1) {
-		mes "[Entomologist]";
-		mes "Oh, I need Honey to continue the study.";
+	if(select("...No me interesa.:Aquí está la miel.") == 1) {
+		mes "[Entomólogo]";
+		mes "Oh, necesito Miel para continuar el estudio.";
 		close;
 	}
 	if (checkquest(8272) != 1) {
-		mes "[Entomologist]";
-		mes "Huh?";
-		mes "You are not Dieshin's delivery man?";
+		mes "[Entomólogo]";
+		mes "¿Eh?";
+		mes "¿No eres el repartidor de Dieshin?";
 		next;
-		mes "[Entomologist]";
-		mes "I am waiting for a special delivery.";
+		mes "[Entomólogo]";
+		mes "Estoy esperando una entrega especial.";
 		close;
 	}
 	if (countitem(6218) > 0) {
-		mes "[Entomologist]";
-		mes "Oh ho! Yes! That one!";
+		mes "[Entomólogo]";
+		mes "¡Oh ho! ¡Sí! ¡Esa!";
 		next;
-		mes "[Entomologist]";
-		mes "That is the Honey that I ordered! You were sent by Dieshin right?";
+		mes "[Entomólogo]";
+		mes "¡Esa es la Miel que pedí! Te envió Dieshin, ¿verdad?";
 		next;
-		mes "[Entomologist]";
-		mes "I have been waiting for this!";
-		mes "Give it to me!";
+		mes "[Entomólogo]";
+		mes "¡Lo he estado esperando!";
+		mes "¡Dámela!";
 		next;
-		mes "[Entomologist]";
-		mes "It arrived much faster than I thought. I want to test it right away!";
+		mes "[Entomólogo]";
+		mes "Llegó mucho más rápido de lo que pensaba. ¡Quiero probarla de inmediato!";
 		next;
-		mes "[Entomologist]";
-		mes "Well done. Good Job! Thank you so much! Here is a little gift for you.";
+		mes "[Entomólogo]";
+		mes "¡Bien hecho! ¡Buen trabajo! ¡Muchas gracias! Aquí tienes un pequeño regalo.";
 		delitem 6218,1; //Disin_Delivery_Box
 		erasequest 8272;
 		getitem 569,100; //Novice_Potion
 		getexp 1000,0;
 		close;
 	}
-	mes "[Entomologist]";
-	mes "I appreciate your kindness.";
-	mes "But, what did you bring?";
+	mes "[Entomólogo]";
+	mes "Agradezco tu amabilidad.";
+	mes "Pero, ¿qué trajiste?";
 	next;
-	mes "[Entomologist]";
-	mes "Hmm, I thought that Dieshin was fast and accurate, but you brought me an empty box. How disappointing.";
+	mes "[Entomólogo]";
+	mes "Hmm, pensé que Dieshin era rápido y preciso, pero me trajiste una caja vacía. Qué decepción.";
 	next;
-	mes "[Entomologist]";
-	mes "Please bring my order. Dieshin will give you my product.";
+	mes "[Entomólogo]";
+	mes "Por favor, trae mi pedido. Dieshin te dará mi producto.";
 	close;
 }
 
-xmas_fild01,92,57,3	script	Biologist	97,{
+xmas_fild01,92,57,3	script	Biólogo	97,{
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 3500) {
-		mes "[Biologist]";
-		mes "Why are you carrying so many items?";
-		mes "Are you in a training course or something?";
+		mes "[Biólogo]";
+		mes "¿Por qué llevas tantas cosas?";
+		mes "¿Estás en un curso de entrenamiento o algo así?";
 		close;
 	}
-	mes "[Biologist]";
-	mes "Have you heard about the Marin monster?";
-	mes "It does look like the usual poring, but it has unique characteristic.";
+	mes "[Biólogo]";
+	mes "¿Has oído hablar del monstruo Marin?";
+	mes "Se parece al poring de siempre, pero tiene una característica única.";
 	next;
-	mes "[Biologist]";
-	mes "Porings steal items if they see them on the ground. However, Marin has no interest in dropped items. So I was wondering, how come Marin doesn't pay attention to gathering items even though they are the same kind of monster as Porings.";
+	mes "[Biólogo]";
+	mes "Los Porings roban objetos si los ven en el suelo. Sin embargo, Marin no muestra interés por los objetos tirados. Entonces me pregunto: ¿por qué Marin no presta atención a juntar objetos si es el mismo tipo de monstruo que los Porings?";
 	next;
-	mes "[Biologist]";
-	mes "But, this place is freaking cold.";
+	mes "[Biólogo]";
+	mes "Pero este lugar está helado.";
 	next;
-	if(select("...I am not interested.:Here are the blankets.") == 1) {
-		mes "[Biologist]";
-		mes "Huh, whatever. But be careful! It's very slippery here.";
+	if(select("...No me interesa.:Aquí están las mantas.") == 1) {
+		mes "[Biólogo]";
+		mes "Bah, como sea. ¡Pero ten cuidado! Aquí está muy resbaloso.";
 		close;
 	}
 	if (checkquest(8273) != 1) {
-		mes "[Biologist]";
-		mes "Huh?";
-		mes "You are not Dieshin's delivery man?";
+		mes "[Biólogo]";
+		mes "¿Eh?";
+		mes "¿No eres el repartidor de Dieshin?";
 		next;
-		mes "[Biologist]";
-		mes "I am waiting for a special delivery.";
+		mes "[Biólogo]";
+		mes "Estoy esperando una entrega especial.";
 		close;
 	}
 	if (countitem(6218) > 0) {
-		mes "[Biologist]";
-		mes "Oh ho! Yes! That one!";
+		mes "[Biólogo]";
+		mes "¡Oh ho! ¡Sí! ¡Esas!";
 		next;
-		mes "[Biologist]";
-		mes "Those are the Blankets that I ordered! You were sent by Dieshin right?";
+		mes "[Biólogo]";
+		mes "¡Esas son las Mantas que pedí! Te envió Dieshin, ¿verdad?";
 		next;
-		mes "[Biologist]";
-		mes "I have been waiting for this!";
-		mes "Give it to me!";
+		mes "[Biólogo]";
+		mes "¡Lo he estado esperando!";
+		mes "¡Dámelas!";
 		next;
-		mes "[Biologist]";
-		mes "It arrived much faster than I thought. I want to test them right away!";
+		mes "[Biólogo]";
+		mes "Llegaron mucho más rápido de lo que pensaba. ¡Quiero probarlas de inmediato!";
 		next;
-		mes "[Biologist]";
-		mes "Well done. Good Job! Thank you so much! Here is a little gift for you.";
+		mes "[Biólogo]";
+		mes "¡Bien hecho! ¡Buen trabajo! ¡Muchas gracias! Aquí tienes un pequeño regalo.";
 		delitem 6218,1; //Disin_Delivery_Box
 		erasequest 8273;
 		getitem 569,100; //Novice_Potion
 		getexp 1000,0;
 		close;
 	}
-	mes "[Biologist]";
-	mes "I appreciate your kindness.";
-	mes "But, what did you bring?";
+	mes "[Biólogo]";
+	mes "Agradezco tu amabilidad.";
+	mes "Pero, ¿qué trajiste?";
 	next;
-	mes "[Biologist]";
-	mes "Hmm, I thought that Dieshin was fast and accurate, but you brought me an empty box. How disappointing.";
+	mes "[Biólogo]";
+	mes "Hmm, pensé que Dieshin era rápido y preciso, pero me trajiste una caja vacía. Qué decepción.";
 	next;
-	mes "[Biologist]";
-	mes "Please bring my order. Dieshin will give you my product.";
+	mes "[Biólogo]";
+	mes "Por favor, trae mi pedido. Dieshin te dará mi producto.";
 	close;
 }
 
 payon,179,66,3	script	Dashia	931,{
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 3500) {
 		mes "[Dashia]";
-		mes "Why are you carrying so many items?";
-		mes "Are you in a training course or something?";
+		mes "¿Por qué llevas tantas cosas?";
+		mes "¿Estás en un curso de entrenamiento o algo así?";
 		close;
 	}
 	mes "[Dashia]";
-	mes "Here is some hair~ a broken clock~!";
+	mes "Aquí hay un poco de cabello~ ¡un reloj roto~!";
 	next;
 	mes "[Dashia]";
-	mes "Broken clock..? Hu hu..";
+	mes "¿Reloj roto..? Ju ju..";
 	next;
 	mes "[Dashia]";
-	mes "Hey~! Dude! You look like a very rich adventurer.";
+	mes "¡Oye~! ¡Tú! Pareces un aventurero muy rico.";
 	next;
-	if(select("I am a poor adventurer.:I have a gathering mission.") == 1) {
+	if(select("Soy un aventurero pobre.:Tengo una misión de recolección.") == 1) {
 		mes "[Dashia]";
-		mes "Really? Hmm, oh right. You don't look sophisticated.";
+		mes "¿De verdad? Hmm, ah claro. No te ves muy sofisticado.";
 		next;
 		mes "[Dashia]";
-		mes "You are a poor adventurer~! Good luck!";
+		mes "¡Eres un aventurero pobre~! ¡Buena suerte!";
 		close;
 	}
 	mes "[Dashia]";
-	mes "Oh, you are from the Eden Group?";
-	mes "What mission do you have?";
+	mes "Oh, ¿vienes del Grupo Eden?";
+	mes "¿Qué misión tienes?";
 	next;
-	switch(select("Gather Bones:Gather Animal Skin:Gather Peelings:Gather Tails:Gather Cookies:Gather Mustaches")) {
+	switch(select("Recolectar huesos:Recolectar piel de animal:Recolectar cáscaras:Recolectar colas:Recolectar galletas:Recolectar bigotes")) {
 	case 1:
 		callsub L_Quest,8274;
 		if (countitem(932) > 9) {
@@ -500,17 +501,17 @@ payon,179,66,3	script	Dashia	931,{
 			close;
 		}
 		mes "[Dashia]";
-		mes "I can see that you have a gathering mission.";
-		mes "But, where are the Skel-Bones?";
+		mes "Veo que tienes una misión de recolección.";
+		mes "Pero, ¿dónde están los Skel-Bones?";
 		next;
 		mes "[Dashia]";
-		mes "You haven't done the mission yet. Why did you come back here?";
+		mes "Todavía no terminaste la misión. ¿Por qué volviste?";
 		next;
 		mes "[Dashia]";
-		mes "You don't have enough 'Skel-Bones'... You can find it when you hunt Skeletons.";
+		mes "No tienes suficientes 'Skel-Bones'... Puedes conseguirlos al cazar Skeletons.";
 		next;
 		mes "[Dashia]";
-		mes "To find Skeletons, you better check Payon Dungeon 1F, which is located in Archer Village, north of Payon.";
+		mes "Para encontrar Skeletons, mejor revisa el Piso 1 de la Mazmorra de Payon, en la Aldea de Arqueros, al norte de Payon.";
 		break;
 	case 2:
 		callsub L_Quest,8275;
@@ -524,18 +525,18 @@ payon,179,66,3	script	Dashia	931,{
 			close;
 		}
 		mes "[Dashia]";
-		mes "I can see that you have a gathering mission.";
-		mes "But, where is the Bear's Footskins and Animal Skins?";
+		mes "Veo que tienes una misión de recolección.";
+		mes "Pero, ¿dónde están los Bear's Footskins y los Animal Skins?";
 		next;
 		mes "[Dashia]";
-		mes "You haven't done the mission yet. Why did you come back here?";
+		mes "Todavía no terminaste la misión. ¿Por qué volviste?";
 		next;
 		mes "[Dashia]";
-		mes "You have to bring 10 Bear's Footskins' and '5 Animal Skins!";
-		mes "You can find Bear's Footskin from Bigfoot and Animal Skin from Animals.";
+		mes "¡Tienes que traer 10 Bear's Footskins y 5 Animal Skins!";
+		mes "Puedes conseguir Bear's Footskin de Bigfoot y Animal Skin de animales.";
 		next;
 		mes "[Dashia]";
-		mes "Bigfoot is around the north of Geffen field or the southeast of Payon field.";
+		mes "Bigfoot anda por el norte del campo de Geffen o por el sureste del campo de Payon.";
 		break;
 	case 3:
 		callsub L_Quest,8276;
@@ -549,20 +550,20 @@ payon,179,66,3	script	Dashia	931,{
 			close;
 		}
 		mes "[Dashia]";
-		mes "I can see that you have a gathering mission.";
-		mes "But, where are the Worm Peelings and Garlets?";
+		mes "Veo que tienes una misión de recolección.";
+		mes "Pero, ¿dónde están los Worm Peelings y los Garlets?";
 		next;
 		mes "[Dashia]";
-		mes "You have to bring '20 Worm Peelings' and '20 Garlets' to complete the mission.";
+		mes "Tienes que traer '20 Worm Peelings' y '20 Garlets' para completar la misión.";
 		next;
 		mes "[Dashia]";
-		mes "You can get those items from 'Piere', 'Andre', 'Deniro', 'Vitata', 'Thief Bug', 'Female Thief Bug' and 'Male Thief Bug'.";
+		mes "Puedes conseguir esos objetos de 'Piere', 'Andre', 'Deniro', 'Vitata', 'Thief Bug', 'Female Thief Bug' y 'Male Thief Bug'.";
 		next;
 		mes "[Dashia]";
-		mes "'Piere', 'Andre', 'Deniro' and 'Vitata' are in Ant Hell which is located near the Saint Darmain Fortress soutwest of Morocc.";
+		mes "'Piere', 'Andre', 'Deniro' y 'Vitata' están en Ant Hell, cerca de la Fortaleza Saint Darmain, al suroeste de Morocc.";
 		next;
 		mes "[Dashia]";
-		mes "'Thief Bug', 'Female Thief Bug' and 'Male Thief Bug' are int he Prontere Culvert. To get there, you need to be a volunteer of the Prontera Culvert's punitive force.";
+		mes "'Thief Bug', 'Female Thief Bug' y 'Male Thief Bug' están en la Cloaca de Prontera. Para llegar, tienes que ser voluntario de la fuerza punitiva de la Cloaca de Prontera.";
 		break;
 	case 4:
 		callsub L_Quest,8277;
@@ -577,21 +578,21 @@ payon,179,66,3	script	Dashia	931,{
 			close;
 		}
 		mes "[Dashia]";
-		mes "I can see that you have a gathering mission.";
-		mes "But, where are the Yoyo Tails, Acorns and Raccoon Leafs?";
+		mes "Veo que tienes una misión de recolección.";
+		mes "Pero, ¿dónde están los Yoyo Tails, Acorns y Raccoon Leafs?";
 		next;
 		mes "[Dashia]";
-		mes "You haven't done the mission yet. Why did you come back here?";
-		mes "You have to bring '10 Yoyo Tails,' '10 Acorns' and '10 Raccoon Leafs' to complete the mission.";
+		mes "Todavía no terminaste la misión. ¿Por qué volviste?";
+		mes "Tienes que traer '10 Yoyo Tails', '10 Acorns' y '10 Raccoon Leafs' para completar la misión.";
 		next;
 		mes "[Dashia]";
-		mes "You can get Yoyo Tails from 'Yoyo's', Acorn from 'Coco's' and Raccoon Leaf from 'Smokies'.";
+		mes "Puedes conseguir Yoyo Tails de 'Yoyos', Acorn de 'Cocos' y Raccoon Leaf de 'Smokies'.";
 		next;
 		mes "[Dashia]";
-		mes "You can find them easily around fields, but the field east of Ayothaya is the best spot for hunting all 3 monsters.";
+		mes "Los encuentras fácilmente por los campos, pero el campo al este de Ayothaya es el mejor lugar para cazar a los 3 monstruos.";
 		next;
 		mes "[Dashia]";
-		mes "To get to Ayothaya, you better go to 'Aibakthing' in Alberta and pay his fare.";
+		mes "Para llegar a Ayothaya, mejor ve con 'Aibakthing' en Alberta y págale el viaje.";
 		break;
 	case 5:
 		callsub L_Quest,8278;
@@ -605,19 +606,19 @@ payon,179,66,3	script	Dashia	931,{
 			close;
 		}
 		mes "[Dashia]";
-		mes "I can see that you have a gathering mission.";
-		mes "But, where are the Well-baked Cookies and the Piece of Cake?";
+		mes "Veo que tienes una misión de recolección.";
+		mes "Pero, ¿dónde están las Well-baked Cookies y el Piece of Cake?";
 		next;
 		mes "[Dashia]";
-		mes "You haven't done the mission yet. Why did you come back here?";
-		mes "You have to bring '5 Well-baked Cookies' and '1 Piece of Cake' to complete the mission.";
+		mes "Todavía no terminaste la misión. ¿Por qué volviste?";
+		mes "Tienes que traer '5 Well-baked Cookies' y '1 Piece of Cake' para completar la misión.";
 		next;
 		mes "[Dashia]";
-		mes "You can get Well-baked Cookie from 'Cookies' who wears red or green shirts.";
-		mes "For getting Piece of Cake, you should look for 'Mystcases'.";
+		mes "Puedes conseguir Well-baked Cookie de 'Cookies' que llevan camisas rojas o verdes.";
+		mes "Para conseguir Piece of Cake, busca 'Mystcases'.";
 		next;
 		mes "[Dashia]";
-		mes "Both monsters canbe found in the Toy Factory Warehouse or Toy Monitoring Room. To get there, ask Mr. Claus in the northeastern part of Al De Baran.";
+		mes "Ambos monstruos se encuentran en el Almacén de la Fábrica de Juguetes o en la Sala de Monitoreo de Juguetes. Para llegar, pregunta al Sr. Claus en la parte noreste de Al De Baran.";
 		break;
 	case 6:
 		callsub L_Quest,8279;
@@ -631,46 +632,46 @@ payon,179,66,3	script	Dashia	931,{
 			close;
 		}
 		mes "[Dashia]";
-		mes "I can see that you have a gathering mission.";
-		mes "But, where are the Mole Whiskerss and Mole Claws??";
+		mes "Veo que tienes una misión de recolección.";
+		mes "Pero, ¿dónde están los Mole Whiskers y los Mole Claws?";
 		next;
 		mes "[Dashia]";
-		mes "You haven't done the mission yet. Why did you come back here?";
-		mes "You have to bring '5 Mole Whiskers' and '3 Mole Claws' to complete the mission.";
+		mes "Todavía no terminaste la misión. ¿Por qué volviste?";
+		mes "Tienes que traer '5 Mole Whiskers' y '3 Mole Claws' para completar la misión.";
 		next;
 		mes "[Dashia]";
-		mes "You can get those items from 'Martins'.";
-		mes "Martins can be found in the Mjolnir Dead Pit, but the second floor is dangerous, so be careful!";
+		mes "Puedes conseguir esos objetos de 'Martins'.";
+		mes "Los Martins están en el Pozo Muerto de Mjolnir, pero el segundo piso es peligroso, ¡así que ten cuidado!";
 		next;
 		mes "[Dashia]";
-		mes "To get there, ask a Kafra Employee in Geffen, they can warp you there.";
+		mes "Para llegar, pregunta a una Empleada Kafra en Geffen; ellas pueden teletransportarte.";
 		break;
 	}
 	next;
 	mes "[Dashia]";
-	mes "Anyway, I will be here waiting for you. Please come back when you finish the mission!";
+	mes "En fin, te estaré esperando aquí. ¡Vuelve cuando termines la misión!";
 	close;
 L_Quest:
 	if (checkquest(getarg(0)) != 1) {
 		mes "[Dashia]";
-		mes "Huh? Are you sure? Something is wrong...";
+		mes "¿Eh? ¿Estás seguro? Algo no cuadra...";
 		next;
 		mes "[Dashia]";
-		mes "It is weird.";
-		mes "Please check your Quest Window by pressing 'alt + u'.";
+		mes "Qué raro.";
+		mes "Revisa tu Ventana de Misiones pulsando 'Alt + U'.";
 		close;
 	}
 	return;
 L_Reward:
 	mes "[Dashia]";
-	mes "Wow~ you did an excellent job!";
+	mes "¡Guau~ hiciste un trabajo excelente!";
 	next;
 	mes "[Dashia]";
-	mes "Thank you very much. God bless you!";
+	mes "Muchas gracias. ¡Que te vaya bien!";
 	emotion ET_SMILE;
 	next;
 	mes "[Dashia]";
-	mes "Ha~! Ha~!";
-	mes "I will give you a reward as promised.";
+	mes "¡Ja~! ¡Ja~!";
+	mes "Te daré una recompensa como te prometí.";
 	return;
 }

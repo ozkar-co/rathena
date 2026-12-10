@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Eden Group Quests - Mission [71 - 85]
+//= OzRo ES: diálogo Grupo Eden (misiones 71-85)
 //===== By: ==================================================
 //= L0ne_W0lf
 //===== Current Version: =====================================
@@ -15,13 +16,14 @@
 //= 1.3 Updated to match the official scripts. [Euphy]
 //= 1.4 Added support to Para_Team_Mark_ in Eden Group. [Ragno]
 //= 1.5 Added use of F_HasEdenGroupMark function. [Ragno]
+//= OzRo ES: Latin-1, tuteo LATAM.
 //============================================================
 
-moc_para01,44,38,3	script	Mission [71 - 85]	857,{
+moc_para01,44,38,3	script	Misión [71 - 85]	857,{
 	if (!callfunc("F_HasEdenGroupMark")) {
-		mes "- Only members of the -";
-		mes "- Eden Group can read -";
-		mes "- this bulletin board. -";
+		mes "- Solo los miembros del -";
+		mes "- Grupo Eden pueden leer -";
+		mes "- este tablón. -";
 		close;
 	}
 
@@ -32,18 +34,18 @@ moc_para01,44,38,3	script	Mission [71 - 85]	857,{
 			if (checkquest(.@quest) > -1)
 				erasequest .@quest;
 		}
-		mes "- Since the client has moved -";
-		mes "- to another place, -";
-		mes "- the application form has been removed. -";
+		mes "- Como el cliente se mudó -";
+		mes "- a otro lugar, -";
+		mes "- se retiró el formulario de solicitud. -";
 		next;
 	}
 
 	if (BaseLevel < 71) {
-		mes "- Only members of the -";
-		mes "- right level can read -";
-		mes "- this bulletin board. -";
-		mes "- Try to find a board -";
-		mes "- that suits your level. -";
+		mes "- Solo los miembros del -";
+		mes "- nivel adecuado pueden leer -";
+		mes "- este tablón. -";
+		mes "- Busca un tablón -";
+		mes "- que se ajuste a tu nivel. -";
 		close;
 	} else if (BaseLevel > 85) {
 		// Quest IDs: 10107-10123, 5055-5057
@@ -60,90 +62,90 @@ moc_para01,44,38,3	script	Mission [71 - 85]	857,{
 		if (checkquest(5057) > -1 && countitem(7187) >= 30)
 			set .@complete[getarraysize(.@complete)],5057;
 		if (getarraysize(.@complete)) {
-			mes "You have quests in progress.";
-			mes "Do you want to turn them in?";
+			mes "Tienes misiones en curso.";
+			mes "¿Quieres entregarlas?";
 			next;
-			if(select("Of course.:No.") == 2)
+			if(select("Claro.:No.") == 2)
 				close;
 			for(set .@i,0; .@i<getarraysize(.@complete); set .@i,.@i+1)
 				callsub L_Quest,.@complete[.@i];
 			close;
 		}
-		mes "- Only members of the -";
-		mes "- right level can read -";
-		mes "- this bulletin board. -";
-		mes "- Try to find a board -";
-		mes "- that suits your level. -";
+		mes "- Solo los miembros del -";
+		mes "- nivel adecuado pueden leer -";
+		mes "- este tablón. -";
+		mes "- Busca un tablón -";
+		mes "- que se ajuste a tu nivel. -";
 		close;
 	}
-	mes "- Choose where you -";
-	mes "- would like to hunt. -";
+	mes "- Elige dónde -";
+	mes "- te gustaría cazar. -";
 	next;
-	switch(select("Sphinx Dungeon:Glast Heim:Juno Area:Clock Tower:Localized Islands")) {
+	switch(select("Mazmorra de la Esfinge:Glast Heim:Zona de Juno:Torre del Reloj:Ciudades locales")) {
 	case 1:
-		mes "- There are several requests -";
-		mes "- related to the Sphinx Dungeon -";
-		mes "- on this mission Board. -";
+		mes "- Hay varias solicitudes -";
+		mes "- relacionadas con la Mazmorra de la Esfinge -";
+		mes "- en este tablón. -";
 		next;
-		set .@str1$,"The villagers of Morocc are worried by the increasing number of monsters in the Sphinx Dungeon. ";
-		set .@str2$,"- Meidi from Morocc -";
-		switch(select("Hunt Requiem:Hunt Marduk:Hunt Pasana")) {
-			case 1: callsub L_Quest,10107,.@str1$+"Hunt 10 Requiems.",.@str2$;
-			case 2: callsub L_Quest,10108,.@str1$+"Hunt 10 Marduks.",.@str2$;
-			case 3: callsub L_Quest,10109,.@str1$+"Hunt 10 Pasanas.",.@str2$;
+		set .@str1$,"Los aldeanos de Morocc están preocupados por el aumento de monstruos en la Mazmorra de la Esfinge. ";
+		set .@str2$,"- Meidi de Morocc -";
+		switch(select("Cazar Requiem:Cazar Marduk:Cazar Pasana")) {
+			case 1: callsub L_Quest,10107,.@str1$+"Caza 10 Requiems.",.@str2$;
+			case 2: callsub L_Quest,10108,.@str1$+"Caza 10 Marduks.",.@str2$;
+			case 3: callsub L_Quest,10109,.@str1$+"Caza 10 Pasanas.",.@str2$;
 		}
 	case 2:
-		mes "- There are several requests -";
-		mes "- related to Glast Heim -";
-		mes "- on this mission Board. -";
+		mes "- Hay varias solicitudes -";
+		mes "- relacionadas con Glast Heim -";
+		mes "- en este tablón. -";
 		next;
-		set .@str1$,"I am very afraid that the monsters from Glast Heim will attack us. ";
-		set .@str2$,"- Ancellia from Geffen -";
-		switch(select("Hunt Dark Frame:Hunt Evil Druid:Hunt Wraith:Hunt Raydric Archer")) {
-			case 1: callsub L_Quest,10110,.@str1$+"Hunt 10 Dark Frames.",.@str2$;
-			case 2: callsub L_Quest,10111,.@str1$+"Hunt 10 Evil Druids.",.@str2$;
-			case 3: callsub L_Quest,10112,.@str1$+"Hunt 10 Wraiths.",.@str2$;
-			case 4: callsub L_Quest,10113,.@str1$+"Hunt 10 Raydric Archers.",.@str2$;
+		set .@str1$,"Me da mucho miedo que los monstruos de Glast Heim nos ataquen. ";
+		set .@str2$,"- Ancellia de Geffen -";
+		switch(select("Cazar Dark Frame:Cazar Evil Druid:Cazar Wraith:Cazar Raydric Archer")) {
+			case 1: callsub L_Quest,10110,.@str1$+"Caza 10 Dark Frames.",.@str2$;
+			case 2: callsub L_Quest,10111,.@str1$+"Caza 10 Evil Druids.",.@str2$;
+			case 3: callsub L_Quest,10112,.@str1$+"Caza 10 Wraiths.",.@str2$;
+			case 4: callsub L_Quest,10113,.@str1$+"Caza 10 Raydric Archers.",.@str2$;
 		}
 	case 3:
-		mes "- There are several requests -";
-		mes "- related to the area -";
-		mes "- around Juno. -";
+		mes "- Hay varias solicitudes -";
+		mes "- relacionadas con la zona -";
+		mes "- alrededor de Juno. -";
 		next;
-		set .@str1$,"Those who can't fight, like me, find it much more difficult to travel due to the large number of monsters. ";
-		set .@str2$,"- Jeanbai, traveler -";
-		switch(select("Hunt Grand Peco:Hunt Sleeper:Hunt Goat:Hunt Harpy")) {
-			case 1: callsub L_Quest,10114,.@str1$+"Hunt 20 Grand Pecos.",.@str2$;
-			case 2: callsub L_Quest,10115,.@str1$+"Hunt 20 Sleepers.",.@str2$;
-			case 3: callsub L_Quest,10116,.@str1$+"Hunt 20 Goats.",.@str2$;
-			case 4: callsub L_Quest,10117,.@str1$+"Hunt 20 Harpies.",.@str2$;
+		set .@str1$,"Quienes no pueden pelear, como yo, lo pasan mucho peor para viajar por la gran cantidad de monstruos. ";
+		set .@str2$,"- Jeanbai, viajero -";
+		switch(select("Cazar Grand Peco:Cazar Sleeper:Cazar Goat:Cazar Harpy")) {
+			case 1: callsub L_Quest,10114,.@str1$+"Caza 20 Grand Pecos.",.@str2$;
+			case 2: callsub L_Quest,10115,.@str1$+"Caza 20 Sleepers.",.@str2$;
+			case 3: callsub L_Quest,10116,.@str1$+"Caza 20 Goats.",.@str2$;
+			case 4: callsub L_Quest,10117,.@str1$+"Caza 20 Harpies.",.@str2$;
 		}
 	case 4:
-		mes "- There are several requests -";
-		mes "- related to the Clock Tower -";
-		mes "- on this mission Board. -";
+		mes "- Hay varias solicitudes -";
+		mes "- relacionadas con la Torre del Reloj -";
+		mes "- en este tablón. -";
 		next;
-		set .@str1$,"I used to love listening to the sweet melody of the Al De Baran Clock Tower but I can't hear anything anymore because of all the noises the monsters are making. ";
-		set .@str2$,"- Rizingsetter, President of the Love Clock community -";
-		switch(select("Hunt Clock:Hunt Punk:Hunt Rideword")) {
-			case 1: callsub L_Quest,10118,.@str1$+"Hunt 15 Clocks before it breaks.",.@str2$;
-			case 2: callsub L_Quest,10119,.@str1$+"Hunt 15 Punks before it breaks.",.@str2$;
-			case 3: callsub L_Quest,10120,.@str1$+"Hunt 15 Ridewords before it breaks.",.@str2$;
+		set .@str1$,"Antes me encantaba escuchar la dulce melodía de la Torre del Reloj de Al De Baran, pero ya no oigo nada por el ruido que hacen los monstruos. ";
+		set .@str2$,"- Rizingsetter, presidente de la comunidad Love Clock -";
+		switch(select("Cazar Clock:Cazar Punk:Cazar Rideword")) {
+			case 1: callsub L_Quest,10118,.@str1$+"Caza 15 Clocks antes de que se rompa.",.@str2$;
+			case 2: callsub L_Quest,10119,.@str1$+"Caza 15 Punks antes de que se rompa.",.@str2$;
+			case 3: callsub L_Quest,10120,.@str1$+"Caza 15 Ridewords antes de que se rompa.",.@str2$;
 		}
 	case 5:
-		mes "- There are several requests -";
-		mes "- related to the Localized Islands -";
-		mes "- on this mission Board. -";
+		mes "- Hay varias solicitudes -";
+		mes "- relacionadas con las ciudades locales -";
+		mes "- en este tablón. -";
 		next;
-		set .@str1$,"I want to go on an adventure but there are so many things I have to deal with. If I can't, then others can't either! ";
-		set .@str2$,"- Funfy, who wants to go on an adventure -";
-		switch(select("Hunt Kikimora:Hunt Miyabi Doll:Hunt Mi Gao:Hunt Headless Mule:Hunt Tamruan:Gather Festival Masks for the Festival")) {
-			case 1: callsub L_Quest,10121,.@str1$+"Hunt 15 Kikimoras in Moscovia!",.@str2$;
-			case 2: callsub L_Quest,10122,.@str1$+"Hunt 15 Miyabi Dolls in Amatsu!",.@str2$;
-			case 3: callsub L_Quest,10123,.@str1$+"Hunt 15 Mi Gaos in Luoyang!",.@str2$;
-			case 4: callsub L_Quest,5055,"I know there are many terrifying monsters outside the city, but what terrifies me are these Headless Mules lurking around. I hope they will never venture into town. Hunt 15 Headless Mules!","- Mariana from Brasilis -";
-			case 5: callsub L_Quest,5056,"Tamruans make a lot of noise. I don't mind in the morning but they keep me from falling asleep at night. I want to sleep. Hunt 15 Tamruans!","- Shaman Pumo from Ayothaya -";
-			case 6: callsub L_Quest,5057,"The Dumpling Childs stole all the masks that I had prepared for the festival. Try to get a hold of 30 masks! I'll owe you~","- SaYumMoon Chief of Kunlun -";
+		set .@str1$,"Quiero ir de aventura, pero tengo demasiadas cosas que atender. ¡Si yo no puedo, los demás tampoco! ";
+		set .@str2$,"- Funfy, quien quiere ir de aventura -";
+		switch(select("Cazar Kikimora:Cazar Miyabi Doll:Cazar Mi Gao:Cazar Headless Mule:Cazar Tamruan:Recoger máscaras del festival")) {
+			case 1: callsub L_Quest,10121,.@str1$+"¡Caza 15 Kikimoras en Moscovia!",.@str2$;
+			case 2: callsub L_Quest,10122,.@str1$+"¡Caza 15 Miyabi Dolls en Amatsu!",.@str2$;
+			case 3: callsub L_Quest,10123,.@str1$+"¡Caza 15 Mi Gaos en Louyang!",.@str2$;
+			case 4: callsub L_Quest,5055,"Sé que afuera de la ciudad hay monstruos terroríficos, pero lo que me aterra son esas Headless Mules merodeando. Espero que nunca entren al pueblo. ¡Caza 15 Headless Mules!","- Mariana de Brasilis -";
+			case 5: callsub L_Quest,5056,"Los Tamruans hacen mucho ruido. No me importa por la mañana, pero no me dejan dormir de noche. Quiero dormir. ¡Caza 15 Tamruans!","- Chamán Pumo de Ayothaya -";
+			case 6: callsub L_Quest,5057,"Los Dumpling Childs se robaron todas las máscaras que había preparado para el festival. ¡Trata de conseguir 30 máscaras! Te lo deberé~","- Jefe SaYumMoon de Kunlun -";
 		}
 	}
 	end;
@@ -152,35 +154,35 @@ moc_para01,44,38,3	script	Mission [71 - 85]	857,{
 L_Quest:
 	set .@quest, getarg(0);
 	switch(.@quest) {
-		case 10107: set .@name$,"Hunt Requiem"; set .@exp,15000; break;
-		case 10108: set .@name$,"Hunt Marduk"; set .@exp,15000; break;
-		case 10109: set .@name$,"Hunt Pasana"; set .@exp,15000; break;
-		case 10110: set .@name$,"Hunt Dark Frame"; set .@exp,20000; break;
-		case 10111: set .@name$,"Hunt Evil Druid"; set .@exp,20000; break;
-		case 10112: set .@name$,"Hunt Wraith"; set .@exp,20000; break;
-		case 10113: set .@name$,"Hunt Raydric Archer"; set .@exp,20000; break;
-		case 10114: set .@name$,"Hunt Grand Peco"; set .@exp,30000; break;
-		case 10115: set .@name$,"Hunt Sleeper"; set .@exp,30000; break;
-		case 10116: set .@name$,"Hunt Goat"; set .@exp,30000; break;
-		case 10117: set .@name$,"Hunt Harpy"; set .@exp,30000; break;
-		case 10118: set .@name$,"Hunt Clock"; set .@exp,25000; break;
-		case 10119: set .@name$,"Hunt Punk"; set .@exp,25000; break;
-		case 10120: set .@name$,"Hunt Rideword"; set .@exp,25000; break;
-		case 10121: set .@name$,"Hunt Kikimora"; set .@exp,30000; break;
-		case 10122: set .@name$,"Hunt Miyabi Doll"; set .@exp,30000; break;
-		case 10123: set .@name$,"Hunt Mi Gao"; set .@exp,30000; break;
-		case 5055: set .@name$,"Hunt Headless Mule"; set .@exp,30000; break;
-		case 5056: set .@name$,"Hunt Tamruan"; set .@exp,30000; break;
-		case 5057: set .@name$,"Gather Festival Masks for the Festival"; set .@exp,30000; break;
+		case 10107: set .@name$,"Cazar Requiem"; set .@exp,15000; break;
+		case 10108: set .@name$,"Cazar Marduk"; set .@exp,15000; break;
+		case 10109: set .@name$,"Cazar Pasana"; set .@exp,15000; break;
+		case 10110: set .@name$,"Cazar Dark Frame"; set .@exp,20000; break;
+		case 10111: set .@name$,"Cazar Evil Druid"; set .@exp,20000; break;
+		case 10112: set .@name$,"Cazar Wraith"; set .@exp,20000; break;
+		case 10113: set .@name$,"Cazar Raydric Archer"; set .@exp,20000; break;
+		case 10114: set .@name$,"Cazar Grand Peco"; set .@exp,30000; break;
+		case 10115: set .@name$,"Cazar Sleeper"; set .@exp,30000; break;
+		case 10116: set .@name$,"Cazar Goat"; set .@exp,30000; break;
+		case 10117: set .@name$,"Cazar Harpy"; set .@exp,30000; break;
+		case 10118: set .@name$,"Cazar Clock"; set .@exp,25000; break;
+		case 10119: set .@name$,"Cazar Punk"; set .@exp,25000; break;
+		case 10120: set .@name$,"Cazar Rideword"; set .@exp,25000; break;
+		case 10121: set .@name$,"Cazar Kikimora"; set .@exp,30000; break;
+		case 10122: set .@name$,"Cazar Miyabi Doll"; set .@exp,30000; break;
+		case 10123: set .@name$,"Cazar Mi Gao"; set .@exp,30000; break;
+		case 5055: set .@name$,"Cazar Headless Mule"; set .@exp,30000; break;
+		case 5056: set .@name$,"Cazar Tamruan"; set .@exp,30000; break;
+		case 5057: set .@name$,"Recoger máscaras del festival"; set .@exp,30000; break;
 	}
 	if (getargcount() == 1) {
-		mes "'"+.@name$+"' completed. Do you want to turn it in and receive your reward?";
+		mes "'"+.@name$+"' completada. ¿Quieres entregarla y recibir tu recompensa?";
 		next;
-		if(select("Turn in quest.:Cancel.") == 1) {
+		if(select("Entregar misión.:Cancelar.") == 1) {
 			if (.@quest == 5057) delitem 7187,30; //Festival_Mask
 			erasequest .@quest;
 			getexp .@exp,0;
-			mes "You've received EXP for finishing the quest.";
+			mes "Recibiste EXP por terminar la misión.";
 			next;
 			return;
 		}
@@ -198,28 +200,28 @@ L_Quest:
 			mes getarg(1);
 			mes getarg(2);
 			next;
-			mes "Return here when you've finished the quest.";
+			mes "Vuelve aquí cuando termines la misión.";
 		} else if (.@hunting == 2) {
-			mes "You have completed the quest.";
+			mes "Completaste la misión.";
 			next;
-			if(select("Turn in quest.:Cancel.") == 1) {
+			if(select("Entregar misión.:Cancelar.") == 1) {
 				if (.@quest == 5057) delitem 7187,30; //Festival_Mask
 				erasequest .@quest;
 				getexp .@exp,0;
-				mes "You've received EXP for finishing the quest.";
+				mes "Recibiste EXP por terminar la misión.";
 			}
 		}/* else if (.@hunting == 3) {
 //			recall_completequest .@quest
 			erasequest .@quest;
-			mes "You have re-accepted the quest '"+.@name$+"'.";
+			mes "Volviste a aceptar la misión '"+.@name$+"'.";
 		}*/ else {
 			mes getarg(1);
 			mes getarg(2);
 			next;
-			mes "Do you want to accept the quest?";
+			mes "¿Quieres aceptar la misión?";
 			next;
-			if(select("Yes.:No.") == 1) {
-				mes "You've received the quest '"+.@name$+"'. View your quest info for more details.";
+			if(select("Sí.:No.") == 1) {
+				mes "Recibiste la misión '"+.@name$+"'. Consulta la información de misiones para más detalles.";
 				setquest .@quest;
 			}
 		}
