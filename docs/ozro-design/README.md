@@ -9,6 +9,8 @@ Documentación viva de ideas, sistemas y decisiones para el servidor privado OzR
 | Archivo | Qué |
 |---------|-----|
 | [hunting-missions-ozro.md](./hunting-missions-ozro.md) | Hunting Missions rewrite: ciudad/día, plata, gacha hats |
+| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Refine + monedas: Sigrid/Logi/Kael/Volundr + faucet Einar |
+| [traduccion-npc.md](./traduccion-npc.md) | Reglas de diálogos ES (tuteo, Latin-1) |
 
 ## Cómo usar estos documentos
 
