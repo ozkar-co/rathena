@@ -986,8 +986,13 @@ ein_fild03,135,46,5	script	Examinador de Mapas Tailing#tailing	1_M_YOUNGKNIGHT,{
 		mes .@npc_name$;
 		mes "Te agradecería que volvieras mañana y ayudaras a subyugar monstruos!!";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "Regresar a la sede en Juno.", "No entregar." ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
 			end;
+		case 3:
+			end;
+		}
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
@@ -1104,8 +1109,13 @@ lhz_fild03,167,344,3	script	Examinador de Mapas Modaka#madaka	4_F_JOB_KNIGHT,{
 		mes .@npc_name$;
 		mes "Te agradecería que volvieras mañana y ayudaras a subyugar monstruos!!";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "Regresar a la sede en Juno.", "No entregar." ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
 			end;
+		case 3:
+			end;
+		}
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
@@ -1429,8 +1439,13 @@ ra_fild12,50,219,1	script	Examinador de Mapas Chakari#chakari	4_F_JOB_ASSASSIN,{
 		mes .@npc_name$;
 		mes "Si quieres seguir con la subyugación, vuelve mañana!!";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "Regresar a la sede en Juno.", "No entregar." ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
 			end;
+		case 3:
+			end;
+		}
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
@@ -1545,8 +1560,13 @@ ice_dun01,161,13,3	script	Examinador de Mapas Dove#dove123	8_F_GIRL,{
 		mes .@npc_name$;
 		mes "Te agradecería que volvieras mañana y ayudaras a subyugar monstruos!!";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "Regresar a la sede en Juno.", "No entregar." ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
 			end;
+		case 3:
+			end;
+		}
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
@@ -1663,8 +1683,13 @@ ra_fild08,163,47,5	script	Examinador de Mapas Lucia#rsia	4_F_04,{
 		mes .@npc_name$;
 		mes "Vuelve mañana.";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "Regresar a la sede en Juno.", "No entregar." ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
 			end;
+		case 3:
+			end;
+		}
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
@@ -1777,19 +1802,22 @@ ra_fild04,274,69,5	script	Examinador de Mapas Sukumari#85	4_M_MOC_SOLDIER,{
 		break;
 	case 0:
 	case 1:
-		if (countitem(1000374) < 3) {
-			mes .@npc_name$;
-			mes "En principio, las misiones de subyugación se limitan a una vez al día.";
-			mes "Hoy descansa un rato; la próxima...";
-			close;
-		}
 		mes .@npc_name$;
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Regresar a la sede en Juno.", "Hasta mañana" ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
+			end;
+		case 3:
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
+			close;
+		}
+		if (countitem(1000374) < 3) {
+			mes .@npc_name$;
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -1902,8 +1930,13 @@ ve_fild07,158,354,3	script	Examinador de Mapas Shevko#chevco	2_M_DYEINGER,{
 		mes .@npc_name$;
 		mes "Lo retomaré mañana, así que nos vemos entonces.";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "Regresar a la sede en Juno.", "No entregar." ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
 			end;
+		case 3:
+			end;
+		}
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
@@ -2016,19 +2049,22 @@ ra_fild03,368,183,5	script	Examinador de Mapas Lauren#85	4_M_MOC_SOLDIER,{
 		break;
 	case 0:
 	case 1:
-		if (countitem(1000374) < 3) {
-			mes .@npc_name$;
-			mes "En principio, las misiones de subyugación se limitan a una vez al día.";
-			mes "Hoy descansa un rato; la próxima...";
-			close;
-		}
 		mes .@npc_name$;
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Regresar a la sede en Juno.", "Hasta mañana" ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
+			end;
+		case 3:
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
+			close;
+		}
+		if (countitem(1000374) < 3) {
+			mes .@npc_name$;
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -2132,19 +2168,22 @@ ra_fild05,48,356,5	script	Examinador de Mapas Valenzela#85	4_M_MOC_SOLDIER,{
 		break;
 	case 0:
 	case 1:
-		if (countitem(1000374) < 3) {
-			mes .@npc_name$;
-			mes "En principio, las misiones de subyugación se limitan a una vez al día.";
-			mes "Hoy descansa un rato; la próxima...";
-			close;
-		}
 		mes .@npc_name$;
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Regresar a la sede en Juno.", "Hasta mañana" ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
+			end;
+		case 3:
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
+			close;
+		}
+		if (countitem(1000374) < 3) {
+			mes .@npc_name$;
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -2248,19 +2287,22 @@ ra_fild01,224,319,5	script	Examinador de Mapas Ciara#85	4_M_MOC_SOLDIER,{
 		break;
 	case 0:
 	case 1:
-		if (countitem(1000374) < 3) {
-			mes .@npc_name$;
-			mes "Aventurero, aquí es peligroso.";
-			mes "No sé si mi vida no vale nada...";
-			close;
-		}
 		mes .@npc_name$;
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Regresar a la sede en Juno.", "Hasta mañana" ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
+			end;
+		case 3:
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
+			close;
+		}
+		if (countitem(1000374) < 3) {
+			mes .@npc_name$;
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -2372,8 +2414,13 @@ ve_fild01,354,280,3	script	Examinador de Mapas Yirun Seo#suiroon	4_F_SISTER,{
 		mes .@npc_name$;
 		mes "Te agradecería que volvieras mañana y ayudaras a subyugar monstruos!!";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "No entregar." ) == 2)
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno).", "Regresar a la sede en Juno.", "No entregar." ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
 			end;
+		case 3:
+			end;
+		}
 		if (countitem(1000374) < 3) {
 			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
@@ -2487,19 +2534,22 @@ ve_fild04,52,242,5	script	Examinador de Mapas Rana#85	4_M_MOC_SOLDIER,{
 		break;
 	case 0:
 	case 1:
-		if (countitem(1000374) < 3) {
-			mes .@npc_name$;
-			mes "En principio, las misiones de subyugación se limitan a una vez al día.";
-			mes "Hoy descansa un rato; la próxima...";
-			close;
-		}
 		mes .@npc_name$;
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Regresar a la sede en Juno.", "Hasta mañana" ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
+			end;
+		case 3:
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
+			close;
+		}
+		if (countitem(1000374) < 3) {
+			mes .@npc_name$;
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -2651,19 +2701,22 @@ ra_fild06,292,39,5	script	Examinador de Mapas Kantu#85	4_M_MOC_SOLDIER,{
 		break;
 	case 0:
 	case 1:
-		if (countitem(1000374) < 3) {
-			mes .@npc_name$;
-			mes "En principio, las misiones de subyugación se limitan a una vez al día.";
-			mes "Hoy descansa un rato; la próxima...";
-			close;
-		}
 		mes .@npc_name$;
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Regresar a la sede en Juno.", "Hasta mañana" ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
+			end;
+		case 3:
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
+			close;
+		}
+		if (countitem(1000374) < 3) {
+			mes .@npc_name$;
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -2788,19 +2841,22 @@ ve_fild03,348,230,5	script	Examinador de Mapas Dew#85	4_M_MOC_SOLDIER,{
 		break;
 	case 0:
 	case 1:
-		if (countitem(1000374) < 3) {
-			mes .@npc_name$;
-			mes "En principio, las misiones de subyugación se limitan a una vez al día.";
-			mes "Hoy descansa un rato; la próxima...";
-			close;
-		}
 		mes .@npc_name$;
 		mes "En principio, las misiones de subyugación se limitan a una vez al día.";
 		mes "Hoy descansa un rato; la próxima...";
 		next;
-		if (select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Hasta mañana" ) == 2) {
+		switch( select( "Ofrecer 3 " + .@item_name$ + " (soborno)", "Regresar a la sede en Juno.", "Hasta mañana" ) ) {
+		case 2:
+			callfunc "F_JunoReturn";
+			end;
+		case 3:
 			mes .@npc_name$;
 			mes "¡Sí! Hasta mañana.";
+			close;
+		}
+		if (countitem(1000374) < 3) {
+			mes .@npc_name$;
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
