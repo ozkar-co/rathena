@@ -116,9 +116,9 @@ function	script	F_OzRo_Liora	{
 		next;
 		mes .@n$;
 		mes "He visto demasiados héroes de feria. Gente que jura poder y se quiebra al primer aullido.";
-		mes "Yo no firmo con desconocidos. Y menos con quien todavía huele a gremio.";
+		mes "Yo no firmo con desconocidos. Y menos con un novato que todavía huele a Poring.";
 		next;
-		switch (select("No soy del gremio:Solo quiero trabajo:Mejor me voy")) {
+		switch (select("No soy un novato:Solo quiero trabajo:Mejor me voy")) {
 		case 3:
 			mes .@n$;
 			mes "Sabia decisión. El camino es largo y yo no soy hospitalaria.";
@@ -153,7 +153,7 @@ function	script	F_OzRo_Liora	{
 		mes "Miren nada más. Volviste. Eso no te hace útil... solo terco.";
 		next;
 		mes .@n$;
-		mes "A mí me quemaron una vez: gremio, sellos, sonrisas oficiales.";
+		mes "Yo ya pasé por la burocracia una vez:";
 		mes "Desde entonces no contrato a nadie que no haya pasado por ojos peores que los míos.";
 		next;
 		mes .@n$;
@@ -222,7 +222,7 @@ function	script	F_OzRo_Othman	{
 		mes "Trofeos de campaña. Sombreros, rarezas de ruta. Nada santo.";
 		mes "Se pagan con ^0000FFMonedas de Plata^000000. Tú eliges cuánto arriesgar.";
 		next;
-		.@t = select("1 plata:2 platas:3 platas:5 platas:8 platas:10 platas:Solo miro");
+		.@t = select("1 de plata:2 de plata:3 de plata:5 de plata:8 de plata:10 de plata:Solo miro");
 		if (.@t == 7) {
 			mes .@n$;
 			mes "Cuando pique la curiosidad, aquí estaré... si es el día de esta ciudad.";
@@ -332,7 +332,7 @@ function	script	F_OzRo_Othman	{
 		}
 		if (countitem(#ozro_hunt_item) < #ozro_hunt_iqty) {
 			mes .@n$;
-			mes "Te faltan piezas. No me intentes con cuentos.";
+			mes "Te faltan piezas. No me intentes vender cuentos.";
 			close;
 		}
 		delitem #ozro_hunt_item, #ozro_hunt_iqty;
@@ -363,14 +363,14 @@ function	script	F_OzRo_HuntNew	{
 	else { .@bmin = 2; .@bmax = 3; }
 
 	mes .@n$;
-	mes "Elige qué tan fea quieres la plaga:";
+	mes "Elige qué tan sucio quieres el trabajo:";
 	next;
 	.@menu$ = "";
 	.@bi = 0;
 	for (.@b = .@bmin; .@b <= .@bmax; .@b++) {
-		if (.@b == 1) .@lab$ = "Molestia";
-		else if (.@b == 2) .@lab$ = "Plaga seria";
-		else .@lab$ = "Alimaña dura";
+		if (.@b == 1) .@lab$ = "Una simple molestia";
+		else if (.@b == 2) .@lab$ = "Pongámonos serios";
+		else .@lab$ = "Quiero un verdadero desafío";
 		.@menu$ += ((.@menu$!="")?":":"") + .@lab$;
 		.@bands[.@bi++] = .@b;
 	}
@@ -389,7 +389,7 @@ function	script	F_OzRo_HuntNew	{
 	}
 	if (.@pool < 1) {
 		mes .@n$;
-		mes "Hoy no tengo esa lista. Elige otra.";
+		mes "Por ahora no tengo trabajos de esos. Elige otra opción.";
 		close;
 	}
 	.@p = .@idx[rand(.@pool)];
@@ -402,7 +402,7 @@ function	script	F_OzRo_HuntNew	{
 	mes "Contrato:";
 	mes " > ^0000FF"+getmonsterinfo(#ozro_hunt_mob,MOB_NAME)+"^000000 x "+#ozro_hunt_need;
 	mes " > Zona: ^0000FF"+#ozro_hunt_map$+"^000000";
-	mes " > Pago: ^0000FF"+#ozro_hunt_zeny+"^000000 zeny + moneda de plata";
+	mes " > Pago: unas monedas";
 	next;
 	mes .@n$;
 	mes "No vuelvas sin el cupo. Buena caza.";
@@ -422,12 +422,12 @@ function	script	F_OzRo_HuntStatus	{
 	next;
 	if (!checkweight(35003,1)) {
 		mes .@n$;
-		mes "El cupo está, pero no te cabe la plata. Aligera y cobra.";
+		mes "¡Pero si ya traes las bolsas llenas! Aligera tu carga y vuelves a cobrar.";
 		close;
 	}
 	mes .@n$;
 	mes "Hecho. Tu parte:";
-	mes " ^0000FF"+#ozro_hunt_zeny+"^000000 zeny... y una moneda que a Othman le brilla en los ojos.";
+	mes " ^0000FF"+#ozro_hunt_zeny+"^000000 zeny... y unas monedas.";
 	Zeny += #ozro_hunt_zeny;
 	getitem 35003,1;
 	#ozro_hunt_mob = 0; #ozro_hunt_need = 0; #ozro_hunt_have = 0; #ozro_hunt_zeny = 0; #ozro_hunt_map$ = "";
