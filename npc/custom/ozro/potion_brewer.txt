@@ -4,6 +4,7 @@
 //===== Description: =========================================
 //= Recibe materiales de Pharmacy + fee bajo.
 //= Resuelve el lote en silencio; un FX final OK/FAIL (>50% éxitos).
+//= Cutins: ozro_maretta / _ok / _fail (ozro_cutins.grf).
 //= Encoding: Latin-1 (ISO-8859-1)
 //= Frasco: Empty Potion Bottle (1093), como AM_PHARMACY.
 //============================================================
@@ -15,6 +16,7 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		close;
 	}
 
+	cutin "ozro_maretta",2;
 	mes .npc$;
 	mes "Ah... hola. Soy Maretta.";
 	mes "Aprendiz del Gremio de Alquimistas de Al De Baran.";
@@ -35,11 +37,17 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		.@menu$ += .name$[.@i] + " (" + .fee[.@i] + "z c/u):";
 	.@menu$ += "¿Cómo funciona?:En otro momento.";
 
-	.@sel = select(.@menu$);
+	.@sel = prompt(.@menu$);
+	if (.@sel == 255) {
+		cutin "",255;
+		end;
+	}
 	if (.@sel == .recipe_count + 2) {
 		mes .npc$;
 		mes "Cuando quieras, aquí estaré. Trae hierbas y frascos.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	if (.@sel == .recipe_count + 1) {
 		mes .npc$;
@@ -61,7 +69,9 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		for (.@i = 0; .@i < .recipe_count; .@i++) {
 			mes "^777777" + .name$[.@i] + ":^000000 " + .req_desc$[.@i] + " + " + .fee[.@i] + "z";
 		}
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	.@r = .@sel - 1;
@@ -78,7 +88,9 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 	if (.@qty < 1 || .@qty > .max_batch) {
 		mes .npc$;
 		mes "Ese número no me sirve.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	.@cost = .fee[.@r] * .@qty;
@@ -104,17 +116,26 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 	mes "- Fee: " + F_InsertComma(.@cost) + "z";
 	next;
 
-	if (select("Adelante.:Mejor no.") == 2) {
+	.@go = prompt("Adelante.:Mejor no.");
+	if (.@go == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@go == 2) {
 		mes .npc$;
 		mes "Sin problema. Vuelve cuando quieras practicar.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (Zeny < .@cost) {
 		mes .npc$;
 		mes "Te falta zeny para el fee.";
 		mes "Necesito " + F_InsertComma(.@cost) + "z y tienes " + F_InsertComma(Zeny) + "z.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	.@missing = 0;
@@ -142,13 +163,17 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		mes .npc$;
 		mes "Empty Potion Bottle es el frasco de Pharmacy.";
 		mes "Medicine Bowl se compra en el gremio de alquimistas.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (checkweight(.result_id[.@r], .@qty) == 0) {
 		mes .npc$;
 		mes "Aunque salgan todas, no te caben. Libera peso.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	Zeny -= .@cost;
@@ -169,10 +194,13 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 	}
 	.@fail = .@qty - .@ok;
 
-	if (.@ok * 2 > .@qty)
+	if (.@ok * 2 > .@qty) {
 		specialeffect EF_PHARMACY_OK;
-	else
+		cutin "ozro_maretta_ok",2;
+	} else {
 		specialeffect EF_PHARMACY_FAIL;
+		cutin "ozro_maretta_fail",2;
+	}
 
 	if (.@ok > 0)
 		getitem .result_id[.@r], .@ok;
@@ -184,7 +212,9 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		mes "Aquí tienes tus " + getitemname(.result_id[.@r]) + ".";
 	else
 		mes "Esta ronda no salió nada. La mezcla es caprichosa.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 
 OnInit:
 	.npc$ = "[Maretta]";
