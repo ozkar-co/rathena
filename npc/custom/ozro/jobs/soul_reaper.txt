@@ -1,0 +1,474 @@
+//===== OzRo Script ==========================================
+//= Soul Reaper - cambio de job custom
+//= SREP_Q: 0 sin empezar, 1..8 pasos, 9 nombrado
+//= Quince Fox_Tail (1022). Instancia "Puerta del Alma" en 1@soul.
+//============================================================
+
+function	script	F_SR_Done	{
+	if (Class == Job_Soul_Reaper) return 1;
+	if (Class == Job_Baby_Soul_Reaper) return 1;
+	return 0;
+}
+
+function	script	F_SR_Candidate	{
+	if (Class == Job_Soul_Linker) return 1;
+	if (Class == Job_Baby_Soul_Linker) return 1;
+	return 0;
+}
+
+function	script	F_SR_Status	{
+	if (callfunc("F_SR_Done")) return 1;
+	if (SREP_Q > 0) return 0;
+	if (callfunc("F_SR_Candidate")) return 0;
+	return -1;
+}
+
+// 0 cambio hecho, 1 faltan puntos, 2 falta nivel, 3 el cambio no entró
+function	script	F_SR_Change	{
+	if (SkillPoint) return 1;
+	if (BaseLevel < 99 || JobLevel < 50) return 2;
+	callfunc "Job_Change", Job_Soul_Reaper;
+	if (Class != Job_Soul_Reaper && Class != Job_Baby_Soul_Reaper) return 3;
+	SREP_Q = 9;
+	return 0;
+}
+
+pay_fild08,51,82,5	script	Banyak#fild	4_M_PAY_SOLDIER,2,2,{
+	mes "[Banyak]";
+	.@s = callfunc("F_SR_Status");
+	if (.@s == 1) {
+		mes "El muerto ya no cuenta.";
+		mes "Contigo le alcanzó.";
+		close;
+	}
+	if (.@s == -1) {
+		mes "Si no tratas con espíritus, el muerto no te va a oír.";
+		close;
+	}
+	if (SREP_Q > 0) {
+		mes "Ve a Payon.";
+		mes "Estaré en el pueblo, no en este campo.";
+		close;
+	}
+	if (BaseLevel < 99 || JobLevel < 50) {
+		mes "Oyes algo, pero todavía no puedes quedarte cuando yo conteste al aire.";
+		mes "Vuelve con base 99 y job 50.";
+		close;
+	}
+	mes "Oye.";
+	mes "¿Vienes de Payon o del otro lado?";
+	mes "Perdona. A veces no distingo.";
+	next;
+	mes "[Banyak]";
+	mes "Hace años le pedí a un muerto que me prestara la voz para un ritual.";
+	mes "Se la devolví.";
+	mes "Él dice que no.";
+	mes "Desde entonces me sigue por este campo, contando lo que le debo.";
+	next;
+	mes "[Banyak]";
+	mes "Si sabes tratar con espíritus, quédate.";
+	mes "Necesito a alguien que no se vaya cuando yo empiece a contestar al aire.";
+	next;
+	if (prompt("Cuéntame su historia.", "Me voy.") != 1) {
+		mes "[Banyak]";
+		mes "Él sigue contando, conmigo o sin mí.";
+		close;
+	}
+	SREP_Q = 1;
+	mes "[Banyak]";
+	mes "Entonces ven al pueblo.";
+	mes "Estaré junto a la plaza, no aquí.";
+	close;
+}
+
+payon,191,90,4	script	Banyak#plaza	4_M_PAY_SOLDIER,2,2,{
+	mes "[Banyak]";
+	if (callfunc("F_SR_Done")) {
+		mes "El muerto ya no cuenta.";
+		close;
+	}
+	if (SREP_Q < 1) {
+		mes "Todavía no.";
+		mes "Búscame en el campo, al este.";
+		close;
+	}
+	if (SREP_Q == 1) {
+		mes "Llegaste.";
+		mes "Quédate. Si me voy ahora, el muerto se queda con la mitad de la frase.";
+		next;
+		if (prompt("Me quedo.", "Ahora no.") != 1) {
+			mes "[Banyak]";
+			mes "La plaza no se mueve.";
+			close;
+		}
+		mes "[Banyak]";
+		mes "Se la devolví y él no la quiere.";
+		mes "Quiere otra cosa, y yo no la digo entera.";
+		next;
+		mes "[Banyak]";
+		mes "La niña está a mi lado.";
+		mes "Ella termina lo que yo dejó a medias.";
+		SREP_Q = 2;
+		close;
+	}
+	if (SREP_Q == 2) {
+		mes "Habla con la niña.";
+		close;
+	}
+	if (SREP_Q == 4) {
+		mes "La niña tiene razón.";
+		mes "El muerto quiere la puerta, no la voz.";
+		mes "Sube al norte del pueblo.";
+		SREP_Q = 5;
+		close;
+	}
+	if (SREP_Q >= 8) {
+		mes "Estoy al norte del pueblo.";
+		close;
+	}
+	mes "Al norte del pueblo.";
+	mes "O en la cueva, si Yaong todavía no te dejó entrar.";
+	close;
+}
+
+payon,188,92,3	script	Nina	4_F_KID2,2,2,{
+	mes "[Nina]";
+	if (callfunc("F_SR_Done")) {
+		mes "Banyak ya puede dormir.";
+		close;
+	}
+	if (SREP_Q < 2) {
+		mes "Él todavía no te contó la mitad que le falta.";
+		close;
+	}
+	if (SREP_Q == 2) {
+		mes "Banyak no miente.";
+		mes "Cuenta la historia a medias.";
+		next;
+		mes "[Nina]";
+		mes "El muerto no quiere la voz de vuelta.";
+		mes "Quiere que termine lo que empezó:";
+		mes "abrir la puerta y dejar pasar a los que se quedaron atrás.";
+		next;
+		mes "[Nina]";
+		mes "Tiene miedo de hacerlo solo.";
+		mes "Por eso te busca.";
+		next;
+		mes "[Nina]";
+		mes "El gato está al este, en el campo.";
+		mes "Él sabe el camino que Banyak no dice.";
+		SREP_Q = 3;
+		close;
+	}
+	mes "Yaong te espera al este, si aún no le diste las colas.";
+	close;
+}
+
+pay_fild08,57,126,4	script	Yaong#fild	4_CAT,2,2,{
+	mes "[Yaong]";
+	if (callfunc("F_SR_Done")) {
+		mes "La puerta ya se cerró una vez.";
+		mes "No la abras por deporte.";
+		close;
+	}
+	if (SREP_Q < 3) {
+		mes "Todavía no.";
+		mes "La niña no te mandó.";
+		close;
+	}
+	if (SREP_Q == 3) {
+		mes "Mira el saco.";
+		mes "No es mío.";
+		close;
+	}
+	mes "Vuelve con Banyak y con la niña.";
+	mes "El saco ya dijo lo que tenía que decir.";
+	close;
+}
+
+pay_fild08,57,123,4	script	Saco#yaong	4_TREASURE_BOX,2,2,{
+	mes "[Saco]";
+	if (SREP_Q < 3) {
+		mes "Está cerrado.";
+		close;
+	}
+	if (SREP_Q > 3) {
+		mes "Ya lo abriste.";
+		close;
+	}
+	mes "Dentro hay un nombre que Banyak no dijo en voz alta.";
+	mes "Llévaselo.";
+	mes "Y a la niña también.";
+	SREP_Q = 4;
+	close;
+}
+
+payon,242,292,3	script	Banyak#norte	4_M_PAY_SOLDIER,2,2,{
+	mes "[Banyak]";
+	if (callfunc("F_SR_Done") || SREP_Q >= 9) {
+		mes "Saliste entero.";
+		mes "Eso ya es más de lo que yo hice la primera vez.";
+		close;
+	}
+	if (SREP_Q < 5) {
+		mes "Aún no.";
+		mes "La plaza, o el campo. No aquí.";
+		close;
+	}
+	if (SREP_Q == 5) {
+		mes "Otra vez tú.";
+		mes "Puedes ignorarme.";
+		mes "El muerto no.";
+		next;
+		mes "[Banyak]";
+		mes "Yaong está en la quinta planta de la cueva.";
+		mes "Él pide lo que yo no me atrevo a pedir.";
+		SREP_Q = 6;
+		close;
+	}
+	if (SREP_Q == 6) {
+		mes "Yaong te espera en la quinta planta.";
+		mes "Sin lo que él pide, yo no abro.";
+		close;
+	}
+	if (SREP_Q == 8) {
+		mes "Saliste entero.";
+		mes "Eso ya es más de lo que yo hice la primera vez.";
+		next;
+		mes "[Banyak]";
+		mes "Hasta hoy prestabas espíritus a otros.";
+		mes "Desde ahora puedes llamarlos y decirles adónde van.";
+		next;
+		mes "[Banyak]";
+		mes "El muerto de mi oído acaba de dejar de contar.";
+		mes "Creo que contigo le alcanza.";
+		next;
+		if (prompt("Quedarme.", "Aún no.") != 1) {
+			mes "[Banyak]";
+			mes "El muerto puede esperar un poco más.";
+			close;
+		}
+		.@r = callfunc("F_SR_Change");
+		mes "[Banyak]";
+		if (.@r == 1) {
+			mes "Aún te quedan puntos de habilidad.";
+			mes "Úsalos y vuelve.";
+			close;
+		}
+		if (.@r == 2) {
+			mes "El cuerpo todavía no aguanta.";
+			mes "Base 99, job 50.";
+			close;
+		}
+		if (.@r == 3) {
+			mes "El muerto no te tomó.";
+			close;
+		}
+		specialeffect EF_BLESSING;
+		mes "Listo.";
+		mes "Yo cierro esto.";
+		close;
+	}
+
+	.@instance_id = instance_id(IM_PARTY);
+	mes "Yaong dijo que sí.";
+	mes "Entonces lo hago.";
+	next;
+	mes "[Banyak]";
+	mes "Voy a abrir un sitio donde los que me siguen pueden entrar todos juntos.";
+	mes "Van a venir de a oleadas.";
+	mes "No a hablar.";
+	next;
+	mes "[Banyak]";
+	mes "Tú te quedas dentro hasta que se callen.";
+	mes "Yo te saco cuando Soha diga que ya basta.";
+	next;
+	if (!getcharid(1)) {
+		mes "[Banyak]";
+		mes "La puerta no se abre para un nombre suelto.";
+		mes "Arma un grupo, aunque seas el único dentro.";
+		close;
+	}
+	if (!is_party_leader()) {
+		mes "[Banyak]";
+		mes "La puerta la abre quien lleva el grupo.";
+		close;
+	}
+	if (.@instance_id > 0 && instance_live_info(ILI_NAME, .@instance_id) != "Puerta del Alma") {
+		mes "[Banyak]";
+		mes "El grupo ya está dentro de otro sitio.";
+		mes "Salgan de ahí y vuelvan.";
+		close;
+	}
+	if (.@instance_id > 0) {
+		mes "[Banyak]";
+		mes "La puerta sigue abierta.";
+		next;
+		if (prompt("Entrar.", "Ahora no.") != 1)
+			close;
+		.@result = instance_enter("Puerta del Alma", -1, -1, getcharid(0), .@instance_id);
+		if (.@result != IE_OK) {
+			mes "[Banyak]";
+			mes "La puerta no te aceptó.";
+			close;
+		}
+		end;
+	}
+	if (prompt("Entramos.", "Ahora no.") != 1) {
+		mes "[Banyak]";
+		mes "Cuando puedas quedarte de pie, vuelve.";
+		close;
+	}
+	.@instance_id = instance_create("Puerta del Alma", IM_PARTY);
+	if (.@instance_id < 0) {
+		mes "[Banyak]";
+		mes "La puerta no se abrió.";
+		close;
+	}
+	.@result = instance_enter("Puerta del Alma", -1, -1, getcharid(0), .@instance_id);
+	if (.@result != IE_OK) {
+		mes "[Banyak]";
+		mes "La abrí, pero no pudiste entrar.";
+		close;
+	}
+	end;
+}
+
+pay_dun04,120,116,4	script	Yaong#cueva	4_CAT,2,2,{
+	mes "[Yaong]";
+	if (callfunc("F_SR_Done")) {
+		mes "Ya cumpliste.";
+		mes "No me traigas más colas.";
+		close;
+	}
+	if (SREP_Q < 6) {
+		mes "Banyak todavía no te mandó hasta aquí.";
+		close;
+	}
+	if (SREP_Q > 6) {
+		mes "Las colas ya están en la entrada.";
+		mes "Vuelve con el hablador, al norte de Payon.";
+		close;
+	}
+	if (countitem(1022) < 15) {
+		mes "La puerta no se abre con las manos de Banyak.";
+		mes "Se abre si los zorros de la cueva dicen que sí.";
+		next;
+		mes "[Yaong]";
+		mes "Ellos guardan a los muertos de Payon.";
+		mes "Si llegas con las manos vacías, te toman por ladrón.";
+		next;
+		mes "[Yaong]";
+		mes "De cada zorro que te salga al paso, quédate con una cola.";
+		mes "Quince.";
+		mes "Tráemelas.";
+		mes "Yo se las muestro.";
+		mes "Si las aceptan, Banyak puede abrir.";
+		next;
+		mes "[Yaong]";
+		mes "Traes " + countitem(1022) + ".";
+		close;
+	}
+	if (prompt("Dárselas.", "Aún no.") != 1) {
+		mes "[Yaong]";
+		mes "Entonces siguen en tu bolsa, y la puerta sigue cerrada.";
+		close;
+	}
+	delitem 1022, 15;
+	SREP_Q = 7;
+	mes "[Yaong]";
+	mes "Quince.";
+	mes "Esta noche las dejo en la entrada de la cueva.";
+	mes "Si al amanecer no están, los zorros aceptaron.";
+	next;
+	mes "[Yaong]";
+	mes "Ve con Banyak.";
+	mes "Dile que ya puede llamar.";
+	mes "No entres si él se queda afuera.";
+	mes "Alguien tiene que cerrar.";
+	close2;
+	warp "payon", 240, 288;
+	end;
+}
+
+1@soul,86,82,3	script	Soha	4_M_SAGE_A,2,2,{
+	if (!instance_id()) {
+		mes "[Soha]";
+		mes "Aquí no hay puerta.";
+		close;
+	}
+	mes "[Soha]";
+	if (!'done) {
+		mes "Todavía no.";
+		mes "Quédate hasta que se callen.";
+		close;
+	}
+	if (SREP_Q != 7) {
+		mes "Banyak no abrió esta puerta para ti.";
+		close;
+	}
+	mes "Se callaron.";
+	mes "No porque se hayan ido.";
+	mes "Porque alguien les puso orden.";
+	next;
+	mes "[Soha]";
+	mes "Banyak te espera afuera.";
+	mes "El nombre nuevo te lo da él.";
+	mes "Yo me quedo a ver que la puerta no siga abierta.";
+	SREP_Q = 8;
+	close2;
+	instance_warpall "payon", 240, 288;
+	instance_destroy();
+	end;
+}
+
+1@soul,73,73,0	script	PuertaAlma#ctrl	-1,{
+OnInstanceInit:
+	'map$ = instance_mapname("1@soul");
+	'wave = 0;
+	'done = 0;
+	donpcevent instance_npcname("PuertaAlma#ctrl") + "::OnNextWave";
+	end;
+
+OnNextWave:
+	'wave++;
+	'left = 0;
+	if ('wave == 1) {
+		monster 'map$, 78, 78, "Ghoul", 1036, 3, instance_npcname("PuertaAlma#ctrl") + "::OnDead";
+		'left = 3;
+		end;
+	}
+	if ('wave == 2) {
+		mapannounce 'map$, "Soha: Otra oleada.", bc_map, 0xD0D0FF;
+		monster 'map$, 82, 78, "Bongun", 1188, 2, instance_npcname("PuertaAlma#ctrl") + "::OnDead";
+		monster 'map$, 78, 84, "Archer Skeleton", 1016, 2, instance_npcname("PuertaAlma#ctrl") + "::OnDead";
+		'left = 4;
+		end;
+	}
+	if ('wave == 3) {
+		mapannounce 'map$, "Soha: Otra oleada.", bc_map, 0xD0D0FF;
+		monster 'map$, 82, 84, "Nine Tail", 1180, 2, instance_npcname("PuertaAlma#ctrl") + "::OnDead";
+		monster 'map$, 80, 80, "Evil Nymph", 1416, 2, instance_npcname("PuertaAlma#ctrl") + "::OnDead";
+		'left = 4;
+		end;
+	}
+	if ('wave == 4) {
+		mapannounce 'map$, "Soha: La última.", bc_map, 0xD0D0FF;
+		monster 'map$, 80, 82, "Wraith", 1192, 2, instance_npcname("PuertaAlma#ctrl") + "::OnDead";
+		monster 'map$, 84, 82, "Wanderer", 1208, 1, instance_npcname("PuertaAlma#ctrl") + "::OnDead";
+		'left = 3;
+		end;
+	}
+	end;
+
+OnDead:
+	'left--;
+	if ('left > 0) end;
+	if ('wave >= 4) {
+		'done = 1;
+		mapannounce 'map$, "Soha: Se callaron.", bc_map, 0xD0D0FF;
+		end;
+	}
+	donpcevent instance_npcname("PuertaAlma#ctrl") + "::OnNextWave";
+	end;
+}

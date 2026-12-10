@@ -72,6 +72,12 @@ Consumibles fabricados por el job con quest y requisito de nivel, para no usar c
 
 ---
 
+## Star Emperor y Soul Reaper `activo`
+
+Quest de job custom, no un port: rAthena no trae el cambio. La ficha, los archivos y la prueba manual están en [17-quests-de-job.md](./17-quests-de-job.md).
+
+Hilo usable por otras quests de Payon: los Nine Tail custodian la cueva a cambio del arroz del pueblo. No son un farm de colas.
+
 ## Quests repetibles y bounties
 
 Ya activas — base para materiales de craft/challenges:
