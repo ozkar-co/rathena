@@ -313,7 +313,7 @@ function	script	F_OzRo_Othman	{
 			cutin "",255;
 			end;
 		}
-		setarray .@cost[1],0,1,2,3,5,8,10;
+		setarray .@cost[1],1,2,3,5,8,10;
 		.@pay = .@cost[.@t];
 		if (countitem(35003) < .@pay) {
 			mes .@n$;
@@ -519,6 +519,7 @@ function	script	F_OzRo_HuntNew	{
 	.@lo = .@bl - 10;
 	.@hi = .@bl + 15;
 	if (.@lo < 25) .@lo = 25;
+	if (.@hi < .@lo + 15) .@hi = .@lo + 15;
 	if (.@hi > 145) .@hi = 145;
 	.@pool = 0;
 	.@guard = 0;
@@ -536,6 +537,7 @@ function	script	F_OzRo_HuntNew	{
 		.@lo -= 5;
 		.@hi += 5;
 		if (.@lo < 25) .@lo = 25;
+		if (.@hi < .@lo + 15) .@hi = .@lo + 15;
 		if (.@hi > 145) .@hi = 145;
 		.@guard++;
 	}
@@ -576,7 +578,11 @@ function	script	F_OzRo_HuntNew	{
 	}
 	.@span = .@b2 - .@a;
 	if (.@span < 1) { .@a = 0; .@span = .@pool; }
-	.@p = .@idx[.@a + rand(.@span)];
+	// rand(n) en rAthena actual exige n>=2 (exclusive); span 1 no puede usar rand
+	if (.@span < 2)
+		.@p = .@idx[.@a];
+	else
+		.@p = .@idx[.@a + rand(.@span)];
 
 	.@mob = getvariableofnpc(.mob_id[.@p],"OzRo_HuntCtrl");
 	.@mlv = getmonsterinfo(.@mob, MOB_LV);
