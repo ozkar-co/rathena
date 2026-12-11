@@ -1,7 +1,7 @@
 # Ítems raros: entrada / salida (tasador + ecosistema)
 
 **Estado:** `repensar`  
-**Relacionado:** [15-vendedor-viajero.md](./15-vendedor-viajero.md), monedas en [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md)
+**Relacionado:** [15-vendedor-viajero.md](./15-vendedor-viajero.md)
 
 > **Garrett** ya cubre chatarra / mesa diaria de compra. Esto **no** es Garrett.  
 > El diseño viejo de “custodia asíncrona + SQL + tasación externa” **no se implementa tal cual**: hay que rediseñarlo.

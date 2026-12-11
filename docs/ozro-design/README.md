@@ -9,9 +9,8 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 
 | Archivo | Qué |
 |---------|-----|
-| [20-npc-cutins.md](./20-npc-cutins.md) | Cutin en **todos** los NPCs custom |
-| [hunting-missions-ozro.md](./hunting-missions-ozro.md) | Hunting Missions rewrite: ciudad/día, plata, gacha hats |
-| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Refine + monedas: Sigrid/Logi/Kael/Volundr + faucet Einar |
+| [20-npc-cutins.md](./20-npc-cutins.md) | Cutin en **todos** los NPCs custom (playbook) |
+| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Pendiente: Enriched / HD / Ascua física |
 | [traduccion-npc.md](./traduccion-npc.md) | Reglas de diálogos ES (tuteo, Latin-1) |
 
 ## Ideas grandes (desarrolladas, no arrancadas)
@@ -28,7 +27,7 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 
 | Archivo | Qué |
 |---------|-----|
-| [ideas-futuras.md](./ideas-futuras.md) | Parking único: fishing, minijuegos web, hunting missions (rescate), etc. |
+| [ideas-futuras.md](./ideas-futuras.md) | Parking: fishing, minijuegos web, challenges, etc. |
 
 ## Reglas
 

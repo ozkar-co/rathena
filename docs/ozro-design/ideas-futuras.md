@@ -15,18 +15,6 @@ Si una idea crece, se mueve a su propio archivo y se borra de aquí.
 
 ---
 
-## Hunting Missions (rescate desde `trash_bin`)
-
-No migrar el script tal cual. Recuperar solo:
-
-1. **Tienda que rota cada día de la semana** (stock/ofertas distintas Lun–Dom).
-2. **Misiones “fuertes”** — dificultad alta, ancladas a datos de **`ozro-data`** (econ/tasación/mobs), recompensa posible: **zeny** y/o **OzRo coins**.
-3. La tienda se paga con **esas coins** (sink).
-
-Referencia: `trash_bin/npc/custom/ozro/hunting_missions.txt` (+ genérico en `trash_bin/npc/custom/quests/`).
-
----
-
 ## Progresión / combate (sin diseño largo aún)
 
 | Idea | Notas |
@@ -47,7 +35,7 @@ Referencia: `trash_bin/npc/custom/ozro/hunting_missions.txt` (+ genérico en `tr
 |------|--------|
 | Resurrect con costo de item | Caro, no prohibitivo |
 | Extra storage (`openstorage2`) con OzRo coins | |
-| Blessed Ores / lore extra de minerals | Opcional; el eje ya es Blessing por monedas + Enriched farm ([refinado](./refinado-y-monedas-ozro.md)) |
+| Blessed Ores / lore extra de minerals | Opcional; el eje vivo es Blessing por monedas + Enriched pendiente ([refinado](./refinado-y-monedas-ozro.md)) |
 | Pergaminos de skill craftables | Reducir doble cuenta |
 | Simplificar UI (quitar barter, etc.) | Evaluar sin tocar client si se puede |
 
@@ -65,6 +53,7 @@ Referencia: `trash_bin/npc/custom/ozro/hunting_missions.txt` (+ genérico en `tr
 | Navi / RODEX “arreglar” | Ya quedó como se quería |
 | Mercado bots / ragnabots | Deprecado |
 | Crimson / Marcus como port | Oficiales bastan; lore solo inspiración |
+| Hunting Missions (rescate trash_bin) | Reescrito in-game (Liora/Othman); no portar el script viejo |
 
 ---
 
