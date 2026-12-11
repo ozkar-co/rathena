@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Eden Group Quests - Mission [11 - 25]
+//= OzRo ES: diálogo Grupo Eden (misiones 11-25)
 //===== By: ==================================================
 //= L0ne_W0lf
 //===== Current Version: =====================================
@@ -15,13 +16,14 @@
 //= 1.3 Bug fixes. [Capuche]
 //= 1.4 Added support to Para_Team_Mark_ in Eden Group. [Ragno]
 //= 1.5 Added use of F_HasEdenGroupMark function. [Ragno]
+//= OzRo ES: Latin-1, tuteo LATAM.
 //============================================================
 
-moc_para01,36,38,3	script	Mission [11 - 25]#Tuto	4_BOARD3,{
+moc_para01,36,38,3	script	Misión [11 - 25]#Tuto	4_BOARD3,{
 	if (!callfunc("F_HasEdenGroupMark")) {
-		mes "- You need to have an -";
-		mes "- ^4d4dff'Eden Group Mark'^000000 -";
-		mes "- to receive these missions. -";
+		mes "- Necesitas tener una -";
+		mes "- ^4d4dff'Marca del Grupo Eden'^000000 -";
+		mes "- para recibir estas misiones. -";
 		close;
 	}
 	for ( .@i = 11124; .@i < 11134; .@i++ )
@@ -29,72 +31,72 @@ moc_para01,36,38,3	script	Mission [11 - 25]#Tuto	4_BOARD3,{
 	for( .@i = 11114; .@i < 11124; .@i++ ) {
 		.@j = checkquest(.@i,HUNTING);
 		if (.@j == 2) {
-			mes " - You must collect your - ";
-			mes " - reward before starting - ";
-			mes " - a new mission. - ";
+			mes " - Debes cobrar tu - ";
+			mes " - recompensa antes de - ";
+			mes " - empezar una misión nueva. - ";
 			mes " ";
-			mes " - Manager : Spike - ";
+			mes " - Encargado: Spike - ";
 			close;
 		}
 		else if (.@j >= 0) {
-			mes " - You can only request - ";
-			mes " - one mission at a time. - ";
+			mes " - Solo puedes pedir - ";
+			mes " - una misión a la vez. - ";
 			mes " ";
-			mes " - Manager : Spike - ";
+			mes " - Encargado: Spike - ";
 			close;
 		}
 	}
 	if (BaseLevel < 11) {
-		mes " - There are no tasks - ";
-		mes " - open for you right now. - ";
+		mes " - Ahora mismo no hay - ";
+		mes " - tareas abiertas para ti. - ";
 		close;
 	}
 	if (BaseLevel > 25) {
-		mes " - These missions are too - ";
-		mes " - easy for your caliber - ";
-		mes " - search for a more level - ";
-		mes " - appropriate mission. - ";
+		mes " - Estas misiones son - ";
+		mes " - demasiado fáciles para ti. - ";
+		mes " - Busca una misión - ";
+		mes " - acorde a tu nivel. - ";
 		close;
 	}
-	mes " - Mission bulletin board -";
-	mes " - for beginners. -";
+	mes " - Tablón de misiones -";
+	mes " - para principiantes. -";
 	mes " ";
-	mes " - Manager : Spike -";
+	mes " - Encargado: Spike -";
 	next;
-	switch(select("Hornet Hunting:Condor Hunting:Grasshopper's Leg:Worm Tail Hunting:Spore Hunting:Pest Control:Muka Hunting:Familiar Hunting:Collect Feathers:Collect Poison Spores:Cancel")) {
-		case 1: callsub L_Quest,11114,"Hornet Hunting"," - Hunt 10 ^4d4dff'Hornets'^000000 - "," - northwest of Prontera. - ";
-		case 2: callsub L_Quest,11115,"Condor Hunting"," - Hunt 20 ^4d4dff'Condors'^000000 - "," - south of Morocc. - ";
-		case 3: callsub L_Quest,11116,"Grasshopper's Leg"," - Hunt 10 ^4d4dff'Rockers'^000000 - "," - southwest of Prontera and - "," - bring 10 ^4d4dffGrasshopper's Legs^000000. - ";
-		case 4: callsub L_Quest,11117,"Worm Tail Hunting"," - Hunt 20 ^4d4dff'Worm Tails'^000000 - "," - southeast of Payon.- ";
-		case 5: callsub L_Quest,11118,"Spore Hunting"," - Hunt 30 ^4d4dff'Spores'^000000 - "," - around Payon. - ";
-		case 6: callsub L_Quest,11119,"Pest Control"," - Hunt 20 ^4d4dffThief Bug Eggs^000000 - "," - in the Prontera Culvert - "," - and bring 10 ^4d4dffChrysalis^000000. - ";
-		case 7: callsub L_Quest,11120,"Muka Hunting"," - Hunt 20 ^4d4dff'Muka'^000000 - "," - south of Prontera. - ";
-		case 8: callsub L_Quest,11121,"Familiar Hunting"," - Hunt 20 ^4d4dffFamiliar^000000 - "," - in the Culvert Sewers - "," - west of Prontera. - ";
-		case 9: callsub L_Quest,11122,"Collect Feathers"," - Hunt 30 ^4d4dff'Peco Pecos'^000000 - "," - south of Prontera. - ";
-		case 10: callsub L_Quest,11123,"Collect Poison Spores"," - Hunt 30 ^4d4dffPoison Spores^000000 - "," - inside the Geffen Tower and - "," - bring 5 ^4d4dffPoison Spores^000000. - ";
+	switch(select("Caza de Hornet:Caza de Condor:Pata de Saltamontes:Caza de Worm Tail:Caza de Spore:Control de plagas:Caza de Muka:Caza de Familiar:Recolectar plumas:Recolectar Poison Spores:Cancelar")) {
+		case 1: callsub L_Quest,11114,"Caza de Hornet"," - Caza 10 ^4d4dff'Hornets'^000000 - "," - al noroeste de Prontera. - ";
+		case 2: callsub L_Quest,11115,"Caza de Condor"," - Caza 20 ^4d4dff'Condors'^000000 - "," - al sur de Morocc. - ";
+		case 3: callsub L_Quest,11116,"Pata de Saltamontes"," - Caza 10 ^4d4dff'Rockers'^000000 - "," - al suroeste de Prontera y - "," - trae 10 ^4d4dffPatas de Saltamontes^000000. - ";
+		case 4: callsub L_Quest,11117,"Caza de Worm Tail"," - Caza 20 ^4d4dff'Worm Tails'^000000 - "," - al sureste de Payon.- ";
+		case 5: callsub L_Quest,11118,"Caza de Spore"," - Caza 30 ^4d4dff'Spores'^000000 - "," - cerca de Payon. - ";
+		case 6: callsub L_Quest,11119,"Control de plagas"," - Caza 20 ^4d4dffThief Bug Eggs^000000 - "," - en el Alcantarillado de Prontera - "," - y trae 10 ^4d4dffChrysalis^000000. - ";
+		case 7: callsub L_Quest,11120,"Caza de Muka"," - Caza 20 ^4d4dff'Muka'^000000 - "," - al sur de Prontera. - ";
+		case 8: callsub L_Quest,11121,"Caza de Familiar"," - Caza 20 ^4d4dffFamiliar^000000 - "," - en las Cloacas - "," - al oeste de Prontera. - ";
+		case 9: callsub L_Quest,11122,"Recolectar plumas"," - Caza 30 ^4d4dff'Peco Pecos'^000000 - "," - al sur de Prontera. - ";
+		case 10: callsub L_Quest,11123,"Recolectar Poison Spores"," - Caza 30 ^4d4dffPoison Spores^000000 - "," - dentro de la Torre de Geffen y - "," - trae 5 ^4d4dffPoison Spores^000000. - ";
 		case 11:
-			mes " - Stop reading the bulletin board. - ";
+			mes " - Dejas de leer el tablón. - ";
 			close;
 	}
 
 L_Quest:
 	.@quest_status = checkquest(getarg(0)+10,PLAYTIME);
 	if (.@quest_status == 0 || .@quest_status == 1) {
-		mes " - Mission ^4d4dff"+ getarg(1) +"^000000 - ";
-		mes " - is already finished for today. - ";
+		mes " - La misión ^4d4dff"+ getarg(1) +"^000000 - ";
+		mes " - ya está terminada por hoy. - ";
 		mes " ";
-		mes " - Manager : Spike - ";
+		mes " - Encargado: Spike - ";
 		close;
 	}
-	mes " - Mission '"+ getarg(1) +"' - ";
+	mes " - Misión '"+ getarg(1) +"' - ";
 	for ( .@i = 2; .@i < getargcount(); .@i++ )
 		mes getarg(.@i);
 	mes " ";
-	mes " - Manager : Spike - ";
+	mes " - Encargado: Spike - ";
 	next;
-	if (select("I will do this mission.:Look for other missions.") == 2) {
-		mes " - Let's search for -";
-		mes " - other missions. - ";
+	if (select("Haré esta misión.:Buscar otras misiones.") == 2) {
+		mes " - Mejor busquemos -";
+		mes " - otras misiones. - ";
 		close;
 	}
 	for ( .@i = 2; .@i < getargcount(); .@i++ )
@@ -108,31 +110,31 @@ moc_para01,32,30,6	script	Spike	4_F_CHILD,{
 		.@j = checkquest(.@i,HUNTING);
 		if (.@j == 2) {
 			switch(.@i) {
-				case 11114: callsub L_Quest,.@i,"Hornet Hunting",900;
-				case 11115: callsub L_Quest,.@i,"Condor Hunting",1800;
-				case 11116: callsub L_Quest,.@i,"Grasshopper's Leg",1400,940,10;
-				case 11117: callsub L_Quest,.@i,"Worm Tail Hunting",2600;
-				case 11118: callsub L_Quest,.@i,"Spore Hunting",3900;
-				case 11119: callsub L_Quest,.@i,"Extirpate Insects",2900,915,10;
-				case 11120: callsub L_Quest,.@i,"Muka Hunting",3200;
-				case 11121: callsub L_Quest,.@i,"Familiar Hunting",3200;
-				case 11122: callsub L_Quest,.@i,"Collect Feathers",5400;
-				case 11123: callsub L_Quest,.@i,"Collect Poison Spores",6000,7033,5;
+				case 11114: callsub L_Quest,.@i,"Caza de Hornet",900;
+				case 11115: callsub L_Quest,.@i,"Caza de Condor",1800;
+				case 11116: callsub L_Quest,.@i,"Pata de Saltamontes",1400,940,10;
+				case 11117: callsub L_Quest,.@i,"Caza de Worm Tail",2600;
+				case 11118: callsub L_Quest,.@i,"Caza de Spore",3900;
+				case 11119: callsub L_Quest,.@i,"Extirpar insectos",2900,915,10;
+				case 11120: callsub L_Quest,.@i,"Caza de Muka",3200;
+				case 11121: callsub L_Quest,.@i,"Caza de Familiar",3200;
+				case 11122: callsub L_Quest,.@i,"Recolectar plumas",5400;
+				case 11123: callsub L_Quest,.@i,"Recolectar Poison Spores",6000,7033,5;
 			}
 		}
 		else if (.@j >= 0) {
 			mes "[Spike]";
-			mes "You haven't finished your mission yet.";
-			mes "Keep up the good work. You are almost done.";
+			mes "Todavía no terminas tu misión.";
+			mes "Sigue así. Ya casi terminas.";
 			close;
 		}
 	}
 	mes "[Spike]";
-	mes "Are you looking for a job?";
-	mes "We always have lots of work to do.";
+	mes "¿Buscas trabajo?";
+	mes "Siempre tenemos mucho que hacer.";
 	next;
 	mes "[Spike]";
-	mes "Why don't you look around and find some interesting tasks?";
+	mes "¿Por qué no miras alrededor y buscas alguna tarea interesante?";
 	close;
 
 L_Quest:
@@ -143,19 +145,19 @@ L_Quest:
 		if (.@item_req) {
 			if (countitem(.@item_req) < .@req_amount) {
 				mes "[Spike]";
-				mes "You don't have enough "+ getitemname(.@item_req) +".";
-				mes "You need to bring "+ .@req_amount +" "+ getitemname(.@item_req) +".";
+				mes "No tienes suficientes "+ getitemname(.@item_req) +".";
+				mes "Necesitas traer "+ .@req_amount +" "+ getitemname(.@item_req) +".";
 				close;
 			}
 		}
 		mes "[Spike]";
-		mes "Hmm... let me see~";
-		mes "You have completed the '"+ getarg(1) +"' mission.";
+		mes "Hmm... déjame ver~";
+		mes "Completaste la misión '"+ getarg(1) +"'.";
 		next;
 		mes "[Spike]";
-		mes "Good work~!!";
-		mes "Our client is so happy with your work. He will appreciate what you have done.";
-		mes "Please help us again. Thanks!";
+		mes "¡Buen trabajo~!!";
+		mes "Nuestro cliente está muy contento con lo que hiciste. Lo va a valorar mucho.";
+		mes "Ayúdanos otra vez. ¡Gracias!";
 		if (.@item_req)
 			delitem .@item_req,.@req_amount;
 		erasequest .@quest_id;
