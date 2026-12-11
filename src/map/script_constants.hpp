@@ -8763,6 +8763,8 @@
 	export_constant_npc(JT_4_HM_LOLBBY);
 	export_constant_npc(JT_4_HM_YOBBY);
 	export_constant_npc(JT_4_HM_MUNCH);
+	export_constant_npc(JT_4_OZRO_LIORA);
+	export_constant_npc(JT_4_OZRO_OTHMAN);
 	export_constant_npc(JT_4_F_VACATION_MIRIAM);
 	export_constant_npc(JT_1_CLB_DT_HICCUP);
 	export_constant_npc(JT_1_CLB_DT_ASTRID);

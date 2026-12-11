@@ -1576,6 +1576,10 @@ enum e_job_types
 	JT_ROZ_MQ_MOCLORD,
 	JT_ROZ_MQ_SKULD,
 
+	// OzRo custom NPC views (client jobname/npcidentity must match)
+	JT_4_OZRO_LIORA = 19990,
+	JT_4_OZRO_OTHMAN = 19991,
+
 	JT_NEW_NPC_3RD_END = 19999,
 	NPC_RANGE3_END, // Official: JT_NEW_NPC_3RD_END=19999
 
