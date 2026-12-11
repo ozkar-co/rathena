@@ -1,3 +1,6 @@
+// Live file emptied and removed — RSW>2.1 cascade (20190605)
+// Former stub content:
+
 //===== rAthena Script =======================================
 //= New dungeons
 //===== Description: =========================================
@@ -9,6 +12,13 @@
 //============================================================
 
 // sp_rudus4
+
+// OzRo: remaining entities archived — sp_rudus4/nif_dun/amicitia quest chain
+
+// Extracted cascade NPCs for RSW>2.1 maps (20190605)
+// Source: npc/re/quests/quests_dungeons_200.txt
+// Reason: sp_rudus4/nif_dun/amicitia quest chain
+
 pub_cat,94,43,5	script	Yulma#rudus4	4_F_ANYA,{
 	if (BaseLevel < 200) {
 		mes "[Yulma]";
@@ -360,129 +370,6 @@ OnInit:
 	end;
 }
 
-sp_rudus3,380,42,3	script	Pion#rudus4	4_M_REBELLION3,{
-	switch( isbegin_quest(16521) ) {
-	case 0:
-		emotion ET_SLEEPY;
-		mes "[Pion]";
-		mes "Zzz... Whoa!";
-		mes "Excuse me, sir! No more work!";
-		next;
-		mes "[Pion]";
-		mes "Seup, Ha-am... Down this slope is an access control area.";
-		mes "People are not allowed to enter.";
-		next;
-		select("I'm not an ordinary person." );
-		mes "[Pion]";
-		mes "Yes? Ah... ah no! " + strcharinfo(0) + " !";
-		mes "That... Still, I can't let you in on my own.";
-		close;
-	case 1:
-		emotion ET_SLEEPY;
-		mes "[Pion]";
-		mes "Zzz... Whoa!";
-		mes "Excuse me! No more work!";
-		next;
-		mes "[Pion]";
-		mes "Oops... ah, this is definitely not saliva";
-		mes "It is a drop of sweat that shines with passion and effort.";
-		next;
-		mes "[Pion]";
-		mes "Hmm, hmmm. The entrance down this slope is now restricted...";
-		mes "What's going on?";
-		next;
-		if (select( "I want to go to the 4th floor of Rudus.", "Point out the working attitude." ) == 2) {
-			mes "[Pion]";
-			mes "Oh, there's a problem with your working attitude?";
-			mes "Sa, some people might sleep!!";
-			next;
-			mes "[Pion]";
-			mes "I only slept a little!";
-			mes "Really!";
-			close;
-		}
-		mes "[Pion]";
-		mes "Fourth floor? I'm in control right there...";
-		mes "Ah, did you come to see Yulma from Bullet Meow?";
-		next;
-		mes "[Pion]";
-		mes "Then you should pass it.";
-		mes "If you want to look at the specimens on the 4th floor and help with a research request, go back to <NAVI>[Yulma]<INFO>pub_cat,94,43,0,101,0</INFO></NAVI> and ask.";
-		next;
-		mes "[Pion]";
-		mes "I'll move you to the 4th floor.";
-		close2;
-		completequest 16521;
-		setquest 16522;
-		warp "sp_rudus4",370,156;
-		end;
-	case 2:
-		break;
-	}
-	emotion ET_SLEEPY;
-	mes "[Pion]";
-	mes "Zzz... Huh! Shi, excuse me!";
-	mes "Are you sure you want to go down to the 4th floor of Rudus?";
-	next;
-	if (select( "Move", "Do not move" ) == 2) {
-		mes "[Pion]";
-		mes "I see. Ha-am....";
-		close;
-	}
-	mes "[Pion]";
-	mes "I'll move you. Take care!";
-	close2;
-	warp "sp_rudus4",370,156;
-	end;
-
-OnInit:
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(16521) == 1" );
-	end;
-}
-
-sp_rudus4,192,204,3	script	Secret Wing Researcher#rudu	4_SOIL,{
-	mes "[Secret Wing Researcher]";
-	mes "Good. Field work.";
-	mes "You have to watch a lot of monsters.";
-	next;
-	emotion ET_HUK;
-	mes "[Secret Wing Researcher]";
-	mes "...huh!";
-	mes "How did you recognize me?";
-	next;
-	if (isbegin_quest(16528) == 1) {
-		mes "[Secret Wing Researcher]";
-		mes "Oh, look again, " + strcharinfo(0) + ".";
-		mes "I got a call. Are you here to renew the chip?";
-		next;
-		mes "[Secret Wing Researcher]";
-		mes "Let's see... Let's get some chips.";
-		mes "Hmmmm... Connect with my machine... Empty data...";
-		next;
-		emotion ET_BEST;
-		mes "[Secret Wing Researcher]";
-		mes "Okay, that's it! The data is clean and very nice. I'll paste it again.";
-		next;
-		mes "[Secret Wing Researcher]";
-		mes "Because this is also a job, <NAVI>[Yulma]<INFO>pub_cat,94,43,0,101,0</INFO></NAVI> will give you a small allowance when you return.";
-		mes "I am always indebted to you. Good job!";
-		completequest 16528;
-		setquest 16540;
-		close;
-	}
-	emotion ET_KEK;
-	mes "[Secret Wing Researcher]";
-	mes "Evil! If you pretend to know, monsters will come!";
-	mes "Go away!";
-	close;
-
-OnInit:
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(16528) == 1" );
-	end;
-}
-
-
-// nif_dun
 moc_para01,14,19,7	script	Old scholar#lv200	2_M_SAGE_OLD,{
 	if (BaseLevel < 200) {
 		mes "[Old scholar]";
@@ -1198,140 +1085,6 @@ niflheim,145,126,6	script	Angry Gatekeeper#lv200	GHOST_CUBE,{
 	end;
 }
 
-nif_dun01,140,202,3	script	Piano#lv200	CLEAR_NPC,{
-	if (isbegin_quest(8647) == 1) {
-		mes "I couldn't hear anything, but the dead around me seem to be in an uproar.";
-		mes "Let's report to Milla.";
-		completequest 8647;
-		setquest 8649;
-		npctalk "Clink clink... Crackle!", "Piano#lv200", bc_self;
-		npctalk "Sleep alive! Kyaaak!", "Exciting Cello#lv200", bc_self;
-		npctalk "The living man plays the piano!", "Dancing Cello#lv200", bc_self;
-		npctalk "Oh my God, he can't really play...", "Quiet Cello#lv200", bc_self;
-		npctalk "How could that be...", "Stranger Cello#lv200", bc_self;
-		npctalk "You ruined the atmosphere!", "Happy Cello#lv200", bc_self;
-		npctalk "Piano Ooo!!!", "Serious Contrabass#lv2", bc_self;
-		npctalk "The piano is stunned...", "Sleek Harp#lv200", bc_self;
-		close;
-	}
-	// note: no text
-	end;
-
-OnInit:
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8647) == 1" );
-	end;
-}
-nif_dun01,133,198,3	duplicate(dummy_npc)	Exciting Cello#lv200	CLEAR_NPC
-nif_dun01,138,195,3	duplicate(dummy_npc)	Dancing Cello#lv200	CLEAR_NPC
-nif_dun01,153,195,3	duplicate(dummy_npc)	Quiet Cello#lv200	CLEAR_NPC
-nif_dun01,152,198,3	duplicate(dummy_npc)	Stranger Cello#lv200	CLEAR_NPC
-nif_dun01,157,198,3	duplicate(dummy_npc)	Happy Cello#lv200	CLEAR_NPC
-nif_dun01,156,202,3	duplicate(dummy_npc)	Serious Contrabass#lv2	CLEAR_NPC
-nif_dun01,133,201,3	duplicate(dummy_npc)	Sleek Harp#lv200	CLEAR_NPC
-
-nif_dun01,148,43,3	script	Helpful Gatekeeper#240	DISGUISER,{
-	if (BaseLevel < 240) {
-		npctalk "Helpful Gatekeeper: Uh-huh-huh. You don't have enough grooming to get through here.", "", bc_self;
-		npctalk "Silent Gatekeeper: ...means you are under-leveled.", "Silent Gatekeeper#240", bc_self;
-		end;
-	}
-	npctalk "Helpful Gatekeeper: Uh-huh-huh. Mountain, go up. Can't come down.", "", bc_self;
-	npctalk "Silent Gatekeeper: ...means welcome.", "Silent Gatekeeper#240", bc_self;
-	end;
-}
-
-nif_dun01,143,43,7	script	Silent Gatekeeper#240	GROTE,{
-	npctalk "Silent Gatekeeper: ...", "", bc_self;
-	end;
-}
-
-nif_dun02,37,221,3	script	Sleep Talking Ghost#lv240	CLEAR_NPC,3,3,{
-	if (isbegin_quest(8656) == 1) {
-		switch( isbegin_quest(8659) ) {
-		case 0:
-			setquest 8659;
-			mes "I twisted the nose of the ghost in the frame.";
-			mes "There was no touch, but the ghost stopped talking.";
-			npctalk "????????!", "", bc_self;
-			if (isbegin_quest(8658) == 1)
-				mes "Let's go report to Milla.";
-			close;
-		case 1:
-			mes "The ghost that was talking about is not seen, and another ghost is sleeping.";
-			close;
-		default:
-			end;
-		}
-	}
-	end;
-
-OnTouch:
-	if (isbegin_quest(8659) == 0) {
-		npctalk "I want to eat it too... it looks delicious...", "", bc_self;
-		end;
-	}
-	end;
-
-OnInit:
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8656) == 1 && isbegin_quest(8659) == 0" );
-	end;
-}
-
-nif_dun02,249,221,3	script	Snoring Ghost#lv240	CLEAR_NPC,3,3,{
-	if (isbegin_quest(8656) == 1) {
-		switch( isbegin_quest(8658) ) {
-		case 0:
-			setquest 8658;
-			mes "I twisted the nose of the ghost in the frame.";
-			mes "There was no touch, but the ghost stopped snoring.";
-			npctalk "Nang!", "", bc_self;
-			if (isbegin_quest(8659) == 1)
-				mes "Let's go report to Milla.";
-			close;
-		case 1:
-			mes "The snoring ghost is nowhere to be seen, and another ghost is sleeping.";
-			close;
-		default:
-			end;
-		}
-	}
-	end;
-
-OnTouch:
-	if (isbegin_quest(8658) == 0)
-		npctalk "Dorolong Dorolong...", "", bc_self;
-	end;
-
-OnInit:
-	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8656) == 1 && isbegin_quest(8658) == 0" );
-	end;
-}
-
-
-// amicitia1
-ein_fild08,158,96,3	script	Lana#ami	4_M_ILYA,{
-	if (BaseLevel < 215) {
-		mes "[Lana]";
-		mes "Beyond this it is dangerous, so access is restricted except for adventurers above a certain level.";
-		next;
-		mes " - This area can be accessed from level 215 or higher -";
-		close;
-	}
-	mes "[Lana]";
-	mes "Would you like to go to the first floor of the Amicitia General Lab?";
-	next;
-	if (select( "Go", "Stay" ) == 2) {
-		mes "[Lana]";
-		mes "Okay. Have a nice adventure then.";
-		close;
-	}
-	mes "[Lana]";
-	mes "Okay. I will transfer you to the Amicitia General Lab.";
-	close2;
-	warp "amicitia1",242,244;
-	end;
-}
-
 pub_cat,86,33,5	script	Ansuriya#ami	4_F_REBELLION2,{
 	if (BaseLevel < 215) {
 		mes "[Ansuriya]";
@@ -1701,40 +1454,6 @@ OnInit:
 	end;
 }
 
-amicitia1,57,242,3	script	Something#ami1	4_GC109,{
-	if (isbegin_quest(16535) == 1) {
-		mes "[Something]";
-		mes "There is something on the floor. Shall we take a closer look?";
-		next;
-		mes "[Something]";
-		mes "Research memo in neat handwriting. Werner's handwriting is exactly like this.";
-		next;
-		mes "[Something]";
-		mes "Let's take it and check it out.";
-		setquest 16545;
-		completequest 16535;
-		close2;
-		initnpctimer;
-		disablenpc();
-		end;
-	}
-	mes "[Something]";
-	mes "Something is off the floor.";
-	mes "It looks like it's just garbage.";
-	close;
-
-OnTimer300000:	// unknown timer
-	stopnpctimer;
-	enablenpc();
-	end;
-}
-amicitia1,152,159,3	duplicate(Something#ami1)	Something#ami2	4_GC109
-amicitia1,262,139,3	duplicate(Something#ami1)	Something#ami3	4_GC109
-amicitia1,36,106,3	duplicate(Something#ami1)	Something#ami4	4_GC109
-amicitia1,244,49,3	duplicate(Something#ami1)	Something#ami5	4_GC109
-
-
-// amicitia2
 pub_cat,89,32,3	script	Gerbena#ami	4_M_REBELLION2,{
 	if (BaseLevel < 230) {
 		mes "[Gerbena]";
@@ -1929,3 +1648,298 @@ OnInit:
 	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "BaseLevel >= 230 && (checkquest(16539,HUNTING) == -1 && checkquest(16538,PLAYTIME) == -1)" );
 	end;
 }
+
+// Extracted entities on/to RSW>2.1 maps (20190605)
+// Source: npc/re/quests/quests_dungeons_200.txt
+
+sp_rudus3,380,42,3	script	Pion#rudus4	4_M_REBELLION3,{
+	switch( isbegin_quest(16521) ) {
+	case 0:
+		emotion ET_SLEEPY;
+		mes "[Pion]";
+		mes "Zzz... Whoa!";
+		mes "Excuse me, sir! No more work!";
+		next;
+		mes "[Pion]";
+		mes "Seup, Ha-am... Down this slope is an access control area.";
+		mes "People are not allowed to enter.";
+		next;
+		select("I'm not an ordinary person." );
+		mes "[Pion]";
+		mes "Yes? Ah... ah no! " + strcharinfo(0) + " !";
+		mes "That... Still, I can't let you in on my own.";
+		close;
+	case 1:
+		emotion ET_SLEEPY;
+		mes "[Pion]";
+		mes "Zzz... Whoa!";
+		mes "Excuse me! No more work!";
+		next;
+		mes "[Pion]";
+		mes "Oops... ah, this is definitely not saliva";
+		mes "It is a drop of sweat that shines with passion and effort.";
+		next;
+		mes "[Pion]";
+		mes "Hmm, hmmm. The entrance down this slope is now restricted...";
+		mes "What's going on?";
+		next;
+		if (select( "I want to go to the 4th floor of Rudus.", "Point out the working attitude." ) == 2) {
+			mes "[Pion]";
+			mes "Oh, there's a problem with your working attitude?";
+			mes "Sa, some people might sleep!!";
+			next;
+			mes "[Pion]";
+			mes "I only slept a little!";
+			mes "Really!";
+			close;
+		}
+		mes "[Pion]";
+		mes "Fourth floor? I'm in control right there...";
+		mes "Ah, did you come to see Yulma from Bullet Meow?";
+		next;
+		mes "[Pion]";
+		mes "Then you should pass it.";
+		mes "If you want to look at the specimens on the 4th floor and help with a research request, go back to <NAVI>[Yulma]<INFO>pub_cat,94,43,0,101,0</INFO></NAVI> and ask.";
+		next;
+		mes "[Pion]";
+		mes "I'll move you to the 4th floor.";
+		close2;
+		completequest 16521;
+		setquest 16522;
+		warp "sp_rudus4",370,156;
+		end;
+	case 2:
+		break;
+	}
+	emotion ET_SLEEPY;
+	mes "[Pion]";
+	mes "Zzz... Huh! Shi, excuse me!";
+	mes "Are you sure you want to go down to the 4th floor of Rudus?";
+	next;
+	if (select( "Move", "Do not move" ) == 2) {
+		mes "[Pion]";
+		mes "I see. Ha-am....";
+		close;
+	}
+	mes "[Pion]";
+	mes "I'll move you. Take care!";
+	close2;
+	warp "sp_rudus4",370,156;
+	end;
+
+OnInit:
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(16521) == 1" );
+	end;
+}
+
+sp_rudus4,192,204,3	script	Secret Wing Researcher#rudu	4_SOIL,{
+	mes "[Secret Wing Researcher]";
+	mes "Good. Field work.";
+	mes "You have to watch a lot of monsters.";
+	next;
+	emotion ET_HUK;
+	mes "[Secret Wing Researcher]";
+	mes "...huh!";
+	mes "How did you recognize me?";
+	next;
+	if (isbegin_quest(16528) == 1) {
+		mes "[Secret Wing Researcher]";
+		mes "Oh, look again, " + strcharinfo(0) + ".";
+		mes "I got a call. Are you here to renew the chip?";
+		next;
+		mes "[Secret Wing Researcher]";
+		mes "Let's see... Let's get some chips.";
+		mes "Hmmmm... Connect with my machine... Empty data...";
+		next;
+		emotion ET_BEST;
+		mes "[Secret Wing Researcher]";
+		mes "Okay, that's it! The data is clean and very nice. I'll paste it again.";
+		next;
+		mes "[Secret Wing Researcher]";
+		mes "Because this is also a job, <NAVI>[Yulma]<INFO>pub_cat,94,43,0,101,0</INFO></NAVI> will give you a small allowance when you return.";
+		mes "I am always indebted to you. Good job!";
+		completequest 16528;
+		setquest 16540;
+		close;
+	}
+	emotion ET_KEK;
+	mes "[Secret Wing Researcher]";
+	mes "Evil! If you pretend to know, monsters will come!";
+	mes "Go away!";
+	close;
+
+OnInit:
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(16528) == 1" );
+	end;
+}
+
+
+// nif_dun
+nif_dun01,140,202,3	script	Piano#lv200	CLEAR_NPC,{
+	if (isbegin_quest(8647) == 1) {
+		mes "I couldn't hear anything, but the dead around me seem to be in an uproar.";
+		mes "Let's report to Milla.";
+		completequest 8647;
+		setquest 8649;
+		npctalk "Clink clink... Crackle!", "Piano#lv200", bc_self;
+		npctalk "Sleep alive! Kyaaak!", "Exciting Cello#lv200", bc_self;
+		npctalk "The living man plays the piano!", "Dancing Cello#lv200", bc_self;
+		npctalk "Oh my God, he can't really play...", "Quiet Cello#lv200", bc_self;
+		npctalk "How could that be...", "Stranger Cello#lv200", bc_self;
+		npctalk "You ruined the atmosphere!", "Happy Cello#lv200", bc_self;
+		npctalk "Piano Ooo!!!", "Serious Contrabass#lv2", bc_self;
+		npctalk "The piano is stunned...", "Sleek Harp#lv200", bc_self;
+		close;
+	}
+	// note: no text
+	end;
+
+OnInit:
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8647) == 1" );
+	end;
+}
+nif_dun01,133,198,3	duplicate(dummy_npc)	Exciting Cello#lv200	CLEAR_NPC
+nif_dun01,138,195,3	duplicate(dummy_npc)	Dancing Cello#lv200	CLEAR_NPC
+nif_dun01,153,195,3	duplicate(dummy_npc)	Quiet Cello#lv200	CLEAR_NPC
+nif_dun01,152,198,3	duplicate(dummy_npc)	Stranger Cello#lv200	CLEAR_NPC
+nif_dun01,157,198,3	duplicate(dummy_npc)	Happy Cello#lv200	CLEAR_NPC
+nif_dun01,156,202,3	duplicate(dummy_npc)	Serious Contrabass#lv2	CLEAR_NPC
+nif_dun01,133,201,3	duplicate(dummy_npc)	Sleek Harp#lv200	CLEAR_NPC
+
+nif_dun01,148,43,3	script	Helpful Gatekeeper#240	DISGUISER,{
+	if (BaseLevel < 240) {
+		npctalk "Helpful Gatekeeper: Uh-huh-huh. You don't have enough grooming to get through here.", "", bc_self;
+		npctalk "Silent Gatekeeper: ...means you are under-leveled.", "Silent Gatekeeper#240", bc_self;
+		end;
+	}
+	npctalk "Helpful Gatekeeper: Uh-huh-huh. Mountain, go up. Can't come down.", "", bc_self;
+	npctalk "Silent Gatekeeper: ...means welcome.", "Silent Gatekeeper#240", bc_self;
+	end;
+}
+
+nif_dun01,143,43,7	script	Silent Gatekeeper#240	GROTE,{
+	npctalk "Silent Gatekeeper: ...", "", bc_self;
+	end;
+}
+
+nif_dun02,37,221,3	script	Sleep Talking Ghost#lv240	CLEAR_NPC,3,3,{
+	if (isbegin_quest(8656) == 1) {
+		switch( isbegin_quest(8659) ) {
+		case 0:
+			setquest 8659;
+			mes "I twisted the nose of the ghost in the frame.";
+			mes "There was no touch, but the ghost stopped talking.";
+			npctalk "????????!", "", bc_self;
+			if (isbegin_quest(8658) == 1)
+				mes "Let's go report to Milla.";
+			close;
+		case 1:
+			mes "The ghost that was talking about is not seen, and another ghost is sleeping.";
+			close;
+		default:
+			end;
+		}
+	}
+	end;
+
+OnTouch:
+	if (isbegin_quest(8659) == 0) {
+		npctalk "I want to eat it too... it looks delicious...", "", bc_self;
+		end;
+	}
+	end;
+
+OnInit:
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8656) == 1 && isbegin_quest(8659) == 0" );
+	end;
+}
+
+nif_dun02,249,221,3	script	Snoring Ghost#lv240	CLEAR_NPC,3,3,{
+	if (isbegin_quest(8656) == 1) {
+		switch( isbegin_quest(8658) ) {
+		case 0:
+			setquest 8658;
+			mes "I twisted the nose of the ghost in the frame.";
+			mes "There was no touch, but the ghost stopped snoring.";
+			npctalk "Nang!", "", bc_self;
+			if (isbegin_quest(8659) == 1)
+				mes "Let's go report to Milla.";
+			close;
+		case 1:
+			mes "The snoring ghost is nowhere to be seen, and another ghost is sleeping.";
+			close;
+		default:
+			end;
+		}
+	}
+	end;
+
+OnTouch:
+	if (isbegin_quest(8658) == 0)
+		npctalk "Dorolong Dorolong...", "", bc_self;
+	end;
+
+OnInit:
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "isbegin_quest(8656) == 1 && isbegin_quest(8658) == 0" );
+	end;
+}
+
+
+// amicitia1
+ein_fild08,158,96,3	script	Lana#ami	4_M_ILYA,{
+	if (BaseLevel < 215) {
+		mes "[Lana]";
+		mes "Beyond this it is dangerous, so access is restricted except for adventurers above a certain level.";
+		next;
+		mes " - This area can be accessed from level 215 or higher -";
+		close;
+	}
+	mes "[Lana]";
+	mes "Would you like to go to the first floor of the Amicitia General Lab?";
+	next;
+	if (select( "Go", "Stay" ) == 2) {
+		mes "[Lana]";
+		mes "Okay. Have a nice adventure then.";
+		close;
+	}
+	mes "[Lana]";
+	mes "Okay. I will transfer you to the Amicitia General Lab.";
+	close2;
+	warp "amicitia1",242,244;
+	end;
+}
+
+amicitia1,57,242,3	script	Something#ami1	4_GC109,{
+	if (isbegin_quest(16535) == 1) {
+		mes "[Something]";
+		mes "There is something on the floor. Shall we take a closer look?";
+		next;
+		mes "[Something]";
+		mes "Research memo in neat handwriting. Werner's handwriting is exactly like this.";
+		next;
+		mes "[Something]";
+		mes "Let's take it and check it out.";
+		setquest 16545;
+		completequest 16535;
+		close2;
+		initnpctimer;
+		disablenpc();
+		end;
+	}
+	mes "[Something]";
+	mes "Something is off the floor.";
+	mes "It looks like it's just garbage.";
+	close;
+
+OnTimer300000:	// unknown timer
+	stopnpctimer;
+	enablenpc();
+	end;
+}
+amicitia1,152,159,3	duplicate(Something#ami1)	Something#ami2	4_GC109
+amicitia1,262,139,3	duplicate(Something#ami1)	Something#ami3	4_GC109
+amicitia1,36,106,3	duplicate(Something#ami1)	Something#ami4	4_GC109
+amicitia1,244,49,3	duplicate(Something#ami1)	Something#ami5	4_GC109
+
+
+// amicitia2

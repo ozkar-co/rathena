@@ -1,0 +1,16 @@
+// Extracted entities on/to RSW>2.1 maps (20190605)
+// Source: npc/re/warps/other/verus.txt
+
+verus02,72,16,0	warp2	verus02_to_verus03	1,1,verus03,169,255
+verus03,169,259,0	script	verus03_to_verus02	WARPNPC,1,1,{
+	end;
+OnTouch:
+	if (ep15_2_permit < 1) {
+		mes "[Access Controller]";
+		mes "I am sorry but only permitted members can enter from this point.";
+		close;
+	}
+	warp "verus02",72,19;
+	end;
+}
+
