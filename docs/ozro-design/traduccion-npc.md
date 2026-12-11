@@ -71,5 +71,4 @@ Tres artefactos separados:
 
 ## Relacionado
 
-- Diseño refine + monedas: [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md)
 - Cutins: [20-npc-cutins.md](./20-npc-cutins.md)
