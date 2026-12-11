@@ -1,11 +1,10 @@
 # Balance EXP de misiones de caza
 
-**Estado:** `pendiente` — snapshot para una alineación futura; **no implementar todavía**.  
-**Fecha del análisis:** 2026-12-10  
+**Estado:** curva bounty/Eden/repetibles aún `pendiente` de alineación global; **Rastreadores** ya usan un tier premium (2026-12-11).  
+**Fecha del análisis:** 2026-12-10 (curva); Rastreadores actualizados 2026-12-11.  
 **Referencia visual:** canvas `hunt-missions-balance` (sesión de diseño)
 
-Sistemas con EXP de caza en Enciclopedia: **Bounty boards**, **repetibles OzRo**, **Sociedad de Monstruos (Juno)**, **Eden Group**.  
-Fuera de alcance EXP: **Rastreadores** (Liora/Othman) — zeny + plata; script `npc/custom/ozro/hunting_rastreadores.txt` (doc de diseño ya purgado).
+Sistemas con EXP de caza: **Bounty boards**, **repetibles OzRo**, **Sociedad de Monstruos (Juno)**, **Eden Group**, **Rastreadores** (Liora).
 
 ---
 
@@ -45,6 +44,24 @@ Fuera de alcance EXP: **Rastreadores** (Liora/Othman) — zeny + plata; script `
 | Repetibles OzRo | 50 por tramo (cadenas 50/100/150, misma EXP por tramo) |
 | Sociedad Juno | 80 por examinador (diario) |
 | Eden caza | Variable; moda 30; rango observado 10–90 |
+| Rastreadores | 60 / 80 / 100 según banda (molestia / seria / desafío) |
+
+---
+
+## Rastreadores (implementado — tier premium)
+
+Script: `npc/custom/ozro/hunting_rastreadores.txt`. Espíritu Euphy (misión dura, paga gorda, cooldown), sin portar el script viejo.
+
+| Pieza | Valor |
+|-------|--------|
+| Pool | ~75 mobs RE (fields/dungeons, spawn ≥5), filtrados en runtime a ~BL−10…BL+15 |
+| Kills | 60 / 80 / 100 |
+| Zeny | ~700k–1.2M (centro ~0.75M / 1.0M / 1.15M × ruido 80–120%) |
+| Plata (35003) | 0–2 según banda (fácil a menudo 0; desafío hasta 2). Diálogo **no** enumera: solo *«algo extra por tus molestias»* si >0 |
+| EXP | **2×** la curva unificada: `pct = 2 × (pct_curva(L_mob)/150) × kills × mult(±25%)` vía `getexp` (aplica `quest_exp` 3×) |
+| Job EXP | ~75% del Base |
+| CD cuenta | **8h** al completar y al abandonar (`#ozro_hunt_cd`). Diálogo vago: *«Aún no tengo misiones nuevas…»* — sin horas |
+| Gacha Othman | Sin cambios (sigue gastando plata) |
 
 ---
 
@@ -274,5 +291,5 @@ Contrato de diseño a adoptar: anclas 25/90/150 → derivar %/kill → escalar p
 ## Comentarios
 
 - Snapshot 2026-12-10; regenerar números si cambian rewards o tablas EXP antes de tocar scripts.
-- No mezclar con Rastreadores (plata/gacha): ese loop no da EXP a propósito.
-- Al implementar: tabla de EXP objetivo por sistema/bracket → diff en scripts; validar en juego con 5× base / 3× quest.
+- Rastreadores (2026-12-11): tier premium 2× curva + ~1M zeny + CD 8h; validar en juego con 5× base / 3× quest.
+- Alineación global bounty/Eden/repetibles sigue pendiente.
