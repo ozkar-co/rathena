@@ -1,7 +1,7 @@
 # Quests de cambio de job
 
-**Última revisión:** 2026-12-10
-**Estado:** `pendiente` (SE/SR custom activos; el resto sigue pendiente)
+**Última revisión:** 2026-12-11
+**Estado:** `pendiente` (SE/SR pack comunidad activo y traducido; balance/baby/cutins pendientes)
 
 Objetivo: que el cambio de job sea parte de la progresión (no un simple click), usando las quests con pasos reales, traducidas al español y con dificultad ajustada a un servidor de 3 jugadores sin mercado.
 
@@ -39,7 +39,7 @@ Los archivos de pre-re existen en el repo y son los que tienen las pruebas por p
 | 2e | `npc/re/jobs/2e/{kagerou_oboro,rebellion}.txt` | **Activos** |
 | 3-1 / 3-2 | 13 archivos en `npc/re/jobs/3-1/` y `npc/re/jobs/3-2/` | **Activos** (`npc/re/scripts_jobs.conf:20-34`) |
 | Doram | `npc/re/jobs/doram/spirit_handler.txt` | **Activo** |
-| Star Emperor / Soul Reaper | `npc/custom/ozro/jobs/star_emperor.txt`, `soul_reaper.txt` | **Activos** (custom; upstream no trae la quest) |
+| Star Emperor / Soul Reaper | `npc/re/jobs/2e/star_emperor.txt`, `soul_reaper.txt` | **Activos** (pack comunidad, ES Latin-1) |
 | Novice / Super Novice | `npc/jobs/novice/supernovice.txt`, `npc/re/jobs/novice/supernovice_ex.txt` | **Activos** |
 | Valkyrie (rebirth) | `npc/jobs/valkyrie.txt` | **Activo** |
 | Novice Academy | `npc/re/jobs/novice/academy.txt` | **Desactivado** (`npc/re/scripts_jobs.conf:36`) |
@@ -173,39 +173,56 @@ Marcar cada archivo al revisarlo. Estado inicial: todo `pendiente`.
 - Si los tutoriales `first_class` y las skill quests entran en el alcance o se dejan en inglés.
 - Si se traduce todo el 3-1/3-2 o solo los jobs que se juegan.
 
-## Star Emperor y Soul Reaper `activo`
+## Star Emperor y Soul Reaper `activo` (comunidad, ES)
 
-Upstream no tiene script de cambio. La quest es custom, con la geografía de iRO y lore propio. Diálogo en español, tuteo, Latin-1.
-
-El cambio sigue el patrón de los terceros jobs: Base 99, Job 50, puntos de habilidad gastados, `callfunc "Job_Change"`. No se usa `resetlvl`: ese comando rehace el personaje como un renacido y deshace el job nuevo. `Job_Change` ya respeta normal y baby (`Upper`).
-
-### Ficha
-
-Payon enseña dos salidas del Taekwon. El maestro llama al cielo y el cielo obedece; el Emperador aprende a devolver el golpe con el cuerpo, en el bosque donde cayó una estrella (Mjolnir, `star_frst` / `star_in`). El Linker presta espíritus; el Segador los llama y les dice adónde ir.
-
-Los Nine Tail de `pay_dun04` son kitsune de nueve colas, guardianes de lo que duerme bajo Payon. El pueblo les deja arroz en la entrada. En la quest del Emperador te miden peleando. En la del Segador, una cola de cada uno es el permiso para abrir la puerta: sin eso te toman por ladrón. Banyak debe un ritual a un muerto que lo sigue contando la deuda. Yaong presenta las colas. Soha vigila que la puerta se cierre.
+Upstream no trae el cambio. Adoptamos el pack de comunidad (Envoy, guía iRO + vídeo). Los scripts viven en `npc/re/jobs/2e/`, diálogo en español (tuteo, Latin-1) según [traduccion-npc.md](./traduccion-npc.md).
 
 ### Archivos
 
 | Qué | Dónde |
 |-----|--------|
-| Star Emperor | `npc/custom/ozro/jobs/star_emperor.txt` (`SEMP_Q`) |
-| Soul Reaper | `npc/custom/ozro/jobs/soul_reaper.txt` (`SREP_Q`) |
-| Cacerías | `db/import/quest_db.yml` 70500 (10 Mineral en `ein_dun02`), 70501 (15 Nine Tail en `pay_dun04`) |
-| Instancia | `db/import/instance_db.yml` Id 10002, `Puerta del Alma`, mapa `1@soul` |
-| Includes | `npc/scripts_custom.conf` |
+| Star Emperor | `npc/re/jobs/2e/star_emperor.txt` (quests `11573`–`11585`, var `seq`) |
+| Soul Reaper | `npc/re/jobs/2e/soul_reaper.txt` (quests `12442`–`12451`) |
+| Cacerías | `db/import/quest_db.yml` — Mineral ×10 (`11579`), Nine Tail ×50 (`11581`); SR pide `Fox_Tail` ×44 |
+| Instancia | `db/import/instance_db.yml` Id **10002** (no 79: en rAthena 79 es Deep Forest), Name `Soul Reaper job change`, mapa `1@soul` |
+| Includes | `npc/re/scripts_jobs.conf` |
 
-Requisitos: `Job_Star_Gladiator` (y variantes baby / traje 2) o `Job_Soul_Linker` (y baby). Quince `Fox_Tail` (1022) para Yaong. La instancia pide grupo, aunque sea de uno, y lo abre el líder.
+Requisitos en el pack: Base 99, Job 50, puntos en 0. SE mira `Class == 4047` (Star Gladiator); SR `Job_Soul_Linker`. Baby / traje 2 **no** están contemplados aún. Jobchange numérico `4239` / `4240`.
+
+### Qué hizo mal el intento custom OzRo (lecciones de lore)
+
+El custom anterior (borrado) acertó geografía y mecánicas reducidas, pero el **lore se inventó en el vacío**. La versión de comunidad (aunque cruda y con typos) sigue el hilo oficial:
+
+| Tema | Custom OzRo (descartado) | Comunidad / iRO-like |
+|------|--------------------------|----------------------|
+| SE, tono | Ceremonia corta: cielo, peso, zorros que miden | Escena teatral: Nalson vanidoso, Butler Chung, bosque de meteorito, maestros del sol/luna/estrella |
+| SR, tono | Banyak debe un ritual a un muerto; Nina completa; colas = permiso kitsune | Banyak debe dinero de taberna; bolsa robada; Soha hermana atrapada en el camino espiritual; 44 colas de materia prima |
+| Nine Tail | Guardianes kitsune + arroz en la cueva | Material de uniforme / ofrenda de cacería; poco folklore |
+| Longitud | ~500 líneas/script, un hilo oral | ~1100–1450 líneas: hide/show, cutins, `navigateto`, instancia con diálogo Banyak↔Soha |
+
+**Aprendizajes para futuros lore custom:**
+
+1. **Primero el guion oficial (o de comunidad fiel), después la ficha OzRo.** Si hay guía iRO + vídeo + script de comunidad, eso es la ficha de hechos. Inventar “kitsune / deuda del muerto” sin ese ancla aleja el beat del juego que el jugador espera.
+2. **El tono oficial ya trae personajes.** Nalson es un fanfarrón; Banyak es un moroso nervioso con hermana en el más allá. No hace falta un maestro solemne genérico.
+3. **Brief ≠ reescritura.** Se puede acortar cacerías (3 jugadores / 5x) **sin** reescribir el motivo: “44 colas” puede bajar a 15, pero el saco, la taberna y Soha se quedan.
+4. **Una escena, un hilo** sigue valiendo al traducir: no meter poesía nueva; traducir el beat que ya existe.
+5. **Folklore propio solo cuando no haya fuente.** Los kitsune pueden vivir en otra quest de Payon; aquí el pack ya define para qué sirven las colas.
+6. **Traducir es el trabajo OzRo** en este caso: tuteo, Latin-1, nombres visibles ~23, cutins solo si el BMP existe ([20-npc-cutins.md](./20-npc-cutins.md)).
+
+### Pendiente OzRo
+
+- [x] Traducir ambos `.txt` a ES (Latin-1).
+- [ ] Decidir si bajar Nine Tail ×50 y Fox_Tail ×44 al balance 3p (sin cambiar el hilo).
+- [ ] Baby classes / `Job_Star_Gladiator2`.
+- [ ] Revisar cutins `soul_van*` y sprites `10295`–`10298` en cliente.
+- [ ] Prueba in-game del flujo completo + instancia.
 
 ### Prueba manual
 
-1. Maestro 99/50 habla con Uniforme Estelar en Payon 171,171 y llega al Guardián en `mjolnir_03` 236,185.
-2. Recorre el bosque, caza 10 Mineral en `ein_dun02` y 15 Nine Tail en `pay_dun04`, y elige a Chosung, Eunha o Ilgwang. El job pasa a Star Emperor (baby, si lo era).
-3. Con puntos de habilidad sin gastar, el nombramiento no ocurre.
-4. Un Linker 99/50 sigue a Banyak (`pay_fild08` 51,82), a Nina, a Yaong y entrega 15 colas en `pay_dun04`.
-5. Con grupo, Banyak abre la Puerta del Alma. Cuatro oleadas, Soha devuelve a Payon y Banyak cambia el job.
-6. Si la instancia se cae antes de Soha, Banyak puede abrirla otra vez.
-7. Quien no es maestro ni linker recibe un no corto, y no queda a medias.
+1. Star Gladiator 99/50 en Payon 171,171 (uniforme / Nalson) → Guardián `mjolnir_03` → `star_frst` / `star_in`.
+2. Mineral ×10, Nine Tail ×50, elegir maestro; `jobchange` a Star Emperor.
+3. Soul Linker 99/50: Banyak en `pay_fild08`, taberna/Payon, Yaong, 44 `Fox_Tail`, instancia `Soul Reaper job change`.
+4. Tras Soha, Banyak cierra el cambio a Soul Reaper.
 
 ## Comentarios
 
