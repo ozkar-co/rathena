@@ -1,0 +1,69 @@
+//===== OzRo ================================================
+//= Kael - alquimista en isla Alberta (alb2trea)
+//= Muestras Barco Hundido -> confianza / taller
+//= Cutin: ozro_kael
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+alb2trea,94,107,1	script	Kael	754,{
+	cutin "ozro_kael",2;
+	if (ozro_volund >= 4) {
+		mes "[Kael]";
+		mes "Amigo mío, gracias por tu ayuda. Sabes que puedes contar conmigo para lo que necesites.";
+		mes "Mi taller es tuyo cuando lo requieras.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	if (ozro_volund < 2) {
+		mes "[Kael]";
+		mes "...";
+		mes "Está demasiado concentrado en sus experimentos.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	if (ozro_volund == 2) {
+		ozro_volund = 3;
+	}
+	if (ozro_volund == 3) {
+		mes "[Kael]";
+		mes "Estoy investigando el naufragio... y a los monstruos que hicieron de ese lugar su hogar.";
+		mes "Necesito algunas muestras para mi investigación.";
+		next;
+		mes "[Kael]";
+		mes "^0000FF20 Huesos de Esqueleto^000000 y ^0000FF10 Mucosas Pegajosas^000000.";
+		mes "Si me pudieras ayudar, te estaría eternamente agradecido.";
+		next;
+		.@m = prompt("Entregar muestras:Ahora no");
+		if (.@m == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@m == 2) {
+			mes "[Kael]";
+			mes "Cuando puedas, entonces. Yo seguiré aquí.";
+			close2;
+			cutin "",255;
+			end;
+		}
+		if (countitem(932) < 20 || countitem(938) < 10) {
+			mes "[Kael]";
+			mes "Todavía no las tienes. Cuando las consigas, tráemelas.";
+			close2;
+			cutin "",255;
+			end;
+		}
+		delitem 932,20;
+		delitem 938,10;
+		ozro_volund = 4;
+		mes "[Kael]";
+		mes "Amigo mío, gracias por tu ayuda. Sabes que puedes contar conmigo para lo que necesites.";
+		mes "Mi taller es tuyo cuando lo requieras.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	cutin "",255;
+	end;
+}

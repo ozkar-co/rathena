@@ -1,0 +1,157 @@
+//===== OzRo ================================================
+//= Einar el Carretero - faucet diario campos RM
+//= Ventanas 15:00 y 19:00 | 30 min drops | fases pre/evento/post
+//= Presente: 1h antes, evento, 1h despues. Resto: oculto.
+//= Prop: Carreta rota (4_EP18_WAGON) junto a Einar
+//============================================================
+
+alberta,38,243,5	script	Carreta rota#einar	4_EP18_WAGON,{
+	end;
+}
+
+alberta,37,240,4	script	Einar el Carretero	85,{
+	callsub S_EnsureDayMap;
+	.@phase = callsub(S_Phase);
+
+	if (.@phase == 0) {
+		// No deberia verse; por si acaso
+		close;
+	}
+
+	if (.@phase == 1) {
+		mes "[Einar el Carretero]";
+		mes "Acabo de llegar. Estoy revisando la mercancía...";
+		mes "La carreta otra vez hecha un desastre. Tendré que repararla antes de seguir.";
+		close;
+	}
+
+	if (.@phase == 3) {
+		mes "[Einar el Carretero]";
+		mes "Ya debe ser demasiado tarde.";
+		mes "Mis preciosas monedas se perdieron para siempre...";
+		close;
+	}
+
+	// Fase evento
+	mes "[Einar el Carretero]";
+	mes "No sé si se me perdieron algunas monedas en el camino...";
+	mes "Y encima tengo que reparar la carreta. Menudo día.";
+	next;
+	switch (select("¿Por dónde pasaste?:Dejarlo en paz")) {
+	case 1:
+		mes "[Einar el Carretero]";
+		mes "Si se me cayeron... seguro que los monstruos del camino se las quedaron.";
+		mes "Hoy pasé cerca de ^0000FF"+$OzRo_CoinMap$+"^000000. Si encuentras algo... bueno, ya no es mío.";
+		close;
+	case 2:
+		mes "[Einar el Carretero]";
+		mes "Sí, sí. Yo sigo con la carreta.";
+		close;
+	}
+	end;
+
+S_Phase:
+	// 0 ausente | 1 pre (1h) | 2 evento (30m) | 3 post (1h)
+	.@t = gettime(3) * 60 + gettime(2);
+	setarray .@start[0], 15 * 60, 19 * 60;
+	.@i = 0;
+	while (.@i < 2) {
+		.@s = .@start[.@i];
+		if (.@t >= .@s - 60 && .@t < .@s)
+			return 1;
+		if (.@t >= .@s && .@t < .@s + 30)
+			return 2;
+		if (.@t >= .@s + 30 && .@t < .@s + 90)
+			return 3;
+		.@i++;
+	}
+	return 0;
+
+S_Show:
+	hideoffnpc "Einar el Carretero";
+	hideoffnpc "Carreta rota#einar";
+	return;
+
+S_Hide:
+	hideonnpc "Einar el Carretero";
+	hideonnpc "Carreta rota#einar";
+	return;
+
+S_ApplyVisibility:
+	.@phase = callsub(S_Phase);
+	if (.@phase == 0)
+		callsub S_Hide;
+	else
+		callsub S_Show;
+	return;
+
+S_EnsureDayMap:
+	.@day = gettime(7) * 512 + gettime(6) * 32 + gettime(5);
+	if ($OzRo_CoinDay == .@day && $OzRo_CoinMap$ != "")
+		return;
+	$OzRo_CoinDay = .@day;
+	setarray .@maps$[0],
+		"prt_fild00","prt_fild01","prt_fild02","prt_fild03","prt_fild04",
+		"prt_fild05","prt_fild06","prt_fild07","prt_fild08","prt_fild09",
+		"prt_fild10","prt_fild11",
+		"pay_fild01","pay_fild02","pay_fild03","pay_fild04","pay_fild06",
+		"pay_fild07","pay_fild08","pay_fild09","pay_fild10",
+		"gef_fild00","gef_fild01","gef_fild02","gef_fild03","gef_fild04",
+		"gef_fild05","gef_fild06","gef_fild07","gef_fild08","gef_fild09",
+		"gef_fild10","gef_fild11",
+		"moc_fild01","moc_fild02","moc_fild03","moc_fild07","moc_fild11",
+		"moc_fild12","moc_fild13","moc_fild16","moc_fild17","moc_fild18",
+		"mjolnir_01","mjolnir_02","mjolnir_03","mjolnir_04","mjolnir_05",
+		"mjolnir_06","mjolnir_07","mjolnir_08","mjolnir_09","mjolnir_10",
+		"mjolnir_11","mjolnir_12",
+		"cmd_fild01","cmd_fild02","cmd_fild03","cmd_fild04","cmd_fild06",
+		"cmd_fild08","cmd_fild09";
+	.@idx = .@day % getarraysize(.@maps$);
+	$OzRo_CoinMap$ = .@maps$[.@idx];
+	return;
+
+S_Pulse:
+	callsub S_EnsureDayMap;
+	$OzRo_CoinUntil = gettimetick(2) + 1800;
+	announce "Parece que un mercader ha perdido algunas monedas; serán del primero que las encuentre.",bc_all,0xFFD27F;
+	callsub S_Show;
+	end;
+
+OnClock1400:
+OnClock1800:
+	callsub S_Show;
+	end;
+
+OnClock1500:
+OnClock1900:
+	callsub S_Pulse;
+	end;
+
+OnClock1530:
+OnClock1930:
+	$OzRo_CoinUntil = 0;
+	announce "Parece que ya no quedan monedas por encontrar; alguien las habrá recogido todas.",bc_all,0xFFD27F;
+	callsub S_Show;
+	end;
+
+OnClock1630:
+OnClock2030:
+	callsub S_Hide;
+	end;
+
+OnNPCKillEvent:
+	if ($OzRo_CoinUntil <= gettimetick(2)) end;
+	if ($OzRo_CoinMap$ == "" || strcharinfo(3) != $OzRo_CoinMap$) end;
+	if (rand(10000) < 1000)
+		if (checkweight(35004,1)) getitem 35004,1;
+	if (rand(10000) < 200)
+		if (checkweight(35003,1)) getitem 35003,1;
+	if (rand(10000) < 50)
+		if (checkweight(35002,1)) getitem 35002,1;
+	end;
+
+OnInit:
+	callsub S_EnsureDayMap;
+	callsub S_ApplyVisibility;
+	end;
+}

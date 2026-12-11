@@ -1,82 +1,62 @@
 # Refinado OzRo + monedas (WIP)
 
-Estado: **WIP** — dirección simplificada. Sin tickets por tramo como eje; el costo alto sale de la suerte + Blessings que escalan.
+Estado: **WIP** — rama `feat/ozro-refine-monedas-da09`.
 
-## Piezas oficiales que reutilizamos
+## Economía
 
-| Tipo | Rate | Si falla | Rol en OzRo |
-| --- | --- | --- | --- |
-| **Normal** | base | rompe | vía barata / riesgosa |
-| **Enriched** | más alta (sigue rompiendo) | rompe | mats farmeables/craft → menos frustración |
-| **HD** | = Normal | baja 1 (no rompe) | alternativa **económica** al Blessing |
-| **Blacksmith Blessing** (6635) | no cambia rate | nivel intacto; se gasta N blessings | sink principal de monedas |
-
-Cantidades oficiales de Blessing por salto (arma típica, desde el tramo donde aplica): **1 → 2 → 4 → 7 → 11 → 16 → 22**. Eso ya es el “rango”: +alto = más blessings por intento = más monedas, sin items custom por salto.
-
-HD + Blessing **no se usan juntos** (no tiene sentido: Blessing ya evita bajar). El jugador elige:
-
-- **Enriched** (más chance, puede romper) ± **Blessing** (caro, equipo intacto), o
-- **HD** (barato, soft fail −1), o
-- **Normal** puro (apuesta).
-
-## Dirección acordada
-
-### Sí
-
-- **Enriched** farmeable y/o fabricable (abrir supply; hoy están trade-locked en item_db).
-- **Blessings comprables con monedas OzRo** (tienda NPC). El gate caro son los niveles altos: rate baja + más blessings por intento.
-- **HD** como vía económica opcional (no favorita, pero útil).
-- Refinado accesible/casual: llegar alto en días/semana OK si se farmea; sigue habiendo suerte y grind.
-- **Faucet de monedas**: NPC con lore + evento temporal de drop en mapa aleatorio (ver abajo).
-- Sin **+N garantizado**, sin **cooldown**.
-
-### No (o aparcado)
-
-- Tickets anti-break / gacha **por tramo** como sistema principal (se “pierden los rangos” custom; el escalado oficial de Blessing basta). Se puede retomar luego si hace falta otro sink/gacha.
-- Safe try que cobre monedas *en el momento del refine* además de comprar Blessings (redundante si Blessing ya se paga en monedas).
-
-### Aún abierto (números / implementación)
-
-- Precio en monedas por Blessing (¿1 coin? ¿tier de coin según pack?).
-- Receta/drop de Enriched (cuántos Oridecon/Elunium, qué mobs, craft NPC).
-- Supply de HD (¿mismo faucet craft barato? ¿drop menor?).
-- Cuántas monedas I–IV existen en el drop event (¿solo Coin I al inicio?).
-- Si hay que relajar `Trade:` de Enriched/HD/Blessing para economía de jugadores.
-
-## Faucet: “bolsa / carroza perdida”
-
-Lore (borrador): un NPC perdió la bolsa de monedas OzRo / se le rompió la carroza; las monedas se esparcieron y los monstruos las están recogiendo. Pide ayuda.
-
-Loop:
-
-1. Hablar con el NPC → activa (o informa) un **mapa aleatorio** por un tiempo.
-2. En ese mapa, los mobs tienen **drop adicional temporal** de monedas OzRo.
-3. Al acabar el timer → otro mapa / cooldown global / “vuelve mañana”.
-4. Opcional: el NPC vende Blessings a cambio de monedas (mismo hub = lore + sink).
-
-Encaja con eventos y no requiere quests largas al día 1. Cacería/exploración/eventos mayores pueden sumar después.
-
-## Economía (borrador)
-
-```
-Enriched     ← farm / craft (abrir supply)
-HD           ← supply barato (opcional; soft fail)
-Blessing     ← tienda por monedas OzRo  ←── sink
-Monedas      ← NPC lore + drop temporal en mapa RNG
-Intento      → mineral (Normal|Enriched|HD) + zeny
-             + Blessings si el jugador las equipa al intento (oficial)
-```
-
-## Riesgos
-
-| Riesgo | Mitigación |
+| Pieza | Rol |
 | --- | --- |
-| Blessing muy barata → +20 trivial | Subir precio coin; el N oficial ya escala 1…22 |
-| Enriched abundante + Blessing barata | Empezar Enriched “molesto de craftar”, no free |
-| Drop event farmeable AFK | Cap de tiempo, mapa con mobs activos, rate baja |
-| Inflación de monedas sin sink | Tienda Blessing primero; luego otros sinks |
-| HD + Blessing confusion | UI/NPC: explicar exclusión; no bundlear |
+| **Blacksmith Blessing** (6635) | Sink: **2× Moneda de Bronce** (`35004`) vía barter de Sigrid (tras quest) |
+| **Enriched** | Abrir farm/craft (slice posterior) |
+| **HD** | Alternativa económica (soft fail −1); no junto con Blessing |
+| **Einar** | Faucet diario de monedas en campos (pool acotado en script) |
 
-## Fuera de este doc
+Blessings oficiales por salto (arma típica): **1 → 2 → 4 → 7 → 11 → 16 → 22**.
 
-Cutins, roadmap cerrado, +N garantizado, cooldowns, tickets por tramo (aparcados).
+## Lore (cerrado con matices)
+
+- **No** “Cofradía de la Botella”. **No** “embotellar el anhelo”.
+- Cast: **Sigrid** (forja, Geffen) + **Kael** (alquimista). Sin Nerí.
+- Sigrid conoció a **Volundr** y aprendió sus técnicas; puede contar su historia si el jugador quiere oírla.
+- Para fabricar bendiciones necesita una **ascua** (progreso espiritual / var de quest, no item de cliente por ahora) + poder usar el **taller / alambique** de un alquimista (Kael).
+
+### Flujo de quest
+
+1. **Sigrid** (Geffen) — historia de Volundr; necesita ascua + taller.
+2. **Logi** (imp, `thor_v01`) — amigo de Volundr; quiz. Acierto → ascua. Fallo → cooldown (Sigrid avisa que se calme).
+3. **Kael** (`alb2trea`) — investiga el naufragio; el jugador trae muestras → confianza / taller.
+4. Vuelta a **Sigrid** → barter Blessing ↔ 2 bronces.
+
+### Einar el Carretero (Alberta)
+
+Visible solo en franjas alrededor de las ventanas. Rutas del día = pool de campos en el script (**autor:** no ampliar el pool sin decisión; no verbalizar esa regla en diálogo).
+
+- **1 h antes** (14:00 / 18:00): llegó; revisa mercancía / carreta.
+- **Evento** 15:00 y 19:00, **30 min**: monedas “regadas”; el jugador puede preguntar por dónde pasó.
+- **1 h después**: lamenta que ya es tarde; monedas perdidas.
+- **Resto del tiempo:** oculto.
+- Anuncio global al abrir ventana: tono de chisme (sin marca de servidor).
+- Drops en el mapa del día mientras dura la ventana:
+  - Bronce `35004` **5%**
+  - Plata `35003` **1%**
+  - Oro `35002` **0.1%**
+
+## Variables / scripts
+
+| Var | Uso |
+| --- | --- |
+| `ozro_volund` | 0..5 progreso quest Sigrid |
+| `ozro_brasa_cd` | `gettimetick(2)` hasta poder reintentar quiz |
+| `$OzRo_CoinMap$` | mapa del día |
+| `$OzRo_CoinUntil` | fin de la ventana activa |
+| `$OzRo_CoinDay` | clave de fecha del mapa |
+
+NPCs: `sigrid.txt`, `logi_imp.txt`, `kael_alquimista.txt`, `einar_carretero.txt`.
+
+## API
+
+Base: `https://ro.ozkr.net/api/…` (maps, items, mobs). Si Cloudflare vuelve a bloquear el agente, hace falta proxy.
+
+## Fuera / después
+
+Enriched craft, HD shop, cutins, item físico “Ascua eterna” (sprite cliente), ajustar TZ si el map-server no está en Bogota.

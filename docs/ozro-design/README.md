@@ -10,7 +10,9 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 | Archivo | Qué |
 |---------|-----|
 | [20-npc-cutins.md](./20-npc-cutins.md) | Cutin en **todos** los NPCs custom |
-| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Economía de refine + usos de monedas OzRo (el Gambler no vuelve) |
+| [hunting-missions-ozro.md](./hunting-missions-ozro.md) | Hunting Missions rewrite: ciudad/día, plata, gacha hats |
+| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Refine + monedas: Sigrid/Logi/Kael/Volundr + faucet Einar |
+| [traduccion-npc.md](./traduccion-npc.md) | Reglas de diálogos ES (tuteo, Latin-1) |
 
 ## Ideas grandes (desarrolladas, no arrancadas)
 

@@ -24,10 +24,11 @@ Herramienta externa en el repo `genkit/` (multi-juego). Para cutins RO usá el p
 
 No uses el perfil `rocutin-flux` para el asset final del cliente: ese es preview/PNG de estilo. El BMP de illust sale de `ro-npc-cutin`.
 
-### Postproceso (no pelearle al framing)
+### Postproceso Flux (no pelearle al framing)
 
 Defaults afinados (no “arreglar” cropeando laterales):
 
+- `edge_mode: chroma` (implícito si el PNG es opaco)
 - `fit: contain` (no `cover_height`: recorta a los costados)
 - fondo: detecta hot-pink de Flux ≈ `(252,5,128)` además de `#FF00FF`
 - `content_pad: 0`, `side_pad: 4`, `top_pad: 8`, alineado abajo
@@ -51,6 +52,50 @@ Barrido opcional en genkit: `scripts/cutin_framing_sweep.py` (siempre con `aspec
 
 ---
 
+## 1b. Pregenerados (Gemini / PSD / JPEG) — path distinto
+
+**No** pases estas imágenes por el path chroma de `ro-npc-cutin`. Ese path asume fondo hot-pink de Flux y hace paste con alpha suave tras Lanczos → halo magenta moteado, grises de estudio y blancos residuales.
+
+| Entrada | Qué trae | `matte` |
+|---|---|---|
+| PNG con transparencia real | Alpha útil (aunque el RGB bajo el alpha sea gris) | `alpha` |
+| JPEG / PNG opaco fondo plano | Blanco / negro / gris de estudio | `flat` (flood desde bordes) |
+| PNG sheet lado a lado | Dos bustos en un canvas | `--split` en el script |
+
+### Qué hace el path hard
+
+Perfil: `genkit/profiles/post/ro-cutin-pregen.yaml` (`edge_mode: hard`).
+
+1. Máscara **binaria** desde alpha: `a > 0` = FG (no subir el threshold: lo opaco se queda opaco).
+2. `contain` a 320×480; RGB con Lanczos, **máscara con NEAREST** (sin feather).
+3. Paste **opaco** sobre `#FF00FF` exacto (sin blend → sin sombra magenta).
+4. `cover_outline`: reborde sólido `(45,28,22)` **montado sobre** el anillo exterior del personaje (tapa el AA/transición del PNG). No usar solo stroke hacia el magenta.
+5. QA: cero fringe rosa; todo píxel que toca magenta es outline o key exacto.
+
+### Comandos
+
+```bash
+cd /home/oz/Code/genkit
+
+# Un retrato (alpha PNG o JPEG fondo plano)
+./run.sh post --profile ro-cutin-pregen \
+  --ref ~/Descargas/kael.jpeg \
+  --out /tmp/ozro_kael.bmp
+
+# Sheet de dos (corta a la mitad y empaqueta)
+python3 scripts/pack_pregenerated_cutin.py \
+  --in ~/Descargas/sigrid_sheet.png --split \
+  --out /tmp/ozro_sigrid.bmp \
+  --out-b /tmp/ozro_sigrid_item.bmp \
+  --preview-dir /tmp/cutin_preview
+```
+
+Overrides útiles del script: `--matte alpha|flat`, `--key-tolerance N`, `--split-x COL`.
+
+Después del BMP: mismo empaque GRF / cableado NPC que abajo (§2–§3).
+
+---
+
 ## 2. Empaquetar (ozro-cli)
 
 ### Path en el GRF
@@ -60,6 +105,22 @@ data/texture/유저인터페이스/illust/<stem>.bmp
 ```
 
 El cliente resuelve cutins bajo `illust/`. Paths coreanos van en **CP949** dentro del GRF; `ozro-cli/tools/grf_pack.py` normaliza componentes.
+
+### Formato BMP (obligatorio)
+
+El Ragexe 2019 **no** carga BMP con header V4/V5 (GIMP/Photoshop/Pillow reciente). Tiene que ser BMP clásico:
+
+| Campo | Valor |
+|---|---|
+| DIB | **40** (`BITMAPINFOHEADER`) |
+| bpp | 24 |
+| compresión | `BI_RGB` (0) |
+| offset píxeles | **54** |
+| tamaño 320×480 | **460854** bytes |
+
+Si el archivo pesa `460938` (u otro) con DIB 124/`BGRs`, el cliente tira `Resource File Loading fail` aunque el path en el GRF sea correcto. Tras retocar en un editor, **re-guardar vía** `genkit` (`ro_cutin_bmp` / `pack_pregenerated_cutin.py`) o convertir a BMP clásico antes de empaquetar.
+
+`@reloadscript` solo recarga el NPC en el server: hay que **actualizar `ozro_cutins.grf` en el cliente** (y reiniciar el cliente si ya estaba abierto).
 
 ### Stack first-wins
 
@@ -166,8 +227,8 @@ python3 tools/npc_textwidth.py npc/custom/ozro/trasher.txt
 
 ## 4. Checklist rápido
 
-1. Genkit `ro-npc-cutin` + prompt de personaje (+ `--seed` si ya elegiste).
-2. Revisar BMP 320×480 magenta; no forzar crop lateral.
+1. Origen: ¿Flux (`ro-npc-cutin`) o pregenerado (`ro-cutin-pregen` / `pack_pregenerated_cutin.py`)? No mezclar paths.
+2. Revisar BMP 320×480: fondo **exacto** `#FF00FF`, reborde sólido, sin halo rosa ni restos de blanco/gris.
 3. Meter en `illust/<stem>.bmp` → `ozro_cutins.grf` → clave 1 en `data.ini`.
 4. NPC: `cutin "<stem>",2` al abrir.
 5. Menús con `prompt` + cancel → `cutin "",255; end;`.
@@ -181,9 +242,11 @@ python3 tools/npc_textwidth.py npc/custom/ozro/trasher.txt
 
 | Dónde | Path |
 |---|---|
-| Perfil Genkit | `genkit/profiles/image/ro-npc-cutin.yaml` |
+| Perfil Genkit (Flux) | `genkit/profiles/image/ro-npc-cutin.yaml` |
+| Perfil post (pregenerados) | `genkit/profiles/post/ro-cutin-pregen.yaml` |
+| Script sheet/QA | `genkit/scripts/pack_pregenerated_cutin.py` |
 | LoRA meta | `genkit/data/loras/rocutin-flux.yaml` |
-| Post Genkit | `ro_cutin_bmp` |
+| Post Genkit | `ro_cutin_bmp` (`edge_mode` chroma\|hard) |
 | Catálogo perfiles | `genkit/docs/usage.md` |
 | GRF / stack | `ozro-cli/patch/data.ini`, `ozro-cli/tools/grf_pack.py` |
 | Ejemplo | `npc/custom/ozro/trasher.txt` |

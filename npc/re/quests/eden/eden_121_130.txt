@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Eden Group Quests - Mission [121-130]
+//= Traduccion ES neutro latinoamericano (tuteo) - OzRo
 //===== By: ==================================================
 //= Capuche
 //===== Current Version: =====================================
@@ -18,179 +19,179 @@
 moc_para01,44,81,3	script	Melody-Jack#1	4_M_MELODY,8,8,{
 	mes "[Melody-Jack]";
 	if (!callfunc("F_HasEdenGroupMark")) {
-		mes "Who the hell are you? Get out of here!";
-		mes "I'm only talking to base level ^FF0000121-130^000000 adventurers.";
+		mes "¿Quién diablos eres? Largate de aquí!";
+		mes "Solo hablo con aventureros de nivel base ^FF0000121-130^000000.";
 	}
 	else if (para_120lv01 == 0)
-		mes "What? do not bother me. I am busy now.";
+		mes "¿Qué? No me molestes. Estoy ocupado ahora.";
 	else if (para_120lv01 == 1) {
-		mes "You got a request from that little girl? The small, talktive and half-naked one over there?";
+		mes "¿Recibiste un pedido de esa chiquilla? La pequeña, parlanchina y medio vestida de allá?";
 		next;
-		select("Say yes.", "Avoid answering.");
+		select("Decir que si.", "Evitar responder.");
 		mes "[Melody-Jack]";
-		mes "No. I do not care It will be fine if you stepped into this room not because you are lost. I need anyone except that kind of fool.";
-		next;
-		mes "[Melody-Jack]";
-		mes "Please listen to me, I will offer you an attractive suggestion.";
+		mes "No. No me importa. Estara bien si entraste a esta habitacion no porque te perdiste. Necesito a cualquiera excepto a ese tipo de idiota.";
 		next;
 		mes "[Melody-Jack]";
-		mes "I am ^ff0000Melody - Jack!^000000 The best man with best dagger skills.";
-		next;
-		mes "Melody-Jack swipes a dagger in your direction.";
+		mes "Escúchame, te hare una oferta atractiva.";
 		next;
 		mes "[Melody-Jack]";
-		mes "I am qualified to take secret missions. And right now you're in luck.";
+		mes "Soy ^ff0000Melody - Jack!^000000 El mejor hombre con las mejores habilidades de daga.";
+		next;
+		mes "Melody-Jack pasa una daga en tu dirección.";
 		next;
 		mes "[Melody-Jack]";
-		mes "It seems that I have to lose one mission, deal and promise, I can not take it right now.";
+		mes "Estoy calificado para tomar misiones secretas. Y ahora mismo tienes suerte.";
 		next;
 		mes "[Melody-Jack]";
-		mes "Take my mission and solve the request of Aigu. I will compensate you.";
+		mes "Parece que tengo que dejar pasar una misión, trato y promesa; no puedo tomarla ahora.";
 		next;
 		mes "[Melody-Jack]";
-		mes "Our deal will be kept as a secret to Aigu. If you do not have 9 lives. Lets start.";
+		mes "Toma mi misión y resuelve el pedido de Aigu. Te compensare.";
+		next;
+		mes "[Melody-Jack]";
+		mes "Nuestro trato se mantendra en secreto ante Aigu. Si no tienes 9 vidas. Empecémos.";
 		para_120lv01 = 2;
 	}
 	else if (para_120lv01 > 1) {
 		mes "......";
 		next;
-		if (select( "Show me the requests!", "Make small-talk." ) == 2) {
+		if (select( "Muéstrame los pedidos!", "Charlar un rato." ) == 2) {
 			mes "[Melody-Jack]";
-			mes "What? Are you interested in me?";
+			mes "¿Qué? Te interesó?";
 			next;
-			switch( select( "I am interested.", "About requests", "About a deal", "What is a promise?" ) ) {
+			switch( select( "Me intereso.", "Sobre los pedidos", "Sobre un trato", "¿Que es una promesa?" ) ) {
 				mes "[Melody-Jack]";
 			case 1:
-				mes "Well go away. I have no interest in you.";
+				mes "Bueno, vete. No me interesas.";
 				close;
 			case 2:
-				mes "I cannot stop it because of my bad credit. It drives me crazy.";
+				mes "No puedo detenerlo por mi mal crédito. Me vuelve loco.";
 				next;
 				mes "[Melody-Jack]";
-				mes "I am lucky to make a double contract with an adventurer like you. They are not included in our contract.";
+				mes "Tuve suerte de hacer un doble contrato con un aventurero como tu. Esos no están incluidos en nuestro contrato.";
 				close;
 			case 3:
-				mes "To be honest I don't think there is anyone worthy of trust. Trust or promises are both silly.";
+				mes "Siendo honesto, no creo que haya nadie digno de confianza. La confianza o las promesas son una tonteria.";
 				next;
 				mes "[Melody-Jack]";
-				mes "I trust only me and my deal. Trust or promises are empty if they ar broken but if a deal is broken there is compensation or revenge.";
+				mes "Solo confío en mi y en mi trato. La confianza o las promesas quedan vacias si se rompen, pero si se rompe un trato hay compensación o venganza.";
 				close;
 			case 4:
-				mes "Who're all of these kids?";
+				mes "¿Quienes son todos estos chicos?";
 				next;
 				mes "[Melody-Jack]";
-				mes "I came out for nothing but I am supposed to fulfill my duty. I don't owe anyone a thing.";
+				mes "Salí a la nada, pero se supone que debo cumplir mi deber. No le debo nada a nadie.";
 				close;
 			}
 		}
 		mes "[Melody-Jack]";
 		if (BaseLevel < 121)
-			mes "Oh, I made a mistake. You are not the level of adventurer I am looking for. I'm looking for base level 121 to 130 adventurers.";
+			mes "Oh, me equivoqué. No eres el nivel de aventurero que busco. Busco aventureros de nivel base 121 a 130.";
 		else if (BaseLevel < 131) {
-			mes "I do not like it but a deal is a deal. Please come back after clearing monsters in the places where Aigu asked to search.";
+			mes "No me gusta, pero un trato es un trato. Vuelve después de limpiar monstruos en los lugares donde Aigu pidió buscar.";
 			next;
-			switch( select( "Thanatos Tower related ", "Rachel Shrine related ", "Nameless Island related ", "Abyss Lake related " ) ) {
+			switch( select( "Relacionado con Torre de Thanatos ", "Relacionado con Santuario de Rachel ", "Relacionado con Isla Sin Nombre ", "Relacionado con Abyss Lake " ) ) {
 				mes "[Melody-Jack]";
 			case 1:
-				mes "Thanatos tower is the most annoying place. Do not worry about your compensation. I keep my word.";
+				mes "La Torre de Thanatos es el lugar más molesto. No te preocupes por tu compensación. Cumplo mi palabra.";
 				next;
 				switch( select( "Baroness of Retribution", "Lady Solace", "Mistress of Shelter", "Dame of Sentinel" ) ) {
 					mes "[Melody-Jack]";
 				case 1:
 					if (checkquest(13120,PLAYTIME) == 0)
-						mes "I think I finished today's performance. I cannot relax what if monsters show up suddenly.";
+						mes "Creo que terminé la actuación de hoy. No puedo relajarme por si los monstruos aparecen de golpe.";
 					else if (checkquest(13119,HUNTING) == 1) {
 						cutin "½Å¹úÀÇ´ëÇàÀÚÄ«µå",3;  //retribution_card
-						mes "I do not like that creature not because Aigu doesn't like them... How dare you? Who is punishing whom?";
+						mes "No me gusta esa criatura, no porque a Aigu no le gusten... ¿Cómo te atreves? Quién castiga a quien?";
 						next;
 						mes "[Melody-Jack]";
-						mes "These are some of the most dangerous creatures in the world. These creatures deserve no justice.";
+						mes "Son de las criaturas más peligrosas del mundo. No merecen justicia.";
 						next;
 						cutin "",255;
 						mes "[Melody-Jack]";
-						mes "Of course you can trust me. Because I believe in real deals. Lets sweep the creatures away.";
+						mes "Claro que puedes confiar en mi. Porque creo en tratos de verdad. Limpiemos a esas criaturas.";
 					}
 					else if (checkquest(13119,HUNTING) == 2) {
-						mes "Did you clear them? So that does not bother that little boy for a day. Good job.";
+						mes "¿Las limpiaste? Así que no molestan a ese chiquillo por un día. Buen trabajo.";
 						callsub S_Quest,13119,13120,1;
 					}
 					else {
 						cutin "½Å¹úÀÇ´ëÇàÀÚÄ«µå",3;  //retribution_card
-						mes "As you know, Thanatos Tower is where Aigu cares the most. It is the most dangerous place in some ways.";
+						mes "Como sabes, la Torre de Thanatos es donde más le importa a Aigu. Es el lugar más peligroso en ciertos sentidos.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Please clear monsters to help Aigu. Amateurs will make things messy.";
+						mes "Por favor limpia monstruos para ayudar a Aigu. Los aficionados solo ensucian las cosas.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "There must be a lot of them. Do not forget to keep this a secret. ";
+							mes "Debe haber muchos. No olvides mantener esto en secreto. ";
 							callsub S_Quest,13120,13119;
 						}
 					}
 					close;
 				case 2:
 					if (checkquest(13122,PLAYTIME) == 0)
-						mes "I think I finished today's performance. I can not relax... What if monsters show up suddenly?";
+						mes "Creo que terminé la actuación de hoy. No puedo relajarme... ¿Y si aparecen monstruos de golpe?";
 					else if (checkquest(13121,HUNTING) == 1) {
 						cutin "À§·ÎÇÏ´ÂÀÚ",3;  //solace_card
-						mes "The building does not seem to be designed by human beings and a strange melody is always playing there.";
+						mes "El edificio no parece diseñado por humanos y siempre suena una melodía extraña.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Do not fall into the mood of the melody because that can be your last song you hear.";
+						mes "No te dejes llevar por el animo de la melodía, porque puede ser la última canción que oigas.";
 						next;
 						cutin "",255;
 						mes "[Melody-Jack]";
-						mes "Remember, there is strange music as sharp as knife to kill people in the world.";
+						mes "Recuerda, en el mundo hay música extraña tan afilada como un cuchillo para matar gente.";
 					}
 					else if (checkquest(13121,HUNTING) == 2) {
-						mes "Have you ever heard the melody they are playing? You will have a chance if that little boy begins to play the performance again.";
+						mes "¿Oíste la melodía que tocan? Tendras otra oportunidad si ese chiquillo vuelve a empezar la actuación.";
 						callsub S_Quest,13121,13122,1;
 					}
 					else {
 						cutin "À§·ÎÇÏ´ÂÀÚ",3;  //solace_card
-						mes "Beautiful melody. Maybe it sounds beautiful because creatures are playing.";
+						mes "Hermosa melodía. Quizás suena hermosa porque la tocan criaturas.";
 						next;
 						mes "[Melody-Jack]";
-						mes "However that is another obstacle. A deal is prior to personal interest anytime. So clear Lady Solace.";
+						mes "Sin embargo, es otro obstaculo. Un trato va antes que el interés personal siempre. Así que limpia a Lady Solace.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "We are just keeping our end of the deal. Clear those creatures now.";
+							mes "Solo estamos cumpliendo nuestra parte del trato. Limpia esas criaturas ahora.";
 							callsub S_Quest,13122,13121;
 						}
 					}
 					close;
 				case 3:
 					if (checkquest(13124,PLAYTIME) == 0)
-						mes "I think I finished today's performance. I can not relax... What if monsters show up suddenly?";
+						mes "Creo que terminé la actuación de hoy. No puedo relajarme... ¿Y si aparecen monstruos de golpe?";
 					else if (checkquest(13123,HUNTING) == 1) {
 						cutin "¾È½ÄÀ»ÁÖ´ÂÀÚÄ«µå",3;  //shelter_card
-						mes "Do you know an angel that turned into a monster? I do not know if it was an angel or not. But its appearance was an angel.";
+						mes "¿Conoces a un ángel que se volvió monstruo? No sé si era un ángel o no. Pero su apariencia era de ángel.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Do not panic due to beautiful appearances regardless if it is an angel or a creature. You should do your job.";
+						mes "No te asustes por apariencias hermosas, sea ángel o criatura. Debes hacer tu trabajo.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Everything has its time. Maybe you requested this because that time has come.";
+						mes "Todo tiene su tiempo. Quizás pediste esto porque llego ese momento.";
 						cutin "",255;
 					}
 					else if (checkquest(13123,HUNTING) == 2) {
-						mes "Good. Let me know if someone is looking for me. If so, I might need to change the details of the deal.";
+						mes "Bien. Avísame si alguien me busca. Si es así, quizás tenga que cambiar los detalles del trato.";
 						callsub S_Quest,13123,13124,1;
 					}
 					else {
 						cutin "¾È½ÄÀ»ÁÖ´ÂÀÚÄ«µå",3;  //shelter_card
-						mes "Do you know an angel that turned into a monster? I do not know if it was an angel or not. But its appearance was an angel.";
+						mes "¿Conoces a un ángel que se volvió monstruo? No sé si era un ángel o no. Pero su apariencia era de ángel.";
 						next;
 						mes "[Melody-Jack]";
-						mes "I don't care if it is a real angel or just a creature. Clear Mistress of Shelter.";
+						mes "No me importa si es un ángel de verdad o solo una criatura. Limpia a Mistress of Shelter.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "Dying flowers fall down by rain and wind. That is what you have to do.";
+							mes "Las flores que mueren caen con la lluvia y el viento. Eso es lo que tienes que hacer.";
 							emotion ET_BEST;
 							callsub S_Quest,13124,13123;
 						}
@@ -198,72 +199,72 @@ moc_para01,44,81,3	script	Melody-Jack#1	4_M_MELODY,8,8,{
 					close;
 				case 4:
 					if (checkquest(13126,PLAYTIME) == 0)
-						mes "I finished my performance for today. I can not relax what if monsters show up suddenly.";
+						mes "Termine la actuación de hoy. No puedo relajarme por si aparecen monstruos de golpe.";
 					else if (checkquest(13125,HUNTING) == 1) {
 						cutin "°¨½ÃÇÏ´ÂÀÚÄ«µå",3;  //observation_card
-						mes "You may have felt they are watching once you stepped into the upper area of Thanatos Tower.";
+						mes "Quizás sentiste que te observan una vez que pisaste el área alta de la Torre de Thanatos.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Dame of Sentinel is not easy to handle so be sure to be ready to fight.";
+						mes "Dame of Sentinel no es fácil de manejar, así que asegúrate de estar listo para pelear.";
 						next;
 						mes "[Melody-Jack]";
-						mes "It is a fine day to die. It will be you or them so do your best.";
+						mes "Es un buen día para morir. Seras tu o ellos, así que da lo mejor de ti.";
 						cutin "",255;
 					}
 					else if (checkquest(13125,HUNTING) == 2) {
-						mes "You look fine. Maybe you are better than I thought? I did not check with my eyes though.";
+						mes "Te ves bien. ¿Quizás eres mejor de lo que pensé? Aunque no lo comprobe con mis ojos.";
 						callsub S_Quest,13125,13126,1;
 					}
 					else {
 						cutin "°¨½ÃÇÏ´ÂÀÚÄ«µå",3;  //observation_card
-						mes "You will meet them if Aigu requests. The Dame of Sentinels.";
+						mes "Los encontrarás si Aigu lo pide. Las Dame of Sentinel.";
 						next;
 						mes "[Melody-Jack]";
-						mes "I wish they are cleared as well for her to request this adventure easily.";
+						mes "Ojala también las limpien para que ella pueda pedir esta aventura con facilidad.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "A request for a request... Whatever.";
+							mes "Un pedido por un pedido... Como sea.";
 							callsub S_Quest,13126,13125;
 						}
 					}
 					close;
 				}
 			case 2:
-				mes "Aigu's adventure leads to Rachel Shrine. Okay... It is not strange if ^FF0000that human^000000 Aigu looking for is found anywhere.";
+				mes "La aventura de Aigu lleva al Santuario de Rachel. Bien... No sería extraño que ^FF0000ese humano^000000 que busca Aigu aparezca en cualquier lado.";
 				next;
-				switch( select( "Vanberk and Isilla", "Hodremlin", "Agav and Echio" ) ) {
+				switch( select( "Vanberk e Isilla", "Hodremlin", "Agav y Echio" ) ) {
 					mes "[Melody-Jack]";
 				case 1:
 					if (checkquest(13128,PLAYTIME) == 0)
-						mes "You may take a rest for a day. You cleared enough but fanatic is increased.";
+						mes "Puedes descansar un día. Limpiaste suficiente, pero los fanáticos aumentan.";
 					else if (checkquest(13127,HUNTING) == 1) {
 						cutin "ÀÌ½Ç¶óÄ«µå",3;  //isilla_card
-						mes "Someone who believes they are right are the most dangerous. This world is full of fools.";
+						mes "Quién cree que tiene la razon es el más peligroso. Este mundo esta lleno de idiotas.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Finally force others to believe what they believe. Lets clear Vanberk and Isilla.";
+						mes "Al final obligan a otros a creer lo que ellos creen. Limpiemos a Vanberk e Isilla.";
 						next;
 						mes "[Melody-Jack]";
-						mes "It is not my business. But this time is different. A little boy might be in a danger so lets hurry to clear these monsters.";
+						mes "No es asunto mio. Pero esta vez es distinto. Ese chiquillo podría estar en peligro, así que demos prisa limpiando estos monstruos.";
 						cutin "",255;
 					}
 					else if (checkquest(13127,HUNTING) == 2) {
-						mes "Just a day. Will be fine.";
+						mes "Solo un día. Estara bien.";
 						callsub S_Quest,13127,13128,1;
 					}
 					else {
 						cutin "ÆÇº£¸£Å©Ä«µå",3;  //vanberk_card
-						mes "Sanctuary in Rachel is prohibited to normal people from entering. You gotta know that.";
+						mes "El santuario en Rachel esta prohibido para la gente normal. Tienes que saberlo.";
 						next;
 						mes "[Melody-Jack]";
-						mes "They think they can find a clue there but it is not a safe place. You should clear Vanberk and Isilla in advance.";
+						mes "Creen que pueden hallár una pista ahí, pero no es un lugar seguro. Deberías limpiar a Vanberk e Isilla de antemano.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "Clear all as quickly as you can.";
+							mes "Límpialos todos tan rápido como puedas.";
 							emotion ET_SPARK;
 							callsub S_Quest,13128,13127;
 						}
@@ -271,197 +272,197 @@ moc_para01,44,81,3	script	Melody-Jack#1	4_M_MELODY,8,8,{
 					close;
 				case 2:
 					if (checkquest(13130,PLAYTIME) == 0)
-						mes "Unknown mosters are dangerous so clear them first. I will inform you if something happens.";
+						mes "Los monstruos desconocidos son peligrosos, así que limpielos primero. Te avisare si pasa algo.";
 					else if (checkquest(13129,HUNTING) == 1) {
 						cutin "È£µå·½¸°Ä«µå",3;  //hodremlin_card
-						mes "Cold teeth might be approaching. Its teeth are faster than your hands.";
+						mes "Dientes fríos podrían acercarse. Sus dientes son más rápidos que tus manos.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Rachel sanctuary will be approaching from everywhere. You should be careful of this one.";
+						mes "El santuario de Rachel se acerca desde todos lados. Deberías tener cuidado con este.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Just think of the job at hand. That will be enough.";
+						mes "Solo piensa en el trabajo que tienes entre manos. Eso bastará.";
 						cutin "",255;
 					}
 					else if (checkquest(13129,HUNTING) == 2) {
-						mes "I am not that worried but are you safe? Not bitten?";
+						mes "¿No estoy tan preocupado, pero estas a salvo? No te mordieron?";
 						callsub S_Quest,13129,13130,1;
 					}
 					else {
 						cutin "È£µå·½¸°Ä«µå",3;  //hodremlin_card
-						mes "Fanatics are a problem. A more serious problem is that they show up suddenly.";
+						mes "Los fanáticos son un problema. Un problema más serio es que aparecen de golpe.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Get rid of ^FF0000Hodremlin^000000 without any hesitation. Because they are very dangerous.";
+						mes "Deshazte de ^FF0000Hodremlin^000000 sin dudarlo. Porque son muy peligrosos.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "They need faster hands than a head. I do not worry but you should be careful.";
+							mes "Necesitan manos más rápidas que la cabeza. Yo no me preocupo, pero tu ten cuidado.";
 							callsub S_Quest,13130,13129;
 						}
 					}
 					close;
 				case 3:
 					if (checkquest(13132,PLAYTIME) == 0)
-						mes "If you can talk. There are no requests right now. Take a rest for the day.";
+						mes "Si puedes hablar. No hay pedidos ahora. Descansa el día.";
 					else if (checkquest(13131,HUNTING) == 1) {
 						cutin "¿¡Å°¿ÀÄ«µå",3;  //echio_card
-						mes "Full of madness here. I just feel disgusting.";
+						mes "Lleno de locura aquí. Solo me da asco.";
 						next;
 						mes "[Melody-Jack]";
-						mes "It is my feeling but you might like it. I am sure ^FF0000Agav^000000 and ^FF0000Echio^000000 will not like you.";
+						mes "Es mi sensacion, pero a ti quizás te guste. Estoy seguro de que a ^FF0000Agav^000000 y ^FF0000Echio^000000 no les gustaras.";
 						next;
 						mes "[Melody-Jack]";
-						mes "They will run into you. Do not hesitate and keep focused on the job.";
+						mes "Correran hacia ti. No dudes y mantente enfocado en el trabajo.";
 						cutin "",255;
 					}
 					else if (checkquest(13131,HUNTING) == 2) {
-						mes "Found anyone? I wouldn't worry. A promise ia a promise and a deal is a deal.";
+						mes "¿Encontraste a alguien? Yo no me preocuparia. Una promesa es una promesa y un trato es un trato.";
 						callsub S_Quest,13131,13132,1;
 					}
 					else {
 						cutin "¾Æ°¡ºêÄ«µå",3;  //agav_card
-						mes "It is true that it is getting more dangerous inside of Rachel sanctuary, but Aigu will not care for things we are not sure.";
+						mes "Es cierto que se pone más peligroso dentro del santuario de Rachel, pero a Aigu no le importan las cosas de las que no estamos seguros.";
 						next;
 						mes "[Melody-Jack]";
-						mes "That was not that bad. But someone needs to help? Lets clear ^FF0000Agav^000000 and ^FF0000Echio^000000 inside of Rachel Shrine.";
+						mes "No estuvo tan mal. ¿Pero alguien necesita ayudar? Limpiemos a ^FF0000Agav^000000 y ^FF0000Echio^000000 dentro del Santuario de Rachel.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "I cannot leave so farewell.";
+							mes "No puedo irme, así que adios.";
 							callsub S_Quest,13132,13131;
 						}
 					}
 					close;
 				}
 			case 3:
-				mes "Nameless Island is not known to usual adventurers. Aigu is also interested in there.";
+				mes "La Isla Sin Nombre no es conocida por los aventureros comunes. Aigu también se interesa por ahí.";
 				next;
-				switch( select( "Ragged Zombie Hunting", "Zombie Slaughter Hunting", "Banshee Hunting" ) ) {
+				switch( select( "Caza de Ragged Zombie", "Caza de Zombie Slaughter", "Caza de Banshee" ) ) {
 					mes "[Melody-Jack]";
 				case 1:
 					if (checkquest(13134,PLAYTIME) == 0)
-						mes "Ragged Zombie is reduced. It is a good time to proceed Aigu's request for a minute.";
+						mes "Ragged Zombie se redujo. Es un buen momento para avanzar el pedido de Aigu un rato.";
 					else if (checkquest(13133,HUNTING) == 1) {
 						cutin "´©´õ±âÁ»ºñÄ«µå",3;  //ragged_zombie_card
-						mes "It is easy to meet everything on Nameless Island. So boring.";
+						mes "Es fácil encontrarlo todo en la Isla Sin Nombre. Que aburrido.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Get rid of it and help Aigu and the other adventurers.";
+						mes "Deshazte de ello y ayuda a Aigu y a los demás aventureros.";
 						cutin "",255;
 					}
 					else if (checkquest(13133,HUNTING) == 2) {
-						mes "Did you take a bath? It smells in here. But I am sure that you had a hard time with the smell.";
+						mes "¿Te bañaste? Huele aquí. Pero estoy seguro de que pasaste un mal rato con el olor.";
 						callsub S_Quest,13133,13134,1;
 					}
 					else {
 						cutin "´©´õ±âÁ»ºñÄ«µå",3;  //ragged_zombie_card
-						mes "The dead come back at night. Comes back sounds strange. Lets cut the crap.";
+						mes "Los muertos vuelven de noche. Volver suena raro. Bastante de tonterias.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Wish to clear ^FF0000Ragged Zombie^000000. It is easy because they show up everywhere.";
+						mes "Quiero que limpies ^FF0000Ragged Zombie^000000. Es fácil porque aparecen por todos lados.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "Take a ^FF0000bath^000000 and you won't smell anymore.";
+							mes "Date un ^FF0000baño^000000 y ya no oleras.";
 							callsub S_Quest,13134,13133;
 						}
 					}
 					close;
 				case 2:
 					if (checkquest(13136,PLAYTIME) == 0)
-						mes "I know the request to Nameless Island is not easy but I will be happy if you join again.";
+						mes "Sé que el pedido a la Isla Sin Nombre no es fácil, pero me alegra si te unes otra vez.";
 					else if (checkquest(13135,HUNTING) == 1) {
 						cutin "Á»ºñ½½·¯ÅÍÄ«µå",3;  //zombie_slaughter_card
-						mes "It was not easy for me either to step into Nameless Island. I am not that patient.";
+						mes "Tampoco fue fácil para mi pisar la Isla Sin Nombre. No soy tan paciente.";
 						next;
 						mes "[Melody-Jack]";
-						mes "But adventurers should challenge once. ^FF0000Zombie Slaughter^000000 is worth clearing.";
+						mes "Pero los aventureros deberían desafiarse alguna vez. ^FF0000Zombie Slaughter^000000 vale la pena limpiarlo.";
 						cutin "",255;
 					}
 					else if (checkquest(13135,HUNTING) == 2) {
-						mes "You are quite good! You cleared them. It will take time to return.";
+						mes "Eres bastante bueno! Los limpiaste. Tomara tiempo volver.";
 						callsub S_Quest,13135,13136,1;
 					}
 					else {
 						cutin "Á»ºñ½½·¯ÅÍÄ«µå",3;  //zombie_slaughter_card
-						mes "They are dangerous unlike Ragged Zombie because they swing something sharp.";
+						mes "Son peligrosos a diferencia de Ragged Zombie porque agitan algo afilado.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Please clear ^FF0000Zombie Slaughter^000000. Be careful to avoid their blades.";
+						mes "Por favor limpia ^FF0000Zombie Slaughter^000000. Ten cuidado de evitar sus hojas.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "You've got many things to take care of so I will hold my words. Clear them.";
+							mes "Tienes muchas cosas de que ocuparte, así que me guardo las palabras. Límpialos.";
 							callsub S_Quest,13136,13135;
 						}
 					}
 					close;
 				case 3:
 					if (checkquest(13138,PLAYTIME) == 0)
-						mes "Banshee is cleared. Request is solved anyway but it is not the end. It will be required again sooner or later.";
+						mes "Banshee esta limpio. El pedido se resolvio de todos modos, pero no es el final. Se pedira otra vez tarde o temprano.";
 					else if (checkquest(13137,HUNTING) == 1) {
 						cutin "¹ê½ÃÄ«µå",3;  //banshee_card
-						mes "You will see there are unwelcoming things while adventuring sometimes regardless of monsters and companions.";
+						mes "Veras que a veces hay cosas poco bienvenidas mientras aventuras, sin importar monstruos y compañeros.";
 						next;
 						mes "[Melody-Jack]";
-						mes "This request is like that for me. I just do not like creatures or the reason of giving this request.";
+						mes "Este pedido es así para mi. Simplemente no me gustan las criaturas ni el motivo de dar este pedido.";
 						cutin "",255;
 					}
 					else if (checkquest(13137,HUNTING) == 2) {
-						mes "You must be tired. You went to that tough place beyond your capability. Do not be angry. I will reward you for that.";
+						mes "Debes estar cansado. Fuiste a ese lugar duro más allá de tu capacidad. No te enojes. Te recompensare por eso.";
 						callsub S_Quest,13137,13138,1;
 					}
 					else {
 						cutin "¹ê½ÃÄ«µå",3;  //banshee_card
-						mes "Please clear ^FF0000Banshee^000000 inside of Nameless Island. Do not say no. You know it is for Aigu as well.";
+						mes "Por favor limpia ^FF0000Banshee^000000 dentro de la Isla Sin Nombre. No digas que no. Sabes que también es por Aigu.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Both Banshee and Aigu are annoying. I would not do this request but you will be different. Right?";
+						mes "Tanto Banshee como Aigu son molestos. Yo no haría este pedido, pero tú serás distinto. ¿verdad?";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "See? Someone needs this request. Clear ^FF0000Banshees^000000 at Nameless Island.";
+							mes "¿Ves? Alguien necesita este pedido. Limpia ^FF0000Banshee^000000 en la Isla Sin Nombre.";
 							callsub S_Quest,13138,13137;
 						}
 					}
 					close;
 				}
 			case 4:
-				mes "Abyss Lake has requests from a little girl. Very dilligent.";
+				mes "Abyss Lake tiene pedidos de una chiquilla. Muy diligente.";
 				next;
-				if (select( "Ferus and Bewler are cleared.", "Gold and Blue Acidus are cleared." ) == 1) {
+				if (select( "Ferus y Bewler están limpios.", "Gold y Blue Acidus están limpios." ) == 1) {
 					mes "[Melody-Jack]";
 					if (checkquest(13140,PLAYTIME) == 0)
-						mes "Green dragons and Red dragons remind me of watermelons.";
+						mes "Los dragones verdes y los dragones rojos me recuerdan a las sandías.";
 					else if (checkquest(13139,HUNTING) == 1) {
 						cutin "·¹µåÆä·¯½ºÄ«µå",3;  //ferus_card
-						mes "Abyss Lake... Do you possibly know how to get in there? You are not an adventurer with that information?";
+						mes "Abyss Lake... ¿Por casualidad sabes como entrar? No eres un aventurero con esa información?";
 						next;
 						mes "[Melody-Jack]";
-						mes "Just in case I will give you a clue that a key and an entrance are going to be found around there.";
+						mes "Por si acaso te dare una pista: una llave y una entrada se encuentran por ahí cerca.";
 						cutin "",255;
 					}
 					else if (checkquest(13139,HUNTING) == 2) {
-						mes "Did you clear all of the dragons? Take a rest for a day.";
+						mes "¿Limpiaste a todos los dragones? Descansa un día.";
 						callsub S_Quest,13139,13140,1;
 					}
 					else {
 						cutin "±×¸°Æä·¯½ºÄ«µå",3;  //ferus__card
-						mes "Abyss Lake is full of dragons in and out. Dragons are not that special but there are so many.";
+						mes "Abyss Lake esta lleno de dragones por dentro y por fuera. Los dragones no son tan especiales, pero hay tantos.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Which one is more dangerous between Ferus and Bewler? I do not know. Clear both of them.";
+						mes "¿Cuál es más peligroso entre Ferus y Bewler? No lo se. Limpia a los dos.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "Neither green nor red are disturbing. But regardless, come back after clearing all.";
+							mes "Ni el verde ni el rojo molestan. Pero igual, vuelve después de limpiarlos a todos.";
 							callsub S_Quest,13140,13139;
 						}
 					}
@@ -469,30 +470,30 @@ moc_para01,44,81,3	script	Melody-Jack#1	4_M_MELODY,8,8,{
 				else {
 					mes "[Melody-Jack]";
 					if (checkquest(13142,PLAYTIME) == 0)
-						mes "Take a rest. We should go and subdue Acidus dragons again.";
+						mes "Descansa. Deberíamos ir a someter a los dragones Acidus otra vez.";
 					else if (checkquest(13141,HUNTING) == 1) {
 						cutin "ºí·ç¾î½Ã´õ½ºÄ«µå",3;  //acidus__card
-						mes "Abyss Lake is not close. But it is worth visiting.";
+						mes "Abyss Lake no queda cerca. Pero vale la pena visitarlo.";
 						next;
 						mes "[Melody-Jack]";
-						mes "This is technically a training exercise but just pretend you are helping someone. There will be a reward.";
+						mes "Técnicamente es un ejercicio de entrenamiento, pero finge que estas ayudando a alguien. Habrá recompensa.";
 						cutin "",255;
 					}
 					else if (checkquest(13141,HUNTING) == 2) {
-						mes "You are more of a talented adventurer than I thought. If you found a tactic, take care of it next time. This study is up to you.";
+						mes "Eres un aventurero con más talento de lo que pensé. Si encontraste una tactica, encargate la próxima vez. Este estudio depende de ti.";
 						callsub S_Quest,13141,13142,1;
 					}
 					else {
 						cutin "°ñµå¾î½Ã´õ½º",3;  //acidus_card
-						mes "There is a cave where dragons are living inside of Abyss Lake. There are so many but flying things are annoying.";
+						mes "Hay una cueva donde viven dragones dentro de Abyss Lake. Hay tantos, pero las cosas que vuelan molestan.";
 						next;
 						mes "[Melody-Jack]";
-						mes "Subdue them as best as you can. Do not mind their colors because they are all to be cleared.";
+						mes "Sometelos lo mejor que puedas. No te fijes en sus colores porque todos hay que limpiarlos.";
 						next;
 						cutin "",255;
-						if (select( "Take the request.", "Stop." ) == 1) {
+						if (select( "Tomar el pedido.", "Detener." ) == 1) {
 							mes "[Melody-Jack]";
-							mes "Subdue the Gold and Blue Acidus monsters at the last level of Abyss Lake.";
+							mes "Somete a los monstruos Gold y Blue Acidus en el último nivel de Abyss Lake.";
 							callsub S_Quest,13142,13141;
 						}
 					}
@@ -501,23 +502,23 @@ moc_para01,44,81,3	script	Melody-Jack#1	4_M_MELODY,8,8,{
 			}
 		}
 		else {
-			mes "You finished helping Aigu or did you quit? Anyways I have no more business for you. ";
+			mes "¿Terminaste de ayudar a Aigu o abandonaste? En fin, ya no tengo asuntos contigo. ";
 			next;
 			callsub S_Erasequest,
 				13119,"Baroness of Retribution",
 				13121,"Lady Solace",
 				13123,"Mistress of Shelter",
 				13125,"Dame of Sentinel",
-				13127,"Vanberk and Isilla",
+				13127,"Vanberk e Isilla",
 				13129,"Hodremlin",
-				13131,"Agav and Echio",
+				13131,"Agav y Echio",
 				13133,"Ragged Zombie",
 				13135,"Zombie Slaughter",
 				13137,"Banshee",
 				13139,"Ferus ",
 				13141,"Acidus";
 			mes "[Melody-Jack]";
-			mes "I am not sure if you found what you are looking for... I cannot be involved anymore. Thanks.";
+			mes "No sé si encontraste lo que buscabas... Ya no puedo involucrarme. Gracias.";
 		}
 	}
 	close;
@@ -540,11 +541,11 @@ S_Erasequest:
 		case 0:
 		case 1:
 			mes "[Melody-Jack]";
-			mes getarg(.@i+1) +" is cleared. No need to have more requests.";
+			mes getarg(.@i+1) +" esta limpio. No hace falta tener más pedidos.";
 			break;
 		case 2:
 			mes "[Melody-Jack]";
-			mes getarg(.@i+1) +" is cleared. A deal is a deal. I need to get paid.";
+			mes getarg(.@i+1) +" esta limpio. Un trato es un trato. Debo cobrar.";
 			getexp 900000,200000;
 			break;
 		}
@@ -556,7 +557,7 @@ OnTouch_:
 	if (para_120lv01 == 1) {
 		emotion ET_SURPRISE;
 		mes "[Melody-Jack]";
-		mes "Hey there! ... Wait.?";
+		mes "¡Hey, tú! ... ¿Espera?";
 		close;
 	}
 	end;
@@ -565,143 +566,143 @@ OnTouch_:
 moc_para01,17,77,5	script	Aigu#1	4_F_IU,{
 	mes "[Aigu]";
 	if (!callfunc("F_HasEdenGroupMark")) {
-		mes "Oh, why aren't you a part of Eden Group?";
-		mes "I'm only talking to base level ^FF0000121-130^000000 adventurers.";
+		mes "¿Oh, por que no formás parte del Grupo Eden?";
+		mes "Solo hablo con aventureros de nivel base ^FF0000121-130^000000.";
 	}
 	else if (para_120lv01 == 0) {
 		cutin "igu01",2;
-		mes "Hi? A fine day like today. Can I ask for a favor? I heard that adventurers in Eden Group are nice.";
+		mes "¿Hola? Un día tan lindo como hoy. ¿Puedo pedirte un favor? Oí que los aventureros del Grupo Eden son amables.";
 		next;
-		if (select( "I'm not the nice kind.", "Sure, I'll help." ) == 1) {
+		if (select( "No soy del tipo amable.", "Claro, te ayudo." ) == 1) {
 			cutin "igu05",2;
 			mes "[Aigu]";
-			mes "yek.. I hate.";
+			mes "Ugh.. Te odio.";
 		}
 		else {
 			cutin "igu03",2;
 			mes "[Aigu]";
-			mes "Really? I will introduce myself! I am the head of the ^ff0000Dandelion band Aigu.^000000";
+			mes "¿En serio? Me presentare! Soy la líder de la ^ff0000banda Dandelion, Aigu.^000000";
 			next;
 			mes "[Aigu]";
-			mes "I just came back from a local performance. There is someone I wanted to meet but is missing now so I came to Eden Group for a request.";
+			mes "Acabo de volver de una actuación local. Hay alguien a quien quería ver pero ahora esta perdido, así que vine al Grupo Eden por un pedido.";
 			next;
 			mes "[Aigu]";
-			mes "I just decided to make a request by myself because no one is in charge and everyone is busy. Thanks for the help.";
+			mes "Decidí hacer el pedido yo misma porque nadie esta a cargo y todos están ocupados. Gracias por la ayuda.";
 			para_120lv01 = 1;
 		}
 	}
 	else if (para_120lv01 > 0) {
 		cutin "igu01",2;
-		mes "It is nice to come back to Midgard! Very exciting as the first day.";
+		mes "Que bueno volver a Midgard! Tan emociónante como el primer día.";
 		next;
-		if (select( "What is your request?", "Talk about something else." ) == 2) {
+		if (select( "¿Cuál es tu pedido?", "Hablar de otra cosa." ) == 2) {
 			cutin "igu01",2;
 			mes "[Aigu]";
-			mes "Dandelion band travels all around the world and conveys healing music to people";
+			mes "La banda Dandelion viaja por todo el mundo y lleva música sanadora a la gente";
 			next;
 			cutin "igu02",2;
 			mes "[Aigu]";
-			mes "Actually our songs have no magic but I am sure it helps people because I am singing.";
+			mes "En realidad nuestras canciones no tienen magia, pero estoy segura de que ayudan a la gente porque yo canto.";
 		}
 		else if (BaseLevel < 121) {
 			cutin "igu04",2;
 			mes "[Aigu]";
-			mes "I think it is difficult for you to get my request? For now, I think it will make more people lost. How about widening your sight by travelling?";
+			mes "Creo que es difícil para ti tomar mi pedido. Por ahora, creo que haría que más gente se pierda. ¿Qué tal ampliar tu mirada viajando?";
 		}
 		else if (BaseLevel < 131) {
 			mes "[Aigu]";
-			mes "I made a shelter for someone I am looking for and lost adventurers. I want to know which adventurer has been there.";
+			mes "Hice un refugio para alguien a quien busco y para aventureros perdidos. Quiero saber que aventurero ha estado ahí.";
 			next;
-			switch( select( "Thanatos Tower search", "Rachel Sanctuary search", "Nameless Island search", "Abyss Lake search" ) ) {
+			switch( select( "Búsqueda en Torre de Thanatos", "Búsqueda en Santuario de Rachel", "Búsqueda en Isla Sin Nombre", "Búsqueda en Abyss Lake" ) ) {
 				mes "[Aigu]";
 			case 1:
 				if (checkquest(13115,PLAYTIME) == 0)
-					mes "I will ask to search again after for a while because there is hope since a trace of someone was found.";
+					mes "Pedire buscar otra vez dentro de un rato porque hay esperanza: se encontro un rastro de alguien.";
 				else if (isbegin_quest(13111) == 1) {
 					cutin "igu04",2;
-					mes "You know someone went there but you do not know who that is? Thank you. But let me ask you to search again tomorrow since we do not know who it is.";
+					mes "¿Sabes que alguien fue allí pero no sabes quien es? Gracias. Pero te pediré buscar otra vez mañana, ya que no sabemos quién es.";
 					callsub S_Quest,13111,13115,1250000,300000;
 				}
 				else if (isbegin_quest(13107) == 1)
-					mes "You may find shelter on top of the tower. Even that shelter only has water and a bonfire.";
+					mes "Puedes encontrar un refugio en la cima de la torre. Aunque ese refugio solo tenga agua y una fogata.";
 				else {
-					mes "Adventurers are easily lost because of dangerous monsters and the height of thanatos tower. But it isn't impossible for some adventurers so please check for me.";
+					mes "Los aventureros se pierden fácil por monstruos peligrosos y la altura de la Torre de Thanatos. Pero no es imposible para algunos, así que revisa por mi.";
 					next;
-					if (select( "Begin to search.", "Cancel." ) == 1) {
+					if (select( "Empezar a buscar.", "Cancelar." ) == 1) {
 						mes "[Aigu]";
-						mes "Thanatos tower is north of the Schwarzwald Republic! It is not far from Juno or Hugel.";
+						mes "La Torre de Thanatos queda al norte de la República de Schwarzwald! No esta lejos de Juno o Hugel.";
 						callsub S_Quest,13115,13107;// Thanatos Tower Search
 					}
 				}
 				break;
 			case 2:
 				if (checkquest(13116,PLAYTIME) == 0)
-					mes "Searching Rachel was enough. I will ask you again after a while.";
+					mes "Buscar en Rachel fue suficiente. Te lo pediré otra vez dentro de un rato.";
 				else if (isbegin_quest(13112) == 1) {
-					mes "How was your trip? No special news. But it is not done yet so I will ask you to search again.";
+					mes "¿Cómo estuvo tu viaje? Sin noticias especiales. Pero aún no termina, así que te pediré buscar otra vez.";
 					callsub S_Quest,13112,13116,1000000,300000;
 				}
 				else if (isbegin_quest(13108) == 1)
-					mes "Not able to enter the sanctuary in a usual way. It is not easy but we can find a clue at Rachel.";
+					mes "No se puede entrar al santuario de la forma usual. No es fácil, pero podemos hallár una pista en Rachel.";
 				else {
 					cutin "igu03",2;
-					mes "There is a sanctuary inside of Rachel Shrine. It is possible to get stuck there once you're inside.";
+					mes "Hay un santuario dentro del Santuario de Rachel. Es posible quedarse atrapado una vez que entras.";
 					next;
 					mes "[Aigu]";
-					mes "Please take a look if there are any traces of lost adventurers at the southeast part of the 2nd floor in the middle zone.";
+					mes "Por favor mira si hay rastros de aventureros perdidos en la parte sureste del segundo piso, en la zona medía.";
 					next;
-					if (select( "Begin the search.", "Stop." ) == 1) {
+					if (select( "Empezar la búsqueda.", "Detener." ) == 1) {
 						cutin "igu05",2;
 						mes "[Aigu]";
-						mes "I wish you safety in your search.";
+						mes "Te deseo seguridad en tu búsqueda.";
 						callsub S_Quest,13116,13108;// Rachel holy ground Search
 					}
 				}
 				break;
 			case 3:
 				if (checkquest(13117,PLAYTIME) == 0)
-					mes "Searching Nameless Island will continue at another time. How about taking a rest for a while?";
+					mes "La búsqueda en la Isla Sin Nombre continuara en otro momento. ¿Que tal descansar un rato?";
 				else if (isbegin_quest(13113) == 1) {
-					mes "Thank you! There are wandering adventurers also helping! We should continue to search anyway. Please help me next time again.";
+					mes "Gracias! También hay aventureros errantes ayudando! Debemos seguir buscando de todos modos. Ayúdame la próxima vez otra vez.";
 					callsub S_Quest,13113,13117,900000,300000;
 				}
 				else if (isbegin_quest(13109) == 1) {
 					cutin "igu04",2;
-					mes "Maybe... hanging out and drinking with the dead. But please talk with me.";
+					mes "Quizás... pasando el rato y bebiendo con los muertos. Pero por favor habla conmigo.";
 				}
 				else {
 					cutin "igu03",2;
-					mes "Yes, Maybe they're not able to come because they've been captured by the dead! Nameless Island will be fine! Please search Nameless Island.";
+					mes "Si, quizás no pueden volver porque los capturaron los muertos! La Isla Sin Nombre estará bien! Por favor busca en la Isla Sin Nombre.";
 					next;
-					if (select( "Begin the search.", "Stop." ) == 1) {
+					if (select( "Empezar la búsqueda.", "Detener." ) == 1) {
 						cutin "igu01",2;
 						mes "[Aigu]";
-						mes "I wil ask you to search the 1st underground of the monastery on Nameless Island. I cannot make you take that risk unless you volunteer.";
+						mes "Te pediré buscar el primer subterráneo del monasterio en la Isla Sin Nombre. No puedo obligarte a ese riesgo a menos que te ofrezcas.";
 						callsub S_Quest,13117,13109;// Unknown island Search
 					}
 				}
 				break;
 			case 4:
 				if (checkquest(13118,PLAYTIME) == 0)
-					mes "I will try to search Abyss Lake again after a while.";
+					mes "Intentare buscar en Abyss Lake otra vez dentro de un rato.";
 				else if (isbegin_quest(13114) == 1) {
 					cutin "igu05",2;
-					mes "You came back safely but I guess there was no good result for your face. I will search more so do not disappoint! Thank you.";
+					mes "Volviste sano, pero por tu cara creo que no hubo buen resultado. Buscare más, no te desanimes! Gracias.";
 					callsub S_Quest,13114,13118,900000,200000;
 				}
 				else if (isbegin_quest(13110) == 1) {
 					cutin "igu05",2;
-					mes "Maybe, disappointed and fallen down because a monster was not found on the ground of the lake.";
+					mes "Quizás, decepcionado y caido porque no sé encontro un monstruo en el fondo del lago.";
 				}
 				else {
-					mes "I suggest to search Abyss Lake precisely the cave at the middle of the lake.";
+					mes "Sugiero buscar en Abyss Lake, precisamente la cueva en medio del lago.";
 					next;
 					mes "[Aigu]";
-					mes "Yes! The end of a good adventure needs a dragon! I've heard there is a monster on the ground of a lake.";
+					mes "Si! El final de una buena aventura necesita un dragon! Oí que hay un monstruo en el fondo de un lago.";
 					next;
-					if (select( "Begin the search.", "Stop." ) == 1) {
+					if (select( "Empezar la búsqueda.", "Detener." ) == 1) {
 						mes "[Aigu]";
-						mes "Abyss Lake is the fastest way to get to Hugel. Please visit 3rd floor of underground cave.!";
+						mes "Abyss Lake es el camino más rápido para llegar a Hugel. Por favor visita el tercer piso de la cueva subterránea.!";
 						callsub S_Quest,13118,13110;// Abyss Lake Search
 					}
 				}
@@ -710,16 +711,16 @@ moc_para01,17,77,5	script	Aigu#1	4_F_IU,{
 		else {
 			cutin "igu04",2;
 			mes "[Aigu]";
-			mes "I can't give you any more search tasks right now! You need harder challenges suitable for your level.";
+			mes "No puedo darte más tareas de búsqueda ahora! Necesitas desafios más duros acordes a tu nivel.";
 			callsub S_Erasequest,
-				13107,"Thanatos Tower",
-				13108,"Rachel Shrine",
-				13109,"Nameless Island",
+				13107,"Torre de Thanatos",
+				13108,"Santuario de Rachel",
+				13109,"Isla Sin Nombre",
 				13110,"Abyss Lake";
 			callsub S_Erasequest2,
-				13111,"Thanatos Tower",1250000,300000,
-				13112,"Rachel Shrine",1000000,300000,
-				13113,"Nameless Island",900000,300000,
+				13111,"Torre de Thanatos",1250000,300000,
+				13112,"Santuario de Rachel",1000000,300000,
+				13113,"Isla Sin Nombre",900000,300000,
 				13114,"Abyss Lake",900000,200000;
 			for ( .@i = 13115; .@i <= 13118; .@i++ )
 				if (isbegin_quest(.@i)) erasequest .@i;
@@ -741,7 +742,7 @@ S_Erasequest:
 		if (isbegin_quest(getarg(.@i))) {
 			next;
 			mes "[Aigu]";
-			mes "Oh, you've been working on "+ getarg(.@i+1) +" Adventure task. Let me clear your record, so you can work on better tasks.";
+			mes "Oh, has estado trabajando en la tarea de aventura de "+ getarg(.@i+1) +". Déjame limpiar tu registro, para que puedas trabajar en mejores tareas.";
 			erasequest getarg(.@i);
 		}
 	}
@@ -752,7 +753,7 @@ S_Erasequest2:
 		if (isbegin_quest(getarg(.@i))) {
 			next;
 			mes "[Aigu]";
-			mes "Oh, you've already finished "+ getarg(.@i+1) +" Adventure. Thank you for helping me out with this task!.";
+			mes "Oh, ya terminaste la aventura de "+ getarg(.@i+1) +". Gracias por ayudarme con esta tarea!.";
 			erasequest getarg(.@i);
 			getexp getarg(.@i+2),getarg(.@i+3);
 		}
@@ -764,38 +765,38 @@ S_Erasequest2:
 	.@quest = 13106 + atoi(strnpcinfo(2));
 	.@delay = 13110 + atoi(strnpcinfo(2));
 	if (isbegin_quest(.@quest) == 1) {
-		mes "I found traces of someone who was here but I cannot find a clue. Lets go back and report to Aigu.";
+		mes "Encontré rastros de alguien que estuvo aquí, pero no hallo una pista. Volvamos a reportar a Aigu.";
 		erasequest .@quest;
 		setquest .@delay;
 	}
 	else
-		mes "There are traces of someone being here.";
+		mes "Hay rastros de que alguien estuvo aquí.";
 	close;
 }
-thana_step,167,292,5	duplicate(Trace of an adventurer)	Trace of an adventurer#1	4_TRACE
-ra_san05,265,69,5	duplicate(Trace of an adventurer)	Trace of an adventurer#2	4_TRACE
-abbey02,155,290,5	duplicate(Trace of an adventurer)	Trace of an adventurer#3	4_TRACE
-abyss_03,102,140,5	duplicate(Trace of an adventurer)	Trace of an adventurer#4	4_TRACE
+thana_step,167,292,5	duplicate(Trace of an adventurer)	Rastro de aventurero#1	4_TRACE
+ra_san05,265,69,5	duplicate(Trace of an adventurer)	Rastro de aventurero#2	4_TRACE
+abbey02,155,290,5	duplicate(Trace of an adventurer)	Rastro de aventurero#3	4_TRACE
+abyss_03,102,140,5	duplicate(Trace of an adventurer)	Rastro de aventurero#4	4_TRACE
 
-tha_t06,126,128,3	script	Suspicious Monster#1	4_DEVIRUCHI,{
-	mes "[Disguised Adventurer]";
-	mes "I am just working at this dangerous place for 5000 zeny... Are you the adventurer who got a request from Eden Group?";
+tha_t06,126,128,3	script	Monstruo sospechoso#1	4_DEVIRUCHI,{
+	mes "[Aventurero disfrazado]";
+	mes "Solo trabajo en este lugar peligroso por 5000 zeny... ¿Eres el aventurero que recibio un pedido del Grupo Eden?";
 	next;
-	switch( select( "Yes","No" ) ) {
-		mes "[Disguised Adventurer]";
+	switch( select( "Si","No" ) ) {
+		mes "[Aventurero disfrazado]";
 	case 1:
 		if (BaseLevel < 121 || BaseLevel > 130) {
-			mes "I could see that is not you at first glance!";
+			mes "Pude ver a primera vista que no eres tú!";
 			close;
 		}
-		mes "The adventurers proceeding the request for Aigu are warped to the upper level on behalf of Aigu.";
+		mes "Los aventureros que avanzan el pedido de Aigu son teletransportados al nivel superior en nombre de Aigu.";
 		next;
-		if (select( "Go up.", "Do not go up." ) == 1) {
-			mes "[Disguised Adventurer]";
+		if (select( "Subir.", "No subir." ) == 1) {
+			mes "[Aventurero disfrazado]";
 			if (isbegin_quest(13107) != 1)
-				mes "It seems that you're currently not doing the Thanatos Tower adventure request. I'm sorry but I'm doing this for Aigu and not you.";
+				mes "Parece que ahora mismo no estas haciendo el pedido de aventura de la Torre de Thanatos. Lo siento, pero hago esto por Aigu y no por ti.";
 			else {
-				mes "Be careful! You can not come down once you go up. For Aigu!";
+				mes "Ten cuidado! No puedes bajar una vez que subes. Por Aigu!";
 				close2;
 				warp "thana_step",69,369;
 				end;
@@ -803,7 +804,7 @@ tha_t06,126,128,3	script	Suspicious Monster#1	4_DEVIRUCHI,{
 		}
 		close;
 	case 2:
-		mes "Or please pretend not to know me! I will be in a danger if you blow my cover!";
+		mes "O por favor finge no conocerme! Estaré en peligro si revelas mi cobertura!";
 		close;
 	}
 }
