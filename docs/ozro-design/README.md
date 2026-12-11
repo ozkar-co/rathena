@@ -10,6 +10,7 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 | Archivo | Qué |
 |---------|-----|
 | [20-npc-cutins.md](./20-npc-cutins.md) | Cutin en **todos** los NPCs custom (playbook) |
+| [21-balance-misiones-caza.md](./21-balance-misiones-caza.md) | Snapshot EXP de caza (bounty/repetibles/Juno/Eden); alineación **pendiente** |
 | [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Pendiente: Enriched / HD / Ascua física |
 | [traduccion-npc.md](./traduccion-npc.md) | Reglas de diálogos ES (tuteo, Latin-1) |
 
