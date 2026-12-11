@@ -3,14 +3,14 @@
 **Estado:** `pendiente`  
 **Contexto:** reemplazo del mercado de bots y de la idea de autotrade. El servidor es cooperativo y con pocos jugadores, así que el mercado se resuelve con NPCs viajeros, stock limitado y precios anclados a la taxonomía.
 
-**Relacionado:** [04-npcs.md](./04-npcs.md), [13-mercado-npc-tasador.md](./13-mercado-npc-tasador.md)
+**Relacionado:** [13-mercado-items-raros.md](./13-mercado-items-raros.md) (entrada/salida de rarezas; tasador a repensar)
 
 ## Objetivo
 
-- Dar salida a items de invocación fija que no se consiguen fácilmente en el mercado entre jugadores.
-- Crear un sink de zeny y de items sin depender de una población grande.
-- Aparecer de forma aleatoria en ciudades, con pistas del Cronista y stock diario/semanal.
-- Vender, no comprar. La compra de basura queda fuera del viajero; el tasador cubre el resto.
+- **Entrada** de items de invocación / rarezas que no se consiguen fácil entre jugadores.
+- Sink de zeny sin depender de población grande.
+- Aparición aleatoria en ciudades, stock diario/semanal, aviso por anuncio o pistas (Cronista **no** se expande para esto).
+- Solo vende. La basura es Garrett; la compra de rarezas caras es el tasador (rediseño en 13).
 
 ## Relación con el invocador
 
@@ -99,10 +99,10 @@
 - ¿Stock global o por cuenta?
 - ¿Qué días/horarios repone y con qué frecuencia aparece el viajero?
 - ¿Vende paquetes completos de invocación o items sueltos?
-- ¿Cómo se avisa de su ubicación? ¿Pistas del Cronista, anuncio global o ambos?
+- ¿Cómo se avisa de su ubicación? ¿Anuncio global, rumor en ciudades, u otro?
 - ¿Qué pasa si un jugador compra todo el stock? ¿Cap por cuenta o stock global?
 - ¿Qué items de eventos o T4/T5 se agregan después?
-- ¿Se conecta con el tasador o son NPCs separados?
+- ¿Anti-flip con el tasador (comprar al viajero y vender al tasador)?
 
 ## Comentarios
 

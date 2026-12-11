@@ -1,6 +1,8 @@
 # Cutins de diálogo NPC
 
-Playbook OzRo de punta a punta: generar el BMP → meterlo en el cliente → cablear el NPC sin dejar el cutin pegado ni romper acentos.
+**Estado:** `en progreso` — objetivo: **todos** los NPCs custom de `npc/custom/ozro/` con cutin.
+
+Playbook: generar el BMP → meterlo en el cliente → cablear el NPC sin dejar el cutin pegado ni romper acentos.
 
 Referencia viva: Garrett (`npc/custom/ozro/trasher.txt`) + BMP `ozro_garrett` en `ozro-cli/patch/ozro_cutins.grf`.
 
@@ -213,7 +215,13 @@ PY
 file -bi npc/custom/ozro/trasher.txt   # charset=iso-8859-1
 ```
 
-`tools/npc_textwidth.py` también lee en latin-1. Reglas de ancho (34 cols / ≤8 líneas por página): [04-npcs.md](./04-npcs.md).
+`tools/npc_textwidth.py` también lee en latin-1.
+
+**Ancho de diálogo (cliente 2019-06-05):** ~34 caracteres visibles por línea de `mes` (colores `^RRGGBB` no cuentan). Máximo **8 líneas** por página entre `next`/`close` o aparece scrollbar. Útil:
+
+```bash
+python3 tools/npc_textwidth.py npc/custom/ozro/trasher.txt
+```
 
 ---
 
@@ -241,5 +249,4 @@ file -bi npc/custom/ozro/trasher.txt   # charset=iso-8859-1
 | Post Genkit | `ro_cutin_bmp` (`edge_mode` chroma\|hard) |
 | Catálogo perfiles | `genkit/docs/usage.md` |
 | GRF / stack | `ozro-cli/patch/data.ini`, `ozro-cli/tools/grf_pack.py` |
-| Reglas NPC + latin-1 | [04-npcs.md](./04-npcs.md) |
 | Ejemplo | `npc/custom/ozro/trasher.txt` |

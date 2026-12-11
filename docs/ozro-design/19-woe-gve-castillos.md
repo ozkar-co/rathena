@@ -116,6 +116,5 @@ Detalle de balance y restricciones de mapa: al implementar.
 
 ## Relación con otros docs
 
-- Idea previa en backlog: [08-ideas-backlog.md](./08-ideas-backlog.md) (apunta aquí).
 - PvP urbano automático (distinto de castillos): [16-eventos-automaticos.md](./16-eventos-automaticos.md) — La Purga.
 - BG/PvP abierto desactivados en server chico; el combate entre jugadores y el de castillos se resuelven por eventos, no por salas permanentes.
