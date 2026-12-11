@@ -2,7 +2,12 @@
 //= Einar el Carretero - faucet diario campos RM
 //= Ventanas 15:00 y 19:00 | 30 min drops | fases pre/evento/post
 //= Presente: 1h antes, evento, 1h despues. Resto: oculto.
+//= Prop: Carreta rota (4_EP18_WAGON) junto a Einar
 //============================================================
+
+alberta,38,243,5	script	Carreta rota#einar	4_EP18_WAGON,{
+	end;
+}
 
 alberta,37,240,4	script	Einar el Carretero	85,{
 	callsub S_EnsureDayMap;
@@ -62,12 +67,22 @@ S_Phase:
 	}
 	return 0;
 
+S_Show:
+	hideoffnpc "Einar el Carretero";
+	hideoffnpc "Carreta rota#einar";
+	return;
+
+S_Hide:
+	hideonnpc "Einar el Carretero";
+	hideonnpc "Carreta rota#einar";
+	return;
+
 S_ApplyVisibility:
 	.@phase = callsub(S_Phase);
 	if (.@phase == 0)
-		hideonnpc "Einar el Carretero";
+		callsub S_Hide;
 	else
-		hideoffnpc "Einar el Carretero";
+		callsub S_Show;
 	return;
 
 S_EnsureDayMap:
@@ -99,12 +114,12 @@ S_Pulse:
 	callsub S_EnsureDayMap;
 	$OzRo_CoinUntil = gettimetick(2) + 1800;
 	announce "Parece que un mercader ha perdido algunas monedas; serán del primero que las encuentre.",bc_all,0xFFD27F;
-	hideoffnpc "Einar el Carretero";
+	callsub S_Show;
 	end;
 
 OnClock1400:
 OnClock1800:
-	hideoffnpc "Einar el Carretero";
+	callsub S_Show;
 	end;
 
 OnClock1500:
@@ -116,12 +131,12 @@ OnClock1530:
 OnClock1930:
 	$OzRo_CoinUntil = 0;
 	announce "Parece que ya no quedan monedas por encontrar; alguien las habrá recogido todas.",bc_all,0xFFD27F;
-	hideoffnpc "Einar el Carretero";
+	callsub S_Show;
 	end;
 
 OnClock1630:
 OnClock2030:
-	hideonnpc "Einar el Carretero";
+	callsub S_Hide;
 	end;
 
 OnNPCKillEvent:
