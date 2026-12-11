@@ -1,7 +1,7 @@
 # Quests de cambio de job
 
 **Última revisión:** 2026-12-11
-**Estado:** `pendiente` (SE/SR pack comunidad activo y traducido; balance/baby/cutins pendientes)
+**Estado:** `pendiente` (SE/SR comunidad ES + balance solitario; baby/cutins/prueba pendientes)
 
 Objetivo: que el cambio de job sea parte de la progresión (no un simple click), usando las quests con pasos reales, traducidas al español y con dificultad ajustada a un servidor de 3 jugadores sin mercado.
 
@@ -183,11 +183,11 @@ Upstream no trae el cambio. Adoptamos el pack de comunidad (Envoy, guía iRO + v
 |-----|--------|
 | Star Emperor | `npc/re/jobs/2e/star_emperor.txt` (quests `11573`–`11585`, var `seq`) |
 | Soul Reaper | `npc/re/jobs/2e/soul_reaper.txt` (quests `12442`–`12451`) |
-| Cacerías | `db/import/quest_db.yml` — Mineral ×10 (`11579`), Nine Tail ×50 (`11581`); SR pide `Fox_Tail` ×44 |
-| Instancia | `db/import/instance_db.yml` Id **10002** (no 79: en rAthena 79 es Deep Forest), Name `Soul Reaper job change`, mapa `1@soul` |
+| Cacerías | Mineral ×10 (`11579`); Nine Tail ×**15** (`11581`); SR pide `Fox_Tail` ×**15** (iRO era 50 / 44; bajado a solitario) |
+| Instancia | Id **10002**, Name `Soul Reaper job change`, `1@soul`, modo **`IM_CHAR`** (sin party). Oleadas ~6/6/5/4 |
 | Includes | `npc/re/scripts_jobs.conf` |
 
-Requisitos en el pack: Base 99, Job 50, puntos en 0. SE mira `Class == 4047` (Star Gladiator); SR `Job_Soul_Linker`. Baby / traje 2 **no** están contemplados aún. Jobchange numérico `4239` / `4240`.
+Requisitos: Base 99, Job 50, puntos en 0. Hoy el pack solo admite **Star Gladiator normal** (`Class == 4047`) y **Soul Linker normal**. Baby y `Star_Gladiator2` quedan fuera hasta decidir (ver abajo). Jobchange numérico `4239` / `4240`.
 
 ### Qué hizo mal el intento custom OzRo (lecciones de lore)
 
@@ -209,20 +209,36 @@ El custom anterior (borrado) acertó geografía y mecánicas reducidas, pero el 
 5. **Folklore propio solo cuando no haya fuente.** Los kitsune pueden vivir en otra quest de Payon; aquí el pack ya define para qué sirven las colas.
 6. **Traducir es el trabajo OzRo** en este caso: tuteo, Latin-1, nombres visibles ~23, cutins solo si el BMP existe ([20-npc-cutins.md](./20-npc-cutins.md)).
 
+### Baby classes y `Star_Gladiator2` (qué hay que decidir)
+
+No es lore: es **quién puede empezar** y **en qué job queda** al terminar.
+
+| Clase actual | ID | ¿Entra hoy? | Si lo habilitamos, al cambiar debería quedar |
+|--------------|-----|-------------|-----------------------------------------------|
+| Star Gladiator | 4047 | Sí | Star Emperor `4239` |
+| Star Gladiator2 (mismo job, look/montura alterna) | 4048 | **No** — el script exige `Class == 4047` | Star Emperor2 `4243` (o 4239 + look; hay que probar) |
+| Baby Star Gladiator / 2 | 4226 / 4238 | **No** | Baby Star Emperor `4241` / `4244` |
+| Soul Linker | 4049 | Sí | Soul Reaper `4240` |
+| Baby Soul Linker | 4227 | **No** | Baby Soul Reaper `4242` |
+
+El pack hace `jobchange 4239` / `4240` a pelo. Eso **no** usa `Job_Change` (que mira `Upper` baby). Si un baby entrara sin arreglar el cambio, podría salir como Emperador/Segador **normal** y romper la rama baby.
+
+**Decisión OzRo:** ¿hay (o habrá) babies Taekwon en el server? Si nadie juega baby, se puede dejar como está. Si sí, hay que ampliar el `if` de entrada y cambiar con cuidado (`Job_Change` o `jobchange` al ID baby correcto). `Star_Gladiator2` es el mismo oficio con otro sprite: suele querer el mismo quest; solo falta aceptarlo en el chequeo y no romper el look al subir.
+
 ### Pendiente OzRo
 
 - [x] Traducir ambos `.txt` a ES (Latin-1).
-- [ ] Decidir si bajar Nine Tail ×50 y Fox_Tail ×44 al balance 3p (sin cambiar el hilo).
-- [ ] Baby classes / `Job_Star_Gladiator2`.
-- [ ] Revisar cutins `soul_van*` y sprites `10295`–`10298` en cliente.
+- [x] Balance solitario: Nine Tail ×15, Fox_Tail ×15, oleadas bajas, instancia `IM_CHAR`.
+- [ ] Baby classes / `Job_Star_Gladiator2` (ver tabla).
+- [ ] Revisar cutins `soul_van*` / `se_*` en cliente (en tu máquina).
 - [ ] Prueba in-game del flujo completo + instancia.
 
 ### Prueba manual
 
 1. Star Gladiator 99/50 en Payon 171,171 (uniforme / Nalson) → Guardián `mjolnir_03` → `star_frst` / `star_in`.
-2. Mineral ×10, Nine Tail ×50, elegir maestro; `jobchange` a Star Emperor.
-3. Soul Linker 99/50: Banyak en `pay_fild08`, taberna/Payon, Yaong, 44 `Fox_Tail`, instancia `Soul Reaper job change`.
-4. Tras Soha, Banyak cierra el cambio a Soul Reaper.
+2. Mineral ×10, Nine Tail ×15, elegir maestro; `jobchange` a Star Emperor.
+3. Soul Linker 99/50: Banyak en `pay_fild08`, taberna/Payon, Yaong, 15 `Fox_Tail`, instancia sin party (`IM_CHAR`).
+4. Tras Soha, Banyak cierra el cambio a Soul Reaper. Oleadas cortas (~6/6/5/4).
 
 ## Comentarios
 

@@ -19,7 +19,7 @@
 // Feel free to critices and edit this quest to make it better.
 
 // Functions
-function	script	DispLink	{	// this function is for the item reference in npc dialog for the part where you are requested for 44 nine tails.
+function	script	DispLink	{	// this function is for the item reference in npc dialog for the part where you are requested for 15 nine tails.
 	.@id = getarg(0);				// (not created by me. But i forget where i get it. somewhere in rathena forums)
 	.@showslot = getarg(1,0);
 	.@slot = getitemslots(.@id);
@@ -533,7 +533,7 @@ switch(select("Solo para ignorarte:Para hacer más trabajo")){
 		switch(select("¿Otras criaturas inteligentes?")){case 1:}
 		next;
 		mes "[Banyak]";
-		mes "Necesito " +DispLink(1022)+ " de los Nine Tails que viven en lo profundo de la cueva de Payon, exactamente ^0027FF44^000000.";
+		mes "Necesito " +DispLink(1022)+ " de los Nine Tails que viven en lo profundo de la cueva de Payon, exactamente ^0027FF15^000000.";
 		next;
 		cutin "",255;
 		npctalk "¡Miau--!", "Yaong#yaong03", bc_self;
@@ -621,29 +621,15 @@ if(checkquest(12449) == 1){
 
 }
 
-// pre-checks for instance creation, including the quest id, the party created and the party members (set to 1 obviously)
+// pre-checks instancia: quest 12450; modo IM_CHAR (solitario, sin party)
 
 if(checkquest(12450) == 1){
 
-	getpartymember getcharid(1), 1; //this part gets info about the party of the atached char to this script
-	getpartymember getcharid(1), 2;
-
-	if(getcharid(1) == 0){
-		mes "[Banyak]";
-		mes "Necesitas crear un party para empezar el ritual.";
-		close;
-	}
-	if($@partymembercount != 1){
-		mes "[Banyak]";
-		mes "Necesitas estar solo en el party para empezar el ritual.";
-		close;
-	}
-
-	if((instance_id(IM_PARTY) != 0) && (soulentrance == 1)){ // this makes you start the instance again if you, for some reason leave.
+	if((instance_id(IM_CHAR) != 0) && (soulentrance == 1)){ // reentrar si saliste a medias
 
 		mes "[Banyak]";
 		mes "Tenemos que empezar todo de nuevo.";
-		instance_destroy instance_id(IM_PARTY);
+		instance_destroy instance_id(IM_CHAR);
 		set soulentrance,0;
 		close;	
 
@@ -661,10 +647,10 @@ if(checkquest(12450) == 1){
 		case 1: 
 				mes "[Banyak]";
 				mes "Parece que necesitas un poco más de tiempo.";
-				instance_create("Soul Reaper job change"); //create the instance
+				instance_create("Soul Reaper job change", IM_CHAR); // solo, sin party
 				end;
 		case 2: 
-				if (instance_id(IM_PARTY) == 0){
+				if (instance_id(IM_CHAR) == 0){
 					mes "[Banyak]";
 					mes "Primero necesitas crear el portal de alma.";
 					close;
@@ -856,7 +842,7 @@ payon,242,290,3	script	Yaong#yaong03	876,{}
 
 pay_dun04,120,116,3	script	Yaong#yaong04	876,{
 
-	if((checkquest(12448)== 1) && (countitem(1022) >= 44)){
+	if((checkquest(12448)== 1) && (countitem(1022) >= 15)){
 		mes "[Yaong]";
 		mes "Esto debería bastar. Deberíamos irnos ahora.";
 		next;
@@ -870,16 +856,16 @@ pay_dun04,120,116,3	script	Yaong#yaong04	876,{
 				mes "[Yaong]";
 				mes "Yaong puede sacarte de aquí. Agárrate de mi cola.";
 				next;
-				delitem 1022,44;
+				delitem 1022,15;
 				changequest 12448,12449;
 				warp "pay_arche",44,129;
 				close;
 		}
 	}	
 
-	if((checkquest(12448)== 1) && (countitem(1022) != 44)){
+	if((checkquest(12448)== 1) && (countitem(1022) != 15)){
 		mes "[Yaong]";
-		mes "Date prisa, trae las 44 " +DispLink(1022)+ ".";
+		mes "Date prisa, trae las 15 " +DispLink(1022)+ ".";
 		close;
 
 	}
@@ -954,9 +940,9 @@ OnTouch_:
 	
 //fist wave
 // since i dont have acces to a precise info, i made this to control the summon of mob
-// by now, the loop is counting till 20 mob spawn at the first 3 waves and 15 at the forth.
+// OzRo solo: ~6 / 6 / 5 / 4 mobs por oleada.
 
-	while(.@i < 20){//number of mobs for the wave
+	while(.@i < 6){// oleada 1, balance solitario
 		set .@j,rand(1,3);//number of mobs to spawn
 		monster instance_mapname("1@soul"),0,0,"Wandering Ghost",1423,.@j;//the spawn it sefl
 		set .@i,.@i+.@j;// simple count to make the wile count the spawned mobs
@@ -985,7 +971,7 @@ OnTouch_:
 	sleep 2000;
 
 //second wave
-	while(.@i < 20){
+	while(.@i < 6){// oleada 2, balance solitario
 		set .@j,rand(0,1);
 		set .@k,rand(1,3);
 		monster instance_mapname("1@soul"),0,0,"Wandering Ghost",1420,.@j;
@@ -1014,7 +1000,7 @@ OnTouch_:
 	mapannounce instance_mapname("1@soul"), "Soha: De los Pretas. Están desenfrenados, tras romper mi barrera espiritual.",0,0xB9B3FC;
 
 //third wave
-	while(.@i < 15){
+	while(.@i < 5){// oleada 3, balance solitario
 		set .@j,rand(0,2);
 		set .@k,rand(1,3);
 		monster instance_mapname("1@soul"),0,0,"Pretas",1471,.@j;
@@ -1045,7 +1031,7 @@ OnTouch_:
 
 //fourth wave
 
-	while(.@i < 10){
+	while(.@i < 4){// oleada 4, balance solitario
 		set .@j,rand(1,2);
 		set .@k,rand(0,1);
 		monster instance_mapname("1@soul"),0,0,"Pretas",1475,.@j;
