@@ -115,6 +115,7 @@ OnClock1900:
 OnClock1530:
 OnClock1930:
 	$OzRo_CoinUntil = 0;
+	announce "Parece que ya no quedan monedas por encontrar; alguien las habrá recogido todas.",bc_all,0xFFD27F;
 	hideoffnpc "Einar el Carretero";
 	end;
 
@@ -126,11 +127,11 @@ OnClock2030:
 OnNPCKillEvent:
 	if ($OzRo_CoinUntil <= gettimetick(2)) end;
 	if ($OzRo_CoinMap$ == "" || strcharinfo(3) != $OzRo_CoinMap$) end;
-	if (rand(10000) < 500)
+	if (rand(10000) < 1000)
 		if (checkweight(35004,1)) getitem 35004,1;
-	if (rand(10000) < 100)
+	if (rand(10000) < 200)
 		if (checkweight(35003,1)) getitem 35003,1;
-	if (rand(10000) < 10)
+	if (rand(10000) < 50)
 		if (checkweight(35002,1)) getitem 35002,1;
 	end;
 
