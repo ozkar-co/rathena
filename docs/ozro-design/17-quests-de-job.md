@@ -1,7 +1,7 @@
 # Quests de cambio de job
 
 **Última revisión:** 2026-12-11
-**Estado:** `pendiente` (SE/SR comunidad ES + balance solitario; solo jobs normales; cutins/prueba pendientes)
+**Estado:** `pendiente` (SE/SR comunidad ES + balance solitario; assets OK en local; falta prueba in-game)
 
 Objetivo: que el cambio de job sea parte de la progresión (no un simple click), usando las quests con pasos reales, traducidas al español y con dificultad ajustada a un servidor de 3 jugadores sin mercado.
 
@@ -225,12 +225,26 @@ El pack hace `jobchange 4239` / `4240` a pelo. Eso **no** usa `Job_Change` (que 
 
 **Decisión OzRo (2026-12-11):** por ahora **solo jobs normales**. No se habilitan baby ni `Star_Gladiator2`. Si más adelante hay babies Taekwon (o alguien queda trabado en look 2), se reabre: ampliar el `if` de entrada y el `jobchange` al ID correcto.
 
+### Verificación cliente/servidor (2026-12-10, máquina local)
+
+Cruce con `ozro-cli` GRFs (`patch/ozro_cutins.grf`, `patch/ozro.grf`, `tmp/data.grf`) y reports de `ozro-data`.
+
+| Pieza | Resultado |
+|-------|-----------|
+| Scripts enabled | `npc/re/scripts_jobs.conf` → `2e/star_emperor.txt`, `soul_reaper.txt` |
+| Quests `11573`–`11585`, `12442`–`12451` | En `db/import/quest_db.yml`; sin colisión con `db/re` |
+| Instancia Id 10002 `Soul Reaper job change` | En `db/import/instance_db.yml` (79 = Deep Forest, OK) |
+| Mapas `star_frst`, `star_in`, `1@soul` (+ Payon/Mjolnir/Einbech) | Completos en cliente (`client_maps`) y en `maps_athena.conf` / mapflags |
+| Sprites NPC `10295`–`10298`, `10043`, `10428`, clásicos | `has_spr`+`has_act` en `client_npc_sprites.jsonl` |
+| Cutins `se_*` / `soul_van*` | Todos en `data.grf` `…/illust/<stem>.bmp` (casing unificado a minúsculas en script) |
+| Mobs instancia / cacería + `Fox_Tail` 1022 | Presentes en `mob_db` / `item_db` |
+
 ### Pendiente OzRo
 
 - [x] Traducir ambos `.txt` a ES (Latin-1).
 - [x] Balance solitario: Nine Tail ×15, Fox_Tail ×15, oleadas bajas, instancia `IM_CHAR`.
 - [x] Alcance de clases: solo jobs normales (baby / SG2 aplazado).
-- [ ] Revisar cutins `soul_van*` / `se_*` en cliente (en tu máquina).
+- [x] Verificar cutins / sprites / quests / mapas en máquina local.
 - [ ] Prueba in-game del flujo completo + instancia.
 
 ### Prueba manual
