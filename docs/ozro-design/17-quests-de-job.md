@@ -1,7 +1,7 @@
 # Quests de cambio de job
 
 **Última revisión:** 2026-12-11
-**Estado:** `pendiente` (SE/SR comunidad ES + balance solitario; baby/cutins/prueba pendientes)
+**Estado:** `pendiente` (SE/SR comunidad ES + balance solitario; solo jobs normales; cutins/prueba pendientes)
 
 Objetivo: que el cambio de job sea parte de la progresión (no un simple click), usando las quests con pasos reales, traducidas al español y con dificultad ajustada a un servidor de 3 jugadores sin mercado.
 
@@ -187,7 +187,7 @@ Upstream no trae el cambio. Adoptamos el pack de comunidad (Envoy, guía iRO + v
 | Instancia | Id **10002**, Name `Soul Reaper job change`, `1@soul`, modo **`IM_CHAR`** (sin party). Oleadas ~6/6/5/4 |
 | Includes | `npc/re/scripts_jobs.conf` |
 
-Requisitos: Base 99, Job 50, puntos en 0. Hoy el pack solo admite **Star Gladiator normal** (`Class == 4047`) y **Soul Linker normal**. Baby y `Star_Gladiator2` quedan fuera hasta decidir (ver abajo). Jobchange numérico `4239` / `4240`.
+Requisitos: Base 99, Job 50, puntos en 0. Solo **Star Gladiator normal** (`Class == 4047`) y **Soul Linker normal**. Baby y `Star_Gladiator2` quedan fuera a propósito (ver abajo). Jobchange numérico `4239` / `4240`.
 
 ### Qué hizo mal el intento custom OzRo (lecciones de lore)
 
@@ -223,13 +223,13 @@ No es lore: es **quién puede empezar** y **en qué job queda** al terminar.
 
 El pack hace `jobchange 4239` / `4240` a pelo. Eso **no** usa `Job_Change` (que mira `Upper` baby). Si un baby entrara sin arreglar el cambio, podría salir como Emperador/Segador **normal** y romper la rama baby.
 
-**Decisión OzRo:** ¿hay (o habrá) babies Taekwon en el server? Si nadie juega baby, se puede dejar como está. Si sí, hay que ampliar el `if` de entrada y cambiar con cuidado (`Job_Change` o `jobchange` al ID baby correcto). `Star_Gladiator2` es el mismo oficio con otro sprite: suele querer el mismo quest; solo falta aceptarlo en el chequeo y no romper el look al subir.
+**Decisión OzRo (2026-12-11):** por ahora **solo jobs normales**. No se habilitan baby ni `Star_Gladiator2`. Si más adelante hay babies Taekwon (o alguien queda trabado en look 2), se reabre: ampliar el `if` de entrada y el `jobchange` al ID correcto.
 
 ### Pendiente OzRo
 
 - [x] Traducir ambos `.txt` a ES (Latin-1).
 - [x] Balance solitario: Nine Tail ×15, Fox_Tail ×15, oleadas bajas, instancia `IM_CHAR`.
-- [ ] Baby classes / `Job_Star_Gladiator2` (ver tabla).
+- [x] Alcance de clases: solo jobs normales (baby / SG2 aplazado).
 - [ ] Revisar cutins `soul_van*` / `se_*` en cliente (en tu máquina).
 - [ ] Prueba in-game del flujo completo + instancia.
 
