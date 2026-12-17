@@ -1,146 +1,146 @@
 //===== rAthena Script ======================================= 
 //= Falcon & Wolf Flute Trader
-//===== By: ================================================== 
+//= Traduccion ES neutro LATAM (tuteo)
+//= By: ================================================== 
 //= Masao, Muad_Dib, Ziu
-//===== Current Version: ===================================== 
+//= Current Version: ===================================== 
 //= 1.2a
-//===== Compatible With: ===================================== 
+//= Compatible With: ===================================== 
 //= rAthena Project
-//===== Description: ========================================= 
+//= Description: ========================================= 
 //= [Official Conversion]
 //= Sells Falcon Flute and Wolf Flute.
-//===== Additional Comments: ================================= 
+//= Additional Comments: ================================= 
 //= 1.0 First Version. [Masao]
-//= 1.1 Added Baby Hunter and Baby Ranger check. bugreport:5728 [Masao]
-//= 1.2 Added Wolf Flute trader, optimized. [Euphy]
 //= 1.2a Fixed some conditions. [Euphy]
+//= 1.3 ES LATAM (tuteo), Latin-1.
 //============================================================ 
 
 // Falcon Flute :: falcon_flute
 //============================================================
--	script	Falcon Flute Trader::fflute	-1,{
-	mes "[Falcon Flute Trader]";
+-	script	Vendedor Flauta Halcón::fflute	-1,{
+	mes "[Vendedor de Flauta de Halcón]";
 	if (BaseJob == Job_Hunter) {
-		mes "Do you need a Falcon?";
-		mes "With a magical Flute, you can call your Falcon from anywhere!";
+		mes "¿Necesitas un Halcón?";
+		mes "¡Con una Flauta mágica, puedes llamar a tu Halcón desde cualquier lugar!";
 		next;
-		mes "[Falcon Flute Trader]";
-		mes "It's marvelous, isn't it? Ha ha ha!";
+		mes "[Vendedor de Flauta de Halcón]";
+		mes "Es maravilloso, ¿verdad? ¡Ja ja ja!";
 		next;
-		mes "[Falcon Flute Trader]";
-		mes "Why I'm selling these Falcon Flutes?";
-		mes "It's because I have no clue how they work.";
-		mes "Ha ha ha!";
+		mes "[Vendedor de Flauta de Halcón]";
+		mes "¿Por qué vendo estas Flautas de Halcón?";
+		mes "Porque no tengo idea de cómo funcionan.";
+		mes "¡Ja ja ja!";
 		next;
-		mes "[Falcon Flute Trader]";
-		mes "Of course, you'll need the Skill ^ff0000Falcon Mastery^000000.";
-		mes "I don't have the Skill, so I don't know how to handle Falcons.";
-		mes "As it's for now, I may never have a Falcon.";
+		mes "[Vendedor de Flauta de Halcón]";
+		mes "Claro, necesitarás la habilidad ^ff0000Maestría de Halcón^000000.";
+		mes "Yo no tengo esa habilidad, así que no sé manejar Halcones.";
+		mes "Por ahora, tal vez nunca tenga un Halcón.";
 		next;
-		mes "[Falcon Flute Trader]";
-		mes "But I can't give you one for free!";
-		mes "I have to make money since i also need to eat!";
+		mes "[Vendedor de Flauta de Halcón]";
+		mes "¡Pero no te la puedo dar gratis!";
+		mes "¡Tengo que ganar dinero porque también necesito comer!";
 		next;
-		mes "[Falcon Flute Trader]";
-		mes "If you need a Falcon Flute I will sell them for 12,500 zeny. Or is that too expensive?";
+		mes "[Vendedor de Flauta de Halcón]";
+		mes "Si necesitas una Flauta de Halcón, las vendo a 12,500 zeny. ¿O es demasiado caro?";
 		next;
 		if (eaclass()&EAJL_THIRD) {
-			mes "[Falcon Flute Trader]";
-			mes "For Rangers, however, I have a special price of 10,000 zeny!";
+			mes "[Vendedor de Flauta de Halcón]";
+			mes "¡Para Rangors, sin embargo, tengo un precio especial de 10,000 zeny!";
 			set .@price,10000;
 			next;
 		} else
 			set .@price,12500;
-		if(select("Don't buy one:Buy a Falcon Flute") == 1) {
-			mes "[Falcon Flute Trader]";
-			mes "That's too bad. If you need one, come back!";
+		if(select("No comprar:Comprar una Flauta de Halcón") == 1) {
+			mes "[Vendedor de Flauta de Halcón]";
+			mes "Qué lástima. Si necesitas una, ¡vuelve!";
 			close;
 		}
 		if (Zeny >= .@price) {
 			if (countitem(12848) >= 1) {
-				mes "[Falcon Flute Trader]";
-				mes "As I can see you already have a Falcon Flute!";
-				mes "Don't worry, my young friend, once you've purchased the Falcon Flute you won't need to do so again";
-				mes "since the Falcon Flute won't disappear upon usage, isn't that great?";
+				mes "[Vendedor de Flauta de Halcón]";
+				mes "¡Según veo, ya tienes una Flauta de Halcón!";
+				mes "No te preocupes, joven amigo: una vez que compraste la Flauta de Halcón no necesitarás hacerlo de nuevo";
+				mes "porque la Flauta de Halcón no desaparece al usarla. ¿No es genial?";
 				close;
 			}
-			mes "[Falcon Flute Trader]";
-			mes "Here, take this flute.";
-			mes "With it you can whistle for your Falcon from anywhere.";
+			mes "[Vendedor de Flauta de Halcón]";
+			mes "Toma, aquí tienes esta flauta.";
+			mes "Con ella puedes silbar a tu Halcón desde cualquier lugar.";
 		  	set Zeny, Zeny - .@price;
 			getitem 12848,1; //Falcon_Flute
 			next;
-			mes "[Falcon Flute Trader]";
-			mes "Just a reminder.";
-			mes "You need the Skill ^ff0000Falcon Mastery^000000 in order to use it!";
+			mes "[Vendedor de Flauta de Halcón]";
+			mes "Solo un recordatorio.";
+			mes "¡Necesitas la habilidad ^ff0000Maestría de Halcón^000000 para usarla!";
 			close;
 		}
-		mes "[Falcon Flute Trader]";
-		mes "I'm sorry but you don't have enough money to buy a Falcon Flute, please come back when you have more money!";
+		mes "[Vendedor de Flauta de Halcón]";
+		mes "Lo siento, pero no tienes suficiente dinero para comprar una Flauta de Halcón. ¡Vuelve cuando tengas más!";
 		close;
 	}
 	if (BaseJob == Job_Archer) {
-		mes "Hello, young one!";
-		mes "Currently I can't help you,";
-		mes "but why don't you return to me when you've become a great Hunter and learned how to handle Falcons properly?";
+		mes "¡Hola, joven!";
+		mes "Por ahora no te puedo ayudar,";
+		mes "pero ¿por qué no vuelves cuando te hayas convertido en un gran Cazador y hayas aprendido a manejar Halcones como se debe?";
 		close;
 	}
-	mes "Isn't it a beautiful day today?";
+	mes "¿No es un día hermoso hoy?";
 	close;
 }
-hu_in01,386,306,3	duplicate(fflute)	Falcon Flute Trader#fft	51
-pay_arche,91,134,3	duplicate(fflute)	Falcon Flute Trader#fft2	51
+hu_in01,386,306,3	duplicate(fflute)	Flauta de Halcón#fft	51
+pay_arche,91,134,3	duplicate(fflute)	Flauta de Halcón#fft2	51
 
 // Wolf Flute :: job_ranger
 //============================================================
-tur_dun01,89,170,5	script	Expert Flute Crafter	59,{
-	if (Class == Job_Ranger || Class == Job_Ranger_T || Class == Job_Baby_Ranger) {
+tur_dun01,89,170,5	script	Experto en Flautas	59,{
+	if (Class == Job_Rangor || Class == Job_Rangor_T || Class == Job_Baby_Rangor) {
 		if (countitem(6124)) {
-			mes "[Expert Flute Crafter]";
-			mes "The Wolf Flute you have is crafted by myself, with wood.";
-			mes "You can come back here and find me if you lose your Wolf flute!";
+			mes "[Experto en Flautas]";
+			mes "La Flauta de Lobo que tienes la fabriqué yo, con madera.";
+			mes "¡Puedes volver aquí a buscarme si pierdes tu Flauta de Lobo!";
 			next;
-			mes "[Expert Flute Crafter]";
-			mes "The flute can only be crafted by me.";
-			mes "It is just a little matter for me to craft another flute!!";
+			mes "[Experto en Flautas]";
+			mes "La flauta solo la puedo fabricar yo.";
+			mes "¡Para mí fabricar otra flauta es pan comido!!";
 			close;
 		}
-		mes "[Expert Flute Crafter]";
-		mes "Do you need anything?";
-		mes "A new Wolf Flute?";
+		mes "[Experto en Flautas]";
+		mes "¿Necesitas algo?";
+		mes "¿Una Flauta de Lobo nueva?";
 		next;
-		switch(select("Please give me a new Wolf Flute.:No.")) {
+		switch(select("Por favor, dame una Flauta de Lobo nueva.:No.")) {
 		case 1:
 			if (countitem(7150) && Zeny >= 100000) {
-				mes "[Expert Flute Crafter]";
-				mes "Have you brought all the materials?";
-				mes "Wow! All your materials are not bad!";
-				mes "That's good enough.";
+				mes "[Experto en Flautas]";
+				mes "¿Trajiste todos los materiales?";
+				mes "¡Wow! ¡Todos tus materiales están bien!";
+				mes "Eso basta.";
 				next;
-				mes "[Expert Flute Crafter]";
-				mes "Here's the new Wolf Flute.";
-				mes "Hope you are ready to use it.";
+				mes "[Experto en Flautas]";
+				mes "Aquí tienes la nueva Flauta de Lobo.";
+				mes "Espero que estés listo para usarla.";
 				delitem 7150,1; //Bamboo_Cut
 				set Zeny, Zeny-100000;
 				getitem 6124,1; //Wolf's_Flute
 				close;
 			}
-			mes "[Expert Flute Crafter]";
-			mes "If you want to craft a new Wolf Flute, I need you to bring me ^4d4dff1 Bamboo Cut and 100,000 zeny.^000000";
+			mes "[Experto en Flautas]";
+			mes "Si quieres fabricar una Flauta de Lobo nueva, necesito que me traigas ^4d4dff1 Trozo de Bambú y 100,000 zeny.^000000";
 			next;
-			mes "[Expert Flute Crafter]";
-			mes "^4d4dffBamboo Cut can be obtained from Kapha or Karakasa.^000000";
+			mes "[Experto en Flautas]";
+			mes "^4d4dffEl Trozo de Bambú se puede obtener de Kapha o Karakasa.^000000";
 			close;
 		case 2:
-			mes "[Expert Flute Crafter]";
-			mes "If you do not summon a wolf, then you don't need the Wolf Flute.";
-			mes "You can come back here and find me if you change your mind.";
-			mes "Isn't that right?";
+			mes "[Experto en Flautas]";
+			mes "Si no invocas un lobo, entonces no necesitas la Flauta de Lobo.";
+			mes "Puedes volver aquí a buscarme si cambias de opinión.";
+			mes "¿No es así?";
 			close;
 		}
 	}
-	mes "[Expert Flute Crafter]";
-	mes "Eeehh? You are not a Ranger?";
-	mes "Then this flute is totally useless for you!";
+	mes "[Experto en Flautas]";
+	mes "¿Eeehh? ¿No eres Rangor?";
+	mes "¡Entonces esta flauta no te sirve para nada!";
 	close;
 }

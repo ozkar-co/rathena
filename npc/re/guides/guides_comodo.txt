@@ -2,6 +2,7 @@
 //= Comodo Guides
 //===== By: ================================================== 
 //= L0ne_W0lf
+//= Traduccion ES: OzRo
 //===== Current Version: ===================================== 
 //= 1.2
 //===== Compatible With: ===================================== 
@@ -9,27 +10,28 @@
 //===== Description: ========================================= 
 //= [Official Conversion]
 //= Guides for the city of Comodo.
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== Additional Comments: ================================= 
 //= 1.0 First version, Renewal guide.
 //= 1.1 Fixed and optimized. [Euphy]
 //= 1.2 Navigation system update. [Euphy]
 //============================================================ 
 
-comodo,322,178,4	script	Comodo Guide#01comodo::GuideComodo	700,{
-	mes "[Comodo Guide]";
-	mes "Welcome to ^8B4513Comodo^000000,";
-	mes "the Beach Town of the Rune-Midgarts Kingdom.";
-	mes "Do you need help navigating the town?";
-	F_Navi("[Comodo Guide]");
+comodo,322,178,4	script	Guía#01comodo::GuideComodo	700,{
+	mes "[Guía de Comodo]";
+	mes "Bienvenido a ^8B4513Comodo^000000,";
+	mes "el Pueblo Playero del Reino de Rune-Midgarts.";
+	mes "¿Necesitas ayuda para orientarte?";
+	F_Navi("[Guía de Comodo]");
 	next;
 	while (1) {
-		switch(select("[ Main Facilities ]:[ Merchants & Helpers ]:Remove Marks from Mini-Map:Cancel:About ^8B4513Comodo^000000")) {
+		switch(select("[ Instalaciones principales ]:[ Mercaderes y ayudantes ]:Quitar marcas del mini-mapa:Cancelar:Sobre ^8B4513Comodo^000000")) {
 		case 1:
 			set .@loop,1;
 			while (.@loop) {
-				switch(select("[ Tavern ]:[ Casino ]:[ Weapon & Armor Shop ]:[ Tool Shop ]:[ Campsite ]:[ Souvenir Vendor ]:[ East Cave Mao ]:[ West Cave Karu ]:[ North Cave Ruanda ]:[ Hula Dance Stage ]:[ Kafra Co. Western Branch ]:Previous Menu")) {
+				switch(select("[ Taberna ]:[ Casino ]:[ Tienda de armas y armaduras ]:[ Tienda de herramientas ]:[ Campamento ]:[ Vendedor de souvenirs ]:[ Cueva Este Mao ]:[ Cueva Oeste Karu ]:[ Cueva Norte Ruanda ]:[ Escenario de Hula ]:[ Sucursal Oeste de Kafra ]:Menú anterior")) {
 				case 1:
-					callsub L_Mark, F_Navi("Tavern","comodo,161,315","^FF0000");
+					callsub L_Mark, F_Navi("Taberna","comodo,161,315","^FF0000");
 					viewpoint 1,166,298,0,0xFF0000;
 					next;
 					break;
@@ -39,51 +41,51 @@ comodo,322,178,4	script	Comodo Guide#01comodo::GuideComodo	700,{
 					next;
 					break;
 				case 3:
-					callsub L_Mark, F_Navi("Weapon & Armor Shop","comodo,266,74","^FF4500");
+					callsub L_Mark, F_Navi("Tienda de armas y armaduras","comodo,266,74","^FF4500");
 					viewpoint 1,266,70,2,0xFF4500;
 					next;
 					break;
 				case 4:
-					callsub L_Mark, F_Navi("Tool Shop","comodo,92,128","^B8860B");
+					callsub L_Mark, F_Navi("Tienda de herramientas","comodo,92,128","^B8860B");
 					viewpoint 1,86,128,3,0xB8860B;
 					next;
 					break;
 				case 5:
-					callsub L_Mark, F_Navi("Campsite","comodo,209,308","^32CD32");
+					callsub L_Mark, F_Navi("Campamento","comodo,209,308","^32CD32");
 					viewpoint 1,210,308,4,0x32CD32;
 					next;
 					break;
 				case 6:
-					callsub L_Mark, F_Navi("Souvenir Vendor","comodo,293,125","^6B8E23");
+					callsub L_Mark, F_Navi("Vendedor de souvenirs","comodo,293,125","^6B8E23");
 					viewpoint 1,298,124,5,0x6B8E23;
 					next;
 					break;
 				case 7:
-					callsub L_Mark, F_Navi("East Cave Mao","comodo,333,175","^008B8B");
+					callsub L_Mark, F_Navi("Cueva Este Mao","comodo,333,175","^008B8B");
 					viewpoint 1,333,175,6,0x008B8B;
 					next;
 					break;
 				case 8:
-					callsub L_Mark, F_Navi("West Cave Karu","comodo,24,214","^1E90FF");
+					callsub L_Mark, F_Navi("Cueva Oeste Karu","comodo,24,214","^1E90FF");
 					viewpoint 1,24,214,7,0x1E90FF;
 					next;
 					break;
 				case 9:
-					callsub L_Mark, F_Navi("North Cave Ruanda","comodo,176,358","^0000CD");
+					callsub L_Mark, F_Navi("Cueva Norte Ruanda","comodo,176,358","^0000CD");
 					viewpoint 1,176,358,8,0x0000CD;
 					next;
 					break;
 				case 10:
-					callsub L_Mark, F_Navi("Hula Dance Stage","comodo,188,168","^C71585");
+					callsub L_Mark, F_Navi("Escenario de Hula","comodo,188,168","^C71585");
 					viewpoint 1,188,168,9,0xC71585;
 					next;
 					break;
 				case 11:
-					mes "[Comodo Guide]";
-					mes "Let me mark the location of the";
-					mes F_Navi("Kafra Corporation Western Branch","comodo,131,195","^DB7093");
-					mes "on your mini-map.";
-					mes "Would you like to check any other locations?";
+					mes "[Guía de Comodo]";
+					mes "Voy a marcar la ubicación de la";
+					mes F_Navi("Sucursal Oeste de Kafra Corporation","comodo,131,195","^DB7093");
+					mes "en tu mini-mapa.";
+					mes "¿Quieres revisar otro lugar?";
 					viewpoint 1,136,202,10,0xDB7093;
 					next;
 					break;
@@ -96,30 +98,30 @@ comodo,322,178,4	script	Comodo Guide#01comodo::GuideComodo	700,{
 		case 2:
 			set .@loop,1;
 			while (.@loop) {
-				switch(select("[ Chief's House ]:[ Bor Robin ]:[ Kafra Employee ]:[ Roaming Bard ]:Previous Menu")) {
+				switch(select("[ Casa del Jefe ]:[ Bor Robin ]:[ Empleada Kafra ]:[ Bardo errante ]:Menú anterior")) {
 				case 1:
-					callsub L_Mark, F_Navi("Chief's House","comodo,115,290","^6495ED");
+					callsub L_Mark, F_Navi("Casa del Jefe","comodo,115,290","^6495ED");
 					viewpoint 1,114,294,11,0x6495ED;
 					next;
 					break;
 				case 2:
-					mes "[Comodo Guide]";
+					mes "[Guía de Comodo]";
 					mes F_Navi("Bor Robin","comodo,193,151","^228B22");
-					mes "helps adventurers to become ^228B22Dancers^000000.";
-					mes "Would you like to check any other locations?";
+					mes "ayuda a los aventureros a convertirse en ^228B22Bailarinas^000000.";
+					mes "¿Quieres revisar otro lugar?";
 					viewpoint 1,193,151,12,0x228B22;
 					next;
 					break;
 				case 3:
-					callsub L_Mark,"^1E90FFKafra Employee^000000";
+					callsub L_Mark,"^1E90FFEmpleada Kafra^000000";
 					viewpoint 1,195,149,13,0x1E90FF;
 					next;
 					break;
 				case 4:
-					mes "[Comodo Guide]";
-					mes "The "+F_Navi("Roaming Bard","comodo,226,123","^DB7093");
-					mes "helps adventurers to become ^DB7093Bards^000000.";
-					mes "Would you like to check any other locations?";
+					mes "[Guía de Comodo]";
+					mes "El "+F_Navi("Bardo errante","comodo,226,123","^DB7093");
+					mes "ayuda a los aventureros a convertirse en ^DB7093Bardos^000000.";
+					mes "¿Quieres revisar otro lugar?";
 					viewpoint 1,226,123,14,0xDB7093;
 					next;
 					break;
@@ -130,9 +132,9 @@ comodo,322,178,4	script	Comodo Guide#01comodo::GuideComodo	700,{
 			}
 			break;
 		case 3:
-			mes "[Comodo Guide]";
-			mes "Sure, I'll remove all marks from your mini-map.";
-			mes "Is there anything else I can do for you?";
+			mes "[Guía de Comodo]";
+			mes "Claro, quitaré todas las marcas de tu mini-mapa.";
+			mes "¿Hay algo más en lo que pueda ayudarte?";
 			viewpoint 2,166,298,0,0xFFFFFF;
 			viewpoint 2,140,98,1,0xFFFFFF;
 			viewpoint 2,266,70,2,0xFFFFFF;
@@ -151,33 +153,33 @@ comodo,322,178,4	script	Comodo Guide#01comodo::GuideComodo	700,{
 			next;
 			break;
 		case 4:
-			mes "[Comodo Guide]";
-			mes "Enjoy your stay.";
+			mes "[Guía de Comodo]";
+			mes "Disfruta tu estadía.";
 			close;
 		case 5:
-			mes "[Comodo Guide]";
-			mes "^8B4513Comodo^000000 is";
-			mes "located inside a cave";
-			mes "and can never be reached by natural sunlight.";
+			mes "[Guía de Comodo]";
+			mes "^8B4513Comodo^000000 está";
+			mes "dentro de una cueva";
+			mes "y nunca recibe la luz natural del sol.";
 			next;
-			mes "[Comodo Guide]";
-			mes "The villagers of ^8B4513Comodo^000000";
-			mes "have overcome their poor natural surroundings";
-			mes "to create a popular tourist site.";
-			mes "Is there anything else I can do for you?";
+			mes "[Guía de Comodo]";
+			mes "Los aldeanos de ^8B4513Comodo^000000";
+			mes "superaron su difícil entorno natural";
+			mes "para crear un sitio turístico popular.";
+			mes "¿Hay algo más en lo que pueda ayudarte?";
 			next;
 			break;
 		}
 	}
 	end;
 L_Mark:
-	mes "[Comodo Guide]";
-	mes "Let me mark the location of";
-	mes "the "+getarg(0);
-	mes "on your mini-map.";
-	mes "Would you like to check any other locations?";
+	mes "[Guía de Comodo]";
+	mes "Voy a marcar la ubicación de";
+	mes "la "+getarg(0);
+	mes "en tu mini-mapa.";
+	mes "¿Quieres revisar otro lugar?";
 	return;
 }
-comodo,181,347,4	duplicate(GuideComodo)	Comodo Guide#02comodo	700
-comodo,197,149,3	duplicate(GuideComodo)	Comodo Guide#03comodo	700
-comodo,37,219,4	duplicate(GuideComodo)	Comodo Guide#04comodo	700
+comodo,181,347,4	duplicate(GuideComodo)	Guía#02comodo	700
+comodo,197,149,3	duplicate(GuideComodo)	Guía#03comodo	700
+comodo,37,219,4	duplicate(GuideComodo)	Guía#04comodo	700

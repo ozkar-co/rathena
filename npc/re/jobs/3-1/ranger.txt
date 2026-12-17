@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Ranger Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= Muad_Dib
 //===== Current Version: ===================================== 
@@ -24,48 +25,48 @@
 //= 1.7 Added VIP features. [Euphy]
 //============================================================
 
-tur_dun01,156,36,5	script	Survival Instructor#jr01	59,{
-	mes "[Survival Instructor, Rescue]";
+tur_dun01,156,36,5	script	Instructor de supervivencia#jr01	59,{
+	mes "[Instructor de supervivencia, rescate]";
 	if (BaseJob == Job_Hunter) {
 		if (job_ranger01 < 1) {
-			mes "eeeeei~ ha!";
-			mes "The weather is really great.";
+			mes "¡Eeeeei~ ja!";
+			mes "El clima es realmente genial.";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "What's up?";
-			mes "The monsters here are a";
-			mes "little tough so be careful.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "¿Qué pasa?";
+			mes "Los monstruos aquí son un";
+			mes "Un poco duro, así que ten cuidado.";
 			next;
-			if(select("I came here to become to a Ranger.:I just came to look around.") == 2) {
-				mes "[Survival Instructor, Rescue]";
-				mes "Oh ya?";
-				mes "The weather is really great. Shall we take a picture to commemorate it?";
+			if(select("Vine aquí para convertirme en un Ranger.:Sólo vine a mirar a mi alrededor.") == 2) {
+				mes "[Instructor de supervivencia, rescate]";
+				mes "¿Ah sí?";
+				mes "El clima es realmente genial. ¿Nos hacemos una foto para conmemorarlo?";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "No?";
-				mes "Then just look around quietly and then go back.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "¿No?";
+				mes "Luego simplemente mira a tu alrededor en silencio y luego regresa.";
 				close;
 			}
-			mes "[Survival Instructor, Rescue]";
-			mes "Huh?";
-			mes "How did you find me?";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "¿Eh?";
+			mes "¿Cómo me encontraste?";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "Well, it's a passing mark that you recognize me... let me see.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Bueno, es una nota aprobatoria que me reconozcas... déjame ver.";
 			next;
 			if (BaseLevel < 99 || JobLevel < 50) {
-				mes "[Survival Instructor, Rescue]";
+				mes "[Instructor de supervivencia, rescate]";
 				mes "No.";
-				mes "I can tell just by looking at you that you seem to be inexperienced.";
+				mes "Puedo decir con solo mirarte que pareces no tener experiencia.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Have more pride in your job and get more experience, and then when you grow as a Hunter or a Sniper you can make an aura by yourself, please come back again.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Siéntase más orgulloso de su trabajo y obtenga más experiencia, y luego, cuando crezca como Hunter o Sniper, podrá crear un aura tú mismo, por favor regrese.";
 				close;
 			}
-			mes "[Survival Instructor, Rescue]";
-			mes "Ok!";
-			mes "It looks like you have";
-			mes "enough experience.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "¡De acuerdo!";
+			mes "Parece que tienes";
+			mes "suficiente experiencia.";
 			next;
 			if (VIP_SCRIPT) {
 				callfunc "VIP_Third_Class";
@@ -73,52 +74,52 @@ tur_dun01,156,36,5	script	Survival Instructor#jr01	59,{
 				setquest 8254;
 				next;
 			}
-			mes "[Survival Instructor, Rescue]";
-			mes "Good.";
-			mes "First of all, let me tell you the job change qualifications to be a Ranger.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Bien.";
+			mes "Antes que nada, déjame decirte las calificaciones para cambiar de trabajo para ser Ranger.";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "I've already checked the first qualification that you've experienced enough to make an aura as a Hunter or a Sniper.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Ya verifiqué la primera calificación de que has experimentado lo suficiente como para crear un aura como Hunter o Sniper.";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "For the second qualification to judge one's ability exactly, you need to lighten your body and mind.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Para que la segunda cualificación pueda juzgar la propia capacidad con precisión, es necesario aligerar el cuerpo y la mente.";
 			next;
 			if (Class == Job_Hunter || Class == Job_Baby_Hunter) {
-				mes "[Survival Instructor, Rescue]";
-				mes "Ah wait, before that.";
-				mes "When you change a job into a Ranger from a Hunter,";
-				mes "you won't get any chance to learn the skills of a Sniper, would that be okay?";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Ah, espera, antes de eso.";
+				mes "Cuando cambias un trabajo a Ranger desde Hunter,";
+				mes "no tendrás ninguna oportunidad de aprender las habilidades de un Sniper, ¿estaría bien?";
 				next;
-				switch(select("I'll think about it more.:I want to be a Ranger already.")) {
+				switch(select("Lo pensaré más.:Ya quiero ser Ranger.")) {
 				case 1:
-					mes "[Survival Instructor, Rescue]";
-					mes "Okay.";
-					mes "Take your time to think, if it's okay then come back.";
+					mes "[Instructor de supervivencia, rescate]";
+					mes "Bueno.";
+					mes "Tómate tu tiempo para pensar, si te parece bien, vuelve.";
 					close;
 				case 2:
-					mes "[Survival Instructor, Rescue]";
-					mes "All right.";
-					mes "You are ready then.";
+					mes "[Instructor de supervivencia, rescate]";
+					mes "Está bien.";
+					mes "Estás listo entonces.";
 					next;
 				}
-				mes "[Survival Instructor, Rescue]";
-				mes "Well let's continue our conversation.";
-				mes "Before you change into a Ranger, even though you reached the highest level of a Hunter, it is not the best evaluation of your abilities.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Bueno, continuemos nuestra conversación.";
+				mes "Antes de que te conviertas en Ranger, aunque hayas alcanzado el nivel más alto de Hunter, no es la mejor evaluación de tus habilidades.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "So in order to check your abilities, I'll need to evaluate your pure abilities.~";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Entonces, para comprobar tus habilidades, necesitaré evaluar tus habilidades puras.~";
 				next;
 			} else {
-				mes "[Survival Instructor, Rescue]";
-				mes "Before you change into a Ranger, even though you reached the highest level of a Sniper, it is not the best evaluation of your abilities.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Antes de que te conviertas en Ranger, aunque hayas alcanzado el nivel más alto de Sniper, no es la mejor evaluación de tus habilidades.";
 				next;
-				mes "[Survival Instructor]";
-				mes "So in order to check your abilities, I'll need to evaluate your pure abilities.~";
+				mes "[Instructor de supervivencia]";
+				mes "Entonces, para comprobar tus habilidades, necesitaré evaluar tus habilidades puras.~";
 				next;
 			}
-			mes "[Survival Instructor, Rescue]";
-			mes "To do this you need to be cleansed of body and soul.";
-			mes "Make sure that your weight equals '0' to continue.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Para ello es necesario estar limpio de cuerpo y alma.";
+			mes "Asegúrese de que su peso sea igual a '0' para continuar.";
 			set job_ranger01,1;
 			setquest 8254;
 			close2;
@@ -126,82 +127,82 @@ tur_dun01,156,36,5	script	Survival Instructor#jr01	59,{
 			end;
 		} else if (job_ranger01 == 1) {
 			if (Weight < 1) {
-				mes "Wow, you've come back so quickly.";
+				mes "Vaya, has vuelto tan rápido.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Ok, now I'll talk about the requirements to take the test to become a Ranger.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Bien, ahora hablaré sobre los requisitos para realizar el examen para convertirse en Ranger.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "All the tests to become a Ranger are going to be done with practical means.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Todas las pruebas para convertirte en Ranger se van a realizar con medios prácticos.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Will there be a written test?";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "¿Habrá una prueba escrita?";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Why do you want one?";
-				mes "The most important part of this test is the test of your experience on the battlefield.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "¿Por qué quieres uno?";
+				mes "La parte más importante de esta prueba es la prueba de tu experiencia en el campo de batalla.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Therefore, what I request of you is to prove your power of survival.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Por eso, lo que te pido es que demuestres tu poder de supervivencia.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "I want to see the real power of survival, even if you fall down and get beat up.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Quiero ver el verdadero poder de la supervivencia, incluso si te caes y te golpean.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "If you succeed with this survival power test, you will receive the first qualification.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Si tienes éxito en esta prueba de poder de supervivencia, recibirás la primera calificación.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Well, let's talk about the details when you get the qualification for taking the test.";
-				mes "When you want to take the survival power test, please talk to me again.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Bueno, hablemos de los detalles cuando obtengas la calificación para realizar el examen.";
+				mes "Cuando quieras realizar la prueba de poder de supervivencia, habla conmigo de nuevo.";
 				set job_ranger01,2;
 				changequest 8254,8255;
 				close;
 			}
-			mes "Before you change into a Ranger, I'll need to evaluate your pure abilities.";
+			mes "Antes de que te conviertas en Ranger, tendré que evaluar tus habilidades puras.";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "To do this you need to be cleansed of body and soul.";
-			mes "Make sure that your weight equals 0 to continue.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Para ello es necesario estar limpio de cuerpo y alma.";
+			mes "Asegúrate de que tu peso sea igual a 0 para continuar.";
 			close;
 		} else if (job_ranger01 == 2) {
 			if (Weight < 1) {
-				mes "Um. That you talked to me again means that you are determined to change into a Ranger and take the survival power test.";
+				mes "Mmm. Que hayas vuelto a hablar conmigo significa que estás decidido a convertirte en un Ranger y realizar la prueba de poder de supervivencia.";
 				next;
-				if(select("I'll think about it more:I'll take the test") == 1) {
-					mes "[Survival Instructor, Rescue]";
-					mes "Prepare yourself very well before taking this test.";
+				if(select("Lo pensaré más:haré la prueba") == 1) {
+					mes "[Instructor de supervivencia, rescate]";
+					mes "Prepárate muy bien antes de realizar esta prueba.";
 					next;
-					mes "[Survival Instructor, Rescue]";
-					mes "Think about it well and come back.";
+					mes "[Instructor de supervivencia, rescate]";
+					mes "Piénsalo bien y vuelve.";
 					close;
 				}
-				mes "[Survival Instructor, Rescue]";
-				mes "If you are determined, then there's nothing to wait for.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Si estás decidido, entonces no hay nada que esperar.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "I'll explain it simply.";
-				mes "What I'm going to provide you is 10 Fly Wings, 500 of Arrows and 1 test Bow.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Lo explicaré simplemente.";
+				mes "Lo que te voy a proporcionar son 10 alas de mosca, 500 flechas y 1 arco de prueba.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Take the provided items and all you have to do for the survival power test is ^0000ffgo to the Northwestern area of Turtle Island and find Instructor Teardrop^000000.";
-				mes "Easy, right?";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Toma los elementos proporcionados y todo lo que tienes que hacer para la prueba de poder de supervivencia es ^0000ffir al área noroeste de Turtle Island y encontrar al Instructor Teardrop^000000.";
+				mes "Fácil, ¿verdad?";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Remember that you don't have any other equipment on, so be careful of the monsters.";
-				mes "Ready to start?";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Recuerda que no llevas ningún otro equipo, así que ten cuidado con los monstruos.";
+				mes "¿Listo para empezar?";
 				next;
-				if(select("Wait a second:Yes, I'm ready") == 1) {
-					mes "[Survival Instructor, Rescue]";
-					mes "What kind of preparation can be so long.";
+				if(select("Espera un segundo:si, estoy listo") == 1) {
+					mes "[Instructor de supervivencia, rescate]";
+					mes "";
 					next;
-					mes "[Survival Instructor, Rescue]";
-					mes "Come again when you are absolutely ready.";
+					mes "[Instructor de supervivencia, rescate]";
+					mes "";
 					close;
 				}
-				mes "[Survival Instructor, Rescue]";
-				mes "Well, then let's start.";
-				mes "There's no time to hesitate.";
-				mes "Do your best.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Bueno, entonces comencemos.";
+				mes "No hay tiempo para dudar.";
+				mes "Haz tu mejor esfuerzo.";
 				set job_ranger01,3;
 				changequest 8255,8256;
 				getitem 1703,1; //Bow__
@@ -209,465 +210,465 @@ tur_dun01,156,36,5	script	Survival Instructor#jr01	59,{
 				getitem 1750,500; //Arrow
 				close;
 			}
-			mes "I knew it.";
+			mes "Lo sabía.";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "Why did you bring so much?";
-			mes "It's good that you do your best on the job change but, the key to this test is to test our true abilities...";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "¿Por qué trajiste tanto?";
+			mes "Es bueno que hagas lo mejor que puedas en el cambio de trabajo pero, la clave de esta prueba es probar nuestras verdaderas habilidades...";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "If you don't make your weight 0, you wouldn't be able to take the test.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Si no logras que tu peso sea 0, no podrás realizar la prueba.";
 			close;
 		} else if (job_ranger01 == 3) {
-			mes "Umm?";
-			mes "What are you waiting for?";
+			mes "¿Emm?";
+			mes "¿Qué estás esperando?";
 			next;
-			if(select("Tell me the mission again.:I just wanted to talk.") == 1) {
-				mes "[Survival Instructor, Rescue]";
-				mes "Oh, ya.";
-				mes "Is this the mind of a person who's going to take the test?";
+			if(select("Cuéntame la misión otra vez.:Sólo quería hablar.") == 1) {
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Ah, sí.";
+				mes "¿Es esta la mente de una persona que va a hacer el examen?";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Stay alert and listen.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Manténgase alerta y escuche.";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "Take the provided items and all you have to do for the survival power test is ^0000ffgo to the Northwestern area of Turtle Island and find Instructor Teardrop^000000.";
-				mes "Isn't that so easy?";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Toma los elementos proporcionados y todo lo que tienes que hacer para la prueba de poder de supervivencia es ^0000ffir al área noroeste de Turtle Island y encontrar al Instructor Teardrop^000000.";
+				mes "¿No es tan fácil?";
 				next;
-				mes "[Survival Instructor, Rescue]";
-				mes "As you don't have any equipment on, be careful of the monsters in the field.";
-				mes "Well, shall we start?";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Como no llevas ningún equipo, ten cuidado con los monstruos en el campo.";
+				mes "Bueno, ¿empezamos?";
 				next;
-				if(select("Wait a minute:I will start") == 1) {
-					mes "[Survival Instructor, Rescue]";
-					mes "What kind of preparation can be so long.";
+				if(select("Espera un minuto:voy a empezar") == 1) {
+					mes "[Instructor de supervivencia, rescate]";
+					mes "";
 					next;
-					mes "[Survival Instructor, Rescue]";
-					mes "Come again when you are absolutely ready.";
+					mes "[Instructor de supervivencia, rescate]";
+					mes "";
 					close;
 				}
-				mes "[Survival Instructor, Rescue]";
-				mes "Okay, let's start.";
-				mes "There's no time to hesitate, so do your best.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Bien, comencemos.";
+				mes "No hay tiempo para dudar, así que haz lo mejor que puedas.";
 				close;
 			}
-			mes "[Survival Instructor, Rescue]";
-			mes "I don't think you have the time for that.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "No creo que tengas tiempo para eso.";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "Hurry up and finish the test.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Date prisa y termina la prueba.";
 			close;
 		} else if (job_ranger01 > 3 && job_ranger01 < 7) {
-			mes "Are you still wandering about here?";
+			mes "¿Sigues deambulando por aquí?";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "Well, if you are an easy person, that's none of my business but if you decided once, wouldn't it be better to take the practical test in a minute and meet me after becoming a Ranger?";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Bueno, si eres una persona fácil, eso no es asunto mío pero si lo decidieras una vez, ¿no sería mejor hacer el examen práctico en un minuto y conocerme después de convertirte en Ranger?";
 			close;
 		} else if (job_ranger01 == 7) {
-			mes "Oh, hey. What are you doing here?";
+			mes "Ah, oye. ¿Qué estás haciendo aquí?";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "Because you've disappeared suddenly, the Ranger Master was looking for you.";
-			mes "Do you want to go to him now?";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "Debido a que desapareciste repentinamente, el Maestro Ranger te estaba buscando.";
+			mes "¿Quieres ir con él ahora?";
 			next;
-			switch(select("Don't go:Go")) {
+			switch(select("no te vayas:Ir")) {
 			case 1:
-				mes "[Survival Instructor, Rescue]";
-				mes "Are you busy with something else?";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "¿Estás ocupado con algo más?";
 				close;
 			case 2:
-				mes "[Survival Instructor, Rescue]";
-				mes "Then I'll send you, please be well.";
+				mes "[Instructor de supervivencia, rescate]";
+				mes "Entonces te enviaré, por favor que estés bien.";
 				close2;
 				warp "job3_rang01",89,38;
 				end;
 			}
 		}
-		mes "Oh, hey. Who's this?";
+		mes "Ah, oye. ¿Quién es este?";
 		next;
-		mes "[Survival Instructor, Rescue]";
-		mes "Hey, you look great.";
-		mes "Congratulations on becoming a Ranger~";
+		mes "[Instructor de supervivencia, rescate]";
+		mes "Oye, te ves genial.";
+		mes "Felicitaciones por convertirse en Ranger~";
 		next;
-		mes "[Survival Instructor, Rescue]";
-		mes "Next time, try not to intimidate other people.";
+		mes "[Instructor de supervivencia, rescate]";
+		mes "La próxima vez, intenta no intimidar a otras personas.";
 		close;
 	}
 	if (Class == Job_Ranger || Class == Job_Ranger_T || Class == Job_Baby_Ranger) {
 		if (job_ranger01 == 8) {
-			mes "Ho. Who's this~";
-			mes "You really look talented...";
+			mes "Ho. ¿Quién es este?";
+			mes "Realmente te ves talentoso...";
 			next;
-			mes "[Survival Instructor, Rescue]";
-			mes "Next time, try not to intimidate other people.";
+			mes "[Instructor de supervivencia, rescate]";
+			mes "La próxima vez, intenta no intimidar a otras personas.";
 			close;
 		}
 	}
-	mes "Ha ~ ha.";
-	mes "The weather is really great.";
+	mes "Ja ~ ja.";
+	mes "El clima es realmente genial.";
 	next;
-	mes "[Survival Instructor, Rescue]";
-	mes "What's up?";
-	mes "The monsters here are a";
-	mes "little tough so be careful.";
+	mes "[Instructor de supervivencia, rescate]";
+	mes "¿Qué pasa?";
+	mes "Los monstruos aquí son un";
+	mes "Un poco duro, así que ten cuidado.";
 	close;
 }
 
-tur_dun01,91,169,3	script	Test Instructor#jr02	732,{
-	mes "[Test Instructor, Teardrop]";
+tur_dun01,91,169,3	script	Instructor de prueba#jr02	732,{
+	mes "[Instructor de pruebas, lágrima]";
 	if (BaseJob == Job_Hunter) {
 		if (job_ranger01 < 3) {
-			mes "Good to goooooo!!!!!!!";
+			mes "Que buenooooo!!!!!!!!";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "Huh? Who are you? What are you doing here, you baby archer.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "¿Eh? ¿Quién eres? ¿Qué estás haciendo aquí, bebé arquero?";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "May I tell you one thing?";
-			mes "If you want to change a job to a Ranger, first talk to Survival Instructor Rescue.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "¿Puedo decirte una cosa?";
+			mes "Si desea cambiar un trabajo a Ranger, primero hable con Survival Instructor Rescue.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "Then he will tell you the requirement for the job change test!!!";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Luego te dirá los requisitos para la prueba de cambio de trabajo!!!";
 			close;
 		} else if (job_ranger01 == 3) {
-			mes "Good to goooooo!!!!!!!";
+			mes "Que buenooooo!!!!!!!!";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "Huh? Who are you? What are you doing here, you baby archer.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "¿Eh? ¿Quién eres? ¿Qué estás haciendo aquí, bebé arquero?";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "That you are coming and going bugs me so, would you please stop?!";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Que estés yendo y viniendo me molesta así que, ¿podrías parar por favor?";
 			next;
-			if(select("Ranger practical test building?:I came for the test.") == 1) {
-				mes "[Test Instructor, Teardrop]";
-				mes "What, what are you...?";
+			if(select("Ranger ¿Construcción de pruebas prácticas?:Vine para la prueba.") == 1) {
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¿Qué, qué eres...?";
 				next;
-				mes "[Test Instructor, Teardrop]";
-				mes "What do you think you are looking at?";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¿Qué crees que estás mirando?";
 				next;
-				mes "[Test Instructor, Teardrop]";
-				mes "How could you be a Ranger if you can't even recognize what's in front of you? Get out of here!";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¿Cómo puedes ser un Ranger si ni siquiera puedes reconocer lo que tienes delante? ¡Fuera de aquí!";
 				close;
 			}
-			mes "[Test Instructor, Teardrop]";
-			mes "Ho, having come this far, it means you've passed the first survival test.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Ho, haber llegado hasta aquí significa que has pasado la primera prueba de supervivencia.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "But, can you be sure that there wasn't any cheating?";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Pero, ¿puedes estar seguro de que no hubo trampa?";
 			next;
 			if (Weight > 500) {
-				mes "[Test Instructor, Teardrop]";
-				mes "See, I knew it.";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "Mira, lo sabía.";
 				next;
-				mes "[Test Instructor, Teardrop]";
-				mes "Having done the test normally, you would have adjusted your weight to 0, and hold the items provided by Rescue!";
-				mes "But, how come you weigh so much?";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "Habiendo realizado la prueba normalmente, habrías ajustado tu peso a 0 y habrías sostenido los elementos proporcionados por Rescue!";
+				mes "Pero ¿cómo es que pesas tanto?";
 				next;
-				mes "[Test Instructor, Teardrop]";
-				mes "I consider this as cheating!";
-				mes "Come and see me again!";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¡Considero esto como una trampa!";
+				mes "¡Ven a verme de nuevo!";
 				close2;
 				warp "tur_dun01",162,33;
 				end;
 			}
-			mes "[Test Instructor, Teardrop]";
-			mes "Hmm. It's doubtful...";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Mmm. Es dudoso...";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "I don't smell any signs of cheating. For now...";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "No huelo ningún signo de trampa. Por ahora...";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "Before taking a practical test, I want to eat something.";
-			mes "You know the food situation isn't always so good in a foreign land.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Antes de hacer un examen práctico, quiero comer algo.";
+			mes "Ya sabes que la situación alimentaria no siempre es tan buena en un país extranjero.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "I know that the very basic way to survive might be raising the strength of one's own body. But, I find that sending adventurers is easier for me.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Sé que la forma más básica de sobrevivir podría ser aumentar la fuerza del propio cuerpo. Pero encuentro que enviar aventureros es más fácil para mí.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "So, kill ^0000ff1 Dragon Tail^000000 and bring me ^0000ff1 Wing of Dragonfly^000000.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Entonces, mata a ^0000ff1 Dragon Tail^000000 y tráeme a ^0000ff1 Wing of Dragonfly^000000.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "If you run out of the provided items, we cannot support you more so take care.";
-			mes "Consider this as an extension of the survival power test.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Si se queda sin los artículos proporcionados, no podemos brindarle más asistencia, así que tenga cuidado.";
+			mes "Considere esto como una extensión de la prueba del poder de supervivencia.";
 			set job_ranger01,4;
 			changequest 8256,8257;
 			close;
 		} else if (job_ranger01 == 4) {
 			if (checkquest(8257,HUNTING) == 2) {
 				if (countitem(7064) > 0) {
-					mes "Oh! Oh! Woooooow!";
-					mes "You've brought it! Let me see...";
+					mes "¡Oh! ¡Oh! ¡Guau!";
+					mes "¡Lo has traído! Déjeme ver...";
 					next;
-					mes "[Test Instructor, Teardrop]";
-					mes "Hmmmm, it's still hot?!";
-					mes "You don't seem to be hurt anywhere...";
+					mes "[Instructor de pruebas, lágrima]";
+					mes "Hmmmm, ¿todavía hace calor?";
+					mes "No pareces estar lastimado en ninguna parte...";
 					next;
-					mes "[Test Instructor, Teardrop]";
-					mes "Good, for now you're qualified for the practical test.";
+					mes "[Instructor de pruebas, lágrima]";
+					mes "Bien, por ahora estás calificado para el examen práctico.";
 					next;
-					mes "[Test Instructor, Teardrop]";
-					mes "Well, before I explain, could you please give me that Dragonfly wing?";
-					mes "You've heard the saying, 'in any situation, eating comes first'?";
+					mes "[Instructor de pruebas, lágrima]";
+					mes "Bueno, antes de explicarme, ¿podrías darme ese ala de libélula?";
+					mes "¿Has oído el dicho 'en cualquier situación, comer es lo primero'?";
 					delitem 7064,1; //Dragon_Fly_Wing
 					set job_ranger01,5;
 					changequest 8257,8258;
 					close;
 				}
 			}
-			mes "What are you doing there? Standing with a blank look.";
+			mes "¿Qué estás haciendo ahí? De pie con la mirada en blanco.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "I'm hungry.";
-			mes "Before taking the practical test, I want to eat something.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Tengo hambre.";
+			mes "Antes de hacer el examen práctico quiero comer algo.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "I know that the very basic way to survive might be raising the strength of one's own body. But, I find that sending adventurers is easier for me.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Sé que la forma más básica de sobrevivir podría ser aumentar la fuerza del propio cuerpo. Pero encuentro que enviar aventureros es más fácil para mí.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "So, kill ^0000ff1 Dragon Tail^000000 and bring me ^0000ff1 Dragon Fly Wing^000000.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Entonces, mata a ^0000ff1 Dragon Tail^000000 y tráeme a ^0000ff1 Dragon Fly Wing^000000.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "If you run out of the provided items, we cannot support more so take care.";
-			mes "Consider this as an extension of the survival power test.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Si se queda sin los artículos proporcionados, no podemos ofrecerle más, así que tenga cuidado.";
+			mes "Considere esto como una extensión de la prueba del poder de supervivencia.";
 			close;
 		} else if (job_ranger01 == 5) {
-			mes "Awooo. Yumyum.";
-			mes "Eh? What are you looking at?";
-			mes "You want to eat some?";
+			mes "Awoo. Delicioso.";
+			mes "¿Eh? ¿Qué estás mirando?";
+			mes "¿Quieres comer un poco?";
 			next;
-			switch(select("Oh, just eat up:...")) {
+			switch(select(":...")) {
 			case 1:
-				mes "[Test Instructor, Teardrop]";
-				mes "Why aren't you eating?";
-				mes "It's quite edible.";
-				mes "If you cover it with rice, it's like roasted seaweed, very tasty and delicious.";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¿Por qué no estás comiendo?";
+				mes "Es bastante comestible.";
+				mes "Si lo cubres con arroz queda como alga asada, muy rica y deliciosa.";
 				next;
-				mes "[Test Instructor, Teardrop]";
-				mes "You need to be strong enough not to be so picky with such things...";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "Necesitas ser lo suficientemente fuerte para no ser tan exigente con esas cosas...";
 				next;
 				break;
 			case 2:
 				mes "["+strcharinfo(0)+"]";
-				mes "No thanks... anyway...";
+				mes "No gracias... de todos modos...";
 				next;
-				mes "[Test Instructor, Teardrop]";
-				mes "Hmm? Oh my, oh my, I've shown you my sloppiness.";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¿Mmm? Oh Dios, oh Dios, te he mostrado mi descuido.";
 				next;
 				break;
 			}
-			mes "[Test Instructor, Teardrop]";
-			mes "Ok, I'll send you to the practical test field.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Ok, te enviaré al campo de pruebas prácticas.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "The practical test consists of 3 parts in total.";
-			mes "It's to recheck the things you've learned as a hunter or a sniper, so there's nothing much to be worried.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "La prueba práctica consta de 3 partes en total.";
+			mes "Es para volver a comprobar las cosas que has aprendido como cazador o francotirador, así que no hay mucho de qué preocuparse.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "If you get a passing mark over three tests, you'll be on your way to becoming a Ranger.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Si obtienes una calificación aprobatoria en tres pruebas, estarás en camino de convertirte en un Ranger.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "I'll explain the paths for the test.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Explicaré los caminos para la prueba.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "Once you get into the test field, a staff will be waiting for you. Go into the room made by the staff, and standby.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Una vez que ingrese al campo de prueba, un personal lo estará esperando. Entra en la habitación hecha por el personal y espera.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "The test is done one by one so, if there's many people, you might need to wait.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "La prueba se realiza una a una por lo que, si hay muchas personas, es posible que tengas que esperar.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "The first test is to test of how keen your eyes are.";
-			mes "Different monsters will appear in 8 places. Kill only the monster named 'Poring' and you get a point, when you reach a certain mark, then you pass. Easy, huh?";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "La primera prueba es comprobar qué tan agudos son tus ojos.";
+			mes "Aparecerán diferentes monstruos en 8 lugares. Mata solo al monstruo llamado 'Poring' y obtendrás un punto, cuando alcances una determinada marca, pasarás. Fácil, ¿eh?";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "The second test is about how much you can use a trap efficiently.";
-			mes "Get rid of monsters and do the mission by using only the provided traps, and you pass. Just be careful not to be engulfed by the explosion.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "La segunda prueba trata sobre cuánto puedes usar una trampa de manera eficiente.";
+			mes "Deshazte de los monstruos y completa la misión usando solo las trampas proporcionadas y pasarás. Solo tenga cuidado de no verse engullido por la explosión.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "For the 3rd test, when you become a Ranger you can handle a wolf, so you will be tested on how well you can handle such an animal.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Para la tercera prueba, cuando te conviertas en Ranger podrás manejar a un lobo, por lo que se te pondrá a prueba qué tan bien puedes manejar a ese animal.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "When you remove a bomb by using the given wolf, you get points. You pass when you get a certain mark on the test.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Cuando quitas una bomba usando el lobo dado, obtienes puntos. Pasas cuando obtienes una determinada nota en el examen.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "The staff there will tell you more details as well.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "El personal de allí también le informará más detalles.";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "Now, I will enter you into the practical test field, is your preparation all done?";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Ahora, te introduciré en el campo de pruebas prácticas. ¿Ya has terminado tu preparación?";
 			next;
-			if(select("Please wait a little:Let's go to the practical test field!") == 1) {
-				mes "[Test Instructor, Teardrop]";
-				mes "Um? Aren't you ready?";
+			if(select("por favor espera un poco:¡Pasemos al campo de pruebas prácticas!") == 1) {
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¿Eh? ¿No estás listo?";
 				next;
-				mes "[Test Instructor, Teardrop]";
-				mes "Well. To be careful is good.";
-				mes "Come back when you are ready.";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "Bien. Tener cuidado es bueno.";
+				mes "Vuelve cuando estés listo.";
 				close;
 			}
 			callsub L_Start,0;
 			close;
 		} else if (job_ranger01 == 6) {
-			mes "Good to goooooo!!!!!!!";
+			mes "Que buenooooo!!!!!!!!";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "Um? What happened?";
-			mes "Why are you walking about here? What about the test?";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "¿Eh? ¿Qué pasó?";
+			mes "¿Por qué caminas por aquí? ¿Qué pasa con la prueba?";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "Aha... You've failed the middle!";
-			mes "You are such a fool.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Ajá... ¡Has fallado en el medio!";
+			mes "Eres un tonto.";
 			emotion ET_KIK;
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "So what are you going to do? Try again?";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Entonces, ¿qué vas a hacer? ¿Intentar otra vez?";
 			next;
-			switch(select("Wait a minute:Go to the practical test field!:I give up the job change.")) {
+			switch(select("Espera un minuto:¡Vaya al campo de pruebas prácticas!:Renuncio al cambio de trabajo.")) {
 			case 1:
-				mes "[Test Instructor, Teardrop]";
-				mes "Um? Aren't you ready yet?";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¿Eh? ¿Aún no estás listo?";
 				next;
-				mes "[Test Instructor, Teardrop]";
-				mes "All right. To be careful is good.";
-				mes "Come when you are ready.";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "Está bien. Tener cuidado es bueno.";
+				mes "Ven cuando estés listo.";
 				close;
 			case 2:
 				callsub L_Start,1;
 				close;
 			case 3:
-				mes "[Test Instructor, Teardrop]";
-				mes "Um? What, you're kidding huh?";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¿Eh? ¿Qué? Estás bromeando, ¿eh?";
 				next;
-				mes "[Test Instructor, Teardrop]";
-				mes "Think again.";
-				mes "Do you really want to give up the job change to become a Ranger?";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "Piensa de nuevo.";
+				mes "¿De verdad quieres renunciar al cambio de trabajo para convertirte en Ranger?";
 				next;
-				switch(select("No, I'll try again:I give up!")) {
+				switch(select("No, lo intentaré de nuevo:¡Me rindo!")) {
 				case 1:
-					mes "[Test Instructor, Teardrop]";
-					mes "Hey. You were kidding after all?";
+					mes "[Instructor de pruebas, lágrima]";
+					mes "Ey. ¿Estabas bromeando después de todo?";
 					next;
-					mes "[Test Instructor, Teardrop]";
-					mes "It's not funny so don't do that kind of joke again.";
+					mes "[Instructor de pruebas, lágrima]";
+					mes "No es gracioso así que no vuelvas a hacer ese tipo de broma.";
 					close;
 				case 2:
-					mes "[Test Instructor, Teardrop]";
-					mes "You don't have as many guts as I thought.";
+					mes "[Instructor de pruebas, lágrima]";
+					mes "";
 					nude;
 					next;
 					if (countitem(1703) > 0) {
-						mes "[Test Instructor, Teardrop]";
-						mes "Okay. I'll respect your opinion.";
-						mes "I'll cancel the job change request from "+strcharinfo(0)+".";
+						mes "[Instructor de pruebas, lágrima]";
+						mes "Bueno. Respetaré tu opinión.";
+						mes "Cancelaré la solicitud de cambio de trabajo de"+strcharinfo(0)+".";
 						delitem 1703,1; //Bow__
 						set job_ranger01,0;
 						for(set .@i,8254; .@i<=8262; set .@i,.@i+1)
 							if (checkquest(.@i) > -1) erasequest .@i;
 						close;
 					}
-					mes "[Test Instructor, Teardrop]";
-					mes "Huh? Where's the bow that I gave you for the practical tests?";
+					mes "[Instructor de pruebas, lágrima]";
+					mes "¿Eh? ¿Dónde está el arco que te di para las pruebas prácticas?";
 					next;
-					mes "[Test Instructor, Teardrop]";
-					mes "If you don't return it, I can't cancel you job change request.";
+					mes "[Instructor de pruebas, lágrima]";
+					mes "Si no lo devuelves, no puedo cancelar tu solicitud de cambio de trabajo.";
 					close;
 				}
 			}
 		} else if (job_ranger01 == 7) {
-			mes "Oh, hey. What are you doing here?";
+			mes "Ah, oye. ¿Qué estás haciendo aquí?";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "Because you've disappeared suddenly, the Ranger Master was looking for you.";
-			mes "Do you want to go to him now?";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Debido a que desapareciste repentinamente, el Maestro Ranger te estaba buscando.";
+			mes "¿Quieres ir con él ahora?";
 			next;
-			switch(select("Don't go:Go")) {
+			switch(select("no te vayas:Ir")) {
 			case 1:
-				mes "[Test Instructor, Teardrop]";
-				mes "Are you busy with something else?";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "¿Estás ocupado con algo más?";
 				close;
 			case 2:
-				mes "[Test Instructor, Teardrop]";
-				mes "Then I'll send you, please be well.";
+				mes "[Instructor de pruebas, lágrima]";
+				mes "Entonces te enviaré, por favor que estés bien.";
 				close2;
 				warp "job3_rang01",89,38;
 				end;
 			}
 		}
-		mes "Wow. Who's this?";
+		mes "Guau. ¿Quién es este?";
 		next;
-		mes "[Test Instructor, Teardrop]";
-		mes "It seems that your dull eyes became somewhat keen now?";
+		mes "[Instructor de pruebas, lágrima]";
+		mes "¿Parece que tus ojos apagados se volvieron algo agudos ahora?";
 		next;
-		mes "[Test Instructor, Teardrop]";
-		mes "Then, enjoy an adventure well as a Ranger.";
+		mes "[Instructor de pruebas, lágrima]";
+		mes "Entonces, disfruta de una aventura como Ranger.";
 		close;
 	}
-	mes "Good to gooooooooooooooo!!!!!!";
+	mes "Que buenooooooooooooo!!!!!!";
 	next;
-	mes "[Test Instructor]";
-	mes "Huh? What are you? Where are you from?";
-	mes "Don't hang around here doing nothing. This is my area!";
+	mes "[Instructor de pruebas]";
+	mes "¿Eh? ¿Qué vas a? ¿De dónde eres?";
+	mes "No te quedes aquí sin hacer nada. ¡Ésta es mi zona!";
 	close;
 L_Start:
 	if (getmercinfo(1)) {
-		mes "[Test Instructor, Teardrop]";
-		mes "Stop!";
+		mes "[Instructor de pruebas, lágrima]";
+		mes "¡Detener!";
 		next;
-		mes "[Test Instructor, Teardrop]";
-		mes "Where do you think you're going with that mercenary?!";
+		mes "[Instructor de pruebas, lágrima]";
+		mes "¿Adónde crees que vas con ese mercenario?";
 		next;
-		mes "[Test Instructor, Teardrop]";
-		mes "If you don't cancel the mercenary, you cannot get into the test field! Cancel it first!";
+		mes "[Instructor de pruebas, lágrima]";
+		mes "¡Si no cancelas al mercenario, no podrás ingresar al campo de prueba! ¡Cancelarlo primero!";
 		close;
 	}
 	if (getarg(0) == 1) {
 		if (countitem(12380)) {
-			mes "[Test Instructor, Teardrop]";
-			mes "What, what is this?";
-			mes "You shouldn't keep this around!";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "¿Qué, qué es esto?";
+			mes "¡No deberías seguir con esto!";
 			delitem 12380,countitem(12380); //Desert_Wolf_Babe_Scroll
 			next;
 		}
 		if (countitem(12258)) {
-			mes "[Test Instructor, Teardrop]";
-			mes "What, what is this, a Bombring Capsule.";
-			mes "You shouldn't keep such a dangerous thing!";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "";
+			mes "¡No deberías quedarte con algo tan peligroso!";
 			delitem 12258,countitem(12258); //Bombring_Box
 			next;
 		}
 		if (countitem(6156)) {
-			mes "[Test Instructor, Teardrop]";
-			mes "What, what are all these Documents?";
-			mes "I think I know. You were going to send this to Caution, right?";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "¿Qué, qué son todos estos Documentos?";
+			mes "Creo que lo sé. Ibas a enviar esto a Precaución, ¿verdad?";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "If you hold such thing it would disturb your practical test so I'll take this.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Si sostienes algo así, perturbaría tu examen práctico, así que aceptaré esto.";
 			delitem 6156,countitem(6156); //Approval_Report
 			next;
 		}
 	}
 	if (Weight > 500) {
-		mes "[Test Instructor, Teardrop]";
-		mes "Well, then let's gooooooooo.... oo,um?";
+		mes "[Instructor de pruebas, lágrima]";
+		mes "Bueno, entonces vámonos.... ¿oo,um?";
 		next;
-		mes "[Test Instructor, Teardrop]";
-		mes "Hey, what are you hiding there?";
-		mes "I've pointed it out for several times, you should not even think to go in there secretly with anything other than the provided items!";
+		mes "[Instructor de pruebas, lágrima]";
+		mes "Oye, ¿qué escondes ahí?";
+		mes "Lo he señalado varias veces: ¡ni siquiera deberías pensar en entrar allí en secreto con nada más que los artículos proporcionados!";
 		next;
-		mes "[Test Instructor, Teardrop]";
-		mes "You'd better lighten your weight.";
+		mes "[Instructor de pruebas, lágrima]";
+		mes "Será mejor que aligeres tu peso.";
 		close;
 	}
-	mes "[Test Instructor, Teardrop]";
-	mes "See, for the last time, I warn you that cheating is strictly banned.";
+	mes "[Instructor de pruebas, lágrima]";
+	mes "Mira, por última vez te advierto que hacer trampa está estrictamente prohibido.";
 	next;
 	if (countitem(1750) < 100) {
-		mes "[Test Instructor, Teardrop]";
-		mes "Okay, once again I'll provide you with arrows, then I'll let you in.";
+		mes "[Instructor de pruebas, lágrima]";
+		mes "Bien, una vez más te daré flechas y luego te dejaré entrar.";
 		set .@arrow,1;
 		next;
 	}
-	mes "[Test Instructor, Teardrop]";
-	mes "Good luck.";
-	mes "Become a Ranger and we shall meet again.";
+	mes "[Instructor de pruebas, lágrima]";
+	mes "Buena suerte.";
+	mes "Conviértete en Ranger y nos volveremos a encontrar.";
 	set job_ranger01,6;
 	if (getarg(0) == 0)
 		changequest 8258,8259;
@@ -681,43 +682,43 @@ L_Start:
 	end;
 }
 
-job3_rang01,30,44,3	script	Test Waiting Room#jr_03	88,{
+job3_rang01,30,44,3	script	Sala de espera de prueba#jr_03	88,{
 	mes "[Staff DTS]";
-	mes "Please wait at the practical test waiting room to start the test process.";
+	mes "Espera en la sala de espera del examen práctico para iniciar el proceso del examen.";
 	next;
 	mes "[Staff DTS]";
-	mes "In the order you enter, you can take the practical test one by one.";
-	mes "There's 3 kinds of a Ranger job change practical tests, it takes a total of about 10 minutes.";
+	mes "En el orden de entrada, podrás realizar la prueba práctica uno a uno.";
+	mes "Hay 3 tipos de pruebas prácticas de cambio de trabajo Ranger, que duran un total de unos 10 minutos.";
 	next;
-	switch(select("Test explanation:Cancel:I give up the Ranger test")) {
+	switch(select("Explicación de la prueba:Cancelar:Renuncio a la prueba Ranger")) {
 	case 1:
 		break;
 	case 2:
 		mes "[Staff DTS]";
-		mes "Don't you need any explanation?";
+		mes "¿No necesitas ninguna explicación?";
 		next;
 		mes "[Staff DTS]";
-		mes "Enter into the chat room and wait for the order and take the job change practical test.";
+		mes "Ingresa a la sala de chat y espera la orden y realiza la prueba práctica de cambio de trabajo.";
 		close;
 	case 3:
 		mes "[Staff DTS]";
-		mes "Please think about it again.";
-		mes "If you give up here, your job change request will be cancelled. Do you really want to give up the job change to a Ranger?";
+		mes "Por favor piénselo de nuevo.";
+		mes "Si se rinde aquí, su solicitud de cambio de trabajo será cancelada. ¿De verdad quieres renunciar al cambio de trabajo a Ranger?";
 		next;
-		switch(select("No, I'll continue with the test:I give up the Ranger job change")) {
+		switch(select("No, seguiré con la prueba.:Renuncio al cambio de trabajo Ranger")) {
 		case 1:
 			mes "[Staff DTS]";
-			mes "If you want to continue with the practical test, please enter into the chat room.";
+			mes "Si desea continuar con la prueba práctica, ingrese a la sala de chat.";
 			close;
 		case 2:
 			mes "[Staff DTS]";
-			mes "You don't have as many guts as I thought.";
+			mes "";
 			nude;
 			next;
 			if (countitem(1703) > 0) {
 				mes "[Staff DTS]";
-				mes "Okay. I'll respect your opinion.";
-				mes "I'll cancel the job change request from "+strcharinfo(0)+".";
+				mes "Bueno. Respetaré tu opinión.";
+				mes "Cancelaré la solicitud de cambio de trabajo de"+strcharinfo(0)+".";
 				delitem 1703,1; //Bow__
 				set job_ranger01,0;
 				for(set .@i,8254; .@i<=8262; set .@i,.@i+1)
@@ -728,64 +729,64 @@ job3_rang01,30,44,3	script	Test Waiting Room#jr_03	88,{
 				end;
 			}
 			mes "[Staff DTS]";
-			mes "Huh? Where's the bow that I gave you for the practical tests?";
+			mes "¿Eh? ¿Dónde está el arco que te di para las pruebas prácticas?";
 			next;
-			mes "[Test Instructor, Teardrop]";
-			mes "If you don't return it, I can't cancel you job change request.";
+			mes "[Instructor de pruebas, lágrima]";
+			mes "Si no lo devuelves, no puedo cancelar tu solicitud de cambio de trabajo.";
 			close;
 		}
 	}
 	while (1) {
 		mes "[Staff DTS]";
-		mes "I'll explain the Ranger job change practical test.";
-		mes "Among the 1st, 2nd, and 3rd practical tests, which one's test method are you curious of?";
+		mes "Te explicaré la prueba práctica de cambio de trabajo Ranger.";
+		mes "Entre las pruebas prácticas 1.ª, 2.ª y 3.ª, ¿cuál de los métodos de prueba le interesa?";
 		next;
-		switch(select("1st Test:2nd Test:3rd Test:Cancel")) {
+		switch(select("1ra prueba:2da prueba:3ra prueba:Cancelar")) {
 		case 1:
 			mes "[Staff DTS]";
-			mes "For the 1st test, we test your eyesight and accuracy.";
+			mes "Para la primera prueba, ponemos a prueba tu vista y precisión.";
 			next;
 			mes "[Staff DTS]";
-			mes "Monsters appear randomly from 8 sides of the left, right, up and down of the player, among them if you get rid of a monster named 'Poring' you get a point.";
+			mes "Los monstruos aparecen aleatoriamente desde 8 lados a la izquierda, derecha, arriba y abajo del jugador, entre ellos, si te deshaces de un monstruo llamado 'Poring' obtienes un punto.";
 			next;
 			mes "[Staff DTS]";
-			mes "^0000ffWhatever the form looks like, you need to kill the monster named 'Poring' to get a point, and if you get rid of others your points get deducted, so be careful.^000000";
+			mes "^0000ffCualquiera que sea la forma, debes matar al monstruo llamado 'Poring' para obtener un punto, y si te deshaces de otros, tus puntos se deducirán, así que ten cuidado.^000000";
 			next;
 			mes "[Staff DTS]";
-			mes "The 1st test progressing time will be about 3 minutes. When you get 15 points or more over 20, you are sent to 2nd test field.";
+			mes "El tiempo de avance de la primera prueba será de unos 3 minutos. Cuando obtienes 15 puntos o más sobre 20, se te envía al segundo campo de prueba.";
 			next;
 			break;
 		case 2:
 			mes "[Staff DTS]";
-			mes "The 2nd test is to test the mission performance ability and the efficient use of a trap.";
+			mes "La segunda prueba es probar la capacidad de desempeño de la misión y el uso eficiente de una trampa.";
 			next;
 			mes "[Staff DTS]";
-			mes "The attendant receives 10 'Bombring Capsules'. When you consume the Bombring Capsule, a Bombring is summoned near and after the summoning when you reach a certain time, the Bombring explodes.";
+			mes "El asistente recibe 10 'Cápsulas bombarderas'. Cuando consumes la Bombring Capsule, se invoca un Bombring cerca y después de la invocación, cuando llegas a un tiempo determinado, el Bombring explota.";
 			next;
 			mes "[Staff DTS]";
-			mes "^0000ffThe Bombring explosion affects you, so be careful not to get involved in the explosion. You need to get rid of the monster by using the Bombring Capsule, accomplish the mission and come out alive.^000000";
+			mes "^0000ffLa explosión de Bombring te afecta, así que ten cuidado de no involucrarte en la explosión. Debes deshacerte del monstruo usando Bombring Capsule, cumplir la misión y salir con vida.^000000";
 			next;
 			mes "[Staff DTS]";
-			mes "The 2nd test progressing time will be about 3 minutes. When you consume all the Bombring Capsules, collect hidden equipment, and survive, you will be sent to the 3rd test field.";
+			mes "El tiempo de avance de la segunda prueba será de unos 3 minutos. Cuando consumas todas las cápsulas Bombring, recolectes equipo oculto y sobrevivas, serás enviado al tercer campo de prueba.";
 			next;
 			break;
 		case 3:
 			mes "[Staff DTS]";
-			mes "The 3rd is to test how you can efficiently use a wolf which is given Rangers.";
+			mes "El tercero es probar cómo se puede usar eficientemente un lobo al que se le da Rangers.";
 			next;
 			mes "[Staff DTS]";
-			mes "The tester is provided with disposable wolf summoning flute. Remove all bombs that are dispersed here and there by controlling the summoned warg and you get a point.";
+			mes "El probador está provisto de una flauta de invocación de lobos desechable. Elimina todas las bombas que están dispersas aquí y allá controlando al huargo convocado y obtendrás un punto.";
 			next;
 			mes "[Staff DTS]";
-			mes "^0000ffThe tester cannot move while the test is going on and the test is completed when he or she removes the bombs quickly and accurately in time by using only the warg.^000000";
+			mes "^0000ffEl probador no puede moverse mientras se realiza la prueba y la prueba se completa cuando retira las bombas a tiempo de forma rápida y precisa utilizando solo el warg.^000000";
 			next;
 			mes "[Staff DTS]";
-			mes "The 3rd test progressing time would be about 3 minutes, when you get 10 or more over 20, all the practical tests are completed.";
+			mes "El tiempo de avance de la tercera prueba sería de aproximadamente 3 minutos, cuando obtenga 10 o más sobre 20, se completarán todas las pruebas prácticas.";
 			next;
 			break;
 		case 4:
 			mes "[Staff DTS]";
-			mes "When you want to progress with the practical test, please enter into the chat room.";
+			mes "Cuando quieras avanzar con la prueba práctica, ingresa a la sala de chat.";
 			close;
 		}
 	}
@@ -807,7 +808,7 @@ OnDisable:
 	end;
 }
 
-job3_rang02,100,95,0	script	Test Supervisor#jr_04	139,{
+job3_rang02,100,95,0	script	Supervisor de prueba#jr_04	139,{
 OnInit:
 	set $@job_rang_point01,0;
 	disablenpc "Test Supervisor#jr_04";
@@ -829,28 +830,28 @@ OnStart:
 	disablenpc "Test Supervisor#jr_04";
 	end;
 OnTimer3000:
-	mapannounce "job3_rang02","Test Supervisor, Notice : Welcome to the Ranger Job Change Test. I am Test Supervisor, Notice.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: Bienvenido a la prueba de cambio de trabajo Ranger. Soy supervisor de pruebas, aviso.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer6000:
-	mapannounce "job3_rang02","Test Supervisor, Notice : The 1st test is to test your eyesight and accuracy.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: La primera prueba es para evaluar su vista y precisión.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer9000:
-	mapannounce "job3_rang02","Test Supervisor, Notice : The test method is, to kill monsters named 'Poring' amongst the random spawned monsters on 8 locations.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de prueba, Aviso: El método de prueba es matar monstruos llamados 'Poring' entre los monstruos generados aleatoriamente en 8 ubicaciones.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer12000:
-	mapannounce "job3_rang02","Test Supervisor, Notice : Whatever it may look like, you need to kill the monster named 'Poring' to get a point, and if you kill others you will lose points, so be careful.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, aviso: como quiera que parezca, debes matar al monstruo llamado 'Poring' para obtener un punto, y si matas a otros perderás puntos, así que ten cuidado.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer15000:
-	mapannounce "job3_rang02","Test Supervisor, Notice : The test progression time would be around 3 minutes. You need to get 15 points or more to qualify for the next test.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: El tiempo de progresión de la prueba sería de unos 3 minutos. Debe obtener 15 puntos o más para calificar para la próxima prueba.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer18000:
 	stopnpctimer;
-	mapannounce "job3_rang02","Test Supervisor, Notice : Then let's begin the test. Good luck.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: Entonces comencemos la prueba. Buena suerte.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	donpcevent "Test Supervisor#jr_04::OnStart";
 	end;
 }
 
-job3_rang02,102,95,0	script	First Test Timer#jr_05	139,{
+job3_rang02,102,95,0	script	Temporizador primera prueba#jr_05	139,{
 OnInit:
 	disablenpc "First Test Timer#jr_05";
 	end;
@@ -911,28 +912,28 @@ OnTimer122000:
 OnTimer129000:
 OnTimer136000:
 	set $@job_rang_text01,$@job_rang_text01+1;
-	mapannounce "job3_rang02","Test Supervisor, Notice : "+.text$[$@job_rang_text01]+" Wave! Kill the Poring!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso:"+.text$[$@job_rang_text01]+"¡Ola! ¡Mata al Poring!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	donpcevent "CallCorrectAnswer#jr::OnStart";
 	end;
 OnTimer143000:
-	mapannounce "job3_rang02","Test Supervisor, Notice : Well done! Now for your test result!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: ¡Bien hecho! ¡Ahora el resultado de tu prueba!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer146000:
 	if ($@job_rang_point01 < 1)
 		set $@job_rang_point01,0;
-	mapannounce "job3_rang02","Test Supervisor, Notice : I'll announce the test result. The number of Porings you killed out of 20 is ..." + $@job_rang_point01 + "!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: anunciaré el resultado de la prueba. El número de Porings que mataste de 20 es..." + $@job_rang_point01 + "!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer149000:
 	if ($@job_rang_point01 > 14) {
-		mapannounce "job3_rang02","Test Supervisor, Notice : Congratulations! You've killed " + $@job_rang_point01 + " out of 20 Porings total, so you've passed the 1st test. I will send you to the 2nd test field.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+		mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: ¡Felicitaciones! has matado" + $@job_rang_point01 + "de 20 Porings en total, por lo que pasaste la primera prueba. Te enviaré al segundo campo de prueba.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 		mapwarp "job3_rang02","job3_rang02",113,58;
 		donpcevent "Second Test Timer#jr_08::OnEnable";
 		stopnpctimer;
 	} else
-		mapannounce "job3_rang02","Test Supervisor, Notice : You couldn't kill 15 Porings or more on a total of 20 total, so you've failed the 1st test... I am sorry but please try again.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+		mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: No pudiste matar a 15 Porings o más en un total de 20, por lo que no pasaste la primera prueba... Lo siento, pero inténtalo de nuevo.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer151000:
-	mapannounce "job3_rang02","Test Supervisor, Notice : The adventurer's 1st test ends now. Please make yourself more capable. Goodbye.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: la primera prueba del aventurero termina ahora. Por favor, hazte más capaz. Adiós.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer154000:
@@ -974,7 +975,7 @@ OnReset:
 OnMyMobDead:
 	specialeffect2 EF_POTION_CON;
 	set $@job_rang_point01, $@job_rang_point01+1;
-	mapannounce "job3_rang02","Test Supervisor, Notice : Correct Target! You have very good eyesight!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: ¡Objetivo correcto! ¡Tienes muy buena vista!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 }
 
@@ -1064,11 +1065,11 @@ OnReset:
 OnMyMobDead:
 	specialeffect2 EF_DEVIL;
 	set $@job_rang_point01, $@job_rang_point01-1;
-	mapannounce "job3_rang02","Test Supervisor, Notice : Wrong Target! Pull yourself together!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: ¡Objetivo equivocado! ¡Contrólate!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 }
 
-job3_rang02,100,93,0	script	Second Test Timer#jr_08	139,{
+job3_rang02,100,93,0	script	Temporizador segunda prueba#jr_08	139,{
 OnInit:
 	disablenpc "Second Test Timer#jr_08";
 	end;
@@ -1088,81 +1089,81 @@ OnStop:
 	stopnpctimer;
 	end;
 OnTimer3000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : Yeah. Congrats on you passing the 1st practical test. I am the 2nd practical test supervisor Caution.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Sí. Felicitaciones por aprobar el primer examen práctico. Soy el segundo supervisor de pruebas prácticas. Precaución.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer6000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : The Second Test is about test performance ability and the effective usage of traps.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: La segunda prueba trata sobre la capacidad de rendimiento de las pruebas y el uso eficaz de las trampas.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer9000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : When the test begins, you'll recive 'Bombring Caspule's' from a staff member near you, and kill the monsters in your way.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: cuando comience la prueba, recibirás 'Bombardeo de Caspule' de un miembro del personal cercano a ti y matarás a los monstruos en tu camino.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer11000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : When you use a 'Bombring Capsule' a Bombring is summoned near you, and after 3 seconds it will explode.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer14000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : The explosive range of the Bombring is a 5x5 cell around the Bombring, so be careful not to be caught in the explosion.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: El alcance explosivo del Bombring es una celda de 5x5 alrededor del Bombring, así que tenga cuidado de no quedar atrapado en la explosión.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer17000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : Whilst progressing, if you complete the mission given by an staff member come and see me, then you will pass the 2nd practical test!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Mientras progresas, si completas la misión asignada por un miembro del personal, ven a verme y ¡pasarás la segunda prueba práctica!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer20000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : Oh! When you come and see me, all 'Bombring Capsules' have to been used up.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Oh! Cuando vengas a verme, todas las 'Cápsulas Bombardera' se habrán agotado.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer23000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : The test period will take 3 minutes in total! Copmplete the mission in 3 minutes and stay alive! Then come to see me!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡El período de prueba durará 3 minutos en total! ¡Completa la misión en 3 minutos y mantente con vida! ¡Entonces ven a verme!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer26000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : Well the test begins now!! Start going!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Bueno, la prueba comienza ahora! ¡¡¡Empieza a ir!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	donpcevent "Staff Rust#jr_09::OnEnable";
 	end;
 OnTimer80000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : 1 Minute has passed. You are coming to see me, right?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de prueba, Precaución: ha pasado 1 minuto. Vienes a verme, ¿verdad?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer83000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : Don't be too brave to rush and get yourself killed, be slow and careful.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: No seas demasiado valiente para apresurarte y dejar que te maten, sé lento y cuidadoso.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer140000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : 2 Minutes have passed. Getting here on time should be your top priority.?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de prueba, Precaución: Han pasado 2 minutos. Llegar a tiempo debería ser su principal prioridad.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer143000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : However, you need to be alive in order to make the time limit, right? Please watch out.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Sin embargo, debes estar vivo para poder cumplir el límite de tiempo, ¿verdad? Por favor ten cuidado.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer170000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : 2 Minutes and 30 Seconds have passed. There's not much time left!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de prueba, Precaución: Han pasado 2 minutos y 30 segundos. ¡No queda mucho tiempo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer173000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : Hurry up! Hurry up! Come on.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Date prisa! ¡Apresúrate! Vamos.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer200000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : 3 Minutes have passed! 3 Minutes!!!! I'll be a little easy on you, so hurry up!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Han pasado 3 minutos! 3 Minutos!!!! ¡¡¡Seré un poco indulgente contigo, así que date prisa!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer205000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : 5 Seconds remaining!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer206000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : 4 Seconds remaining!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡¡Quedan 4 segundos!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer207000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : 3 Seconds remaining!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡¡Quedan 3 segundos!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer208000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : 2 Seconds remaining!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡¡Quedan 2 segundos!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer209000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : 1 Second remaining!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡¡Queda 1 segundo!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer210000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : Ugh... What are you doing? Your time is up!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Ugh... ¿Qué estás haciendo? ¡Se acabó tu tiempo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer213000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : You couldn't get here on time, therefore the 2nd practical test ends here!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: No pudiste llegar a tiempo, por lo tanto, ¡la segunda prueba práctica termina aquí!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer217000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : If you want to blame something, blame your own stupidness! Start over from the beginning! You fool!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer220000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : If you want to blame something, blame your own stupidness! Start over from the beginning! You fool!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	donpcevent "Staff Rust#jr_09::OnDisable";
 	donpcevent "Summon Monster#jr_10::OnDisable";
@@ -1175,14 +1176,14 @@ OnTimer223000:
 	end;
 }
 
-job3_rang02,111,56,3	script	Staff Rust#jr_09	89,{
+job3_rang02,111,56,3	script	Personal Rust#jr_09	89,{
 	if (job_ranger01 == 6) {
 		if (countitem(12258) < 1) {
 			percentheal 100,0;
 			specialeffect2 EF_ABSORBSPIRITS;
 			mes "[Staff Rust]";
-			mes "I'll give you the 'Bombring Capsules.";
-			mes "The 'Bombring Capsules' can be given again only for the one who used it all, so please keep that in mind.";
+			mes "Te daré las 'Cápsulas Bombardera'.";
+			mes "Las 'Cápsulas Bombardera' se pueden volver a administrar solo a quien las usó todas, así que téngalo en cuenta.";
 			if (countitem(6156)) {
 				getitem 12258,5; //Bombring_Box
 				close;
@@ -1190,7 +1191,7 @@ job3_rang02,111,56,3	script	Staff Rust#jr_09	89,{
 			next;
 			emotion ET_FRET;
 			mes "[Staff Rust]";
-			mes "And the mission is.... to deliver these documents to the supervisor, Caution. He won't take what I give...";
+			mes "Y la misión es.... entregar estos documentos al supervisor, Precaución. Él no aceptará lo que le doy...";
 			setquest 8260;
 			getitem 6156, (MaxWeight-Weight-2000)/10; //Approval_Report
 			getitem 12258,10; //Bombring_Box
@@ -1198,14 +1199,14 @@ job3_rang02,111,56,3	script	Staff Rust#jr_09	89,{
 			close;
 		}
 		mes "[Staff Rust]";
-		mes "I'm sorry, but you already have the 'Bombring Capsules', so I cannot provide you with more.";
+		mes "Lo siento, pero ya tienes las 'Cápsulas Bombardera', así que no puedo darte más.";
 		close;
 	}
 	mes "[Staff Rust]";
-	mes "Excuse me, but how did you get in?";
+	mes "Disculpe, pero ¿cómo entró?";
 	next;
 	mes "[Staff Rust]";
-	mes "If you are not here for the job change test, please leave.";
+	mes "Si no está aquí para la prueba de cambio de trabajo, váyase.";
 	close;
 OnInit:
 	disablenpc "Staff Rust#jr_09";
@@ -1220,7 +1221,7 @@ OnDisable:
 	end;
 }
 
-job3_rang02,136,21,0	script	Summon Monster#jr_10	139,5,5,{
+job3_rang02,136,21,0	script	Invocar monstruo#jr_10	139,5,5,{
 OnInit:
 	disablenpc "Summon Monster#jr_10";
 	end;
@@ -1263,15 +1264,15 @@ OnDisable:
 OnTouch_:
 	percentheal 10,0;
 	specialeffect2 EF_ABSORBSPIRITS;
-	mapannounce "job3_rang02","Test Supervisor, Caution : You are doing well! If you come closer a little more, you should be able to see me.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Lo estás haciendo bien! Si te acercas un poco más, deberías poder verme.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnMyMobDead:
 	end;
 }
 
-job3_rang02,180,78,3	script	Test Supervisor#jr_11	882,1,1,{
-	mes "[Test Supervisor, Caution]";
-	mes "Come, come near, nearer, nearer!!";
+job3_rang02,180,78,3	script	Supervisor de prueba#jr_11	882,1,1,{
+	mes "[Supervisor de pruebas, Precaución]";
+	mes "¡¡Ven, acércate, más cerca, más cerca!!";
 	close;
 OnInit:
 	disablenpc "Test Supervisor#jr_11";
@@ -1286,77 +1287,77 @@ OnDisable:
 OnTouch_:
 	if (job_ranger01 == 6) {
 		if (countitem(12258)) {
-			mes "[Test Supervisor, Caution]";
-			mes "No, no!";
-			mes "You need to use all the 'Bombring Capsules'?!";
+			mes "[Supervisor de pruebas, Precaución]";
+			mes "¡No, no!";
+			mes "¡¿Necesitas usar todas las 'Cápsulas Bombardera'?!";
 			next;
-			mes "[Test Supervisor, Caution]";
-			mes "Use it all and come back!";
-			mes "Time is ticking so you'd better hurry.";
+			mes "[Supervisor de pruebas, Precaución]";
+			mes "¡Úsalo todo y vuelve!";
+			mes "El tiempo corre, así que será mejor que te des prisa.";
 			close;
 		}
 		if (countitem(6156) > 0) {
-			mes "[Test Supervisor, Caution]";
-			mes "You've arrived safely!!!";
+			mes "[Supervisor de pruebas, Precaución]";
+			mes "¡¡¡Has llegado sano y salvo!!!";
 			donpcevent "Second Test Timer#jr_08::OnDisable";
 			donpcevent "Staff Rust#jr_09::OnDisable";
 			donpcevent "Summon Monster#jr_10::OnDisable";
 			initnpctimer;
 			next;
-			mes "[Test Supervisor, Caution]";
-			mes "What are those documents?";
+			mes "[Supervisor de pruebas, Precaución]";
+			mes "¿Cuáles son esos documentos?";
 			emotion ET_STARE_ABOUT;
 			next;
-			select("Mr. Rust asked me to give this to you.");
-			mes "[Test Supervisor, Caution]";
-			mes "Haaaaaaaah!!";
-			mes "I've been avoiding him so much!!";
+			select("El señor Rust me pidió que le diera esto.");
+			mes "[Supervisor de pruebas, Precaución]";
+			mes "¡¡Haaaaaaaa!!";
+			mes "¡¡Lo he estado evitando mucho!!";
 			delitem 6156,countitem(6156); //Approval_Report
 			erasequest 8260;
 			next;
-			mes "[Test Supervisor, Caution]";
-			mes "I've never imagined this could be a test...";
+			mes "[Supervisor de pruebas, Precaución]";
+			mes "Nunca imaginé que esto podría ser una prueba...";
 			emotion ET_CRY;
 			next;
-			mes "[Test Supervisor, Caution]";
-			mes "Anyway you've passed the 2nd test very well.";
+			mes "[Supervisor de pruebas, Precaución]";
+			mes "De todos modos has pasado muy bien la segunda prueba.";
 			next;
-			mes "[Test Supervisor, Caution]";
-			mes "Pass the 3rd one and you will become a great ranger.";
+			mes "[Supervisor de pruebas, Precaución]";
+			mes "Pasa el tercero y te convertirás en un gran guardabosques.";
 			close2;
 			warp "job3_rang02",250,49;
 			donpcevent "Test Supervisor#jr_13::OnEnable";
 			end;
 		}
 	}
-	mes "[Test Supervisor, Caution]";
-	mes "You've arrived safely......uh?";
+	mes "[Supervisor de pruebas, Precaución]";
+	mes "Has llegado sano y salvo... ¿eh?";
 	next;
-	mes "[Test Supervisor, Caution]";
-	mes "Didn't Rust give you something?";
+	mes "[Supervisor de pruebas, Precaución]";
+	mes "¿Rust no te dio algo?";
 	next;
-	mes "[Test Supervisor, Caution]";
-	mes "Where did you lose that?";
-	mes "Pick it up quickly!";
+	mes "[Supervisor de pruebas, Precaución]";
+	mes "¿Dónde perdiste eso?";
+	mes "¡Recógelo rápido!";
 	close;
 OnTimer60000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : Come here, you don't have to rush your test, but why are you delaying the test?",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Ven aquí, no tienes que apresurarte en tu prueba, pero ¿por qué estás retrasando la prueba?",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer63000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : I hate people that make me wait! if you don't talk to me in 30 seconds to continue the test, I will end your test progress!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Odio a la gente que me hace esperar! Si no me hablas en 30 segundos para continuar la prueba, ¡terminaré el progreso de tu prueba!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer93000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : Hurry up! Hurry up! Come on.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Date prisa! ¡Apresúrate! Vamos.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer96000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : You couldn't get here on time, therefore the 2nd practical test ends here!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: No pudiste llegar a tiempo, por lo tanto, ¡la segunda prueba práctica termina aquí!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer99000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : If you want to blame something, blame your own stupidity! Start over from the beginning! You fool!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer102000:
-	mapannounce "job3_rang02","Test Supervisor, Caution : If you want to blame something, blame your own stupidity! Start over from the beginning! You fool!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	donpcevent "Staff Rust#jr_09::OnDisable";
 	donpcevent "Summon Monster#jr_10::OnDisable";
@@ -1369,7 +1370,7 @@ OnTimer105000:
 	end;
 }
 
-job3_rang02,104,93,0	script	Third Test Timer#jr_12	139,{
+job3_rang02,104,93,0	script	Temporizador tercera prueba#jr_12	139,{
 OnInit:
 	disablenpc "Third Test Timer#jr_12";
 	end;
@@ -1383,16 +1384,16 @@ OnDisable:
 	disablenpc "Third Test Timer#jr_12";
 	end;
 OnTimer3000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : Well, then let's start the 3rd practical test! Are you ready?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Bueno, ¡entonces comencemos la tercera prueba práctica! ¿Estás listo?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer6000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : From now on, every 3 seconds an 'Egg Bomb' will appear! Look at it carefully, and have your wolf attack the egg bomb to dismantle it!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡A partir de ahora, cada 3 segundos aparecerá una 'Bomba de huevo'! ¡Míralo con atención y haz que tu lobo ataque la bomba de huevo para desmantelarla!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer9000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : You can control the wolf by pressing the alt key and left click the surface, the wolf then moves to that point! Then you target the bomb and click on more time, it will then attack it!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de prueba, Freeze: puedes controlar al lobo presionando la tecla Alt y haciendo clic izquierdo en la superficie, ¡el lobo luego se mueve a ese punto! Luego apuntas a la bomba y haces clic más tiempo, ¡luego la atacará!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer12000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : The 'Egg Bombs' will spawn 20 times! Each time you successfully dismantle one, you get 1 point! If you get 10 or more points, you pass the practical test, so go for it! Then I'll start!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Las 'Bombas de huevo' aparecerán 20 veces! ¡Cada vez que desmanteles uno con éxito, obtendrás 1 punto! Si obtienes 10 o más puntos, pasas el examen práctico, ¡así que adelante! Entonces empiezo!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	set .n,14;
 	end;
 OnTimer15000:
@@ -1420,30 +1421,30 @@ OnTimer110000:
 	else set .n,.n+3;
 	end;
 OnTimer113000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : The test is ooooooooooooooveeeeerrr!!!!!!!!!!!!!!!!!!!!!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡¡¡La prueba es ooooooooooooooveeeeerrr!!!!!!!!!!!!!!!!!!!!!!!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	for(set .@i,14; .@i<=28; set .@i,.@i+1)
 		donpcevent "Egg Bomb#"+.@i+"::OnDisable";
 	set .n,0;
 	end;
 OnTimer116000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : Well let's see the result?!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Bueno, ¿veamos el resultado?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer119000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : Your score is ..." + $@job_rang_point03 + " out of 20!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Tu puntuación es..." + $@job_rang_point03 + "de 20!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer121000:
 	if ($@job_rang_point03 > 9) {
-		mapannounce "job3_rang02","Test Supervisor, Freeze : You have been successful so far! You've passed all practical tests! Let's move to the waitingroom!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+		mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Has tenido éxito hasta ahora! ¡Has superado todas las pruebas prácticas! ¡¡¡Pasemos a la sala de espera!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 		mapwarp "job3_rang02","job3_rang01",89,38;
 	} else
-		mapannounce "job3_rang02","Test Supervisor, Freeze : It's too bad but you couldn't pass the 10 points, so you failed!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+		mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero no pudiste pasar los 10 puntos, así que reprobaste!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer124000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : It's too bad, but you'll need to retake the test from the beginning! Please go back!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero tendrás que volver a realizar la prueba desde el principio! ¡Por favor regresa!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer127000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : It's too bad, but you'll need to retake the test from the beginning! Please go back!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero tendrás que volver a realizar la prueba desde el principio! ¡Por favor regresa!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	set $@job_rang_point03,0;
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	donpcevent "Test Supervisor#jr_13::OnDisable";
@@ -1456,43 +1457,43 @@ OnTimer130000:
 	end;
 }
 
-job3_rang02,251,49,3	script	Test Supervisor#jr_13	732,{
-	mes "[Test Supervisor, Freeze]";
+job3_rang02,251,49,3	script	Supervisor de prueba#jr_13	732,{
+	mes "[Supervisor de pruebas, congelar]";
 	if (job_ranger01 == 6) {
 		if (checkquest(8261) == -1) {
-			mes "Congrats for passing the 2nd practical test! I am the 3rd practical test supervisor Freeze!";
+			mes "¡Felicitaciones por aprobar la segunda prueba práctica! Soy el tercer supervisor de pruebas prácticas ¡Freeze!";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "For the 3rd test, I'll test how much you could use a wolf effectively. When you become a Ranger in the future, you'll learn an wolf!";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "Para la tercera prueba, comprobaré hasta qué punto se puede utilizar un lobo de forma eficaz. Cuando te conviertas en Ranger en el futuro, ¡aprenderás a ser un lobo!";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "^0000ffThe tester is provided with a disposable Wolf summoning Flute! When you remove egg bombs coming out from here and there by controlling the summoned wolf, you get points!^000000";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "^0000ff¡El probador cuenta con una flauta de invocación de lobo desechable! ¡Cuando eliminas las bombas de huevo que salen de aquí y de allá controlando al lobo convocado, obtienes puntos!^000000";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "Tester cannot move during the test, and the test completes when all bombs are removed quickly and accurately within the given time only by using a wolf!";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "¡El probador no puede moverse durante la prueba, y la prueba se completa cuando todas las bombas se eliminan de manera rápida y precisa dentro del tiempo dado solo usando un lobo!";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "^0000ffThe way to control an wolf is to press the alt key and left-click the surface, then the wolf moves to the point where you've clicked on!^000000";
-			mes "^0000ffWhen you target the bomb and press one more, it starts to attack!^000000";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "^0000ffLa forma de controlar un lobo es presionar la tecla alt y hacer clic izquierdo en la superficie, ¡luego el lobo se mueve al punto donde hiciste clic!^000000";
+			mes "^0000ffCuando apuntas a la bomba y presionas una más, ¡comienza a atacar!^000000";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "The 3rd test time limit is about 3 minutes, when you get 10 over 20 points, you can pass the practical test!";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "El tiempo límite del tercer examen es de aproximadamente 3 minutos, cuando obtengas 10 sobre 20 puntos, ¡podrás aprobar el examen práctico!";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "Well, then first get this Wolf' flutes and after summoning the wolf, talk to me!";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "Bueno, entonces primero consigue las flautas de este lobo y después de invocarlo, ¡habla conmigo!";
 			getitem 12380,1; //Desert_Wolf_Babe_Scroll
 			setquest 8261;
 			close;
 		}
 		if (getmercinfo(1) == 2034) {
 			erasequest 8261;
-			mes "Good! Then I'll start the test right now!";
+			mes "¡Bien! ¡Entonces comenzaré la prueba ahora mismo!";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "Keep in mind! You need to remove the egg bomb before it gets exploded by only using a wolf!";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "¡Tener en mente! ¡Debes quitar la bomba de huevo antes de que explote usando solo un lobo!";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "Then, good luck!";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "Entonces, ¡buena suerte!";
 			sc_start SC_STONE,120000,10;
 			close2;
 			donpcevent "Test Supervisor#jr_13::OnDisable";
@@ -1500,27 +1501,27 @@ job3_rang02,251,49,3	script	Test Supervisor#jr_13	732,{
 			end;
 		}
 		if (countitem(12380) < 1) {
-			mes "Huh?! There's no wolf, no Test Flute, where did you get rid of them?!";
+			mes "¡¿Eh?! No hay lobo ni flauta de prueba, ¡¿dónde te deshiciste de ellos?!";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "I'll give you one more time specially, so hold yourself together!";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "Te daré una vez más especialmente, ¡así que mantente firme!";
 			next;
-			mes "[Test Supervisor, Freeze]";
-			mes "Summon the wolf quickly, and talk to me again!";
+			mes "[Supervisor de pruebas, congelar]";
+			mes "";
 			getitem 12380,1; //Desert_Wolf_Babe_Scroll
 			close;
 		}
-		mes "Ha? What are you doing?";
+		mes "¿Ja? ¿Qué estás haciendo?";
 		next;
-		mes "[Test Supervisor, Freeze]";
-		mes "Play the Test Flute quickly to summon the wolf and talk to me!";
+		mes "[Supervisor de pruebas, congelar]";
+		mes "¡Toca la flauta de prueba rápidamente para invocar al lobo y hablar conmigo!";
 		close;
 	}
-	mes "Who are you?";
+	mes "¿Quién eres?";
 	next;
-	mes "[Test Supervisor, Freeze]";
-	mes "This area is for the Ranger Job Change test!";
-	mes "You are not authorized to be here, please get out!";
+	mes "[Supervisor de pruebas, congelar]";
+	mes "¡Esta área es para la prueba de cambio de trabajo Ranger!";
+	mes "¡No estás autorizado a estar aquí, por favor sal!";
 	close;
 OnInit:
 	disablenpc "Test Supervisor#jr_13";
@@ -1538,33 +1539,33 @@ OnDisable:
 	disablenpc "Test Supervisor#jr_13";
 	end;
 OnTimer3000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : Welcome to the 3rd practical test field! I am the 3rd practical Test Supervisor Freeze!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Bienvenido al tercer campo de pruebas prácticas! ¡Soy el tercer supervisor de pruebas prácticas Freeze!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer6000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : For the smooth testing progress for the other testers, if you don't talk to me again in 2 minutes to start the 3rd test, the test will end!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Para que los demás evaluadores avancen sin problemas en las pruebas, si no vuelve a hablarme en 2 minutos para comenzar la tercera prueba, ¡la prueba finalizará!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer9000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : Don't hesitate and let's begin!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡No lo dudes y comencemos!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer60000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : For the smooth testing progress for the other testers, if you don't talk to me again in 1 minute to start the 3rd test, the test will end!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Para que los demás evaluadores avancen sin problemas en las pruebas, si no vuelve a hablarme en 1 minuto para comenzar la tercera prueba, ¡la prueba finalizará!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer63000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : Don't hesitate and let's begin!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡No lo dudes y comencemos!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer120000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : Why aren't you starting the test?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¿Por qué no inicias la prueba?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer123000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : You weren't on time for the test, so I am ending the 3rd practical test!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡No llegaste a tiempo para la prueba, así que voy a finalizar la tercera prueba práctica!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer127000:
 	set $@job_rang_point03,0;
-	mapannounce "job3_rang02","Test Supervisor, Freeze : It's too bad, but try again!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero inténtalo de nuevo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer130000:
-	mapannounce "job3_rang02","Test Supervisor, Freeze : It's too bad, but try again!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero inténtalo de nuevo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer133000:
@@ -1575,7 +1576,7 @@ OnTimer133000:
 	end;
 }
 
--	script	Egg Bomb#0	-1,{
+-	script	Bomba de huevo#0	-1,{
 OnInit:
 	disablenpc();
 	end;
@@ -1589,7 +1590,7 @@ OnEnable:
 		case 1: set .@str$,"I... no, I can't stand anymore!!"; break;
 		case 2: set .@str$,"I am almost done now... Don't stop me."; break;
 	}
-	mapannounce "job3_rang02","Egg Bomb : "+.@str$,bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Bomba de huevo:"+.@str$,bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnDisable:
 	stopnpctimer;
@@ -1603,117 +1604,117 @@ OnMyMobDead:
 		case 1: set .@str$,"Don't be relieved. Misery always comes from carelessness."; break;
 		case 2: set .@str$,"Alas, it was only a dream for a short time..."; break;
 	}
-	mapannounce "job3_rang02","Egg Bomb : "+.@str$,bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Bomba de huevo:"+.@str$,bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	donpcevent strnpcinfo(0)+"::OnDisable";
 	end;
 OnTimer10000:
-	mapannounce "job3_rang02","Egg Bomb : Ughhhhhhhhhhhhhh!!! So what did I say!!",bc_map,"0xFF9900"; //FW_NORMAL 12 0 0
+	mapannounce "trabajo3_rang02","Huevo bomba: ¡¡¡Ughhhhhhhhhhhhhh!!! Entonces que dije!!",bc_map,"0xFF9900"; //FW_NORMAL 12 0 0
 	donpcevent strnpcinfo(0)+"::OnDisable";
 	end;
 }
-job3_rang02,246,42,0	duplicate(Egg Bomb#0)	Egg Bomb#14	139
-job3_rang02,249,46,0	duplicate(Egg Bomb#0)	Egg Bomb#15	139
-job3_rang02,256,43,0	duplicate(Egg Bomb#0)	Egg Bomb#16	139
-job3_rang02,243,54,0	duplicate(Egg Bomb#0)	Egg Bomb#17	139
-job3_rang02,246,58,0	duplicate(Egg Bomb#0)	Egg Bomb#18	139
-job3_rang02,255,56,0	duplicate(Egg Bomb#0)	Egg Bomb#19	139
-job3_rang02,260,48,0	duplicate(Egg Bomb#0)	Egg Bomb#20	139
-job3_rang02,244,53,0	duplicate(Egg Bomb#0)	Egg Bomb#21	139
-job3_rang02,254,50,0	duplicate(Egg Bomb#0)	Egg Bomb#22	139
-job3_rang02,241,41,0	duplicate(Egg Bomb#0)	Egg Bomb#23	139
-job3_rang02,259,41,0	duplicate(Egg Bomb#0)	Egg Bomb#24	139
-job3_rang02,256,52,0	duplicate(Egg Bomb#0)	Egg Bomb#25	139
-job3_rang02,259,58,0	duplicate(Egg Bomb#0)	Egg Bomb#26	139
-job3_rang02,254,52,0	duplicate(Egg Bomb#0)	Egg Bomb#27	139
-job3_rang02,247,42,0	duplicate(Egg Bomb#0)	Egg Bomb#28	139
+job3_rang02,246,42,0	duplicate(Bomba de huevo#0)	Bomba de huevo#14	139
+job3_rang02,249,46,0	duplicate(Bomba de huevo#0)	Bomba de huevo#15	139
+job3_rang02,256,43,0	duplicate(Bomba de huevo#0)	Bomba de huevo#16	139
+job3_rang02,243,54,0	duplicate(Bomba de huevo#0)	Bomba de huevo#17	139
+job3_rang02,246,58,0	duplicate(Bomba de huevo#0)	Bomba de huevo#18	139
+job3_rang02,255,56,0	duplicate(Bomba de huevo#0)	Bomba de huevo#19	139
+job3_rang02,260,48,0	duplicate(Bomba de huevo#0)	Bomba de huevo#20	139
+job3_rang02,244,53,0	duplicate(Bomba de huevo#0)	Bomba de huevo#21	139
+job3_rang02,254,50,0	duplicate(Bomba de huevo#0)	Bomba de huevo#22	139
+job3_rang02,241,41,0	duplicate(Bomba de huevo#0)	Bomba de huevo#23	139
+job3_rang02,259,41,0	duplicate(Bomba de huevo#0)	Bomba de huevo#24	139
+job3_rang02,256,52,0	duplicate(Bomba de huevo#0)	Bomba de huevo#25	139
+job3_rang02,259,58,0	duplicate(Bomba de huevo#0)	Bomba de huevo#26	139
+job3_rang02,254,52,0	duplicate(Bomba de huevo#0)	Bomba de huevo#27	139
+job3_rang02,247,42,0	duplicate(Bomba de huevo#0)	Bomba de huevo#28	139
 
-job3_rang01,90,43,3	script	Ranger Master#jr_29	832,{
-	mes "[Ranger Master, Neveragain]";
+job3_rang01,90,43,3	script	Maestro Ranger#jr_29	832,{
+	mes "[Ranger Maestro, Nunca más]";
 	if (job_ranger01 < 6) {
-		mes "... ...Huh?";
-		mes "It's weird... How did you get here?";
+		mes "... ...¿Eh?";
+		mes "Es raro... ¿Cómo llegaste aquí?";
 		next;
-		mes "[Ranger Master, Neveragain]";
-		mes "You don't seem to belong here...";
+		mes "[Ranger Maestro, Nunca más]";
+		mes "No pareces pertenecer aquí...";
 		next;
-		mes "[Ranger Master, Neveragain]";
-		mes "Go away.";
-		mes "You are not supposed to be here.";
+		mes "[Ranger Maestro, Nunca más]";
+		mes "Irse.";
+		mes "Se supone que no deberías estar aquí.";
 		close2;
 		warp "alberta",117,57;
 		end;
 	} else if (job_ranger01 == 6 || job_ranger01 == 7) {
 		if (BaseLevel < 99 || JobLevel < 50) {
 			mes "No.";
-			mes "I can tell just by looking at you that you seem to be inexperienced.";
+			mes "Puedo decir con solo mirarte que pareces no tener experiencia.";
 			next;
-			mes "[Ranger Master, Neveragain]";
-			mes "Have more pride in your job and get more experience, and then when you grow as a Hunter or a Sniper you can make an aura by yourself, please come back again.";
+			mes "[Ranger Maestro, Nunca más]";
+			mes "Siéntase más orgulloso de su trabajo y obtenga más experiencia, y luego, cuando crezca como Hunter o Sniper, podrá crear un aura tú mismo, por favor regrese.";
 			close2;
 			warp "alberta",117,57;
 			end;
 		}
-		mes "Congratulations!";
-		mes "You've completed all the rough practical tests!";
+		mes "¡Felicidades!";
+		mes "¡Has completado todas las pruebas prácticas aproximadas!";
 		if (job_ranger01 == 6) {
 			set job_ranger01,7;
 			changequest 8259,8262;
 		}
 		next;
-		mes "[Ranger Master, Neveragain]";
-		mes "Well, you've had enough experience so I won't need to drag on.";
+		mes "[Ranger Maestro, Nunca más]";
+		mes "Bueno, ya has tenido suficiente experiencia así que no tendré que extenderme más.";
 		next;
-		mes "[Ranger Master, Neveragain]";
-		mes "Before you do a job change ^0000ffdismiss your Falcon^000000, and check if you've used all of your ^0000ffSkill Points^000000.";
+		mes "[Ranger Maestro, Nunca más]";
+		mes "Antes de hacer un trabajo, cambia ^0000ffdesestima tu Falcon^000000 y verifica si has usado todos tus ^0000ffpuntos de habilidad^000000.";
 		next;
-		if(select("Wait a minute:I am ready") == 1) {
-			mes "[Ranger Master, Neveragain]";
-			mes "I am not running away so take your time.";
+		if(select("Espera un minuto:estoy listo") == 1) {
+			mes "[Ranger Maestro, Nunca más]";
+			mes "No estoy huyendo, así que tómate tu tiempo.";
 			close;
 		}
-		mes "[Ranger Master, Neveragain]";
+		mes "[Ranger Maestro, Nunca más]";
 		if (checkfalcon()) {
-			mes "Didn't you dismiss your falcon??";
+			mes "¿No despidiste a tu halcón?";
 			next;
-			mes "[Ranger Master, Neveragain]";
-			mes "Please dismiss your falcon, and come back to me.";
+			mes "[Ranger Maestro, Nunca más]";
+			mes "Por favor, despide a tu halcón y vuelve a mí.";
 			close;
 		}
 		if (SkillPoint != 0) {
-			mes "I think you need to learn more.";
+			mes "Creo que necesitas aprender más.";
 			next;
 			mes "[Ranger Master Neveragain]";
-			mes "Use up all of your skill points before continuing on.";
+			mes "Usa todos tus puntos de habilidad antes de continuar.";
 			close;
 		}
-		mes "Good. No falcon and you've used up all your skill points.";
+		mes "Bien. No hay halcón y has agotado todos tus puntos de habilidad.";
 		next;
-		mes "[Ranger Master, Neveragain]";
-		mes "Okay, before you really change the job into a ranger, I'll ask you on more time.";
-		mes "Do you really want to become a ranger?";
+		mes "[Ranger Maestro, Nunca más]";
+		mes "Bien, antes de que realmente cambies el trabajo a guardabosques, te pediré más tiempo.";
+		mes "¿De verdad quieres convertirte en guardabosques?";
 		next;
-		if(select("No:Yes!") == 1) {
-			mes "[Ranger Master, Neveragain]";
-			mes "...Um? That's not the answer that I was waiting for...";
+		if(select("No:¡Sí!") == 1) {
+			mes "[Ranger Maestro, Nunca más]";
+			mes "...¿Eh? Esa no es la respuesta que estaba esperando...";
 			next;
-			mes "[Ranger Master, Neveragain]";
-			mes "Even after passing through all the rough practical tests, you don't want to become a ranger... are you sure?";
+			mes "[Ranger Maestro, Nunca más]";
+			mes "Incluso después de pasar por todas las duras pruebas prácticas, no quieres convertirte en guardabosques... ¿estás seguro?";
 			close;
 		}
-		mes "[Ranger Master, Neveragain]";
+		mes "[Ranger Maestro, Nunca más]";
 		if (ismounting()) {
-			mes "You are on a riding pet,";
-			mes "so you cannot change your job.";
-			mes "Please unequip your riding pet and try again!";
+			mes "Estás en una montura,";
+			mes "por lo que no puedes cambiar de trabajo.";
+			mes "¡Desequipa a tu montura y vuelve a intentarlo!";
 			close;
 		}
 		if (BaseJob != Job_Hunter) {
-			mes "Wait, who are you?";
-			mes "You are not a Hunter or a Sniper?!";
+			mes "Espera, ¿quién eres?";
+			mes "¿No eres un Hunter o un Sniper?";
 			next;
-			mes "[Ranger Master, Neveragain]";
-			mes "What are you doing here?";
-			mes "You are not supposed to be here. Get out!";
+			mes "[Ranger Maestro, Nunca más]";
+			mes "¿Qué estás haciendo aquí?";
+			mes "Se supone que no deberías estar aquí. ¡Salir!";
 			set job_ranger01,0;
 			for(set .@i,8254; .@i<=8262; set .@i,.@i+1)
 				if (checkquest(.@i) > -1) erasequest .@i;
@@ -1721,19 +1722,19 @@ job3_rang01,90,43,3	script	Ranger Master#jr_29	832,{
 			warp "alberta",117,57;
 			end;
 		}
-		mes "Your firm answer seems very trustworthy!";
+		mes "¡Su firme respuesta parece muy confiable!";
 		next;
 		nude;
 		if (countitem(1703) < 1) {
-			mes "[Ranger Master, Neveragain]";
-			mes "Umm?";
-			mes "You need to return the borrowed stuff.";
-			mes "Where is the bow that was given to you for the job change test?";
+			mes "[Ranger Maestro, Nunca más]";
+			mes "¿Emm?";
+			mes "Debes devolver las cosas prestadas.";
+			mes "¿Dónde está la reverencia que te dieron para la prueba de cambio de trabajo?";
 			close;
 		}
-		mes "[Ranger Master, Neveragain]";
-		mes "From now on be active as a splendid Ranger!";
-		mes "I wish you luck in your future!";
+		mes "[Ranger Maestro, Nunca más]";
+		mes "¡De ahora en adelante sé activo como un espléndido Ranger!";
+		mes "¡Te deseo suerte en tu futuro!";
 		delitem 1703,1; //Bow__
 		set job_ranger01,8;
 		completequest 8262;
@@ -1743,22 +1744,22 @@ job3_rang01,90,43,3	script	Ranger Master#jr_29	832,{
 		getitem 6124,1; //Wolf's_Flute
 		close;
 	}
-	mes "Hey, you look great.";
-	mes "What are you doing here?";
+	mes "Oye, te ves genial.";
+	mes "¿Qué estás haciendo aquí?";
 	next;
-	switch(select("I just came by:Please let me be out")) {
+	switch(select("acabo de pasar:Por favor déjame salir")) {
 	case 1:
-		mes "[Ranger Master, Neveragain]";
-		mes "Well, there's nothing to see and you came.";
+		mes "[Ranger Maestro, Nunca más]";
+		mes "Bueno, no hay nada que ver y viniste.";
 		next;
-		mes "[Ranger Master, Neveragain]";
-		mes "Take a rest as long as you want.";
-		mes "It's the place where you can have a tea easily.";
+		mes "[Ranger Maestro, Nunca más]";
+		mes "Descansa todo el tiempo que quieras.";
+		mes "Es el lugar donde puedes tomar un té fácilmente.";
 		close;
 	case 2:
-		mes "[Ranger Master, Neveragain]";
-		mes "It was good to see you.";
-		mes "Don't lose the dignity as a Ranger wherever you go.";
+		mes "[Ranger Maestro, Nunca más]";
+		mes "Fue bueno verte.";
+		mes "No pierdas la dignidad de Ranger dondequiera que vayas.";
 		close2;
 		warp "alberta",117,57;
 		end;
@@ -1767,21 +1768,21 @@ job3_rang01,90,43,3	script	Ranger Master#jr_29	832,{
 
 job3_rang01,58,1,0	script	Worker#job_ranger	88,{
 	callfunc "F_GM_NPC";
-	switch(select("Enable Waiting Room:Disable Waiting Room:Enable 1st Test:Disable 1st Test:Enable 2nd Test:Disable 2nd Test:Enable 3rd Test:Disable 3rd Test:Cancel")) {
+	switch(select("Habilitar sala de espera:Desactivar sala de espera:Habilitar la primera prueba:Desactivar la primera prueba:Habilitar la segunda prueba:Deshabilitar la segunda prueba:Habilitar la tercera prueba:Deshabilitar la tercera prueba:Cancelar")) {
 	case 1:
-		mes "Enabled Waiting Room";
+		mes "Sala de espera habilitada";
 		donpcevent "Test Waiting Room#jr_03::OnEnable";
 		close;
 	case 2:
-		mes "Disabled Waiting Room";
+		mes "Sala de espera para discapacitados";
 		donpcevent "Test Waiting Room#jr_03::OnDisable";
 		close;
 	case 3:
-		mes "1st Test Enabled";
+		mes "1.ª prueba habilitada";
 		donpcevent "Test Supervisor#jr_04::OnEnable";
 		close;
 	case 4:
-		mes "1st Test Disabled";
+		mes "1.ª prueba deshabilitada";
 		donpcevent "Test Supervisor#jr_04::OnDisable";
 		donpcevent "First Test Timer#jr_05::OnDisable";
 		donpcevent "CallCorrectAnswer#jr::OnReset";
@@ -1790,19 +1791,19 @@ job3_rang01,58,1,0	script	Worker#job_ranger	88,{
 		donpcevent "CallWrongAnswer#jr::OnDisable";
 		close;
 	case 5:
-		mes "2nd Test Enabled";
+		mes "2da prueba habilitada";
 		donpcevent "Second Test Timer#jr_08::OnEnable";
 		close;
 	case 6:
-		mes "2nd Test Disabled";
+		mes "2da prueba deshabilitada";
 		donpcevent "Second Test Timer#jr_08::OnDisable";
 		close;
 	case 7:
-		mes "3rd Test has been Enabled";
+		mes "Se ha habilitado la tercera prueba.";
 		donpcevent "Third Test Timer#jr_12::OnEnable";
 		close;
 	case 8:
-		mes "3rd Test has been Disabled";
+		mes "La tercera prueba ha sido deshabilitada";
 		donpcevent "Third Test Timer#jr_12::OnDisable";
 		for(set .@i,14; .@i<=28; set .@i,.@i+1)
 			donpcevent "Egg Bomb#"+.@i+"::OnDisable";

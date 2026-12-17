@@ -8,24 +8,24 @@
 //= 1.1 Updated to match official script. [Capuche]
 //============================================================
 
-moro_cav,61,69,3	script	Senior Tracker#a1	4_M_JOB_ASSASSIN,{
+moro_cav,61,69,3	script	Rastreador Senior#a1	4_M_JOB_ASSASSIN,{
 	if (ep14_3_isle == 0) {
-		mes "[Senior Tracker]";
-		mes "This is our advance base";
-		mes "to stop Morocc.";
-		mes "I'm a tracker";
-		mes "charged with leading my army";
-		mes "to Morocc's lair.";
+		mes "[Rastreador Senior]";
+		mes "Esta es nuestra base avanzada";
+		mes "detener a Morocc.";
+		mes "Soy un rastreador";
+		mes "encargado de liderar mi ejército";
+		mes "al escondite de Morocc.";
 		close;
 	}
 	if (checkweight(2104,2) == 0) {
-		mes "Your backpack is too full";
-		mes "I can't talk to you!";
+		mes "Tu mochila está demasiado llena";
+		mes "¡No puedo hablar contigo!";
 		close;
 	}
 	if (BaseLevel < 160) {
-		mes "You need to reach level 160 first";
-		mes "to enter the Red Flower!";
+		mes "Necesitas alcanzar el nivel 160 primero";
+		mes "¡entrar en la Flor Roja!";
 		close;
 	}
 	switch( checkquest(9319,PLAYTIME) ) {
@@ -33,162 +33,162 @@ moro_cav,61,69,3	script	Senior Tracker#a1	4_M_JOB_ASSASSIN,{
 		break;
 	case 0:
 	case 1:
-		mes "[Senior Tracker]";
-		mes "We're nowhere near close";
-		mes "to stopping Morocc's resurrection.";
-		mes "I can't sleep at night,";
-		mes "knowing Morocc is doing everything he can";
-		mes "to recover his strength.";
-		mes "Could you come back tomorrow?";
+		mes "[Rastreador Senior]";
+		mes "No estamos ni cerca";
+		mes "para detener la resurrección de Morocc.";
+		mes "No puedo dormir por la noche,";
+		mes "sabiendo que Morocc está haciendo todo lo que puede";
+		mes "recuperar su fuerza.";
+		mes "¿Podrías volver mañana?";
 		close;
 	case 2:
-		mes "[Senior Tracker]";
-		mes "I knew you'd return.";
-		mes "You look well-rested.";
+		mes "[Rastreador Senior]";
+		mes "Sabía que volverías.";
+		mes "Te ves descansado.";
 		next;
-		mes "[Senior Tracker]";
-		mes "According to my intel,";
-		mes "Morocc is hiding out in this place,";
-		mes "recovering his strength.";
+		mes "[Rastreador Senior]";
+		mes "Según mi información,";
+		mes "Morocc se está escondiendo en este lugar,";
+		mes "recuperando su fuerza.";
 		next;
-		mes "[Senior Tracker]";
-		mes "Fighting Morocc";
-		mes "takes more than a few warriors, no matter how strong they are.";
-		mes "I recommend you join forces with";
-		mes "as many comrades as you can find.";
-		mes "Are you ready to enter the Red Flower";
-		mes "where Morocc is believed to be hiding?";
+		mes "[Rastreador Senior]";
+		mes "Luchando contra Marruecos";
+		mes "se necesita más que unos pocos guerreros, no importa cuán fuertes sean.";
+		mes "Te recomiendo que te unas fuerzas con";
+		mes "tantos camaradas como puedas encontrar.";
+		mes "¿Estás listo para entrar en la Flor Roja?";
+		mes "¿Dónde se cree que se esconde Morocc?";
 		if (getcharid(1) < 1 || is_party_leader() == false)
 			close;
 		next;
-		if (select( "No.", "Yes." ) == 1) {
-			mes "[Senior Tracker]";
-			mes "Come back";
-			mes "if you change your mind.";
+		if (select( "No.", "Sí." ) == 1) {
+			mes "[Rastreador Senior]";
+			mes "Vuelve";
+			mes "si cambias de opinión.";
 			close;
 		}
 		if (instance_create("Morse's Cave") < 1) {
-			mes "[Senior Tracker]";
-			mes "The entrance to the Red Flower";
-			mes "is not open yet.";
-			mes "Please come back later";
-			mes "and try again.";
+			mes "[Rastreador Senior]";
+			mes "La entrada a la Flor Roja";
+			mes "todavía no está abierto.";
+			mes "Por favor, vuelva más tarde";
+			mes "y vuelve a intentarlo.";
 			close;
 		}
-		mes "[Senior Tracker]";
-		mes "The entrance to the Red Flower";
-		mes "has opened.";
-		mes "It will only stay open for a while.";
-		mes "You'd better use it";
-		mes "while you can.";
+		mes "[Rastreador Senior]";
+		mes "La entrada a la Flor Roja";
+		mes "ha abierto.";
+		mes "Solo permanecerá abierto por un tiempo.";
+		mes "Más vale que lo uses";
+		mes "mientras puedas.";
 		close;
 	}
 	.@hunting_9318 = checkquest(9318,HUNTING);
 	if (.@hunting_9318 == -1) {
-		mes "[Senior Tracker]";
-		mes "This is our advance base";
-		mes "to stop Morocc.";
-		mes "I'm a tracker";
-		mes "charged with leading my army";
-		mes "to Morocc's lair.";
+		mes "[Rastreador Senior]";
+		mes "Esta es nuestra base avanzada";
+		mes "detener a Morocc.";
+		mes "Soy un rastreador";
+		mes "encargado de liderar mi ejército";
+		mes "al escondite de Morocc.";
 		next;
-		mes "[Senior Tracker]";
-		mes "After a painstaking search,";
-		mes "I've located";
-		mes "the place with the highest chance of";
-		mes "hiding Morocc inside.";
+		mes "[Rastreador Senior]";
+		mes "Después de una búsqueda minuciosa,";
+		mes "He localizado";
+		mes "el lugar con la mayor probabilidad de";
+		mes "escondiendo Morocc adentro.";
 		next;
-		mes "[Senior Tracker]";
-		mes "According to my intel,";
-		mes "Morocc is hiding out in this place,";
-		mes "trying to recover";
-		mes "his full strength.";
+		mes "[Rastreador Senior]";
+		mes "Según mi información,";
+		mes "Morocc se está escondiendo en este lugar,";
+		mes "tratando de recuperarse";
+		mes "toda su fuerza.";
 		next;
-		mes "[Senior Tracker]";
-		mes "Even though I've located this place myself,";
-		mes "I have to admit";
-		mes "that I'm not equipped to";
-		mes "explore it by myself.";
-		mes "I'm a tracker after all, not a fighter.";
+		mes "[Rastreador Senior]";
+		mes "Aunque yo mismo he localizado este lugar,";
+		mes "Tengo que admitir";
+		mes "que no estoy equipado para";
+		mes "explorarlo por mí mismo.";
+		mes "Después de todo, soy un rastreador, no un luchador.";
 		next;
-		mes "[Senior Tracker]";
-		mes "You look like";
-		mes "a warrior spoiling for";
-		mes "a good fight with Morocc,";
-		mes "and I think";
-		mes "you have a chance at winning it.";
+		mes "[Rastreador Senior]";
+		mes "Te ves como";
+		mes "un guerrero deseando pelear";
+		mes "una buena pelea con Morocc";
+		mes "y yo creo";
+		mes "tienes una oportunidad de ganarlo.";
 		next;
-		mes "[Senior Tracker]";
-		mes "How'd you like to";
-		mes "enter Morocc's lair,";
-		mes "defeat him,";
-		mes "and become the hero";
-		mes "who saved the world from evil?";
+		mes "[Rastreador Senior]";
+		mes "¿Cómo te gustaría";
+		mes "entrar en la guarida de Morocc,";
+		mes "derrotarlo,";
+		mes "y convertirse en el héroe";
+		mes "¿Quién salvó al mundo del mal?";
 		next;
 		if (getcharid(1) < 1 || is_party_leader() == false) {
-			mes "[Senior Tracker]";
-			mes "If you're interested in my proposition,";
-			mes "let me talk to your party leader.";
-			mes "We'll discuss more details together.";
+			mes "[Rastreador Senior]";
+			mes "Si estás interesado en mi propuesta,";
+			mes "Déjame hablar con el líder de tu grupo.";
+			mes "Discutiremos más detalles juntos.";
 			close;
 		}
-		mes "[Senior Tracker]";
-		mes "Morocc may not have recovered his full strength, but fighting him still";
-		mes "takes more than a few warriors, no matter how strong they are.";
-		mes "I recommend you join forces with";
-		mes "as many comrades as you can find.";
-		mes "Are you ready to enter the Red Flower";
-		mes "where Morocc is believed to be hiding?";
+		mes "[Rastreador Senior]";
+		mes "Morocc puede que no haya recuperado toda su fuerza, pero pelear contra él aún";
+		mes "se necesita más que unos pocos guerreros, no importa cuán fuertes sean.";
+		mes "Te recomiendo que te unas fuerzas con";
+		mes "tantos camaradas como puedas encontrar.";
+		mes "¿Estás listo para entrar en la Flor Roja?";
+		mes "¿Dónde se cree que se esconde Morocc?";
 		next;
-		if (select( "No.", "Yes." ) == 1) {
-			mes "[Senior Tracker]";
-			mes "Come back";
-			mes "if you change your mind.";
+		if (select( "No.", "Sí." ) == 1) {
+			mes "[Rastreador Senior]";
+			mes "Vuelve";
+			mes "si cambias de opinión.";
 			close;
 		}
 		if (instance_create("Morse's Cave") < 1) {
-			mes "[Senior Tracker]";
-			mes "The entrance to the Red Flower";
-			mes "is not open yet.";
-			mes "Please come back later";
-			mes "and try again.";
+			mes "[Rastreador Senior]";
+			mes "La entrada a la Flor Roja";
+			mes "todavía no está abierto.";
+			mes "Por favor, vuelva más tarde";
+			mes "y vuelve a intentarlo.";
 			close;
 		}
-		mes "[Senior Tracker]";
-		mes "The entrance to the Red Flower";
-		mes "has opened.";
-		mes "It will only stay open for a while.";
-		mes "You'd better use it";
-		mes "while you can.";
+		mes "[Rastreador Senior]";
+		mes "La entrada a la Flor Roja";
+		mes "ha abierto.";
+		mes "Solo permanecerá abierto por un tiempo.";
+		mes "Más vale que lo uses";
+		mes "mientras puedas.";
 		close;
 	}
 	else {
-		mes "[Senior Tracker]";
-		mes "Finally you're back!";
-		mes "What happened in there?";
+		mes "[Rastreador Senior]";
+		mes "¡Finalmente has vuelto!";
+		mes "¿Qué pasó allí adentro?";
 		next;
-		mes "- You relay";
-		mes "your experience in the Red Flower. -";
+		mes "- Tú retransmites";
+		mes "tu experiencia en la Flor Roja. -";
 		next;
-		mes "[Senior Tracker]";
-		mes "So Morocc got away.";
-		mes "That's a shame.";
+		mes "[Rastreador Senior]";
+		mes "Así que Morocc se escapó.";
+		mes "Es una lástima.";
 		next;
 		if (checkquest(9318,HUNTING) == 2) {
-			mes "[Senior Tracker]";
-			mes "At least";
-			mes "you wiped out";
-			mes "his army.";
-			mes "That's an accomplishment in itself.";
+			mes "[Rastreador Senior]";
+			mes "Al menos";
+			mes "te eliminaste";
+			mes "su ejército.";
+			mes "Eso es un logro en sí mismo.";
 			next;
 		}
-		mes "[Senior Tracker]";
-		mes "At least we know";
-		mes "where he is.";
-		mes "Could you come back tomorrow";
-		mes "and help me track";
-		mes "him down again?";
-		mes "I'll be waiting here.";
+		mes "[Rastreador Senior]";
+		mes "Al menos lo sabemos";
+		mes "dónde está.";
+		mes "¿Podrías volver mañana?";
+		mes "y ayúdame a rastrear";
+		mes "¿a él otra vez?";
+		mes "Estaré esperando aquí.";
 		if (checkquest(9318,HUNTING) == 2)
 			getitem 6684,1;	// TokenOfHero
 		erasequest 9318;// Pursuing Hiding Morocc
@@ -200,22 +200,22 @@ moro_cav,61,69,3	script	Senior Tracker#a1	4_M_JOB_ASSASSIN,{
 
 moro_cav,57,69,3	script	Red Flower#a1	CLEAR_NPC,{
 	if (ep14_3_isle == 0) {
-		mes "[Senior Tracker]";
-		mes "This is our advance base";
-		mes "to stop Morocc.";
-		mes "I'm a tracker";
-		mes "charged with leading my army";
-		mes "to Morocc's lair.";
+		mes "[Rastreador Senior]";
+		mes "Esta es nuestra base avanzada";
+		mes "detener a Morocc.";
+		mes "Soy un rastreador";
+		mes "encargado de liderar mi ejército";
+		mes "al escondite de Morocc.";
 		close;
 	}
 	if (BaseLevel < 160) {
-		mes "You need to reach level 160 first";
-		mes "to enter the Red Flower!";
+		mes "Necesitas alcanzar el nivel 160 primero";
+		mes "¡entrar en la Flor Roja!";
 		close;
 	}
 	if (isbegin_quest(9318) > 0) {
-		mes "- The Red Flower is closed.";
-		mes "You cannot enter it yet. -";
+		mes "- La Flor Roja está cerrada.";
+		mes "No puedes entrar todavía. -";
 		close;
 	}
 	switch( checkquest(9319,PLAYTIME) ) {
@@ -223,29 +223,29 @@ moro_cav,57,69,3	script	Red Flower#a1	CLEAR_NPC,{
 		break;
 	case 0:
 	case 1:
-		mes "- The Red Flower is closed.";
-		mes "You cannot enter it yet. -";
+		mes "- La Flor Roja está cerrada.";
+		mes "No puedes entrar todavía. -";
 		close;
 	case 2:
 		break;
 	}
-	if (select( "Do not enter the Red Flower.", "Enter the Red Flower." ) == 1) {
-		mes "- You can sense some sinister energy. -";
+	if (select( "No entres en la Flor Roja.", "Entra en la Flor Roja." ) == 1) {
+		mes "- Puedes percibir algo de energía siniestra. -";
 		close;
 	}
 	switch( instance_enter("Morse's Cave") ) {
 	case IE_OTHER:
-		mes "An unknown error occurred.";
+		mes "Ocurrió un error desconocido.";
 		close;
 	case IE_NOINSTANCE:
-		mes "The Memorial dungeon Morse's Cave does not exist.";
-		mes "Your party leader has not yet created the Memorial dungeon.";
+		mes "La mazmorra conmemorativa Cueva de Morse no existe.";
+		mes "El líder de tu grupo aún no ha creado la mazmorra del Memorial.";
 		close;
 	case IE_NOMEMBER:
-		mes "Only party members can enter this Memorial dungeon.";
+		mes "Solo los miembros del grupo pueden entrar en esta mazmorra conmemorativa.";
 		close;
 	case IE_OK:
-		mapannounce "moro_cav", getpartyname( getcharid(1) ) + " party's " + strcharinfo(0) + " is entering Morse's Cave.", bc_map,0xFF99;
+		mapannounce "moro_cav", getpartyname( getcharid(1) ) + "del grupo" + strcharinfo(0) + "está entrando en la Cueva de Morse.", bc_map,0xFF99;
 		if (isbegin_quest(9319) > 0)
 			erasequest 9319;// Pursuing Hiding Morocc Continues
 		if (isbegin_quest(9318) > 0)
@@ -317,7 +317,7 @@ OnTimer60000:
 OnTouch:
 	disablenpc instance_npcname("#RZ Memorial Start");
 	enablenpc instance_npcname("#RZ Event_1");
-	.@mob_name$ = "" + strcharinfo(0) + "'s Soul";
+	.@mob_name$ = "" + strcharinfo(0) + "Alma";
 	.@label$ = instance_npcname("#RZ Memorial Start") + "::OnSoulDead";
 	monster 'map_rev$, 34,120, .@mob_name$, 3007,1, .@label$;	// EP14_MORS_DUMMY
 	monster 'map_rev$,112,118, .@mob_name$, 3007,1, .@label$;
@@ -372,7 +372,7 @@ OnInstanceInit:
 	disablenpc instance_npcname("#Battle_3RZ6");
 	disablenpc instance_npcname("#Battle_3RZ7");
 
-	disablenpc instance_npcname("Weakened Morocc#RZ1");
+	disablenpc instance_npcname("Morocc Debilitado#RZ1");
 	disablenpc instance_npcname("Morocc Necromancer#RZ1");
 	end;
 }
@@ -399,13 +399,13 @@ OnTimer2000:
 OnTouch:
 	disablenpc instance_npcname("#RZ Event_1");
 	// specialeffect EF_HIT2, AREA, "";	// npc target undefined
-	mapannounce 'map_rev$, "Morocc: Who dares to disrupt my sleep?!", bc_map,00EBFF;
+	mapannounce 'map_rev$, "¡Morocc: ¿Quién se atreve a interrumpir mi sueño?!", bc_map,00EBFF;
 	.@account_id = getcharid(3);
 	.@name$ = strcharinfo(0);
-	unittalk .@account_id, "" + .@name$ + " : We came to the right place!";
+	unittalk .@account_id, "" + .@name$ + ": ¡Hemos llegado al lugar correcto!";
 	setpcblock PCBLOCK_NPC, true;
 	sleep2 3000;
-	unittalk .@account_id, "" + .@name$ + " : Wait! There's something ahead of us!";
+	unittalk .@account_id, "" + .@name$ + ": ¡Espera! ¡Hay algo delante de nosotros!";
 	sleep2 3000;
 	setpcblock PCBLOCK_NPC, false;
 
@@ -431,7 +431,7 @@ OnTouch:
 	monster 'map_rev$,70,180,"Morocc's Ghoul",3001,1, .@label$;
 	monster 'map_rev$,70,181,"Morocc's Ghoul",3001,1, .@label$;
 	monster 'map_rev$,70,182,"Morocc's Ghoul",3001,1, .@label$;
-	unittalk .@account_id, "" + .@name$ + " : Are these hideous monsters Morocc's lackeys?";
+	unittalk .@account_id, "" + .@name$ + "¿Son estos monstruos horribles los secuaces de Morocc?";
 	initnpctimer;
 	end;
 OnTimer2000:
@@ -452,15 +452,15 @@ OnMobDead:
 OnStart:
 	enablenpc instance_npcname("Grim Reaper Ankou#RZ Event_2");
 	enablenpc instance_npcname("#RZ Event_3");
-	npctalk "Grim Reaper Ankou: *Chuckle* We meet again!";
+	npctalk "Segador Ankou: *Jajaja* ¡Nos encontramos de nuevo!";
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: You shouldn't have come. You're interrupting Lord Morocc from recovering his strength.";
+	npctalk "Segador Ankou: No deberías haber venido. Estás interrumpiendo a Lord Morocc mientras recupera sus fuerzas.";
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: This world resides in his mind.";
+	npctalk "Segador Ankou: Este mundo reside en su mente.";
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: You can't do anything against his will. *Chuckle*";
+	npctalk "Segador Ankou: No puedes hacer nada contra su voluntad. *Risa*";
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: Lord Morocc is expecting you. Let me take you to him. *Chuckle*";
+	npctalk "Segador Ankou: El señor Morocc te está esperando. Déjame llevarte con él. *Risa*";
 	sleep 3000;
 	disablenpc instance_npcname("Grim Reaper Ankou#RZ Event_2");
 	sleep 3000;
@@ -478,17 +478,17 @@ OnEnd:
 	.@ankou_4$ = instance_npcname("Grim Reaper Ankou#RZ Event_4");
 	enablenpc .@ankou_3$;
 	enablenpc .@ankou_4$;
-	npctalk "Grim Reaper Ankou: You're pathetic.", .@ankou_3$;
-	npctalk "Grim Reaper Ankou: You're pathetic.", .@ankou_4$;
+	npctalk "Segador Ankou: Eres patético.", .@ankou_3$;
+	npctalk "Segador Ankou: Eres patético.", .@ankou_4$;
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: Weaklings like you aren't enough food for Lord Morocc", .@ankou_3$;
-	npctalk "Grim Reaper Ankou: Weaklings like you aren't enough food for Lord Morocc", .@ankou_4$;
+	npctalk "Segador Ankou: Débiles como tú no son suficiente alimento para el Señor Morocc", .@ankou_3$;
+	npctalk "Segador Ankou: Débiles como tú no son suficiente alimento para el Señor Morocc", .@ankou_4$;
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: to get the energy he needs for a full recovery.", .@ankou_3$;
-	npctalk "Grim Reaper Ankou: to get the energy he needs for a full recovery.", .@ankou_4;
+	npctalk "Segador Ankou: para obtener la energía que necesita para una recuperación completa.", .@ankou_3$;
+	npctalk "Segador Ankou: para obtener la energía que necesita para una recuperación completa.", .@ankou_4;
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: I'll give you one chance to leave. NOW!", .@ankou_3$;
-	npctalk "Grim Reaper Ankou: I'll give you one chance to leave. NOW!", .@ankou_4$;
+	npctalk "Segador Ankou: Te daré una oportunidad para irte. ¡AHORA!", .@ankou_3$;
+	npctalk "Segador Ankou: Te daré una oportunidad para irte. ¡AHORA!", .@ankou_4$;
 	sleep 3000;
 	disablenpc .@ankou_3$;
 	disablenpc .@ankou_4$;
@@ -509,13 +509,13 @@ OnEnd:
 	end;
 OnEnd:
 	enablenpc instance_npcname("Grim Reaper Ankou#RZ Event_5");
-	npctalk "Grim Reaper Ankou: You're pathetic.";
+	npctalk "Segador Ankou: Eres patético.";
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: Weaklings like you aren't enough food for Lord Morocc";
+	npctalk "Segador Ankou: Débiles como tú no son suficiente alimento para el Señor Morocc";
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: to get the energy he needs for a full recovery.";
+	npctalk "Segador Ankou: para obtener la energía que necesita para una recuperación completa.";
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: I'll give you one chance to leave. NOW!!";
+	npctalk "Segador Ankou: Te daré una oportunidad para irte. ¡¡¡AHORA!!";
 	sleep 3000;
 	disablenpc instance_npcname("Grim Reaper Ankou#RZ Event_5");
 	sleep 5000;
@@ -532,53 +532,53 @@ OnEnd:
 	end;
 OnTouch:
 	disablenpc instance_npcname("#RZ Event_3");
-	enablenpc instance_npcname("Weakened Morocc#RZ1");
-	unittalk getcharid(3), "" + strcharinfo(0) + " : Finally, here we are, Morocc.";
+	enablenpc instance_npcname("Morocc Debilitado#RZ1");
+	unittalk getcharid(3), "" + strcharinfo(0) + ": Finalmente, aquí estamos, Morocc.";
 	setpcblock PCBLOCK_NPC, true;
 	sleep2 3000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : It's been almost too easy to find you,";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": Ha sido casi demasiado fácil encontrarte,";
 	sleep2 3000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : but it doesn't matter; you'll die today!";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": ¡pero no importa; morirás hoy!";
 	sleep2 3000;
 	setpcblock PCBLOCK_NPC, false;
 	specialeffect2 EF_LOCKON;
-	donpcevent instance_npcname("Weakened Morocc#RZ1") + "::OnTalk1";
+	donpcevent instance_npcname("Morocc Debilitado#RZ1") + "::OnTalk1";
 	end;
 }
 
-1@rev,111,178,4	script	Weakened Morocc#RZ1	1916,{
+1@rev,111,178,4	script	Morocc Debilitado#RZ1	1916,{
 	end;
 OnTalk1:
-	npctalk "Weakened Morocc: I should punish you for disturbing my slumber.";
+	npctalk "Marrueco debilitado: Debería castigarte por interrumpir mi sueño.";
 	sleep 3000;
-	npctalk "Weakened Morocc: Do you really think you can stop me?";
+	npctalk "Marrueco debilitado: ¿De verdad crees que puedes detenerme?";
 	sleep 3000;
-	npctalk "Weakened Morocc: I'll make you regret ever coming here.";
+	npctalk "Marrueco debilitado: Te haré arrepentirte de haber venido aquí.";
 	sleep 3000;
-	npctalk "Weakened Morocc: I may have not recovered my full strength,";
+	npctalk "Marrueco debilitado: Puede que no haya recuperado toda mi fuerza,";
 	specialeffect EF_ENERGYCOAT;
 	sleep 3000;
-	npctalk "Weakened Morocc: but I still can take down a bunch of you easily.";
+	npctalk "Marruecos debilitado: pero todavía puedo derribar a varios de ustedes fácilmente.";
 	sleep 3000;
-	npctalk "Weakened Morocc: Death is your only escape!";
+	npctalk "¡Marrueco debilitado: la muerte es tu única salida!";
 	specialeffect EF_VOLCANO;
 	sleep 3000;
-	disablenpc instance_npcname("Weakened Morocc#RZ1");
+	disablenpc instance_npcname("Morocc Debilitado#RZ1");
 	initnpctimer;
-	monster 'map_rev$,111,178,"Weakened Morocc",2998,1, instance_npcname("Weakened Morocc#RZ1") + "::OnMobDead";	// EP14_MORS_EVENT
+	monster 'map_rev$,111,178,"Weakened Morocc",2998,1, instance_npcname("Morocc Debilitado#RZ1") + "::OnMobDead";	// EP14_MORS_EVENT
 	end;
 OnTalk2:
-	npctalk "Weakened Morocc: I'm sorry, but I haven't recovered my full strength.";
+	npctalk "Marrueco Debilitado: Lo siento, pero no he recuperado toda mi fuerza.";
 	sleep 3000;
-	npctalk "Weakened Morocc: I'll have to leave you to my soldiers for now.";
+	npctalk "Marrueco debilitado: Tendré que dejarte a mis soldados por ahora.";
 	sleep 3000;
-	npctalk "Weakened Morocc: Do your worst to get out of my world!";
+	npctalk "Marruecos debilitado: ¡Haz lo peor para salir de mi mundo!";
 	sleep 3000;
-	npctalk "Weakened Morocc: In the end, you'll learn the meaning of helplessness in the most painful way!";
+	npctalk "Marruecos debilitado: ¡Al final, aprenderás el significado de la impotencia de la manera más dolorosa!";
 	sleep 3000;
-	npctalk "Weakened Morocc: And your souls will be mine! Mwah hah hah!";
+	npctalk "Morroc debilitado: ¡Y vuestras almas serán mías! ¡Mwah ja ja!";
 	sleep 3000;
-	disablenpc instance_npcname("Weakened Morocc#RZ1");
+	disablenpc instance_npcname("Morocc Debilitado#RZ1");
 	sleep 3000;
 	enablenpc instance_npcname("#RZ Move_1");
 	enablenpc instance_npcname("#RZ Move_2");
@@ -588,10 +588,10 @@ OnTalk2:
 	enablenpc instance_npcname("#Battle_1RZ2");
 	end;
 OnTimer2000:
-	if (mobcount( 'map_rev$, instance_npcname("Weakened Morocc#RZ1") + "::OnMobDead" ) < 1) {
+	if (mobcount( 'map_rev$, instance_npcname("Morocc Debilitado#RZ1") + "::OnMobDead" ) < 1) {
 		stopnpctimer;
-		enablenpc instance_npcname("Weakened Morocc#RZ1");
-		donpcevent instance_npcname("Weakened Morocc#RZ1") + "::OnTalk2";
+		enablenpc instance_npcname("Morocc Debilitado#RZ1");
+		donpcevent instance_npcname("Morocc Debilitado#RZ1") + "::OnTalk2";
 	}
 	end;
 OnTimer4000:
@@ -611,17 +611,17 @@ OnTouch:
 	disablenpc instance_npcname("#RZ Move_31");
 	disablenpc instance_npcname("#RZ Move_32");
 	specialeffect EF_STORMGUST, AREA, instance_npcname("#RZ Memorial Effect 1");
-	mapannounce 'map_rev$, "Morocc: How do you like to be separated from each other and have your bodies and minds bound?", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: ¿Cómo te gusta que los separen y que tengan sus cuerpos y mentes atados?", bc_map,0x00EBFF;
 	setpcblock PCBLOCK_MOVE, true;
 	sleep2 3000;
-	mapannounce 'map_rev$, "Morocc: You're trespassing! Riff-raff like you have no business in here!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morocc: ¡Estás invadiendo! ¡Escoria como tú no tiene nada que hacer aquí!", bc_map,0x00EBFF;
 	sleep2 3000;
-	mapannounce 'map_rev$, "Morocc: Your bodies are mine to control!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "¡Morocc: ¡Tus cuerpos son míos para controlar!", bc_map,0x00EBFF;
 	sleep2 3000;
-	mapannounce 'map_rev$, "Morocc: Your souls are food for my resurrection!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "¡Morocc: Vuestras almas son alimento para mi resurrección!", bc_map,0x00EBFF;
 	sleep2 3000;
 	setpcblock (PCBLOCK_NPC ^ PCBLOCK_MOVE), false;
-	mapannounce 'map_rev$, "Morocc: My soldiers, tear their bodies asunder and bring their souls to me!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: ¡Mis soldados, despedazad sus cuerpos y traedme sus almas!", bc_map,0x00EBFF;
 	initnpctimer;
 	end;
 
@@ -631,25 +631,25 @@ OnTimer25000:
 	callsub( S_Spawn );
 OnTimer45000:
 	if ('event_right == false)
-		mapannounce 'map_rev$, "Morocc: My soldiers, make them suffer! Feast on their bodies and souls!", bc_map,0x00EBFF;
+		mapannounce 'map_rev$, "Morroc: ¡Mis soldados, haced que sufran! ¡Devorad sus cuerpos y almas!", bc_map,0x00EBFF;
 	callsub( S_Spawn );
 OnTimer65000:
 	callsub( S_Spawn );
 OnTimer85000:
 	if ('event_right == false)
-		mapannounce 'map_rev$, "Morocc: Not enough. Make them feel terror!", bc_map,0x00EBFF;
+		mapannounce 'map_rev$, "Morroc: No es suficiente. ¡Haz que sientan terror!", bc_map,0x00EBFF;
 	callsub( S_Spawn );
 OnTimer105000:
 	callsub( S_Spawn );
 OnTimer125000:
 	if ('event_right == false)
-		mapannounce 'map_rev$, "Morocc: Resist me! Fight to the death!", bc_map,0x00EBFF;
+		mapannounce 'map_rev$, "¡Morocc: Resísteme! ¡Lucha hasta la muerte!", bc_map,0x00EBFF;
 	callsub( S_Spawn );
 OnTimer145000:
 	callsub( S_Spawn );
 OnTimer160000:
 	if ('event_right == false)
-		mapannounce 'map_rev$, "Morocc: Mwa hah hah, I can feel my power returning!", bc_map,0x00EBFF;
+		mapannounce 'map_rev$, "Morroc: ¡Mu ja ja ja, puedo sentir mi poder regresando!", bc_map,0x00EBFF;
 	monster 'map_rev$,33,111,"Morocc's Archer Skeleton",3003,1, instance_npcname("#Battle_1RZ1") + "::OnMobDead";// EP14_MORS_MOB3
 	callsub( S_Spawn );
 OnTimer170000:
@@ -667,9 +667,9 @@ OnTimer186000:
 	end;
 OnTimer187000:
 	enablenpc instance_npcname("#Battle_2RZ1");
-	mapannounce 'map_rev$, "Morocc: You're more resilient than I thought.", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morocc: Eres más resistente de lo que pensaba.", bc_map,0x00EBFF;
 	sleep 2000;
-	mapannounce 'map_rev$, "Morocc: But enough is enough.", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morocc: Pero basta es basta.", bc_map,0x00EBFF;
 	end;
 OnTimer193000:
 	enablenpc instance_npcname("#RZ Move_5");
@@ -712,22 +712,22 @@ OnTouch:
 OnTimer4000:
 	callsub( S_Spawn );
 OnTimer25000:
-	mapannounce 'map_rev$, "Morocc: My soldiers, make them suffer! Feast on their bodies and souls!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: ¡Mis soldados, haced que sufran! ¡Devorad sus cuerpos y almas!", bc_map,0x00EBFF;
 	callsub( S_Spawn );
 OnTimer45000:
 	callsub( S_Spawn );
 OnTimer65000:
-	mapannounce 'map_rev$, "Morocc: Not enough. Make them feel terror!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: No es suficiente. ¡Haz que sientan terror!", bc_map,0x00EBFF;
 	callsub( S_Spawn );
 OnTimer85000:
 	callsub( S_Spawn );
 OnTimer105000:
-	mapannounce 'map_rev$, "Morocc: Resist me! Fight to the death!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "¡Morocc: Resísteme! ¡Lucha hasta la muerte!", bc_map,0x00EBFF;
 	callsub( S_Spawn );
 OnTimer125000:
 	callsub( S_Spawn );
 OnTimer145000:
-	mapannounce 'map_rev$, "Morocc: Mwa hah hah, I can feel my power returning!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: ¡Mu ja ja ja, puedo sentir mi poder regresando!", bc_map,0x00EBFF;
 	callsub( S_Spawn );
 OnTimer160000:
 	monster 'map_rev$,103,118, "Morocc's Archer Skeleton", 3003,1, instance_npcname("#Battle_1RZ2") + "::OnMobDead";	// EP14_MORS_MOB3
@@ -776,28 +776,28 @@ S_Spawn:
 OnTouch:
 	disablenpc instance_npcname("#Battle_2RZ1");
 	specialeffect EF_STORMGUST, AREA, instance_npcname("#RZ Memorial Effect 3");
-	mapannounce 'map_rev$, "Morocc: This world of mine is evolving.", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morocc: Este mundo mío está evolucionando.", bc_map,0x00EBFF;
 	setpcblock PCBLOCK_NPC, true;
 	sleep2 3000;
-	mapannounce 'map_rev$, "Morocc: My power is returning!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "¡Morocc: ¡Mi poder está regresando!", bc_map,0x00EBFF;
 	sleep2 3000;
-	mapannounce 'map_rev$, "Morocc: Your bodies and souls are under my command!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "¡Morocc: Sus cuerpos y almas están bajo mi mando!", bc_map,0x00EBFF;
 	sleep2 3000;
 	setpcblock (PCBLOCK_NPC ^ PCBLOCK_MOVE), false;
-	mapannounce 'map_rev$, "Morocc: My soldiers, tear their bodies asunder and bring their souls to me!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: ¡Mis soldados, despedazad sus cuerpos y traedme sus almas!", bc_map,0x00EBFF;
 	initnpctimer;
 	end;
 OnTimer4000:
 	.@label$ = callsub(S_Spawn);
 	monster 'map_rev$,27,53, "Morocc's Archer Skeleton", 3003,1, .@label$;	// EP14_MORS_MOB3
 	monster 'map_rev$,27,41, "Morocc's Archer Skeleton", 3003,1, .@label$;
-	mapannounce 'map_rev$, "Morocc: This power! It feels great! Mwah hah hah!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "¡Morrroc: ¡Este poder! ¡Se siente increíble! ¡Mwah ja ja ja!", bc_map,0x00EBFF;
 	end;
 OnTimer30000:
 	.@label$ = callsub(S_Spawn);
 	monster 'map_rev$,40,41, "Morocc's Archer Skeleton", 3003,1, .@label$;
 	monster 'map_rev$,40,54, "Morocc's Archer Skeleton", 3003,1, .@label$;
-	mapannounce 'map_rev$, "Morocc: How do you like losing control of your own body? *Chuckle*", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: ¿Cómo te gusta perder el control de tu propio cuerpo? *Se ríe*", bc_map,0x00EBFF;
 	end;
 OnTimer55000:
 	.@label$ = callsub(S_Spawn);
@@ -810,14 +810,14 @@ OnTimer80000:
 	monster 'map_rev$,40,41, "Morocc's Archer Skeleton", 3003,1, .@label$;
 	monster 'map_rev$,40,54, "Morocc's Archer Skeleton", 3003,1, .@label$;
 	monster 'map_rev$,27,53, "Morocc's Verit", 3005,1, .@label$;
-	mapannounce 'map_rev$, "Morocc: More! I need more energy!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "¡Morocc: ¡Más! ¡Necesito más energía!", bc_map,0x00EBFF;
 	end;
 OnTimer105000:
 	.@label$ = callsub(S_Spawn);
 	monster 'map_rev$,40,41, "Morocc's Archer Skeleton", 3003,1, .@label$;
 	monster 'map_rev$,40,54, "Morocc's Archer Skeleton", 3003,1, .@label$;
 	monster 'map_rev$,27,53, "Morocc's Verit", 3005,1, .@label$;
-	mapannounce 'map_rev$, "Morocc: Mwah hah hah! Fear my army! Struggle harder!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: ¡Mwah ja ja! ¡Teme a mi ejército! ¡Lucha más duro!", bc_map,0x00EBFF;
 	end;
 OnTimer130000:
 	.@label$ = callsub(S_Spawn);
@@ -831,7 +831,7 @@ OnTimer155000:
 	monster 'map_rev$,27,41, "Morocc's Archer Skeleton", 3003,1, .@label$;
 	monster 'map_rev$,40,41, "Morocc's Verit", 3005,1, .@label$;
 	monster 'map_rev$,40,54, "Morocc's Verit", 3005,1, .@label$;
-	mapannounce 'map_rev$, "Morocc: You're pathetic, struggling to survive!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morocc: ¡Eres patético, luchando por sobrevivir!", bc_map,0x00EBFF;
 	end;
 OnTimer170000:
 	.@label$ = callsub(S_Spawn);
@@ -854,10 +854,10 @@ OnTimer185000:
 	disablenpc instance_npcname("#RZ Debuff_12");
 	end;
 OnTimer186000:
-	mapannounce 'map_rev$, "Morocc: I'm surprised you've lasted this long. Thank you for helping me recover most of my strength.", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morocc: Me sorprende que hayas durado tanto. Gracias por ayudarme a recuperar la mayor parte de mi fuerza.", bc_map,0x00EBFF;
 	end;
 OnTimer190000:
-	mapannounce 'map_rev$, "Morocc: Good, I feel rejuvenated.", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: Bien, me siento rejuvenecido.", bc_map,0x00EBFF;
 	end;
 OnTimer192500:
 	enablenpc instance_npcname("#RZ Debuff Recovery_1");
@@ -891,13 +891,13 @@ OnFinal:
 	'event_ended = true;
 	sleep 3000;
 	enablenpc .@ankou$;
-	npctalk "Grim Reaper Ankou: Sigh, Necromancer, why did you have to die so quickly?", .@ankou$;
+	npctalk "Segador Ankou: Suspiro, Nigromante, ¿por qué tuviste que morir tan rápido?", .@ankou$;
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: Don't be so happy!", .@ankou$;
+	npctalk "Segador Ankou: ¡No estés tan feliz!", .@ankou$;
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: Now that Lord Morocc has fully recovered his strength, you're as good as dead!", .@ankou$;
+	npctalk "Segador Ankou: ¡Ahora que Lord Morocc ha recuperado completamente su fuerza, estás prácticamente muerto!", .@ankou$;
 	sleep 3000;
-	npctalk "Grim Reaper Ankou: We'll meet again. *Chuckle*", .@ankou$;
+	npctalk "Segador Ankou: Nos volveremos a ver. *Se ríe*", .@ankou$;
 	sleep 3000;
 	disablenpc .@ankou$;
 	enablenpc instance_npcname("#RZ Move_17a");
@@ -916,26 +916,26 @@ OnFinal:
 	end;
 OnTouch:
 	disablenpc instance_npcname("#Battle_3RZ1");
-	mapannounce 'map_rev$, "Morocc: I can't let you go unscathed!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morocc: ¡No puedo dejarte ir ileso!", bc_map,0x00EBFF;
 	sleep2 3000;
-	mapannounce 'map_rev$, "Morocc: Hah hah, my Necromancer. I'll leave them to you.", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: Ja ja ja, mi Nigromante. Te los dejaré a ti.", bc_map,0x00EBFF;
 	sleep2 3000;
-	mapannounce 'map_rev$, "Morocc: My loyal soldier, I'll trust you with their deaths!", bc_map,0x00EBFF;
+	mapannounce 'map_rev$, "Morroc: ¡Mi soldado leal, confiaré en ti con sus muertes!", bc_map,0x00EBFF;
 	sleep2 3000;
 	killmonster 'map_rev$, instance_npcname("#RZ Memorial Start") + "::OnSoulDead";
 	.@necromancer$ = instance_npcname("Morocc Necromancer#RZ1");
 	enablenpc .@necromancer$;
 	sleep2 3000;
 	specialeffect EF_TWOHANDQUICKEN, AREA, .@necromancer$;
-	npctalk "Morocc Necromancer: As you wish, My Lord!", .@necromancer$;
+	npctalk "Nigromante Marroquí: ¡Como desees, Mi Señor!", .@necromancer$;
 	sleep2 3000;
-	npctalk "Morocc Necromancer: *Chuckle* You still have no idea, do you?", .@necromancer$;
+	npctalk "Nigromante Marroquí: *Se ríe* Aún no tienes ni idea, ¿verdad?", .@necromancer$;
 	sleep2 3000;
-	npctalk "Morocc Necromancer: The energy you generated to protect me while I was hiding within your soul", .@necromancer$;
+	npctalk "Nigromante Morocc: La energía que generaste para protegerme mientras me escondía dentro de tu alma", .@necromancer$;
 	sleep2 3000;
-	npctalk "Morocc Necromancer: has been converted to healing energy for Lord Morocc the moment you entered this world of his!", .@necromancer$;
+	npctalk "Nigromante Morocc: ha sido convertido en energía de sanación para el Señor Morocc en el momento en que entraste en este mundo suyo!", .@necromancer$;
 	sleep2 3000;
-	npctalk "Morocc Necromancer: *Chuckle* Your stupidity was a blessing for us. We don't need you anymore. DIE!", .@necromancer$;
+	npctalk "Nigromante Morocc: *Se ríe* Tu estupidez fue una bendición para nosotros. Ya no te necesitamos. ¡MUERE!", .@necromancer$;
 	specialeffect EF_BEGINSPELL2, AREA, .@necromancer$;
 	sleep2 3000;
 	disablenpc .@necromancer$;
@@ -962,13 +962,13 @@ OnStart:
 	.@necromancer$ = instance_npcname("Morocc Necromancer#RZ1");
 	enablenpc .@necromancer$;
 	sleep 3000;
-	npctalk "Morocc Necromancer: You're stronger than you look.", .@necromancer$;
+	npctalk "Nigromante Morocc: Eres más fuerte de lo que pareces.", .@necromancer$;
 	sleep 3000;
-	npctalk "Morocc Necromancer: *Giggle* I'll show you what I'm truly capable of.", .@necromancer$;
+	npctalk "Nigromante Marroquí: *Risita* Te mostraré de lo que soy realmente capaz.", .@necromancer$;
 	sleep 3000;
-	npctalk "Morocc Necromancer: Beg me for your lives!", .@necromancer$;
+	npctalk "Nigromante Morocc: ¡Rógame por sus vidas!", .@necromancer$;
 	sleep 3000;
-	npctalk "Morocc Necromancer: *Giggle*", .@necromancer$;
+	npctalk "Nigromante Marroquí: *Risita*", .@necromancer$;
 	sleep 3000;
 	disablenpc .@necromancer$;
 	monster 'map_rev$,112,48, "Morocc Necromancer", 3000,1, instance_npcname("#Battle_3RZ2") + "::OnMobDead";	// EP14_MORS_BOSSB
@@ -997,7 +997,7 @@ OnTimer1000:
 			specialeffect EF_HEAL2, AREA, .@necromancer$;
 			specialeffect EF_HEAL4, AREA, .@necromancer$;
 			specialeffect EF_HEAL3, AREA, .@necromancer$;
-			unittalk 'boss_id, "Morocc Necromancer: You can't kill me!";
+			unittalk 'boss_id, "Nigromante Marroquí: ¡No puedes matarme!";
 		}
 		'timer = 0;
 	}
@@ -1027,7 +1027,7 @@ OnTimer7000:
 	.@count = mobcount( 'map_rev$, instance_npcname("#Battle_3RZ3") + "::OnMobDead" );
 	if (.@count > 39) {
 		if (unitexists('boss_id) == true)
-			unittalk 'boss_id, "Morocc Necromancer: You are surrounded by a lot! It's already in the middle of it! Can't escape! Hey!";
+			unittalk 'boss_id, "Nigromante Morocc: ¡Estás rodeado por muchos! ¡Ya está en medio de ello! ¡No puedes escapar! ¡Oye!";
 		end;
 	}
 	donpcevent instance_npcname("#Battle_3RZ4") + "::OnStop";
@@ -1038,7 +1038,7 @@ OnTimer7000:
 	if (.@count < 10) {
 		.@wRand = rand(1,100);
 		if (.@wRand < 11) {
-			.@string$ = "Morocc Necromancer: We the soldiers of Morocc know no mercy!";
+			.@string$ = "Nigromante de Morocc: ¡Nosotros, los soldados de Morocc, no conocemos la misericordia!";
 			monster 'map_rev$,121,47, "Morocc's Ghoul", 3001,1, .@label$;			// EP14_MORS_MOB1
 			monster 'map_rev$,112,38, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1048,7 +1048,7 @@ OnTimer7000:
 			donpcevent instance_npcname("#Battle_3RZ4") + "::OnStart";
 		}
 		else if (.@wRand < 21) {
-			.@string$ = "Morocc Necromancer: You're doing good so far. *Giggle*";
+			.@string$ = "Nigromante Marroquí: Lo estás haciendo bien hasta ahora. *Risa*";
 			monster 'map_rev$,112,57, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,112,38, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1058,7 +1058,7 @@ OnTimer7000:
 			donpcevent instance_npcname("#Battle_3RZ5") + "::OnStart";
 		}
 		else if (.@wRand < 31) {
-			.@string$ = "Morocc Necromancer: I see you're weakening, though.";
+			.@string$ = "Nigromante Marroquí: Veo que te estás debilitando, sin embargo.";
 			monster 'map_rev$,112,57, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,121,47, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1068,7 +1068,7 @@ OnTimer7000:
 			donpcevent instance_npcname("#Battle_3RZ6") + "::OnStart";
 		}
 		else if (.@wRand < 41) {
-			.@string$ = "Morocc Necromancer: Feel the power of his army!";
+			.@string$ = "Nigromante Marroquí: ¡Siente el poder de su ejército!";
 			monster 'map_rev$,112,57, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,121,47, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,112,38, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1078,7 +1078,7 @@ OnTimer7000:
 			donpcevent instance_npcname("#Battle_3RZ7") + "::OnStart";
 		}
 		else if (.@wRand < 51) {
-			.@string$ = "Morocc Necromancer: Feel the power of his army!";
+			.@string$ = "Nigromante Marroquí: ¡Siente el poder de su ejército!";
 			monster 'map_rev$,121,47, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,112,38, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1088,7 +1088,7 @@ OnTimer7000:
 			donpcevent instance_npcname("#Battle_3RZ4") + "::OnStart";
 		}
 		else if (.@wRand < 61) {
-			.@string$ = "Morocc Necromancer: I see you're weakening, though.";
+			.@string$ = "Nigromante Marroquí: Veo que te estás debilitando, sin embargo.";
 			monster 'map_rev$,121,47, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,112,38, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1098,7 +1098,7 @@ OnTimer7000:
 			donpcevent instance_npcname("#Battle_3RZ4") + "::OnStart";
 		}
 		else if (.@wRand < 71) {
-			.@string$ = "Morocc Necromancer: You're doing good so far. *Giggle*";
+			.@string$ = "Nigromante Marroquí: Lo estás haciendo bien hasta ahora. *Risa*";
 			monster 'map_rev$,112,57, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,112,38, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1108,7 +1108,7 @@ OnTimer7000:
 			donpcevent instance_npcname("#Battle_3RZ5") + "::OnStart";
 		}
 		else if (.@wRand < 81) {
-			.@string$ = "Morocc Necromancer: We the soldiers of Morocc know no mercy!";
+			.@string$ = "Nigromante de Morocc: ¡Nosotros, los soldados de Morocc, no conocemos la misericordia!";
 			monster 'map_rev$,112,57, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,121,47, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1118,7 +1118,7 @@ OnTimer7000:
 			donpcevent instance_npcname("#Battle_3RZ6") + "::OnStart";
 		}
 		else if (.@wRand < 91) {
-			.@string$ = "Morocc Necromancer: Feel the power of his army!";
+			.@string$ = "Nigromante Marroquí: ¡Siente el poder de su ejército!";
 			monster 'map_rev$,112,57, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,121,47, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,112,38, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1128,7 +1128,7 @@ OnTimer7000:
 			donpcevent instance_npcname("#Battle_3RZ7") + "::OnStart";
 		}
 		else if (.@wRand < 101) {
-			.@string$ = "Morocc Necromancer: I see you're weakening, though.";
+			.@string$ = "Nigromante Marroquí: Veo que te estás debilitando, sin embargo.";
 			monster 'map_rev$,121,47, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,112,38, "Morocc's Ghoul", 3001,1, .@label$;
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1147,7 +1147,7 @@ OnTimer7000:
 			monster 'map_rev$,104,40, "Morocc's Wraith", 3004,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ4") + "::OnStart";
 			donpcevent instance_npcname("#Battle_3RZ5") + "::OnStart";
-			.@string$ = "Morocc Necromancer: Go to hell! Send them to hell!";
+			.@string$ = "Nigromante marroquí: ¡Vete al infierno! ¡Envíalos al infierno!";
 		}
 		else if (.@wRand < 21) {
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1156,7 +1156,7 @@ OnTimer7000:
 			monster 'map_rev$,104,40, "Morocc's Wraith", 3004,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ4") + "::OnStart";
 			donpcevent instance_npcname("#Battle_3RZ6") + "::OnStart";
-			.@string$ = "Morocc Necromancer: Morocc's army is not afraid!";
+			.@string$ = "Nigromante de Morocc: ¡El ejército de Morocc no tiene miedo!";
 		}
 		else if (.@wRand < 31) {
 			monster 'map_rev$,112,38, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1165,7 +1165,7 @@ OnTimer7000:
 			monster 'map_rev$,104,40, "Morocc's Archer Skeleton", 3003,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ4") + "::OnStart";
 			donpcevent instance_npcname("#Battle_3RZ7") + "::OnStart";
-			.@string$ = "Morocc Necromancer: My loyal men are coming! Come over!";
+			.@string$ = "Nigromante Marroquí: ¡Mis hombres leales vienen! ¡Ven aquí!";
 		}
 		else if (.@wRand < 41) {
 			monster 'map_rev$,102,48, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1174,7 +1174,7 @@ OnTimer7000:
 			monster 'map_rev$,104,40, "Morocc's Wraith", 3004,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ5") + "::OnStart";
 			donpcevent instance_npcname("#Battle_3RZ6") + "::OnStart";
-			.@string$ = "Morocc Necromancer: For Morocc!!";
+			.@string$ = "Nigromante de Morocc: ¡Por Morocc!!";
 		}
 		else if (.@wRand < 51) {
 			monster 'map_rev$,112,57, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1183,7 +1183,7 @@ OnTimer7000:
 			monster 'map_rev$,104,40, "Morocc's Wraith", 3004,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ5") + "::OnStart";
 			donpcevent instance_npcname("#Battle_3RZ7") + "::OnStart";
-			.@string$ = "Morocc Necromancer: For Morocc!!";
+			.@string$ = "Nigromante de Morocc: ¡Por Morocc!!";
 		}
 		else {
 			monster 'map_rev$,121,47, "Morocc's Ghoul", 3001,1, .@label$;
@@ -1192,7 +1192,7 @@ OnTimer7000:
 			monster 'map_rev$,104,40, "Morocc's Archer Skeleton", 3003,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ6") + "::OnStart";
 			donpcevent instance_npcname("#Battle_3RZ7") + "::OnStart";
-			.@string$ = "Morocc Necromancer: My loyal men are coming! Come over!";
+			.@string$ = "Nigromante Marroquí: ¡Mis hombres leales vienen! ¡Ven aquí!";
 		}
 	}
 	else if (.@count < 20) {
@@ -1201,22 +1201,22 @@ OnTimer7000:
 		if (.@wRand < 11) {
 			monster 'map_rev$,120,54, "Morroc's Pumpkin Soul", 3006,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ6") + "::OnStart";
-			.@string$ = "Morocc Necromancer: You are alive and can't go back!";
+			.@string$ = "Nigromante Marroquí: ¡Estás vivo y no puedes regresar!";
 		}
 		else if (.@wRand < 21) {
 			monster 'map_rev$,119,40, "Morroc's Pumpkin Soul", 3006,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ7") + "::OnStart";
-			.@string$ = "Morocc Necromancer: You are alive and can't go back!";
+			.@string$ = "Nigromante Marroquí: ¡Estás vivo y no puedes regresar!";
 		}
 		else if (.@wRand < 31) {
 			monster 'map_rev$,104,40, "Morroc's Pumpkin Soul", 3006,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ7") + "::OnStart";
-			.@string$ = "Morocc Necromancer: You are gradually entering death!";
+			.@string$ = "Nigromante Marroquí: ¡Estás entrando gradualmente en la muerte!";
 		}
 		else {
 			monster 'map_rev$,104,54, "Morroc's Pumpkin Soul", 3006,1, .@label$;
 			donpcevent instance_npcname("#Battle_3RZ7") + "::OnStart";
-			.@string$ = "Morocc Necromancer: Let me pray for your impending death!";
+			.@string$ = "Nigromante Marroquí: ¡Déjame rezar por tu inminente muerte!";
 		}
 	}
 	else {
@@ -1225,28 +1225,28 @@ OnTimer7000:
 			monster 'map_rev$,120,54, "Morocc's Wraith", 3004,1, .@label$;
 			monster 'map_rev$,104,40, "Morocc's Wraith", 3004,1, .@label$;
 			if (.@wRand < 11)
-				.@string$ = "Morocc Necromancer: You are no different from the walking dead!";
+				.@string$ = "Nigromante Morocc: ¡No eres diferente de los muertos vivientes!";
 			else
-				.@string$ = "Morocc Necromancer: Can hold you up now and you are lucky!";
+				.@string$ = "Nigromante Marroquí: ¡Puede detenerte ahora y tienes suerte!";
 		}
 		else if (.@wRand < 31) {
 			monster 'map_rev$,120,54, "Morocc's Wraith", 3004,1, .@label$;
 			monster 'map_rev$,119,40, "Morocc's Wraith", 3004,1, .@label$;
-			.@string$ = "Morocc Necromancer: The result is only this level!";
+			.@string$ = "Nigromante Marroquí: ¡El resultado es solo este nivel!";
 		}
 		else if (.@wRand < 51) {
 			monster 'map_rev$,119,40, "Morocc's Wraith", 3004,1, .@label$;
 			monster 'map_rev$,104,40, "Morocc's Wraith", 3004,1, .@label$;
-			.@string$ = "Morocc Necromancer: Even I can't cope with it and dare to fight against Morocc!";
+			.@string$ = "Nigromante de Morocc: ¡Ni siquiera yo puedo lidiar con eso y me atrevo a luchar contra Morocc!";
 		}
 		else {
 			monster 'map_rev$,119,40, "Morroc's Pumpkin Soul", 3006,1, .@label$;	// EP14_MORS_MOB6
 			monster 'map_rev$,104,40, "Morocc's Wraith", 3004,1, .@label$;
 			monster 'map_rev$,104,54, "Morocc's Wraith", 3004,1, .@label$;
 			if (.@wRand < 61)
-				.@string$ = "Morocc Necromancer: The result is only this level!";
+				.@string$ = "Nigromante Marroquí: ¡El resultado es solo este nivel!";
 			else
-				.@string$ = "Morocc Necromancer: Can hold you up now and you are lucky!";
+				.@string$ = "Nigromante Marroquí: ¡Puede detenerte ahora y tienes suerte!";
 		}
 	}
 	if (unitexists('boss_id) == true)
@@ -1387,11 +1387,11 @@ OnTouch:
 1@rev,39,53,0	duplicate(#RZ Move_5a)	#RZ Move_16a	WARPNPC,10,10
 
 1@rev,112,56,3	script	#RZ Move_17a	PORTAL,{
-	mes "Do you want to exit through the portal?";
+	mes "¿Quieres salir por el portal?";
 	next;
-	if (select( "No.", "Yes." ) == 1)
+	if (select( "No.", "Sí." ) == 1)
 		close;
-	mes "- Teleporting... -";
+	mes "- Teletransportando... -";
 	close2;
 	warp "moro_cav",59,63;
 	end;
@@ -1433,26 +1433,26 @@ OnTouch:
 sec_in02,20,20,6	script	Death Cave#a2	4_M_KHKYEL,{
 	if (callfunc("F_GM_NPC",1854,0,1,9999) < 1)
 		end;
-	switch( select( "Death Cave Reset", "Set Vars", "Cancel" ) ) {
+	switch( select( "Reinicio de la Cueva de la Muerte", "Establecer Variables", "Cancelar" ) ) {
 	case 1:
-		mes "[Death Cave]";
-		mes "Yes. Reset.";
+		mes "[Cueva de la Muerte]";
+		mes "Sí. Reiniciar.";
 		next;
 		if (isbegin_quest(9318) > 0)
 			erasequest 9318;
 		if (isbegin_quest(9319) > 0)
 			erasequest 9319;
-		mes "[Death Cave]";
-		mes "Done!";
+		mes "[Cueva de la Muerte]";
+		mes "¡Hecho!";
 		close;
 	case 2:
 		ep14_3_bios01 = 1;
-		mes "[Death Cave]";
-		mes "Thank You!";
+		mes "[Cueva de la Muerte]";
+		mes "¡Gracias!";
 		close;
 	case 3:
-		mes "[Death Cave]";
-		mes "Thank You!";
+		mes "[Cueva de la Muerte]";
+		mes "¡Gracias!";
 		close;
 	}
 }

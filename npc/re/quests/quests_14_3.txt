@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Quest NPCs related to episode 14.3
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== Description: =========================================
 //= [Walkthrough Conversion]
 //- Others NPCs related to ep14.3
@@ -9,133 +10,133 @@
 //		file. [Capuche]
 //============================================================
 
-moro_vol,91,105,1	script	Eclage Teleporter#143_1	PORTAL,{
+moro_vol,91,105,1	script	Teleporte Eclage#143_1	PORTAL,{
 	mes "[Dophe]";
-	mes "This teleporter is connected to Eclage.";
-	mes "It'll be destroyed once our operation is over, but for now it's something we cannot live without.";
+	mes "Este teletransportador está conectado a Eclage.";
+	mes "Será destruido una vez que nuestra operación termine, pero por ahora es algo sin lo que no podemos vivir.";
 	next;
-	mes "Use the teleporter to move to Eclage.";
+	mes "Usa el teletransportador para moverte a Eclage.";
 	next;
 	if (select( "Move to Eclage.", "Cancel." ) == 2) {
-		mes "Do not use the teleporter.";
+		mes "No use el teletransportador.";
 		close;
 	}
-	mes "Move to Eclage.";
+	mes "Muévete a Eclage.";
 	close2;
 	warp "ecl_in01",38,96;
 	end;
 }
 
-ecl_in01,38,98,1	script	Interdimensional Device#ecl	PORTAL,{
+ecl_in01,38,98,1	script	Disp. interdim.#ecl	PORTAL,{
 	if (ep14_3_newerabs < 10) {
-		mes "[Eclage Guard]";
-		mes "This teleporter is connected to the recently discovered hideout of the Demon God.";
-		mes "Only those allowed to enter the hideout can use this teleporter.";
+		mes "[Guardia Eclage]";
+		mes "Este teletransportador está conectado al escondite recientemente descubierto del Dios Demonio.";
+		mes "Solo aquellos que tienen permiso para entrar al escondite pueden usar este teletransportador.";
 		close;
 	}
-	mes "This teleporter is connected to the recently discovered hideout of the Demon God.";
-	mes "Do you want to use it?";
+	mes "Este teletransportador está conectado al escondite recientemente descubierto del Dios Demonio.";
+	mes "¿Quieres usarlo?";
 	next;
 	if (select( "Move to the Demon God's hideout.", "Quit." ) == 2) {
-		mes "Do not use the teleporter.";
+		mes "No use el teletransportador.";
 		close;
 	}
-	mes "Use the teleporter to move to the Demon God's hideout.";
+	mes "Usa el teletransportador para moverte al escondite del Dios Demonio.";
 	close2;
 	warp "moro_vol",91,102;
 	end;
 }
 
-ecl_in01,40,96,3	script	Eclage Guard#143_6	4_M_FAIRYSOLDIER,{
-	mes "[Eclage Guard]";
-	mes "How may I help you?";
+ecl_in01,40,96,3	script	Guardia Eclage#143_6	4_M_FAIRYSOLDIER,{
+	mes "[Guardia Eclage]";
+	mes "¿Cómo puedo ayudarle?";
 	next;
 	switch( select( "What's that teleporter?", "Why is it so crowded in here?", "Demon God's hideout?", "Goodbye." ) ) {
 	case 1:
-		mes "[Eclage Guard]";
-		mes "It's connected to the recently discovered hideout the of Demon God.";
-		mes "It's scientifically designed to send its user directly to the Dimensional Crack where his hideout is.";
+		mes "[Guardia Eclage]";
+		mes "Está conectado al escondite recientemente descubierto del Dios Demonio.";
+		mes "Está diseñado científicamente para enviar a su usuario directamente a la Grieta Dimensional donde está su escondite.";
 		next;
-		mes "[Eclage Guard]";
-		mes "Many a warrior already left to the hideout.";
-		mes "So long as Morocc exists, Yggdrasil is not safe. I'm going to join the Expedition.";
+		mes "[Guardia Eclage]";
+		mes "Muchos guerreros ya se fueron al escondite.";
+		mes "Mientras Morocc exista, Yggdrasil no está seguro. Voy a unirme a la Expedición.";
 		close;
 	case 2:
-		mes "[Eclage Guard]";
-		mes "It turns out Demon God ran from Morocc to hide out in our dimension.";
-		mes "He has to be dealt with, either banished back to his realm or destroyed.";
+		mes "[Guardia Eclage]";
+		mes "Resulta que el Demonio Dios huyó de Morocc para esconderse en nuestra dimensión.";
+		mes "Se le debe tratar, ya sea desterrándolo de vuelta a su reino o destruyéndolo.";
 		next;
-		mes "[Eclage Guard]";
-		mes "If you want to join the Expedition to defeat the Demon God, then use this teleporter.";
-		mes "It'll send you directly to the Expedition Camp.";
+		mes "[Guardia Eclage]";
+		mes "Si quieres unirte a la Expedición para derrotar al Dios Demonio, entonces usa este teletransportador.";
+		mes "Te enviará directamente al Campamento de Expedición.";
 		close;
 	case 3:
-		mes "[Eclage Guard]";
-		mes "You know the Dimensional Crack, don't you? Recently it's been revealed that the Crack is made up of dimensional passageways.";
-		mes "We can now use those passageways to explore inside the Crack.";
+		mes "[Guardia Eclage]";
+		mes "¿Conoces la Grieta Dimensional, verdad? Recientemente se ha revelado que la Grieta está compuesta por pasajes dimensionales.";
+		mes "Ahora podemos usar esos pasadizos para explorar dentro de la Grieta.";
 		next;
-		mes "[Eclage Guard]";
-		mes "Originally the Crack was created by the Demon God to aid in his escape,";
-		mes "so it'd been thought investigating the Crack could locate him.";
+		mes "[Guardia Eclage]";
+		mes "Originalmente, el Grieta fue creado por el Dios Demonio para ayudar en su escape,";
+		mes "Así que se pensó que investigar la Grieta podría localizarlo.";
 		next;
-		mes "[Eclage Guard]";
-		mes "And it was; finally his hideout has been discovered.";
-		mes "His traces and his demon soldiers are sighted mainly around the giant hill in the center.";
+		mes "[Guardia Eclage]";
+		mes "Y lo fue; finalmente su escondite ha sido descubierto.";
+		mes "Sus rastros y sus soldados demoníacos se avistan principalmente alrededor de la colina gigante en el centro.";
 		next;
-		mes "[Eclage Guard]";
-		mes "If you want more details, then you should visit the actual site.";
-		mes "Just use the teleporter over there.";
+		mes "[Guardia Eclage]";
+		mes "Si quieres más detalles, entonces deberías visitar el sitio real.";
+		mes "Solo usa el teletransportador que está allí.";
 		close;
 	case 4:
-		mes "[Eclage Guard]";
-		mes "May Yggdrasil bless you.";
+		mes "[Guardia Eclage]";
+		mes "Que Yggdrasil te bendiga.";
 		close;
 	}
 }
 
 // Others
-ecl_in01,44,99,1	script	Combat Laphine#143_4	4_M_FAIRYSOLDIER2,{
-	mes "[Combat Laphine]";
-	mes "I'm nervous.";
+ecl_in01,44,99,1	script	Laphine combate#143_4	4_M_FAIRYSOLDIER2,{
+	mes "[Combate Laphine]";
+	mes "Estoy nervioso.";
 	close;
 }
 
-ecl_in01,46,99,1	script	Combat Laphine#143_5	4_M_FAIRYSOLDIER2,{
-	mes "[Combat Laphine]";
-	mes "I hope I can return in one piece.";
+ecl_in01,46,99,1	script	Laphine combate#143_5	4_M_FAIRYSOLDIER2,{
+	mes "[Combate Laphine]";
+	mes "Espero poder regresar en una sola pieza.";
 	close;
 }
 
-ecl_in01,48,99,1	script	Combat Laphine#143_6	4_M_FAIRYSOLDIER2,{
-	mes "[Combat Laphine]";
-	mes "Hmm...";
+ecl_in01,48,99,1	script	Laphine combate#143_6	4_M_FAIRYSOLDIER2,{
+	mes "[Combate Laphine]";
+	mes "Mmm...";
 	close;
 }
-ecl_in01,44,97,1	script	Combat Laphine#143_7	4_F_FAIRYSOLDIER,{
-	mes "[Combat Laphine]";
-	mes "Shush.";
-	close;
-}
-
-ecl_in01,46,97,1	script	Combat Laphine#143_8	4_F_FAIRYSOLDIER,{
-	mes "[Combat Laphine]";
-	mes "Mwa hah hah, it's time for me to shine!";
+ecl_in01,44,97,1	script	Laphine combate#143_7	4_F_FAIRYSOLDIER,{
+	mes "[Combate Laphine]";
+	mes "Chss.";
 	close;
 }
 
-ecl_in01,48,97,1	script	Combat Laphine#143_9	4_F_FAIRYSOLDIER,{
-	mes "[Combat Laphine]";
-	mes "I must have been out of my mind when I decided to join the army. Sigh, why does the Door to Verities have to be so high up there?";
+ecl_in01,46,97,1	script	Laphine combate#143_8	4_F_FAIRYSOLDIER,{
+	mes "[Combate Laphine]";
+	mes "¡Mwa ja ja ja, es hora de que brille!";
 	close;
 }
 
-ecl_in01,46,102,3	script	Commander Laphine#143_1	4_M_FAIRYSOLDIER,5,5,{
-	mes "[Commander Laphine]";
-	mes "Evil must be nipped in the butt.";
-	mes "You're unexpected visitors from the Midgard Continent.";
+ecl_in01,48,97,1	script	Laphine combate#143_9	4_F_FAIRYSOLDIER,{
+	mes "[Combate Laphine]";
+	mes "Debo de haber estado fuera de mi mente cuando decidí unirme al ejército. Suspiro, ¿por qué la Puerta de las Verdades tiene que estar tan allá arriba?";
+	close;
+}
+
+ecl_in01,46,102,3	script	Cmdte. Laphine#143_1	4_M_FAIRYSOLDIER,5,5,{
+	mes "[Comandante Laphine]";
+	mes "El mal debe estar en el culo.";
+	mes "Ustedes son visitantes inesperados del continente de Midgard.";
 	next;
-	mes "[Commander Laphine]";
-	mes "If you  are the cause doom to ourselves OR Yggdrasil, then we won't hesitate to fight you.";
+	mes "[Comandante Laphine]";
+	mes "Si eres la causa de nuestra perdición O de Yggdrasil, entonces no dudaremos en enfrentarnos a ti.";
 	close;
 
 OnTouch_:
@@ -169,64 +170,64 @@ OnTouch_:
 	end;
 }
 
-ecl_in01,37,90,3	script	Magic Scholar Lemony#14	4_F_FAIRY2,{
-	mes "[Lemony]";
-	mes "Did you read the latest issue of the Door to Verities magazine?";
-	mes "Was Avant's new teleporter really featured in it?";
+ecl_in01,37,90,3	script	Erudito Lemony#14	4_F_FAIRY2,{
+	mes "[Limonado]";
+	mes "¿Leíste el último número de la revista Door to Verities?";
+	mes "¿Realmente se presentó el nuevo teletransportador de Avant en él?";
 	next;
 	mes "[Armandi]";
-	mes "Yes, just the basic principles and the information relevant to the Humans.";
-	mes "I didn't quite understand it all.";
+	mes "Sí, solo los principios básicos y la información relevante para los Humanos.";
+	mes "No lo entendí del todo.";
 	next;
-	mes "[Lemony]";
-	mes "I wonder if this means Avant has finally decided to pursue his interest in research activities.";
+	mes "[Limonado]";
+	mes "Me pregunto si esto significa que Avant finalmente ha decidido perseguir su interés en las actividades de investigación.";
 	next;
-	mes "[Lemony]";
-	mes "Hey, Human.";
-	mes "Were you eavesdropping on us? Well, though it wasn't like we're discussing secrets.";
+	mes "[Limonado]";
+	mes "Hola, humano.";
+	mes "¿Nos estabas espiando? Bueno, aunque no es como si estuviéramos discutiendo secretos.";
 	next;
-	mes "[Lemony]";
-	mes "Oh, right. Are you too going there?";
-	mes "You know, the hideout of the Demon God who created some of the Space Time Dimensional Cracks has recently been discovered.";
+	mes "[Limonado]";
+	mes "Oh, claro. ¿Tú también vas allí?";
+	mes "Sabes, recientemente se ha descubierto el escondite del Dios Demonio que creó algunos de los Grietas Dimensionales del Espacio-Tiempo.";
 	next;
-	mes "[Lemony]";
-	mes "If you're curious, then use that teleporter to the hideout over there.";
-	mes "There will be quite a spectacle to watch.";
-	mes "Oh, just so you know, you might be throwing away your life. *Giggle*";
+	mes "[Limonado]";
+	mes "Si tienes curiosidad, entonces usa ese teletransportador hacia el escondite de allá.";
+	mes "Será todo un espectáculo para ver.";
+	mes "Oh, solo para que sepas, podrías estar desperdiciando tu vida. *Risita*";
 	next;
 	mes "[Armandi]";
-	mes "Lemony, you really need to work on improving your personality.";
+	mes "Lemony, realmente necesitas trabajar en mejorar tu personalidad.";
 	mes "Tsk, tsk.";
 	close;
 }
 
-ecl_in01,35,89,6	script	Magic Scholar Armandi#1	4_M_FAIRYKID6,{
+ecl_in01,35,89,6	script	Erudito Armandi#1	4_M_FAIRYKID6,{
 	mes "[Armandi]";
-	mes "I hope the Interdimensional Device won't take a heavy toll on the world.";
-	mes "By the way, Avant never fails to amaze me.";
+	mes "Espero que el Dispositivo Interdimensional no cause un gran daño al mundo.";
+	mes "Por cierto, Avant nunca deja de sorprenderme.";
 	next;
-	mes "[Lemony]";
-	mes "Ack, I hate that guy.";
-	next;
-	mes "[Armandi]";
-	mes "Avant may be repulsive,";
-	mes "but he's the best at what he does.";
-	next;
-	mes "[Lemony]";
-	mes "That, I agree.";
-	mes "Only he could pull off this kind of teleporter.";
-	mes "Why is he helping the Mayor, anyway?";
+	mes "[Limonado]";
+	mes "Ack, odio a ese tipo.";
 	next;
 	mes "[Armandi]";
-	mes "When I asked him, he mumbled something about repentance.";
-	mes "I can only guess it has something to do with the Mayor's birth.";
+	mes "Avant puede ser repulsivo,";
+	mes "pero él es el mejor en lo que hace.";
+	next;
+	mes "[Limonado]";
+	mes "Eso, estoy de acuerdo.";
+	mes "Solo él podría lograr este tipo de teletransportador.";
+	mes "¿Por qué está ayudando al alcalde, de todos modos?";
 	next;
 	mes "[Armandi]";
-	mes "I wanted to ask more, but he looked down his nose at me.";
-	mes "Sigh, it's unfair such a jerk is considered the best in magical science.";
+	mes "Cuando le pregunté, murmuró algo sobre el arrepentimiento.";
+	mes "Solo puedo suponer que tiene algo que ver con el nacimiento del alcalde.";
 	next;
-	mes "[Lemony]";
-	mes "You can always study hard to beat him.";
+	mes "[Armandi]";
+	mes "Quería preguntar más, pero él me miró por encima del hombro.";
+	mes "Suspiro, es injusto que un idiota así sea considerado el mejor en la ciencia mágica.";
+	next;
+	mes "[Limonado]";
+	mes "Siempre puedes estudiar mucho para vencerlo.";
 	close;
 }
 

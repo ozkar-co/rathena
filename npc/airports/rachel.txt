@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Rachel Airport NPCs
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= rAthena Dev Team
 //===== Current Version: =====================================
@@ -10,15 +11,16 @@
 //= Rachel Airport NPCs
 //===== Additional Comments: ================================= 
 //= 1.0 First version.
+//= OzRo: dialogo jugable ES (LATAM, tuteo).
 //============================================================ 
 
 ra_fild12,295,208,0	script	toairplane#rachel	45,1,1,{
 	end;
 OnTouch:
-	mes "To use the airship, you are required to pay 1,200 zeny or a Free Airship Ticket.";
-	mes "Would you like to use the service?";
+	mes "Para usar la aeronave debes pagar 1,200 zeny o usar un Boleto Gratis de Aeronave.";
+	mes "¿Quieres usar el servicio?";
 	next;
-	if (select("Yes:No") == 1) {
+	if (select("Sí:No") == 1) {
 		if (countitem(7311) > 0) {
 			delitem 7311,1; //Free_Flying_Ship_Ticket
 			warp "airplane_01",245,60;
@@ -29,10 +31,10 @@ OnTouch:
 			warp "airplane_01",245,60;
 			end;
 		}
-		mes "I am sorry, but you do not have enough money.";
-		mes "Please remember, you are required to pay 1,200 zeny to use the service.";
+		mes "Lo siento, pero no tienes suficiente dinero.";
+		mes "Recuerda que debes pagar 1,200 zeny para usar el servicio.";
 		close;
 	}
-	mes "Thank you, please come again.";
+	mes "Gracias, vuelve pronto.";
 	close;
 }

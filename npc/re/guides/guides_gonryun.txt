@@ -2,6 +2,7 @@
 //= Kunlun Guide
 //===== By: ================================================== 
 //= L0ne_W0lf
+//= Traduccion ES neutro LATAM (tuteo)
 //===== Current Version: ===================================== 
 //= 1.2
 //===== Compatible With: ===================================== 
@@ -15,54 +16,54 @@
 //= 1.2 Navigation system update. [Euphy]
 //============================================================ 
 
-gonryun,163,60,4	script	Kunlun Guide#01gonryun	780,{
+gonryun,163,60,4	script	Guía de Kunlun#01gon	780,{
 	mes "[He Yuen Zhe]";
-	mes "Ni Hao!";
-	mes "Welcome to ^8B4513Kunlun^000000~";
-	mes "Take a walk around and experience";
-	mes "the ancient history and tradition";
-	mes "of our breath taking city.";
+	mes "¡Ni Hao!";
+	mes "Bienvenido a ^8B4513Kunlun^000000~";
+	mes "Da un paseo y vive";
+	mes "la antigua historia y tradición";
+	mes "de nuestra ciudad impresionante.";
 	next;
 	mes "[He Yuen Zhe]";
-	mes "I am responsible for helping you";
-	mes "with any questions you may have.";
-	mes "Please feel free to ask me anything.";
+	mes "Soy responsable de ayudarte";
+	mes "con cualquier pregunta que tengas.";
+	mes "Siéntete libre de preguntarme lo que quieras.";
 	F_Navi("[He Yuen Zhe]");
 	while (1) {
 		next;
-		switch(select("[ Kafra Employee ]:[ Chief's Residence ]:[ Tool Dealer ]:[ Weapon Dealer ]:[ Armor Dealer ]:[ Wine Maker ]:[ Kunlun Envoy ]:Remove Marks from Mini-Map:Cancel")) {
+		switch(select("[ Empleada Kafra ]:[ Residencia del Jefe ]:[ Tienda de herramientas ]:[ Armero ]:[ Armadura ]:[ Maestro del vino ]:[ Enviado de Kunlun ]:Quitar marcas del mini-mapa:Cancelar")) {
 		case 1:
-			callsub L_Mark, "^0000FFKafra Employee^000000";
+			callsub L_Mark, "^0000FFEmpleada Kafra^000000";
 			viewpoint 1,159,122,0,0x0A82FF;
 			break;
 		case 2:
-			callsub L_Mark, F_Navi("Chief's Residence","gonryun,110,131","^006400");
+			callsub L_Mark, F_Navi("Residencia del Jefe","gonryun,110,131","^006400");
 			viewpoint 1,110,131,1,0xAAFF00;
 			break;
 		case 3:
-			callsub L_Mark, F_Navi("Tool Dealer","gonryun,147,84","^D8BFD8");
+			callsub L_Mark, F_Navi("Tienda de herramientas","gonryun,147,84","^D8BFD8");
 			viewpoint 1,147,84,2,0xD8BFD8;
 			break;
 		case 4:
-			callsub L_Mark, F_Navi("Weapon Dealer","gonryun,174,101","^FF1493");
+			callsub L_Mark, F_Navi("Armero","gonryun,174,101","^FF1493");
 			viewpoint 1,174,101,3,0xFF1493;
 			break;
 		case 5:
-			callsub L_Mark, F_Navi("Armor Dealer","gonryun,173,84","^8B4513");
+			callsub L_Mark, F_Navi("Armadura","gonryun,173,84","^8B4513");
 			viewpoint 1,173,84,4,0x8B4513;
 			break;
 		case 6:
-			callsub L_Mark, F_Navi("Wine Maker","gonryun,213,115","^9400D3");
+			callsub L_Mark, F_Navi("Maestro del vino","gonryun,213,115","^9400D3");
 			viewpoint 1,213,115,5,0x9400D3;
 			break;
 		case 7:
-			callsub L_Mark, F_Navi("Kunlun Envoy","gonryun,161,11","^00BFFF");
+			callsub L_Mark, F_Navi("Enviado de Kunlun","gonryun,161,11","^00BFFF");
 			viewpoint 1,161,11,6,0x00BFFF;
 			break;
 		case 8:
 			mes "[He Yuen Zhe]";
-			mes "I'll remove all marks from your mini-map.";
-			mes "Is there anything else I can do for you?";
+			mes "Voy a quitar todas las marcas de tu mini-mapa.";
+			mes "¿Hay algo más en lo que pueda ayudarte?";
 			viewpoint 2,1,1,0,0xFFFFFF;
 			viewpoint 2,1,1,1,0xFFFFFF;
 			viewpoint 2,1,1,2,0xFFFFFF;
@@ -73,16 +74,16 @@ gonryun,163,60,4	script	Kunlun Guide#01gonryun	780,{
 			break;
 		case 9:
 			mes "[He Yuen Zhe]";
-			mes "Bon voyage!";
+			mes "¡Buen viaje!";
 			close;
 		}
 	}
 	end;
 L_Mark:
 	mes "[He Yuen Zhe]";
-	mes "The "+getarg(0)+" is";
-	mes "marked on your mini-map.";
-	mes "Check your mini-map.";
-	mes "Is there anything else I can do for you?";
+	mes "La ubicación de "+getarg(0);
+	mes "está marcada en tu mini-mapa.";
+	mes "Revisa tu mini-mapa.";
+	mes "¿Hay algo más en lo que pueda ayudarte?";
 	return;
 }

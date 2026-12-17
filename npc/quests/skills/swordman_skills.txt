@@ -15,57 +15,58 @@
 //= 1.8 Fixed JobLevel requirements. [Euphy]
 //= 1.9 Moved Izlude NPC to pre-re/re paths. [Euphy]
 //=     Updated "Knight De Thomas" NPC to latest version.
+//= Spanish translation (OzRo).
 //============================================================
 
 -	script	::KnightDeThomas	98,4,4,{
 	if ((BaseClass == Job_Swordman) && (JobLevel >= 35 || (BaseJob == Job_Knight || BaseJob == Job_Crusader))) {
 		if (getskilllv("SM_MOVINGRECOVERY") == 1) {
 			mes "[De Thomas]";
-			mes "Oh, it's you?";
-			mes "Long time no see!";
-			mes "You seem healthier than before.";
-			mes "Hahahaha!";
-			mes "Take care! See you again!";
+			mes "Ah, ¿eres tú?";
+			mes "¡Mucho tiempo sin verlo!";
+			mes "Pareces más saludable que antes.";
+			mes "¡Jajajaja!";
+			mes "¡Cuídate! ¡Hasta luego!";
 			close;
 		} else if (countitem(713) >= 200 && countitem(1058) >= 1) {
 			mes "[De Thomas]";
-			mes "Welcome back...";
-			mes "Are you ready to learn Body Movin'?";
+			mes "Bienvenido de nuevo...";
+			mes "¿Estás listo para aprender Body Movin'?";
 			next;
-			switch (select("Yes.:No, I'm not ready yet.")) {
+			switch (select("Sí.:No, todavía no estoy listo.")) {
 			case 1:
 				mes "[De Thomas]";
-				mes "Let's see.....";
+				mes "Vamos a ver.....";
 				next;
 				mes "[De Thomas]";
-				mes "Ok! I shall now teach you...";
-				mes "...The Body Movin' skill!";
+				mes "¡De acuerdo! Ahora te enseñaré...";
+				mes "...¡La habilidad Body Movin'!";
 				next;
 				delitem 713,200; //Empty_Bottle
 				delitem 1058,1; //Wing_Of_Moth
 				skill "SM_MOVINGRECOVERY",1,SKILL_PERM;
 				mes "[De Thomas]";
-				mes "There you go!";
-				mes "Try it yourself.";
-				mes "But don't overdo it.";
+				mes "¡Ahí tienes!";
+				mes "Pruébalo tú mismo.";
+				mes "Pero no te excedas.";
 				next;
 				mes "[De Thomas]";
-				mes "Oh yeah, I won't be needing your";
-				mes "armor so you can keep it.";
-				mes "Good luck now!";
+				mes "Oh sí, no necesitaré tu";
+				mes "armadura para que puedas quedártela.";
+				mes "¡Buena suerte ahora!";
 				close;
 			case 2:
 				mes "[De Thomas]";
-				mes "Is that so?";
-				mes "Then come when you are prepared.";
+				mes "¿Es eso así?";
+				mes "Entonces ven cuando estés preparado.";
 				close;
 			}
 		} else {
 			mes "[De Thomas]";
-			mes "Hmmm... He's a swordsman...";
-			mes "You know that I am De Thomas Carlos, right?";
-			mes "Knight of Prontera's 3rd Calvary.";
-			mes "De Thomas Carlos!";
+			mes "Hmmm... Es un espadachín...";
+			mes "Sabes que soy De Thomas Carlos, ¿verdad?";
+			mes "Caballero del 3er Calvario de Prontera.";
+			mes "¡De Tomás Carlos!";
 			next;
 			mes "[De Thomas]";
 
@@ -74,18 +75,18 @@
 			//mes "Come back when it is.";
 
 			// custom: old dialog
-			mes "You do not have all the items I asked for.";
+			mes "No tienes todos los artículos que pedí.";
 			next;
 			mes "[De Thomas]";
-			mes "Remember, I need ^008800200 empty bottles^000000, your armor, and a ^008800Moth Wing^000000. Come back when you have it all.";
+			mes "Recuerda, necesito ?T0, tu armadura, y un ^008800Moth Wing^000000. Vuelve cuando lo tengas todo.";
 			close;
 		}
 	} else {
 		mes "[De Thomas]";
-		mes "My name is De Thomas Carlos.";
-		mes "Knight of Prontera's 3rd Calvary.";
-		mes "I have a certain duty these days.";
-		mes "Ehem! Need I say more.";
+		mes "Mi nombre es De Tomás Carlos.";
+		mes "Caballero del 3er Calvario de Prontera.";
+		mes "Tengo un deber determinado estos días.";
+		mes "¡Ejem! ¿Necesito decir más?";
 		close;
 	}
 	end;
@@ -93,52 +94,52 @@
 OnTouch:
 	if ((BaseClass == Job_Swordman) && (JobLevel >= 35 || (BaseJob == Job_Knight || BaseJob == Job_Crusader))) {
 		mes "[De Thomas]";
-		mes "Oh, no! You must have been hurt! Are you ok?";
-		mes "You must have fought hard to get such serious injuries..";
-		mes "Being a swordsman must come with a lot of responsibility and sacrifice.";
+		mes "¡Oh, no! ¡Debes haber resultado herido! ¿Estás bien?";
+		mes "Debes de haber luchado mucho para sufrir lesiones tan graves..";
+		mes "Ser espadachín debe conllevar mucha responsabilidad y sacrificio.";
 		next;
 		mes "[De Thomas]";
 		if (Sex == SEX_MALE)
-			mes "For these swordsmen and knights, there is a wonderful skill.";
+			mes "Para estos espadachines y caballeros, existe una habilidad maravillosa.";
 		else
-			mes "For these swordswomen and knights, there is a wonderful skill young lady.";
-		mes "I present to you - HP Recovery While Moving!";
-		mes "Body moving is a splendid skill";
-		mes "that allows you to regain strength(HP)";
-		mes "while you are moving!";
+			mes "Para estas espadachines y caballeros, hay una jovencita con una habilidad maravillosa.";
+		mes "Les presento: ¡Recuperación de HP mientras se mueve!";
+		mes "Mover el cuerpo es una habilidad espléndida.";
+		mes "que te permite recuperar fuerza (HP)";
+		mes "¡mientras te mueves!";
 		next;
 		mes "[De Thomas]";
-		mes "It is currently under development";
-		mes "so it may not recover that much,";
-		mes "but it will help a little.";
-		mes "What do you think? Would you like to learn this skill?";
+		mes "Actualmente esta en desarrollo";
+		mes "por lo que puede que no se recupere tanto,";
+		mes "pero ayudará un poco.";
+		mes "¿Qué piensas? ¿Te gustaría aprender esta habilidad?";
 		next;
-		switch (select("What a nice skill! I want to learn it!:No, thank you.")) {
+		switch (select("¡Qué habilidad tan agradable! ¡Quiero aprenderla!:No, gracias.")) {
 		case 1:
 			mes "[De Thomas]";
-			mes "Very well. I will tell you what you need to learn this skill.";
-			mes "First, your job level must be higher than ^00880035^000000.";
-			mes "You will also need ^008800200 empty bottles^000000.";
-			mes "Why? Because it is proof that you fought fiercely to have used that many potions.";
+			mes "Muy bien. Te diré lo que necesitas para aprender esta habilidad.";
+			mes "Primero, su nivel de trabajo debe ser superior a ^00880035^000000.";
+			mes "También necesitarás ^008800200 empty bottles^000000.";
+			mes "¿Por qué? Porque es prueba de que luchaste ferozmente para haber usado tantas pociones.";
 			next;
 			mes "[De Thomas]";
-			mes "Also, the armor you used in battle.";
-			mes "This is also proof of an experienced fighter.";
-			mes "For the armor... your armor is perfect!";
-			mes "Bring your armor!";
-			mes "Last but not least... bring me one ^008800Moth Wing^000000.";
+			mes "Además, la armadura que usaste en la batalla.";
+			mes "Esto también es prueba de un luchador experimentado.";
+			mes "Para la armadura... ¡tu armadura es perfecta!";
+			mes "¡Trae tu armadura!";
+			mes "Por último, pero no menos importante... tráeme uno ^008800Moth Wing^000000.";
 			next;
-			select("Eh? You need that, too?");
+			select("¿Eh? ¿Tú también necesitas eso?");
 			mes "[De Thomas]";
-			mes "Not really.. I don't really NEED it.";
-			mes "It's just that my niece has gotten a bug hunting as a holiday task during the summer vacation.";
-			mes "Of course! It would be much easier for me to get it myself.";
-			mes "but I must work here all the time so I don't exactly have the time to go out and get it.";
+			mes "Realmente no... Realmente no lo NECESITO.";
+			mes "Es solo que mi sobrina consiguió cazar insectos como tarea navideña durante las vacaciones de verano.";
+			mes "¡Por supuesto! Sería mucho más fácil para mí conseguirlo yo mismo.";
+			mes "pero debo trabajar aquí todo el tiempo, así que no tengo exactamente el tiempo para salir y conseguirlo.";
 			next;
 			mes "[De Thomas]";
-			mes "Don't you think it is pitiful that I have to stay in once place everyday, not being able to go outside?";
-			mes "Please, find me one...*sniffsniff*";
-			mes "If you don't...";
+			mes "¿No crees que es lamentable tener que quedarme en un mismo lugar todos los días y no poder salir?";
+			mes "Por favor, encuéntrame uno...";
+			mes "Si no lo haces...";
 			close;
 		case 2:
 			mes "[De Thomas]";
@@ -152,24 +153,24 @@ OnTouch:
 prt_in,75,88,5	script	Leon Von Frich	85,3,3,{
 	if ((BaseClass == Job_Swordman) && (JobLevel >= 25 || (BaseJob == Job_Knight || BaseJob == Job_Crusader))) {
 		if (getskilllv("SM_FATALBLOW") == 1) {
-			mes "[Leon]";
+			mes "[León]";
 			mes "Eh?";
-			mes "I was wondering who that was!";
-			mes "Why it's you from before!";
-			mes "Nice to see you again! How are you?";
-			mes "Be careful! Hahaha!";
+			mes "¡Me preguntaba quién era!";
+			mes "¡¡Eres tú de antes!!";
+			mes "¡Qué bueno verte de nuevo! ¿Cómo estás?";
+			mes "¡Ten cuidado! ¡Jajaja!";
 			close;
 		}
 		else if ((countitem(1752) > 9) && (countitem(1751) > 9) && (countitem(532) > 0) && (countitem(962) > 29) && (countitem(526) > 4)) {
-			mes "[Leon]";
-			mes "Ooh! You are more than ready";
-			mes "to learn Fatal Blow!";
-			mes "So how about it? Would you like to learn?";
+			mes "[León]";
+			mes "Ooh! Estás más que listo.";
+			mes "¡aprender Golpe Fatal!";
+			mes "¿Qué te parece? ¿Te gustaría aprender?";
 			next;
-			switch (select("Yes!:No, I don't want to.:But, what is Fatal Blow?")) {
+			switch (select("¡Sí!:No, no quiero.:Pero, ¿qué es Golpe Fatal?")) {
 			case 1:
-				mes "[Leon]";
-				mes "OK, lets begin!";
+				mes "[León]";
+				mes "¡Bien, comencemos!";
 				next;
 				delitem 1752,10; //Fire_Arrow
 				delitem 1751,10; //Silver_Arrow
@@ -177,128 +178,128 @@ prt_in,75,88,5	script	Leon Von Frich	85,3,3,{
 				delitem 962,30; //Tentacle
 				delitem 526,5; //Royal_Jelly
 				skill "SM_FATALBLOW",1,SKILL_PERM;
-				mes "[Leon]";
-				mes "Success!";
-				mes "Go use your new skill to its full potential.";
-				mes "Hahahahahahahaha!";
+				mes "[León]";
+				mes "¡El éxito!";
+				mes "Utilice su nueva habilidad en todo su potencial.";
+				mes "Jajajajajajajaja!";
 				close;
 			case 2:
-				mes "[Leon]";
-				mes "I don't like you!!!";
+				mes "[León]";
+				mes "¡¡¡No me gustas!!!";
 				close;
 			case 3:
-				mes "[Leon]";
-				mes "I developed this skill recently.";
-				mes "When you use bash, depending ";
-				mes "on your level, you can stun ";
-				mes "your opponent. .";
-				mes "You have learned bash, haven't you?";
+				mes "[León]";
+				mes "Desarrollé esta habilidad recientemente.";
+				mes "Cuando usas bash, dependiendo";
+				mes "a tu nivel, puedes aturdir";
+				mes "tu oponente. .";
+				mes "Has aprendido bash, ¿no?";
 				next;
-				mes "[Leon]";
-				mes "What do you think. Stun is";
-				mes "a very useful technique. Don't you find this skill attractive?";
-				mes "When you think you do, just come right back to me!";
+				mes "[León]";
+				mes "¿Qué piensas? ¿Qué es Stun?";
+				mes "Una técnica muy útil. ¿No te parece atractiva esta habilidad?";
+				mes "¡Cuando pienses que lo haces, solo vuelve directamente a mí!";
 				close;
 			}
 		}
-		mes "[Leon]";
-		mes "Ooh! A young and strong swordsman!";
+		mes "[León]";
+		mes "Ooh! ¡Un joven y fuerte espadachín!";
 		next;
-		mes "[Leon]";
-		mes "Wow, seeing your arm, you must enjoy using bash?";
+		mes "[León]";
+		mes "Wow, viendo tu brazo, ¿debes disfrutar usando bash?";
 		next;
-		select("Eh, I... just...");
-		mes "[Leon]";
+		select("Eh, yo... sólo...");
+		mes "[León]";
 		if (Sex == SEX_FEMALE) {
-			mes "No need to be surprised.";
-			mes "If you use a sword, of course you ought to have a good arm!";
+			mes "No hay por qué sorprenderse.";
+			mes "Si usas una espada, ¡por supuesto que debes tener un buen brazo!";
 		}
 		else {
-			mes "Nothing to be embarrassed about.";
-			mes "Even if you are a female you need a strong arm to use a sword!";
+			mes "No hay nada de qué avergonzarse.";
+			mes "¡Incluso si eres mujer necesitas un brazo fuerte para usar una espada!";
 		}
-		mes "In times of only useless and lazy youngsters,";
-		mes "I'm glad I met someone strong like you.";
+		mes "En tiempos de jóvenes inútiles y perezosos,";
+		mes "Me alegro de haber conocido a alguien fuerte como tú.";
 		next;
-		mes "[Leon]";
-		mes "Yes, I would like to give a present to an awesome swordsman like you.";
+		mes "[León]";
+		mes "Sí, me gustaría darle un regalo a un espadachín impresionante como tú.";
 		next;
-		switch (select("What present?:It's ok.")) {
+		switch (select("¿Qué regalo?:It's ok.")) {
 		case 1:
-			mes "[Leon]";
-			mes "Haha nothing special, but a skill to attack the vital point!";
+			mes "[León]";
+			mes "Jaja nada especial, ¡pero una habilidad para atacar el punto vital!";
 			next;
 		case 2:
-			mes "[Leon]";
-			mes "...Haha nothing special, just a skill that aims at the vital spot!";
+			mes "[León]";
+			mes "... ¡Jaja, nada especial, solo una habilidad que apunta al punto vital!";
 			next;
 		}
-		mes "[Leon]";
-		mes "It's a skill I developed recently.";
-		mes "When you use bash, depending on";
-		mes "your level, your opponent can";
-		mes "become stunned.";
-		mes "You have learned bash, haven't you?";
+		mes "[León]";
+		mes "Es una habilidad que desarrollé recientemente.";
+		mes "Cuando usas bash, dependiendo de";
+		mes "tu nivel, tu oponente puede";
+		mes "quedar atónito.";
+		mes "Has aprendido bash, ¿no?";
 		next;
-		mes "[Leon]";
-		mes "When I was a swordsman like you,";
-		mes "I used to enjoy using Bash. Every time, I thought";
-		mes "- maybe the attack would be more powerful";
-		mes "if I use stun at the same time.";
+		mes "[León]";
+		mes "Cuando yo era un espadachín como tú,";
+		mes "Solía ??disfrutar usando Bash. Cada vez pensé";
+		mes "- tal vez el ataque sería más poderoso";
+		mes "si uso aturdir al mismo tiempo.";
 		next;
-		mes "[Leon]";
-		mes "I drew back from the battlefield to do research";
-		mes "and finally, I developed this wonderful new skill!";
-		mes "Would you like to learn this skill?";
+		mes "[León]";
+		mes "Me retiré del campo de batalla para investigar.";
+		mes "¡y finalmente, desarrollé esta maravillosa nueva habilidad!";
+		mes "¿Te gustaría aprender esta habilidad?";
 		next;
-		switch (select("Yes.:No.:Do you have any advice on how to eat sushi?")) {
+		switch (select("Sí.:No.:¿Tienes algún consejo sobre cómo comer sushi?")) {
 		case 1:
-			mes "[Leon]";
-			mes "Ok. I'll tell you the requirements.";
-			mes "First you need to have level 5 Bash.";
-			mes "You will also need to prepare 10 Fire Arrows, 10 Silver Arrows, 1 bottle of Banana Juice, 30 Tentacles, and 5 bottles of Royal Jelly.";
-			mes "They are.. somewhat like ingredients.";
+			mes "[León]";
+			mes "Vale. Te diré los requisitos.";
+			mes "Primero necesitas tener el nivel 5 de Bash.";
+			mes "También necesitarás preparar 10 Flechas de Fuego, 10 Flechas de Plata, 1 botella de Jugo de Plátano, 30 Tentáculos y 5 botellas de Jalea Real.";
+			mes "Son... algo como ingredientes.";
 			next;
-			mes "[Leon]";
-			mes "come to me again once you have all the materials.";
-			mes "We shall talk then.";
+			mes "[León]";
+			mes "ven a mí de nuevo una vez que tengas todos los materiales.";
+			mes "Entonces hablaremos.";
 			close;
 		case 2:
-			mes "[Leon]";
-			mes "Hahahahahahahahahaha!";
+			mes "[León]";
+			mes "Jajajajajajajajajaja!";
 			mes "... ";
 			mes " ... ";
 			mes " ...";
-			mes "I'm at a loss of words!?";
+			mes "¿¡Me he quedado sin palabras!?";
 			close;
 		case 3:
-			mes "[Sushi King Leon]";
-			mes "The best way to eat sushi is";
-			mes "with your hands.";
-			mes "That is the basic.";
-			mes "And dip the fish, not the rice,";
-			mes "in the soy sauce.";
+			mes "[Rey Sushi Leon]";
+			mes "La mejor manera de comer sushi es";
+			mes "con tus manos.";
+			mes "Eso es lo básico.";
+			mes "Y mojar el pescado, no el arroz,";
+			mes "en la salsa de soya.";
 			next;
-			mes "[Sushi King Leon]";
-			mes "That way you get a richer flavor.";
-			mes "Also, always eat the kind that is in season.";
-			mes "Eating in the order of white fish then";
-			mes "blue fish will make it taste better!";
-			mes "Mmm! I like sushi~~!";
+			mes "[Rey Sushi Leon]";
+			mes "Así tienes un sabor más rico.";
+			mes "Además, come siempre el que esté en temporada.";
+			mes "Comer en el orden del pescado blanco entonces.";
+			mes "¡El pescado azul hará que sepa mejor!";
+			mes "¡Mmm! ¡Me gusta el sushi~~!";
 			close;
 		}
 	}
-	mes "[Leon]";
-	mes "Oh, no! I have nothing to offer you!";
-	mes "I can't say nice and fun things to anyone";
-	mes "other than swordsmen!";
-	mes "See you in a better world!";
+	mes "[León]";
+	mes "¡Oh, no! ¡No tengo nada que ofrecerte!";
+	mes "No puedo decirle cosas bonitas y divertidas a nadie.";
+	mes "¡excepto espadachines!";
+	mes "¡Te veo en un mundo mejor!";
 	close;
 
 OnTouch_:
-	mes "[Leon]";
-	mes "Hahahahahahaha!";
-	mes "Hahahahahahaha!";
+	mes "[León]";
+	mes "¡Jajajajajajaja!";
+	mes "¡Jajajajajajaja!";
 	close;
 }
 
@@ -306,37 +307,37 @@ prt_in,94,57,3	script	Juan	85,4,4,{
 	if (BaseClass == Job_Swordman) {
 		if (getskilllv("SM_AUTOBERSERK") == 1) {
 			mes "[Juan]";
-			mes "Mmm? Long time no see!";
-			mes "How are you?";
-			mes "You got stronger than before.";
-			mes "Many expect great things from you.";
-			mes "You can do it.";
+			mes "¿Mmm? ¡Mucho tiempo sin verlo!";
+			mes "¿Cómo estás?";
+			mes "Te volviste más fuerte que antes.";
+			mes "Muchos esperan grandes cosas de ti.";
+			mes "Puedes hacerlo.";
 			close;
 		}
 		else if (JobLevel < 10 && (BaseJob != Job_Knight && BaseJob != Job_Crusader)) {
 			mes "[?]";
-			mes "What are you?";
-			mes "Eh, still a beginner.";
-			mes "I'm busy, so go train a little more";
-			mes "before coming back.";
+			mes "¿Qué eres?";
+			mes "Eh, todavía soy un principiante.";
+			mes "Estoy ocupado, así que ve a entrenar un poco más.";
+			mes "antes de regresar.";
 			close;
 		}
 		else if (JobLevel < 30 && (BaseJob != Job_Knight && BaseJob != Job_Crusader)) {
 			mes "[Juan]";
-			mes "Oh, nice to meet you.";
-			mes "You can be on your way. (smiley~)";
+			mes "Oh, encantado de conocerte.";
+			mes "Puedes seguir tu camino. (sonrisa~)";
 			close;
 		}
 		else if ((countitem(924) > 34) && (countitem(958) > 9) && (countitem(957) > 9) && (countitem(518) > 9)) {
 			mes "[Juan]";
-			mes "Ooh. Young swordsman!";
-			mes "You are ready to learn the";
-			mes "newest skill, Auto Berserk?!";
+			mes "Ooh. ¡Joven espadachín!";
+			mes "Estás listo para aprender el";
+			mes "¿nueva habilidad, Auto Berserk?!";
 			next;
-			switch (select("Hoho, I would like to learn it now.:What is that?")) {
+			switch (select("Hoho, me gustaría aprenderlo ahora.:¿Qué es eso?")) {
 			case 1:
 				mes "[Juan]";
-				mes "Ok. Then...";
+				mes "¿No es así? ¿No es así?";
 				next;
 				delitem 924,35; //Powder_Of_Butterfly
 				delitem 958,10; //Horrendous_Mouth
@@ -344,131 +345,131 @@ prt_in,94,57,3	script	Juan	85,4,4,{
 				delitem 518,10; //Honey
 				skill "SM_AUTOBERSERK",1,SKILL_PERM;
 				mes "[Juan]";
-				mes "You have just become a swordsman";
-				mes "that can use Auto Berserk.";
-				mes "You can go about ";
-				mes "and achieve great things!";
+				mes "Acabas de convertirte en un espadachín";
+				mes "que puedes usar Auto Berserk.";
+				mes "Puedes seguir";
+				mes "¡y lograr grandes cosas!";
 				next;
 				mes "[Juan]";
-				mes "Good luck!";
+				mes "¡Buena suerte!";
 				next;
 				mes "[Juan]";
-				mes "....................................oh yeah.";
-				mes "I forgot to say something.";
-				mes "There are some things you must keep in mind.";
+				mes "....................................oh sí.";
+				mes "Olvidé decir algo.";
+				mes "Hay algunas cosas que debes tener en cuenta.";
 				next;
 				mes "[Juan]";
-				mes "Once you regain health,";
-				mes "this skill will subside.";
-				mes "Also, there isn't really a time limit";
-				mes "but it can still disappear when";
-				mes "it is attacked with a skill that can";
-				mes "nullify provoke.";
+				mes "Una vez que recuperes la salud,";
+				mes "esta habilidad disminuirá.";
+				mes "Además, en realidad no hay un límite de tiempo.";
+				mes "pero aún puede desaparecer cuando";
+				mes "es atacado con una habilidad que puede";
+				mes "anular provocar.";
 				next;
 				mes "[Juan]";
-				mes "If you don't remember these characteristics,";
-				mes "you may run into some problems on the battlefield";
-				mes "when the skill disappears all of a sudden.";
+				mes "Si no recuerdas estas características,";
+				mes "puedes encontrarte con algunos problemas en el campo de batalla";
+				mes "cuando la habilidad desaparece de repente.";
 				next;
 				mes "[Juan]";
-				mes "Then... bye for real~";
+				mes "Entonces... adiós de verdad";
 				close;
 			case 2:
 				mes "[Juan]";
-				mes "Auto Berserk?";
-				mes "It's a skill crucial on the battlefield.";
-				mes "When your health is in red,";
-				mes "your hidden potential provokes yourself";
-				mes "to help you in battle.";
+				mes "¿Auto loco?";
+				mes "Es una habilidad crucial en el campo de batalla.";
+				mes "Cuando tu salud está en rojo,";
+				mes "tu potencial oculto te provoca a ti mismo";
+				mes "para ayudarte en la batalla.";
 				next;
 				mes "[Juan]";
-				mes "It is perfect for those that";
-				mes "fight on the battlefield like fire!";
-				mes "With your ability, you can learn";
-				mes "this skill right now.";
-				mes "Then, I shall tell you the necessary materials.";
+				mes "Es perfecto para aquellos que";
+				mes "¡Lucha en el campo de batalla como el fuego!";
+				mes "Con tu habilidad, puedes aprender";
+				mes "esta habilidad ahora mismo.";
+				mes "Entonces, te diré los materiales necesarios.";
 				next;
 				mes "[Juan]";
-				mes "You need 35 Powder of Butterfly.";
-				mes "The energy from the magnificent";
-				mes "wings of a butterfly will";
-				mes "help you gather your strength!";
-				mes "And 10 Horrendous Mouth.";
-				mes "10 Decayed Nail.";
-				mes "and last but not least...";
-				mes "10 Honey!";
+				mes "Necesitas 35 Polvo de Mariposa.";
+				mes "La energía de la magnífica";
+				mes "alas de una mariposa lo harán";
+				mes "¡ayudarte a reunir tus fuerzas!";
+				mes "Y 10 Boca Horrenda.";
+				mes "10 uñas cariadas.";
+				mes "y por último, pero no menos importante...";
+				mes "10 ¡Cariño!";
 				next;
 				mes "[Juan]";
-				mes "Did you get all that down?";
-				mes "As always, please come back";
-				mes "when you are ready.";
-				mes "I look forward to seeing you again.";
+				mes "¿Anotaste todo eso?";
+				mes "Como siempre, por favor vuelve.";
+				mes "cuando estés listo.";
+				mes "Espero verte de nuevo.";
 				close;
 			}
 		}
 		mes "[Juan]";
-		mes "Oh no, you have more injuries";
-		mes "since the last time I saw you.";
-		mes "You went into battle like this?";
-		mes "Seems like you are straining yourself.";
+		mes "Oh no, tienes más heridas.";
+		mes "desde la última vez que te vi.";
+		mes "¿Fuiste a la batalla así?";
+		mes "Parece que te estás esforzando.";
 		next;
 		mes "[Juan]";
-		mes "Even though you may have a lot of strength";
-		mes "you can't do much when you reach your limits so";
-		mes "don't overestimate your powers.";
-		mes "Of course you could always use the";
-		mes "skill we developed to overcome these limits.";
+		mes "Aunque tengas mucha fuerza";
+		mes "no puedes hacer mucho cuando alcanzas tus límites, así que";
+		mes "no sobreestimes tus poderes.";
+		mes "Por supuesto, siempre puedes usar el";
+		mes "habilidad que desarrollamos para superar estos límites.";
 		next;
-		switch (select("Eh! What are you talking about?:Haha, there can't be such a thing.:Keuuuuuuuh!")) {
+		switch (select("¡Eh! ¿De qué estás hablando?:Jaja, no puede existir tal cosa.:¡Keuuuuuuuh!")) {
 		case 1:
 			mes "[Juan]";
-			mes "The skill is called Berserk.";
-			mes "It is deemed the flower of a battlefield.";
-			mes "When your health is red,";
-			mes "your hidden potential is provokes yourself";
-			mes "to help you in battle.";
+			mes "La habilidad se llama Berserk.";
+			mes "Se considera la flor de un campo de batalla.";
+			mes "Cuando tu salud está roja,";
+			mes "tu potencial oculto se provoca a ti mismo";
+			mes "para ayudarte en la batalla.";
 			next;
 			mes "[Juan]";
-			mes "It is perfect for those that";
-			mes "fight on the battlefield like fire!";
-			mes "With your ability, you can learn";
-			mes "this skill right now.";
-			mes "Then, I shall tell you the necessary materials.";
+			mes "Es perfecto para aquellos que";
+			mes "¡Lucha en el campo de batalla como el fuego!";
+			mes "Con tu habilidad, puedes aprender";
+			mes "esta habilidad ahora mismo.";
+			mes "Entonces, te diré los materiales necesarios.";
 			next;
 			mes "[Juan]";
-			mes "You need 35 Powder of Butterfly.";
-			mes "The energy from the magnificent";
-			mes "wings of a butterfly will";
-			mes "help you gather your strength!";
-			mes "And 10 Horrendous Mouth.";
-			mes "10 Decayed Nail.";
-			mes "and last but not least...";
-			mes "10 Honeys!";
+			mes "Necesitas 35 Polvo de Mariposa.";
+			mes "La energía de la magnífica";
+			mes "alas de una mariposa lo harán";
+			mes "¡ayudarte a reunir tus fuerzas!";
+			mes "Y 10 Boca Horrenda.";
+			mes "10 uñas cariadas.";
+			mes "y por último, pero no menos importante...";
+			mes "¡10 mieles!";
 			next;
 			mes "[Juan]";
-			mes "Did you get all that down?";
-			mes "As always, please come back";
-			mes "when you are ready.";
-			mes "I look forward to seeing you again.";
+			mes "¿Anotaste todo eso?";
+			mes "Como siempre, por favor vuelve.";
+			mes "cuando estés listo.";
+			mes "Espero verte de nuevo.";
 			close;
 		case 2:
 			mes "[Juan]";
-			mes "Bleh, were you fooled all your life.";
-			mes "I don't know. Don't talk to me.";
+			mes "Bleh, ¿te engañaron toda tu vida?";
+			mes "No sé. No me hables.";
 			close;
 		case 3:
 			mes "[Juan]";
-			mes "Keuuuuuuuuuuuuuh!";
-			mes "Ooowwwwwuuuuuuuuuuuuuhhh!";
-			mes "Keuaaaaaaaaaaah!";
+			mes "Keuuuuuuuuuuuuh!";
+			mes "Ooowwwwwuuuuuuuuuuuuuuuhhh!";
+			mes "Keuaaaaaaaaaah!";
 			close;
 		}
 	}
 	mes "[Juan]";
-	mes "Are you enjoying your trip?";
-	mes "I hope you have nice days ahead of you.";
-	mes "Ah, I am just a kind knight Juan.";
-	mes "Don't worry about me too much. Hahaha...";
+	mes "¿Estás disfrutando de tu viaje?";
+	mes "Espero que tengas buenos días por delante.";
+	mes "Ah, solo soy un amable caballero Juan.";
+	mes "No te preocupes demasiado por mí. Jajaja...";
 	close;
 }
 

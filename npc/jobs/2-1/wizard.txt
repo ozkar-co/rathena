@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Wizard Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= (Aegis) Translated by yoshiki, converted by kobra_k88
 //= Further bugfixed and tested by Lupus
@@ -29,175 +30,175 @@
 //= 3.3 Fixed waitingroom bug. [Euphy]
 //============================================================ 
 
-gef_tower,111,37,4	script	Wizard Guildsman	70,{
+gef_tower,111,37,4	script	Gremio magos	70,{
 	if (Upper == 1) {
 		mes "[Catherine]";
-		mes "? Excuse me, I am wondering if we have met before...?";
-		mes "Hey~ you have changed a lot! So, what happened?";
+		mes "? Disculpe, me pregunto si nos hemos conocido antes...";
+		mes "Oye ~ ¡has cambiado mucho! Entonces, ¿qué pasó?";
 		next;
 		mes "[Catherine]";
-		mes "I feel you have become so much powerful, eh?";
-		mes "Congratulations and good luck with your life!";
+		mes "Siento que te has vuelto tan poderoso, ¿eh?";
+		mes "¡Felicidades y buena suerte con tu vida!";
 		close;
 	}
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Wizard) {
 			mes "[Catherine]";
-			mes "Since you're already a Wizard, you don't have any more business with me...?";
-			mes "Now, excuse me.";
+			mes "Como ya eres un Brujo, no tienes más negocio conmigo...";
+			mes "Ahora, discúlpeme.";
 			next;
 			mes "[Catherine]";
 			if (Sex == SEX_MALE)
-				mes "Well, If you intended to ask me on a date... I appreciate it...hohoho.";
+				mes "Bueno, Si quieres preguntarme en una cita... Te lo agradezco... Hoho.";
 			else
-				mes "Well, if you fix me up with a cute guy... I'd appreciate it...hohoho!.";
+				mes "Bueno, si me arreglas con un chico lindo... Te lo agradecería... ¡hohoho!";
 			close;
 		}
 		else if (BaseClass == Job_Novice) {
-			mes "[Wizard Guildsman]";
-			mes "Oh my goodness, it's a novice~ ain't you the cutest little thing.";
-			mes "By the way honey, this place is for Wizards.";
+			mes "[Gremio de Mago s]";
+			mes "Dios mío, es un novicio, no eres la pequeña cosa más linda.";
+			mes "Por cierto cariño, este lugar es para Brujo s.";
 			next;
-			mes "[Wizard Guildsman]";
-			mes "If you are interested in magic,";
-			mes "Go visit the ^0000FFMage^000000 guild.";
+			mes "[Gremio de Mago s]";
+			mes "Si te interesa la magia,";
+			mes "Ve a visitar el gremio ^0000FF Mage^000000.";
 		}
 		else {
-			mes "[Wizard Guildsman]";
-			mes "Huh? what brings you to such a high place...?";
-			mes "If you don't have any specific business, please leave immediately.";
-			mes "This place is for Wizards, you know?";
+			mes "[Gremio de Mago s]";
+			mes "Huh? ¿Qué te trae a un lugar tan alto?";
+			mes "Si no tienes ningún negocio específico, por favor vete inmediatamente.";
+			mes "Este lugar es para Wizard s, ¿sabes?";
 		}
 		next;
-		mes "[Wizard Guildsman]";
-		mes "Ok, then. Farewell.";
+		mes "[Gremio de Mago s]";
+		mes "Ok, entonces. Adiós.";
 		close;
 	}
 	if (WIZ_Q == 0) {
-		mes "[Wizard Guildsman]";
-		mes "Huh? What are you doing way up here...?";
-		mes "So what brings you here?";
+		mes "[Gremio de Mago s]";
+		mes "Huh? ¿Qué haces aquí arriba?";
+		mes "¿Qué te trae aquí?";
 		next;
-		if (select("I want to become a Wizard.:...nothing.") == 1) {
-			mes "[Wizard Guildsman]";
-			mes "I see... Well, of course you want to become a Wizard, otherwise you wouldn't have walked up all those stairs right?";
-			mes "Anyways, I would like to welcome you. I will assist you in becoming a Wizard.";
+		if (select("Quiero ser un Brujo.:...nada.") == 1) {
+			mes "[Gremio de Mago s]";
+			mes "Ya veo... Bueno, por supuesto que quieres convertirte en un Brujo, de lo contrario no habrías subido todas esas escaleras, ¿verdad?";
+			mes "De todos modos me gustaría darle la bienvenida. Te ayudaré a convertirte en un mago.";
 			next;
-			mes "[Wizard Guildsman]";
-			mes "My name is Catherine Medici. Just between me and you, I just became a Wizard too!";
-			mes "You can call me Cathy if you want. Hehehehehe~";
-			next;
-			mes "[Catherine]";
-			mes "Many people want to become Wizards, but only the patient and strong ones will eventually accomplish their goals.";
-			mes "In order to become a Wizard, one must undergo difficult quests.";
+			mes "[Gremio de Mago s]";
+			mes "Me llamo Catherine Medici. Justo entre tú y yo, ¡me acabo de convertir en Wizard también!";
+			mes "Puedes llamarme Cathy si quieres. Hehehehehehe~";
 			next;
 			mes "[Catherine]";
-			mes "Also only mages who have reached a job level of 40 or higher are qualified for these quests.";
-			mes "Lower level mages aren't experienced enough with magic to become Wizards...";
+			mes "Mucha gente quiere convertirse en Wizard s, pero sólo el paciente y los fuertes eventualmente lograrán sus metas.";
+			mes "Con el fin de convertirse en un Brujo, uno debe someterse a misiones difíciles.";
 			next;
 			mes "[Catherine]";
-			mes "Well, I will give you more information when you apply for the job.";
-			mes "So! Do you want to apply now?";
+			mes "Además, sólo los magos que hayan alcanzado un nivel de trabajo de 40 o superior están calificados para estas misiones.";
+			mes "Los magos de nivel inferior no tienen suficiente experiencia con magia para convertirse en...";
 			next;
-			if (select("Yes, I do.:On second thought, Let me think about it.") == 1) {
+			mes "[Catherine]";
+			mes "Bueno, te daré más información cuando solicites el trabajo.";
+			mes "¡Así! ¿Quieres aplicar ahora?";
+			next;
+			if (select("Sí, lo hago.:Pensándolo bien, déjame pensarlo.") == 1) {
 				if (JobLevel < 40) {
 					mes "[Catherine]";
-					mes "Hey hey, weren't you listening to me?";
-					mes "I told you that you need to be at least job level 40 to sign up for the quest...";
+					mes "Oye oye, ¿no me estabas escuchando?";
+					mes "Le dije que tú necesita ser al menos el nivel de trabajo 40 para registrarse para la búsqueda...";
 					next;
 					mes "[Catherine]";
-					mes "No need to hurry, go experience and ponder more about the world of magic.";
-					mes "When I deem you're qualified, I will accept your application.";
+					mes "No hay necesidad de prisa, ir a la experiencia y reflexionar más sobre el mundo de la magia.";
+					mes "Cuando considere que está calificado, aceptaré su solicitud.";
 					close;
 				}
 				if (SkillPoint) {
 					mes "[Catherine]";
-					mes "Umm... You're well qualified, but you have some unused skill points left.";
-					mes "You'd better learn more skills before applying again.";
+					mes "Umm... Tú está bien calificado, pero tiene algunos puntos de habilidad no utilizados.";
+					mes "Será mejor que aprendas más habilidades antes de aplicar de nuevo.";
 					close;
 				}
 				mes "[Catherine]";
-				mes "Very well then, I accept your application.";
-				mes "Your name is..." + strcharinfo(0) + ", isn't it? I am not sure if I pronounced it correctly?";
+				mes "Muy bien entonces, acepto tu solicitud.";
+				mes "Tu nombre es..." + strcharinfo(0) + ", ¿no es así? ¿No estoy seguro de haberlo pronunciado correctamente?";
 				next;
 				mes "[Catherine]";
-				mes "The Wizard job change quest is divided into 3 parts.";
-				mes "1st part, gathering magic items.";
-				mes "2nd part, a written test.";
-				mes "The last part is a practical magic test.";
+				mes "La búsqueda del cambio de trabajo Wizard se divide en 3 partes.";
+				mes "1ª parte, reuniendo objetos mágicos.";
+				mes "2ª parte, una prueba escrita.";
+				mes "La última parte es una prueba mágica práctica.";
 				next;
 				mes "[Catherine]";
-				mes "Among one of these tests, we exempt those who are at job level 50.";
-				mes "It is enough to prove to us the effort it will take to become a Wizard if a mage has learned that much already.";
+				mes "Entre una de estas pruebas, exentamos a quienes se encuentran en el nivel laboral 50.";
+				mes "Es suficiente para demostrarnos el esfuerzo que tomará para convertirse en un Wizard si un sabio ha aprendido mucho ya.";
 				next;
 				if (JobLevel == 50) {
 					mes "[Catherine]";
-					mes "Hmm, come to think of it, you're at job level 50!?";
-					mes "You must have worked very hard. Your going to become a very powerful Wizard, I can feel it in you.";
+					mes "Hmm, ahora que lo pienso, ¿¡estás en el nivel de trabajo 50!?";
+					mes "Debes haber trabajado muy duro. Su ir a convertirse en un Wizard muy poderoso, puedo sentirlo en tú.";
 					next;
 					mes "[Catherine]";
-					mes "Ok. You already passed the 1st test then.";
-					mes "Don't get too laid back though, there are still 2 more tests left.";
+					mes "Ok. Ya pasaste la primera prueba entonces.";
+					mes "Pero no te relajes demasiado, todavía quedan 2 pruebas más.";
 					next;
 					mes "[Catherine]";
-					mes "Go talk to the man in the corner and he will give you the remaining exams.";
-					mes "Be careful. We have lost many Mages due to the difficulty of the exams.";
+					mes "Ve a hablar con el hombre de la esquina y él te dará los exámenes restantes.";
+					mes "Ten cuidado. Hemos perdido muchos magos debido a la dificultad de los exámenes.";
 					set WIZ_Q,3;
 					setquest 9015;
 					close;
 				}
 				mes "[Catherine]";
-				mes "Then, since I have your application and everything else I need, I'll give you some info about the first test.";
-				mes "You can memorize this or write it down, doesn't matter. But remember it for sure.";
+				mes "Entonces, ya que tengo tu aplicación y todo lo que necesito, te daré información sobre la primera prueba.";
+				mes "Puedes memorizar esto o escribirlo, no importa. Pero recuerdelo con seguridad.";
 				next;
 				mes "[Catherine]";
-				mes "The first test is collecting magic items.";
-				mes "The important part is that you must gather these items on your own.";
+				mes "La primera prueba es retomar objetos mágicos.";
+				mes "Lo importante es que debes reunir estos artículos por tu cuenta.";
 				next;
 				set wizard_m1,rand(1,2);
 				mes "[Catherine]";
-				mes "The items you must collect are...";
+				mes "Los artículos que debes retomar son...";
 				if (rand(2)) {
 					set WIZ_Q,1;
 					setquest 9013;
-					mes "^3355FFRed Gemstone^000000 10 each,";
-					mes "^3355FFBlue Gemstone^000000 10 each,";
-					mes "^3355FFYellow Gemstone^000000 10 each,";
+					mes "^3355FF Red Gemstone^00000010 cada uno,";
+					mes "^3355FF Blue Gemstone^00000010 cada uno,";
+					mes "^3355FF Yellow Gemstone^00000010 cada uno,";
 				}
 				else {
 					set WIZ_Q,2;
 					setquest 9014;
-					mes "^3355FFCrystal Blue^000000 5 each,";
-					mes "^3355FFGreen Live^000000 5 each,";
-					mes "^3355FFRed Blood^000000 5 each,";
-					mes "^3355FFWind of Verdure^000000 5 each,";
+					mes "^3355FF Azul^0000005 cada uno,";
+					mes "^3355FF Green Live^0000005 cada uno,";
+					mes "^3355FF La sangre roja^0000005 cada una,";
+					mes "Viento^3355FFde Verdure^0000005 cada uno,";
 				}
-				mes "...is it too hard? No, any would be Wizard should be able to at least get these items.";
+				mes "...¿es demasiado difícil? No, cualquier mago debería poder al menos obtener estos elementos.";
 				next;
 				mes "[Catherine]";
-				mes "Well, good luck.";
-				mes "I'll be happily waiting. ~Hehe.";
+				mes "Bueno, buena suerte.";
+				mes "Estaré feliz esperando. -He.";
 				close;
 			}
 			mes "[Catherine]";
-			mes "Oh, ok then, take your time.";
-			mes "Since I'll always be here, accepting applications...*sigh*...anyways! ~Hehehehe.";
+			mes "Oh, vale entonces, toma tu tiempo.";
+			mes "Ya que siempre estaré aquí, aceptando aplicaciones...*sigh*... ¡Siempre! ~Hehehehehehe.";
 			close;
 		}
-		mes "[Wizard Guildsman]";
-		mes "Geez, what a lame person.";
-		mes "You have no business here, hope you don't mind, now off you go!";
+		mes "[Gremio de Mago s]";
+		mes "Caray, que persona tan tonta.";
+		mes "No tienes ningún negocio aquí, espero que no te importe, ahora vete!";
 		close;
 	}
 	else if (WIZ_Q == 1) {
 		mes "[Catherine]";
-		mes "Let me see, did you get all the items?";
-		mes "Then let's check...";
+		mes "Déjame ver, ¿conseguiste todos los elementos?";
+		mes "Entonces vamos a comprobar...";
 		next;
 		if (countitem(716) > 9 && countitem(717) > 9 && countitem(715) > 9) {
 			mes "[Catherine]";
-			mes "Perfect! You got all the items. I like!~";
-			mes "These items will be put to great use in our guild. ~Hehehee.";
+			mes "¡Perfecto! Tienes todos los artículos. ¡Me gusta!";
+			mes "Estos artículos se pondrán a buen uso en nuestro gremio. -Hehee.";
 			next;
 			delitem 716,10; //Red_Gemstone
 			delitem 717,10; //Blue_Gemstone
@@ -205,37 +206,37 @@ gef_tower,111,37,4	script	Wizard Guildsman	70,{
 			set WIZ_Q,3;
 			changequest 9013,9015;
 			mes "[Catherine]";
-			mes "Good for you! You passed the first test.";
-			mes "But there are still two more left, so don't get too relaxed.";
+			mes "¡Bien por tú! Pasaste la primera prueba.";
+			mes "Pero todavía quedan dos más, así que no os relajéis demasiado.";
 			next;
 			mes "[Catherine]";
-			mes "Go talk to the guy in the corner for the rest of the tests.";
-			mes "It might be a bit hard, so be careful, I wouldn't want you ending up like most of the Mages that come for these exams...poor souls indeed, may they rest in peace. ~Hehehe.";
+			mes "Ve a hablar con el chico de la esquina para el resto de las pruebas.";
+			mes "Podría ser un poco difícil, así que ten cuidado, no quiero que termines como la mayoría de los Mage que vienen para estos exámenes... almas pobres de hecho, que descansen en paz. - Hehehehe.";
 			close;
 		}
 		mes "[Catherine]";
-		mes "Hey, what's this? Umm...I don't think you have everything yet!";
+		mes "Oye, ¿qué es esto? Umm... ¡No creo que lo tengas todo todavía!";
 		next;
 		mes "[Catherine]";
-		mes "It might've been tough coming all the way up here, what with this altitude and all, but go back and collect the items.";
-		mes "Life's short enough as it is, so stop wasting your time and gather the items I told you before.";
+		mes "Podría haber sido difícil venir hasta aquí, con esta altitud y todo, pero volver y retomar los artículos.";
+		mes "La vida es lo suficientemente corta como es, así que deja de perder tu tiempo y reúne los elementos que te he dicho antes.";
 		next;
 		mes "[Catherine]";
-		mes "^3355FFRed Gemstone^000000 10 each,";
-		mes "^3355FFBlue Gemstone^000000 10 each,";
-		mes "^3355FFYellow Gemstone^000000 10 each,";
-		mes "Don't forget this time, and bring all the items, ok?...";
+		mes "^3355FF Red Gemstone^00000010 cada uno,";
+		mes "^3355FF Blue Gemstone^00000010 cada uno,";
+		mes "^3355FF Yellow Gemstone^00000010 cada uno,";
+		mes "No lo olvides esta vez, y trae todos los artículos, ¿vale?...";
 		close;
 	}
 	else if (WIZ_Q == 2) {
 		mes "[Catherine]";
-		mes "Did you get all the items?";
-		mes "Let's see... Do you have the right ones?...";
+		mes "¿Recibiste todos los artículos?";
+		mes "Veamos... ¿Tienes los correctos?...";
 		next;
 		if (countitem(991) > 4 && countitem(993) > 4 && countitem(990) > 4 && countitem(992) > 4) {
 			mes "[Catherine]";
-			mes "Perfect! Good job...I'm satisfied! ~Hehe";
-			mes "Our guild greatly appreciates these items and will use them wisely.";
+			mes "Perfecto! Buen trabajo... ¡Estoy satisfecho! ~He";
+			mes "Nuestro gremio aprecia mucho estos elementos y los utilizará sabiamente.";
 			next;
 			delitem 991,5; //Crystal_Blue
 			delitem 993,5; //Yellow_Live
@@ -244,645 +245,645 @@ gef_tower,111,37,4	script	Wizard Guildsman	70,{
 			set WIZ_Q,3;
 			changequest 9014,9015;
 			mes "[Catherine]";
-			mes "Good. You've passed the first test now.";
-			mes "But you still have two more tests to go, so don't get too laid back, because it only gets harder from here. ~Hehehe";
+			mes "Bien. Ya has pasado la primera prueba.";
+			mes "Pero todavía te quedan dos pruebas más, así que no te relajes demasiado, porque a partir de aquí todo se vuelve más difícil. ~Jejeje";
 			next;
 			mes "[Catherine]";
-			mes "Go talk to that guy in the corner to take the rest of the tests.";
-			mes "It might be a bit hard, so be careful, I wouldn't want you ending up like most of the Mages that come for these exams...poor souls indeed, may they rest in peace. ~Hehehe.";
+			mes "Ve a hablar con ese tipo de la esquina para realizar el resto de las pruebas.";
+			mes "Podría ser un poco difícil, así que ten cuidado, no quiero que termines como la mayoría de los Mage que vienen para estos exámenes... almas pobres de hecho, que descansen en paz. - Hehehehe.";
 			close;
 		}
 		mes "[Catherine]";
-		mes "Eh, what's this? I don't think you have everything?";
+		mes "Eh, ¿qué es esto? ¿No creo que lo tengas todo?";
 		next;
 		mes "[Catherine]";
-		mes "I regret that you had to go through the trouble of coming all the way up here, but go get the right items again.";
-		mes "Stop wasting your time and get the items I initially requested. For goodness sakes...This is the easiest part of the exam.";
+		mes "Lamento que tuvieras que pasar por el problema de venir hasta aquí, pero ve a buscar los artículos correctos de nuevo.";
+		mes "Deja de perder tu tiempo y consigue los artículos que pedí inicialmente. Por el amor de Dios... Esta es la parte más fácil del examen.";
 		next;
 		mes "[Catherine]";
-		mes "^3355FFCrystsal Blue^000000 5 each,";
-		mes "^3355FFGreen Live^000000 5 each,";
-		mes "^3355FFRed Blood^000000 5 each,";
-		mes "^3355FFWind of Verdure^000000 5 each,";
-		mes "Don't forget them this time and gather the correct ones, ok? See you soon...";
+		mes "^3355FF Azul Crystsal^0000005 cada uno,";
+		mes "^3355FF Green Live^0000005 cada uno,";
+		mes "^3355FF La sangre roja^0000005 cada una,";
+		mes "Viento^3355FFde Verdure^0000005 cada uno,";
+		mes "No los olvides esta vez y reúne los correctos, ¿vale? Nos vemos pronto...";
 		close;
 	}
 	else if (WIZ_Q == 3) {
 		mes "[Catherine]";
-		mes "What is it? You didn't go talk to the guy in the corner?";
-		mes "You can't become a Wizard by just brining the items I requested, no no, that just wont do...";
+		mes "¿Qué pasa? ¿No fuiste a hablar con el tipo en la esquina?";
+		mes "No se puede convertir en un Wizard sólo rebotando los artículos que pedí, no no, que simplemente no hará...";
 		next;
 		mes "[Catherine]";
-		mes "You can only prove yourself Wizard material after you take the two remaining tests.";
-		mes "I'll be waiting, so go now.";
+		mes "Sólo se puede probar material Wizard después de tomar las dos pruebas restantes.";
+		mes "Estaré esperando, así que vete ahora.";
 		close;
 	}
 	else if (WIZ_Q == 4) {
 		mes "[Catherine]";
-		mes "*sigh*...Poor thing, what a pity.";
-		mes "How can you think of trying to become a Wizard when you can't even answer those simple questions?";
+		mes "*suspiro*...Pobrecita, qué lástima.";
+		mes "¿Cómo puedes pensar en intentar convertirse en un Wizard cuando ni siquiera puedes responder a esas preguntas simples?";
 		next;
 		mes "[Catherine]";
-		mes "Let's see... Should I give you some hints as your senior?";
-		mes "But I'm a bit thirsty, so give me 1 Apple Juice, and we got a deal. ~Hehehe";
+		mes "Veamos... ¿Debería darte algunas pistas como tu senior?";
+		mes "Pero tengo un poco de sed, así que dame 1 jugo de manzana y hacemos un trato. ~Jejeje";
 		next;
-		switch(select("Give me some hints, please.:I want to try again on my own!")) {
+		switch(select("Dame algunas pistas, por favor.:Quiero volver a intentarlo por mi cuenta.")) {
 		case 1:
 			if (countitem(531) > 0) {
 				delitem 531,1; //Apple_Juice
 				mes "[Catherine]";
-				mes "Yummers, Apple Juice is the best...";
-				mes "Gulp gulp gulp... Haaaaaah... ~Hehe";
+				mes "Yummers, Apple Juice es el mejor...";
+				mes "Trago, trago, trago... Haaaaaah... ~Jeje";
 				next;
 				mes "[Catherine]";
-				mes "Well then, I'll give you a hint for the second test.";
+				mes "Bueno, entonces, te daré una pista para la segunda prueba.";
 				next;
 				mes "[Catherine]";
-				mes "He asks three types of questions.";
-				mes "Questions about Magic, Monsters...";
-				mes "and Magicians...also known as Mages.";
+				mes "Hace tres tipos de preguntas.";
+				mes "Preguntas sobre Magia, Monstruos...";
+				mes "y magos...también conocido como Mage s.";
 				next;
 				mes "[Catherine]";
-				mes "It's up to him to decide which questions to ask.";
-				mes "*sigh*...He'd look much better if he cut his hair and shaved...";
-				mes "He always looks so grungy because he doesn't take care of himself...*sigh*...pity, he could be a regular lady killer. ~tehehehe";
+				mes "Depende de él decidir qué preguntas hacer.";
+				mes "*suspiro*... Se vería mucho mejor si se cortara el cabello y se afeitara...";
+				mes "Siempre se ve tan sucio porque no se cuida...*suspiro*...lástima, podría ser un asesino de mujeres normal y corriente. ~tejejeje";
 				next;
 				mes "[Catherine]";
-				mes "Anyways, as for the questions about magic...";
-				mes "They're usually about the spells you've learned.";
+				mes "De todos modos, en cuanto a las preguntas sobre magia...";
+				mes "Normalmente se trata de los hechizos que has aprendido.";
 				next;
 				mes "[Catherine]";
-				mes "If it's something you haven't learned or haven't experienced, or anything like that...";
-				mes "I heard there's a nice place you can refer to that's very well organized.";
+				mes "Si es algo que no has aprendido o no has experimentado, o algo así...";
+				mes "Escuché que hay un buen lugar al que se puede referir a que está muy bien organizado.";
 				next;
 				mes "[Catherine]";
-				mes "You just have to cast the spell, you know...the one that looks like a big bold *e* symbol.";
-				mes "The magic words are... iro.ragnarokonline.com ~Or so they say!";
-				mes "Strange spell, don't you think? I don't know how to make it work myself.";
+				mes "Sólo tienes que lanzar el hechizo, ya sabes...el que parece un gran audaz *e* símbolo.";
+				mes "Las palabras mágicas son... iro.ragnarokonline.com - ¡O eso dicen!";
+				mes "Un hechizo extraño, ¿no crees? No sé cómo hacerlo funcionar yo mismo.";
 				next;
 				mes "[Catherine]";
-				mes "And about the monster questions.";
-				mes "Fighting them yourself and learning is the best way to go about that.";
+				mes "Y sobre las preguntas de los monstruos.";
+				mes "Luchar contra ellos tú mismo y aprender es la mejor manera de hacerlo.";
 				next;
 				mes "[Catherine]";
-				mes "But you know in Prontera, there is a big library.";
-				mes "You can get information about most of the monsters in that library.";
-				mes "Going there and studying a bit more would work too.";
+				mes "Pero ya sabes, en Prontera hay una gran biblioteca.";
+				mes "Tú puede obtener información sobre la mayoría de los monstruos en esa biblioteca.";
+				mes "Ir allí y estudiar un poco más también funcionaría.";
 				next;
 				mes "[Catherine]";
-				mes "Last, but not least, questions about Mages.";
-				mes "This is something that most others cannot teach you...";
-				mes "Because you are a Mage.";
+				mes "Por último, pero no menos importante, las preguntas sobre Mage s.";
+				mes "Esto es algo que la mayoría de los demás no pueden enseñarle...";
+				mes "Porque eres un mago.";
 				next;
 				mes "[Catherine]";
-				mes "It's hard to know about others when you don't even know about yourself, right?";
-				mes "So if you get one of these questions, think about it carefully then answer.";
+				mes "Es difícil saber de los demás cuando ni siquiera sabes de ti mismo, ¿verdad?";
+				mes "Así que si tienes una de estas preguntas, piensa en ello cuidadosamente entonces contesta.";
 			}
 			else {
 				mes "[Catherine]";
-				mes "Like I said, I'll think about it if you give me 1 Apple Juice.";
-				mes "If not... Well, you can think about it on your own. Hey I don't make the rules here i just follow em! Can't argue with this one though. ~tehehehe";
+				mes "Como he dicho, lo pensaré si me das 1 Apple Juice.";
+				mes "Si no... Bueno, puedes pensarlo por tu cuenta. Hey, no hago las reglas aquí sólo las sigo! No puedo discutir con este. ~tehehehehehe";
 			}
 			break;
 		case 2:
 			mes "[Catherine]";
-			mes "Yeah, you get the most satisfaction when you solve things on your own.";
-			mes "Go finish the rest of the tests with that spirit!";
+			mes "Sí, tienes la mayor satisfacción cuando resuelves las cosas por tu cuenta.";
+			mes "¡Ve a terminar el resto de pruebas con ese espíritu!";
 		}
 		next;
 		mes "[Catherine]";
-		mes "Well then, see you soon! *crosses fingers* dont end up like the others before you! May God rest thier souls...huh? Oh nothing! ~Hehehehe";
-		mes "Hurry, he's waiting for you!";
+		mes "¡Bueno, nos vemos pronto! *cruza los dedos* no terminan como los otros antes que tú! Que Dios descanse almas... ¿eh? ¡Oh, nada! ~Hehehehehehehe";
+		mes "¡Deprisa, él te espera!";
 		close;
 	}
 	else if (WIZ_Q == 5) {
 		mes "[Catherine]";
-		mes "Tehehehe~ I was listening all along.";
-		mes "Well done in answering all those questions. I want to give something, like a present...";
+		mes "Tehehehe~ Yo estaba escuchando todo el tiempo.";
+		mes "Bien hecho para responder a todas esas preguntas. Quiero dar algo, como un regalo...";
 		next;
 		mes "[Catherine]";
-		mes "You still have one more test to go, right?";
-		mes "Just a bit more and you will be qualified to be a Wizard, so I'll give you the present then. ~Hehe";
+		mes "Todavía tienes una prueba más que hacer, ¿verdad?";
+		mes "Un poco más y estarás calificado para ser un Brujo, así que te daré el presente entonces. ~Hehe";
 		next;
 		mes "[Catherine]";
-		mes "See ya, well...hopefully!";
-		mes "He's waiting for you!";
+		mes "¡Nos vemos, bueno...esperanza!";
+		mes "¡Él te está esperando!";
 		close;
 	}
 	else if (WIZ_Q == 6) {
 		mes "[Catherine]";
-		mes "Eh, did you leave in the middle of the test?";
-		mes "You...*sigh*...I didn't think you would do such a dishonorable thing.";
+		mes "Eh, ¿te fuiste en medio de la prueba?";
+		mes "Tú...*suspiro*... No pensé que harías algo tan deshonroso.";
 		next;
 		mes "[Catherine]";
 		if (Sex == SEX_MALE) {
-			mes "Granted you're a mage, but how could a guy be so weak?!";
-			mes "Well, at least your alive still. Go back and try harder this time. ~tehehehe";
+			mes "De acuerdo, eres un mago, pero ¿cómo puede un chico ser tan débil?";
+			mes "Bueno, al menos tu vida aún. Vuelve a intentarlo más duro esta vez. ~tehehehehehe";
 		}
 		else {
-			mes "Don't pretend to be weak just because you're a girl. Look at me! I did it, and so can you. You can't ask for sympathy.";
-			mes "You came all this way to become a Wizard! Now come on, you can do it!!";
+			mes "No pretendas ser débil sólo porque eres una chica. ¡Mírame! Yo lo hice y tú también puedes. No puedes pedir simpatía.";
+			mes "¡Viniste hasta aquí para convertirte en un Brujo! ¡Ahora vamos, puedes hacerlo!";
 			next;
 			mes "[Catherine]";
-			mes "I agree that it is difficult, but not to the point of giving up.";
-			mes "You of all people should find the strength and patience to complete this test!";
+			mes "Estoy de acuerdo en que es difícil, pero no al punto de renunciar.";
+			mes "¡Debéis encontrar la fuerza y la paciencia para completar esta prueba!";
 		}
 		next;
 		mes "[Catherine]";
-		mes "So, try harder this time...";
-		mes "He's waiting!";
+		mes "Así que, intente más duro esta vez...";
+		mes "¡Está esperando!";
 		close;
 	}
 	else if (WIZ_Q == 7) {
 		if (JobLevel < 40) {
 			set WIZ_Q,0;
 			mes "[Catherine]";
-			mes "Hey, what don't you get it?";
-			mes "I said you must be at least job level 40 to change your job, got it?";
+			mes "Oye, ¿qué es lo que no entiendes?";
+			mes "Dije que debes ser al menos el nivel de trabajo 40 para cambiar tu trabajo, ¿lo tienes?";
 			next;
 			mes "[Catherine]";
-			mes "There is nothing to be in hurry, so why don't you take your time for studying?";
-			mes "When the time comes, I will welcome you with open arms.";
+			mes "No hay nada que tener prisa, ¿por qué no tomas tu tiempo para estudiar?";
+			mes "Cuando llegue el momento, te daré la bienvenida con los brazos abiertos.";
 			close;
 		}
 		if (SkillPoint) {
 			mes "[Catherine]";
-			mes "Are you done with all the tests? Oh drats, it seems like you still have some skill points left.";
-			mes "Learn some other skills with your remaining points, and then come talk to me again.";
+			mes "¿Terminaste con todas las pruebas? Oh, diablos, parece que todavía te quedan algunos puntos de habilidad.";
+			mes "Aprende algunas otras habilidades con tus puntos restantes, y luego vuelve a hablarme.";
 			close;
 		}
 		mes "[Catherine]";
-		mes "Wooooooooooooow...you finished all the tests?!";
-		mes "Congratulations, congrats, congrats! Wooopiiieeeee! ~Hehehehehehe";
+		mes "Wooooooooooooow... has terminado todas las pruebas?!";
+		mes "¡Felicidades, felicidades, felicidades! Wooopiiiiiiiii! ~ Jejejejejejeje";
 		next;
 		mes "[Catherine]";
-		mes "Well, no need to wait, I congratulate you. I hearby deem you Wizard.";
+		mes "Bueno, no hay necesidad de esperar, te felicito. Oigo por considerarte Brujo.";
 		next;
 		completequest 9018;
 		callfunc "Job_Change",Job_Wizard;
 		callfunc "F_ClearJobVar";		// clears all job variables for the current player
 		mes "[Catherine]";
-		mes "Since you're a Wizard now, act like a Wizard, got it?";
-		mes "Us wizards have to be careful since we possess the ultimate power of magic.";
+		mes "Ya que eres un Wizard ahora, actúa como un Brujo, ¿entendido?";
+		mes "Nosotros magos tenemos que tener cuidado ya que poseemos el poder supremo de la magia.";
 		next;
 		mes "[Catherine]";
-		mes "Don't go about casting spells in town for no reason, or bother others with spells that are in their own battle.";
-		mes "A Wizard's magic is meant for their own battles with monsters.";
+		mes "No andes lanzando hechizos en la ciudad sin ningún motivo, ni molestes a otros con hechizos que están en su propia batalla.";
+		mes "La magia de un mago está destinada a sus propias batallas con monstruos.";
 		next;
 		mes "[Catherine]";
-		mes "Go join parties with others and keep training.";
-		mes "And...oh, wait, I prepared a present for you, one sec.";
+		mes "Únete a grupos con otros y sigue entrenando.";
+		mes "Y... oh, espera, te preparé un regalo, un segundo.";
 		next;
 		mes "[Catherine]";
-		mes "rummage rummage...";
-		mes "shuffle shuffle...";
+		mes "ronmage rummage...";
+		mes "shuffle...";
 		next;
 		getitem 505,6; //Blue_Potion
 		mes "[Catherine]";
-		mes "Here you go. I hope you'll make good use of it when you need it. ~tehehe";
-		mes "I gave them to you as a present, so don't go out and sell it. Use it for yourself, ok?";
+		mes "Aquí tienes. Espero que hagas un buen uso de él cuando lo necesites. ~tejeje";
+		mes "Te las di como regalo, así que no salgas y vendas. Úsalo para ti, ¿vale?";
 		next;
 		mes "[Catherine]";
-		mes "Well, then...*sight*...live a wonderful life as a Wizard, become the strongest out there!";
+		mes "Bueno, entonces...*sight*...vivir una vida maravillosa como un Brujo, convertirse en el más fuerte de ahí fuera!";
 		close;
 	}
 }
 
-gef_tower,102,24,2	script	Gloomy Wizard	735,{
+gef_tower,102,24,2	script	Mago sombrío	735,{
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Wizard) {
 			mes "[Raulel]";
-			mes "*Cough* *cough* what do you want?";
-			mes "If you are a person that uses magic, then you need to make sure you are well informed about it.";
+			mes "*Tos* *tos* ¿Qué quieres?";
+			mes "Si tú es una persona que utiliza la magia, entonces tú necesita asegurarse de que tú está bien informado sobre ella.";
 			next;
 			mes "[Raulel]";
-			mes "Don't live dishonestly, or impolitely, or else one day you'll be caught in a spell you can't control, and BOOM, your dead!";
+			mes "No vivas de manera deshonesta o descortés, o un día quedarás atrapado en un hechizo que no podrás controlar y ¡BOOM, estás muerto!";
 			if (Sex == SEX_MALE) {
-				mes "If you don't want that to happen, then learn how to use spells properly!";
+				mes "¡Si no quieres que eso suceda, aprende a usar los hechizos correctamente!";
 				next;
 				mes "[Raulel]";
-				mes "You may live life crippled if you get obsessed with the love of Greater Magic. ~haha";
+				mes "Puedes vivir la vida lisiada si te obsesionas con el amor de la Gran Magia. ~ha";
 			}
 			else {
-				mes "So learn how to use magic properly, or you would just be better off giving up on using magic.";
+				mes "Así que aprende a usar la magia correctamente, o simplemente sería mejor renunciar a usar la magia.";
 				next;
 				mes "[Raulel]";
-				mes "If you don't want that, go hit on a guy or something! ~Hahahaha";
-				mes "If you don't pay attention to yourself, you'll be engulfed by magic one day...";
+				mes "¡Si no quieres eso, ve con un tipo o algo así! ~Hahahaha";
+				mes "Si no prestas atención a ti mismo, serás envuelto por magia un día...";
 			}
 			close;
 		}
 		else if (BaseJob == Job_Priest) {
 			mes "[Raulel]";
-			mes "Go away, one who works for the Church!";
-			mes "Magic repels Holy power, jeez...your messing up my aura.";
+			mes "¡Vete, trabajador de la Iglesia!";
+			mes "La magia repele el poder sagrado, uf... me estás arruinando el aura.";
 			next;
 			mes "[Raulel]";
-			mes "And plus, *cough* *cough* my health isn't all that good right now either...";
-			mes "Don't come any closer, just leave!";
+			mes "Y además, *tos* *tos* mi salud tampoco es tan buena ahora mismo...";
+			mes "¡No te acerques más, solo vete!";
 			close;
 		}
 		else if (BaseClass == Job_Novice) {
 			mes "[Raulel]";
-			mes "Why did a little one like you come here?!";
-			mes "Get lost! ~Hahahahaha";
+			mes "¿Por qué un pequeño como tú vino aquí?";
+			mes "¡Piérdase! ~Jajajajaja";
 			close2;
 			warp "geffen",120,110;
 			end;
 		}
 		mes "[Raulel]";
-		mes "*sneeze* *cough* Oooowww...my entire body is in pain. I feel like I'm trapped in a tub of ice water!";
+		mes "*estornuda* *tos* Oooowww... me duele todo el cuerpo. ¡Me siento como si estuviera atrapado en una tina de agua helada!";
 		next;
 		mes "[Raulel]";
-		mes "What do you want? Jeez...just get lost, won't you?";
+		mes "¿Qué quieres? Jesús... sólo te pierdas, ¿no?";
 		close;
 	}
 	if (WIZ_Q == 0) {
 		mes "[Raulel]";
-		mes "*cough* *cough* *sneeze* I don't know who you are and what you do, but I don't have any business with you.";
+		mes "*tos* *tos* *estornudo* No sé quién eres ni qué haces, pero no tengo ningún negocio contigo.";
 		next;
 		mes "[Raulel]";
-		mes "Go away! Get lost!";
+		mes "¡Irse! ¡Piérdase!";
 		close;
 	}
 	else if (WIZ_Q == 1 || WIZ_Q  == 2) {
 		mes "[Raulel]";
-		mes "Hahahaha~ You're the one that wants to become a Wizard?!";
+		mes "Jajajaja~ ¡¿Tú eres el que quiere convertirse en mago?!";
 		next;
 		mes "[Raulel]";
-		mes "*sneeze* If you just lived as you were, all you'd have to do was hunt a little and live the easy life...";
+		mes "*estornuda* Si vivieras como eras, todo lo que tendrías que hacer sería cazar un poco y vivir una vida fácil...";
 		next;
 		mes "[Raulel]";
-		mes "*Cough* *cough* Let's see how well you live as a Wizard. ~Hahahahhaha";
+		mes "*Tos* *tos* Veamos qué tan bien vives como mago. ~Jajajajajaja";
 		close;
 	}
 	else if ((WIZ_Q == 3) || (WIZ_Q == 4)) {
 		if (WIZ_Q == 3) {
 			mes "[Raulel]";
-			mes "*Cough* *cough*...You must've passed the first test.";
-			mes "Ok, I'm the Wizard in charge of your testing from now on. My name is 'Raulel Asparagus'.";
+			mes "*Tos* *tos*...Debes haber pasado la primera prueba.";
+			mes "Ok, soy el Wizard responsable de tus pruebas de ahora en adelante. Mi nombre es 'Raulel Asparagus'.";
 			next;
 			mes "[Raulel]";
-			mes "*sneeze* It's not too late yet, wouldn't you rather just go back to town and enjoy the peaceful life?";
+			mes "*estornuda* Aún no es demasiado tarde, ¿no preferirías simplemente volver a la ciudad y disfrutar de la vida tranquila?";
 			next;
 			mes "[Raulel]";
-			mes "Hahahaha~ You don't know how dangerous it is...to deal with Greater Magic.";
+			mes "Jajajaja~ No sabes lo peligroso que es... lidiar con Magia Mayor.";
 			next;
-			if (select("I want to live as a normal Mage.:I would like to continue with the tests.") == 1) {
+			if (select("Quiero vivir como un Mage normal.:Me gustaría continuar con las pruebas.") == 1) {
 				mes "[Raulel]";
-				mes "Hahaha~ *sneeze* Good choice...*cough* *cough*~";
-				mes "Best not to even dream about life as a Wizard. Graa...Greaa...*sneeze* Greater Magic wasn't meant for humans to use!";
+				mes "Jajaja~ *estornudo* Buena elección...*tos* *tos*~";
+				mes "Lo mejor es ni siquiera soñar con la vida como mago. Graa...Greaa...*estornudo* ¡La Magia Mayor no estaba destinada a ser utilizada por humanos!";
 				next;
 				mes "[Raulel]";
-				mes "Leave the top of this tower quietly and don't ever look back.";
-				mes "Just live peacefully with the powers that you have right now.";
+				mes "Deja la parte superior de esta torre en silencio y nunca mires atrás.";
+				mes "Vive tranquilamente con los poderes que tienes ahora mismo.";
 				close;
 			}
 			mes "[Raulel]";
-			mes "*sneeze* Hahahaha~ Now there's a foolish one here!";
-			mes "Well then, let's see how good you are. *cough* I want to see this with my own two eyes!";
+			mes "*estornudo* Jajajaja~ ¡Ahora hay un tonto aquí!";
+			mes "Bueno, veamos lo bueno que eres. ¡Quiero ver esto con mis propios ojos!";
 			next;
 			mes "[Raulel]";
-			mes "*sneeze* Then let's begin the test!";
-			mes "If you don't answer them all correctly, you fail. Hahahahahahahahaha~";
+			mes "*estornudo* ¡Entonces comencemos la prueba!";
+			mes "Si no les respondes bien, fallas. Hahahahahahahahahaja~";
 			next;
 			mes "[Raulel]";
-			mes "I'll give you 10 questions so give me the right answers.";
-			mes "If you get something wrong, I won't tell you what it is!";
+			mes "Te daré 10 preguntas así que dame las respuestas correctas.";
+			mes "Si te equivocas, no te diré lo que es.";
 			if(checkquest(9016) == -1) {
 				changequest 9015,9016;
 			}
 			next;
 			mes "[Raulel]";
-			mes "*Cough* *cough* Then here go the questions!";
+			mes "*Tos* *tos* ¡Entonces aquí van las preguntas!";
 		}
 		else if (WIZ_Q == 4) {
 			mes "[Raulel]";
-			mes "Hahahaha~ Are you that desperate? *sneeze* What a pain in the arse...";
+			mes "Jajajaja ~ ¿Estás tan desesperado? *estornudo* Que dolor en el trasero...";
 			next;
 			mes "[Raulel]";
-			mes "Since you don't want to settle for a stable and peaceful life, I'll give you another chance...";
+			mes "Ya que no quieres conformarte con una vida estable y pacífica, te daré otra oportunidad...";
 			next;
 			mes "[Raulel]";
-			mes "If you miss one single question, then just give up. You wouldn't have any talent in being a Wizard! ~Hahahahaha";
+			mes "Si te pierdes una sola pregunta, entonces sólo renuncia. ¡No tendrías ningún talento en ser un Brujo! ~Hahahahaha";
 			next;
-			if (select("Because of you, I want to live as a normal Mage now.:I would like to continue with the tests.") == 1) {
+			if (select("Por tu culpa, quiero vivir como un Mage normal ahora.:Me gustaría continuar con las pruebas.") == 1) {
 				mes "[Raulel]";
-				mes "Hahahaha~ Surprising, comming from you, that's a very wise choice...*cough* *cough*";
-				mes "If i were you, i would never, ever dream of becoming a Wizard again. Gre...Greaa...*sneeze* Greater Magic wasn't meant for humans to use.";
+				mes "Jajajaja~ Sorprendente, viniendo de ti, es una elección muy sabia...*tos* *tos*";
+				mes "Si fuera tú, nunca volvería a soñar con volver a ser Brujo. Gre...Greaa...*Sneeze* Mayor magia no estaba destinada a que los humanos usaran.";
 				next;
 				mes "[Raulel]";
-				mes "Just leave the top of this tower quietly and never look back.";
-				mes "Live peacefully with the powers that you have right now.";
+				mes "Deja la parte superior de esta torre tranquilamente y nunca mira hacia atrás.";
+				mes "Vivir en paz con los poderes que tienes ahora mismo.";
 				close;
 			}
 			mes "[Raulel]";
-			mes "Hahahahahahaha~ Now there's a foolish one right here!";
-			mes "Well then, let's see just how good you can be! *sneeze* I want to see this with my own two eyes.";
+			mes "Jajajajajajaja~ ¡Ahora hay uno tonto aquí mismo!";
+			mes "Bueno, vamos a ver lo bueno que puedes ser! Quiero ver esto con mis propios ojos.";
 			next;
 			mes "[Raulel]";
-			mes "Then let's begin the test!";
+			mes "¡Entonces empecemos la prueba!";
 		}
 		next;
 		switch(rand(1,3)) {
 		case 1:
 			mes "[Raulel]";
-			mes "1. Which of the following is not necessary to learn Fire Wall?";
+			mes "1. ¿Cuál de los siguientes no es necesario para aprender Fire Wall?";
 			next;
-			if (select("Fire Bolt Lv 4:Fire Ball Lv 5:Sight Lv 1:Napalm Beat Lv 4") == 4)
+			if (select("Fire Bolt Lv 4:Fire Ball Lv 5:Peso Lv 1:Napalm Beat Lv 4") == 4)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "2. Regaurdless of it's previous attribute, What does the monster's attribute change to when you cast Frost Diver on it?";
+			mes "2. Independientemente de su atributo anterior, ¿a qué cambia el atributo del monstruo cuando le lanzas Frost Diver?";
 			next;
-			if (select("Water:Earth:Fire:Wind") == 1)
+			if (select("Agua:Tierra:Fuego:Viento") == 1)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "3. When you completely master Napalm Beat, what is the ratio of the increased MATK using that spell?";
+			mes "3. Cuando dominas completamente Napalm Beat, ¿cuál es la proporción del aumento de MATK usando ese hechizo?";
 			next;
-			if (select("1.6 times:1.7 times:2 times:20 times") == 2)
+			if (select("1.6 veces:1.7 veces:2 veces:20 veces") == 2)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "4. What item do you need when casting Stone Curse?";
+			mes "4. ¿Qué objeto necesitas para lanzar Stone Curse?";
 			next;
-			if (select("Red Blood:Blue Gemstone:Yellow Gemstone:Red Gemstone") == 4)
+			if (select("Sangre Roja:Blue Gemstone:Piedra Amarilla:Piedra roja") == 4)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "5. Which of the following is not required to master Safety Wall?";
+			mes "5. ¿Cuál de los siguientes no es necesario para dominar Safety Wall?";
 			next;
-			if (select("Napalm Beat Lv 4:Soul Strike Lv 5:Increase SP Recovery Lv 6:Safety Wall Lv 7") == 3)
+			if (select("Napalm Beat Lv 4:Soul Strike Lv 5:Aumentar la recuperación del SP Lv 6:Muro de Seguridad Lv 7") == 3)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "6. Without the INT bonus, what amount of SP is recovered every 10 seconds when you have learned Increase SP Recovery Lv 7?";
+			mes "6. Sin el bono de INT, ¿qué cantidad de SP se recupera cada 10 segundos cuando has aprendido Incrementar la recuperación de SP Lv 7?";
 			next;
 			if (select("14:21:28:35") == 2)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "7. Using Energy Coat, when you have 50% of your SP remaining, how much SP is used when hit, and what percentage is damage reduced by?";
+			mes "7. Usando Energy Coat, cuando te queda el 50% de tu SP, ¿cuánto SP se usa cuando te golpean y en qué porcentaje se reduce el daño?";
 			next;
-			if (select("Damage 18% SP1.5%:Damage 18% SP2%:Damage 24% SP1.5%:Damage 24% SP2%") == 2)
+			if (select("Daño 18% SP1.5%:Daño 18% SP2%:Daño 24% SP1.5%:Daño 24% SP2%") == 2)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "8. How much SP is consumed and how many times can you avoid attacks when using Safety Wall Lv 6?";
+			mes "8. ¿Cuánto SP se consume y cuántas veces puedes evitar ataques cuando usas Safety Wall Lv 6?";
 			next;
-			if (select("SP 40, 6 times:SP 35, 6 times:SP 40, 7 times:SP 35, 7 times") == 3)
+			if (select("SP 40, 6 veces:SP 35, 6 veces:SP 40, 7 veces:SP 35, 7 veces") == 3)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "9. How much SP is needed when using Lv 10 Thunderstorm?";
+			mes "9. ¿Cuánto SP se necesita cuando se usa Lv 10 Thunderstorm?";
 			next;
 			if (select("84:74:64:54") == 2)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "10. Which skill is most useful training in the Byalan Dungeon?";
+			mes "10. ¿Qué habilidad es más útil para entrenar en Byalan Dungeon?";
 			next;
-			if (select("Lightning Bolt:Fire Bolt:Cold Bolt:Sight") == 1)
+			if (select("Bolt relámpago:Fuego Bolt:Cold Bolt:Vista") == 1)
 				set .@wizard_t,.@wizard_t+10;
 			break;
 		case 2:
 			mes "[Raulel]";
-			mes "1. Which monster can you obtain a slotted Guard from?";
+			mes "1. ¿De qué monstruo puedes obtener un Guardia ranurado?";
 			next;
-			if (select("Thief Bug:PecoPeco:Pupa:Kobold (Hammer)") == 3)
+			if (select("Ladrón Bug:PecoPeco:Crisálida:Kobold (Hammer)") == 3)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "2. Which of the following is the easiest monster for a low level Mage to hunt?";
+			mes "2. ¿Cuál de los siguientes es el monstruo más fácil de cazar para un mago de bajo nivel?";
 			next;
-			if (select("Flora:Giearth:Golem:Myst") == 1)
+			if (select("Flora:Giearth:gólem:misterio") == 1)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "3. Which monster will not be affected by Stone Curse?";
+			mes "3. ¿Qué monstruo no se verá afectado por Stone Curse?";
 			next;
-			if (select("Elder Willow:Evil Druid:Magnolia:Marc") == 2)
+			if (select("Elder Willow:Malvada Druid:Magnolia:Bagazo") == 2)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "4. When attacking a Lv 3 water attribute monster with a wind attribute weapon, what is the damage percentage?";
+			mes "4. Al atacar a un monstruo con atributo de agua Lv 3 con un arma con atributo de viento, ¿cuál es el porcentaje de daño?";
 			next;
 			if (select("125%:150%:175%:200%") == 4)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "5. If a Baby Desert Wolf and a Familiar fought, which one would win?";
+			mes "5. Si un bebé lobo del desierto y un familiar pelearan, ¿cuál ganaría?";
 			next;
-			if (select("Baby Desert Wolf:Familiar:Neither:I don't know") == 1)
+			if (select("Baby Desert Wolf:Familiar:Ni tampoco:No sé") == 1)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "6. Which of the following cannot be a Cute Pet?";
+			mes "6. ¿Cuál de las siguientes no puede ser una linda mascota?";
 			next;
-			if (select("Poporing:Roda Frog:Smokie:Poison Spore") == 2)
+			if (select("Poporación:Roda Frog:ahumado:Esponja de veneno") == 2)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "7. Choose the monster that is weak against a fire attribute attack.";
+			mes "7. Elige el monstruo que sea débil contra un ataque de atributo de fuego.";
 			next;
 			if (select("Dagger Goblin:Mace Goblin:Morningstar Goblin:Hammer Goblin") == 4)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "8. Which of the following has the highest defense?";
+			mes "8. ¿Cuál de los siguientes tiene la mayor defensa?";
 			next;
-			if (select("Horn:Chonchon:Andre:Caramel") == 4)
+			if (select("Bocina:Chonchon:andré:Caramel") == 4)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "9. Choose the monster that's of a different species.";
+			mes "9. Elige el monstruo que sea de una especie diferente.";
 			next;
-			if (select("Poring:Mastering:Ghostring:Spore") == 3)
+			if (select("estudiando minuciosamente:Mastering:Fantasma:Espora") == 3)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "10. Which of the following is not an Undead monster?";
+			mes "10. ¿Cuál de los siguientes no es un monstruo no muerto?";
 			next;
-			if (select("Drake:Megalodon:Deviace:Khalitzburg") == 3)
+			if (select("Pato:Megalodon:Deviace:Khalitzburg") == 3)
 				set .@wizard_t,.@wizard_t+10;
 			break;
 		case 3:
 			mes "[Raulel]";
-			mes "1. Which stat is the most important for a Mage?";
+			mes "1. ¿Qué estadística es la más importante para un mago?";
 			next;
-			if (select("INT:AGI:DEX:VIT") == 1)
+			if (select("ENT:AGI:DEX:VIT") == 1)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "2. Which attribute does not have a 'Bolt' type attack?";
+			mes "2. ¿Qué atributo no tiene un ataque tipo 'Bolt'?";
 			next;
-			if (select("Water:Earth:Fire:Wind") == 2)
+			if (select("Agua:Tierra:Fuego:Viento") == 2)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "3. Choose the one that does not relate to a Mage.";
+			mes "3. Elige el que no se relacione con un Mago.";
 			next;
-			if (select("Weak physical strength.:Attacks at a distance.:Good at selling stuff.:Magic Defense is high.") == 3)
+			if (select("La fuerza física débil.:Ataques a distancia.:Es bueno vender cosas.:La Defensa Mágica es alta.") == 3)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "4. Which town is the home of Mages?";
+			mes "4. ¿Qué ciudad es el hogar de los magos?";
 			next;
 			if (select("Prontera:Morocc:Alberta:Geffen") == 4)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "5. Which of the following cards has nothing to do with INT?";
+			mes "5. ¿Cuál de las siguientes cartas no tiene nada que ver con INT?";
 			next;
-			if (select("Andre Egg Card:Soldier Andre Card:Baby Desert Wolf Card:Elder Willow Card") == 2)
+			if (select("Andre Egg Card::Baby Desert Wolf Card:Elder Willow Card") == 2)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "6. What is the Mage good at compared to other job classes?";
+			mes "6. ¿En qué es bueno el mago en comparación con otras clases de trabajo?";
 			next;
-			if (select("Exceptional Vocal Ability:Exceptional Acting Ability:Exceptional Dance Skills:Exceptional Magic Skills") == 4)
+			if (select("Habilidad Vocal Excepcional:Habilidad Actuante Excepcional:Excepcional Dance Skills:Habilidades mágicas excepcionales") == 4)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "7. What is the INT bonus at Job Lv 40 for a Mage?";
+			mes "7. ¿Cuál es la bonificación de INT en el trabajo Lv 40 para un mago?";
 			next;
 			if (select("8:7:6:5") == 4)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "8. Which item can a Mage not equip?";
+			mes "8. ¿Qué objeto no puede equipar un mago?";
 			next;
-			if (select("Knife:Boys Cap:Sandle:Eye of Dullahan") == 2)
+			if (select("Cuchillo:Cap:sandalia:Ojo de Dullahan") == 2)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "9. Which of the following is the catalyst when making the Mage test solution 3?";
+			mes "9. ¿Cuál de los siguientes es el catalizador al preparar la solución de prueba 3 de Mago?";
 			next;
-			if (select("Blue Gemstone:Red Gemstone:Yellow Gemstone:Red Blood") == 1)
+			if (select("Blue Gemstone:Piedra roja:Piedra Amarilla:Sangre Roja") == 1)
 				set .@wizard_t,.@wizard_t+10;
 			mes "[Raulel]";
-			mes "10. Which card is irrelevant to magic?";
+			mes "10. ¿Qué carta es irrelevante para la magia?";
 			next;
-			if (select("Marduk Card:Magnolia Card:Willow Card:Maya Card") == 2)
+			if (select("Tarjeta Marduk:Tarjeta Magnolia:¿Carta?:Tarjeta maya") == 2)
 				set .@wizard_t,.@wizard_t+10;
 		}
 		mes "[Raulel]";
 		if (WIZ_Q == 4) {
-			mes "Good job, you finished answered all the questions... Go buy yourself some potions or something if you have the Zeny. Haha...";
+			mes "Buen trabajo, terminaste de responder todas las preguntas... Ve a comprarte algunas pociones o algo si tienes el Zeny. Ja ja...";
 			next;
 			mes "[Raulel]";
-			mes "Your score is... " + .@wizard_t + "points.....";
+			mes "Tu puntuación es..." + .@wizard_t + "puntos....";
 			if (.@wizard_t == 100) {
 				set WIZ_Q,5;
 				changequest 9016,9017;
-				mes "Hahahahahahah~ Well done, you passed the second test.";
-				mes "It wasn't done in one try like mine was, but I'll let you slide...";
+				mes "Jajajajajajaja~ Bien hecho, pasaste la segunda prueba.";
+				mes "No se hizo en un intento como el mío, pero te dejaré deslizar...";
 				next;
 				mes "[Raulel]";
-				mes "*sneeze* Don't relax just yet, there's still the matter of the third and final test.";
-				mes "I advise you to rest a bit while the final test is prepared. Your gonna need it. Hahahahaha~";
+				mes "*estornudo* No te relajes todavía, aún queda el asunto de la tercera y última prueba.";
+				mes "Le aconsejo que descanse un poco mientras se prepara la prueba final. Lo necesitarás. Hahahahaha~";
 				close;
 			}
 			else if (.@wizard_t == 90) {
 				set WIZ_Q,5;
 				changequest 9016,9017;
-				mes "Hahaha~ Since you only missed one problem, you passed the second test.";
-				mes "It wasn't done in one try like mine was, but I'll let you slide...";
+				mes "Jajaja ~ Como solo te perdiste un problema, pasaste la segunda prueba.";
+				mes "No se hizo en un intento como el mío, pero te dejaré deslizar...";
 				next;
 				mes "[Raulel]";
-				mes "*sneeze* Don't relax just yet, there's still the matter of the third and final test.";
-				mes "I advise you to rest a bit while the final test is prepared. Your gonna need it. Hahahahaha~";
+				mes "*estornudo* No te relajes todavía, aún queda el asunto de la tercera y última prueba.";
+				mes "Le aconsejo que descanse un poco mientras se prepara la prueba final. Lo necesitarás. Hahahahaha~";
 				close;
 			}
 			else if (.@wizard_t == 80) {
 				set WIZ_Q,5;
 				changequest 9016,9017;
-				mes "Sheez... You didn't do very well, but you passed the second test.";
-				mes "It wasn't done in one try like mine was, but I'll let you slide...";
+				mes "Sheez... No hiciste muy bien, pero pasaste la segunda prueba.";
+				mes "No se hizo en un intento como el mío, pero te dejaré deslizar...";
 				next;
 				mes "[Raulel]";
-				mes "*sneeze* Don't relax just yet, there's still the matter of the third and final test.";
-				mes "I advise you to rest a bit while the final test is prepared. Your gonna need it. Hahahahaha~";
+				mes "*estornudo* No te relajes todavía, aún queda el asunto de la tercera y última prueba.";
+				mes "Le aconsejo que descanse un poco mientras se prepara la prueba final. Lo necesitarás. Hahahahaha~";
 				close;
 			}
 			else {
-				mes "You failed. Go study some more!";
+				mes "Has fallado. ¡Ve a estudiar más!";
 				next;
 				mes "[Raulel]";
-				mes "*cough* *cough* Did you really think you could become a Wizard with such a mediocre level like yours?";
-				mes "Get lost! If you were a Wizard right now, the monsters that I fight, would eat you up in no time!";
+				mes "*tos* *tos* ¿De verdad pensaste que podrías convertirte en un mago con un nivel tan mediocre como el tuyo?";
+				mes "¡Piérdase! ¡Si fueras un mago en este momento, los monstruos con los que lucho te devorarían en poco tiempo!";
 				close;
 			}
 		}
-		mes "Hmmm...Good job, you finished answering all the questions, go buy yourself some potions or something, thats IF you have the Zeny. Hahahahahahahah~";
+		mes "Hmmm... Buen trabajo, acabaste de responder a todas las preguntas, ve a comprarte algunas pociones o algo así, es que si tienes el Zeny. Hahahahahahahahah~";
 		next;
 		mes "[Raulel]";
-		mes "Your score is... " + .@wizard_t + " points!";
+		mes "Tu puntuación es..." + .@wizard_t + "¡agujas!";
 		if (.@wizard_t == 100) {
 			set WIZ_Q,5;
 			changequest 9016,9017;
-			mes "*cough* *Cough* Well done, you passed the second test.";
+			mes "*tos* *tos* Bien hecho, pasaste la segunda prueba.";
 			next;
 			mes "[Raulel]";
-			mes "Hahahaha~ Don't relax just yet, there's still the third test.";
-			mes "*sneeze* I advise you to rest a bit while the final test is prepared...Hahahahah~";
+			mes "Jajajaja~ No te relajes todavía, aún queda la tercera prueba.";
+			mes "*estornuda* Te aconsejo que descanses un poco mientras se prepara la prueba final...Jajajajaja~";
 			close;
 		}
 		else if (.@wizard_t == 90) {
 			set WIZ_Q,5;
 			changequest 9016,9017;
-			mes "Hahahaha~ I'll let you slide by since you only missed one problem. You passed the second test.";
+			mes "Jajajaja ~ Te dejaré pasar ya que solo te perdiste un problema. Pasaste la segunda prueba.";
 			next;
 			mes "[Raulel]";
-			mes "Hahahaha~ Don't relax just yet, there's still the third test.";
-			mes "*sneeze* I advise you to rest a bit while the final test is prepared...Hahahahah~";
+			mes "Jajajaja~ No te relajes todavía, aún queda la tercera prueba.";
+			mes "*estornuda* Te aconsejo que descanses un poco mientras se prepara la prueba final...Jajajajaja~";
 			close;
 		}
 		else {
 			set WIZ_Q,4;
-			mes "You failed. I will let you come back again...after you've learned more relating to the type of questions I've asked you.";
+			mes "Fallaste. Te dejaré volver...después de haber aprendido más sobre el tipo de preguntas que te he hecho.";
 			next;
 			mes "[Raulel]";
-			mes "Tisk...not enough, not enough! Did you really think you could become a Wizard with the little bit of knowledge you have?";
-			mes "Get lost! If you were a Wizard right now, the monsters I deal with would eat you up in no time!";
+			mes "Tisk...no lo suficiente, no lo suficiente! ¿Realmente pensaste que podías convertirte en un Wizard con el poco de conocimiento que tienes?";
+			mes "¡Piérdase! ¡Si fueras un mago ahora mismo, los monstruos con los que trato te devorarían en poco tiempo!";
 			close;
 		}
 	}
 	else if (WIZ_Q == 5) {
 		mes "[Raulel]";
-		mes "Ok, hope you got plenty of rest. Hahahahahah~";
-		mes "Then let's begin the last test.";
+		mes "Espero que tengas mucho descanso. Hahahahahahah~";
+		mes "Entonces comencemos la última prueba.";
 		next;
 		mes "[Raulel]";
-		mes "Should I explain a little about this final test? It is difficult, I will not hide that from you...";
+		mes "¿Debo explicar un poco sobre esta prueba final? Es difícil, no oculto eso de ti...";
 		next;
-		if (select("No, it's ok, I'm ready.:I would like to listen.") == 1) {
+		if (select("No, está bien, estoy listo.:Me gustaría escuchar.") == 1) {
 			mes "[Raulel]";
-			mes "What a rash person. Your the type that rushes into battle without thinking, what in the world are you doing here instead of with the Prontera Chivalry? Heck, go for it! *cough* Not my fault if you end up dying.";
-			mes "Just consider yourself a glass cannon...because the monsters are going to break you into pieces. Hahahahahahahahaha~";
+			mes "Qué mala persona. Tu tipo que se precipita en la batalla sin pensar, ¿qué estás haciendo aquí en lugar de con la caballería Prontera? ¡Heck, ve por ello! ? tos ? No es mi culpa si terminas muriendo.";
+			mes "Considerate un cañón de vidrio... porque los monstruos te van a romper en pedazos. Hahahahahahahahaha~";
 			next;
 			set WIZ_Q,6;
 			savepoint "geffen",120,107,1,1;
 			mes "[Raulel]";
-			mes "Then, as you wish. I'll send you there right now.";
-			mes "Oh, if you see a white light at the end of a tunnel, that means your pathetic cause you failed! Hahahahahah~";
+			mes "Entonces, como quieras. Te enviaré allí ahora mismo.";
+			mes "¡Oh, si ves una luz blanca al final de un túnel, eso significa tu patética causa que fallaste! Hahahahahahah";
 			close2;
 			warp "job_wiz",57,154;
 			end;
 		}
 		mes "[Raulel]";
-		mes "What a devoted person. Very well, I'll explain.";
-		mes "No matter how hard this last test may seem, if you do as I say, you can finish it quickly and easily.";
+		mes "Qué persona devota. Muy bien, te lo explicaré.";
+		mes "No importa lo duro que pueda parecer este último examen, si haces lo que digo, puedes terminarlo rápido y fácilmente.";
 		next;
 		mes "[Raulel]";
-		mes "The final test has a total of 3 parts.";
-		mes "The order is Water Room, Earth Room, Fire Room. In each room, there are monsters of that particular attribute.";
+		mes "La prueba final tiene un total de 3 partes.";
+		mes "El orden es Water Room, Earth Room, Fire Room. En cada habitación hay monstruos de ese atributo particular.";
 		next;
 		mes "[Raulel]";
-		mes "You'll find out what monsters will be there once you go in. If you use attacks with the *sneeze*";
-		mes "right attribute, it shouldn't be too hard. Hahaha~";
+		mes "Tú sabrá qué monstruos estarán allí una vez que entre. Si usa ataques con el *sneeze*";
+		mes "atributo derecho, no debe ser demasiado difícil. Hahaha~";
 		next;
 		mes "[Raulel]";
-		mes "Once you defeat all the monsters within the given time in any one room...";
-		mes "you'll be moved to the next room.";
+		mes "Una vez que derrotas a todos los monstruos dentro del tiempo dado en cualquier habitación...";
+		mes "Te trasladarán a la siguiente habitación.";
 		next;
 		mes "[Raulel]";
-		mes "After these three rooms are clear, the testing is over.";
-		mes "You will become a Wizard which is controlled by Greater Magic Powers! Know this...There is no returning to an easy life.";
+		mes "Una vez que estas tres salas estén despejadas, la prueba terminará.";
+		mes "¡Te convertirás en un Wizard que es controlado por Poderes Mágicos Mayores! Conozca esto... No hay vuelta a una vida fácil.";
 		next;
 		mes "[Raulel]";
-		mes "Hahaha~ You look frightened. You know, it's not too late to turn back and live an easy life.";
-		mes "If you want, I can send you back to town right now... What do you want to do?";
+		mes "Jajaja ~ Pareces asustado. Ya sabes, no es demasiado tarde para dar marcha atrás y vivir una vida fácil.";
+		mes "Si quieres, puedo enviarte de vuelta a la ciudad ahora mismo... ¿Qué quieres hacer?";
 		next;
-		if (select("Continue testing.:I want to go back because I have butterflies in my stomach.") == 1) {
+		if (select("Continuar las pruebas.:Quiero regresar porque tengo mariposas en mi estómago.") == 1) {
 			set WIZ_Q,6;
 			savepoint "geffen",120,107,1,1;
 			mes "[Raulel]";
-			mes "You are indeed, very determined. Ok! Hahahahahaha~";
-			mes "*Cough* *cough* As you wish, we shall begin the final test!";
+			mes "De hecho, estás muy decidida. ¡Está bien! Hahahahahahahaha";
+			mes "*Tos* *tos* ¡Como desees, comenzaremos la prueba final!";
 			close2;
 			warp "job_wiz",57,154;
 			end;
 		}
 		set WIZ_Q,6;
 		mes "[Raulel]";
-		mes "Good thinking. This is a better choice for you. Hahahahah~";
-		mes "Go back and live a easy life, Greater Magic is a force that should not be wield by types like yourself.";
+		mes "Buen pensamiento. Esta es una mejor opción para ti. Jajajajaja~";
+		mes "Vuelve y vive una vida fácil, la Magia Mayor es una fuerza que no debe ser ejercida por tipos como tú.";
 		close2;
 		warp "geffen",120,110;
 		end;
@@ -890,31 +891,31 @@ gef_tower,102,24,2	script	Gloomy Wizard	735,{
 	else if (WIZ_Q == 6) {
 		if (WIZ_Q2 == 6) {
 			mes "[Raulel]";
-			mes "Hahahahahaha~ I've never seen anyone so...sooo...*sneeze* tenacious as you.";
-			mes "So you want to try again eh? Even though I've ridiculed you for your failures before??";
+			mes "Jajajajajaja~ Nunca había visto a nadie tan...tan...*estornudo* tenaz como tú.";
+			mes "¿Quieres intentarlo de nuevo? ¿Aunque te he ridiculizado por tus fracasos antes?";
 			next;
 			mes "[Raulel]";
-			mes "Ok then, here's a proposition. Since you're probably worn out as it is, and I can clearly see the lust for Greater Magic burning in your eyes...";
-			mes "Hahahahaha~ yeah! Go bring me a ^3355FFWorn Out Scroll^000000.";
+			mes "Bien, aquí hay una propuesta. Ya que probablemente estás gastado como está, y puedo ver claramente la lujuria por la Gran Magia quemando en tus ojos...";
+			mes "Jajajajaja~ ¡sí! Ve a traerme un ^3355FFWorn Out Scroll^000000.";
 			next;
 			set WIZ_Q2,WIZ_Q2+1;
 			mes "[Raulel]";
-			mes "If not, you can take the test again...";
-			mes "Well, I'll send you to take the test for now. Hahahaha~";
+			mes "Si no, puede volver a tomar la prueba...";
+			mes "Bueno, te enviaré a hacer la prueba por ahora. Hahahaha~";
 			close2;
 			warp "job_wiz",57,154;
 			end;
 		}
 		else if (WIZ_Q2 > 6) {
 			mes "[Raulel]";
-			mes "Oh! So you're back? Hahahahaha~";
-			mes "*Cough* Cough* Do you want to take the test again? Or did you bring the ^3355FFWorn Out Scroll^000000?";
+			mes "Oh! ¿Has vuelto? Hahahahaha~";
+			mes "*Tos* Tos* ¿Quieres volver a realizar la prueba? ¿O trajiste el ^3355FFWorn Out Scroll^000000?";
 			next;
-			if (select("Continue the test.:Worn Out Scroll...") == 1) {
+			if (select("Continuar la prueba.:Worn Out Scroll...") == 1) {
 				savepoint "geffen",120,107,1,1;
 				mes "[Raulel]";
-				mes "Hahaha~ Ok, at least you have some spirit.";
-				mes "I'll send you in again, try dying once more will yah? Hahahahahahahahaha~";
+				mes "Jajaja~ Ok, al menos tienes algo de espíritu.";
+				mes "Te enviaré otra vez, intenta morir una vez más. Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahaha";
 				close2;
 				warp "job_wiz",57,154;
 				end;
@@ -922,155 +923,155 @@ gef_tower,102,24,2	script	Gloomy Wizard	735,{
 			if (countitem(618) > 0) {
 				delitem 618,1; //Worn_Out_Scroll
 				mes "[Raulel]";
-				mes "Hahahahahahahaha~ *Cough* *cough* So you ended up bringing one of these eh? Good job...";
-				mes "I think I can continue my research with this...";
+				mes "Jajajajajajajaja~ *Tos* *tos* Así que terminaste trayendo uno de estos, ¿eh? Buen trabajo...";
+				mes "Creo que puedo continuar mi investigación con esta...";
 				next;
 				set WIZ_Q2,0;
 				set WIZ_Q,7;
 				mes "[Raulel]";
-				mes "Even though your not Grade A Wizard material, I can tell your serious about wanting the Greater Magic. I'll tell Catherine that you passed. Hahahahahahahahah~";
-				mes "You went through a lot of trouble here, and that is the true purpose for us selecting Wizards. Only those who will devote themselves to the art will ever become Wizards. Good luck to you. Become much Stronger. Hahahahahaha~";
+				mes "Aunque no eres material de Mago de Grado A, puedo decirte que quieres en serio la Magia Mayor. Le diré a Catherine que pasaste. Jajajajajajajajaja~";
+				mes "Pasaste por muchos problemas aquí, y ese es el verdadero propósito para nosotros seleccionando Wizard s. Sólo aquellos que se dedicarán al arte se convertirán en Wizard s. Buena suerte. Conviértete mucho más fuerte. Hahahahahahahaha";
 				close;
 			}
 		}
 		mes "[Raulel]";
-		mes "*sneeze* What? You want to take the test again?";
-		mes "Geez...you already failed the battle test! Hahahahahahahaha~ So you like magic that much, eh?";
+		mes "*estornuda* ¿Qué? ¿Quieres volver a realizar la prueba?";
+		mes "Dios... ¡ya fallaste la prueba de batalla! Jajajajajajajaja~ Entonces te gusta mucho la magia, ¿eh?";
 		next;
 		mes "[Raulel]";
-		mes "Since your so weak that you can't finish this final test on your own...you need a separate test to help you out.";
-		mes "*Cough* If you can't pass the battle test, then do a good job with this one. Hahahahahahah~";
+		mes "Desde tu tan débil que no puedes terminar esta prueba final por tu cuenta... necesitas una prueba separada para ayudarte.";
+		mes "*Tos* Si no puedes pasar la prueba de batalla, entonces haz un buen trabajo con ésta. Jajajajajajaja~";
 		next;
 		mes "[Raulel]";
-		mes "Well, you better answer these problems if you plan on becoming a Wizard. Hahahahahahaha~";
+		mes "Bueno, mejor responde estos problemas si planeas convertirte en un Brujo. Hahahahahahahahahaja";
 		next;
 		mes "[Raulel]";
-		mes "1. Choose the monster with a different attribute than the others.";
+		mes "1. Elige el monstruo con un atributo diferente a los demás.";
 		next;
 		if (select("Mantis:Cornutus:Giearth:Caramel") == 2)
 			set .@wizard_t,.@wizard_t+20;
 		mes "[Raulel]";
-		mes "2. Choose the monster that is not a looting one.";
+		mes "2. Elige el monstruo que no sea de saqueo.";
 		next;
-		if (select("Yoyo:Magnolia:Metaller:Zerom") == 4)
+		if (select("Yoyó:Magnolia:Metaller:Cero") == 4)
 			set .@wizard_t,.@wizard_t+20;
 		mes "[Raulel]";
-		mes "3. Which of these monsters does not recognize casting?";
+		mes "3. ¿Cuál de estos monstruos no reconoce el lanzamiento?";
 		next;
-		if (select("Marina:Vitata:Scorpion:Giearth") == 1)
+		if (select("Marina:Vitata:Escorpión:Giearth") == 1)
 			set .@wizard_t,.@wizard_t+20;
 		mes "[Raulel]";
-		mes "4. Choose the spell that would be efficient against a Marine Sphere.";
+		mes "4. Elige el hechizo que sería eficaz contra una Esfera Marina.";
 		next;
-		if (select("Cold Bolt:Fire Bolt:Lightning Bolt:Stone Curse") == 3)
+		if (select("Cold Bolt:Fuego Bolt:Bolt relámpago:La maldición de piedra") == 3)
 			set .@wizard_t,.@wizard_t+20;
 		mes "[Raulel]";
-		mes "5. Choose the monster that can move.";
+		mes "5. Elige el monstruo que pueda moverse.";
 		next;
-		if (select("Hydra:Madragora:Greatest General:Frilldora") == 4)
+		if (select("Hidra:Madragora:Mayor General:Frilldora") == 4)
 			set .@wizard_t,.@wizard_t+20;
 		mes "[Raulel]";
-		mes "*pfft* Do it right, so I don't have to ask again.";
+		mes "*pfft* Hazlo bien, así no tendré que volver a preguntar.";
 		next;
 		mes "[Raulel]";
-		mes "You got " + .@wizard_t + " points.";
+		mes "Tienes" + .@wizard_t + "agujas.";
 		if (.@wizard_t == 100) {
-			mes "Hahahahahaha~ *Cough* *cough* If you can answer all these questions correctly, how is it you can't do well in battles??";
+			mes "Jajajajajaja~ *Tos* *tos* Si puedes responder todas estas preguntas correctamente, ¿cómo es que no puedes hacerlo bien en las batallas?";
 			next;
 		}
 		else if (.@wizard_t == 80) {
 			mes "Eh, soso...";
-			mes "I'll let you retake the test.";
+			mes "le permitiré volver a tomar la prueba.";
 			next;
 		}
 		else {
-			mes "You failed! Go study some more!";
+			mes "¡Perdiste! Go study some more!";
 			next;
 			mes "[Raulel]";
-			mes "You lack something...*sneez*...like intelligence. That's why you keep on failing. Hahahahahahahaha~";
+			mes "Te falta algo como inteligencia. Por eso sigues fallando. Hahahahahahahahaja~";
 			close;
 		}
-		if (select("Begin the test please.:Can I get another explanation?") == 1) {
+		if (select("Comenzar la prueba por favor.:¿Puedo recibir otra explicación?") == 1) {
 			mes "[Raulel]";
-			mes "Nobody is going to help you become a Wizard. Hahahahahahahaha~";
-			mes "*Cough* *cough* No point in crying after dying...";
+			mes "Nadie te va a ayudar a convertirte en un Brujo. Hahahahahahahahaha~";
+			mes "*Tos* *tos* No tiene sentido llorar después de morir...";
 			next;
 			percentheal 100,100;
 			mes "[Raulel]";
-			mes "Then, as you wish. I'll send you to fight.";
-			mes "Oh! If you see some tall pearly gates and hear a booming deep voice from behind it, that means that your a failure when it comes to Magic. Hahahahahahahahaha~";
+			mes "de que se trate, Te enviaré a luchar.";
+			mes "¡Oh! Si ves algunas puertas perladas altas y escuchas una voz profunda en auge desde atrás, eso significa que tu fracaso cuando se trata de Magic. Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahaha";
 			close2;
 			warp "job_wiz",57,154;
 			end;
 		}
 		mes "[Raulel]";
-		mes "*Cough* *cough* Then I shall explain.";
-		mes "The test may be hard, but just do as I tell you and it shouldn't be a problem.";
+		mes "*Tos* *tos* Entonces te lo explicaré.";
+		mes "La prueba puede ser difícil, pero haz lo que te digo y no debería ser un problema.";
 		next;
 		mes "[Raulel]";
-		mes "There are 3 parts to this final test.";
-		mes "The order is...*sneez*...the Water Room, Earth Room, and then the Fire Room. Each room has monsters of that attribute in it.";
+		mes "Hay 3 partes en esta prueba final.";
+		mes "La orden es...*sneez*... la Sala de Agua, la Sala de la Tierra, y luego la Sala de Fuego. Cada habitación tiene monstruos de ese atributo en ella.";
 		next;
 		mes "[Raulel]";
-		mes "You'll see what monsters they are when you enter.";
-		mes "If you use the appropriate spells against them, it shouldn't be that difficult. Hahahahahahaha~";
+		mes "Verás qué monstruos son cuando entres.";
+		mes "Si usas los hechizos apropiados contra ellos, no debería ser tan difícil. Hahahahahahaha~";
 		next;
 		mes "[Raulel]";
-		mes "Within the given time, if you defeat all the monsters...";
-		mes "you will be sent to the next room.";
+		mes "Dentro del tiempo dado, si derrotas a todos los monstruos...";
+		mes "será enviado a la siguiente habitación.";
 		next;
 		mes "[Raulel]";
-		mes "After that, the test is over.";
-		mes "You will then become a Wizard controlled by Greater Magic powers! There is no coming back to the easy life you have known thus far.";
+		mes "Después de eso, la prueba termina.";
+		mes "¡Te convertirás en un Wizard controlado por los poderes de la Gran Magia! No hay vuelta a la vida fácil que has conocido hasta ahora.";
 		next;
 		mes "[Raulel]";
-		mes "Hahahahaha~ You look frightened. It's not too late you know.";
-		mes "*Cough* *cough* You can give up and go back to town! Just forget about the Greater Magic and live a normal life. What do yah say?";
+		mes "Jajajajaja ~ Pareces asustado. No es demasiado tarde, ¿sabes?";
+		mes "*Tos* *tos* ¡Puedes rendirte y volver a la ciudad! Simplemente olvídate de la Magia Mayor y vive una vida normal. ¿Qué dices?";
 		next;
-		if (select("Continue with the test.:I'm too scared, I would like to quit.") == 1) {
+		if (select("Continuar con la prueba.:Estoy demasiado asustado, me gustaría dejar.") == 1) {
 			percentheal 100,100;
 			mes "[Raulel]";
-			mes "This time when you die, don't come back crying. Hahahahahahahahah~ *Cough *cough*";
-			mes "As you wish, let's begin the final test!";
+			mes "Esta vez cuando mueras, no vuelvas a llorar. Hahahahahahahahahahah~ * Aunque * tos*";
+			mes "Como desees, ¡comencemos la prueba final!";
 			close2;
 			warp "job_wiz",57,154;
 			end;
 		}
 		mes "[Raulel]";
-		mes "Comming from you, thats some darn good thinking. That's more a fit for you anyways. Hahahahahahahahaha~";
-		mes "Go back and live a quiet and peaceful life!";
+		mes "Viniendo de ti, es una muy buena idea. Eso es más adecuado para ti de todos modos. Jajajajajajajajaja~";
+		mes "¡Vuelve y vive una vida tranquila y pacífica!";
 		close2;
 		warp "geffen",120,110;
 		end;
 	}
 	else if (WIZ_Q == 7) {
 		mes "[Raulel]";
-		mes "You shouldn't have any more business with me as far as I'm concerned.";
-		mes "But, since your so darned persistent, I'll let you take the test again. Hahahahaha~";
+		mes "No deberías tener más negocios conmigo en lo que a mí respecta.";
+		mes "Pero como eres tan persistente, te dejaré hacer la prueba nuevamente. Jajajajaja~";
 		next;
 		mes "[Raulel]";
-		mes "Go! Go and become the Wizard you really want to be.";
-		mes "And be careful! Greater Magic will always be after you...";
+		mes "¡Ir! Ve y conviértete en el mago que realmente quieres ser.";
+		mes "¡Y ten cuidado! La Magia Mayor siempre estará detrás de ti...";
 		close;
 	}
 }
 
-job_wiz,50,165,4	script	Arena Assistant	700,{
-	mes "[Arena Assistant]";
-	mes "Welcome to the Wizard Job Change Arena.";
-	mes "If you would like to take the final test, then please enter the waiting room.";
+job_wiz,50,165,4	script	Asistente arena	700,{
+	mes "[Asistente de la Arena]";
+	mes "Bienvenido a la WizardJob Change Arena.";
+	mes "Si desea tomar la prueba final, por favor entre en la sala de espera.";
 	next;
-	mes "[Arena Assistant]";
-	mes "If someone is already taking the test, please wait.";
-	mes "All testing status will be broadcasted, and will begin as soon as the previous tester has gone through.";
+	mes "[Asistente de la Arena]";
+	mes "Si alguien ya está tomando la prueba, por favor espere.";
+	mes "Todo el estado de las pruebas se transmitirá y comenzará tan pronto como el evaluador anterior haya pasado.";
 	next;
-	mes "[Arena Assistant]";
-	mes "Each person may take approximately 5 to 10 minutes.";
-	mes "If you would like to leave the arena, please log off anytime.";
+	mes "[Asistente de la Arena]";
+	mes "Cada persona puede tardar aproximadamente de 5 a 10 minutos.";
+	mes "Si desea salir de la arena, por favor acceda en cualquier momento.";
 	close;
 
 OnInit:
-	waitingroom "Waiting Room",20,"Arena Assistant::OnStartArena",1;
+	waitingroom "Sala de espera",20,"Asistente de arena::OnStartArena",1;
 	enablewaitingroomevent;
 	end;
 
@@ -1088,7 +1089,7 @@ OnStart:
 
 // Water Room (Test 2 part 1)
 //==========================================================
-job_wiz,1,1,1	script	Room of Water	66,{
+job_wiz,1,1,1	script	Sala del Agua	66,{
 OnInit:
 	disablenpc "Room of Water";
 	end;
@@ -1120,50 +1121,50 @@ OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
 		set WIZ_Q2,WIZ_Q2+1;
-		mapannounce "job_wiz",strcharinfo(0)+" has succeeded in eliminating the monsters.",bc_map;
+		mapannounce "job wiz",strcharinfo(0)+"Ha logrado eliminar a los monstruos.",bc_map;
 		donpcevent "Room of Water#Door::OnEnable";
 		stopnpctimer;
 	}
 	end;
 
 OnTimer1000:
-	mapannounce "job_wiz","Water Room; The job change test will now proceed.",bc_map;
+	mapannounce "job wiz","Sala de Agua; La prueba de cambio de trabajo procederá ahora.",bc_map;
 	end;
 
 OnTimer2000:
-	mapannounce "job_wiz","Time limit is 3 minutes. We will now start the test.",bc_map;
+	mapannounce "job wiz","El plazo es de 3 minutos. Ahora comenzaremos la prueba.",bc_map;
 	end;
 
 OnTimer3000:
-	mapannounce "job_wiz","Please eliminate all monsters within the time limit.",bc_map;
+	mapannounce "job wiz","Por favor, elimine todos los monstruos dentro del límite de tiempo.",bc_map;
 	end;
 
 OnTimer33000:
-	mapannounce "job_wiz","2 minutes and 30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 2 minutos y 30 segundos.",bc_map;
 	end;
 
 OnTimer63000:
-	mapannounce "job_wiz","2 minutes remaining.",bc_map;
+	mapannounce "job wiz","Quedan 2 minutos.",bc_map;
 	end;
 
 OnTimer93000:
-	mapannounce "job_wiz","1 minute and 30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Queda 1 minuto y 30 segundos.",bc_map;
 	end;
 
 OnTimer123000:
-	mapannounce "job_wiz","1 minute remaining.",bc_map;
+	mapannounce "job wiz","Queda 1 minuto.",bc_map;
 	end;
 
 OnTimer153000:
-	mapannounce "job_wiz","30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 30 segundos.",bc_map;
 	end;
 
 OnTimer173000:
-	mapannounce "job_wiz","10 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 10 segundos.",bc_map;
 	end;
 
 OnTimer183000:
-	mapannounce "job_wiz","Time is up.",bc_map;
+	mapannounce "job wiz","El tiempo ha subido.",bc_map;
 	donpcevent "Room of Water::OnDisable";
 	end;
 
@@ -1172,7 +1173,7 @@ OnTimer184000:
 	end;
 
 OnTimer185000:
-	mapannounce "job_wiz","Next candidate, please enter.",bc_map;
+	mapannounce "job wiz","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer186000:
@@ -1182,7 +1183,7 @@ OnTimer186000:
 	end;
 }
 
-job_wiz,1,2,1	script	Room of Water#Door	66,{
+job_wiz,1,2,1	script	Sala del Agua#Door	66,{
 OnInit:
 	disablenpc "Room of Water#Door";
 	end;
@@ -1207,7 +1208,7 @@ OnDisable:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_wiz",strcharinfo(0)+" has succeeded in eliminating the monsters.",bc_map;
+		mapannounce "job wiz",strcharinfo(0)+"Ha logrado eliminar a los monstruos.",bc_map;
 		percentheal 100,100;
 		warp "job_wiz",116,97;
 		donpcevent "Room of Water#Door::OnDisable";
@@ -1217,19 +1218,19 @@ OnMyMobDead:
 	end;
 
 OnTimer1000:
-	mapannounce "job_wiz","The guard monster has appeared. You have 1 minute.",bc_map;
+	mapannounce "job wiz","El monstruo guardia ha aparecido. Tienes 1 minuto.",bc_map;
 	end;
 
 OnTimer30000:
-	mapannounce "job_wiz","30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 30 segundos.",bc_map;
 	end;
 
 OnTimer50000:
-	mapannounce "job_wiz","10 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 10 segundos.",bc_map;
 	end;
 
 OnTimer60000:
-	mapannounce "job_wiz","Time is up.",bc_map;
+	mapannounce "job wiz","El tiempo ha subido.",bc_map;
 	donpcevent "Room of Water#Door::OnDisable";
 	end;
 
@@ -1238,7 +1239,7 @@ OnTimer61000:
 	end;
 
 OnTimer62000:
-	mapannounce "job_wiz","Next candidate, please enter.",bc_map;
+	mapannounce "job wiz","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer63000:
@@ -1248,20 +1249,20 @@ OnTimer63000:
 	end;
 }
 
-job_wiz,114,169,0	script	Room of Water#Failed	-1,16,16,{
+job_wiz,114,169,0	script	Sala del Agua#Failed	-1,16,16,{
 OnInit:
 	disablenpc "Room of Water#Failed";
 	end;
 
 OnTouch_:
-	mapannounce "job_wiz",strcharinfo(0)+" has not succeeded.",bc_map;
+	mapannounce "job wiz",strcharinfo(0)+"no lo ha logrado.",bc_map;
 	warp "geffen",120,110;
 	end;
 }
 
 // Earth Room (Test 2 part 2)
 //==========================================================
-job_wiz,1,3,1	script	Room of Earth	66,{
+job_wiz,1,3,1	script	Sala de la Tierra	66,{
 OnInit:
 	disablenpc "Room of Earth";
 	end;
@@ -1294,50 +1295,50 @@ OnDisable:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_wiz",strcharinfo(0) + " has succeeded in eliminating the monsters.",bc_map;
+		mapannounce "job wiz",strcharinfo(0) + "Ha logrado eliminar a los monstruos.",bc_map;
 		donpcevent "Room of Earth#Door::OnEnable";
 		stopnpctimer;
 	}
 	end;
 
 OnTimer1000:
-	mapannounce "job_wiz","Earth Room; The job change test will now proceed.",bc_map;
+	mapannounce "job wiz","Sala de la Tierra; Ahora procederá la prueba de cambio de trabajo.",bc_map;
 	end;
 
 OnTimer2000:
-	mapannounce "job_wiz","The time limit is 3 minutes.",bc_map;
+	mapannounce "job wiz","El límite de tiempo es de 3 minutos. factor",bc_map;
 	end;
 
 OnTimer3000:
-	mapannounce "job_wiz","Eliminate all monster within the time limit.",bc_map;
+	mapannounce "job wiz","Elimina todos los monstruos dentro del límite de tiempo.",bc_map;
 	end;
 
 OnTimer33000:
-	mapannounce "job_wiz","2 minutes and 30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 2 minutos y 30 segundos.",bc_map;
 	end;
 
 OnTimer63000:
-	mapannounce "job_wiz","2 minutes remaining.",bc_map;
+	mapannounce "job wiz","Quedan 2 minutos.",bc_map;
 	end;
 
 OnTimer93000:
-	mapannounce "job_wiz","1 minute and 30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Queda 1 minuto y 30 segundos.",bc_map;
 	end;
 
 OnTimer123000:
-	mapannounce "job_wiz","1 minute remaining.",bc_map;
+	mapannounce "job wiz","Queda 1 minuto.",bc_map;
 	end;
 
 OnTimer153000:
-	mapannounce "job_wiz","30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 30 segundos.",bc_map;
 	end;
 
 OnTimer173000:
-	mapannounce "job_wiz","10 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 10 segundos.",bc_map;
 	end;
 
 OnTimer183000:
-	mapannounce "job_wiz","Time is up.",bc_map;
+	mapannounce "job wiz","El tiempo ha subido.",bc_map;
 	donpcevent "Room of Earth::OnDisable";
 	end;
 
@@ -1346,7 +1347,7 @@ OnTimer184000:
 	end;
 
 OnTimer185000:
-	mapannounce "job_wiz","Next candidate, please enter.",bc_map;
+	mapannounce "job wiz","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer186000:
@@ -1356,7 +1357,7 @@ OnTimer186000:
 	end;
 }
 
-job_wiz,1,4,1	script	Room of Earth#Door	66,{
+job_wiz,1,4,1	script	Sala de la Tierra#Door	66,{
 OnInit:
 	disablenpc "Room of Earth#Door";
 	end;
@@ -1387,7 +1388,7 @@ OnDisable:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_wiz",strcharinfo(0) + " has succeeded in eliminating the monster.",bc_map;
+		mapannounce "job wiz",strcharinfo(0) + "Ha logrado eliminar al monstruo.",bc_map;
 		percentheal 100,100;
 		warp "job_wiz",46,99;
 		donpcevent "Room of Earth#Door::OnDisable";
@@ -1397,19 +1398,19 @@ OnMyMobDead:
 	end;
 
 OnTimer1000:
-	mapannounce "job_wiz","The guard monster has appeared. You have 1 minute.",bc_map;
+	mapannounce "job wiz","El monstruo guardia ha aparecido. Tienes 1 minuto.",bc_map;
 	end;
 
 OnTimer30000:
-	mapannounce "job_wiz","30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 30 segundos.",bc_map;
 	end;
 
 OnTimer50000:
-	mapannounce "job_wiz","10 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 10 segundos.",bc_map;
 	end;
 
 OnTimer60000:
-	mapannounce "job_wiz","End time.",bc_map;
+	mapannounce "job wiz","Hora final.",bc_map;
 	donpcevent "Room of Earth#Door::OnDisable";
 	end;
 
@@ -1418,7 +1419,7 @@ OnTimer61000:
 	end;
 
 OnTimer62000:
-	mapannounce "job_wiz","Next candidate, please enter.",bc_map;
+	mapannounce "job wiz","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer63000:
@@ -1428,20 +1429,20 @@ OnTimer63000:
 	end;
 }
 
-job_wiz,116,97,0	script	Room of Earth#Failed	-1,16,16,{
+job_wiz,116,97,0	script	Sala de la Tierra#Failed	-1,16,16,{
 OnInit:
 	disablenpc "Room of Earth#Failed";
 	end;
 
 OnTouch_:
-	mapannounce "job_wiz",strcharinfo(0) + " has not succeeded.",bc_map;
+	mapannounce "job wiz",strcharinfo(0) + "no lo ha logrado.",bc_map;
 	warp "geffen",120,110;
 	end;
 }
 
 // Fire Room (Test 2 part 3)
 //==========================================================
-job_wiz,1,5,1	script	Room of Fire	66,{
+job_wiz,1,5,1	script	Sala del Fuego	66,{
 OnInit:
 	disablenpc "Room of Fire";
 	end;
@@ -1472,50 +1473,50 @@ OnDisable:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_wiz",strcharinfo(0) + " has succeeded in eliminating the monsters.",bc_map;
+		mapannounce "job wiz",strcharinfo(0) + "Ha logrado eliminar a los monstruos.",bc_map;
 		donpcevent "Room of Fire#Door::OnEnable";
 		stopnpctimer;
 	}
 	end;
 
 OnTimer1000:
-	mapannounce "job_wiz","Fire Room; The job change test shall now proceed.",bc_map;
+	mapannounce "job wiz","Sala de Bomberos; La prueba de cambio de trabajo ahora procederá.",bc_map;
 	end;
 
 OnTimer2000:
-	mapannounce "job_wiz","Time limit is 3 minutes. We will now start the test.",bc_map;
+	mapannounce "job wiz","El plazo es de 3 minutos. Ahora comenzaremos la prueba.",bc_map;
 	end;
 
 OnTimer3000:
-	mapannounce "job_wiz","Please eliminate all monsters within the time limit.",bc_map;
+	mapannounce "job wiz","Por favor, elimine todos los monstruos dentro del límite de tiempo.",bc_map;
 	end;
 
 OnTimer33000:
-	mapannounce "job_wiz","2 minutes and 30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 2 minutos y 30 segundos.",bc_map;
 	end;
 
 OnTimer63000:
-	mapannounce "job_wiz","2 minutes remaining.",bc_map;
+	mapannounce "job wiz","Quedan 2 minutos.",bc_map;
 	end;
 
 OnTimer93000:
-	mapannounce "job_wiz","1 minute and 30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Queda 1 minuto y 30 segundos.",bc_map;
 	end;
 
 OnTimer123000:
-	mapannounce "job_wiz","1 minute remaining.",bc_map;
+	mapannounce "job wiz","Queda 1 minuto.",bc_map;
 	end;
 
 OnTimer153000:
-	mapannounce "job_wiz","30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 30 segundos.",bc_map;
 	end;
 
 OnTimer173000:
-	mapannounce "job_wiz","10 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 10 segundos.",bc_map;
 	end;
 
 OnTimer183000:
-	mapannounce "job_wiz","Time is up.",bc_map;
+	mapannounce "job wiz","El tiempo ha subido.",bc_map;
 	donpcevent "Room of Fire::OnDisable";
 	end;
 
@@ -1524,7 +1525,7 @@ OnTimer184000:
 	end;
 
 OnTimer185000:
-	mapannounce "job_wiz","Next candidate, please enter.",bc_map;
+	mapannounce "job wiz","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer186000:
@@ -1534,7 +1535,7 @@ OnTimer186000:
 	end;
 }
 
-job_wiz,1,6,1	script	Room of Fire#Door	66,{
+job_wiz,1,6,1	script	Sala del Fuego#Door	66,{
 OnInit:
 	disablenpc "Room of Fire#Door";
 	end;
@@ -1563,7 +1564,7 @@ OnDisable:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_wiz","Congratulations, " + strcharinfo(0) + ". You have passed the job change test.",bc_map;
+		mapannounce "job wiz","Felicidades," + strcharinfo(0) + ". Has pasado la prueba de cambio de trabajo.",bc_map;
 		set WIZ_Q,7;
 		changequest 9017,9018;
 		donpcevent "Room of Fire#Door::OnDisable";
@@ -1573,27 +1574,27 @@ OnMyMobDead:
 	end;
 
 OnTimer1000:
-	mapannounce "job_wiz","The guard monster has appeared. You have 2 minutes.",bc_map;
+	mapannounce "job wiz","El monstruo guardia ha aparecido. Tienes 2 minutos.",bc_map;
 	end;
 
 OnTimer30000:
-	mapannounce "job_wiz","1 minute and 30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Queda 1 minuto y 30 segundos.",bc_map;
 	end;
 
 OnTimer60000:
-	mapannounce "job_wiz","1 minute remaining.",bc_map;
+	mapannounce "job wiz","Queda 1 minuto.",bc_map;
 	end;
 
 OnTimer90000:
-	mapannounce "job_wiz","30 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 30 segundos.",bc_map;
 	end;
 
 OnTimer110000:
-	mapannounce "job_wiz","10 seconds remaining.",bc_map;
+	mapannounce "job wiz","Quedan 10 segundos.",bc_map;
 	end;
 
 OnTimer120000:
-	mapannounce "job_wiz","Time is up.",bc_map;
+	mapannounce "job wiz","El tiempo ha subido.",bc_map;
 	donpcevent "Room of Fire#Door::OnDisable";
 	end;
 
@@ -1602,7 +1603,7 @@ OnTimer121000:
 	end;
 
 OnTimer122000:
-	mapannounce "job_wiz","Next candidate, please enter.",bc_map;
+	mapannounce "job wiz","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer123000:
@@ -1611,7 +1612,7 @@ OnTimer123000:
 	donpcevent "Arena Assistant::OnStart";
 }
 
-job_wiz,46,99,0	script	Room of Fire#Failed	-1,16,16,{
+job_wiz,46,99,0	script	Sala del Fuego#Failed	-1,16,16,{
 OnInit:
 	disablenpc "Room of Fire#Failed";
 	end;
@@ -1621,7 +1622,7 @@ OnTouch_:
 	end;
 }
 
-job_wiz,1,7,1	script	Test Helper#wiz	66,{
+job_wiz,1,7,1	script	Ayudante prueba#wiz	66,{
 	end;
 
 OnInit:
@@ -1637,11 +1638,11 @@ OnDisable:
 	end;
 
 OnTimer2000:
-	mapannounce "job_wiz","Please return and complete the rest of the job change processes.",bc_map;
+	mapannounce "job wiz","Por favor vuelva y complete el resto de los procesos de cambio de empleo.",bc_map;
 	end;
 
 OnTimer4000:
-	mapannounce "job_wiz","This is the end of the test. Next candidate, please stand by.",bc_map;
+	mapannounce "job wiz","Este es el final de la prueba. Siguiente candidato, por favor espera.",bc_map;
 	end;
 
 OnTimer5000:
@@ -1649,7 +1650,7 @@ OnTimer5000:
 	end;
 
 OnTimer7000:
-	mapannounce "job_wiz","Next candidate, please enter.",bc_map;
+	mapannounce "job wiz","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer9000:
@@ -1659,163 +1660,163 @@ OnTimer9000:
 	end;
 }
 
-gef_tower,107,36,4	script	White Dog#wiz	81,{
+gef_tower,107,36,4	script	Perro blanco#wiz	81,{
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Wizard) {
 			cutin "job_wizard_maria01",2;
 			mes "[Maria]";
-			mes "Instead of sticking around here, wouldn't it be better to go out and test how strong you've become?";
+			mes "En lugar de quedarse por aquí, ¿no sería mejor salir y probar lo fuerte que te has convertido?";
 			next;
 			mes "[Maria]";
-			mes "Don't forget that Wizards grow and improve in power each and every day.";
+			mes "No olvides que los Brujo s crecen y mejoran en poder todos los días.";
 			close2;
 			cutin "job_wizard_maria01",255;
 			end;
 		}
 		else if (BaseClass == Job_Novice) {
 			cutin "job_wizard_maria01",2;
-			mes "[Dog]";
-			mes "What? Kiddo!";
-			mes "Is a Dog talking so amusing to you?";
+			mes "[Perro]";
+			mes "¿Qué? Kiddo!";
+			mes "¿Es un perro hablar tan divertido para tú?";
 		}
 		else {
 			cutin "job_wizard_maria02",2;
-			mes "[Dog]";
-			mes "Sheesh...Why would a person that can't even cast a spell a single spell come up here?";
-			mes "*Pfft* If you're that bored, do the world a favor and climb to the top of this building via the outside, then proceed to do some acrobatics if you get there.";
+			mes "[Perro]";
+			mes "Sheesh... ¿Por qué una persona que ni siquiera puede hacer un hechizo aparece aquí un solo hechizo?";
+			mes "*Pfft* Si estás tan aburrido, hazle un favor al mundo y sube a la cima de este edificio por el exterior, luego procede a hacer algunas acrobacias si llegas allí.";
 		}
 		next;
-		mes "[Dog]";
-		mes "*Bark* Get lost!";
-		mes "I don't have time for people like you!";
+		mes "[Perro]";
+		mes "*Ladra* ¡Piérdete!";
+		mes "No tengo tiempo para gente como tú.";
 		close2;
 		cutin "job_wizard_maria02",255;
 		end;
 	}
 	if (WIZ_Q == 0) {
 		cutin "job_wizard_maria01",2;
-		mes "[Dog]";
-		mes "Ah...I know what you're about to say. You want to change jobs to a Wizard, right?";
+		mes "[Perro]";
+		mes "Ah... sé lo que estás a punto de decir. Quieres cambiar de trabajo a Mago, ¿verdad?";
 		next;
-		mes "[Dog]";
-		mes "Go talk to Catherine. She'll help you.";
+		mes "[Perro]";
+		mes "Ve a hablar con Catherine. Ella te ayudará.";
 		next;
-		mes "[Dog]";
-		mes "Also, if you would like to know anything about the job change process, I can explain.";
+		mes "[Perro]";
+		mes "Además, si quieres saber algo sobre el proceso de cambio de trabajo te lo puedo explicar.";
 		next;
-		switch(select(".......:A Dog is talking to me...")) {
+		switch(select(".......:Un perro me habla...")) {
 		case 1:
-			mes "[Dog]";
-			mes "...*bark*...? What is it?? Why are you looking at me like that?!";
-			mes "Is it your first time seeing a Dog talk?";
+			mes "[Perro]";
+			mes "...*ladrar*...? ¿¿Qué es?? ¡¿Por qué me miras así?!";
+			mes "¿Es la primera vez que ves una charla de perros?";
 			next;
-			mes "[Dog]";
-			mes "*Bark* It's not common that you see a Dog talking I suppose. bark~";
-			mes "...Yes i suppose it is a rare site...*grrr*...Stop Gawking for goodness sakes!";
+			mes "[Perro]";
+			mes "*Ladra* Supongo que no es común ver a un Perro hablando. ladrar ~";
+			mes "...Sí, supongo que es un sitio raro...*grrr*...¡Deja de quedarte boquiabierto por el amor de Dios!";
 			next;
-			mes "[Dog]";
-			mes "My name is 'Maria Splodofska'. Just call me 'Maria'.";
-			mes "I'm helping candidates that wish to become Wizards.";
+			mes "[Perro]";
+			mes "Mi nombre es 'Maria Splodofska'. Llámame 'Maria'.";
+			mes "Estoy ayudando a los candidatos que deseen convertirse en Wizard s.";
 			next;
 			cutin "job_wizard_maria03",2;
 			mes "[Maria]";
-			mes "*Bark* Well, the reason I became a dog is...I was helping my boyfriend in experimenting to prepare for his Final for his Magic Degree. Well, *Grrrr* he accidentally turned me into a dog.";
-			mes "Theoretically, in a couple months the chemicals should wear off and I should be returned to normal. When exactly, I have no idea?";
+			mes "*Ladra* Bueno, la razón por la que me convertí en perro es... estaba ayudando a mi novio a experimentar para prepararse para el examen final de su título de magia. Bueno, *Grrrr* accidentalmente me convirtió en un perro.";
+			mes "Teóricamente, en un par de meses los químicos deberían desaparecer y debería ser devuelto a la normalidad. ¿Cuándo exactamente, no tengo idea?";
 			next;
 			cutin "job_wizard_maria01",2;
 			mes "[Maria]";
-			mes "Well...it doesn't concern you anyways.";
-			mes "Now, where were we.";
+			mes "Bueno... no te preocupa de todos modos.";
+			mes "Ahora, ¿dónde estábamos?";
 			next;
 			break;
 		case 2:
 			cutin "job_wizard_maria02",2;
-			mes "[Dog]";
-			mes "*Bark* *bark* *bark* Don't state the obvious! Alright, I know I'm a dog!";
+			mes "[Perro]";
+			mes "*Ladra* *ladra* *ladra* ¡No digas lo obvio! ¡Muy bien, sé que soy un perro!";
 			next;
 			cutin "job_wizard_maria01",2;
-			mes "[Dog]";
-			mes "My name is 'Maria Splodofska'. People call me 'Maria'.";
-			mes "I'm helping little ones like you that wish to become Wizards.";
+			mes "[Perro]";
+			mes "Mi nombre es 'Maria Splodofska'. La gente me llama 'Maria'.";
+			mes "Estoy ayudando a los pequeños como tú que desean convertirse en Wizard s.";
 			next;
 			cutin "job_wizard_maria03",2;
-			mes "[Dog called 'Maria']";
-			mes "The reason I became a dog is...My boyfriend that was experimenting to prepare for the Magic Degree, accidentally turned me into a dog.";
-			mes "Theoretically, in a couple months, the chemicals should wear off and I should be returned to normal. Exactly when, I have no idea?";
+			mes "[Perro llamado 'Maria']";
+			mes "La razón por la que me convertí en un perro es... Mi novio que estaba experimentando para prepararse para el Grado Mágico, accidentalmente me convirtió en un perro.";
+			mes "Teóricamente, en un par de meses, los químicos deberían desaparecer y debería ser devuelto a la normalidad. ¿Exactamente cuando no tengo idea?";
 			next;
 			cutin "job_wizard_maria02",2;
-			mes "[Dog called 'Maria']";
-			mes "I'm not a 'dog' called 'Maria'!! Oi!! Listen to me!!";
+			mes "[Perro llamado 'Maria']";
+			mes "¡No soy un perro llamado 'Maria'! ¡Oi! ¡Escúchame!";
 			next;
-			mes "[Dog... 'Maria'...]";
+			mes "[Perro... 'Maria'...]";
 			mes "..........";
 			next;
 			mes "[Maria]";
-			mes "...*BARK* *BARK* *BARK*... I'm upset, but whatever!! You seem busy so I'll just drop it.";
+			mes "...*BARK* *BARK* *BARK*... ¡¡Estoy molesto, pero como sea!! Pareces ocupado, así que lo dejaré.";
 			next;
 			break;
 		}
 		cutin "job_wizard_maria01",2;
 		mes "[Maria]";
-		mes "Like I said before, to change jobs, talk to Catherine.";
-		mes "She's a new Wizard too.";
+		mes "Como dije antes, para cambiar de trabajo, hablar con Catalina.";
+		mes "También es nueva Brujo.";
 		next;
 		mes "[Maria]";
-		mes "I can tell you more about the job change process, but I can't hold back a busy person now can I?";
-		mes "What do you think? Should I explain some about whats in store for Mages that wish to become Wizards?";
+		mes "Puedo contarle más sobre el proceso de cambio de trabajo, pero no puedo retener a una persona ocupada ahora ¿puedo?";
+		mes "¿Qué piensas? ¿Debo explicar algo sobre lo que está en la tienda para Mage s que desea convertirse en Wizard s?";
 		next;
-		switch(select("Yes, please! I would like that.:No, it's ok.:A talking dog...")) {
+		switch(select("¡Sí, por favor! Me gustaría eso.:No, está bien.:Un perro que habla...")) {
 		case 1:
 			cutin "job_wizard_maria01",2;
 			mes "[Maria]";
-			mes "OK, I will explain the process for you.";
+			mes "OK, te explicaré el proceso.";
 			next;
 			mes "[Maria]";
-			mes "There are three tests in the job change process.";
-			mes "The first test is collecting magic items.";
+			mes "Hay tres pruebas en el proceso de cambio de trabajo.";
+			mes "La primera prueba es retomar objetos mágicos.";
 			next;
 			mes "[Maria]";
-			mes "That one begins when you submit an application to Catherine.";
-			mes "She'll either tell you to collect all types of gemstones, or gather stones with attributes.";
+			mes "Ese comienza cuando se presenta una solicitud a Catalina.";
+			mes "Ella o te dirá que retomes todo tipo de piedras preciosas, o que retomes piedras con atributos.";
 			next;
 			mes "[Maria]";
-			mes "Second test is a magic quiz,";
-			mes "The gloomy Laurel in the corner is in charge of that part.";
+			mes "La segunda prueba es una prueba mágica,";
+			mes "El laurel sombrío en la esquina está a cargo de esa parte.";
 			next;
 			mes "[Maria]";
-			mes "There are questions about magic, monsters, and Mages.";
-			mes "Out of the 10 questions, if you don't get them all correct, he doesn't let you pass. In other words, you fail...";
+			mes "Hay preguntas sobre la magia, los monstruos y Mage s.";
+			mes "De las 10 preguntas, si no las arreglas, no te deja pasar. En otras palabras, fallas...";
 			next;
 			mes "[Maria]";
-			mes "Oddly enough, He is in charge of the 3rd test too.";
-			mes "The third test is eliminating monsters.";
+			mes "Curiosamente, Él está a cargo de la tercera prueba también.";
+			mes "La tercera prueba es eliminar monstruos.";
 			next;
 			mes "[Maria]";
-			mes "In each room, there are monsters of certain attributes.";
-			mes "You must attack them with the appropriate spells.";
+			mes "En cada habitación hay monstruos de ciertos atributos.";
+			mes "Debes atacarlos con los hechizos apropiados.";
 			next;
 			mes "[Maria]";
-			mes "Well, that's all that I can say. Go apply now.";
+			mes "Bueno, eso es todo lo que puedo decir. Ve a aplicar ahora.";
 			next;
 			mes "[Maria]";
-			mes "It's better to just try it yourself than to listen to my descriptions.";
+			mes "Es mejor intentarlo tú mismo que escuchar mis descripciones.";
 			close2;
 			cutin "job_wizard_maria01",255;
 			warp "gef_dun00",116,102;
 			end;
 		case 2:
 			mes "[Maria]";
-			mes "Really? Ok, then go apply and do your best.";
+			mes "¿En serio? Ok, entonces ve a aplicar y haz lo mejor que puedas.";
 			close2;
 			cutin "job_wizard_maria01",255;
 			end;
 		case 3:
 			cutin "job_wizard_maria02",2;
 			mes "[Maria]";
-			mes "I'm not a DOG!! HOOOOWWWWWWLLLLLLL~";
+			mes "¡No soy un DOG!! HOOOOWWWWWLLLLL~";
 			next;
 			mes "[Maria]";
-			mes "Dang it! I hope you FAIL!! Go get lost!!";
+			mes "¡Maldita sea! Espero que FALLES!! ¡¡Vete a perderte!!";
 			close2;
 			cutin "job_wizard_maria01",255;
 			warp "gef_dun00",116,102;
@@ -1825,36 +1826,36 @@ gef_tower,107,36,4	script	White Dog#wiz	81,{
 	else if (WIZ_Q == 1) {
 		cutin "job_wizard_maria01",2;
 		mes "[Maria]";
-		mes "You seem lost...";
-		mes "You've applied, and now you're looking for the items right?";
+		mes "Pareces perdido...";
+		mes "Has aplicado, ¿y ahora estás buscando los artículos correctos?";
 		next;
 		mes "[Maria]";
-		mes "But since this is only the first test, don't depend on others.";
-		mes "Complete it yourself. Thats the best way.";
+		mes "Pero como esta es sólo la primera prueba, no dependas de los demás.";
+		mes "Complételo tú mismo. Esa es la mejor manera.";
 		next;
 		mes "[Maria]";
-		mes "From what I've heard, you have to gather gemstones...";
-		mes "I can't help you directly, but I can give you some advice.";
+		mes "Por lo que he oído, tienes que recolectar piedras preciosas...";
+		mes "No puedo ayudarte directamente, pero puedo darte un consejo.";
 		next;
 		mes "[Maria]";
-		mes "First, to get Red Gemstones, go to Culverts in Prontera.";
-		mes "You can obtain them from the Thief Bugs and Thief Bug eggs found plentiful there.";
+		mes "Primero, para conseguir piedras preciosas rojas, ve a Alcantarillas en Prontera.";
+		mes "Puedes obtenerlos de los huevos ThiefBugs y ThiefBug encontrados abundantes allí.";
 		next;
 		mes "[Maria]";
-		mes "Yellow Gemstones are easy to find in the desert.";
-		mes "Condors, Picky's, and sometimes monsters like Golem's drop them.";
+		mes "Las gemas amarillas son fáciles de encontrar en el desierto.";
+		mes "Los cóndores, los Picky y, a veces, monstruos como el Golem los dejan caer.";
 		next;
 		mes "[Maria]";
-		mes "And...*woof* to get Blue Gemstones. Try going to the Byalan Dungeons.";
-		mes "Cornutus, Vadon, and monsters like Mars can drop those Gems.";
+		mes "Y...*guau* para conseguir piedras preciosas azules. Intenta ir a las mazmorras de Byalan.";
+		mes "Cornutus, Vadon y monstruos como Mars pueden soltar esas gemas.";
 		next;
 		mes "[Maria]";
-		mes "Of course you can get blue Gemstones at the magic shop here in town...";
-		mes "But, finding them yourself would be much more rewarding and helpful later in the test.";
+		mes "Por supuesto que puedes conseguir Gemstones azules en la tienda de magia aquí en la ciudad...";
+		mes "Pero encontrarlos tú mismo sería mucho más gratificante y útil más adelante en la prueba.";
 		next;
 		mes "[Maria]";
-		mes "Anyways, try your best.";
-		mes "This is the basics of being a Wizard.";
+		mes "De todos modos, haz tu mejor esfuerzo.";
+		mes "Esto es lo básico de ser un Brujo.";
 		close2;
 		cutin "job_wizard_maria01",255;
 		end;
@@ -1862,36 +1863,36 @@ gef_tower,107,36,4	script	White Dog#wiz	81,{
 	else if (WIZ_Q == 2) {
 		cutin "job_wizard_maria01",2;
 		mes "[Maria]";
-		mes "You seem lost...";
-		mes "You've applied, and now you're looking for the items right?";
+		mes "Pareces perdido...";
+		mes "Has aplicado, ¿y ahora estás buscando los artículos correctos?";
 		next;
 		mes "[Maria]";
-		mes "But since this is only the first test, don't depend on others for help.";
-		mes "Complete it yourself, thats the best way.";
+		mes "Pero como ésta es sólo la primera prueba, no dependa de la ayuda de otros.";
+		mes "Complételo tú mismo, esa es la mejor manera.";
 		next;
 		mes "[Maria]";
-		mes "From what I've heard, you have to gather elemental stones...";
-		mes "I can't help you directly, but I can give you some advice.";
+		mes "Por lo que he oído, tienes que recolectar piedras elementales...";
+		mes "No puedo ayudarte directamente, pero puedo darte un consejo.";
 		next;
 		mes "[Maria]";
-		mes "Well, you can find the Crystal Blue in Byalan Dungeon.";
-		mes "Cornutus, Kukre, Marina, Vadon...these monsters drop them frequently.";
+		mes "Bueno, tú puede encontrar el azul de cristal en Byalan Dungeon.";
+		mes "Cornutus, Kukre, Marina, Vadon... estos monstruos los sueltan con frecuencia.";
 		next;
 		mes "[Maria]";
-		mes "You can get Green Live from insect type monsters.";
-		mes "Try hunting monsters like Horn, Mantis, or Vitata.";
+		mes "Puedes obtener Green Live de monstruos tipo insectos.";
+		mes "Intenta cazar monstruos como Horn, Mantis o Vitatata.";
 		next;
 		mes "[Maria]";
-		mes "Oh and *woof*, Red Blood. I heard you can get a lot of those from...";
-		mes "Elder Willows, Metallers or Scorpions found in the desert would work well too.";
+		mes "Oh y *woof*, Sangre Roja. He oído que puedes conseguir muchos de esos de...";
+		mes "Los sauces mayores, los metaleros o los escorpiones que se encuentran en el desierto también funcionarían bien.";
 		next;
 		mes "[Maria]";
-		mes "For Wind of Verdue. Hornet, Stainer, Steel Chonchon.";
-		mes "If you try just a bit, you can get them really easily.";
+		mes "Para Viento de Verdue. Avispón, Tintorero, Chonchon de Acero.";
+		mes "Si intentas un poco, puedes conseguirlos fácilmente.";
 		next;
 		mes "[Maria]";
-		mes "But anyways, always try your best.";
-		mes "It's the basics of being a Wizard.";
+		mes "Pero de todos modos, siempre haz lo mejor que puedas.";
+		mes "Es lo básico de ser un Brujo.";
 		close2;
 		cutin "job_wizard_maria01",255;
 		end;
@@ -1899,8 +1900,8 @@ gef_tower,107,36,4	script	White Dog#wiz	81,{
 	else if (WIZ_Q == 3) {
 		cutin "job_wizard_maria01",2;
 		mes "[Maria]";
-		mes "Don't be too relieved just after the first test.";
-		mes "Try your best, as you still have two more tests to go.";
+		mes "No se sienta demasiado aliviado justo después de la primera prueba.";
+		mes "Pruebe su mejor esfuerzo, ya que todavía tiene dos pruebas más que hacer.";
 		close2;
 		cutin "job_wizard_maria01",255;
 		end;
@@ -1912,7 +1913,7 @@ gef_tower,107,36,4	script	White Dog#wiz	81,{
 		next;
 		cutin "job_wizard_maria02",2;
 		mes "[Maria]";
-		mes "*wimper*...Blizadris...you suck...Zzz...";
+		mes "*desagradable*...Blizadris...apestas...Zzz...";
 		close2;
 		cutin "job_wizard_maria02",255;
 		end;
@@ -1920,11 +1921,11 @@ gef_tower,107,36,4	script	White Dog#wiz	81,{
 	else if (WIZ_Q == 5) {
 		cutin "job_wizard_maria01",2;
 		mes "[Maria]";
-		mes "Oh, you're doing well aren't you?";
+		mes "Oh, lo estás haciendo bien, ¿no?";
 		next;
 		mes "[Maria]";
-		mes "Well, try your best to the very end.";
-		mes "Laurel is waiting.";
+		mes "Bueno, prueba lo mejor que puedas hasta el final.";
+		mes "Laurel está esperando.";
 		close2;
 		cutin "job_wizard_maria01",255;
 		end;
@@ -1932,20 +1933,20 @@ gef_tower,107,36,4	script	White Dog#wiz	81,{
 	else if (WIZ_Q == 6) {
 		cutin "job_wizard_maria01",2;
 		mes "[Maria]";
-		mes "*BARK*...you gave up?";
-		mes "*Sigh*...How can you become a Wizard with such a weak heart?";
+		mes "*LADRIDO*...¿te rendiste?";
+		mes "*Suspiro*... ¿Cómo puedes convertirte en un mago con un corazón tan débil?";
 		next;
 		mes "[Maria]";
-		mes "You know that each room has monsters of the same attribute...";
-		mes "If you're a person that deals with magic, you need to know about the different spells.";
+		mes "Sabes que cada habitación tiene monstruos del mismo atributo...";
+		mes "Si eres una persona que se ocupa de la magia, necesitas saber sobre los diferentes hechizos.";
 		next;
 		mes "[Maria]";
-		mes "You also need to learn how to counter monsters that use skills.";
-		mes "Your best bet is to kill the monsters that are attacking you first.";
+		mes "También necesita aprender a contrarrestar monstruos que usan habilidades.";
+		mes "Tu mejor apuesta es matar a los monstruos que te están atacando primero.";
 		next;
 		mes "[Maria]";
-		mes "*Grrr* Anyways, continue the test.";
-		mes "Don't have a weak mind, *woof* and go back! *Bark* *Bark* Right this moment! *BARK*";
+		mes "*Grrr* De todos modos, continúa la prueba.";
+		mes "¡No tengas una mente débil, *guau* y regresa! *Ladra* *Ladra* ¡Justo en este momento! *LADRAR*";
 		close2;
 		cutin "job_wizard_maria01",255;
 		end;
@@ -1953,11 +1954,11 @@ gef_tower,107,36,4	script	White Dog#wiz	81,{
 	else if (WIZ_Q == 7) {
 		cutin "job_wizard_maria01",2;
 		mes "[Maria]";
-		mes "As I thought, I knew you'd be able to do it, I could smell it in yah! *Woof*";
-		mes "Now I can call you Wizard.";
+		mes "Mientras pensaba, sabía que serías capaz de hacerlo, ¡podía olerlo en ti! *Guau*";
+		mes "Ahora puedo llamarte Brujo.";
 		next;
 		mes "[Maria]";
-		mes "Congratulations. Always give your best at everything, no matter what.";
+		mes "Felicidades. Siempre da lo mejor de ti en todo, pase lo que pase.";
 		close2;
 		cutin "job_wizard_maria01",255;
 		end;

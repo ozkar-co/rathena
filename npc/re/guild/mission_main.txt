@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Guild Mission - Core Script
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== Description: =========================================
 //= Template for guild mission added in episode 14.3
 //===== Changelogs: ==========================================
@@ -15,8 +16,8 @@ function calcexp;
 function calcjobexp;
 
 	if (!checkweight(1201,3)){
-		mes "You have too many items to proceed with the quest.";
-		mes "Please lighten your load and try again.";
+		mes "Tienes demasiados objetos para continuar con la misión.";
+		mes "Por favor, aligera tu carga y vuelve a intentarlo.";
 		close;
 	}
 
@@ -53,27 +54,27 @@ function calcjobexp;
 	.@npcname$ = .npcname$[.@zoneid];
 
 	mes .@npcname$;
-	mes "We provide missions and daily quests that you can complete in the region of " + .region$[.@zoneid] + ".";
-	mes "There are simple daily quests as well as missions that you have to complete within the siege hours only. So, think about it~";
+	mes "Proporcionamos misiones y misiones diarias que puedes completar en la región de" + .region$[.@zoneid] + ".";
+	mes "Hay misiones diarias sencillas, así como misiones que debes completar únicamente durante las horas de asedio. Así que piénsalo~";
 	next;
-	switch(select("Conquering " + .region$[.@zoneid], "Guild Dungeon Daily Quests", "About quests", "I don't need it.")){
+	switch(select("Conquistador")){
 		case 1: // Conquering.
 			.@gid = getcharid(2);
 			if(.@gid && is_guild_leader() == true){
 				.@time_check1 = checkquest(.conquer_delay_questid[.@zoneid], PLAYTIME);
 				if(.@time_check1 == 0){
 					mes .@npcname$;
-					mes "It's been less than an hour since the last time we've checked!";
-					mes "Come back when the waiting time is over.";
+					mes "¡Ha pasado menos de una hora desde la última vez que lo comprobamos!";
+					mes "Vuelve cuando termine el tiempo de espera.";
 					next;
 					mes .@npcname$;
-					mes "If you have luck on your side, you'll have good results.";
+					mes "Si tienes la suerte de tu lado, tendrás buenos resultados.";
 					close;
 				} else if(.@time_check1 == 2){
 					erasequest .conquer_delay_questid[.@zoneid];
 					mes .@npcname$;
-					mes "I have confirmed that the waiting time for conquering missions has ended.";
-					mes "I'll delete unnecessary records for you.";
+					mes "He confirmado que el tiempo de espera para las misiones de conquista ha terminado.";
+					mes "Eliminaré los registros innecesarios por ti.";
 					close;
 				} else {
 					.@siege_check = (.@edition == 1 ? agitcheck() : .@edition == 2 ? agitcheck2() : agitcheck3());
@@ -82,13 +83,13 @@ function calcjobexp;
 
 					if(.@siege_check && .@after_time){
 						mes .@npcname$;
-						mes "According to ^4d4dffthe number of fortresses that your guild has conquered at this very moment,^000000 I'll give you a reward.";
-						mes "Do you want to check right now? You're aware that ^4d4dffthe number can change even as we speak,^000000 right?";
+						mes "Según ^4d4dffel número de fortalezas que tu gremio haya conquistado en este mismo momento,^000000 te daré una recompensa.";
+						mes "¿Quieres comprobarlo ahora mismo? Eres consciente de que ^4d4dffel número puede cambiar incluso mientras hablamosmos,^000000 ¿verdad?";
 						next;
-						if(select("I'll come back later.","Let's check right now!") == 1){
+						if(select("Volveré más tarde.") == 1){
 							mes .@npcname$;
-							mes "Right. Life is all about timing.";
-							mes "Come back when it's shining the most.";
+							mes "Bien. La vida se trata de sincronización.";
+							mes "Vuelve cuando más brille.";
 							close;
 						} else {
 							.@total = 0;
@@ -98,26 +99,26 @@ function calcjobexp;
 
 							if(!.@total){
 								mes .@npcname$;
-								mes "Unfortunately, there is no fortress that your guild has conquered.";
-								mes "Try again!";
+								mes "Desafortunadamente, no hay ninguna fortaleza que tu gremio haya conquistado.";
+								mes "¡Intentar otra vez!";
 								close;
 							} else {
 								mes .@npcname$;
 								if(.@total == 5)
-									mes "Incredible.";
+									mes "Increíble.";
 								else
-									mes "Currently, the total number of fortresses that your guild has conquered";
+									mes "Actualmente, el número total de fortalezas que tu gremio ha conquistado";
 								for(.@i = 0; .@i < 5; ++.@i){
-									mes getcastlename(.castle$[.@i+.@zoneid*5]) + (.@gid == getcastledata(.castle$[.@i+.@zoneid*5],CD_GUILD_ID) ? ": ^4d4dffOccupied^000000" : "");
+									mes getcastlename(.castle$[.@i+.@zoneid*5]) + (.@gid == getcastledata(.castle$[.@i+.@zoneid*5],CD_GUILD_ID) ? ": ^4d4dffOcupado^000000" : "");
 								}
 								if(.@total == 5)
-									mes "Your guild has conquered " + .region$[.@zoneid] + "!";
+									mes "Tu gremio ha conquistado" + .region$[.@zoneid] + "!";
 								else
 									mes "is " + .@total + "!";
 								next;
 								mes .@npcname$;
-								mes "I'll give you a reward accordingly. I hope you make good use of it.";
-								mes "You have an hour of waiting time until the next report. Keep that in mind and try again.";
+								mes "Te daré una recompensa en consecuencia. Espero que lo aproveches bien.";
+								mes "Tienes una hora de espera hasta el próximo informe. Tenlo en cuenta y vuelve a intentarlo.";
 								setquest .conquer_delay_questid[.@zoneid];
 								getitem 6489,.@total;
 								getitem 6615,.@total;
@@ -127,21 +128,21 @@ function calcjobexp;
 						}
 					} else {
 						mes .@npcname$;
-						mes "I'm sorry but you can complete this mission only during the siege hours. I'm afraid I can't do anything here.";
+						mes "Lo siento, pero puedes completar esta misión sólo durante las horas de asedio. Me temo que no puedo hacer nada aquí.";
 						close;
 					}
 				}
 			} else {
 				mes .@npcname$;
-				mes "I'm sorry but conquering missions are for guild masters only.";
-				mes "Members should try guild dungeon daily quests instead.";
+				mes "Lo siento, pero las misiones de conquista son sólo para maestros de gremio.";
+				mes "En su lugar, los miembros deberían probar las misiones diarias de las mazmorras del gremio.";
 				close;
 			}
 			break;
 		case 2: // Daily Quests
 			mes .@npcname$;
-			mes "These are missions that you can complete in guild dungeons of " + .region$[.@zoneid] + " area.";
-			mes "You can cancel them if you want to. Feel free to challenge yourself.";
+			mes "Estas son misiones que puedes completar en las mazmorras del gremio de" + .region$[.@zoneid] + "área.";
+			mes "Puedes cancelarlos si lo deseas. Siéntete libre de desafiarte a ti mismo.";
 			next;
 			.@cancel_index = (.@edition == 1 ? 3 : 2);
 			for(.@i = 0; .@i < 3; ++.@i){
@@ -152,14 +153,14 @@ function calcjobexp;
 			.@index = .@zoneid*3 + .@sel;
 			if(.@sel == .@cancel_index){
 				mes .@npcname$;
-				mes "You don't need to rush since these missions take place in guild dungeons.";
-				mes "Feel free to give it a try whenever you want to.";
+				mes "No necesitas apresurarte ya que estas misiones se llevan a cabo en mazmorras de gremio.";
+				mes "No dudes en probarlo cuando quieras.";
 				close;
 			}
 			if(BaseLevel < .level_req[.@index]){
 				mes .@npcname$;
-				mes "Hmm, unfortunately, this mission is limited to users with ^4d4dfflevel " + .level_req[.@index] + "^000000 or higher only.";
-				mes "Your level is not high enough.";
+				mes "Hmm, desafortunadamente, esta misión está limitada a usuarios con nivel ^4d4dff." + .level_req[.@index] + "^000000 o superior únicamente.";
+				mes "Tu nivel no es lo suficientemente alto.";
 				close;
 			}
 			.@hunting = checkquest(.daily_hunting_questid[.@index], HUNTING);
@@ -167,26 +168,26 @@ function calcjobexp;
 			if(.@hunting > -1){
 				if(.@hunting == 2){
 					mes .@npcname$;
-					mes "Oh, you've done a good job.";
-					mes "It isn't much, but hopefully it will be helpful.";
+					mes "Oh, has hecho un buen trabajo.";
+					mes "No es mucho, pero espero que sea útil.";
 					setquest .daily_delay_questid[.@index];
 					erasequest .daily_hunting_questid[.@index];
 					getexp calcexp(.@zoneid,.@index),calcjobexp(.@edition);
 					getitem 6615,1;
 				} else {
 					mes .@npcname$;
-					mes "Hmm? It seems like you haven't completed the mission yet..";
-					mes "Is there any problem?";
+					mes "¿Mmm? Parece que aún no has completado la misión...";
+					mes "¿Hay algún problema?";
 					next;
-					if(select("No.","Give up the quest.") == 1){
+					if(select("No.") == 1){
 						mes .@npcname$;
-						mes "I'm not sure how long you can use the guild dungeon, but good luck.";
+						mes "No estoy seguro de cuánto tiempo podrás usar la mazmorra del gremio, pero buena suerte.";
 						close;
 					} else {
 						mes .@npcname$;
-						mes "Well, no one's forcing you.";
-						mes "Do whatever you like to do.";
-						mes "I'll cancel the mission then.";
+						mes "Bueno, nadie te obliga.";
+						mes "Haz lo que quieras hacer.";
+						mes "Cancelaré la misión entonces.";
 						erasequest .daily_hunting_questid[.@index];
 						close;
 					}
@@ -194,36 +195,36 @@ function calcjobexp;
 			} else {
 				if(.@playtime == 0 || .@playtime == 1){
 					mes .@npcname$;
-					mes "The rule is set here so that you're only allowed to complete one mission each day.";
-					mes "I would like you to come back when the waiting time is over.";
+					mes "La regla está establecida aquí para que solo puedas completar una misión cada día.";
+					mes "Me gustaría que volvieras cuando termine el tiempo de espera.";
 					close;
 				} else if(.@playtime == 2){
 					erasequest .daily_delay_questid[.@index];
 					mes .@npcname$;
-					mes "I have confirmed that the waiting time for this mission is over.";
-					mes "I'll delete the records used for confirmation.";
-					mes "Now, give it a try to complete the quest!";
+					mes "He confirmado que el tiempo de espera para esta misión ha terminado.";
+					mes "Eliminaré los registros utilizados para la confirmación.";
+					mes "¡Ahora pruébalo para completar la misión!";
 					close;
 				} else {
 					mes .@npcname$;
-					mes "This is the " + .ordinal$[.@sel] + " mission in " + .region$[.@zoneid] + ".";
+					mes "Este es el" + .ordinal$[.@sel] + "misión en" + .region$[.@zoneid] + ".";
 					brief(.daily_hunting_questid[.@index]);
 					next;
 					mes .@npcname$;
 					if(mob_brief(.daily_hunting_questid[.@index]))
-						mes "I'll reward you accordingly upon completing this mission.";
+						mes "Te recompensaré en consecuencia al completar esta misión.";
 					else
-						mes "I'll give you experience points in return.";
+						mes "A cambio te daré puntos de experiencia.";
 					next;
-					if(select("Accept it.","Reject it.") == 1){
+					if(select("Acéptalo.") == 1){
 						mes .@npcname$;
-						mes "Entrance to the guild dungeon is restricted. But it's not like you can't find a way to go there, either.";
-						mes "I'll pray for your success in fighting those monsters.";
+						mes "La entrada a la mazmorra del gremio está restringida. Pero tampoco es que no puedas encontrar una manera de llegar allí.";
+						mes "Rezaré por tu éxito en la lucha contra esos monstruos.";
 						setquest .daily_hunting_questid[.@index];
 						close;
 					} else {
 						mes .@npcname$;
-						mes "Well, do as you wish.";
+						mes "Bueno, haz lo que quieras.";
 						close;
 					}
 				}
@@ -231,24 +232,24 @@ function calcjobexp;
 			break;
 		case 3: // About quests
 			mes .@npcname$;
-			mes "It's not difficult at all.";
-			mes "I give a reward ^4d4dffdepending on how many fortresses you have conquered.^000000";
-			mes "^4d4dffThe type and quality of the reward depend on the number of conquered fortresses at the very moment I check.^000000";
+			mes "No es nada difícil.";
+			mes "Doy una recompensa ^4d4dffdependiendo de cuántas fortalezas hayas conquistado.^000000";
+			mes "^4d4dffEl tipo y la calidad de la recompensa dependen del número de fortalezas conquistadas en el momento en que reviso.^000000";
 			next;
 			mes .@npcname$;
-			mes "And of course, I check during the siege hours only.";
-			mes "^4d4dffReceiving a reward is followed by an hour of waiting time. So you'd better figure out the right timing as well.^000000";
+			mes "Y, por supuesto, solo reviso durante las horas de asedio.";
+			mes "^4d4dffLa recepción de una recompensa va seguida de una hora de espera. Así que será mejor que también averigües cuál es el momento adecuado.^000000";
 			next;
 			mes .@npcname$;
-			mes "If you are a master of a guild that is currently participating in siege battles, you should give it a try.";
+			mes "Si eres el maestro de un gremio que actualmente participa en batallas de asedio, deberías intentarlo.";
 			next;
 			mes .@npcname$;
-			mes "Guild dungeon daily quests consist of combat quests that you can complete in guild dungeons.";
-			mes "It's simple.";
+			mes "Las misiones diarias de las mazmorras del gremio consisten en misiones de combate que puedes completar en las mazmorras del gremio.";
+			mes "Es sencillo.";
 			close;
 		case 4: // I don't need it.
 			mes .@npcname$;
-			mes "You're really something else~!";
+			mes "¡Realmente eres otra cosa~!";
 			close;
 	}
 	end;
@@ -320,10 +321,10 @@ OnInit:
 			case 7530:
 			case 7533:
 			case 7536:
-				mes "It is to deal with the powerful creatures that appear in the Corridor of the Abyss.";
+				mes "Se trata de lidiar con las poderosas criaturas que aparecen en el Corredor del Abismo.";
 				break;
 			default:
-				mes "It is to eliminate the monsters that appear in the guild dungeon.";
+				mes "Es para eliminar los monstruos que aparecen en la mazmorra del gremio.";
 				break;
 		}
 		return;
@@ -332,64 +333,64 @@ OnInit:
 	function mob_brief {
 		switch(getarg(0)){
 			case 7525:
-				mes "You should hunt 50 or more Caterpillars and Creamy Fear monsters..";
+				mes "Deberías cazar 50 o más monstruos Caterpillars y Creamy Fear.";
 				break;
 			case 7526:
-				mes "Hunt down 30 or more of all 3 types of Abyss Kobolds.";
+				mes "Caza 30 o más de los 3 tipos de Abyss Kobolds.";
 				break;
 			case 7527:
-				mes "^4d4dffYou should kill furious 'Pyuriel' and warrior 'Lora'.^000000";
+				mes "^4d4dffDeberías matar al furioso 'Pyuriel' y a la guerrera 'Lora'.^000000";
 				return 1;
 			case 7528:
-				mes "^4d4dffHunt 50 or more of Giant Hornets and Ancient Worms, respectively.^000000";
+				mes "^4d4dffCaza 50 o más avispones gigantes y gusanos antiguos, respectivamente.^000000";
 				break;
 			case 7529:
-				mes "^4d4dffHunt 40 or more of Killer Mantises and 50 or more of Angra Mantises.^000000";
+				mes "^4d4dffCaza 40 o más de Killer Mantises y 50 o más de Angra Mantises.^000000";
 				break;
 			case 7530:
-				mes "They are ^4d4dff'Elvira' and 'Gioia,' which is a strange mechanical creature of heroes' tears.^000000";
+				mes "Ellas son ^4d4dff'Elvira' y 'Gioia', que es una extraña criatura mecánica de lágrimas de héroes.^000000";
 				return 1;
 			case 7531:
-				mes "^4d4dffHunt 50 or more Zombie Masters and Wraith Deads, respectively.^000000";
+				mes "^4d4dffCaza 50 o más Zombie Masters y Wraith Deads, respectivamente.^000000";
 				break;
 			case 7532:
-				mes "^4d4dffHunt 50 GLD_DARK_SHADOW, 20 GLD_DARK_FRAME, and 20 GLD_DARK_PRIEST monsters.^000000";
+				mes "^4d4dffCaza 50 monstruos GLD_DARK_SHADOW, 20 GLD_DARK_FRAME y 20 GLD_DARK_PRIEST.^000000";
 				break;
 			case 7533:
-				mes "They are ^4d4dff'Kades' and 'Rudo' who wander around the dead's hill.^000000";
+				mes "Son ^4d4dff'Kades' y 'Rudo' que deambulan por la colina de los muertos.^000000";
 				return 1;
 			case 7534:
-				mes "^4d4dffHunt 50 or more Gullinbursti and Leib Olmai, respectively.^000000";
+				mes "^4d4dffCaza 50 o más Gullinbursti y Leib Olmai, respectivamente.^000000";
 				break;
 			case 7535:
-				mes "^4d4dffHunt 45 or more Skeleton General, 20 or more Am Mut and 25 or more Gajomart, respectively.^000000";
+				mes "^4d4dffCaza 45 o más Skeleton General, 20 o más Am Mut y 25 o más Gajomart, respectivamente.^000000";
 				break;
 			case 7536:
-				mes "^4d4dffThey are Old Empire's General 'Daehyon' and Guard 'Soheon'.^000000";
+				mes "^4d4dffSon el general 'Daehyon' y el guardia 'Soheon' del Antiguo Imperio.^000000";
 				return 1;
 			case 7537:
-				mes "^4d4dffHunt 50 or more Hell Apocalypse and Zakudam, respectively.^000000";
+				mes "^4d4dffCaza 50 o más Hell Apocalypse y Zakudam, respectivamente.^000000";
 				break;
 			case 7538:
-				mes "^4d4dffHunt 35 or more Heavy Metaling and Cobalt Mineral, respectively.^000000";
+				mes "^4d4dffCaza 35 o más metales pesados ??y minerales de cobalto, respectivamente.^000000";
 				break;
 			case 7539:
-				mes "^4d4dffHunt more than 50 Banshee Masters and 30 Beholder Masters.^000000";
+				mes "^4d4dffCaza más de 50 Banshee Masters y 30 Beholder Masters.^000000";
 				break;
 			case 7540:
-				mes "^4d4dffHunt 50 Aunoes, and 20 Fanats.^000000";
+				mes "^4d4dffCaza 50 Aunoes y 20 Fanats.^000000";
 				break;
 			case 7541:
-				mes "^4d4dffHunt 30 or more Knight, Blacksmith, Assassin, respectively.^000000";
+				mes "^4d4dffCazar 30 o más Caballero, Blacksmith, Asesino, respectivamente.^000000";
 				break;
 			case 7542:
-				mes "^4d4dffHunt 30 or more Wizard, Priest, Hunter respectively.^000000";
+				mes "^4d4dffCaza 30 o más Mago, Sacerdote y Cazador respectivamente.^000000";
 				break;
 			case 7561:
-				mes "^4d4dffHunt 30 or more, Crusader, Rogue, Alchemist, respectively.^000000";
+				mes "^4d4dffCaza 30 o más, Cruzado, Pícaro, Alchemist, respectivamente.^000000";
 				break;
 			case 7562:
-				mes "^4d4dffHunt 30 or more Sage, Monk, Bard, respectively.^000000";
+				mes "^4d4dffCaza 30 o más sabios, monjes y bardos, respectivamente.^000000";
 				break;
 		}
 		return 0;

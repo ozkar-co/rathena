@@ -1,26 +1,28 @@
 //===== rAthena Script =======================================
 //= Pet Trader NPC
-//===== Description: =========================================
+//= Traduccion ES neutro LATAM (tuteo)
+//= Description: =========================================
 //= [Walkthrough Conversion]
-//= Exchanges Cute Pet Tickets for Pet Eggs.
-//===== Additional Comments: =================================
+//= Cambios Cute Pet Tickets for Pet Eggs.
+//= Additional Comments: =================================
 //= 1.0 First version [Latiosu]
+//= 1.1 ES LATAM (tuteo), Latin-1.
 //============================================================
 
-prontera,210,209,5	script	Pet Trader#1	4_M_JPNOJI,{
+prontera,210,209,5	script	Comerciante Mascotas#1	4_M_JPNOJI,{
 	disable_items;
-	mes "[Pet Trader]";
-	mes "Making a living through business ain't easy.";
-	mes "I get real bad motion sickness, yet today I got caught up in a storm on my way here.";
+	mes "[Comerciante de Mascotas]";
+	mes "Ganarse la vida con el comercio no es fácil.";
+	mes "Me mareo muy fácil, y aun así hoy me agarró una tormenta de camino aquí.";
 	next;
-	mes "[Pet Trader]";
-	mes "It was such a horrible experience. Thanks to that, I don't feel so good. Ughh...";
+	mes "[Comerciante de Mascotas]";
+	mes "Fue una experiencia horrible. Gracias a eso, no me siento muy bien. Ugh...";
 	next;
-	mes "[Pet Trader]";
-	mes "Anyway, did you come here looking for a Cute Pet?";
-	mes "You've brought a ticket with you, right?";
+	mes "[Comerciante de Mascotas]";
+	mes "En fin, ¿viniste buscando una Cute Pet?";
+	mes "Trajiste un boleto contigo, ¿verdad?";
 	next;
-	switch (select("Examine your tickets:Cancel")) {
+	switch (select("Revisar tus boletos:Cancelarar")) {
 	case 1:
 		setarray .@tickets,
 			6116, //Succu_Pet_Coupon
@@ -130,40 +132,40 @@ prontera,210,209,5	script	Pet Trader#1	4_M_JPNOJI,{
 		}
 
 		if (.@count == 0) {
-			mes "[Pet Trader]";
-			mes "I don't think you've got the stuff I want.";
+			mes "[Comerciante de Mascotas]";
+			mes "No creo que tengas lo que busco.";
 			close;
 		}
 
-		mes "[Pet Trader]";
-		mes "Which ticket do you want to exchange?";
+		mes "[Comerciante de Mascotas]";
+		mes "¿Qué boleto quieres cambiar?";
 		next;
 		.@index = .@ticketIndices[select(.@menu$) - 1];
 
-		mes "[Pet Trader]";
-		mes "Great!";
+		mes "[Comerciante de Mascotas]";
+		mes "¡Genial!";
 		mes "^0000FF"+ getitemname(.@eggs[.@index]) +"^000000";
-		mes "Are you sure you want this pet?";
+		mes "¿Seguro que quieres esta mascota?";
 		next;
-		if (select("Yes:No") == 2) close;
+		if (select("Sí:No") == 2) close;
 		if (!checkweight(.@eggs[.@index], 1)) {
-			mes "You're carrying too much stuff!";
-			mes "Come back when you've made some space.";
+			mes "¡Llevas demasiadas cosas!";
+			mes "Vuelve cuando hayas hecho espacio.";
 			close;
 		}
 
-		mes "[Pet Trader]";
-		mes "Here's your pet~";
+		mes "[Comerciante de Mascotas]";
+		mes "Aquí tienes tu mascota~";
 		delitem .@tickets[.@index], 1;
 		getitem .@eggs[.@index], 1;
 		close;
 	case 2:
-		mes "[Pet Trader]";
-		mes "So you want hear about the land across the sea, but I ain't feeling so well today.";
+		mes "[Comerciante de Mascotas]";
+		mes "Así que quieres oír sobre la tierra al otro lado del mar, pero hoy no me siento muy bien.";
 		close;
 	}
 	end;
 }
 
 // Duplicate NPCs
-alberta,179,141,5	duplicate(Pet Trader#1)	Pet Trader#2	4_M_JPNOJI
+alberta,179,141,5	duplicate(Comerciante Mascotas#1)	Comerciante Mascotas#2	4_M_JPNOJI

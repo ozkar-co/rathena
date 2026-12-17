@@ -8,6 +8,7 @@
 //= Brasilis Water Lily Quest
 //= Brasilis Dungeon Access Quest
 //= Iara (Buff reward. Repeatable, 24 hours.)
+//= Traduccion ES neutro LATAM (tuteo)
 //===== Changelog: ===========================================
 //= 1.0 First version. [L0ne_W0lf]
 //= 1.1 Hydra Ball (12408). [og2]
@@ -23,8 +24,8 @@
 brasilis,297,307,5	script	Angelo#br	1_M_04,{
 	if (BaseLevel < 40) {
 		mes "[Angelo]";
-		mes "Pets went out the village~!!";
-		mes "Gosh... what can I do... ?";
+		mes "¡Las mascotas salieron del pueblo~!!";
+		mes "Ay... ¿qué puedo hacer...?";
 		close;
 	}
 	if (checkquest(9032,PLAYTIME) == 2) {
@@ -32,21 +33,21 @@ brasilis,297,307,5	script	Angelo#br	1_M_04,{
 	}
 	if (checkquest(9032,PLAYTIME) == 0) {
 		mes "[Angelo]";
-		mes "The day is not finished yet.";
-		mes "You can only help once a day. Hehe.";
+		mes "El día todavía no termina.";
+		mes "Solo puedes ayudar una vez al día. Jeje.";
 		close;
 	}
 	if (checkquest(9030) == 1) {
 		mes "[Angelo]";
-		mes "My pets are in the field outside of the village.";
-		mes "Why did they leave? Please find them.";
+		mes "Mis mascotas están en el campo, fuera del pueblo.";
+		mes "¿Por qué se fueron? Por favor, encuéntralas.";
 		close;
 	}
 	if (checkquest(9031) == 1) {
 		mes "[Angelo]";
-		mes "Oh, thank you. You found all of 3 puppies.";
-		mes "Thanks a lot.";
-		mes "I hope this is useful to you. hoho.";
+		mes "Oh, gracias. Encontraste a los 3 cachorros.";
+		mes "Muchas gracias.";
+		mes "Espero que esto te sirva. Jojo.";
 		if (VIP_SCRIPT && vip_status(VIP_STATUS_ACTIVE))
 			getexp 75000,0;
 		else
@@ -63,13 +64,13 @@ brasilis,297,307,5	script	Angelo#br	1_M_04,{
 		close;
 	}
 	mes "[Angelo]";
-	mes "Are you an adventurer? You came here right on time.";
-	mes "Puppies have been disappearing.";
-	mes "And someone said that they saw them out on the field just outside the village....";
+	mes "¿Eres un aventurero? Llegaste justo a tiempo.";
+	mes "Los cachorros han estado desapareciendo.";
+	mes "Y alguien dijo que los vio en el campo, justo afuera del pueblo....";
 	next;
 	mes "[Angelo]";
-	mes "It's pretty difficult and dangerous to find 'em.";
-	mes "You have to find ^0000FF3 puppies^000000.";
+	mes "Es bastante difícil y peligroso encontrarlos.";
+	mes "Tienes que encontrar ^0000FF3 cachorros^000000.";
 	setquest 9030;
 	close;
 
@@ -88,29 +89,29 @@ OnGo:
 	end;
 }
 
--	script	Puppy#bra	-1,{
-	mes "[Puppy]";
-	mes "bow! wow wow!";
+-	script	Cachorro#bra	-1,{
+	mes "[Cachorro]";
+	mes "¡guau! ¡guau guau!";
 	if (checkquest(9030) == 1) {
 		if (brazil_kid < 3) {
 			next;
 			brazil_kid++;
 			mes "[" + strcharinfo(0) + "]";
 			if (brazil_kid == 3) {
-				mes "Good. I found all 3 puppies.";
-				mes "Now I need to go tell Angelo.";
+				mes "Bien. Encontré a los 3 cachorros.";
+				mes "Ahora tengo que ir a avisarle a Angelo.";
 				brazil_kid = 0;
 				erasequest 9030;
 				setquest 9031;
 			}
 			else {
-				mes "Ah... who's a good puppy?";
-				mes "Ok, where are the others?";
+				mes "Ah... ¿quién es un buen cachorro?";
+				mes "Ok, ¿dónde están los demás?";
 			}
 			if (compare(strnpcinfo(2),"1")) setarray .@i[0],2,3;
 			else if (compare(strnpcinfo(2),"2")) setarray .@i[0],1,3;
 			else setarray .@i[0],1,2;
-			donpcevent "Puppy#"+charat(strnpcinfo(2),0)+.@i[rand(2)]+"::OnEnable";
+			donpcevent "Cachorro#"+charat(strnpcinfo(2),0)+.@i[rand(2)]+"::OnEnable";
 			hideonnpc strnpcinfo(0);
 		}
 	}
@@ -129,18 +130,18 @@ OnDisable:
 	end;
 }
 
-bra_fild01,98,96,3	duplicate(Puppy#bra)	Puppy#a1	4_DOG01
-bra_fild01,59,116,5	duplicate(Puppy#bra)	Puppy#a2	4_DOG01
-bra_fild01,62,142,3	duplicate(Puppy#bra)	Puppy#a3	4_DOG01
-bra_fild01,80,163,3	duplicate(Puppy#bra)	Puppy#b1	4_DOG01
-bra_fild01,73,210,3	duplicate(Puppy#bra)	Puppy#b2	4_DOG01
-bra_fild01,80,210,3	duplicate(Puppy#bra)	Puppy#b3	4_DOG01
-bra_fild01,38,235,3	duplicate(Puppy#bra)	Puppy#c1	4_DOG01
-bra_fild01,307,64,3	duplicate(Puppy#bra)	Puppy#c2	4_DOG01
-bra_fild01,260,60,3	duplicate(Puppy#bra)	Puppy#c3	4_DOG01
-bra_fild01,234,101,3	duplicate(Puppy#bra)	Puppy#d1	4_DOG01
-bra_fild01,200,84,3	duplicate(Puppy#bra)	Puppy#d2	4_DOG01
-bra_fild01,176,63,5	duplicate(Puppy#bra)	Puppy#d3	4_DOG01
+bra_fild01,98,96,3	duplicate(Cachorro#bra)	Cachorro#a1	4_DOG01
+bra_fild01,59,116,5	duplicate(Cachorro#bra)	Cachorro#a2	4_DOG01
+bra_fild01,62,142,3	duplicate(Cachorro#bra)	Cachorro#a3	4_DOG01
+bra_fild01,80,163,3	duplicate(Cachorro#bra)	Cachorro#b1	4_DOG01
+bra_fild01,73,210,3	duplicate(Cachorro#bra)	Cachorro#b2	4_DOG01
+bra_fild01,80,210,3	duplicate(Cachorro#bra)	Cachorro#b3	4_DOG01
+bra_fild01,38,235,3	duplicate(Cachorro#bra)	Cachorro#c1	4_DOG01
+bra_fild01,307,64,3	duplicate(Cachorro#bra)	Cachorro#c2	4_DOG01
+bra_fild01,260,60,3	duplicate(Cachorro#bra)	Cachorro#c3	4_DOG01
+bra_fild01,234,101,3	duplicate(Cachorro#bra)	Cachorro#d1	4_DOG01
+bra_fild01,200,84,3	duplicate(Cachorro#bra)	Cachorro#d2	4_DOG01
+bra_fild01,176,63,5	duplicate(Cachorro#bra)	Cachorro#d3	4_DOG01
 
 // Suspicious Beach :: Suspicious_Beach.sc
 //============================================================
@@ -157,11 +158,11 @@ brasilis,192,133,6	script	Lucia#brasilis	4_F_BRZ_WOMAN,{
 	--------------------------------------------------- */
 	if (BaseLevel < 40) {
 		mes "[Lucia]";
-		mes "Hello.";
-		mes "I'm worried about ^FF0000Strange Hydra^000000's on";
-		mes "the south beach.";
-		mes "I hope some experienced adventurers";
-		mes "will come to help.";
+		mes "Hola.";
+		mes "Me preocupan las ^FF0000Hydra Extrañas^000000 de";
+		mes "la playa del sur.";
+		mes "Espero que algún aventurero experimentado";
+		mes "venga a ayudar.";
 		emotion ET_OHNO;
 		close;
 	}
@@ -169,45 +170,45 @@ brasilis,192,133,6	script	Lucia#brasilis	4_F_BRZ_WOMAN,{
 	.@nQState2 = checkquest(9029);
 	if (.@nQState1 == -1) {
 		mes "[Lucia]";
-		mes "Hello.";
-		mes "Have you come here to hunt ^FF0000Strange Hydra^000000s?";
+		mes "Hola.";
+		mes "¿Viniste a cazar ^FF0000Hydra Extrañas^000000?";
 		next;
-		switch(select("Yes.:No.:^006400What is happening here?^000000")) {
+		switch(select("Sí.:No.:^006400¿Qué está pasando aquí?^000000")) {
 		case 1:
 			setquest 9028;
 			getitem 12408,1; //Hydra_Ball
 			mes "[Lucia]";
-			mes "Here, take this ^006400Hydra Ball^000000.";
-			mes "Use it to capture a ^FF0000Strange Hydra^8B4513.^000000";
-			mes "I hope you can do it~!";
+			mes "Toma, esta ^006400Hydra Ball^000000.";
+			mes "Úsala para capturar una ^FF0000Hydra Extraña^8B4513.^000000";
+			mes "¡Espero que lo logres~!";
 			close;
 		case 2:
 			mes "[Lucia]";
-			mes "Ah, I misunderstood.";
-			mes "See you then.";
+			mes "Ah, te malentendí.";
+			mes "Nos vemos entonces.";
 			close;
 		case 3:
 		L_WhatHappen:
 			mes "[Lucia]";
-			mes "One day ^FF0000Strange Hydra^000000s";
-			mes "came here and surrounded the town.";
-			mes "We're not sure what attracted them but some say that it's because of you adventurers.";
+			mes "Un día llegaron ^FF0000Hydra Extrañas^000000";
+			mes "y rodearon el pueblo.";
+			mes "No estamos seguros de qué las atrajo, pero algunos dicen que es por ustedes, los aventureros.";
 			next;
 			mes "[Lucia]";
-			mes "In any case, to contain the ^FF0000Strange Hydra^000000s,";
-			mes "you have to use this specially designed tool a.k.a. a ^8B4513Hydra Ball^000000";
+			mes "De cualquier forma, para contener a las ^FF0000Hydra Extrañas^000000,";
+			mes "tienes que usar esta herramienta especial, también conocida como ^8B4513Hydra Ball^000000";
 			next;
 			mes "[Lucia]";
-			mes "If you still have the ^006400Hydra Ball^000000,";
-			mes "please use it on the ^FF0000Strange Hydra^000000s that";
-			mes "you can find at the beach.";
-			mes "If you are lucky, the tool will work perfectly.";
+			mes "Si todavía tienes la ^006400Hydra Ball^000000,";
+			mes "úsalas con las ^FF0000Hydra Extrañas^000000 que";
+			mes "puedes encontrar en la playa.";
+			mes "Si tienes suerte, la herramienta funcionará a la perfección.";
 			next;
 			mes "[Lucia]";
-			mes "I hope many adventurers";
-			mes "volunteer for this job.";
+			mes "Espero que muchos aventureros";
+			mes "se ofrezcan para este trabajo.";
 			mes " ";
-			mes "I really hate Hydra!";
+			mes "¡Realmente odio a las Hydra!";
 			emotion ET_CRY;
 			close;
 		}
@@ -215,12 +216,12 @@ brasilis,192,133,6	script	Lucia#brasilis	4_F_BRZ_WOMAN,{
 	else if ((.@nQState1 == 0) || (.@nQState1 == 1)) {
 		if (countitem(6221) > 0) {
 			mes "[Lucia]";
-			mes "Hello, you really did it!";
+			mes "¡Hola, de verdad lo lograste!";
 			if (checkweight(11502,3)) {
 				//mes "I don't have enough ^006400Hydra Ball^000000s to give you."; //Poorly translated by iRO?
-				mes "I hope you will come";
-				mes "again to help me.";
-				mes "Have a nice day~!";
+				mes "Espero que vuelvas";
+				mes "a ayudarme.";
+				mes "¡Que tengas un buen día~!";
 				delitem 6221,1; //Mystic_Leaf_Cat_Ball
 				completequest 9028;
 				//recall_completequest 9029;
@@ -239,27 +240,27 @@ brasilis,192,133,6	script	Lucia#brasilis	4_F_BRZ_WOMAN,{
 			}
 			else {
 				mes " ";
-				mes "I'd like to reward you,";
-				mes "however your bags are full.";
-				mes "Please make room and come back!";
+				mes "Me gustaría recompensarte,";
+				mes "pero tus bolsas están llenas.";
+				mes "¡Haz espacio y vuelve!";
 				close;
 			}
 		}
 		else {
 			mes "[Lucia]";
 			if (countitem(12408) < 1) {
-				mes "Did you need another ^006400Hydra Ball^000000?";
-				mes "I will give you one more.";
+				mes "¿Necesitabas otra ^006400Hydra Ball^000000?";
+				mes "Te doy una más.";
 				getitem 12408,1; //Leaf_Cat_Ball
 				close;
 			}
 			else {
-				mes "Any problems?";
+				mes "¿Algún problema?";
 				next;
-				switch(select("No.:^006400Tell me again what happened^000000")) {
+				switch(select("No.:^006400Cuéntame otra vez qué pasó^000000")) {
 				case 1:
 					mes "[Lucia]";
-					mes "Ok, please do me a favor.";
+					mes "Ok, por favor hazme el favor.";
 					close;
 				case 2:
 					goto L_WhatHappen;
@@ -269,33 +270,33 @@ brasilis,192,133,6	script	Lucia#brasilis	4_F_BRZ_WOMAN,{
 	}
 	else {
 		mes "[Lucia]";
-		mes "Oh, ^0000FF"+strcharinfo(0)+"^000000 you're back.";
+		mes "Oh, ^0000FF"+strcharinfo(0)+"^000000, volviste.";
 		.@nCheckTime = checkquest(9029,PLAYTIME);
 		if ((.@nCheckTime == 0) || (.@nCheckTime == 1)) {
-			mes "I'm so grateful for your help.";
-			mes "Each ^006400Hydra Ball^000000 is provided ^006400every 24 hours^000000";
-			mes "Please come at the appropriate time.";
+			mes "Estoy muy agradecida por tu ayuda.";
+			mes "Cada ^006400Hydra Ball^000000 se entrega ^006400cada 24 horas^000000";
+			mes "Por favor ven a la hora adecuada.";
 			close;
 		}
 		else {
 			//recall_completequest 9028;
 			if (.@nQState1 > -1) erasequest 9028;
 			completequest 9029;
-			mes "Did you come here to hunt ^FF0000Strange Hydra^000000s?";
+			mes "¿Viniste a cazar ^FF0000Hydra Extrañas^000000?";
 			next;
-			switch(select("Yes.:No.:^006400What is happening here?^000000")) {
+			switch(select("Sí.:No.:^006400¿Qué está pasando aquí?^000000")) {
 			case 1:
 				setquest 9028;
 				getitem 12408,1; //Leaf_Cat_Ball
 				mes "[Lucia]";
-				mes "Here, take this ^006400Hydra Ball^000000.";
-				mes "Use it to capture a ^FF0000Strange Hydra^8B4513.^000000";
-				mes "I hope you can do it~!";
+				mes "Toma, esta ^006400Hydra Ball^000000.";
+				mes "Úsala para capturar una ^FF0000Hydra Extraña^8B4513.^000000";
+				mes "¡Espero que lo logres~!";
 				close;
 			case 2:
 				mes "[Lucia]";
-				mes "Ah, I misunderstood.";
-				mes "See you then.";
+				mes "Ah, te malentendí.";
+				mes "Nos vemos entonces.";
 				close;
 			case 3:
 				goto L_WhatHappen;
@@ -314,100 +315,99 @@ OnTimer7000:
 	initnpctimer;
 	end;
 }
-
 // Guarana Quest :: brazil_tre.sc
 //============================================================
-brasilis,187,162,5	script	Candy Maker	4_M_BRZ_MAN1,{
+brasilis,187,162,5	script	Dulcero	4_M_BRZ_MAN1,{
 	if (!checkweight(1201,1)) {
-		mes "- You can't start the quest. Please reduce the weight in your inventory. -";
+		mes "- No puedes empezar la misión. Reduce el peso de tu inventorio. -";
 		close;
 	}
 	if (brazil_gua == 0) {
-		mes "[Candy Maker]";
-		mes "Yo, do you know a berry called ^FF0000Guarana^000000?";
+		mes "[Dulcero]";
+		mes "Oye, ¿conoces una baya llamada ^FF0000Guaraná^000000?";
 		next;
-		mes "[Candy Maker]";
-		mes "Guarana is a really special berry raised in a specific area, it relieves physical fatigue, and gives power to the body. It even detoxes waste from the body.";
+		mes "[Dulcero]";
+		mes "El guaraná es una baya muy especial que crece en una zona concreta: alivia la fatiga física, da fuerza al cuerpo e incluso desintoxica residuos del organismo.";
 		next;
-		mes "[Candy Maker]";
-		mes "I used to sell the candy made of it back in the day.";
-		mes "I got a prize sometimes every year in the <annual best product contest>. Those were the good 'ol days.";
+		mes "[Dulcero]";
+		mes "Antes vendía dulces hechos con ella.";
+		mes "Hasta gané premios casi todos los años en el <concurso anual al mejor producto>. Eran buenos tiempos.";
 		next;
-		mes "[Candy Maker]";
-		mes "Since then, the output of that fruit has reduced and the price has gone up so now candy ingredients were changed to coconuts or other tropical fruits instead. I miss the guarana candy.";
+		mes "[Dulcero]";
+		mes "Desde entonces, la producción de esa fruta bajó y el precio subió, así que los ingredientes de los dulces se cambiaron a coco u otras frutas tropicales. Extraño el dulce de guaraná.";
 		next;
-		switch(select("How can I taste this guarana candy?:End conversation.")) {
+		switch(select("¿Cómo puedo probar ese dulce de guaraná?:Terminar conversación.")) {
 		case 1:
-			mes "[Candy Maker]";
-			mes "Hmm? I already sold out of all my old supply.";
+			mes "[Dulcero]";
+			mes "¿Hmm? Ya vendí todo mi stock viejo.";
 			next;
-			mes "[Candy Maker]";
-			mes "But if you can find some guarana, I can make it for you.";
+			mes "[Dulcero]";
+			mes "Pero si encuentras algo de guaraná, puedo preparártelo.";
 			next;
-			switch(select("How do I find guarana?:End conversation.")) {
+			switch(select("¿Cómo encuentro guaraná?:Terminar conversación.")) {
 			case 1:
-				mes "[Candy Maker]";
-				mes "Will you find the guarana?? Hoooooh~";
+				mes "[Dulcero]";
+				mes "¿Vas a buscar el guaraná?? Hoooooh~";
 				next;
-				mes "[Candy Maker]";
-				mes "Can you find it?";
-				mes "It's probably very expensive.";
-				mes "Trading isn't my thing. Let me think.";
+				mes "[Dulcero]";
+				mes "¿Puedes encontrarlo?";
+				mes "Seguro es muy caro.";
+				mes "El comercio no es lo mío. Déjame pensar.";
 				next;
-				mes "[Candy Maker]";
-				mes "Let me introduce you to someone with whom I used to do guarana business with.";
-				mes "He might still be dealing it.";
+				mes "[Dulcero]";
+				mes "Te presento a alguien con quien hacía negocios de guaraná.";
+				mes "Tal vez todavía lo trafique.";
 				next;
-				mes "[Candy Maker]";
-				mes "His name is Cherto.";
-				mes "If you can't find him in the city, go to museum.";
-				mes "He's a vain person so he likes to act big.";
-				mes "He's probably wandering in the museum trying to show off to someone for sure.";
+				mes "[Dulcero]";
+				mes "Se llama Cherto.";
+				mes "Si no lo encuentras en la ciudad, ve al museo.";
+				mes "Es un tipo vanidoso, le gusta hacerse el importante.";
+				mes "Seguro anda por el museo presumiendo ante alguien.";
 				brazil_gua = 1;
 				setquest 2192;
 				close;
 			case 2:
-				mes "[Candy Maker]";
-				mes "Don't you want to try the guarana candy?";
+				mes "[Dulcero]";
+				mes "¿No quieres probar el dulce de guaraná?";
 				close;
 			}
 		case 2:
-			mes "[Candy Maker]";
-			mes "Those were the good 'ole days...";
+			mes "[Dulcero]";
+			mes "Esos sí que eran buenos tiempos...";
 			close;
 		}
 	}
 	else if (brazil_gua == 1) {
-		mes "[Candy Maker]";
-		mes "If you want to get the guarana, find Cherto.";
-		mes "Maybe he will be in the museum.";
+		mes "[Dulcero]";
+		mes "Si quieres conseguir guaraná, busca a Cherto.";
+		mes "Tal vez esté en el museo.";
 		close;
 	}
 	else if (brazil_gua == 10) {
 		if (!countitem(6237)) {
-			mes "- The guarana that I had has disappeared. -";
+			mes "- El guaraná que tenía desapareció. -";
 			close;
 		}
 		delitem 6237,1; //Guarana_Fruit
-		mes "[Candy Maker]";
-		mes "Did you get the guarana?";
+		mes "[Dulcero]";
+		mes "¿Conseguiste el guaraná?";
 		next;
-		mes "- You give the guarana to him. -";
+		mes "- Le das el guaraná. -";
 		next;
-		mes "[Candy Maker]";
-		mes "Wow! You have special talent.";
-		mes "It's the best thing I have ever seen so far. Cool~!";
+		mes "[Dulcero]";
+		mes "¡Wow! Tienes un talento especial.";
+		mes "Es lo mejor que he visto hasta ahora. ¡Genial~!";
 		next;
-		mes "[Candy Maker]";
-		mes "Good, let's make the candy~!";
-		mes "Long time no see my wonderful guarana candy...";
+		mes "[Dulcero]";
+		mes "Bien, ¡vamos a hacer el dulce~!";
+		mes "Cuánto tiempo sin ver mi maravilloso dulce de guaraná...";
 		next;
 		mes "- hash hash hash hash hash hash -";
 		mes "- hash hash hash hash hash hash -";
 		next;
-		mes "[Candy Maker]";
-		mes "Look! It's the popular guarana candy.";
-		mes "Try to savor its amazing taste hey~ take it easy. hahaha!!";
+		mes "[Dulcero]";
+		mes "¡Mira! El popular dulce de guaraná.";
+		mes "Prueba a saborearlo... hey~, despacio. ¡jajaja!!";
 		brazil_gua = 11;
 		completequest 2200;
 		getitem 12414,1; //Guarana_Candy
@@ -420,42 +420,42 @@ brasilis,187,162,5	script	Candy Maker	4_M_BRZ_MAN1,{
 		close;
 	}
 	else if (brazil_gua == 11) {
-		mes "[Candy Maker]";
-		mes "Guarana candy. That was the most unique masterpiece in my life for sure!";
+		mes "[Dulcero]";
+		mes "Dulce de guaraná. ¡Sin duda la obra más única de mi vida!";
 		next;
-		mes "[Candy Maker]";
-		mes "Since you helped me, guarana supply has been steadily rising.";
-		mes "So, naturally I'm back to making guarana candy.";
+		mes "[Dulcero]";
+		mes "Desde que me ayudaste, el suministro de guaraná ha ido subiendo con constancia.";
+		mes "Así que, naturalmente, volví a hacer dulce de guaraná.";
 		next;
-		mes "[Candy Maker]";
-		mes "What about it? Wanna buy some?";
-		mes "It's 4000 zeny each.";
+		mes "[Dulcero]";
+		mes "¿Qué dices? ¿Quieres comprar?";
+		mes "Cuesta 4000 zeny cada uno.";
 		next;
-		switch(select("Buy a Guarana Candy.:Cancel.")) {
+		switch(select("Comprar un Dulce de Guaraná.:Cancelar.")) {
 		case 1:
 			if (Zeny > 3999) {
-				mes "[Candy Maker]";
-				mes "Here is a delicious guarana candy.";
+				mes "[Dulcero]";
+				mes "Aquí tienes un delicioso dulce de guaraná.";
 				Zeny = Zeny-4000;
 				getitem 12414,1; //Guarana_Candy
 				close;
 			}
 			else {
-				mes "[Candy Maker]";
-				mes "What? You should say before if you don't have money!";
-				mes "Even if you are poor, I can't give this away for free.";
+				mes "[Dulcero]";
+				mes "¿Qué? ¡Debiste decir antes si no tenías dinero!";
+				mes "Aunque seas pobre, no puedo regalarlo.";
 				close;
 			}
 		case 2:
-			mes "[Candy Maker]";
-			mes "Sometimes some people don't like it due to it's arousal effect.";
+			mes "[Dulcero]";
+			mes "A veces a algunas personas no les gusta por su efecto estimulante.";
 			close;
 		}
 		close;
 	}
 	else {
-		mes "[Candy Maker]";
-		mes "Guarana candy. That was the most unique masterpiece in my life for sure!";
+		mes "[Dulcero]";
+		mes "Dulce de guaraná. ¡Sin duda la obra más única de mi vida!";
 		close;
 	}
 }
@@ -463,191 +463,191 @@ brasilis,187,162,5	script	Candy Maker	4_M_BRZ_MAN1,{
 bra_in01,95,179,3	script	Cherto	4_M_BRZ_MAN2,{
 	if (brazil_gua <= 1) {
 		mes "[Cherto]";
-		mes "Hmm... hey man, you are from outside, aren't you?";
+		mes "Hmm... oye, tú vienes de afuera, ¿verdad?";
 		next;
 		mes "[Cherto]";
-		mes "Cherto can figure it out even if it's the first time. You can't trick Cherto.";
-		mes "Cherto has sharp eyes like an eagle! Hahaha!";
+		mes "Cherto se da cuenta aunque sea la primera vez. No puedes engañar a Cherto.";
+		mes "¡Cherto tiene ojos agudos como un águila! ¡Jajaja!";
 		next;
 		mes "[Cherto]";
-		mes "Ok, ok. Yes, yes. I see!";
+		mes "Ok, ok. Sí, sí. ¡Ya veo!";
 		next;
 		mes "[Cherto]";
-		mes "Anyway, you arrived in Brasilis but don't know what to do?";
-		mes "Am I right?";
-		mes "You don't know how fortunate you are to have found a really proper helper as myself.";
+		mes "En fin, llegaste a Brasilis pero no sabes qué hacer?";
+		mes "¿Acerté?";
+		mes "No sabes qué suerte tienes de haber encontrado a un ayudante tan adecuado como yo.";
 		next;
 		mes "[Cherto]";
-		mes "Cherto takes it by your expression that you want to say, ''You are a master!'' Right?";
-		mes "Cherto, I can read and figure out all at once! That is written in your face!";
+		mes "Cherto nota por tu expresión que quieres decir: ''¡Eres un maestro!'' ¿Cierto?";
+		mes "¡Cherto lee y lo entiende todo de una! ¡Está escrito en tu cara!";
 		next;
 		if (brazil_gua == 0) {
 			mes "[Cherto]";
-			mes "Cherto would love to stay here and explain everything to you but he is a busy man.";
+			mes "A Cherto le encantaría quedarse a explicarte todo, pero es un hombre ocupado.";
 			close;
 		}
 		else {// brazil_gua == 1
 			mes "[Cherto]";
-			mes "If you have a curious thing to ask to Cherto. Cherto will be kind enough to answer.";
+			mes "Si tienes algo curioso que preguntarle a Cherto, Cherto tendrá la amabilidad de responder.";
 			next;
-			select("Guarana?");
+			select("¿Guaraná?");
 			mes "[Cherto]";
-			mes "What? Do you want to find a guarana?";
-			next;
-			mes "[Cherto]";
-			mes "Guarana is only raised in this area, it has a soft inside and is coverd with a light fur.";
-			mes "It seems a little bit weird but the flower is really big and smells beautiful.";
+			mes "¿Qué? ¿Quieres encontrar guaraná?";
 			next;
 			mes "[Cherto]";
-			mes "A long time ago, guarana was used to relieve desease and thirst. But recently it's getting popular to revitalize body power and increase blood circulation.";
+			mes "El guaraná solo crece en esta zona; tiene un interior suave y está cubierto de un pelito fino.";
+			mes "Se ve un poco raro, pero la flor es enorme y huele hermoso.";
 			next;
 			mes "[Cherto]";
-			mes "Although it has such great effects, Cherto is sorry to inform you that we can't get it anymore.";
-			next;
-			select("Whaaaat??");
-			mes "[Cherto]";
-			mes "For a while now, guarana berries haven't been growing here.";
+			mes "Hace mucho, el guaraná se usaba para aliviar enfermedades y la sed. Pero últimamente se popularizó para revitalizar el cuerpo y mejorar la circulación.";
 			next;
 			mes "[Cherto]";
-			mes "Even if Cherto managed to find one, it will rot quickly.";
+			mes "Aunque tiene efectos tan grandes, Cherto lamenta informarte que ya no podemos conseguirlo.";
+			next;
+			select("¿Quéééé??");
+			mes "[Cherto]";
+			mes "Desde hace un tiempo, las bayas de guaraná no crecen por aquí.";
 			next;
 			mes "[Cherto]";
-			mes "If only it didn't happen!";
-			next;
-			select("What are you talking about?");
-			mes "[Cherto]";
-			mes "Quiet!!!!!!!!!!!!!!!!";
-			mes "This story has been forbidden! Someone might be listening to our conversation...";
+			mes "Aunque Cherto lograra encontrar una, se pudriría rápido.";
 			next;
 			mes "[Cherto]";
-			mes "If Cherto tells you, you might get us into trouble. But you look like you really wanna know so let me give you a tip.";
-			mes "Come closer. Cherto will whisper so nobody can listen in.";
+			mes "¡Si solo no hubiera pasado eso!";
+			next;
+			select("¿De qué estás hablando?");
+			mes "[Cherto]";
+			mes "¡¡¡¡¡¡¡Silencio!!!!!!!";
+			mes "¡Esta historia está prohibida! Alguien podría estar escuchando nuestra conversación...";
+			next;
+			mes "[Cherto]";
+			mes "Si Cherto te lo cuenta, podrías meternos en problemas. Pero pareces querer saberlo de verdad, así que te doy una pista.";
+			mes "Acércate. Cherto te susurrará para que nadie escuche.";
 			brazil_gua = 2;
 			close;
 		}
 	}
 	else if (brazil_gua == 2) {
 		mes "[Cherto]";
-		mes "A Guarana boy was born.";
+		mes "Nació un niño Guaraná.";
 		next;
-		select("Guarana kid?");
+		select("¿Niño Guaraná?");
 		mes "[Cherto]";
-		mes "There was woman who was an expert botanist.";
-		mes "The woman was really popular to all living creatures.";
-		next;
-		mes "[Cherto]";
-		mes "At around the time her baby was born, she started a guarana farm. For some reason, her brothers were jealous so they destroyed the farm and disappeared.";
-		mes "That kind of story...";
+		mes "Había una mujer que era botánica experta.";
+		mes "Esa mujer era muy querida por todas las criaturas vivas.";
 		next;
 		mes "[Cherto]";
-		mes "We can't be sure that baby was born in the world but since that time, all guarana in Brasilis disappeared.";
+		mes "Alrededor de cuando nació su bebé, empezó una granja de guaraná. Por alguna razón, sus hermanos tuvieron celos, destruyeron la granja y desaparecieron.";
+		mes "Ese tipo de historia...";
 		next;
 		mes "[Cherto]";
-		mes "Who is the guarana kid?";
-		mes "Pedro who is famous as a greedy man?";
-		mes "Meto who can't endure about all the fruits?";
-		mes "Hovenue who is gloomy?";
-		mes "They might know~!";
+		mes "No podemos estar seguros de que el bebé haya nacido al mundo, pero desde entonces todo el guaraná de Brasilis desapareció.";
 		next;
 		mes "[Cherto]";
-		mes "What about you?";
-		mes "Who is the guarana kid?";
-		mes "Will you figure out it? hohohhhhh~";
+		mes "¿Quién es el niño guaraná?";
+		mes "¿Pedro, famoso por ser avaro?";
+		mes "¿Meto, que no resiste ninguna fruta?";
+		mes "¿Hovenue, el sombrío?";
+		mes "¡Tal vez ellos sepan~!";
+		next;
+		mes "[Cherto]";
+		mes "¿Y tú?";
+		mes "¿Quién es el niño guaraná?";
+		mes "¿Lo vas a descubrir? jojoohhhh~";
 		brazil_gua = 3;
 		changequest 2192,2193;
 		close;
 	}
 	else if (brazil_gua == 3) {
 		mes "[Cherto]";
-		mes "Can you find the guarana kid?";
-		mes "Maybe yes? Maybe no?";
+		mes "¿Puedes encontrar al niño guaraná?";
+		mes "¿Tal vez sí? ¿Tal vez no?";
 		close;
 	}
 	else if (brazil_gua == 4) {
 		mes "[Cherto]";
-		mes "Did you find guarana kid?";
+		mes "¿Encontraste al niño guaraná?";
 		next;
-		mes "- I tell Cherto about the kid making animal-like sounds. -";
-		next;
-		mes "[Cherto]";
-		mes "Hoooh. That's unbelievable.";
-		mes "That kid might be a guarana kid. Sure...";
-		mes "According to the story the kid can have conversations with animals.";
+		mes "- Le cuento a Cherto sobre el niño que hace sonidos de animales. -";
 		next;
 		mes "[Cherto]";
-		mes "If he can make crying sounds of animals, they might be able to converse!";
+		mes "Hoooh. Es increíble.";
+		mes "Ese niño podría ser el niño guaraná. Claro...";
+		mes "Según la historia, el niño puede conversar con animales.";
+		next;
+		mes "[Cherto]";
+		mes "¡Si puede hacer sonidos de animales, tal vez puedan conversar!";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Now, what can I do?";
-		mes "If he is the kid from the legend, is there any way to raise the guarana again?";
+		mes "Ahora, ¿qué puedo hacer?";
+		mes "Si es el niño de la leyenda, ¿hay alguna forma de hacer crecer el guaraná otra vez?";
 		next;
 		mes "[Cherto]";
-		mes "Haha!! What'd Cherto say?";
-		mes "Cherto knows all~!!";
-		mes "Cherto's already thought";
-		mes "of the next step.";
+		mes "¡Jaja!! ¿Qué dijo Cherto?";
+		mes "¡Cherto lo sabe todo~!!";
+		mes "Cherto ya pensó";
+		mes "el siguiente paso.";
 		next;
 		mes "[Cherto]";
-		mes "In Brasilis there is an expert Mage.";
-		mes "His name is Paje.";
-		mes "Take this note over to him.";
-		mes "He will show the solution for you and the kid.";
+		mes "En Brasilis hay un Mago experto.";
+		mes "Se llama Paje.";
+		mes "Llévale esta nota.";
+		mes "Él te mostrará la solución a ti y al niño.";
 		brazil_gua = 5;
 		changequest 2194,2195;
 		close;
 	}
 	else {
 		mes "[Cherto]";
-		mes "hoho tickle~tickle~~~~!!!";
+		mes "jojo cosquillas~cosquillas~~~~!!!";
 		close;
 	}
 }
 
-brasilis,203,64,3	script	Strange Kid#bra	4_M_KID1,{
+brasilis,203,64,3	script	Niño extraño#bra	4_M_KID1,{
 	if (brazil_gua < 3) {
-		mes "[Strange Kid]";
+		mes "[Niño extraño]";
 		mes "................";
 		close;
 	}
 	else if (brazil_gua == 3) {
-		mes "[Strange Kid]";
+		mes "[Niño extraño]";
 		mes "................";
 		next;
-		if(select("Try to talk.:Pretend to pass by.") == 2) {
-			mes "[Strange Kid]";
+		if(select("Intentar hablar.:Pretender pasar de largo.") == 2) {
+			mes "[Niño extraño]";
 			mes "................";
 			close;
 		}
-		mes "What can I say to him?";
+		mes "¿Qué le puedo decir?";
 		next;
 		while(1) {
-			switch(select("What's your name?:How old are you?:What are you doing?:End conversation.")) {
+			switch(select("¿Cómo te llamas?:¿Cuántos años tienes?:¿Qué estás haciendo?:Terminar conversación.")) {
 			case 1:
-				mes "[Strange Kid]";
+				mes "[Niño extraño]";
 				mes "Kaaaaaaao~";
 				mes "Grrrrrrrrr - kaaan-";
 				next;
 				break;
 			case 2:
-				mes "[Strange Kid]";
+				mes "[Niño extraño]";
 				mes "Booooowoooooo-";
 				mes "Booooowoooooo- -";
 				next;
 				break;
 			case 3:
-				mes "[Strange Kid]";
-				mes "chamber pot braeee chamber pot brae chamber pot brae -";
+				mes "[Niño extraño]";
+				mes "orinal braeee orinal brae orinal brae -";
 				mes "Bbeeeebbeee -";
 				next;
 				break;
 			case 4:
-				mes "[Strange Kid]";
+				mes "[Niño extraño]";
 				mes "Kaaaaaaao~";
 				mes "Grrrrrrrrr - kaaan-";
 				next;
 				mes "["+strcharinfo(0)+"]";
-				mes "He makes strange sound like an animals.";
-				mes "Should I ask advice from Cherto?";
+				mes "Hace sonidos raros, como de animales.";
+				mes "¿Debería pedirle consejo a Cherto?";
 				brazil_gua = 4;
 				changequest 2193,2194;
 				close;
@@ -656,88 +656,88 @@ brasilis,203,64,3	script	Strange Kid#bra	4_M_KID1,{
 	}
 	else if (brazil_gua == 4) {
 		mes "["+strcharinfo(0)+"]";
-		mes "He makes strange sounds like an animal.";
-		mes "Should I ask advice from Cherto?";
+		mes "Hace sonidos raros, como de un animal.";
+		mes "¿Debería pedirle consejo a Cherto?";
 		close;
 	}
 	else if ((brazil_gua > 4) && (brazil_gua < 9)) {
-		mes "[Strange Kid]";
-		mes "Ah...? ah.....?";
+		mes "[Niño extraño]";
+		mes "¿Ah...? ¿ah.....?";
 		close;
 	}
 	else if (brazil_gua == 9) {
-		mes "[Strange Kid]";
+		mes "[Niño extraño]";
 		mes "ah... ahah.....";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "I don't have a story but there are lots of friends waiting outside.";
+		mes "No traigo una historia, pero hay muchos amigos esperándote afuera.";
 		next;
-		mes "- You give the feather, fresh meat and branch of grapes to the kid -";
+		mes "- Le das la pluma, la carne fresca y el racimo de uvas al niño -";
 		next;
-		mes "[Strange Kid]";
+		mes "[Niño extraño]";
 		mes "Ah.............";
 		next;
-		mes "[Strange Kid]";
+		mes "[Niño extraño]";
 		mes "Un, uhh....";
-		mes "mooo... mommy.....";
+		mes "maa... mami.....";
 		next;
-		mes "[Strange Kid]";
+		mes "[Niño extraño]";
 		mes "Ah..........";
-		mes "bird....";
-		mes "mon, mon, mon...key......";
-		mes "boo, booow...........";
+		mes "pájaro....";
+		mes "mon, mon, mon...o......";
+		mes "gua, guau...........";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Dog?!";
-		mes "kkk yes. Lots of friends want to meet you.";
-		mes "Don't be lonely anymore and be happy with your friends.";
+		mes "¿¡Perro?!";
+		mes "kkk sí. Muchos amigos quieren conocerte.";
+		mes "No estés más solo y sé feliz con tus amigos.";
 		next;
-		mes "[Strange Kid]";
-		mes "ah....he...hehe....";
+		mes "[Niño extraño]";
+		mes "ah....je...jeje....";
 		next;
-		mes "- He starts to smile lightly and laughs. -";
+		mes "- Empieza a sonreír suavemente y se ríe. -";
 		next;
-		mes "[Strange Kid]";
-		mes "Ye......yes.......";
-		mes "tha... than......thank......yo.........you.";
+		mes "[Niño extraño]";
+		mes "Sí......sí.......";
+		mes "gra... gra......gracias......gra.........cias.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Alright such a cute smile!";
-		mes "Be a happy kid as always.";
+		mes "¡Bien, qué sonrisa tan linda!";
+		mes "Sé un niño feliz, como siempre.";
 		next;
-		mes "[Strange Kid]";
+		mes "[Niño extraño]";
 		mes "Uh......";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "what?";
+		mes "¿qué?";
 		next;
-		mes "[Strange Kid]";
-		mes "hey..........";
+		mes "[Niño extraño]";
+		mes "oye..........";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Do you want to say anything?";
+		mes "¿Quieres decir algo?";
 		next;
-		mes "- You get closer and pretend to take caution. -";
+		mes "- Te acercas y finges poner atención. -";
 		next;
 		emotion ET_CHUP;
-		mes "(kiss~)";
+		mes "(beso~)";
 		next;
-		mes "- The kid laughs again lightly then puts something in your hand. -";
+		mes "- El niño se ríe otra vez suavemente y te pone algo en la mano. -";
 		next;
-		mes "- It's a fresh berry that's colored red and hard. -";
+		mes "- Es una baya fresca, de color rojo y dura. -";
 		next;
-		mes "[Strange Kid]";
-		mes "ga...ra..........na...";
+		mes "[Niño extraño]";
+		mes "gua...ra..........ná...";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Oops, guarana berry?";
-		mes "Ah! Thank you very much!";
+		mes "Uy, ¿baya de guaraná?";
+		mes "¡Ah! ¡Muchas gracias!";
 		emotion ET_CHUPCHUP, playerattached();
 		emotion ET_SMILE;
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "If I have this, I can make a guarana candy.";
-		mes "I better find that Candy Maker!";
+		mes "Con esto puedo hacer un dulce de guaraná.";
+		mes "¡Más me vale encontrar a ese Dulcero!";
 		brazil_gua = 10;
 		changequest 2199,2200;
 		getitem 6237,1; //Guarana_Fruit
@@ -745,59 +745,59 @@ brasilis,203,64,3	script	Strange Kid#bra	4_M_KID1,{
 	}
 	else if (brazil_gua == 10) {
 		if (!countitem(6237)) {
-			mes "[Strange Kid]";
-			mes "He.........";
+			mes "[Niño extraño]";
+			mes "Él.........";
 			getitem 6237,1; //Guarana_Fruit
 			close;
 		}
 	}
 	else {
-		mes "- The kid is smiling. -";
+		mes "- El niño sonríe. -";
 		close;
 	}
 }
 
-brasilis,56,224,7	script	Mage Paje#bra	4_M_BIBI,{
-	mes "[Mage Paje]";
+brasilis,56,224,7	script	Mago Paje#bra	4_M_BIBI,{
+	mes "[Mago Paje]";
 	mes "Abracadabra~";
 	specialeffect EF_POISONHIT,AREA,"Poring#bra";
 	setarray .@display[0],800,876,909;
 	setnpcdisplay "Poring#bra",.@display[rand(3)];
 	if (brazil_gua != 5) close;
 	next;
-	mes "[Mage Paje]";
-	mes "Ohoooh~!";
-	mes "I have a guest.";
-	mes "Good to see you.";
-	mes "I am the Mage Paje.";
+	mes "[Mago Paje]";
+	mes "¡Ohoooh~!";
+	mes "Tengo un visitante.";
+	mes "Qué gusto verte.";
+	mes "Soy el Mago Paje.";
 	next;
 	mes "["+strcharinfo(0)+"]";
-	mes "Hello. Mr. Cherto told me to find you.";
+	mes "Hola. El Sr. Cherto me dijo que te buscara.";
 	next;
-	mes "[Mage Paje]";
-	mes "Um.. Mr. Cherto? What's happened?";
-	mes "Have you come here to ask about lots of weird rumors?";
+	mes "[Mago Paje]";
+	mes "Um.. ¿el Sr. Cherto? ¿Qué pasó?";
+	mes "¿Viniste a preguntar por un montón de rumores raros?";
 	next;
-	mes "- You give the note to Paje-";
+	mes "- Le das la nota a Paje-";
 	next;
-	mes "[Mage Paje]";
+	mes "[Mago Paje]";
 	mes "Ohoooh~";
-	mes "Hmm gosh.. that's what happened.";
+	mes "Hmm vaya.. eso es lo que pasó.";
 	next;
-	mes "[Mage Paje]";
-	mes "I can't help you directly.";
-	mes "But I will give you simple magic so you can figure it out by yourself.";
+	mes "[Mago Paje]";
+	mes "No puedo ayudarte directamente.";
+	mes "Pero te daré una magia sencilla para que lo resuelvas tú mismo.";
 	next;
-	select("What kind of magic?");
-	mes "[Mage Paje]";
-	mes "It's a magic that will make you appear as an animal to other animals. Pretty cool huh?";
+	select("¿Qué clase de magia?");
+	mes "[Mago Paje]";
+	mes "Es una magia que te hará parecer un animal ante otros animales. ¿Genial, no?";
 	next;
-	mes "[Mage Paje]";
-	mes "Ok~ I will give you the magic.";
-	mes "Most animals are really sensitive so they might be aware of it. Find a Toucan in the field that's oblivious to the spell. You'll know when you talk to it.";
+	mes "[Mago Paje]";
+	mes "Ok~ te doy la magia.";
+	mes "La mayoría de los animales son muy sensibles, así que podrían notarlo. Busca un Tucán en el campo que no note el hechizo. Lo sabrás cuando le hables.";
 	next;
-	mes "[Mage Paje]";
-	mes "Good luck~!";
+	mes "[Mago Paje]";
+	mes "¡Buena suerte~!";
 	brazil_gua = 6;
 	changequest 2195,2196;
 	specialeffect2 EF_ASSUMPTIO;
@@ -806,51 +806,51 @@ brasilis,56,224,7	script	Mage Paje#bra	4_M_BIBI,{
 
 brasilis,59,226,3	script	Poring#bra	4_PORING,{}
 
-bra_fild01,75,83,5	script	Toucan#bra	2073,2,2,{
+bra_fild01,75,83,5	script	Tucán#bra	2073,2,2,{
 OnTouch:
 	if (brazil_gua == 6) {
-		mes "[Toucan]";
-		mes "Baaeecc!";
-		mes "I've never seen you before.";
-		mes "Baaeec!";
+		mes "[Tucán]";
+		mes "¡Baaeecc!";
+		mes "Nunca te había visto.";
+		mes "¡Baaeec!";
 		next;
-		mes "[Toucan]";
-		mes "It's the middle of the new and old continent... I know I've never seen you before but you seem familiar, like a woman dancing a samba. ";
+		mes "[Tucán]";
+		mes "Es el medio entre el continente nuevo y el viejo... sé que nunca te había visto, pero me resultas familiar, como una mujer bailando samba. ";
 		next;
-		select("What are you talking about?");
-		mes "[Toucan]";
-		mes "I can feel some similar power like guarana kid. bbaaaeeeccc!";
+		select("¿De qué estás hablando?");
+		mes "[Tucán]";
+		mes "Siento un poder similar al del niño guaraná. ¡bbaaaeeeccc!";
 		next;
-		mes "[Toucan]";
-		mes "That kid has had a really lonely time, baaecc! Perhaps you are a friend of him? Baaeec!!";
+		mes "[Tucán]";
+		mes "Ese niño ha pasado un tiempo muy solo, ¡baaecc! ¿Tal vez eres amigo suyo? ¡¡Baaeec!!";
 		next;
-		select("Not yet... but I want to be a friend.");
-		mes "[Toucan]";
-		mes "The kid who received care from guarana woman is also a friend of animals. Bbaaeecc!";
+		select("Todavía no... pero quiero serlo.");
+		mes "[Tucán]";
+		mes "El niño que recibió el cuidado de la mujer guaraná también es amigo de los animales. ¡Bbaaeecc!";
 		next;
-		mes "[Toucan]";
-		mes "I'd like to give the symbol of a toucan representative for the kid. Bbaaeecc!";
+		mes "[Tucán]";
+		mes "Me gustaría darle el símbolo de un tucán representativo al niño. ¡Bbaaeecc!";
 		next;
-		mes "[Toucan]";
-		mes "If you want to relieve his loneliness, can you help me?";
+		mes "[Tucán]";
+		mes "Si quieres aliviar su soledad, ¿puedes ayudarme?";
 		next;
-		select("Absolutely!");
-		mes "[Toucan]";
-		mes "It's my feather.";
-		mes "Send it to the kid.";
-		mes "We will keep our promise of friendship between guarana kid and Toucan forever. Bbaaeecc!";
+		select("¡Claro!");
+		mes "[Tucán]";
+		mes "Es mi pluma.";
+		mes "Entrégasela al niño.";
+		mes "Mantendremos nuestra promesa de amistad entre el niño guaraná y el Tucán para siempre. ¡Bbaaeecc!";
 		next;
-		mes "- You take a feather from Toucan. - ";
+		mes "- Tomas una pluma del Tucán. - ";
 		next;
-		mes "[Toucan]";
-		mes "There have to be others around here like me.";
-		mes "Why don't you find a jaguar Bbaaeecc!";
+		mes "[Tucán]";
+		mes "Tiene que haber otros como yo por aquí.";
+		mes "¡Por qué no buscas un jaguar Bbaaeecc!";
 		next;
-		mes "[Toucan]";
-		mes "I will give a blessing from Toucan to you.";
+		mes "[Tucán]";
+		mes "Te daré una bendición del Tucán.";
 		next;
-		mes "[Toucan]";
-		mes "Fly fly far away. bbaaaeeeccckkk--!";
+		mes "[Tucán]";
+		mes "Vuela, vuela lejos. bbaaaeeeccckkk--!";
 		brazil_gua = 7;
 		changequest 2196,2197;
 		specialeffect2 EF_SEISMICWEAPON;
@@ -859,8 +859,8 @@ OnTouch:
 		end;
 	}
 	else {
-		mes "[Toucan]";
-		mes "Bbbaaeec~! Baaeec~!";
+		mes "[Tucán]";
+		mes "¡Bbbaaeec~! ¡Baaeec~!";
 		close;
 	}
 	end;
@@ -873,47 +873,47 @@ OnTouch_:
 		mes "Hhooww..hhooww.....";
 		next;
 		mes "[Jaguar]";
-		mes "Smelling! This smell is from a human!";
-		mes "Somewhere, a human!";
-		mes "I got it. You are!!!";
+		mes "¡Olor! ¡Este olor es de un humano!";
+		mes "¡En algún lado, un humano!";
+		mes "¡Lo tengo. ¡Eres tú!!!";
 		specialeffect EF_HIT1,AREA,"Jaguar#bra";
 		emotion ET_HUK, playerattached();
 		next;
 		mes "[Jaguar]";
-		mes "Don't be afraid human.";
-		mes "I don't have enough power to hunt humans, just waiting time to end my lifetime in this jungle.";
+		mes "No tengas miedo, humano.";
+		mes "No tengo fuerza suficiente para cazar humanos; solo espero el final de mi vida en esta jungla.";
 		next;
 		mes "[Jaguar]";
-		mes "Anyway you can talk with me, are you a guarana kid?";
+		mes "De todos modos, puedes hablar conmigo: ¿eres un niño guaraná?";
 		next;
-		select("Yes? N...o......actually....");
+		select("¿Sí? N...o......en realidad....");
 		mes "[Jaguar]";
-		mes "The son of guarana woman became our friend also.";
-		mes "They treated all life preciously.";
-		mes "I hope you are same the as her.";
-		next;
-		mes "[Jaguar]";
-		mes "Bird's chirpings informed me.";
-		mes "The son of guarana woman has a diseased heart.";
-		mes "Her brothers made him lonely, don't you think?";
+		mes "El hijo de la mujer guaraná también se volvió nuestro amigo.";
+		mes "Trataban toda la vida con aprecio.";
+		mes "Espero que tú seas igual que ella.";
 		next;
 		mes "[Jaguar]";
-		mes "Here is fresh meat that I hunted just a few days ago.";
-		mes "Take it and give it to the poor kid.";
+		mes "Los trinos de las aves me informaron.";
+		mes "El hijo de la mujer guaraná tiene el corazón enfermo.";
+		mes "Sus hermanos lo dejaron solo, ¿no crees?";
 		next;
 		mes "[Jaguar]";
-		mes "I can give this tiny thing to you so, don't forget it.";
-		mes "The jungle will welcome you whenever!";
-		next;
-		mes "- You get fresh meat from Jaguar. -";
+		mes "Aquí hay carne fresca que cazé hace unos días.";
+		mes "Tómala y dásela al pobre niño.";
 		next;
 		mes "[Jaguar]";
-		mes "Monkey, who's always meddling with others, wants to meet you.";
+		mes "Puedo darte esta pequeña cosa, así que no lo olvides.";
+		mes "¡La jungla te dará la bienvenida cuando quieras!";
+		next;
+		mes "- Recibes carne fresca del Jaguar. -";
 		next;
 		mes "[Jaguar]";
-		mes "I will give you a Jaguar's high blessing.";
-		mes "Go to monkey by flowing through the wind like a bee.";
-		mes "Let's meet again my friend!";
+		mes "El mono, que siempre se mete con los demás, quiere conocerte.";
+		next;
+		mes "[Jaguar]";
+		mes "Te daré la alta bendición de un Jaguar.";
+		mes "Ve hacia el mono fluyendo con el viento como una abeja.";
+		mes "¡Nos vemos de nuevo, amigo!";
 		brazil_gua = 8;
 		changequest 2197,2198;
 		close2;
@@ -930,106 +930,105 @@ OnTouch_:
 
 bra_fild01,245,53,3	script	#Monkeybra	1057,{}
 
-bra_fild01,245,52,3	script	Monkey#bra	HIDDEN_NPC,{
+bra_fild01,245,52,3	script	Mono#bra	HIDDEN_NPC,{
 	if (brazil_gua == 8) {
-		mes "[Monkey]";
-		mes "What is it??!!";
-		mes "We don't tolerate humans? Get out~!!";
+		mes "[Mono]";
+		mes "¿¡Qué es esto!!?";
+		mes "¿No toleramos humanos? ¡Fuera~!!";
 		next;
-		mes "[Monkey]";
-		mes "Nono... wait.... that scent!!";
-		mes "I can smell Jaguar from you, who are you?";
-		mes "Gosh, maybe there's no jaguar without fur and weird shape!";
+		mes "[Mono]";
+		mes "Nonono... espera.... ¡¡ese aroma!!";
+		mes "Huelo a Jaguar en ti, ¿quién eres?";
+		mes "¡Caray, tal vez no haya jaguar sin pelaje y de forma rara!";
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "........................";
-		mes "Are you saying that I look like an animal?!?!";
+		mes "¿¡Estás diciendo que me veo como un animal!?!?";
 		next;
-		mes "[Monkey]";
-		mes "Uh? Aren't you a jaguar?";
+		mes "[Mono]";
+		mes "¿Uh? ¿No eres un jaguar?";
 		next;
-		mes "[Monkey]";
-		mes "Ahhha. Jaguar send you to me, right?? kkkikkki";
-		mes "But you don't look like guarana kid.";
+		mes "[Mono]";
+		mes "Ahhha. El Jaguar te envió a mí, ¿verdad?? kkkikkki";
+		mes "Pero no te ves como el niño guaraná.";
 		next;
-		select("I've come here to help him.");
-		mes "[Monkey]";
-		mes "I heard guarana kid became lonely, is he?";
-		mes "We are experts in acrobatic acts, does kid like it?? kkkickkksk!";
+		select("Vine a ayudarlo.");
+		mes "[Mono]";
+		mes "Oí que el niño guaraná se volvió solo, ¿es así?";
+		mes "Somos expertos en actos acrobáticos, ¿al niño le gustará?? ¡kkkickkksk!";
 		next;
-		mes "[Monkey]";
-		mes "Give this branch of grapes to guarana kid.";
-		mes "We will make him have fun during the whole night whenever he comes to us!! kkkickkksk!";
+		mes "[Mono]";
+		mes "Dale este racimo de uvas al niño guaraná.";
+		mes "¡Haremos que se divierta toda la noche cuando venga a vernos!! ¡kkkickkksk!";
 		next;
-		mes "- You get a bunch of grapes from Monkey. -";
+		mes "- Recibes un racimo de uvas del Mono. -";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Good~ Now it's time to go back to the kid~!!";
+		mes "Bien~ ¡Ahora es hora de volver con el niño~!!";
 		brazil_gua = 9;
 		changequest 2198,2199;
 		close;
 	}
 	else {
-		mes "[Monkey]";
-		mes "kkkickkksk!";
+		mes "[Mono]";
+		mes "¡kkkickkksk!";
 		close;
 	}
 }
-
 // Water Lily Quest :: brazil_tre.sc
 //============================================================
-brasilis,203,286,3	script	Botanist Karmen#bra	4_F_HUWOMAN,{
+brasilis,203,286,3	script	Botánica Karmen#bra	4_F_HUWOMAN,{
 	if (brazil_regia == 0) {
 		mes "[Karmen]";
-		mes "Brasilis' climate is special.";
-		mes "This climate offers special cases in botany classes different from any other regions of the world.";
+		mes "El clima de Brasilis es especial.";
+		mes "Este clima ofrece casos especiales en botánica distintos a cualquier otra región del mundo.";
 		next;
 		mes "[Karmen]";
-		mes "The plants here have robust frames and are clear and colorful.";
-		mes "Here the plants are really huge and we can feel their presence.";
+		mes "Las plantas aquí tienen estructuras robustas y son claras y coloridas.";
+		mes "Aquí las plantas son enormes y se siente su presencia.";
 		next;
 		mes "[Karmen]";
-		mes "One of them, a Water Lily, is a really gorgeous and unique plant.";
-		mes "This flower is quite sensitive so it doesn't bloom everywhere.";
+		mes "Una de ellas, el Nenúfar, es una planta realmente hermosa y única.";
+		mes "Esta flor es bastante sensible, así que no florece en todas partes.";
 		next;
-		if(select("Interesting.:End conversation.") == 2) {
+		if(select("Interesante.:Terminar conversación.") == 2) {
 			mes "[Karmen]";
-			mes "I guess you aren't interested in botany.";
+			mes "Supongo que no te interesa la botánica.";
 			close;
 		}
 		mes "[Karmen]";
-		mes "It doesn't appear easily and it is a mysterious flower even to the natives, so the Brasilis people believe that a person will get great luck if someone finds it.";
+		mes "No aparece fácilmente y es una flor misteriosa incluso para los nativos, así que la gente de Brasilis cree que quien la encuentra tendrá gran suerte.";
 		next;
 		mes "[Karmen]";
-		mes "As a botanist, I have been hanging around here to find the lucky flower but as I expected, it hasn't shown itself yet.";
+		mes "Como botánica, he estado rondando por aquí para encontrar la flor de la suerte, pero como esperaba, aún no se ha mostrado.";
 		next;
 		mes "[Karmen]";
-		mes "I believe that with enough perseverence, this flower will show me it's beautiful brilliance.";
+		mes "Creo que con suficiente perseverancia, esta flor me mostrará su hermoso brillo.";
 		next;
 		mes "[Karmen]";
-		mes "Ah, if you are interested more in the Water Lily story, find someone named Marta.";
-		mes "She is wise and knows lots of stories here in Brasilis.";
+		mes "Ah, si te interesa más la historia del Nenúfar, busca a alguien llamada Marta.";
+		mes "Ella es sabia y conoce muchas historias de Brasilis.";
 		brazil_regia = 1;
 		setquest 2201;
 		close;
 	}
 	else if (brazil_regia == 1) {
 		mes "[Karmen]";
-		mes "Ah, if you are interested more in the Water Lily story, find someone named Marta.";
-		mes "She is wise and knows lots of stories here in Brasilis.";
+		mes "Ah, si te interesa más la historia del Nenúfar, busca a alguien llamada Marta.";
+		mes "Ella es sabia y conoce muchas historias de Brasilis.";
 		close;
 	}
 	else if (brazil_regia == 9) {
-		mes "- You show a lotus flower to Karmen and talk about the story so far. -";
+		mes "- Le muestras una flor de loto a Karmen y le cuentas la historia hasta ahora. -";
 		next;
 		mes "[Karmen]";
-		mes "Wow!! You had a really good experience.";
-		mes "So~~~ the water lily lives in the depths of brasilis, right?";
-		mes "I wil try to find it again by myself, I won't give up!!";
+		mes "¡Wow!! Tuviste una experiencia realmente buena.";
+		mes "Así que~~~ el nenúfar vive en las profundidades de Brasilis, ¿verdad?";
+		mes "¡Intentaré encontrarlo otra vez por mi cuenta, no me rendiré!!";
 		next;
 		mes "[Karmen]";
-		mes "I am so grateful that I met you.";
-		mes "The water lily must truly be a lucky flower. hahaha";
+		mes "Estoy muy agradecida de haberte conocido.";
+		mes "El nenúfar debe ser de verdad una flor de la suerte. jajaja";
 		brazil_regia = 10;
 		completequest 2207;
 		if (VIP_SCRIPT && vip_status(VIP_STATUS_ACTIVE))
@@ -1040,427 +1039,426 @@ brasilis,203,286,3	script	Botanist Karmen#bra	4_F_HUWOMAN,{
 	}
 	else {
 		mes "[Karmen]";
-		mes "This climate offers special cases in botany classes different from any other regions of the world.";
+		mes "Este clima ofrece casos especiales en botánica distintos a cualquier otra región del mundo.";
 		next;
 		mes "[Karmen]";
-		mes "The plants here have robust frames and are clear and colorful.";
-		mes "Here the plants are really huge and we can feel their presence.";
+		mes "Las plantas aquí tienen estructuras robustas y son claras y coloridas.";
+		mes "Aquí las plantas son enormes y se siente su presencia.";
 		next;
 		mes "[Karmen]";
-		mes "It's a botanist's dream.";
+		mes "Es el sueño de una botánica.";
 		close;
 	}
 }
 
 bra_in01,142,27,5	script	Marta#bra	4_F_BRZ_INDOLD,{
 	if (brazil_regia == 1) {
-		mes "[Brasilis Boy]";
-		mes "Grandma! That person has a weird smell.";
+		mes "[Niño de Brasilis]";
+		mes "¡Abuela! Esa persona tiene un olor raro.";
 		next;
 		mes "[Marta]";
-		mes "This person isn't from here.";
-		mes "Say hello to our guest.";
+		mes "Esta persona no es de aquí.";
+		mes "Saluda a nuestro huésped.";
 		next;
-		mes "[Brasilis Boy]";
-		mes "heee~ hi!!";
-		mes "I am Kaka!!";
-		mes "Whats your name?";
+		mes "[Niño de Brasilis]";
+		mes "¡heee~ hola!!";
+		mes "¡Soy Kaka!!";
+		mes "¿Cómo te llamas?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "I am "+strcharinfo(0)+".";
+		mes "Soy "+strcharinfo(0)+".";
 		next;
-		mes "[Brasilis Boy]";
-		mes "The outsider has a weird name!";
-		mes "Thas ok! If we keep talking we'll be friends! Cheer up!";
+		mes "[Niño de Brasilis]";
+		mes "¡El forastero tiene un nombre raro!";
+		mes "¡Está bien! ¡Si seguimos hablando seremos amigos! ¡Ánimo!";
 		next;
 		mes "[Marta]";
-		mes "Hehe...";
-		mes "So, why have you come here stranger~?";
+		mes "Jeje...";
+		mes "Entonces, ¿por qué has venido, forastero~?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "I heard you knows lots of stories, is that true?";
+		mes "Oí que conoces muchas historias, ¿es verdad?";
 		next;
 		mes "[Kaka]";
-		mes "Wooo! how you know my grandma knows lots of stories, amazing~?";
-		mes "Grandma is really wise and kind so, I heard lotsa things.";
+		mes "¡Wooo! ¿cómo sabes que mi abuela conoce muchas historias, asombroso~?";
+		mes "La abuela es muy sabia y amable, así que escuché un montón de cosas.";
 		next;
 		mes "[Marta]";
-		mes "Hehe. Kaka always listens to many stories every night, he really likes my stories.";
-		mes "Kaka always makes me happy because he asks so many curious things. That is pure happiness.";
+		mes "Jeje. Kaka siempre escucha muchas historias cada noche; le encantan.";
+		mes "Kaka siempre me hace feliz porque pregunta tantas cosas curiosas. Esa es la pura felicidad.";
 		next;
 		mes "[Marta]";
-		mes "Ok, Kaka why don't you invite our guest today to our small meeting?";
+		mes "Ok, Kaka, ¿por qué no invitas a nuestro huésped a nuestra pequeña reunión de hoy?";
 		next;
 		mes "[Kaka]";
-		mes "Ok grandma~!!";
+		mes "¡Ok abuela~!!";
 		next;
 		mes "[Marta]";
-		mes "Hey~ do you have special story that you want to listen to?";
+		mes "Oye~ ¿hay alguna historia especial que quieras escuchar?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "About the mysterious water lily?";
+		mes "¿Sobre el misterioso nenúfar?";
 		next;
 		mes "[Marta]";
-		mes "Water lily....";
-		mes "It's from a long long time ago.";
+		mes "El nenúfar....";
+		mes "Es de hace mucho, mucho tiempo.";
 		next;
 		mes "[Marta]";
-		mes "Before Brasilis was established.";
-		mes "A tribe that lived with the giant waterfall and jungle as friends spent their whole time with nature.";
+		mes "Antes de que Brasilis se fundara.";
+		mes "Una tribu que vivía con la cascada gigante y la jungla como amigas pasó toda su vida con la naturaleza.";
 		next;
 		mes "[Marta]";
-		mes "One of tribe chiefs had a pretty daughter called 'Naia'.";
+		mes "Uno de los jefes de la tribu tenía una hija hermosa llamada 'Naia'.";
 		next;
 		mes "[Marta]";
-		mes "Naia liked listening to stories like Kaka so, her mom told her stories every night about nature and gods.";
+		mes "A Naia le gustaba escuchar historias como a Kaka, así que su mamá le contaba cada noche historias sobre la naturaleza y los dioses.";
 		next;
 		mes "[Kaka]";
-		mes "Woooa, she's just like me!";
-		mes "Maybe she would be pretty... hehe.";
+		mes "¡Woooa, es igualita a mí!";
+		mes "Tal vez sería linda... jeje.";
 		next;
 		mes "[Marta]";
-		mes "According to her mother...";
-		mes "If the moon in the sky loves some woman in the earth, he turns her into a star so that they can stay together forever.";
+		mes "Según su madre...";
+		mes "Si la luna en el cielo ama a alguna mujer en la tierra, la convierte en una estrella para que puedan estar juntos para siempre.";
 		next;
 		mes "[Marta]";
-		mes "After Naia heard this story, she went to her dad to ask if it was true or not.";
+		mes "Después de que Naia escuchó esta historia, fue con su papá a preguntarle si era verdad o no.";
 		next;
 		mes "[Kaka]";
-		mes "So, what did he say?";
+		mes "Entonces, ¿qué dijo?";
 		next;
 		mes "[Marta]";
-		mes "^3131FF'My dear, Naia the moon is one of the bravest men. But he can no longer have a bride. So you can't become a star... Sorry~.^000000";
+		mes "^3131FF'Mi querida Naia, la luna es uno de los hombres más valientes. Pero ya no puede tener una esposa. Así que no puedes convertirte en estrella... Lo siento~.^000000";
 		next;
 		mes "[Kaka]";
-		mes "Did Naia wants to be the bride of the man?";
+		mes "¿Naia quería ser la esposa de ese hombre?";
 		next;
 		mes "[Marta]";
-		mes "Yes Kaka, imagine the moon how beautiful and mysterious, that's just ideal for girls.";
+		mes "Sí Kaka, imagina lo hermosa y misteriosa que es la luna; eso es ideal para las chicas.";
 		next;
 		mes "[Kaka]";
-		mes "But the moon doesn't meet a human as his wife anymore? What was going on with Naia?";
+		mes "¿Pero la luna ya no toma a un humano como esposa? ¿Qué pasó con Naia?";
 		next;
 		mes "[Marta]";
-		mes "Naia was really a nice girl.";
+		mes "Naia era realmente una chica buena.";
 		next;
 		mes "[Marta]";
-		mes "Although her parents tried to prevent her, she still went to the forest to meet the moon every night.";
-		mes "Sadly, even with all of her effort, the moon didn't show any reaction to her.";
+		mes "Aunque sus padres intentaron impedirlo, ella seguía yendo al bosque cada noche para encontrarse con la luna.";
+		mes "Tristemente, incluso con todo su esfuerzo, la luna no mostró ninguna reacción hacia ella.";
 		next;
 		mes "[Marta]";
-		mes "One day she also went to the top of the mountain to be closer to him. She decided to take a rest for a while around the lake.";
+		mes "Un día también subió a la cima de la montaña para estar más cerca de él. Decidió descansar un rato junto al lago.";
 		next;
 		mes "[Marta]";
-		mes "That's when.. Naia saw it.";
-		mes "It was the moon he was shining beautifully over the waving lake lightly.";
+		mes "Fue entonces.. cuando Naia lo vio.";
+		mes "Era la luna, brillando hermosamente sobre el lago que ondeaba con suavidad.";
 		next;
 		mes "[Kaka]";
-		mes "I know, it's just the moon reflecting on the water. Right?!";
+		mes "Lo sé, es solo la luna reflejada en el agua. ¿Verdad?!";
 		next;
 		mes "[Marta]";
-		mes "Yes, but to her, the image made her fall into the lake without hesitating and drowned.";
+		mes "Sí, pero para ella, esa imagen la hizo caer al lago sin dudar y se ahogó.";
 		next;
 		mes "[Kaka]";
 		mes "Oh no.";
 		next;
 		mes "[Marta]";
-		mes "The moon was also watching her from the sky.";
-		mes "He felt sad and pitied her. So he decided to turn her into a beautiful flower to thank her for her love.";
+		mes "La luna también la observaba desde el cielo.";
+		mes "Se sintió triste y le dio lástima. Así que decidió convertirla en una flor hermosa para agradecerle su amor.";
 		next;
 		mes "[Marta]";
-		mes "That is the story of the mysterious flower people called the Brasilis Water Flower.";
-		mes "This Naia flower appears as light white during daytime but in the night turns into red due to it's love connection to the moon.";
+		mes "Esa es la historia de la misteriosa flor que la gente llama la Flor de Agua de Brasilis.";
+		mes "Esta flor Naia aparece blanca clara durante el día, pero en la noche se vuelve roja por su conexión de amor con la luna.";
 		next;
 		mes "[Kaka]";
-		mes "How sad but beautiful!";
+		mes "¡Qué triste pero hermosa!";
 		next;
 		mes "[Marta]";
-		mes "How about you stranger?";
-		mes "Did you enjoy this story?";
-		mes "If you want to listen to another story, just come to me.";
-		mes "If you don't mind playing with my grandson a ~ little. hoohoo.";
+		mes "¿Y tú, forastero?";
+		mes "¿Disfrutaste esta historia?";
+		mes "Si quieres escuchar otra, solo ven a verme.";
+		mes "Si no te molesta jugar un ~ poquito con mi nieto. jojo.";
 		brazil_regia = 2;
 		close;
 	}
 	else if (brazil_regia > 1) {
 		mes "[Kaka]";
-		mes "My grandma is really a bit tired doing some tribe stuff!";
-		mes "Could you come another day?";
+		mes "¡Mi abuela está un poco cansada haciendo cosas de la tribu!";
+		mes "¿Podrías venir otro día?";
 		close;
 	}
 	else {
 		mes "[Marta]";
-		mes "You are not from around here.";
-		mes "I can sense a strange earth smell.";
+		mes "Tú no eres de por aquí.";
+		mes "Puedo sentir un olor extraño a tierra.";
 		next;
 		mes "[Marta]";
-		mes "But your eyes shine with strength.";
-		mes "Indeed you are spreading out spirit and will from your whole body.";
+		mes "Pero tus ojos brillan con fuerza.";
+		mes "De verdad estás irradiando espíritu y voluntad por todo el cuerpo.";
 		next;
 		mes "[Marta]";
-		mes "If you work at it you will be a great person someday.";
+		mes "Si te esfuerzas, serás una gran persona algún día.";
 		close;
 	}
 }
-bra_in01,145,27,3	duplicate(Marta#bra)	Brasilis Boy#bra	472
-
-brasilis,270,145,5	script	Brasilis Girl#bra	4_F_BRZ_INDIAN,5,5,{
+bra_in01,145,27,3	duplicate(Marta#bra)	Niño de Brasilis#bra	472
+brasilis,270,145,5	script	Niña de Brasilis#bra	4_F_BRZ_INDIAN,5,5,{
 	if (!checkweight(1201,1)) {
-		mes "- wait a second!! -";
-		mes "- you have too many items -";
-		mes "- so you can't get any more items. -";
-		mes "- make your body lighter -";
-		mes "- then try again. -";
+		mes "- ¡espera un segundo!! -";
+		mes "- tienes demasiados objetos -";
+		mes "- así que no puedes recibir más. -";
+		mes "- aligera tu cuerpo -";
+		mes "- y vuelve a intentarlo. -";
 		close;
 	}
 	if (brazil_regia == 2) {
-		mes "[Distant Sound]";
-		mes "Jasira!!!";
-		mes "Where are you going again?!!";
-		mes "come back~, please!!";
+		mes "[Sonido lejano]";
+		mes "¡¡¡Jasira!!!";
+		mes "¡¡¿Adónde vas otra vez?!!";
+		mes "¡vuelve~, por favor!!";
 		next;
-		mes "[Brasilis Girl]";
-		mes "Mom, I have to go out!!";
+		mes "[Niña de Brasilis]";
+		mes "¡Mamá, tengo que salir!!";
 		next;
-		mes "[Distant Sound]";
-		mes "No way~!! You shouldn't!!";
+		mes "[Sonido lejano]";
+		mes "¡¡De ninguna manera~!! ¡No debes!!";
 		next;
-		mes "[Brasilis Girl]";
-		mes "Gosh.. today also failed.";
+		mes "[Niña de Brasilis]";
+		mes "Ay.. hoy también fallé.";
 		next;
-		mes "[Brasilis Girl]";
+		mes "[Niña de Brasilis]";
 		mes "......";
-		mes "What's up? Why are you looking at me?";
-		mes "I don't want to be a showgirl!! Get out!!";
+		mes "¿Qué pasa? ¿Por qué me miras?";
+		mes "¡No quiero ser un espectáculo!! ¡Fuera!!";
 		next;
-		if(select("Nothing, sorry.:What's wrong?") == 1) {
-			mes "[Brasilis Girl]";
-			mes "I am so sad!!!";
+		if(select("Nada, perdón.:¿Qué pasa?") == 1) {
+			mes "[Niña de Brasilis]";
+			mes "¡Estoy tan triste!!!";
 			close;
 		}
-		mes "[Brasilis Girl]";
-		mes "It's not your business.";
-		mes "You are just an outsider!";
+		mes "[Niña de Brasilis]";
+		mes "No es asunto tuyo.";
+		mes "¡Solo eres un forastero!";
 		next;
-		if(select("How rude!:Just trying to help.") == 1) {
-			mes "[Brasilis Girl]";
-			mes "What's it matter to you that I'm rude??!!";
+		if(select("¡Qué grosera!:Solo intento ayudar.") == 1) {
+			mes "[Niña de Brasilis]";
+			mes "¿¡Qué te importa que sea grosera!!?";
 			close;
 		}
 		mes "["+strcharinfo(0)+"]";
-		mes "I know that I'm just passing by but I might be able to help you. What do you think?";
+		mes "Sé que solo estoy de paso, pero tal vez pueda ayudarte. ¿Qué te parece?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "This kind of meeting could be more than just a coincidence.";
+		mes "Este tipo de encuentro podría ser más que una coincidencia.";
 		next;
-		mes "[Brasilis Girl]";
+		mes "[Niña de Brasilis]";
 		mes "......................";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Hmm can you tell me your name?";
+		mes "Hmm, ¿puedes decirme tu nombre?";
 		next;
-		mes "[Brasilis Girl]";
+		mes "[Niña de Brasilis]";
 		mes "ja...";
 		mes "Jasira.";
-		mes "My name is Jasira.";
+		mes "Me llamo Jasira.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Nice name~.";
-		mes "Jasira what's going on?";
+		mes "Bonito nombre~.";
+		mes "Jasira, ¿qué está pasando?";
 		next;
 		mes "[Jasira]";
 		mes ".............";
 		next;
 		mes "[Jasira]";
-		mes "I have to meet 'Jasi' but I can't go out....";
+		mes "Tengo que ver a 'Jasi' pero no puedo salir....";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "who is Jasi?";
-		mes "Your.... lover?";
+		mes "¿quién es Jasi?";
+		mes "¿Tu.... pareja?";
 		next;
 		emotion ET_HUK;
 		mes "[Jasira]";
-		mes "l...o...v...e...lover??!!";
-		mes "No way~";
+		mes "¿¡p...a...r...e...pareja!!?";
+		mes "¡De ninguna manera~!";
 		next;
 		mes "[Jasira]";
-		mes "If he is my lover, it would be great... but...";
+		mes "Si fuera mi pareja, sería genial... pero...";
 		next;
 		mes "[Jasira]";
-		mes "Jasi is......";
-		mes "the great moon.";
+		mes "Jasi es......";
+		mes "la gran luna.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "The moon?";
-		mes "Maybe... are you talking about the moon from the story?";
+		mes "¿La luna?";
+		mes "Tal vez... ¿hablas de la luna de la historia?";
 		next;
 		mes "[Jasira]";
-		mes "Yeah!";
-		mes "Dear Jasi is from the moon from the sky!";
+		mes "¡Sí!";
+		mes "¡El querido Jasi es la luna del cielo!";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Why are you thinking like that?";
+		mes "¿Por qué piensas así?";
 		next;
 		mes "[Jasira]";
-		mes "Cuz' Jasi is really gorgeous and the most important thing is he is taking care of the water lily in Brasilis.";
+		mes "Porque Jasi es realmente hermoso y, lo más importante, cuida el nenúfar de Brasilis.";
 		next;
 		emotion ET_HUK, playerattached();
 		mes "["+strcharinfo(0)+"]";
-		mes "Brasilis water lily??!!";
-		mes "Isn't it the uniqe flower?";
+		mes "¿¡¡El nenúfar de Brasilis!!?";
+		mes "¿No es esa la flor única?";
 		next;
 		mes "[Jasira]";
-		mes "Right. It's a really mysterious flower and difficult to find.";
-		mes "But around Jasi there are lots of water lilies.";
-		mes "That's why I believe Jasi is the moon.";
+		mes "Exacto. Es una flor muy misteriosa y difícil de encontrar.";
+		mes "Pero alrededor de Jasi hay muchos nenúfares.";
+		mes "Por eso creo que Jasi es la luna.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Where is Jasi?";
+		mes "¿Dónde está Jasi?";
 		next;
 		mes "[Jasira]";
-		mes "He is deep inside the Jungle.";
-		mes "As you can see I am so weak so, I've been staying home. But once, I was strong enough to leave this village.";
+		mes "Está en lo profundo de la Jungla.";
+		mes "Como ves, soy muy débil, así que me he quedado en casa. Pero una vez fui lo bastante fuerte como para dejar este pueblo.";
 		next;
 		mes "[Jasira]";
-		mes "I just wandered the jungle and fell down somewhere and that's where I saw him.";
-		mes "He was so nice. He helped heal me and guided me back home.";
-		mes "That was really really great time.";
+		mes "Solo vagaba por la jungla y caí en algún lugar, y ahí lo vi.";
+		mes "Fue tan amable. Me ayudó a sanar y me guió de vuelta a casa.";
+		mes "Fue un tiempo realmente maravilloso.";
 		next;
 		mes "[Jasira]";
-		mes "Since I came back home, my parents punished me.";
-		mes "I can understand why they are worrying but i missed Jasi a lot!";
+		mes "Desde que volví a casa, mis padres me castigaron.";
+		mes "Entiendo por qué se preocupan, ¡pero extraño mucho a Jasi!";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Why don't you meet him after recovering your strength?";
+		mes "¿Por qué no lo ves después de recuperar fuerzas?";
 		next;
 		mes "[Jasira]";
 		mes ".................";
-		mes "I wanna see him right now...";
+		mes "Quiero verlo ahora mismo...";
 		next;
-		if(select("Help Jasira.:Ignore her.") == 2) {
+		if(select("Ayudar a Jasira.:Ignorarla.") == 2) {
 			mes "["+strcharinfo(0)+"]";
-			mes "Sorry I can't help you. Cheer up!";
+			mes "Perdón, no puedo ayudarte. ¡Ánimo!";
 			next;
 			mes "[Jasira]";
-			mes "Crying........";
+			mes "Llorando........";
 			close;
 		}
 		mes "["+strcharinfo(0)+"]";
-		mes "Jasira I came here to find the Brasilis water lily.";
-		mes "Don't you think fate has brought us together?";
+		mes "Jasira, vine aquí a buscar el nenúfar de Brasilis.";
+		mes "¿No crees que el destino nos juntó?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "If you tell me how to find Jasi, I can help you.";
+		mes "Si me dices cómo encontrar a Jasi, puedo ayudarte.";
 		next;
 		mes "[Jasira]";
-		mes "Really? But I don't know exactly how to get there. I was just wandering around when I met him.";
+		mes "¿De verdad? Pero no sé exactamente cómo llegar. Solo estaba vagando cuando lo conocí.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Can't you remember anything?";
-		mes "If you know something you've gotta tell me.";
+		mes "¿No recuerdas nada?";
+		mes "Si sabes algo, tienes que decírmelo.";
 		next;
 		mes "[Jasira]";
-		mes "Let's see... I was wandering around a waterfall then fell down into the water then I was sucked into somewhere.";
+		mes "A ver... Estaba vagando cerca de una cascada, luego caí al agua y me succionó hacia algún lado.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Good, that's better than nothing! I will look for a similar place.";
+		mes "¡Bien, es mejor que nada! Buscaré un lugar similar.";
 		next;
 		mes "[Jasira]";
-		mes "I gave you your information, so can you do me a favor?";
-		mes "It's really simple...";
+		mes "Te di la información, ¿puedes hacerme un favor?";
+		mes "Es realmente simple...";
 		next;
 		mes "[Jasira]";
-		mes "I'd like to give a delicious fruit.";
-		mes "The place where Jas seemed cozy but I didn't see any food around... So if he sees a yummy fruit he will be happy!";
+		mes "Me gustaría darle una fruta deliciosa.";
+		mes "El lugar donde estaba Jasi se veía acogedor, pero no vi comida alrededor... ¡Así que si ve una fruta rica se pondrá feliz!";
 		next;
 		mes "[Jasira]";
-		mes "Give him 10 Banana and tell him that I really miss him.";
-		mes "Sorry for ignoring you before. Please, only you can help me!";
+		mes "Dale 10 Banana y dile que lo extraño mucho.";
+		mes "Perdón por ignorarte antes. ¡Por favor, solo tú puedes ayudarme!";
 		brazil_regia = 3;
 		changequest 2201,2202;
 		close;
 	}
 	else if ((brazil_regia == 3) || (brazil_regia == 4)) {
 		mes "[Jasira]";
-		mes "If you meet Jasi, give him 10 Bananas.";
-		mes "Let's see... I was wandering around a waterfall then fell down into the water then I was sucked into somewhere.";
+		mes "Si conoces a Jasi, dale 10 Bananas.";
+		mes "A ver... Estaba vagando cerca de una cascada, luego caí al agua y me succionó hacia algún lado.";
 		next;
 		mes "[Jasira]";
-		mes "If you can't find the way, go up to the waterfall and ask the kids in Brasilis village.";
-		mes "I heard one of the children went to a strange place before. He might've gone to the same place as me!";
+		mes "Si no encuentras el camino, sube a la cascada y pregunta a los niños del pueblo de Brasilis.";
+		mes "Oí que uno de los niños fue a un lugar extraño antes. ¡Tal vez fue al mismo lugar que yo!";
 		close;
 	}
 	else if (brazil_regia == 5) {
 		mes "[Jasira]";
-		mes "Did you meet Jasi?";
-		mes "Did you talk about me?";
-		mes "You didn't? Uh? Stupid! Gosh~!";
+		mes "¿Conociste a Jasi?";
+		mes "¿Hablaste de mí?";
+		mes "¿No? ¿Uh? ¡Tonto! ¡Ay~!";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Hey girl~ you've got a short temper.";
-		mes "I did see him and I talked about you!";
+		mes "Oye chica~ tienes mal genio.";
+		mes "¡Sí lo vi y hablé de ti!";
 		next;
 		mes "[Jasira]";
-		mes "Did you?";
-		mes "What did he say?";
-		mes "Does he remember me?";
+		mes "¿De verdad?";
+		mes "¿Qué dijo?";
+		mes "¿Me recuerda?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "That you have a really good heart~";
-		mes "I told him that you will try to meet him when your condition gets better.";
+		mes "Que tienes un corazón muy bueno~";
+		mes "Le dije que intentarás verlo cuando tu condición mejore.";
 		next;
 		mes "[Jasira]";
-		mes "Yeahhhhh!!";
-		mes "Thank you! You are more reliable than I thought you would be.";
+		mes "¡¡Síiiii!!";
+		mes "¡Gracias! Eres más confiable de lo que pensé.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Anyway, I'm looking for a fruit that's brown and has a hard shell.";
-		mes "It has juice inside and can be used as a cup to drink out of.";
+		mes "En fin, busco una fruta marrón con cáscara dura.";
+		mes "Tiene jugo adentro y se puede usar como vaso para beber.";
 		next;
 		mes "[Jasira]";
-		mes "Duh! You mean a coconut right?!";
-		mes "They're everywhere here in Brasilis.";
+		mes "¡Duh! ¿Quieres decir un coco, verdad?!";
+		mes "Están por todos lados aquí en Brasilis.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Thanks Jasira!";
+		mes "¡Gracias Jasira!";
 		brazil_regia = 6;
 		changequest 2204,2205;
 		close;
 	}
 	else if ((brazil_regia == 6) || (brazil_regia == 7)) {
 		mes "[Jasira]";
-		mes "I should take care of my strength by myself!";
-		mes "I can't just lie in my bed forever. Don't you agree?";
+		mes "¡Debería cuidar mi fuerza por mi cuenta!";
+		mes "No puedo quedarme en la cama para siempre. ¿No crees?";
 		close;
 	}
 	else if (brazil_regia == 8) {
 		mes "[Jasira]";
-		mes "Uh? Why have you come back?";
+		mes "¿Uh? ¿Por qué volviste?";
 		next;
-		mes "- You tell her what Jasi told you to tell her -";
+		mes "- Le cuentas lo que Jasi te pidió que le dijeras -";
 		next;
 		mes "[Jasira]";
-		mes "Oh... really?";
-		mes "Did he say that?";
-		mes "Gosh! Gosh!!!";
-		mes "Kkkkkaaaaa - !!";
+		mes "Oh... ¿en serio?";
+		mes "¿Dijo eso?";
+		mes "¡Ay! ¡¡¡Ay!!!";
+		mes "¡¡Kkkkkaaaaa - !!";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Thanks to you, I was able to get a flower.";
-		mes "Thanks a lot!!";
+		mes "Gracias a ti pude conseguir una flor.";
+		mes "¡¡Muchas gracias!!";
 		next;
 		mes "[Jasira]";
-		mes "Wooow. It's so beautiful.";
+		mes "Wooow. Es tan hermosa.";
 		next;
 		mes "[Jasira]";
-		mes "Ah... can I see it for a second?";
+		mes "Ah... ¿puedo verla un segundo?";
 		next;
 		mes "[Jasira]";
-		mes "Surprise~!!";
-		mes "I've been working on this hat while you were gone and now it's complete with the water lily flower!";
+		mes "¡¡Sorpresa~!!";
+		mes "¡Estuve trabajando en este sombrero mientras no estabas y ahora está completo con la flor de nenúfar!";
 		next;
 		mes "[Jasira]";
-		mes "I know, I know! I'm the best...";
+		mes "¡Lo sé, lo sé! Soy la mejor...";
 		delitem 7553,1; //Lotus_Flower - untradable
 		brazil_regia = 9;
 		changequest 2206,2207;
@@ -1470,19 +1468,19 @@ brasilis,270,145,5	script	Brasilis Girl#bra	4_F_BRZ_INDIAN,5,5,{
 	}
 	else if (brazil_regia > 8) {
 		mes "[Jasira]";
-		mes "I just need to get a little bit stronger!";
-		mes "I can't just lie in bed forever. My Jasi is waiting for me~";
+		mes "¡Solo necesito ponerme un poquito más fuerte!";
+		mes "No puedo quedarme en la cama para siempre. Mi Jasi me espera~";
 		close;
 	}
 	else {
-		mes "[Distant Sound]";
-		mes "Jasira!!!";
-		mes "Where are you going again?!!";
-		mes "Come back~, please!!";
+		mes "[Sonido lejano]";
+		mes "¡¡¡Jasira!!!";
+		mes "¡¡¿Adónde vas otra vez?!!";
+		mes "¡Vuelve~, por favor!!";
 		next;
-		mes "[Brasilis Girl]";
-		mes "Please mom~!";
-		mes "Please let me go!";
+		mes "[Niña de Brasilis]";
+		mes "¡Por favor mamá~!";
+		mes "¡Déjame ir!";
 		close;
 	}
 	end;
@@ -1493,112 +1491,112 @@ OnTouch:
 	end;
 }
 
-bra_dun02,67,205,5	script	Recluse#bra	4_M_BRZ_JACI,3,3,{
+bra_dun02,67,205,5	script	Ermitaño#bra	4_M_BRZ_JACI,3,3,{
 	if (brazil_regia == 3) {
-		mes "[Recluse]";
-		mes "Oh, I haven't seen another person in such a long time.";
+		mes "[Ermitaño]";
+		mes "Oh, hace tanto que no veo a otra persona.";
 		next;
-		if(select("Keep going.:Are you the moon?") == 1) {
-			mes "[Recluse]";
-			mes "You don't have specific business with me.";
+		if(select("Seguir adelante.:¿Eres la luna?") == 1) {
+			mes "[Ermitaño]";
+			mes "No tienes un asunto específico conmigo.";
 			close;
 		}
-		mes "[Recluse]";
-		mes "Moon?";
-		mes "My name is Jasi.";
-		mes "My family has worked to take care of the water lily from generation to generation.";
+		mes "[Ermitaño]";
+		mes "¿Luna?";
+		mes "Me llamo Jasi.";
+		mes "Mi familia se ha encargado de cuidar el nenúfar de generación en generación.";
 		next;
 		mes "[Jasi]";
-		mes "Basically the Brasilis water lily is too shy to appear in front of people so, they only bloom in rare places. I guess they like it here, though, that's why I've been staying here for such a long time.";
+		mes "En realidad el nenúfar de Brasilis es demasiado tímido para aparecer frente a la gente, así que solo florece en lugares raros. Aunque creo que aquí les gusta; por eso me he quedado tanto tiempo.";
 		next;
 		mes "[Jasi]";
-		mes "My family has taken care of the water lily calmly to prevent harm from people's hand or monsters.";
+		mes "Mi familia ha cuidado el nenúfar con calma para evitar daños de las manos de la gente o de los monstruos.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Do you remember a girl named Jasi.";
+		mes "¿Recuerdas a una chica llamada Jasira?";
 		next;
 		mes "[Jasi]";
 		mes "Ja...si..........";
-		mes "Ah!! a hurry scurry girl. ";
-		mes "Gosh.. I was in trouble due to that girl.";
+		mes "¡Ah!! una chica apurada. ";
+		mes "Ay.. tuve problemas por esa chica.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Trouble?";
+		mes "¿Problemas?";
 		next;
 		mes "[Jasi]";
-		mes "One day a young lady appeared with lots of scars so I helped her. Then suddenly she tried to pick up the water lily and asked me to accept her as my wife or make her into a water lily what a nutcase!";
+		mes "Un día apareció una joven con muchas heridas y la ayudé. ¡De pronto intentó arrancar el nenúfar y me pidió que la aceptara como esposa o que la convirtiera en nenúfar, qué loca!";
 		next;
 		mes "[Jasi]";
-		mes "I was barely able to calm down and send her to the village.";
-		mes "My life is that water lily so I didn't want anything embarrassing to happen.";
+		mes "A duras penas pude calmarla y enviarla al pueblo.";
+		mes "Mi vida es ese nenúfar, así que no quería que pasara nada vergonzoso.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "This is a gift from Jasira to say sorry for that time.";
-		mes "She is really sad that can't come here by herself due to private difficulties.";
+		mes "Este es un regalo de Jasira para disculparse por aquella vez.";
+		mes "Está muy triste de no poder venir por sí misma por dificultades personales.";
 		next;
 		if (countitem(513) < 10) {
 			mes "[Jasi]";
-			mes "What are you saying?";
+			mes "¿De qué estás hablando?";
 			next;
-			mes "- Oh yeah, I forgot to bring 10 Bananas -";
+			mes "- Oh sí, olvidé traer 10 Bananas -";
 			close;
 		}
 		mes "[Jasi]";
-		mes "Ah! Bananas! Wow it's been a long time. She's pretty considerate isn't she?";
+		mes "¡Ah! ¡Bananas! Wow, hace mucho. Ella es bastante considerada, ¿no?";
 		next;
 		mes "[Jasi]";
-		mes "Anyway is that all the business you have with me?";
+		mes "En fin, ¿eso es todo el asunto que tienes conmigo?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Umm honestly I was wondering to find water lily and met you by coincidence. Jasira told me her sad story so that's what led me here.";
+		mes "Umm, honestamente quería encontrar el nenúfar y te conocí por coincidencia. Jasira me contó su historia triste y eso me trajo aquí.";
 		next;
 		mes "[Jasi]";
-		mes "I got it.";
-		mes "As you can see, there are lots of Brasilis water lily around here.";
-		mes "If you make sure that you won't destroy them you can appreciate them as you wish.";
+		mes "Entendido.";
+		mes "Como ves, hay muchos nenúfares de Brasilis alrededor.";
+		mes "Si te aseguras de no destruirlos, puedes apreciarlos como quieras.";
 		brazil_regia = 4;
 		changequest 2202,2203;
 		close;
 	}
 	else if (brazil_regia == 4) {
 		mes "[Jasi]";
-		mes "Did you enjoy the water lily?";
+		mes "¿Disfrutaste el nenúfar?";
 		close;
 	}
 	else if (brazil_regia == 5) {
 		mes "[Jasi]";
-		mes "I forgot what the name of that fruit was...";
+		mes "Olvidé cómo se llamaba esa fruta...";
 		close;
 	}
 	else if (brazil_regia == 6) {
 		if (countitem(11515) < 5) {
 			mes "[Jasi]";
-			mes "I forgot what the name of that fruit was...";
+			mes "Olvidé cómo se llamaba esa fruta...";
 			close;
 		}
 		else {
 			mes "[Jasi]";
-			mes "Did you find the fruit?";
-			mes "Oh right this is....?";
+			mes "¿Encontraste la fruta?";
+			mes "Oh cierto, esto es....?";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "It's called a 'coconut'.";
+			mes "Se llama 'coco'.";
 			next;
 			mes "[Jasi]";
-			mes "Ahah! COCONUT!!";
-			mes "Now I remember thank you very much. I can't remember the last time I had this fruit.";
+			mes "¡Ahah! ¡COCO!!";
+			mes "Ahora recuerdo, muchas gracias. No recuerdo la última vez que comí esta fruta.";
 			next;
 			mes "[Jasi]";
-			mes "I guess I should keep my promise.";
-			mes "You can take one Water lily.";
+			mes "Supongo que debo cumplir mi promesa.";
+			mes "Puedes llevarte un Nenúfar.";
 			next;
 			mes "[Jasi]";
-			mes "I hope the Brasilis water lily will understand me.";
-			mes "You better grab the flower while you have a chance~";
+			mes "Espero que el nenúfar de Brasilis me entienda.";
+			mes "Más te vale tomar la flor mientras tengas la oportunidad~";
 			next;
 			mes "[Jasi]";
-			mes "Oh, can you tell that girl Jasira something for me?";
-			mes "Tell her that I am not the moon from the story, but I want to become the moon to shine only for her.";
+			mes "Oh, ¿puedes decirle algo a esa chica Jasira por mí?";
+			mes "Dile que no soy la luna de la historia, pero quiero convertirme en la luna que brille solo para ella.";
 			delitem 11515,5; //Coconut
 			brazil_regia = 7;
 			changequest 2205,2206;
@@ -1607,7 +1605,7 @@ bra_dun02,67,205,5	script	Recluse#bra	4_M_BRZ_JACI,3,3,{
 	}
 	else {
 		mes "[Jasi]";
-		mes "The flowers blooming from the Water lily today is wonderful.";
+		mes "Las flores que florecen del Nenúfar hoy están maravillosas.";
 		close;
 	}
 	end;
@@ -1617,183 +1615,182 @@ OnTouchNPC:
 	end;
 }
 
-bra_dun02,71,200,3	script	Water lily#bra	HIDDEN_NPC,{
+bra_dun02,71,200,3	script	Nenúfar#bra	HIDDEN_NPC,{
 	if (brazil_regia == 4) {
-		mes "An unusual Water lily is blooming here. You can't stop staring at it, knowing that few people have seen this flower bloom.";
+		mes "Un Nenúfar inusual florece aquí. No puedes dejar de mirarlo, sabiendo que poca gente ha visto esta flor florecer.";
 		next;
-		if(select("Pick up the flower.:Keep gazing.") == 2) {
-			mes "- You can't avoid staring at it's beauty. -";
+		if(select("Tomar la flor.:Seguir contemplándola.") == 2) {
+			mes "- No puedes evitar mirar su belleza. -";
 			close;
 		}
 		mes "[Jasi]";
-		mes "Uh! What are you doing??!!";
+		mes "¡Uh! ¿¡Qué estás haciendo!!?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "There is a person who really needs this flower, can I just take one of 'em?";
+		mes "Hay una persona que realmente necesita esta flor, ¿puedo llevarme solo una?";
 		next;
 		mes "[Jasi]";
-		mes "As I said earlier, I am the guardian of this water lily.";
-		mes "I can't just stand by here and watch you pluck even a single flower from it.";
+		mes "Como dije antes, soy el guardián de este nenúfar.";
+		mes "No puedo quedarme aquí mirando cómo arrancas ni una sola flor.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Hey man~ I brought these delicious fruits for you... try it! They are really well matured and fresh bananas.";
+		mes "Oye~ traje estas frutas deliciosas para ti... ¡pruébalas! Son bananas bien maduras y frescas.";
 		next;
 		if (countitem(513) < 10) {
 			mes "[Jasi]";
-			mes "What are you saying?";
+			mes "¿De qué estás hablando?";
 			next;
-			mes "- Oh yeah, I forgot to bring 10 Bananas -";
+			mes "- Oh sí, olvidé traer 10 Bananas -";
 			close;
 		}
 		mes "[Jasi]";
-		mes "Hmm... It's been so long since I've had this fruit.";
+		mes "Hmm... Hace tanto que no como esta fruta.";
 		next;
 		mes "[Jasi]";
-		mes "I will just try one. That's all.";
+		mes "Solo probaré una. Eso es todo.";
 		next;
-		mes "- munch -";
-		mes "- mumble mumble mumble -";
-		specialeffect EF_POTION7,AREA,"Recluse#bra";
-		next;
-		mes "[Jasi]";
-		mes "Uh, this taste... is!";
-		mes "I remember my mom baking these into a tasty bread!";
+		mes "- ñam -";
+		mes "- murmur murmur murmur -";
+		specialeffect EF_POTION7,AREA,"Ermitaño#bra";
 		next;
 		mes "[Jasi]";
-		mes "It makes me miss my childhood.";
-		next;
-		emotion ET_HUK, getnpcid(0, "Recluse#bra");
-		mes "[Jasi]";
-		mes "Hoho!!!!";
-		mes "I've been here for as long as I can remember...";
-		mes "I don't have enough time to even do simple things like eat delicious fruit.";
+		mes "Uh, este sabor... ¡es!";
+		mes "¡Recuerdo a mi mamá horneándolas en un pan rico!";
 		next;
 		mes "[Jasi]";
-		mes "It was a really delicious banana.";
-		mes "But rules are rules!";
-		mes "I must do my duty.";
+		mes "Me hace extrañar mi infancia.";
+		next;
+		emotion ET_HUK, getnpcid(0, "Ermitaño#bra");
+		mes "[Jasi]";
+		mes "¡¡¡Jojo!!!!";
+		mes "He estado aquí desde que tengo memoria...";
+		mes "No tengo tiempo ni para cosas simples como comer una fruta deliciosa.";
+		next;
+		mes "[Jasi]";
+		mes "Fue una banana realmente deliciosa.";
+		mes "¡Pero las reglas son las reglas!";
+		mes "Debo cumplir mi deber.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Please! I just need one flower~ What can I do to convince you?";
+		mes "¡Por favor! Solo necesito una flor~ ¿Qué puedo hacer para convencerte?";
 		next;
 		mes "[Jasi]";
-		mes "Rules are rules, what do you want from me?";
+		mes "Las reglas son las reglas, ¿qué quieres de mí?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Didn't that banana remind you of your childhood? What can I get for you?";
+		mes "¿Esa banana no te recordó tu infancia? ¿Qué puedo conseguirte?";
 		next;
 		mes "[Jasi]";
-		mes "Now that you mention it, there is one fruit that I really miss.";
-		mes "It was my favorite when I was young but I don't remember what it was called.";
+		mes "Ahora que lo mencionas, hay una fruta que extraño mucho.";
+		mes "Era mi favorita de niño, pero no recuerdo cómo se llamaba.";
 		next;
 		mes "[Jasi]";
-		mes "It's brown and has a hard shell around it. It has juice inside and you can use it as a cup when you're done eating the fruit.";
-		mes "Do you know what it is?";
+		mes "Es marrón y tiene una cáscara dura alrededor. Tiene jugo adentro y puedes usarla como vaso cuando terminas de comer la fruta.";
+		mes "¿Sabes qué es?";
 		next;
 		mes "[Jasi]";
-		mes "If you bring 5 of those things, I will reconsider your suggestion.";
+		mes "Si traes 5 de esas cosas, reconsideraré tu propuesta.";
 		delitem 513,10; //Banana
 		brazil_regia = 5;
 		changequest 2203,2204;
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Ok so I have to bring 5 fruits with hard shells.";
-		mes "Hmm what is it?";
+		mes "Ok, entonces tengo que traer 5 frutas con cáscara dura.";
+		mes "Hmm, ¿qué será?";
 		close;
 	}
 	else if (brazil_regia == 5) {
 		mes "[Jasi]";
-		mes "It was my favorite when I was young but I don't remember what it was called.";
+		mes "Era mi favorita de niño, pero no recuerdo cómo se llamaba.";
 		next;
 		mes "[Jasi]";
-		mes "It's brown and has a hard shell around it. It has juice inside and you can use it as a cup when you're done eating the fruit.";
-		mes "Do you know what it is?";
+		mes "Es marrón y tiene una cáscara dura alrededor. Tiene jugo adentro y puedes usarla como vaso cuando terminas de comer la fruta.";
+		mes "¿Sabes qué es?";
 		close;
 	}
 	else if (brazil_regia == 7) {
 		if (!checkweight(1201,1)) {
-			mes "- wait a second!! -";
-			mes "- you have too many items -";
-			mes "- so you can't get any more items. -";
-			mes "- make your body lighter -";
-			mes "- then try again. -";
+			mes "- ¡espera un segundo!! -";
+			mes "- tienes demasiados objetos -";
+			mes "- así que no puedes recibir más. -";
+			mes "- aligera tu cuerpo -";
+			mes "- y vuelve a intentarlo. -";
 			close;
 		}
-		mes "- You take a beautiful water lily carefully in your hands. -";
+		mes "- Tomas con cuidado un hermoso nenúfar entre tus manos. -";
 		brazil_regia = 8;
 		getitem 7553,1; //Lotus_Flower
 		close;
 	}
 }
-
 // Dungeon Access Quest :: brazil_tre.sc
 //============================================================
 brasilis,185,246,5	script	Pedro#bra	1_M_SIZ,{
 	if (brazil_ghost == 0) {
 		OnTalk:
 		mes "[Pedro]";
-		mes "Wow it's really a great statue!";
+		mes "¡Wow, es una estatua realmente genial!";
 		next;
 		mes "[Mariana]";
-		mes "It is, isn't it?";
-		mes "This statue is called Verass Monument.";
+		mes "Lo es, ¿verdad?";
+		mes "Esta estatua se llama Monumento Verass.";
 		next;
 		mes "[Mariana]";
-		mes "A long time ago there was a really brave adventurer named Verass, thanks to his dedicated exploration, Brasilis was able to develop into this great city.";
+		mes "Hace mucho hubo un aventurero muy valiente llamado Verass; gracias a su dedicada exploración, Brasilis pudo desarrollarse hasta esta gran ciudad.";
 		next;
 		mes "[Pedro]";
-		mes "Awesome!!";
-		mes "i wanna become a real man like Verass.";
+		mes "¡Increíble!!";
+		mes "quiero convertirme en un hombre de verdad como Verass.";
 		next;
 		mes "[Mariana]";
-		mes "Pedro, you can become whatever you want.";
+		mes "Pedro, puedes convertirte en lo que quieras.";
 		next;
 		mes "[Pedro]";
-		mes "Mariana is so smart, isn't she? hehe.";
+		mes "Mariana es tan inteligente, ¿verdad? jeje.";
 		next;
 		mes "[Fabio]";
-		mes "Ooooh! You love her don't you!";
+		mes "¡Ooooh! ¡Estás enamorado de ella!";
 		next;
 		mes "[Daniel]";
-		mes "Wooooaaaa Pedro and Mari sitting in a tree!";
+		mes "¡Wooooaaaa Pedro y Mari sentados en un árbol!";
 		next;
 		mes "[Fabio]";
-		mes "Woooo k-i-s-s-i-n-g~!!!";
+		mes "¡Woooo b-e-s-á-n-d-o-s-e~!!!";
 		next;
 		mes "[Daniel]";
-		mes "Nya nya nya!";
+		mes "¡Ña ña ña!";
 		next;
 		mes "[Fabio]";
-		mes "Hahahahaha.";
+		mes "Jajajajaja.";
 		next;
 		mes "[Pedro]";
-		mes "Stop acting like babies!";
+		mes "¡Dejen de actuar como bebés!";
 		next;
 		mes "[Mariana]";
-		mes "Boys~!";
+		mes "¡Chicos~!";
 		next;
 		mes "[Daniel]";
 		mes "Yah yah...";
-		mes "Hey guys, did you hear that something happened a few days ago?";
+		mes "Oigan, ¿oyeron que pasó algo hace unos días?";
 		next;
 		mes "[Mariana]";
-		mes "Oh yeah~ I heard that something really scary happened.";
+		mes "Oh sí~ oí que pasó algo realmente aterrador.";
 		next;
 		mes "[Fabio]";
-		mes "Uh, yeah that's why Mariana got scared of going ot the bathroom for 3 days and everything was stinky. Ewwww~";
+		mes "Uh, sí, por eso Mariana tuvo miedo de ir al baño por 3 días y todo olía mal. Ewwww~";
 		next;
 		mes "[Daniel]";
-		mes "Ha ha ha! Smelly Mari!";
+		mes "¡Ja ja ja! ¡Mari apestosa!";
 		next;
 		mes "[Mariana]";
-		mes "I hate you~!";
-		mes "Stop spreading rumors about me. I'm not scared of the bathroom.";
-		mes "Pedro, do you think that I stink?";
+		mes "¡Los odio~!";
+		mes "Dejen de inventar rumores sobre mí. No le tengo miedo al baño.";
+		mes "Pedro, ¿crees que apesto?";
 		next;
 		mes "[Pedro]";
-		mes "Uh? Uh?";
-		mes "N......no... no way.";
-		mes "Hey guys~ be nice to her~";
+		mes "¿Uh? ¿Uh?";
+		mes "N......no... para nada.";
+		mes "Oigan~ ¡sean amables con ella~!";
 		next;
 		mes "[Fabio]";
 		mes "kkkickkkkkkkkick";
@@ -1801,147 +1798,147 @@ brasilis,185,246,5	script	Pedro#bra	1_M_SIZ,{
 		mes "[Daniel]";
 		mes "kkkickkkkkkkk";
 		next;
-		if(select("Walk by.:Ask about the gossip.") == 1) {
+		if(select("Pasar de largo.:Preguntar sobre el chisme.") == 1) {
 			mes "[Fabio]";
-			mes "Mariana~ smells~ Nya nya~";
+			mes "Mariana~ apesta~ Ña ña~";
 			next;
 			mes "[Daniel]";
-			mes "Oh man you stink too~! Nya nya~";
+			mes "¡Oh hombre, tú también apestas~! Ña ña~";
 			close;
 		}
 		mes "[Fabio]";
-		mes "Haven't you heard?";
-		mes "The ghost story in the art museum.";
+		mes "¿No lo oíste?";
+		mes "La historia del fantasma en el museo de arte.";
 		next;
 		mes "[Daniel]";
-		mes "Ooohhhh! Scary~~~!";
+		mes "¡Ooohhhh! ¡Qué miedo~~~!";
 		next;
-		select("Can you tell me more?");
+		select("¿Pueden contarme más?");
 		mes "[Fabio]";
-		mes "A coupla days ago we went to the art museum for a picnic at school.";
-		mes "You know nothing special, just a ordinary field trip.";
-		next;
-		mes "[Fabio]";
-		mes "Museums are boring so me and some friends snuck away from the group~!";
+		mes "Hace un par de días fuimos al museo de arte a un picnic de la escuela.";
+		mes "Ya sabes, nada especial, solo una excursión normal.";
 		next;
 		mes "[Fabio]";
-		mes "That's when we heard a scream echoing through the whole museum.";
+		mes "Los museos son aburridos, así que unos amigos y yo nos escapamos del grupo~!";
+		next;
+		mes "[Fabio]";
+		mes "Fue entonces cuando oímos un grito resonando por todo el museo.";
 		next;
 		mes "[Daniel]";
-		mes "kkakkakkaaaah!!";
-		mes "kkieeeeeeh!";
+		mes "¡¡kkakkakkaaaah!!";
+		mes "¡kkieeeeeeh!";
 		mes "kehkeh..";
 		next;
 		mes "[Mariana]";
-		mes "I heard the scream too...";
-		mes "You boys are always making noises where you're not supposed to.";
+		mes "Yo también oí el grito...";
+		mes "Ustedes los chicos siempre hacen ruido donde no deben.";
 		next;
 		mes "[Pedro]";
-		mes "What else are we supposed to do? If we don't do it someone else will.";
+		mes "¿Qué más se supone que hagamos? Si no lo hacemos nosotros, alguien más lo hará.";
 		next;
 		emotion ET_FRET, getnpcid(0, "Mariana#bra");
 		mes "[Mariana]";
-		mes "Argh~ Boys are so frustrating sometimes.";
+		mes "Argh~ Los chicos a veces son tan frustrantes.";
 		next;
-		select("So then what happened?");
+		select("Entonces, ¿qué pasó?");
 		mes "[Fabio]";
-		mes "Daniel and me guessed something weird was goin' on so we ran to where we thought the screams were comin' from.";
+		mes "Daniel y yo pensamos que algo raro pasaba, así que corrimos hacia donde creímos que venían los gritos.";
 		next;
 		mes "[Fabio]";
-		mes "They were coming from the bathroom.";
-		mes "Some kids got so scared that they started screaming too and closing their eyes. It got pretty bad.";
+		mes "Venían del baño.";
+		mes "Algunos niños se asustaron tanto que también empezaron a gritar y a cerrar los ojos. Se puso bastante mal.";
 		next;
 		mes "[Daniel]";
-		mes "I think you pissed or pooped your pants. It smelled freakin' gross.";
+		mes "Creo que te orinaste o te hiciste caca. Olía asquerosamente mal.";
 		next;
 		mes "[Fabio]";
-		mes "Nah uh~ Your mom pissed her pants~ Nyah!";
+		mes "Nah uh~ Tu mamá se orinó~ ¡Ñah!";
 		next;
 		mes "[Daniel]";
-		mes "Nah uh~ You~ pissed your pants~";
+		mes "Nah uh~ Tú~ te orinaste~";
 		next;
 		mes "[Fabio]";
-		mes "Anyway, so yeah, anyway that's how the rumor of the ghost in the museum started.";
+		mes "En fin, sí, de todos modos así empezó el rumor del fantasma en el museo.";
 		next;
 		mes "[Daniel]";
-		mes "Liar, there's no such thing as ghosts~";
+		mes "Mentiroso, los fantasmas no existen~";
 		next;
-		select("So was it a ghost?");
+		select("¿Entonces era un fantasma?");
 		mes "[Fabio]";
-		mes "How should I know?";
-		mes "No one could say they saw one and no one wanted to get in trouble from the teachers.";
+		mes "¿Yo qué sé?";
+		mes "Nadie pudo decir que vio uno y nadie quería meterse en problemas con los maestros.";
 		next;
 		mes "[Pedro]";
-		mes "I heard if you say special magic words that the ghost will come out.";
+		mes "Oí que si dices unas palabras mágicas especiales, el fantasma aparece.";
 		next;
 		mes "[Daniel]";
-		mes "Quit butting into our conversation Pedro.";
+		mes "Deja de meterte en nuestra conversación, Pedro.";
 		next;
 		mes "[Fabio]";
-		mes "Yah, what are you talking about, Pedro?";
-		mes "So did you see the ghost?";
+		mes "Yah, ¿de qué estás hablando, Pedro?";
+		mes "¿Entonces viste al fantasma?";
 		next;
 		mes "[Pedro]";
-		mes "N... no. I'm scared of ghosts.";
-		mes "But my friends said they saw one and they're not liars.";
+		mes "N... no. Les tengo miedo a los fantasmas.";
+		mes "Pero mis amigos dijeron que vieron uno y no mienten.";
 		next;
-		select("Did anyone tell you the magic words?");
+		select("¿Alguien te dijo las palabras mágicas?");
 		mes "[Pedro]";
-		mes "I heard it in a kind of song.";
-		mes "the special magic words are...";
+		mes "Lo oí como en una especie de canción.";
+		mes "las palabras mágicas especiales son...";
 		next;
 		mes "[Pedro]";
-		mes "'^3131FFMother the door won't open!^000000'";
-		mes "'^FF0000Turn the key as many times as there are colors in the rainbow.^000000'";
-		mes "'^3131FFMother the water is flooding!^000000'";
-		mes "'^FF0000If the moon disappears 3 times, don't worry.^000000'";
-		mes "'^3131FFMother the drought has started!^000000'";
-		mes "'^FF0000Don't worry, the waterfall will help it.^000000'";
-		mes "'^3131FFMother where are my friends?^000000'";
-		mes "'^FF0000Your 7 friends are sleeping. now it's time to wake them.^000000'";
-		mes "'^3131FFWhere are you mom?^000000'";
+		mes "'^3131FFMama, la puerta no abre!^000000'";
+		mes "'^FF0000Gira la llave tantas veces como colores tenga el arcoíris.^000000'";
+		mes "'^3131FFMama, el agua se desborda!^000000'";
+		mes "'^FF0000Si la luna desaparece 3 veces, no te preocupes.^000000'";
+		mes "'^3131FFMama, empezo la sequia!^000000'";
+		mes "'^FF0000No te preocupes, la cascada ayudará.^000000'";
+		mes "'^3131FFMama, donde estan mis amigos?^000000'";
+		mes "'^FF0000Tus 7 amigos están dormidos. ahora es hora de despertarlos.^000000'";
+		mes "'^3131FFDonde estas, mama?^000000'";
 		next;
 		mes "[Mariana]";
-		mes "Umm it seems like a riddle.";
+		mes "Umm, parece un acertijo.";
 		next;
-		select("Wanna help me find this ghost?");
+		select("¿Quieren ayudarme a encontrar a este fantasma?");
 		mes "[Pedro]";
-		mes "You're on your own pal~.";
+		mes "Estás por tu cuenta, amigo~.";
 		next;
 		mes "[Mariana]";
-		mes "I don't like scary things!";
+		mes "¡No me gustan las cosas de miedo!";
 		next;
 		mes "[Fabio]";
-		mes "Pfft, I can't believe you're gonna believe that story.";
+		mes "Pfft, no puedo creer que te creas esa historia.";
 		next;
 		mes "[Daniel]";
-		mes "I'll do whatever Fabio does, as always!";
+		mes "¡Haré lo que haga Fabio, como siempre!";
 		next;
 		mes "[Fabio]";
-		mes "Maybe you're just scared...";
+		mes "Tal vez solo tienes miedo...";
 		brazil_ghost = 1;
 		setquest 2208;
 		close;
 	}
 	else if (brazil_ghost == 1) {
 		mes "[Pedro]";
-		mes "Do you wanna hear the magic words again?";
+		mes "¿Quieres oír las palabras mágicas otra vez?";
 		next;
 		mes "[Pedro]";
-		mes "'^3131FFMother the door won't open!^000000'";
-		mes "'^FF0000Turn the key as many times as there are colors in the rainbow.^000000'";
-		mes "'^3131FFMother the water is flooding!^000000'";
-		mes "'^FF0000If the moon disappears 3 times, don't worry.^000000'";
-		mes "'^3131FFMother the drought has started!^000000'";
-		mes "'^FF0000Don't worry, the waterfall will help it.^000000'";
-		mes "'^3131FFMother where are my friends?^000000'";
-		mes "'^FF0000Your 7 friends are sleeping. now it's time to wake them.^000000'";
-		mes "'^3131FFWhere are you mom?^000000'";
+		mes "'^3131FFMama, la puerta no abre!^000000'";
+		mes "'^FF0000Gira la llave tantas veces como colores tenga el arcoíris.^000000'";
+		mes "'^3131FFMama, el agua se desborda!^000000'";
+		mes "'^FF0000Si la luna desaparece 3 veces, no te preocupes.^000000'";
+		mes "'^3131FFMama, empezo la sequia!^000000'";
+		mes "'^FF0000No te preocupes, la cascada ayudará.^000000'";
+		mes "'^3131FFMama, donde estan mis amigos?^000000'";
+		mes "'^FF0000Tus 7 amigos están dormidos. ahora es hora de despertarlos.^000000'";
+		mes "'^3131FFDonde estas, mama?^000000'";
 		close;
 	}
 	else {
 		mes "[Pedro]";
-		mes "I wonder what I need to do to have a statue made of me?";
+		mes "Me pregunto qué necesito hacer para que me hagan una estatua.";
 		close;
 	}
 }
@@ -1953,13 +1950,13 @@ brasilis,187,244,1	script	Mariana#bra	1_F_MARIA,{
 	}
 	else if (brazil_ghost == 1) {
 		mes "[Mariana]";
-		mes "Can you guys stop talking about the ghosts?";
-		mes "I've already got goosebumps all over.";
+		mes "¿Pueden dejar de hablar de los fantasmas?";
+		mes "Ya tengo la piel de gallina por todos lados.";
 		close;
 	}
 	else {
 		mes "[Mariana]";
-		mes "Why do Fabio and Daniel always bother us?";
+		mes "¿Por qué Fabio y Daniel siempre nos molestan?";
 		close;
 	}
 }
@@ -1971,15 +1968,15 @@ brasilis,181,250,5	script	Fabio#bra	4_M_KID1,{
 	}
 	else if (brazil_ghost == 1) {
 		mes "[Fabio]";
-		mes "You still wasting your time with that ghost story?";
+		mes "¿Todavía pierdes el tiempo con esa historia de fantasmas?";
 		close;
 	}
 	else {
 		mes "[Fabio]";
-		mes "Mariana, wanna see something cool?";
+		mes "Mariana, ¿quieres ver algo genial?";
 		next;
 		mes "[Mariana]";
-		mes "kkkkkkkaaaaaacck!! Bugs!! Get 'em away!";
+		mes "¡¡kkkkkkkaaaaaacck!! ¡¡Bichos!! ¡Quítalos!";
 		close;
 	}
 }
@@ -1991,554 +1988,552 @@ brasilis,180,249,5	script	Daniel#bra	4_M_KID1,{
 	}
 	else if (brazil_ghost == 1) {
 		mes "[Daniel]";
-		mes "Nyah nyah nyah~";
+		mes "Ñah ña ña~";
 		close;
 	}
 	else {
 		mes "[Daniel]";
-		mes "Keke Here~ I found more bugs~";
+		mes "Jeje Aquí~ encontré más bichos~";
 		close;
 	}
 }
-
-bra_in01,149,184,3	script	Door#bra	CLEAR_NPC,{
+bra_in01,149,184,3	script	Puerta#bra	CLEAR_NPC,{
 	if (brazil_ghost > 0) {
-		mes "- A key is inserted in the locked door.-";
+		mes "- Hay una llave insertada en la puerta cerrada.-";
 		next;
-		switch(select("Turn the key.:Ignore it.")) {
+		switch(select("Girar la llave.:Ignorarla.")) {
 		case 1:
-			mes "You start saying the first line of the magic words.";
+			mes "Empiezas a decir la primera línea de las palabras mágicas.";
 			input .@input$;
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes .@input$;
 			next;
-			.@braspell$ = "Mother the door won't open!";
+			.@braspell$ = "Mama, la puerta no abre!";
 			.@chkspell = compare(.@braspell$,.@input$);
 			if (!.@chkspell) {
-				mes "Seems like you said something wrong.";
+				mes "Parece que dijiste algo incorrecto.";
 				close;
 			}
 			else {
 				if (brazil_ghost == 2) {
-					mes "[Sobbing Voice]";
-					mes "'^FF0000Turn the key as many times as there are colors in the rainbow.^000000'";
+					mes "[Voz sollozante]";
+					mes "'^FF0000Gira la llave tantas veces como colores tenga el arcoíris.^000000'";
 					next;
-					switch(select("Open the door:Knock on the door.:Turn the key.:Take the key out.")) {
+					switch(select("Abrir la puerta:Tocar la puerta.:Girar la llave.:Sacar la llave.")) {
 					case 1:
-						mes "The door is locked.";
-						mes "So nothing happens.";
+						mes "La puerta está cerrada.";
+						mes "Así que no pasa nada.";
 						close;
 					case 2:
-						mes "How many times should I try to knock?";
+						mes "¿Cuántas veces debería tocar?";
 						input .@input,0,999;
 						next;
-						mes "You knocked on the door "+.@input+" times.";
+						mes "Tocaste la puerta "+.@input+" veces.";
 						next;
-						mes "But, nothing happens.";
+						mes "Pero no pasa nada.";
 						close;
 					case 3:
-						mes "How many times should I turn the key?";
+						mes "¿Cuántas veces debería girar la llave?";
 						input .@input,0,999;
 						next;
 						if (.@input == 7) {
-							mes "You turn the key 7 times.";
+							mes "Giras la llave 7 veces.";
 							next;
-							mes "Click! Click! Click!";
-							mes "Click! Click! Click!";
-							mes "Click...!";
+							mes "¡Clic! ¡Clic! ¡Clic!";
+							mes "¡Clic! ¡Clic! ¡Clic!";
+							mes "¡Clic...!";
 							next;
-							mes "[Distant Sound]";
-							mes "^FF0000kkkkhee- hihihihi!!!^000000";
-							mes "You hear water flushing.";
+							mes "[Sonido lejano]";
+							mes "^FF0000¡¡¡kkkkhee- ji ji ji ji!!!^000000";
+							mes "Oyes agua corretear.";
 							next;
 							specialeffect2 EF_VENOMDUST;
-							mes "Faint laughing can be heard off in the direction of the toilet.";
+							mes "Se oye una risa leve hacia el inodoro.";
 							brazil_ghost = 3;
 							changequest 2208,60351;
 							close;
 						}
 						else {
-							mes "You turned over the key "+.@input+" times.";
+							mes "Giraste la llave "+.@input+" veces.";
 							next;
-							mes "But nothing doesn't happened.";
+							mes "Pero no pasa nada.";
 							close;
 						}
 					case 4:
-						mes "How many times should I insert the key into the door?";
+						mes "¿Cuántas veces debería insertar la llave en la puerta?";
 						input .@input,0,999;
 						next;
-						mes "You inserted the key "+.@input+" times.";
+						mes "Insertaste la llave "+.@input+" veces.";
 						next;
-						mes "But nothing happened.";
+						mes "Pero no pasa nada.";
 						close;
 					}
 				}
 				else {
-					mes "Mother the door won't open!";
+					mes "Mama, la puerta no abre!";
 					close;
 				}
 			}
 		case 2:
-			mes "You do nothing.";
+			mes "No haces nada.";
 			close;
 		}
 	}
 	else {
-		mes "- A key is inserted in the locked door.-";
+		mes "- Hay una llave insertada en la puerta cerrada.-";
 		close;
 	}
 }
 
-bra_in01,144,187,3	script	Toilet#bra	CLEAR_NPC,{
+bra_in01,144,187,3	script	Inodoro#bra	CLEAR_NPC,{
 	if (brazil_ghost > 0) {
-		mes "- Looks like an ordinary toilet -";
+		mes "- Parece un inodoro común -";
 		next;
 		if (brazil_ghost > 6) {
-			switch(select("Flush the toilet.:Doing nothing.")) {
+			switch(select("Tirar de la cadena.:No hacer nada.")) {
 			case 1:
-				mes "After flushing the toilet, you suddenly feel dizzy and are suddenly swept away somewhere.";
+				mes "Después de tirar de la cadena, de pronto te mareas y te arrastra una corriente a algún lado.";
 				specialeffect2 EF_WATERFALL_SMALL_T2_90;
 				close2;
 				warp "bra_in01",206,102;
 				end;
 			case 2:
-				mes "The water in the toilet looks gross.";
+				mes "El agua del inodoro se ve asquerosa.";
 				close;
 			}
 		}
-		switch(select("Use the toilet:Ignore.")) {
+		switch(select("Usar el inodoro:Ignorar.")) {
 		case 1:
-			mes "- What was the second line to that spell now? -";
+			mes "- ¿Cuál era la segunda línea de ese hechizo? -";
 			input .@input$;
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes .@input$;
 			next;
-			.@braspell$ = "Mother the water is flooding!";
+			.@braspell$ = "Mama, el agua se desborda!";
 			.@chkspell = compare(.@braspell$,.@input$);
 			if (!.@chkspell) {
-				mes "Seems like you said something wrong.";
+				mes "Parece que dijiste algo incorrecto.";
 				close;
 			}
 			else {
 				if (brazil_ghost == 3) {
-					mes "[Sobbing Voice]";
-					mes "^FF0000If the moon disappears 3 times... don't worry.....^000000";
+					mes "[Voz sollozante]";
+					mes "^FF0000Si la luna desaparece 3 veces... no te preocupes.....^000000";
 					next;
-					switch(select("Flush the toilet.:Close the lid.")) {
+					switch(select("Tirar de la cadena.:Cerrar la tapa.")) {
 					case 1:
-						mes "How many times should I flush?";
+						mes "¿Cuántas veces debería tirar?";
 						input .@input,0,999;
 						next;
 						if (.@input == 3) {
-							mes "You flush the toilet 3 times.";
+							mes "Tiras de la cadena 3 veces.";
 							next;
-							mes "qwaaaaaaaaa!";
-							mes "kwaaaaaaaaaa!";
-							mes "kwaaaaaaaaaaaaaaaaaaa!";
+							mes "¡qwaaaaaaaaa!";
+							mes "¡kwaaaaaaaaaa!";
+							mes "¡kwaaaaaaaaaaaaaaaaaaa!";
 							next;
-							mes "[Distant Sound]";
-							mes "^FF0000kkkkhee- hihihihi!!!^000000";
-							mes "Suddenly the sink sounds like water is flowing freely from it.";
+							mes "[Sonido lejano]";
+							mes "^FF0000¡¡¡kkkkhee- ji ji ji ji!!!^000000";
+							mes "De pronto el lavabo suena como si el agua fluyera libremente.";
 							next;
 							specialeffect2 EF_VENOMDUST;
-							mes "Faint laughing can be heard off in the direction of the faucet.";
+							mes "Se oye una risa leve hacia el grifo.";
 							brazil_ghost = 4;
 							changequest 60351,60352;
 							close;
 						}
 						else {
-							mes "You flush the toilet "+.@input+" times.";
+							mes "Tiras de la cadena "+.@input+" veces.";
 							next;
-							mes "But nothing happens.";
+							mes "Pero no pasa nada.";
 							close;
 						}
 					case 2:
-						mes "You close the lid of the toilet.";
-						mes "Nothing seems to be happening.";
+						mes "Cierras la tapa del inodoro.";
+						mes "No parece pasar nada.";
 						close;
 					}
 				}
 				else {
-					mes "Nothing happens.";
+					mes "No pasa nada.";
 					close;
 				}
 			}
 		case 2:
-			mes "You do nothing.";
+			mes "No haces nada.";
 			close;
 		}
 	}
 	else {
-		mes "- Looks like an ordinary toilet -";
+		mes "- Parece un inodoro común -";
 		close;
 	}
 }
 
-bra_in01,134,189,3	script	Faucet#bra	CLEAR_NPC,{
+bra_in01,134,189,3	script	Grifo#bra	CLEAR_NPC,{
 	if (brazil_ghost > 0) {
-		mes "- It seems like an ordinary faucet -";
+		mes "- Parece un grifo común -";
 		next;
-		switch(select("Examine it.:Ignore.")) {
+		switch(select("Examinarlo.:Ignorar.")) {
 		case 1:
-			mes "- What was the next line to that spell now? -";
+			mes "- ¿Cuál era la siguiente línea de ese hechizo? -";
 			input .@input$;
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes .@input$;
 			next;
-			.@braspell$ = "Mother the drought has started!";
+			.@braspell$ = "Mama, empezo la sequia!";
 			.@chkspell = compare(.@braspell$,.@input$);
 			if (!.@chkspell) {
-				mes "Seems like you said something wrong.";
+				mes "Parece que dijiste algo incorrecto.";
 				close;
 			}
 			else {
 				if (brazil_ghost == 4) {
-					mes "[Sobbing Voice]";
-					mes "^FF0000Don't worry... the waterfall will help it....^000000";
+					mes "[Voz sollozante]";
+					mes "^FF0000No te preocupes... la cascada ayudará....^000000";
 					next;
-					switch(select("Tap on the faucet.:Turn on the water.")) {
+					switch(select("Golpear el grifo.:Abrir el agua.")) {
 					case 1:
-						mes "How many times will you tap the faucet?";
+						mes "¿Cuántas veces golpearás el grifo?";
 						input .@input,0,999;
 						next;
-						mes "You tap the faucet "+.@input+" times.";
+						mes "Golpeas el grifo "+.@input+" veces.";
 						next;
-						mes "But nothing happens.";
+						mes "Pero no pasa nada.";
 						close;
 					case 2:
-						mes "How many times should I turn the water on?";
+						mes "¿Cuántas veces debería abrir el agua?";
 						input .@input,0,999;
 						next;
 						if (.@input == 1) {
-							mes "You turn the faucet on once.";
+							mes "Abres el grifo una vez.";
 							next;
 							mes "swwwaaaaaaa-";
 							next;
-							mes "[Distant Sound]";
-							mes "^FF0000kkkkhee- hihihihi!!!^000000";
-							mes "You see the carpet move.";
+							mes "[Sonido lejano]";
+							mes "^FF0000¡¡¡kkkkhee- ji ji ji ji!!!^000000";
+							mes "Ves que la alfombra se mueve.";
 							next;
 							specialeffect2 EF_VENOMDUST;
-							mes "Faint laughing can be heard off in the direction of the carpet.";
+							mes "Se oye una risa leve hacia la alfombra.";
 							brazil_ghost = 5;
 							changequest 60352,60353;
 							close;
 						}
 						else {
-							mes "You turn the faucet on "+.@input+" times.";
+							mes "Abres el grifo "+.@input+" veces.";
 							next;
-							mes "But nothing happens.";
+							mes "Pero no pasa nada.";
 							close;
 						}
 					}
 				}
 				else {
-					mes "Nothing happens.";
+					mes "No pasa nada.";
 					close;
 				}
 			}
 		case 2:
-			mes "You do nothing.";
+			mes "No haces nada.";
 			close;
 		}
 	}
 	else {
-		mes "- It seems like an ordinary faucet -";
+		mes "- Parece un grifo común -";
 		close;
 	}
 }
 
-bra_in01,138,184,3	script	Carpet#bra	CLEAR_NPC,{
+bra_in01,138,184,3	script	Alfombra#bra	CLEAR_NPC,{
 	if (brazil_ghost > 0) {
-		mes "- A carpet with an intricate pattern on it -";
+		mes "- Una alfombra con un patrón intrincado -";
 		next;
-		switch(select("Examine it.:Ignore.")) {
+		switch(select("Examinarla.:Ignorar.")) {
 		case 1:
-			mes "- What was the next line to that spell now? -";
+			mes "- ¿Cuál era la siguiente línea de ese hechizo? -";
 			input .@input$;
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes .@input$;
 			next;
-			.@braspell$ = "Mother where are my friends?";
+			.@braspell$ = "Mama, donde estan mis amigos?";
 			.@chkspell = compare(.@braspell$,.@input$);
 			if (!.@chkspell) {
-				mes "Seems like you said something wrong.";
+				mes "Parece que dijiste algo incorrecto.";
 				close;
 			}
 			else {
 				if (brazil_ghost == 5) {
-					mes "[Sobbing Voice]";
-					mes "^FF0000your 7 friends....are...sleeping... now it...'s time ....to wake them........^000000";
+					mes "[Voz sollozante]";
+					mes "^FF0000tus 7 amigos....están...dormidos... ahora es...'hora ....de despertarlos........^000000";
 					next;
-					switch(select("Jump on the carpet.:Lie on the carpet.:Shake the carpet.")) {
+					switch(select("Saltar sobre la alfombra.:Acostarse en la alfombra.:Sacudir la alfombra.")) {
 					case 1:
-						mes "How many times should I jump?";
+						mes "¿Cuántas veces debería saltar?";
 						input .@input,0,999;
 						next;
-						mes "You jump on the carpet "+.@input+" times.";
+						mes "Saltas sobre la alfombra "+.@input+" veces.";
 						next;
-						mes "But nothing happens.";
+						mes "Pero no pasa nada.";
 						close;
 					case 2:
-						mes "How many times should I lie on the carpet?";
+						mes "¿Cuántas veces debería acostarme en la alfombra?";
 						input .@input,0,999;
 						next;
-						mes "You lie on the carpet "+.@input+" times.";
+						mes "Te acuestas en la alfombra "+.@input+" veces.";
 						next;
-						mes "But nothing happens.";
+						mes "Pero no pasa nada.";
 						close;
 					case 3:
-						mes "How many times should I shake the carpet?";
+						mes "¿Cuántas veces debería sacudir la alfombra?";
 						input .@input,0,999;
 						next;
 						if (.@input == 7) {
-							mes "You shake the carpet 7 times.";
+							mes "Sacudes la alfombra 7 veces.";
 							next;
-							mes "- fly~ fly~ fly~ fly~ fly~ fly~ fly~ -";
+							mes "- vuela~ vuela~ vuela~ vuela~ vuela~ vuela~ vuela~ -";
 							next;
-							mes "[Distant Sound]";
-							mes "^FF0000kkkkhee- hihihihi!!!^000000";
+							mes "[Sonido lejano]";
+							mes "^FF0000¡¡¡kkkkhee- ji ji ji ji!!!^000000";
 							next;
 							specialeffect2 EF_VENOMDUST;
-							mes "Faint laughing can be heard off in the direction of the mirror.";
+							mes "Se oye una risa leve hacia el espejo.";
 							brazil_ghost = 6;
 							changequest 60353,60354;
 							close;
 						}
 						else {
-							mes "You shake the carpet "+.@input+" times.";
+							mes "Sacudes la alfombra "+.@input+" veces.";
 							next;
-							mes "But nothing happens.";
+							mes "Pero no pasa nada.";
 							close;
 						}
 					}
 				}
 				else {
-					mes "Nothing happens.";
+					mes "No pasa nada.";
 					close;
 				}
 			}
 		case 2:
-			mes "You do nothing.";
+			mes "No haces nada.";
 			close;
 		}
 	}
 	else {
-		mes "- A carpet with an intricate pattern on it -";
+		mes "- Una alfombra con un patrón intrincado -";
 		close;
 	}
 }
 
-bra_in01,151,180,3	script	Mirror#bra	CLEAR_NPC,{
+bra_in01,151,180,3	script	Espejo#bra	CLEAR_NPC,{
 	if (brazil_ghost > 0) {
-		mes "- You can see a clean mirror without any marks or dust -";
+		mes "- Ves un espejo limpio, sin marcas ni polvo -";
 		next;
-		switch(select("Examine it.:Ignore.")) {
+		switch(select("Examinarlo.:Ignorar.")) {
 		case 1:
-			mes "- What was the next line to that spell now? -";
+			mes "- ¿Cuál era la siguiente línea de ese hechizo? -";
 			input .@input$;
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes .@input$;
 			next;
-			.@braspell$ = "Where are you mom?";
+			.@braspell$ = "Donde estas, mama?";
 			.@chkspell = compare(.@braspell$,.@input$);
 			if (!.@chkspell) {
-				mes "Seems like you said something wrong.";
+				mes "Parece que dijiste algo incorrecto.";
 				close;
 			}
 			else {
 				if (brazil_ghost == 6) {
-					mes "[Distant Sound]";
-					mes "^FF0000kihe! hit! hit! hit! hit!^000000";
+					mes "[Sonido lejano]";
+					mes "^FF0000¡kihe! ¡hit! ¡hit! ¡hit! ¡hit!^000000";
 					next;
-					mes "[Distant Sound]";
-					mes "^FF0000kihe! hit! hit! hit! hit!^000000";
-					mes "^FF0000kihe! hit! hit! hit! hit!^000000";
+					mes "[Sonido lejano]";
+					mes "^FF0000¡kihe! ¡hit! ¡hit! ¡hit! ¡hit!^000000";
+					mes "^FF0000¡kihe! ¡hit! ¡hit! ¡hit! ¡hit!^000000";
 					next;
-					mes "[Distant Sound]";
-					mes "Behind you...";
-					enablenpc "Ghost#bra";
+					mes "[Sonido lejano]";
+					mes "Detrás de ti...";
+					enablenpc "Fantasma#bra";
 					next;
 					emotion ET_HUK, playerattached();
 					mes "["+strcharinfo(0)+"]";
-					mes "The stories about the ghost are true~!";
+					mes "¡Las historias sobre el fantasma son ciertas~!";
 					next;
-					mes "[Ghost]";
-					mes "^FF0000my baby....^000000";
+					mes "[Fantasma]";
+					mes "^FF0000mi bebé....^000000";
 					next;
-					mes "[Ghost]";
-					mes "^FF0000I can't see.... my eye....^000000";
-					mes "^FF0000What's going on....?^000000";
+					mes "[Fantasma]";
+					mes "^FF0000No puedo ver.... mi ojo....^000000";
+					mes "^FF0000¿Qué está pasando....?^000000";
 					next;
-					mes "- You take a deep breath and then look at the Ghost and notice it has an eye patch -";
+					mes "- Respiras hondo y miras al Fantasma; notas que tiene un parche en el ojo -";
 					next;
-					mes "[Ghost]";
-					mes "^FF0000My eyes are so tight... can you take this off?^000000";
+					mes "[Fantasma]";
+					mes "^FF0000Mis ojos están tan apretados... ¿puedes quitarme esto?^000000";
 					next;
-					mes "You step carefully towards the ghost.";
+					mes "Te acercas con cuidado al fantasma.";
 					next;
-					mes "His face was covered with dust making strange contortions with it's face.";
+					mes "Su cara estaba cubierta de polvo y hacía extrañas contorsiones.";
 					next;
-					mes "[Ghost]";
-					mes "^FF0000Come on help mom.....^000000";
+					mes "[Fantasma]";
+					mes "^FF0000Vamos, ayuda a mamá.....^000000";
 					next;
-					switch(select("Take the eye bandage off.:Run away~.")) {
+					switch(select("Quitar la venda del ojo.:Huir~.")) {
 					case 1:
 						while(1) {
 							.@cpudice = rand(1,6);
 							.@pcdice = rand(1,6);
 							if (.@cpudice != .@pcdice) {
-								emotion (ET_OTL+.@cpudice), getnpcid(0, "Ghost#bra");
+								emotion (ET_OTL+.@cpudice), getnpcid(0, "Fantasma#bra");
 								emotion (ET_OTL+.@pcdice), playerattached();
 								break;
 							}
 						}
 						if (.@cpudice > .@pcdice) {
 							specialeffect2 EF_DEVIL;
-							mes "[Ghost]";
-							mes "^FF0000Go away!^000000";
+							mes "[Fantasma]";
+							mes "^FF0000¡Fuera!^000000";
 							brazil_ghost = 1;
 							changequest 60354,2208;
 							percentheal -50,-50;
 							close2;
-							disablenpc "Ghost#bra";
+							disablenpc "Fantasma#bra";
 							warp "bra_in01",12,183;
 							end;
 						}
 						else {
 							emotion ET_STARE, playerattached();
-							mes "[Ghost]";
-							mes "^FF0000Ahh!^000000";
-							mes "The Ghost disappeared into the toilet.";
+							mes "[Fantasma]";
+							mes "^FF0000¡Ahh!^000000";
+							mes "El Fantasma desapareció hacia el inodoro.";
 							brazil_ghost = 7;
 							changequest 60354,60355;
 							close2;
-							disablenpc "Ghost#bra";
+							disablenpc "Fantasma#bra";
 							warp "bra_in01",206,100;
 							end;
 						}
 					case 2:
-						mes "You run away from the ghost.";
+						mes "Huyes del fantasma.";
 						close2;
 						brazil_ghost = 1;
 						changequest 60354,2208;
 						warp "bra_in01",12,183;
-						disablenpc "Ghost#bra";
+						disablenpc "Fantasma#bra";
 						end;
 					}
 					close;
 				}
 				else {
-					mes "Nothing happens.";
+					mes "No pasa nada.";
 					close;
 				}
 			}
 		case 2:
-			mes "You do nothing.";
+			mes "No haces nada.";
 			close;
 		}
 	}
 	else {
-		mes "- You can see a clean mirror without any marks or dust -";
+		mes "- Ves un espejo limpio, sin marcas ni polvo -";
 		close;
 	}
 }
 
-bra_in01,136,180,5	script	Ghost#bra	1867,{
+bra_in01,136,180,5	script	Fantasma#bra	1867,{
 	end;
 
 OnInit:
-	disablenpc "Ghost#bra";
+	disablenpc "Fantasma#bra";
 	end;
 }
-
-bra_in01,7,181,5	script	Curator#bra	4_M_BRZ_MAN2,{
+bra_in01,7,181,5	script	Curador#bra	4_M_BRZ_MAN2,{
 	if (BaseLevel < 40) {
-		mes "[Curator]";
-		mes "I'm sorry but this area is under construction right now.";
+		mes "[Curador]";
+		mes "Lo siento, pero esta zona está en remodelación ahora mismo.";
 		close;
 	}
 	if ((brazil_ghost > 0) && (brazil_ghost < 7)) {
 		if (countitem(11515) > 0) {
-			mes "[Curator]";
-			mes "What can I do for you?";
+			mes "[Curador]";
+			mes "¿En qué puedo ayudarte?";
 			next;
-			select("I need to use the bathroom.");
-			mes "[Curator]";
-			mes "Sorry we are remodeling inside right now so, it's closed.";
-			mes "Please use the other one.";
+			select("Necesito usar el baño.");
+			mes "[Curador]";
+			mes "Perdón, estamos remodelando el interior ahora, así que está cerrado.";
+			mes "Por favor usa el otro.";
 			next;
-			switch(select("But I forgot something inside.:Give up.")) {
+			switch(select("Pero olvidé algo adentro.:Rendirse.")) {
 			case 1:
-				mes "[Curator]";
-				mes "That's tooooo bad.";
-				mes "But my manager ordered me to stop anyone from entering this bathroom so, I should follow his orders.";
+				mes "[Curador]";
+				mes "Qué lástimaaaaa.";
+				mes "Pero mi jefe me ordenó impedir que cualquiera entre a este baño, así que debo seguir sus órdenes.";
 				next;
-				select("It's such a hot day!");
-				mes "[Curator]";
-				mes "It's always hot in Brasilis but today is ridiculously hot.";
-				mes "Maybe I need to drink some coconut juice to cool down.";
+				select("¡Qué día tan caluroso!");
+				mes "[Curador]";
+				mes "Siempre hace calor en Brasilis, pero hoy está ridículamente caliente.";
+				mes "Tal vez necesite beber un poco de jugo de coco para refrescarme.";
 				next;
-				mes "You give a coconut to the Curator.";
+				mes "Le das un coco al Curador.";
 				next;
-				mes "[Curator]";
-				mes "Oh really can I have it?";
-				mes "Thanks a lot!";
+				mes "[Curador]";
+				mes "Oh, ¿de verdad puedo tenerlo?";
+				mes "¡Muchas gracias!";
 				next;
-				mes "[Curator]";
-				mes "Pay it forward right?";
-				mes "Ok I'll let you through this one time.";
+				mes "[Curador]";
+				mes "¿Pagarlo hacia adelante, no?";
+				mes "Ok, te dejo pasar esta vez.";
 				next;
-				mes "The curator looks around calmly then opens the door.";
+				mes "El curador mira alrededor con calma y luego abre la puerta.";
 				delitem 11515,1; //Coconut
 				brazil_ghost = 2;
 				close2;
 				warp "bra_in01",138,176;
 				end;
 			case 2:
-				mes "You give up trying to enter.";
+				mes "Te rindes al intentar entrar.";
 				close;
 			}
 		}
 		else {
-			mes "[Curator]";
-			mes "What can I do for you?";
+			mes "[Curador]";
+			mes "¿En qué puedo ayudarte?";
 			next;
-			select("I need to use the bathroom.");
-			mes "[Curator]";
-			mes "Sorry we are remodeling inside right now so, it's closed.";
-			mes "Please use the other one.";
+			select("Necesito usar el baño.");
+			mes "[Curador]";
+			mes "Perdón, estamos remodelando el interior ahora, así que está cerrado.";
+			mes "Por favor usa el otro.";
 			next;
-			switch(select("But I forgot something inside.:Give up.")) {
+			switch(select("Pero olvidé algo adentro.:Rendirse.")) {
 			case 1:
-				mes "[Curator]";
-				mes "That's tooooo bad.";
-				mes "But my manager ordered me to stop anyone from entering this bathroom so, I should follow his orders.";
+				mes "[Curador]";
+				mes "Qué lástimaaaaa.";
+				mes "Pero mi jefe me ordenó impedir que cualquiera entre a este baño, así que debo seguir sus órdenes.";
 				next;
-				select("It's such a hot day!");
-				mes "[Curator]";
-				mes "It's always hot in Brasilis but today is ridiculously hot.";
-				mes "Maybe I need to drink some coconut juice to cool down.";
+				select("¡Qué día tan caluroso!");
+				mes "[Curador]";
+				mes "Siempre hace calor en Brasilis, pero hoy está ridículamente caliente.";
+				mes "Tal vez necesite beber un poco de jugo de coco para refrescarme.";
 				close;
 			case 2:
-				mes "You give up trying to enter.";
+				mes "Te rindes al intentar entrar.";
 				close;
 			}
 		}
 	}
 	else if (brazil_ghost > 6) {
-		mes "[Curator]";
-		mes "Hey thanks for the Coconut earlier it really helped me cool down.";
+		mes "[Curador]";
+		mes "Oye, gracias por el Coco de antes; de verdad me ayudó a refrescarme.";
 		close;
 	}
 	else {
-		mes "[Curator]";
-		mes "Is it just me? Or is it hotter than it's ever been today!";
+		mes "[Curador]";
+		mes "¿Soy yo? ¿O hoy hace más calor que nunca!";
 		close;
 	}
 }
@@ -2548,7 +2543,7 @@ OnTouch_:
 	if (brazil_ghost > 6)
 		warp "bra_in01",138,176;
 	else {
-		mes "The entrance has been blocked.";
+		mes "La entrada está bloqueada.";
 		close;
 	}
 	end;
@@ -2557,31 +2552,31 @@ OnTouch_:
 bra_in01,138,174,0	warp	outbathroom#bra	1,1,bra_in01,12,183
 bra_in01,206,98,0	warp	tobath#bra	1,1,bra_in01,138,176
 
-bra_in01,206,188,1	script	Open Manhole#todunbra	CLEAR_NPC,{
+bra_in01,206,188,1	script	Alcantarilla abierta#tod	CLEAR_NPC,{
 	if (brazil_ghost == 7) {
-		enablenpc "Ghost#bra_end";
-		mes "[Ghost]";
-		mes "I am a ghost who died while wandering the jungle many years ago.";
+		enablenpc "Fantasma#bra_end";
+		mes "[Fantasma]";
+		mes "Soy un fantasma que murió mientras vagaba por la jungla hace muchos años.";
 		next;
-		mes "[Ghost]";
-		mes "I found a pipeline in the jungle and followed the voice of a man to this very spot.";
+		mes "[Fantasma]";
+		mes "Encontré una tubería en la jungla y seguí la voz de un hombre hasta este mismo lugar.";
 		next;
-		mes "[Ghost]";
-		mes "That's also where I hurt one of my eyes while walking around in the dark.";
+		mes "[Fantasma]";
+		mes "También fue ahí donde me lastimé un ojo mientras caminaba en la oscuridad.";
 		next;
-		mes "[Ghost]";
-		mes "I wandered these sewers for days until I found the end of this line connected to the toilet in the museum. I shouted forever begging for help but no one answered my calls.";
+		mes "[Fantasma]";
+		mes "Vagué por estas alcantarillas durante días hasta encontrar el final de esta línea conectada al inodoro del museo. Grité por siempre pidiendo ayuda, pero nadie respondió a mis llamados.";
 		next;
-		mes "[Ghost]";
-		mes "You finally answered my call but it's already way too late. Thank you for at least checking. No one else has bothered to this day.";
+		mes "[Fantasma]";
+		mes "Tú finalmente respondiste a mi llamado, pero ya es demasiado tarde. Gracias por al menos revisar. Nadie más se ha molestado hasta hoy.";
 		next;
-		mes "[Ghost]";
-		mes "There are many dangerous creatures at the end of this sewer.";
-		mes "You seem brave though. I bet you wouldn't worry about the monsters there anyways.";
+		mes "[Fantasma]";
+		mes "Hay muchas criaturas peligrosas al final de esta alcantarilla.";
+		mes "Aunque pareces valiente. Apuesto a que de todos modos no te preocuparían los monstruos de allá.";
 		next;
-		mes "[Ghost]";
-		mes "I guess now I can finally rest in peace.";
-		mes "Thank you friend.";
+		mes "[Fantasma]";
+		mes "Supongo que ahora por fin puedo descansar en paz.";
+		mes "Gracias, amigo.";
 		brazil_ghost = 8;
 		//completequest 2208;
 		completequest 60355;
@@ -2589,7 +2584,7 @@ bra_in01,206,188,1	script	Open Manhole#todunbra	CLEAR_NPC,{
 			getexp 135000,0;
 		else
 			getexp 90000,0;
-		disablenpc "Ghost#bra_end";
+		disablenpc "Fantasma#bra_end";
 		close;
 	}
 	warp "bra_dun01",87,47;
@@ -2597,49 +2592,49 @@ bra_in01,206,188,1	script	Open Manhole#todunbra	CLEAR_NPC,{
 }
 
 
-bra_dun01,87,43,1	script	Pipe#bra	CLEAR_NPC,{
+bra_dun01,87,43,1	script	Tubería#bra	CLEAR_NPC,{
 	warp "bra_in01",206,185;
 	end;
 }
 
-bra_fild01,323,136,1	script	Pipe#brafild	CLEAR_NPC,{
+bra_fild01,323,136,1	script	Tubería#brafild	CLEAR_NPC,{
 	if (brazil_ghost > 6) {
-		mes "You see a rusty pipe. It seems to be linked to somewhere beneath the jungle.";
+		mes "Ves una tubería oxidada. Parece estar conectada a algún lugar bajo la jungla.";
 		next;
-		switch(select("Examine it:Ignore.")) {
+		switch(select("Examinarla:Ignorar.")) {
 		case 1:
-			mes "You swim through a gap in the pipe and are swept by a sudden rush of water.";
+			mes "Nadas por una abertura en la tubería y te arrastra una súbita corriente de agua.";
 			close2;
 			warp "bra_in01",206,182;
 			end;
 		case 2:
-			mes "It might be dangerous, I better not act rashly.";
+			mes "Podría ser peligroso; mejor no actuar a la ligera.";
 			close;
 		}
 	}
 	else {
-		mes "You see a rusty pipe. It seems to be linked to somewhere beneath the jungle.";
+		mes "Ves una tubería oxidada. Parece estar conectada a algún lugar bajo la jungla.";
 		close;
 	}
 }
 
-bra_in01,206,190,3	script	Ghost#bra_end	1867,{
+bra_in01,206,190,3	script	Fantasma#bra_end	1867,{
 	end;
 
 OnInit:
-	disablenpc "Ghost#bra_end";
+	disablenpc "Fantasma#bra_end";
 	end;
 }
 
 // Iara :: iara.sc
 //============================================================
-brasilis,315,334,5	script	Shaman#nk	4_F_BRZ_INDOLD,{
+brasilis,315,334,5	script	Chamán#nk	4_F_BRZ_INDOLD,{
 	.@iara_re = checkquest(4135,PLAYTIME);
 	if ((.@iara_re == 0) || (.@iara_re == 1)) {
 		mes "[Anori]";
-		mes "I'm still preparing.";
-		mes "I don't require your help at this time.";
-		mes "Please come back later...";
+		mes "Todavía estoy preparando.";
+		mes "No necesito tu ayuda en este momento.";
+		mes "Por favor vuelve más tarde...";
 		close;
 	}
 	else {
@@ -2647,24 +2642,24 @@ brasilis,315,334,5	script	Shaman#nk	4_F_BRZ_INDOLD,{
 		.@iara_q = checkquest(4133);
 		if ((.@iara_q == 0) || (.@iara_q == 1)) {
 			mes "[Anori]";
-			mes "To block Iara ";
-			mes "seducing the tribes";
-			mes "we need a purifying potion...";
+			mes "Para impedir que Iara ";
+			mes "seduzca a los de la tribu";
+			mes "necesitamos una poción purificadora...";
 			next;
 			mes "[Anori]";
-			mes "Did you bring the materials";
-			mes "to make the purifying potion?";
+			mes "¿Trajiste los materiales";
+			mes "para hacer la poción purificadora?";
 			next;
 			if ((countitem(950) > 19) && (countitem(7172) > 9) && (countitem(1054) > 2)) {
 				mes "[Anori]";
-				mes "Um... it seems to be okay.";
-				mes "I'll make you a potion which will";
-				mes "weaken Iara's power.";
+				mes "Um... parece que está bien.";
+				mes "Te haré una poción que";
+				mes "debilitará el poder de Iara.";
 				next;
 				mes "[Anori]";
-				mes "Let's see grind this...";
-				mes "and mix in that...";
-				mes "then add some magic...";
+				mes "A ver, moler esto...";
+				mes "y mezclar aquello...";
+				mes "luego agregar un poco de magia...";
 				next;
 				setquest 4135;
 				erasequest 4133;
@@ -2675,157 +2670,157 @@ brasilis,315,334,5	script	Shaman#nk	4_F_BRZ_INDOLD,{
 				delitem 1054,3; //Lip_Of_Ancient_Fish
 				getitem 11517,2; //Puri_Potion
 				mes "[Anori]";
-				mes "Here, it's completed.";
-				mes "Take this.";
-				mes "It will make Iara stop";
-				mes "training at the cave";
-				mes "for a while.";
+				mes "Aquí, está lista.";
+				mes "Toma esto.";
+				mes "Hará que Iara deje de";
+				mes "entrenar en la cueva";
+				mes "por un rato.";
 				next;
 				mes "[Anori]";
-				mes "Please block the Iara threatening the security of the tribe.";
+				mes "Por favor detén a Iara, que amenaza la seguridad de la tribu.";
 				close;
 			}
 			else {
 				mes "[Anori]";
-				mes "You haven't brought enough materials yet.";
-				mes "We cannot make the purification potion with only these.";
+				mes "Todavía no trajiste suficientes materiales.";
+				mes "No podemos hacer la poción de purificación solo con esto.";
 				close;
 			}
 		}
 		else {
 			if (BaseLevel < 40) {
 				mes "[Anori]";
-				mes "Ah... we need a strong adventurer.";
-				mes "The tribe is facing a major threat.";
+				mes "Ah... necesitamos un aventurero fuerte.";
+				mes "La tribu enfrenta una gran amenaza.";
 				close;
 			}
 			.@re_q = checkquest(4134);
 			if (.@re_q == 2) {
 				mes "[Anori]";
-				mes "you are...";
-				mes "the adventurer who came for the";
-				mes "purification potion...";
+				mes "tú eres...";
+				mes "el aventurero que vino por la";
+				mes "poción de purificación...";
 				next;
 				mes "[Anori]";
-				mes "Maybe because of the purification potion...";
-				mes "After that, the Iara stopped seducing tribesmen but the effect didn't last long.";
+				mes "Tal vez por la poción de purificación...";
+				mes "Después de eso, Iara dejó de seducir a los de la tribu, pero el efecto no duró mucho.";
 				next;
 				mes "[Anori]";
-				mes "Could you get the same";
-				mes "materials as before...";
-				mes "I need your power.";
+				mes "¿Podrías conseguir los mismos";
+				mes "materiales de antes...";
+				mes "Necesito tu fuerza.";
 				next;
-				switch(select("No.:Okay, I'll do it.")) {
+				switch(select("No.:Ok, lo haré.")) {
 				case 1:
 					mes "[Anori]";
-					mes "This, ah...";
-					mes "There is no other way.";
+					mes "Esto, ah...";
+					mes "No hay otra forma.";
 					close;
 				case 2:
 					mes "[Anori]";
-					mes "You are truly brave!";
-					mes "I, on behalf of the tribe,";
-					mes "offer you my thanks.";
+					mes "¡Eres verdaderamente valiente!";
+					mes "Yo, en nombre de la tribu,";
+					mes "te ofrezco mi agradecimiento.";
 					next;
 					mes "[Anori]";
-					mes "Materials are the same as before.";
-					mes "If you just get^ff0000 20 Hearts of Mermaids,";
-					mes "10 Leopard Claws and";
+					mes "Los materiales son los mismos de antes.";
+					mes "Si solo consigues^ff0000 20 Hearts of Mermaids,";
+					mes "10 Leopard Claws y";
 					mes "3 Ancient Lips^000000,";
-					mes "I will make you a potion that purifies evil spirits";
-					mes "by using a secret formula handed down to the tribe.";
+					mes "te haré una poción que purifica espíritus malignos";
+					mes "usando una fórmula secreta transmitida a la tribu.";
 					next;
 					mes "[Anori]";
-					mes "The destiny of the tribe is up to you.";
-					mes "please get the materials quickly.";
-					mes "I will be preparing to make";
-					mes "the purification potion right here.";
+					mes "El destino de la tribu depende de ti.";
+					mes "por favor consigue los materiales rápido.";
+					mes "Estaré preparándome para hacer";
+					mes "la poción de purificación aquí mismo.";
 					setquest 4133;
 					close;
 				}
 			}
 			else {
 				mes "[Anori]";
-				mes "There are some people I haven't seen before around here.";
-				mes "It's a good sign...";
+				mes "Hay algunas personas que no había visto por aquí.";
+				mes "Es una buena señal...";
 				next;
 				mes "[Anori]";
-				mes "Hey you...";
-				mes "Could you listen to my stories for a moment.";
-				mes "There's an emergency in our tribe.";
+				mes "Oye tú...";
+				mes "¿Podrías escuchar mis historias un momento?";
+				mes "Hay una emergencia en nuestra tribu.";
 				next;
-				if(select("No.:Okay.") == 1) {
+				if(select("No.:Ok.") == 1) {
 					mes "[Anori]";
-					mes "You are a heartless person...";
-					mes "You don't seem the helpful type.";
-					mes "Just keep on going your way.";
+					mes "Eres una persona sin corazón...";
+					mes "No pareces del tipo que ayuda.";
+					mes "Sigue tu camino.";
 					close;
 				}
 				mes "[Anori]";
-				mes "Thank you, I met a kind person.";
-				mes "It's a secret of our tribe that";
-				mes "you cannot tell anyone.";
+				mes "Gracias, conocí a una persona amable.";
+				mes "Es un secreto de nuestra tribu que";
+				mes "no puedes contarle a nadie.";
 				next;
 				mes "[Anori]";
-				mes "Lately young men from";
-				mes "the tribe are disappearing.";
-				mes "Our entire tribe is being threatened.";
+				mes "Últimamente los jóvenes de";
+				mes "la tribu están desapareciendo.";
+				mes "Toda nuestra tribu está siendo amenazada.";
 				next;
 				mes "[Anori]";
-				mes "It is likely because of a witch called Iara.";
-				mes "She is a water nymph seducing the hearts of young tribesmen at a cave behind the waterfall.";
+				mes "Es probable que sea por una bruja llamada Iara.";
+				mes "Ella es una ninfa del agua que seduce los corazones de los jóvenes de la tribu en una cueva detrás de la cascada.";
 				next;
 				mes "[Anori]";
-				mes "How can I stop these young tribesmen?";
-				mes "But I discovered a way to make a purification potion to reverse the effects of the Iara's spells.";
+				mes "¿Cómo puedo detener a estos jóvenes de la tribu?";
+				mes "Pero descubrí una forma de hacer una poción de purificación para revertir los efectos de los hechizos de Iara.";
 				next;
 				mes "[Anori]";
-				mes "This potion has been handed down from many generations in our tribe.";
-				mes "This purification potion possesses the power to cleanse evil spirits.";
+				mes "Esta poción se ha transmitido por muchas generaciones en nuestra tribu.";
+				mes "Esta poción de purificación posee el poder de limpiar espíritus malignos.";
 				next;
 				mes "[Anori]";
-				mes "If you could get the materials";
-				mes "I will make you";
-				mes "the purification potion.";
-				mes "Could you do that for me?";
+				mes "Si pudieras conseguir los materiales";
+				mes "te haré";
+				mes "la poción de purificación.";
+				mes "¿Podrías hacer eso por mí?";
 				next;
-				switch(select("No.:Yes, I can.")) {
+				switch(select("No.:Sí, puedo.")) {
 				case 1:
 					mes "[Anori]";
 					mes "Hm...";
-					mes "Well, then.";
-					mes "If you change your mind you can come to me again.";
+					mes "Bueno, entonces.";
+					mes "Si cambias de opinión puedes volver a verme.";
 					next;
 					mes "[Anori]";
-					mes "You shouldn't talk about";
-					mes "what you heard now to anyone";
-					mes "It's kind of embarrassing...";
+					mes "No deberías hablar de";
+					mes "lo que oíste ahora con nadie";
+					mes "Es un poco vergonzoso...";
 					close;
 				case 2:
 					mes "[Anori]";
-					mes "Oh! You are the savior";
-					mes "of our tribe indeed.";
-					mes "On behalf of the tribe, I offer you my thanks.";
+					mes "¡Oh! Eres el salvador";
+					mes "de nuestra tribu, de verdad.";
+					mes "En nombre de la tribu, te ofrezco mi agradecimiento.";
 					next;
 					mes "[Anori]";
-					mes "Well, what we need is this.";
-					mes "It's all you can get from near here.";
-					mes "Note down well.";
+					mes "Bueno, lo que necesitamos es esto.";
+					mes "Todo lo puedes conseguir cerca de aquí.";
+					mes "Anota bien.";
 					next;
 					mes "[Anori]";
 					mes "^ff0000 20 Hearts of Mermaids";
 					mes "10 Leopard Claws";
 					mes "3 Ancient Lips^000000";
-					mes "are the only ones that are needed as the materials.";
+					mes "son lo único que se necesita como materiales.";
 					next;
 					mes "[Anori]";
-					mes "When you get those, I will make you a potion that purifies evil spirits using a secret formula handed down to the tribe.";
+					mes "Cuando los consigas, te haré una poción que purifica espíritus malignos usando una fórmula secreta transmitida a la tribu.";
 					setquest 4133;
 					next;
 					mes "[Anori]";
-					mes "The destiny of the tribe is up to you.";
-					mes "I hope you move quickly.";
-					mes "Even at this moment, the village men are being seduced and slipping way...";
+					mes "El destino de la tribu depende de ti.";
+					mes "Espero que te muevas rápido.";
+					mes "Incluso en este momento, los hombres del pueblo están siendo seducidos y escapándose...";
 					close;
 				}
 			}
@@ -2836,27 +2831,27 @@ brasilis,315,334,5	script	Shaman#nk	4_F_BRZ_INDOLD,{
 bra_dun02,157,74,5	script	Iara#nk	4_F_BRZ_WOMAN,2,2,{
 	if (countitem(11517) > 0) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "Should I use a Purification Potion?";
+		mes "¿Debería usar una Purification Potion?";
 		next;
-		switch(select("Yes.:No.")) {
+		switch(select("Sí.:No.")) {
 		case 1:
 			specialeffect EF_MAPPILLAR;
 			mes "[Iara]";
-			mes "Ah...this light is...";
-			mes "It's like getting cleansed of evil thoughts";
-			mes "from deep within my heart.";
+			mes "Ah... esta luz es...";
+			mes "Es como limpiar los pensamientos malignos";
+			mes "desde lo profundo de mi corazón.";
 			next;
 			mes "[Iara]";
-			mes "At last I can forget the curse that I placed on myself when I drowned in the water.";
+			mes "Por fin puedo olvidar la maldición que me impuse cuando me ahogué en el agua.";
 			next;
 			mes "[Iara]";
-			mes "Do you think I can be born again as a kind water nymph?";
+			mes "¿Crees que puedo renacer como una ninfa del agua amable?";
 			next;
 			specialeffect EF_GHOST;
 			mes "[Iara]";
-			mes "Ah... Thank you for helping me recover my consciousness for a while.";
-			mes "But... I think that the curse has been with me too long.";
-			mes "Get away from me quickly.";
+			mes "Ah... Gracias por ayudarme a recuperar la conciencia por un rato.";
+			mes "Pero... creo que la maldición ha estado conmigo demasiado tiempo.";
+			mes "Aléjate de mí rápido.";
 			delitem 11517,1; //Puri_Potion
 			if (checkre(0)) {
 				percentheal 100,100;
@@ -2877,12 +2872,12 @@ bra_dun02,157,74,5	script	Iara#nk	4_F_BRZ_WOMAN,2,2,{
 			specialeffect EF_DEVIL;
 			next;
 			mes "[Iara]";
-			mes "The curse is too strong for me to keep contained.";
-			mes "Leave now while you are safe.";
+			mes "La maldición es demasiado fuerte para que yo la contenga.";
+			mes "Vete ahora mientras estés a salvo.";
 			close;
 		case 2:
 			mes "[" + strcharinfo(0) + "]";
-			mes "(I guess I should ignore her.)";
+			mes "(Supongo que debería ignorarla.)";
 			close;
 		}
 	}
@@ -2897,7 +2892,7 @@ bra_dun02,157,74,5	script	Iara#nk	4_F_BRZ_WOMAN,2,2,{
 			sc_start SC_CONFUSION,60000,0;
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Ugh! What's this strange voice?";
+		mes "¡Ugh! ¿Qué es esta voz extraña?";
 		close;
 	}
 	end;
@@ -2914,27 +2909,27 @@ OnTouch:
 			sc_start SC_CONFUSION,60000,0;
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Ugh! What's this strange voice?";
+		mes "¡Ugh! ¿Qué es esta voz extraña?";
 		close;
 	}
 	end;
 }
 
-bra_fild01,188,301,5	script	Native Warrior#nk	4_M_BRZ_INDIAN,{
-	mes "[Native Warrior]";
-	mes "Ah... the face I would never forget even in my dreams.";
+bra_fild01,188,301,5	script	Guerrero nativo#nk	4_M_BRZ_INDIAN,{
+	mes "[Guerrero nativo]";
+	mes "Ah... el rostro que nunca olvidaría ni en mis sueños.";
 	next;
-	mes "[Native Warrior]";
-	mes "When will she come out of the waterfall again...?";
+	mes "[Guerrero nativo]";
+	mes "¿Cuándo saldrá otra vez de la cascada...?";
 	next;
 	if ((checkquest(4133) >= 0) || (checkquest(4134) >= 0)) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "(Wh...what's this guy?)";
+		mes "(¿Wh...quién es este tipo?)";
 	}
 	else {
 		mes "[" + strcharinfo(0) + "]";
-		mes "(This guy will never";
-		mes "get over Iara's curse...)";
+		mes "(Este tipo nunca";
+		mes "superará la maldición de Iara...)";
 	}
 	close;
 }

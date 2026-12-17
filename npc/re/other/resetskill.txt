@@ -1,151 +1,144 @@
 //===== rAthena Script =======================================
 //= Hypnotist
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Euphy
-//===== Current Version: =====================================
-//= 1.1
-//===== Compatible With: =====================================
-//= rAthena Project
-//===== Description: =========================================
-//= [Official Conversion]
-//= Stat and skill resetter for expanded first class under
-//= base level 50 and normal first class.
-//===== Additional Comments: =================================
-//= 1.0 First version, Renewal script.
 //= 1.1 Added Izlude duplicates. [Euphy]
 //============================================================
 
 // Main NPC :: resetskill_novice
 //============================================================
-izlude,127,175,3	script	Hypnotist#novice	124,{
-	mes "[Hypnotist]";
-	mes "Greetings, adventurer.";
-	mes "I'm a member of the Hypnotist";
-	mes "Academy sent here to Izlude";
-	mes "to provide Skill Reset services";
-	mes "to certain First Class characters for a really good price: free!";
+izlude,127,175,3	script	Hipnotista#novice	124,{
+	mes "[Hipnotista]";
+	mes "Saludos, aventurero.";
+	mes "Soy miembro de la Academia";
+	mes "de Hipnotistas enviado a Izlude";
+	mes "para ofrecer reinicio de Skills";
+	mes "a ciertos personajes de Primera";
+	mes "Clase a un gran precio: ¡gratis!";
 	next;
-	mes "[Hypnotist]";
-	mes "Although I offer unlimited";
-	mes "stat/skill resets for now, I have";
-	mes "two conditions that must be";
-	mes "fulfilled. First, you must be";
-	mes "lower than ^FF0000Base Level 50^000000.";
+	mes "[Hipnotista]";
+	mes "Aunque por ahora ofrezco reinicios";
+	mes "ilimitados de stats/skills, hay";
+	mes "dos condiciones que debes";
+	mes "cumplir. Primero, debes estar";
+	mes "por debajo del ^FF0000Nivel Base 50^000000.";
 	next;
-	mes "[Hypnotist]";
-	mes "Second, you must be a";
+	mes "[Hipnotista]";
+	mes "Segundo, debes ser";
 	mes "^FF0000Swordman, Acolyte, Mage,";
 	mes "Thief, Archer, Merchant,";
-	mes "Taekwon Boy, or Taekwon Girl,";
-	mes "Gunslinger and Ninja^000000";
-	mes "Job character to qualify.";
-	mes "Now, do you have any questions?";
+	mes "Taekwon Boy o Taekwon Girl,";
+	mes "Gunslinger o Ninja^000000";
+	mes "para calificar.";
+	mes "¿Tienes alguna pregunta?";
 	next;
-	switch(select("^FF0000Stat/Skill Reset?:Reset stats:Reset skills^000000:Cancel")) {
+	switch(select("^FF0000¿Reinicio de Stats/Skills?:Reiniciar stats:Reiniciar skills^000000:Cancelar")) {
 	case 1:
-		mes "[Hypnotist]";
-		mes "Stat/Skill Resets allow adventuers";
-		mes "to redistribute their Skill";
-		mes "Points if they are unhappy";
-		mes "with their current skills.";
+		mes "[Hipnotista]";
+		mes "Los reinicios de Stats/Skills";
+		mes "permiten a los aventureros";
+		mes "redistribuir sus Skill Points";
+		mes "si no están contentos con";
+		mes "sus skills actuales.";
 		next;
-		mes "[Hypnotist]";
-		mes "Before proceeding with";
-		mes "a Stat/Skill Reset, you must";
-		mes "reduce all of the weight";
-		mes "of all carried items on your";
-		mes "character to 0. You can put";
-		mes "extra items in Kafra Storage.";
+		mes "[Hipnotista]";
+		mes "Antes de proceder con un";
+		mes "reinicio de Stats/Skills, debes";
+		mes "reducir a 0 el peso de todos";
+		mes "los objetos que cargas.";
+		mes "Puedes guardar extras en";
+		mes "el Almacenamiento Kafra.";
 		next;
-		mes "[Hypnotist]";
-		mes "Ah, it's also important";
-		mes "to remove your ^FF0000Pushcart^000000";
-		mes "if you have one equipped.";
-		mes "Otherwise, hypnosis won't";
-		mes "work, or will backfire...";
+		mes "[Hipnotista]";
+		mes "Ah, también es importante";
+		mes "quitar tu ^FF0000Carreta^000000";
+		mes "si tienes una equipada.";
+		mes "Si no, la hipnosis no";
+		mes "funcionará... o saldrá mal...";
 		close;
 	case 2:
 		set .@str$,"Stat";
 	case 3:
 		if (.@str$ == "")
 			set .@str$,"Skill";
-		mes "[Hypnotist]";
-		mes "Are you sure that you";
-		mes "want to proceed with";
-		mes "my ^FF0000"+.@str$+" Reset^000000 service?";
+		mes "[Hipnotista]";
+		mes "¿Seguro que quieres";
+		mes "continuar con mi servicio";
+		mes "de ^FF0000Reinicio de "+.@str$+"^000000?";
 		next;
-		if(select("Yes:Cancel") == 1)
+		if(select("Sí:Cancelar") == 1)
 			break;
 	case 4:
-		mes "[Hypnotist]";
-		mes "Thank you, and good";
-		mes "luck on your adventures.";
-		mes "Please travel in safety~";
+		mes "[Hipnotista]";
+		mes "Gracias, y buena";
+		mes "suerte en tus aventuras.";
+		mes "Viaja con cuidado~";
 		close;
 	}
 	if ((Class >= Job_Swordman && Class <= Job_Thief) || Class == Job_Taekwon || Class == Job_Gunslinger || Class == Job_Ninja) {
 		if (checkcart()) {
-			mes "[Hypnotist]";
-			mes "Oh! Please remove your";
-			mes "Pushcart before proceeding";
-			mes "with the "+.@str$+" Reset service.";
-			mes "Thanks for cooperating~";
+			mes "[Hipnotista]";
+			mes "¡Oh! Por favor quita tu";
+			mes "Carreta antes de continuar";
+			mes "con el reinicio de "+.@str$+".";
+			mes "Gracias por cooperar~";
 			close;
 		}
 		if (Weight != 0) {
-			mes "[Hypnotist]";
-			mes "If you're here for my "+.@str$;
-			mes "Reset service, please";
-			mes "remember that you can't";
-			mes "reset your "+.@str$+"s until the";
-			mes "^FF0000weight of your carried items in";
-			mes "your Inventory is reduced to 0^000000.";
+			mes "[Hipnotista]";
+			mes "Si vienes por mi reinicio";
+			mes "de "+.@str$+", recuerda que";
+			mes "no puedes reiniciar tus "+.@str$+"s";
+			mes "hasta que el ^FF0000peso de los";
+			mes "objetos en tu Inventario";
+			mes "se reduzca a 0^000000.";
 			next;
-			mes "[Hypnotist]";
-			mes "Why don't you place your";
-			mes "things into the Kafra Storage";
-			mes "for now? That way, you can";
-			mes "safely keep all of your goods.";
+			mes "[Hipnotista]";
+			mes "¿Por qué no guardas tus";
+			mes "cosas en el Almacenamiento";
+			mes "Kafra por ahora? Así puedes";
+			mes "mantener tus bienes a salvo.";
 			close;
 		}
 		if (BaseLevel >= 50 && (Class == Job_Taekwon || Class == Job_Gunslinger || Class == Job_Ninja)) {
-			mes "[Hypnotist]";
-			mes "I'm sorry, but characters";
-			mes "with Base Levels higher";
-			mes "than 50 are ineligible for the";
-			mes .@str$+" Reset service I provide.";
+			mes "[Hipnotista]";
+			mes "Lo siento, pero los personajes";
+			mes "con Nivel Base mayor a 50";
+			mes "no califican para el reinicio";
+			mes "de "+.@str$+" que ofrezco.";
 			close;
 		}
-		mes "[Hypnotist]";
-		mes "Thank you for using";
-		mes "my "+.@str$+" Redistribution";
-		mes "services. Oh, and best";
-		mes "of luck to you on your";
-		mes "travels, adventurer.";
+		mes "[Hipnotista]";
+		mes "Gracias por usar mi";
+		mes "servicio de redistribución";
+		mes "de "+.@str$+". Ah, y mucha";
+		mes "suerte en tus viajes,";
+		mes "aventurero.";
 		if (.@str$ == "Stat")
 			resetstatus;
 		else
 			resetskill;
 		close;
 	} else {
-		mes "[Hypnotist]";
-		mes "I'm sorry, but your";
-		mes "Job Class doesn't qualify";
-		mes "for the "+.@str$+" Reset service";
-		mes "that I provide. I can only";
-		mes "offer "+.@str$+" Resets to the";
-		mes "following Jobs...";
+		mes "[Hipnotista]";
+		mes "Lo siento, pero tu";
+		mes "clase de Job no califica";
+		mes "para el reinicio de "+.@str$;
+		mes "que ofrezco. Solo puedo";
+		mes "ofrecer reinicios de "+.@str$+" a";
+		mes "los siguientes Jobs...";
 		next;
-		mes "[Hypnotist]";
+		mes "[Hipnotista]";
 		mes "^FF0000Swordman, Acolyte,";
 		mes "Mage, Thief, Archer,";
 		mes "Merchant, Taekwon";
 		mes "Boy, Taekwon Girl,";
-		mes "Gunslinder and Ninja^000000.";
+		mes "Gunslinger y Ninja^000000.";
 		close;
 	}
 }
-izlude_a,127,175,3	duplicate(Hypnotist#novice)	Hypnotist#novice_a	124
-izlude_b,127,175,3	duplicate(Hypnotist#novice)	Hypnotist#novice_b	124
-izlude_c,127,175,3	duplicate(Hypnotist#novice)	Hypnotist#novice_c	124
-izlude_d,127,175,3	duplicate(Hypnotist#novice)	Hypnotist#novice_d	124
+izlude_a,127,175,3	duplicate(Hipnotista#novice)	Hipnotista#novice_a	124
+izlude_b,127,175,3	duplicate(Hipnotista#novice)	Hipnotista#novice_b	124
+izlude_c,127,175,3	duplicate(Hipnotista#novice)	Hipnotista#novice_c	124
+izlude_d,127,175,3	duplicate(Hipnotista#novice)	Hipnotista#novice_d	124

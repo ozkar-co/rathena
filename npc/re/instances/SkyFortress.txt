@@ -9,66 +9,66 @@
 
 prt_q,249,82,2	script	Han#a1	8W_SOLDIER,{
 	mes "[Han]";
-	mes "There must be a ton of monsters";
-	mes "attacking the center of Prontera.";
+	mes "Debe haber un montón de monstruos";
+	mes "atacando el centro de Prontera.";
 	mes "***";
 	next;
 	mes "[Han]";
-	mes "My family...My friends...";
-	mes "They're all there...";
-	mes "I must protect them...";
-	mes "But...I have an even more important";
-	mes "job to do here...";
+	mes "Mi familia... Mis amigos...";
+	mes "Están todos allí...";
+	mes "Debo protegerlos...";
+	mes "Pero... Tengo algo aún más importante";
+	mes "trabajo que hacer aquí...";
 	next;
 	mes "[Han]";
-	mes "I, scientist Doyeon, can do it.";
-	mes "I can obliterate that dirty source place,";
-	mes "ceaselessly spawning the monsters...";
-	mes "That's why I'm protecting him.";
+	mes "Yo, la científica Doyeon, puedo hacerlo.";
+	mes "Puedo obliterar ese lugar sucio de origen,";
+	mes "engendrando sin cesar a los monstruos...";
+	mes "Es por eso que lo estoy protegiendo.";
 	mes "***";
 	next;
 	mes "[Han]";
-	mes "Protecting him and destroying this fortress";
-	mes "is what ultimately protects my family";
-	mes "and friends.";
+	mes "Protegiéndolo y destruyendo esta fortaleza";
+	mes "es lo que finalmente protege a mi familia";
+	mes "y amigos.";
 	close;
 }
 
 prt_q,252,79,4	script	Doek#a1	8W_SOLDIER,{
 	mes "[Doek]";
-	mes "Can this scientist you're seeing here";
-	mes "really protect Prontera?";
-	mes "Can she?";
-	mes "Do you believe so?";
+	mes "¿Puede este científico que estás viendo aquí?";
+	mes "¿realmente proteger Prontera?";
+	mes "¿Puede ella?";
+	mes "¿Tú crees eso?";
 	next;
 	mes "[Doek]";
-	mes "Honestly, I don't...";
-	mes "But...";
+	mes "Honestamente, no lo hago...";
+	mes "Pero...";
 	next;
 	mes "[Doek]";
-	mes "All my loved ones were...";
-	mes "...by those monsters....";
+	mes "Todos mis seres queridos estaban...";
+	mes "...por esos monstruos...";
 	next;
 	mes "[Doek]";
-	mes "This is the last hope I can have...";
-	mes "This is the last.";
-	mes "So please help me.";
-	mes "Help Doyeon...";
+	mes "Esta es la última esperanza que puedo tener...";
+	mes "Este es el último.";
+	mes "Así que por favor ayúdame.";
+	mes "Ayuda a Doyeon...";
 	next;
-	mes "- And then, she remained silent -";
-	mes "- for quite a while. -";
+	mes "- Y entonces, ella permaneció en silencio -";
+	mes "- por bastante tiempo. -";
 	close;
 }
 
-prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
+prt_q,249,79,4	script	Cientifica Doyeon#a1	4_M_MAYOR,{
 	if (!checkweight(2104,2)) {
-		mes "- It's full of items";
-		mes "so you can't proceed to conversation. -";
+		mes "- Está lleno de artículos";
+		mes "así que no puedes continuar con la conversación. -";
 		close;
 	}
 	if (BaseLevel < 145) {
-		mes "- You should be level 145 or higher";
-		mes "to proceed. -";
+		mes "- Debes estar en el nivel 145 o superior";
+		mes "proceder. -";
 		close;
 	}
 	switch( checkquest(9419,PLAYTIME) ) {
@@ -79,88 +79,88 @@ prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
 		}
 		if (isbegin_quest(9418) == 0) {// first entrance
 			.@party_name$ = getpartyname(getcharid(1));
-			mes "[Scientist Doyeon]";
-			mes "I'm a scientist";
-			mes "living in Prontera.";
-			mes "I'm just an ordinary scientist";
-			mes "teaching children and doing research.";
-			mes "And then...things came up";
-			mes "in Prontera all of a sudden....";
+			mes "[Cientifica Doyeon]";
+			mes "Soy un científico";
+			mes "viviendo en Prontera.";
+			mes "Solo soy un científico ordinario";
+			mes "enseñar a los niños e investigar.";
+			mes "Y entonces... surgieron cosas";
+			mes "en Prontera de repente....";
 			while(true) {
 				next;
-				switch( select( "About Sky Fortress", "Enter the Sky Fortress.", "End the dialogue." ) ) {
+				switch( select( "Acerca de la Fortaleza del Cielo", "Entra en la Fortaleza del Cielo.", "Termina el diálogo." ) ) {
 				case 1:
 					callsub S_Info;
 					break;
 				case 2:
-					mes "[Scientist Doyeon]";
-					mes "I think I can open the warp,";
-					mes "at least for once, with the magic";
-					mes "that I've been collecting so hard.";
-					mes "I hope you would help me";
-					mes "destroy the fortress and";
-					mes "get back our Prontera.";
+					mes "[Cientifica Doyeon]";
+					mes "Creo que puedo abrir la distorsión,";
+					mes "al menos por una vez, con la magia";
+					mes "que he estado coleccionando con tanto esfuerzo.";
+					mes "Espero que me ayudes";
+					mes "destruir la fortaleza y";
+					mes "recuperar nuestra Prontera.";
 					next;
-					if (select( "No", "Yes" ) == 1) {
-						mes "[Scientist Doyeon]";
-						mes "Come back";
-						mes "if you change your mind...";
-						mes "Just know that time is running out...";
+					if (select( "No", "Sí" ) == 1) {
+						mes "[Cientifica Doyeon]";
+						mes "Vuelve";
+						mes "si cambias de opinión...";
+						mes "Solo sabe que el tiempo se está acabando...";
 						break;
 					}
-					mes "[Scientist Doyeon]";
-					mes "There! I opened the warp";
-					mes "to the Sky Fortress!";
-					mes "The warp will be activated";
-					mes "only for a limited period of time.";
-					mes "Step inside it, quick!";
+					mes "[Cientifica Doyeon]";
+					mes "¡Ahí! Abrí la distorsión";
+					mes "¡a la Fortaleza del Cielo!";
+					mes "El teletransporte será activado";
+					mes "solo por un período de tiempo limitado.";
+					mes "¡Entra en ello, rápido!";
 					if (instance_create("Sky Fortress Invasion") < 0) {
-						mes "Party Name: " + .@party_name$;
-						mes "Party Leader: " + strcharinfo(0);
-						mes "^0000ffSky Fortress Invasion ^000000- Reservation Failed!";
+						mes "Nombre del grupo:" + .@party_name$;
+						mes "Líder del grupo:" + strcharinfo(0);
+						mes "^0000ffInvasión de la Fortaleza en el Cielo ^000000- ¡Reserva fallida!";
 						close;
 					}
 					close;
 				case 3:
-					mes "[Scientist Doyeon]";
-					mes "I'm so worried about";
-					mes "the future of Prontera...";
-					mes "It appears this fortress";
-					mes "must be the source of all evil...";
+					mes "[Cientifica Doyeon]";
+					mes "Estoy tan preocupado por";
+					mes "el futuro de Prontera...";
+					mes "Parece esta fortaleza";
+					mes "debe ser la fuente de todo mal...";
 					close;
 				}
 			}
 		}
-		mes "You're back unscathed.";
-		mes "So...whatever happened";
-		mes "inside?";
+		mes "Has vuelto ileso.";
+		mes "Entonces... ¿qué pasó?";
+		mes "¿dentro?";
 		next;
-		mes "- I told her everything that";
-		mes "happened inside the Sky Fortress. -";
+		mes "- Le dije todo lo que";
+		mes "ocurrió dentro de la Fortaleza del Cielo. -";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "How could that be...";
-		mes "Still, I think we have every reason to remain hopeful";
-		mes "for eliminating that huge Golem";
-		mes "in the Sky Fortress.";
+		mes "[Cientifica Doyeon]";
+		mes "¿Cómo podría ser eso...?";
+		mes "Aún así, creo que tenemos todas las razones para mantener la esperanza";
+		mes "para eliminar ese enorme Gólem";
+		mes "en la Fortaleza del Cielo.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "Still, those filthy monsters";
-		mes "keep spawning in Prontera.";
-		mes "So I think what we've done";
-		mes "must not be enough.";
+		mes "[Cientifica Doyeon]";
+		mes "Aun así, esos monstruos asquerosos";
+		mes "seguir apareciendo en Prontera.";
+		mes "Así que creo que lo que hemos hecho";
+		mes "no debe ser suficiente.";
 		mes "***";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "To operate the warp,";
-		mes "a lot of magic is required.";
-		mes "Bring me the item called the -Dungeon Pass-,";
-		mes "or I need about";
-		mes "three days to collect magic.";
+		mes "[Cientifica Doyeon]";
+		mes "Para operar la distorsión,";
+		mes "se requiere mucha magia.";
+		mes "Tráeme el artículo llamado -Pase de Mazmorra-,";
+		mes "o necesito acerca de";
+		mes "tres días para recolectar magia.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "I hope you'd enter the Sky Fortress";
-		mes "and help us save";
+		mes "[Cientifica Doyeon]";
+		mes "Espero que entres en la Fortaleza del Cielo";
+		mes "y ayúdanos a salvar";
 		mes "Prontera.";
 		completequest 9418;// Attack Sky Fortress Invading Prontera
 		setquest 9419;// Attack Sky Fortress Invading Prontera
@@ -172,103 +172,103 @@ prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
 		close;
 	case 0:
 	case 1:
-		mes "[Scientist Doyeon]";
-		mes "To operate the warp,";
-		mes "a lot of magic is required.";
-		mes "Bring me the item called the -Dungeon Pass-,";
-		mes "or I need about";
-		mes "three days to collect magic.";
+		mes "[Cientifica Doyeon]";
+		mes "Para operar la distorsión,";
+		mes "se requiere mucha magia.";
+		mes "Tráeme el artículo llamado -Pase de Mazmorra-,";
+		mes "o necesito acerca de";
+		mes "tres días para recolectar magia.";
 		next;
 		if (is_party_leader() == true) {
 			.@party_name$ = getpartyname(getcharid(1));
-			if (select( "End the dialogue.", "Show the -Dungeon Pass-." ) == 2) {
+			if (select( "Termina el diálogo.", "Muestra el -Pase de Mazmorra-." ) == 2) {
 				if (rentalcountitem(14505) < 1 && rentalcountitem(14506) < 1) {// Sky Fortress Ticket
-					mes "[Scientist Doyeon]";
-					mes "I don't think this works";
-					mes "without the -Dungeon Pass-.";
-					mes "I can't open the warp without it.";
+					mes "[Cientifica Doyeon]";
+					mes "No creo que esto funcione";
+					mes "sin el -Pase de Mazmorra-.";
+					mes "No puedo abrir la distorsión sin ello.";
 					close;
 				}
-				mes "[Scientist Doyeon]";
-				mes "Oh! Where did you";
-				mes "get the -Dungeon Pass-?";
-				mes "With this item,";
-				mes "I can pretty much open the warp.";
+				mes "[Cientifica Doyeon]";
+				mes "¡Oh! ¿Dónde estabas?";
+				mes "¿conseguir el -Pase de Mazmorra-?";
+				mes "Con este artículo,";
+				mes "Básicamente puedo abrir la distorsión.";
 				next;
-				if (select( "End the dialogue.", "Activate the warp." ) == 1) {
-					mes "[Scientist Doyeon]";
-					mes "Are you not going";
-					mes "to help Prontera?";
+				if (select( "Termina el diálogo.", "Activa la distorsión." ) == 1) {
+					mes "[Cientifica Doyeon]";
+					mes "¿No vas?";
+					mes "¿ayudar a Prontera?";
 					close;
 				}
-				mes "[Scientist Doyeon]";
-				mes "There! I opened the warp";
-				mes "to the Sky Fortress!";
-				mes "The warp will be activated";
-				mes "only for a limited period of time.";
-				mes "Step inside it, quick!";
+				mes "[Cientifica Doyeon]";
+				mes "¡Ahí! Abrí la distorsión";
+				mes "¡a la Fortaleza del Cielo!";
+				mes "El teletransporte será activado";
+				mes "solo por un período de tiempo limitado.";
+				mes "¡Entra en ello, rápido!";
 				if (instance_create("Sky Fortress Invasion") < 0) {
-					mes "Party Name: " + .@party_name$;
-					mes "Party Leader: " + strcharinfo(0);
-					mes "^0000ffSky Fortress Invasion ^000000- Reservation Failed!";
+					mes "Nombre del grupo:" + .@party_name$;
+					mes "Líder del grupo:" + strcharinfo(0);
+					mes "^0000ffInvasión de la Fortaleza en el Cielo ^000000- ¡Reserva fallida!";
 					close;
 				}
 				close;
 			}
 		}
-		mes "[Scientist Doyeon]";
-		mes "I hope you'd enter the Sky Fortress";
-		mes "and help us save";
+		mes "[Cientifica Doyeon]";
+		mes "Espero que entres en la Fortaleza del Cielo";
+		mes "y ayúdanos a salvar";
 		mes "Prontera.";
 		close;
 	case 2:
-		mes "[Scientist Doyeon]";
-		mes "You've come back! You didn't get away!";
-		mes "Thanks so much!";
+		mes "[Cientifica Doyeon]";
+		mes "¡Has vuelto! ¡No te escapaste!";
+		mes "¡Muchas gracias!";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "But still...";
-		mes "A ton of undead monsters kept swarming about";
-		mes "from that entrance seen behind me";
-		mes "as if the sap monster spits out the sap.";
-		mes "They kept coming out";
-		mes "no matter how many were killed.";
+		mes "[Cientifica Doyeon]";
+		mes "Pero aún así...";
+		mes "Una tonelada de monstruos no muertos seguían atacando por todas partes";
+		mes "desde esa entrada que se ve detrás de mí";
+		mes "como si el monstruo de savia escupiera la savia.";
+		mes "Seguían saliendo";
+		mes "no importa cuántos fueron asesinados.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "I suppose the monsters are being made up";
-		mes "inside the fortress.";
-		mes "My guess is that if we can defeat their ringleader in the fortress,";
-		mes "the monsters will go away";
-		mes "and Prontera will become stabilized.";
+		mes "[Cientifica Doyeon]";
+		mes "Supongo que los monstruos se están inventando";
+		mes "dentro de la fortaleza.";
+		mes "Mi suposición es que si podemos derrotar a su cabecilla en la fortaleza,";
+		mes "los monstruos se irán";
+		mes "y Prontera se estabilizará.";
 		mes "***";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "I think I can open the warp,";
-		mes "at least for once, with the magic";
-		mes "that I've been collecting so hard.";
-		mes "I hope you would help me";
-		mes "destroy the fortress and";
-		mes "get back our Prontera.";
+		mes "[Cientifica Doyeon]";
+		mes "Creo que puedo abrir la distorsión,";
+		mes "al menos por una vez, con la magia";
+		mes "que he estado coleccionando con tanto esfuerzo.";
+		mes "Espero que me ayudes";
+		mes "destruir la fortaleza y";
+		mes "recuperar nuestra Prontera.";
 		if (is_party_leader() == true) {
 			.@party_name$ = getpartyname(getcharid(1));
 			next;
-			if (select( "No", "Yes" ) == 1) {
-				mes "[Scientist Doyeon]";
-				mes "Come back";
-				mes "if you change your mind...";
-				mes "Just know that time is running out...";
+			if (select( "No", "Sí" ) == 1) {
+				mes "[Cientifica Doyeon]";
+				mes "Vuelve";
+				mes "si cambias de opinión...";
+				mes "Solo sabe que el tiempo se está acabando...";
 				close;
 			}
-			mes "[Scientist Doyeon]";
-			mes "There! I opened the warp";
-			mes "to the Sky Fortress!";
-			mes "The warp will be activated";
-			mes "only for a limited period of time.";
-			mes "Step inside it, quick!";
+			mes "[Cientifica Doyeon]";
+			mes "¡Ahí! Abrí la distorsión";
+			mes "¡a la Fortaleza del Cielo!";
+			mes "El teletransporte será activado";
+			mes "solo por un período de tiempo limitado.";
+			mes "¡Entra en ello, rápido!";
 			if (instance_create("Sky Fortress Invasion") < 0) {
-				mes "Party Name: " + .@party_name$;
-				mes "Party Leader: " + strcharinfo(0);
-				mes "^0000ffSky Fortress Invasion ^000000- Reservation Failed!";
+				mes "Nombre del grupo:" + .@party_name$;
+				mes "Líder del grupo:" + strcharinfo(0);
+				mes "^0000ffInvasión de la Fortaleza en el Cielo ^000000- ¡Reserva fallida!";
 				close;
 			}
 		}
@@ -277,68 +277,68 @@ prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
 	end;
 
 S_Info:
-	mes "[Scientist Doyeon]";
-	mes "I'm a scientist";
-	mes "living in Prontera.";
-	mes "I'm just an ordinary scientist";
-	mes "teaching children and doing research.";
+	mes "[Cientifica Doyeon]";
+	mes "Soy un científico";
+	mes "viviendo en Prontera.";
+	mes "Solo soy un científico ordinario";
+	mes "enseñar a los niños e investigar.";
 	next;
-	mes "[Scientist Doyeon]";
-	mes "But now...the life at least as I know it";
-	mes "has become shattered.";
+	mes "[Cientifica Doyeon]";
+	mes "Pero ahora... la vida al menos tal como la conozco";
+	mes "se ha hecho añicos.";
 	next;
-	mes "[Scientist Doyeon]";
-	mes "Thanks to this fortress";
-	mes "looking like a huge trash can,";
-	mes "our village has turned into a trash heap";
-	mes "that doesn't even decay.";
+	mes "[Cientifica Doyeon]";
+	mes "Gracias a esta fortaleza";
+	mes "pareciendo un gran cubo de basura,";
+	mes "nuestro pueblo se ha convertido en un basurero";
+	mes "eso ni siquiera se descompone.";
 	next;
-	mes "[Scientist Doyeon]";
-	mes "Buildings fall down,";
-	mes "people keep dying out...";
-	mes "I have to wonder what the nobility and soldiers at the Prontera Palace";
-	mes "are up to when things are like this.";
+	mes "[Cientifica Doyeon]";
+	mes "Los edificios se caen,";
+	mes "la gente sigue muriendo...";
+	mes "Tengo que preguntarme qué piensan la nobleza y los soldados en el Palacio de Prontera";
+	mes "están al día cuando las cosas son así.";
 	next;
-	mes "[Scientist Doyeon]";
-	mes "A ton of undead monsters kept swarming about";
-	mes "from that entrance seen behind me";
-	mes "as if the sap monster spits out the sap.";
-	mes "They kept coming out";
-	mes "no matter how many were killed.";
+	mes "[Cientifica Doyeon]";
+	mes "Una tonelada de monstruos no muertos seguían atacando por todas partes";
+	mes "desde esa entrada que se ve detrás de mí";
+	mes "como si el monstruo de savia escupiera la savia.";
+	mes "Seguían saliendo";
+	mes "no importa cuántos fueron asesinados.";
 	next;
-	mes "[Scientist Doyeon]";
-	mes "I suppose the monsters are being made up";
-	mes "inside the fortress.";
-	mes "My guess is that if we can defeat their ringleader in the fortress,";
-	mes "the monsters will get away";
-	mes "and Prontera will become stabilized.";
+	mes "[Cientifica Doyeon]";
+	mes "Supongo que los monstruos se están inventando";
+	mes "dentro de la fortaleza.";
+	mes "Mi suposición es que si podemos derrotar a su cabecilla en la fortaleza,";
+	mes "los monstruos se escaparán";
+	mes "y Prontera se estabilizará.";
 	mes "***";
 	next;
-	mes "[Scientist Doyeon]";
-	mes "So I really wanted to enter the fortress";
-	mes "but couldn't find any entrance.";
-	mes "I studied day and night";
-	mes "and finally located it.";
+	mes "[Cientifica Doyeon]";
+	mes "Así que realmente quería entrar en la fortaleza";
+	mes "pero no pudo encontrar ninguna entrada.";
+	mes "Estudié día y noche";
+	mes "y finalmente lo encontré.";
 	next;
-	mes "[Scientist Doyeon]";
-	mes "To enter the fortress,";
-	mes "the warp should be activated.";
-	mes "To do so, a lot of magic";
-	mes "is indispensable!";
+	mes "[Cientifica Doyeon]";
+	mes "Para entrar en la fortaleza,";
+	mes "El curvado debería ser activado.";
+	mes "Para hacerlo, mucha magia";
+	mes "¡es indispensable!";
 	next;
-	mes "[Scientist Doyeon]";
-	mes "And then...I've been preparing";
-	mes "a lot of magic necessary for the warp.";
-	mes "Now I could use a warrior";
-	mes "who can shatter the fortress";
-	mes "and bring peace to Prontera.";
+	mes "[Cientifica Doyeon]";
+	mes "Y entonces... he estado preparándome";
+	mes "mucha magia necesaria para la distorsión.";
+	mes "Ahora podría usar un guerrero";
+	mes "quién puede destrozar la fortaleza";
+	mes "y traer paz a Prontera.";
 	return;
 }
 
 prt_q,243,75,3	script	Fortress Entry Warp Portal#1	PORTAL,{
 	if (BaseLevel < 145) {
-		mes "- You should be level 145 or higher";
-		mes "to proceed. -";
+		mes "- Debes estar en el nivel 145 o superior";
+		mes "proceder. -";
 		close;
 	}
 	if (checkquest(9419,PLAYTIME) == 2 || (checkquest(9419,PLAYTIME) == -1 && isbegin_quest(9418) != 1)) {
@@ -346,21 +346,21 @@ prt_q,243,75,3	script	Fortress Entry Warp Portal#1	PORTAL,{
 		.@type = 1;
 	}
 	else {
-		mes "- The warp doesn't seem to work.";
-		mes "You can't seem to enter... -";
+		mes "- La distorsión no parece funcionar.";
+		mes "Parece que no puedes entrar... -";
 		next;
 		setarray .@menu$[0], "End the dialogue.", "", "Put the - Dungeon Pass - near to the warp.";
 	}
 	switch( select( .@menu$[0], .@menu$[1], .@menu$[2] ) ) {
 	case 1:
-		mes "- The warp is emanating bright lights. -";
+		mes "- La distorsión está emanando luces brillantes. -";
 		close;
 	case 2:
 		break;
 	case 3:
 		if (rentalcountitem(14505) < 1 && rentalcountitem(14506) < 1) {// Sky Fortress Ticket
-			mes "- You don't have -";
-			mes "- the Dungeon Pass. -";
+			mes "- No tienes -";
+			mes "- el Pase del Mazmorra. -";
 			close;
 		}
 		break;
@@ -368,17 +368,17 @@ prt_q,243,75,3	script	Fortress Entry Warp Portal#1	PORTAL,{
 	.@md_name$ = "Sky Fortress Invasion";
 	switch( instance_enter(.@md_name$) ) {
 	case IE_OTHER:
-		mes "An unknown error occurred.";
+		mes "Ocurrió un error desconocido.";
 		close;
 	case IE_NOINSTANCE:
-		mes "Memorial Dungeon " + .@md_name$ + " doesn't exist.";
-		mes "Party leader hasn't created the Memorial Dungeon.";
+		mes "Mazmorra Conmemorativa" + .@md_name$ + "no existe.";
+		mes "El líder del grupo no ha creado la Mazmorra Conmemorativa.";
 		close;
 	case IE_NOMEMBER:
-		mes "Only the party members may enter the Memorial Dungeon.";
+		mes "Solo los miembros del grupo pueden entrar en la Mazmorra Conmemorativa.";
 		close;
 	case IE_OK:
-		mapannounce "prt_q", "Party member " + strcharinfo(0) + " of party's " + getpartyname( getcharid(1) ) + " enters " + .@md_name$ + "", bc_map,0xFF99;
+		mapannounce "prt_q", "Miembro del grupo" + strcharinfo(0) + "del grupo" + getpartyname( getcharid(1) ) + "entra" + .@md_name$ + "", bc_map,0xFF99;
 		if (.@type == 1) {
 			if (isbegin_quest(9419) > 0)
 				erasequest 9419;
@@ -403,36 +403,36 @@ OnInit:
 // Dali entrance
 dali02,115,61,3	script	Fortress Entry Warp Portal#2	PORTAL,{
 	if (BaseLevel < 145) {
-		mes "- You should be level 145 or higher";
-		mes "to proceed. -";
+		mes "- Debes estar en el nivel 145 o superior";
+		mes "proceder. -";
 		close;
 	}
-	mes "- The warp doesn't seem to work.";
-	mes "You can't seem to enter. -";
+	mes "- La distorsión no parece funcionar.";
+	mes "Parece que no puedes entrar.";
 	next;
-	if (select( "End the dialogue.", "Put the - Dungeon Pass - near to the warp." ) == 1) {
-		mes "- The warp is emanating bright lights. -";
+	if (select( "Termina el diálogo.", "Pon el - Pase de Mazmorra - cerca de la puerta de teletransporte." ) == 1) {
+		mes "- La distorsión está emanando luces brillantes. -";
 		close;
 	}
 	if (rentalcountitem(14505) < 1 && rentalcountitem(14506) < 1) {// Sky Fortress Ticket
-		mes "- You don't have -";
-		mes "- the Dungeon Pass. -";
+		mes "- No tienes -";
+		mes "- el Pase del Mazmorra. -";
 		close;
 	}
 	.@md_name$ = "Sky Fortress Invasion";
 	switch( instance_enter(.@md_name$) ) {
 	case IE_OTHER:
-		mes "An unknown error occurred.";
+		mes "Ocurrió un error desconocido.";
 		close;
 	case IE_NOINSTANCE:
-		mes "Memorial Dungeon " + .@md_name$ + " doesn't exist.";
-		mes "Party leader hasn't created the Memorial Dungeon.";
+		mes "Mazmorra Conmemorativa" + .@md_name$ + "no existe.";
+		mes "El líder del grupo no ha creado la Mazmorra Conmemorativa.";
 		close;
 	case IE_NOMEMBER:
-		mes "Only the party members may enter the Memorial Dungeon.";
+		mes "Solo los miembros del grupo pueden entrar en la Mazmorra Conmemorativa.";
 		close;
 	case IE_OK:
-		mapannounce "prt_q", "Party member " + strcharinfo(0) + " of party's " + getpartyname( getcharid(1) ) + " enters " + .@md_name$ + "", bc_map,0xFF99;
+		mapannounce "prt_q", "Miembro del grupo" + strcharinfo(0) + "del grupo" + getpartyname( getcharid(1) ) + "entra" + .@md_name$ + "", bc_map,0xFF99;
 		// warp "1@sthb",54,67;
 		fortress_entrance_loc = 1;	// warp back to dali02 on exit
 		// note: no quest change when using tickets
@@ -448,185 +448,185 @@ OnInit:
 	end;
 }
 
-dali02,122,63,2	script	Scientist Doyeon#a2	4_M_MAYOR,{
+dali02,122,63,2	script	Cientifica Doyeon#a2	4_M_MAYOR,{
 	if (!checkweight(2104,2)) {
-		mes "- It's full of items";
-		mes "so you can't proceed to conversation. -";
+		mes "- Está lleno de artículos";
+		mes "así que no puedes continuar con la conversación. -";
 		close;
 	}
 	if (BaseLevel < 145) {
-		mes "- You should be level 145 or higher";
-		mes "to proceed. -";
+		mes "- Debes estar en el nivel 145 o superior";
+		mes "proceder. -";
 		close;
 	}
 	if (is_party_leader() == false) {
-		mes "[Scientist Doyeon]";
-		mes "I'm a scientist";
-		mes "living in Prontera.";
-		mes "I'm just an ordinary scientist";
-		mes "teaching children and doing research.";
+		mes "[Cientifica Doyeon]";
+		mes "Soy un científico";
+		mes "viviendo en Prontera.";
+		mes "Solo soy un científico ordinario";
+		mes "enseñar a los niños e investigar.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "But now...my normal life";
-		mes "has become shattered.";
+		mes "[Cientifica Doyeon]";
+		mes "Pero ahora... mi vida normal";
+		mes "se ha hecho añicos.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "Thanks to this fortress";
-		mes "looking like a huge trash can,";
-		mes "our village has turned into a trash heap";
-		mes "that doesn't even decay.";
+		mes "[Cientifica Doyeon]";
+		mes "Gracias a esta fortaleza";
+		mes "pareciendo un gran cubo de basura,";
+		mes "nuestro pueblo se ha convertido en un basurero";
+		mes "eso ni siquiera se descompone.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "Buildings fall down,";
-		mes "people keep dying out...";
-		mes "I have to wonder what the nobility and soldiers at the Prontera Palace";
-		mes "are up to when things are like this.";
+		mes "[Cientifica Doyeon]";
+		mes "Los edificios se caen,";
+		mes "la gente sigue muriendo...";
+		mes "Tengo que preguntarme qué piensan la nobleza y los soldados en el Palacio de Prontera";
+		mes "están al día cuando las cosas son así.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "A ton of undead monsters kept swarming about";
-		mes "from that entrance seen behind me";
-		mes "as if the sap monster spits out the sap.";
-		mes "They kept coming out";
-		mes "no matter how many were killed.";
+		mes "[Cientifica Doyeon]";
+		mes "Una tonelada de monstruos no muertos seguían atacando por todas partes";
+		mes "desde esa entrada que se ve detrás de mí";
+		mes "como si el monstruo de savia escupiera la savia.";
+		mes "Seguían saliendo";
+		mes "no importa cuántos fueron asesinados.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "I suppose the monsters are being made up";
-		mes "inside the fortress.";
-		mes "My guess is that if we can defeat their ringleader in the fortress,";
-		mes "the monsters will go away";
-		mes "and Prontera will become stabilized.";
+		mes "[Cientifica Doyeon]";
+		mes "Supongo que los monstruos se están inventando";
+		mes "dentro de la fortaleza.";
+		mes "Mi suposición es que si podemos derrotar a su cabecilla en la fortaleza,";
+		mes "los monstruos se irán";
+		mes "y Prontera se estabilizará.";
 		mes "***";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "So I really wanted to enter the fortress";
-		mes "but couldn't find any entrance.";
-		mes "I studied day and night";
-		mes "and finally located it.";
+		mes "[Cientifica Doyeon]";
+		mes "Así que realmente quería entrar en la fortaleza";
+		mes "pero no pudo encontrar ninguna entrada.";
+		mes "Estudié día y noche";
+		mes "y finalmente lo encontré.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "To enter the fortress,";
-		mes "the warp should be activated.";
-		mes "To do so,";
-		mes "the -Dungeon Pass-";
-		mes "is indispensable!";
+		mes "[Cientifica Doyeon]";
+		mes "Para entrar en la fortaleza,";
+		mes "El curvado debería ser activado.";
+		mes "Para hacerlo,";
+		mes "el -Pase de Mazmorra-";
+		mes "¡es indispensable!";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "And then...I've been preparing";
-		mes "a lot of magic necessary for the warp.";
-		mes "Now I could use a warrior";
-		mes "who can shatter the fortress";
-		mes "and bring peace to Prontera.";
+		mes "[Cientifica Doyeon]";
+		mes "Y entonces... he estado preparándome";
+		mes "mucha magia necesaria para la distorsión.";
+		mes "Ahora podría usar un guerrero";
+		mes "quién puede destrozar la fortaleza";
+		mes "y traer paz a Prontera.";
 		close;
 	}
 	.@party_name$ = getpartyname(getcharid(1));
-	mes "[Scientist Doyeon]";
-	mes "I'm a scientist";
-	mes "living in Prontera.";
-	mes "I teach children and perform research activities.";
-	mes "But it has become";
-	mes "so dangerous there,";
-	mes "so I moved in here.";
+	mes "[Cientifica Doyeon]";
+	mes "Soy un científico";
+	mes "viviendo en Prontera.";
+	mes "Enseño a niños y realizo actividades de investigación.";
+	mes "Pero se ha convertido";
+	mes "tan peligroso allí,";
+	mes "así que me mudé aquí.";
 	next;
-	switch( select( "About Sky Fortress", "Enter the Sky Fortress.", "End the dialogue." ) ) {
+	switch( select( "Acerca de la Fortaleza del Cielo", "Entra en la Fortaleza del Cielo.", "Termina el diálogo." ) ) {
 	case 1:
-		mes "[Scientist Doyeon]";
-		mes "But now...my normal life";
-		mes "has become shattered.";
+		mes "[Cientifica Doyeon]";
+		mes "Pero ahora... mi vida normal";
+		mes "se ha hecho añicos.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "Thanks to this fortress";
-		mes "looking like a huge trash can,";
-		mes "our village has turned into a trash heap";
-		mes "that doesn't even decay.";
+		mes "[Cientifica Doyeon]";
+		mes "Gracias a esta fortaleza";
+		mes "pareciendo un gran cubo de basura,";
+		mes "nuestro pueblo se ha convertido en un basurero";
+		mes "eso ni siquiera se descompone.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "Buildings fall down,";
-		mes "people keep dying out...";
-		mes "I have to wonder what the nobility and soldiers at the Prontera Palace";
-		mes "are up to when things are like this.";
+		mes "[Cientifica Doyeon]";
+		mes "Los edificios se caen,";
+		mes "la gente sigue muriendo...";
+		mes "Tengo que preguntarme qué piensan la nobleza y los soldados en el Palacio de Prontera";
+		mes "están al día cuando las cosas son así.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "A ton of undead monsters kept swarming about";
-		mes "as if the sap monster spits out the sap.";
-		mes "They kept coming out";
-		mes "no matter how many were killed.";
+		mes "[Cientifica Doyeon]";
+		mes "Una tonelada de monstruos no muertos seguían atacando por todas partes";
+		mes "como si el monstruo de savia escupiera la savia.";
+		mes "Seguían saliendo";
+		mes "no importa cuántos fueron asesinados.";
 		mes "***";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "I suppose the monsters are being made up";
-		mes "inside the fortress.";
-		mes "My guess is that if we can defeat their ringleader in the fortress,";
-		mes "the monsters will go away";
-		mes "and Prontera will become stabilized.";
+		mes "[Cientifica Doyeon]";
+		mes "Supongo que los monstruos se están inventando";
+		mes "dentro de la fortaleza.";
+		mes "Mi suposición es que si podemos derrotar a su cabecilla en la fortaleza,";
+		mes "los monstruos se irán";
+		mes "y Prontera se estabilizará.";
 		mes "***";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "So I wanted to enter the fortress";
-		mes "but couldn't find any entrance.";
-		mes "I studied day and night";
-		mes "and finally located it.";
+		mes "[Cientifica Doyeon]";
+		mes "Así que quería entrar en la fortaleza";
+		mes "pero no pudo encontrar ninguna entrada.";
+		mes "Estudié día y noche";
+		mes "y finalmente lo encontré.";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "To enter the fortress,";
-		mes "the warp should be activated.";
-		mes "To do so, a lot of magic";
-		mes "is indispensable!";
+		mes "[Cientifica Doyeon]";
+		mes "Para entrar en la fortaleza,";
+		mes "El curvado debería ser activado.";
+		mes "Para hacerlo, mucha magia";
+		mes "¡es indispensable!";
 		next;
-		mes "[Scientist Doyeon]";
-		mes "And then...I've been preparing";
-		mes "a lot of magic necessary for the warp.";
-		mes "Now I could use a warrior";
-		mes "who can shatter the fortress";
-		mes "and bring peace to Prontera.";
-		mes "That's why I'm here.";
+		mes "[Cientifica Doyeon]";
+		mes "Y entonces... he estado preparándome";
+		mes "mucha magia necesaria para la distorsión.";
+		mes "Ahora podría usar un guerrero";
+		mes "quién puede destrozar la fortaleza";
+		mes "y traer paz a Prontera.";
+		mes "Por eso estoy aquí.";
 		close;
 	case 2:
-		mes "[Scientist Doyeon]";
-		mes "To operate the warp,";
-		mes "a lot of magic is required.";
-		mes "Don't forget to bring me";
-		mes "the -Dungeon Pass-.";
-		mes "That's the only way to open";
-		mes "the warp to the Sky Fortress.";
+		mes "[Cientifica Doyeon]";
+		mes "Para operar la distorsión,";
+		mes "se requiere mucha magia.";
+		mes "No te olvides de traerme";
+		mes "el -Pase de Mazmorra-.";
+		mes "Esa es la única manera de abrir";
+		mes "la teletransportación a la Fortaleza del Cielo.";
 		next;
-		if (select( "End the dialogue.", "Show the -Dungeon Pass-." ) == 1) {
-			mes "[Scientist Doyeon]";
-			mes "Don't forget to bring me";
-			mes "the -Dungeon Pass-.";
-			mes "Enter the Sky Fortress";
-			mes "and help us save";
-			mes "the invaded Prontera.";
+		if (select( "Termina el diálogo.", "Muestra el -Pase de Mazmorra-." ) == 1) {
+			mes "[Cientifica Doyeon]";
+			mes "No te olvides de traerme";
+			mes "el -Pase de Mazmorra-.";
+			mes "Entra en la Fortaleza del Cielo";
+			mes "y ayúdanos a salvar";
+			mes "la invadida Prontera.";
 			close;
 		}
 		if (rentalcountitem(14505) < 1 && rentalcountitem(14506) < 1) {// Sky Fortress Ticket
-			mes "[Scientist Doyeon]";
-			mes "I don't think this works";
-			mes "without the -Dungeon Pass-.";
-			mes "I can't open the warp without it.";
+			mes "[Cientifica Doyeon]";
+			mes "No creo que esto funcione";
+			mes "sin el -Pase de Mazmorra-.";
+			mes "No puedo abrir la distorsión sin ello.";
 			close;
 		}
-		mes "[Scientist Doyeon]";
-		mes "Oh! Where did you";
-		mes "get the -Dungeon Pass-?";
-		mes "This item is enough";
-		mes "to open the warp.";
+		mes "[Cientifica Doyeon]";
+		mes "¡Oh! ¿Dónde estabas?";
+		mes "¿conseguir el -Pase de Mazmorra-?";
+		mes "Este artículo es suficiente";
+		mes "abrir la distorsión.";
 		next;
-		if (select( "End the dialogue.", "Activate the warp." ) == 1) {
-			mes "[Scientist Doyeon]";
-			mes "Are you not going";
-			mes "to help Prontera?";
+		if (select( "Termina el diálogo.", "Activa la distorsión." ) == 1) {
+			mes "[Cientifica Doyeon]";
+			mes "¿No vas?";
+			mes "¿ayudar a Prontera?";
 			close;
 		}
-		mes "[Scientist Doyeon]";
-		mes "There! I opened the warp";
-		mes "to the Sky Fortress!";
-		mes "The warp will be activated";
-		mes "only for a limited period of time.";
-		mes "Step inside it, quick!";
+		mes "[Cientifica Doyeon]";
+		mes "¡Ahí! Abrí la distorsión";
+		mes "¡a la Fortaleza del Cielo!";
+		mes "El teletransporte será activado";
+		mes "solo por un período de tiempo limitado.";
+		mes "¡Entra en ello, rápido!";
 		if (instance_create("Sky Fortress Invasion") < 0) {
-			mes "Party Name: " + .@party_name$;
-			mes "Party Leader: " + strcharinfo(0);
-			mes "^0000ffSky Fortress Invasion ^000000- Reservation Failed!";
+			mes "Nombre del grupo:" + .@party_name$;
+			mes "Líder del grupo:" + strcharinfo(0);
+			mes "^0000ffInvasión de la Fortaleza en el Cielo ^000000- ¡Reserva fallida!";
 			close;
 		}
 		close;
@@ -648,13 +648,13 @@ OnStart:
 	initnpctimer;
 	end;
 OnTimer1000:
-	npctalk "Stefan: ~Grunts~";
+	npctalk "Stefan: ~Gruñe~";
 	end;
 OnTimer3000:
-	npctalk "Earnest: What a bunch of menacing worms...!";
+	npctalk "Earnest: ¡Qué montón de gusanos amenazantes...!";
 	end;
 OnTimer5000:
-	mapannounce 'sthb_map$, "Stefan Jack Earnest Wolf: Guard...the Sky Fortress...Immortal...beings...", bc_map,0xEBFF;
+	mapannounce 'sthb_map$, "Stefan Jack Earnest Wolf: Guardián...la Fortaleza del Cielo...Seres...inmortales...", bc_map,0xEBFF;
 	end;
 OnTimer6000:
 	donpcevent instance_npcname("#sthd_event_2") + "::OnStart";
@@ -673,18 +673,18 @@ OnTouch:
 	disablenpc instance_npcname("#sthd_event_1");
 	.@stefan$ = instance_npcname("Stefan.J.E.Wolf#sthd_01");
 	setpcblock PCBLOCK_NPC, true;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : Is this what caused the invasion into Prontera? Inside the Sky Fortress?";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": ¿Es esto lo que causó la invasión a Prontera? ¿Dentro de la Fortaleza del Cielo?";
 	sleep2 2000;
 	enablenpc .@stefan$;
 	sleep2 2000;
 	cutin "stephan_j_e_w.bmp",2;
-	npctalk "Wolf: Trespassers... Sky Fortress...", .@stefan$;
+	npctalk "Lobo: Intrusos... Fortaleza del Cielo...", .@stefan$;
 	specialeffect2 EF_LOCKON;
 	sleep2 2000;
-	npctalk "Jack: Bijou...told me...to impede the intruders...", .@stefan$;
+	npctalk "Jack: Bijou...me dijo...que impidiera a los intrusos...", .@stefan$;
 	sleep2 2000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : What's that...huge lump?";
-	npctalk "Earnest: Little...human...Greenhorn...Away...", .@stefan$;
+	unittalk getcharid(3), "" + strcharinfo(0) + ": ¿Qué es ese... bulto enorme?";
+	npctalk "Sincero: Pequeño...humano...Novato...Lejos...", .@stefan$;
 	sleep2 2000;
 	setpcblock PCBLOCK_NPC, false;
 	cutin "",255;
@@ -814,14 +814,14 @@ OnTouch:
 	setpcblock PCBLOCK_NPC, true;
 	sleep2 1000;
 	cutin "stephan_j_e_w.bmp",2;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : I believe that huge Golem is what plays an important role in the Sky Fortress.";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": Creo que ese enorme Golem es lo que juega un papel importante en la Fortaleza del Cielo.";
 	sleep2 2000;
-	npctalk "Wolf: Every subordinate at the fortress...Intruders...Stop them...Bijou's...order...", instance_npcname("Stefan.J.E.Wolf#sthd_02");
+	npctalk "Lobo: Todos los subordinados en la fortaleza... Intrusos... Detenedlos... La orden de Bijou...", instance_npcname("Stefan.J.E.Wolf#sthd_02");
 	specialeffect2 EF_LOCKON;
 	sleep2 2000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : What on earth is happening inside?";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": ¿Qué demonios está pasando dentro?";
 	sleep2 2000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : Let's head to top! I believe there must be something there.";
+	unittalk getcharid(3), "" + strcharinfo(0) + "¡Vamos a la cima! Creo que debe haber algo allí.";
 	sleep2 2000;
 	setpcblock PCBLOCK_NPC, false;
 	specialeffect2 EF_LOCKON;
@@ -830,7 +830,7 @@ OnTouch:
 
 	disablenpc instance_npcname("Stefan.J.E.Wolf#sthd_02");
 	for ( .@i = 1; .@i <= 6; .@i++ ) {
-		enablenpc instance_npcname("Deactivated Warp#sthd_mov_" + .@i);
+		enablenpc instance_npcname("Warp Desactivado#sthd_mov_" + .@i);
 		enablenpc instance_npcname("#sthd_move_back_a_" + .@i);
 	}
 	enablenpc instance_npcname("#sthd_move_01_01");
@@ -884,12 +884,12 @@ OnShuffle:
 	end;
 OnTouch:
 	setarray .@coord[2],
-		 39,85,	// Activated Warp#sthd_mov_1
-		 83,95,	// Activated Warp#sthd_mov_2
-		 28,39,	// Activated Warp#sthd_mov_3
-		210,79,	// Activated Warp#sthd_mov_4
-		143,87,	// Activated Warp#sthd_mov_5
-		179,47;	// Activated Warp#sthd_mov_6
+		 39,85,	// Warp Activado#sthd_mov_1
+		 83,95,	// Warp Activado#sthd_mov_2
+		 28,39,	// Warp Activado#sthd_mov_3
+		210,79,	// Warp Activado#sthd_mov_4
+		143,87,	// Warp Activado#sthd_mov_5
+		179,47;	// Warp Activado#sthd_mov_6
 	.@room_num = atoi( replacestr( strnpcinfo(2), "sthd_move_back_a_", "" ) );
 	.@index = inarray( 'warp_list[1], .@room_num ) * 2;
 	warp 'sthb_map$, .@coord[.@index], .@coord[ .@index+1 ];
@@ -903,13 +903,13 @@ OnTouch:
 1@sthc,15,88,0	duplicate(#sthd_move_back_a_1)	#sthd_move_back_a_6	WARPNPC,2,2
 
 // Room entrance
-1@sthb,34,86,1	script	Activated Warp#sthd_mov_1	1_SHADOW_NPC,{
-	if (select( "Don't step into the warp.", "Step into the warp." ) == 1) {
-		mes "- Dreary warp -";
-		mes "- Black light is shining. -";
+1@sthb,34,86,1	script	Warp Activado#sthd_mov_1	1_SHADOW_NPC,{
+	if (select( "No pises en la distorsión.", "Entra en la distorsión." ) == 1) {
+		mes "- Deformación sombría -";
+		mes "- La luz negra está brillando. -";
 		close;
 	}
-	mes "- Black Warp is swirling about. -";
+	mes "- La distorsión negra está revolviéndose.";
 	close2;
 	setarray .@coord[2],
 		 66,96,	// #sthd_move_back_a_1, #sthd_event_13
@@ -925,40 +925,40 @@ OnTouch:
 	end;
 }
 
-1@sthb,84,99,1	duplicate(Activated Warp#sthd_mov_1)	Activated Warp#sthd_mov_2	1_SHADOW_NPC
-1@sthb,24,40,1	duplicate(Activated Warp#sthd_mov_1)	Activated Warp#sthd_mov_3	1_SHADOW_NPC
-1@sthb,206,80,1	duplicate(Activated Warp#sthd_mov_1)	Activated Warp#sthd_mov_4	1_SHADOW_NPC
-1@sthb,147,86,1	duplicate(Activated Warp#sthd_mov_1)	Activated Warp#sthd_mov_5	1_SHADOW_NPC
-1@sthb,179,51,1	duplicate(Activated Warp#sthd_mov_1)	Activated Warp#sthd_mov_6	1_SHADOW_NPC
+1@sthb,84,99,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_2	1_SHADOW_NPC
+1@sthb,24,40,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_3	1_SHADOW_NPC
+1@sthb,206,80,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_4	1_SHADOW_NPC
+1@sthb,147,86,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_5	1_SHADOW_NPC
+1@sthb,179,51,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_6	1_SHADOW_NPC
 
-1@sthb,34,85,1	script	Deactivated Warp#sthd_mov_1	4_ENERGY_WHITE,{
-	if (select( "Desactivate the warp.", "Activate the warp." ) == 1) {
-		mes "- Move the fortress to a special place -";
-		mes "- Accessible door -";
-		mes "- You seen an accessible door -";
+1@sthb,34,85,1	script	Warp Desactivado#sthd_mov_1	4_ENERGY_WHITE,{
+	if (select( "Desactiva la distorsión.", "Activa la distorsión." ) == 1) {
+		mes "- Mueve la fortaleza a un lugar especial -";
+		mes "- Puerta accesible -";
+		mes "- ¿Has visto una puerta accesible?-";
 		close;
 	}
 	if (countitem(6960) < 1) {
-		mes "- To operate the warp -";
-		mes "- You need a key to the Sky Fortress. -";
+		mes "- Para operar la distorsión -";
+		mes "- Necesitas una llave para la Fortaleza del Cielo. -";
 		close;
 	}
 	delitem 6960,1;
-	mes "- Warp has been -";
-	mes "- successfully activated -";
-	mes "- Dreary warp -";
-	mes "- is brought up -";
-	mes "- shining in black -";
+	mes "- Warp ha sido -";
+	mes "- activado con éxito -";
+	mes "- Deformación sombría -";
+	mes "- se menciona -";
+	mes "- brillando en negro -";
 	disablenpc();
-	enablenpc instance_npcname("Activated Warp#" + strnpcinfo(2));
+	enablenpc instance_npcname("Warp Activado#" + strnpcinfo(2));
 	close;
 }
 
-1@sthb,83,99,1	duplicate(Deactivated Warp#sthd_mov_1)	Deactivated Warp#sthd_mov_2	4_ENERGY_WHITE
-1@sthb,24,39,1	duplicate(Deactivated Warp#sthd_mov_1)	Deactivated Warp#sthd_mov_3	4_ENERGY_WHITE
-1@sthb,206,79,1	duplicate(Deactivated Warp#sthd_mov_1)	Deactivated Warp#sthd_mov_4	4_ENERGY_WHITE
-1@sthb,147,87,1	duplicate(Deactivated Warp#sthd_mov_1)	Deactivated Warp#sthd_mov_5	4_ENERGY_WHITE
-1@sthb,178,51,1	duplicate(Deactivated Warp#sthd_mov_1)	Deactivated Warp#sthd_mov_6	4_ENERGY_WHITE
+1@sthb,83,99,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_2	4_ENERGY_WHITE
+1@sthb,24,39,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_3	4_ENERGY_WHITE
+1@sthb,206,79,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_4	4_ENERGY_WHITE
+1@sthb,147,87,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_5	4_ENERGY_WHITE
+1@sthb,178,51,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_6	4_ENERGY_WHITE
 
 
 // Spawn in the rooms
@@ -985,7 +985,7 @@ OnTimer2000:
 		end;
 	}
 	stopnpctimer;
-	enablenpc instance_npcname("Sky Fortress Gold Treasure#1");
+	enablenpc instance_npcname("Tesoro Fortaleza#1");
 	end;
 OnMobDead:
 	end;
@@ -1014,7 +1014,7 @@ OnTimer2000:
 		end;
 	}
 	stopnpctimer;
-	enablenpc instance_npcname("Sky Fortress Gold Treasure#2");
+	enablenpc instance_npcname("Tesoro Fortaleza#2");
 	end;
 OnMobDead:
 	end;
@@ -1043,7 +1043,7 @@ OnTimer2000:
 		end;
 	}
 	stopnpctimer;
-	enablenpc instance_npcname("Sky Fortress Gold Treasure#3");
+	enablenpc instance_npcname("Tesoro Fortaleza#3");
 	end;
 OnMobDead:
 	end;
@@ -1072,7 +1072,7 @@ OnTimer2000:
 		end;
 	}
 	stopnpctimer;
-	enablenpc instance_npcname("Sky Fortress Gold Treasure#4");
+	enablenpc instance_npcname("Tesoro Fortaleza#4");
 	end;
 OnMobDead:
 	end;
@@ -1098,7 +1098,7 @@ OnTouch:
 	end;
 OnTouch:
 	disablenpc instance_npcname("#sthd_event_18");
-	donpcevent instance_npcname("Wind Ghost in Experiment") + "::OnStart";	// enabled regardless of the monster count
+	donpcevent instance_npcname("Fantasma Viento") + "::OnStart";	// enabled regardless of the monster count
 	monster 'sthc_map$,19,21, "Immortal Death Shadow",3483,1;// AS_EVIL_SHADOW3
 	monster 'sthc_map$,12,21, "Immortal Death Shadow",3483,1;
 	areamonster 'sthc_map$,9,28,13,32, "Immortal Death Shadow",3483,2;
@@ -1109,23 +1109,23 @@ OnTouch:
 }
 
 // Chest
-1@sthc,66,137,4	script	Sky Fortress Gold Treasure#1	4_TREASURE_BOX,{
-	mes "- You've found -";
-	mes "- the Shining Treasure Box. -";
+1@sthc,66,137,4	script	Tesoro Fortaleza#1	4_TREASURE_BOX,{
+	mes "- Has encontrado -";
+	mes "- la Brillante Caja del Tesoro. -";
 	next;
-	if (select( "Open the box.", "Do not open the box." ) == 2) {
-		mes "- If you open the box, -";
-		mes "- there must be some good items. -";
+	if (select( "Abre la caja.", "No abras la caja." ) == 2) {
+		mes "- Si abres la caja, -";
+		mes "- debe haber algunos artículos buenos. -";
 		close;
 	}
 	if (is_party_leader() == false) {
-		mes "- Those other than the party leader -";
-		mes "- don't seem to be able to open the box. -";
+		mes "- Aquellos que no son el líder del grupo -";
+		mes "- no parece que pueda abrir la caja. -";
 		close;
 	}
 	if (checkweight(5128,1) == 0) {
-		mes "- It's full of items -";
-		mes "- so you can't open the box. -";
+		mes "- Está lleno de artículos -";
+		mes "- así que no puedes abrir la caja. -";
 		close;
 	}
 	donpcevent instance_npcname( strnpcinfo(0) ) + "::OnBar";
@@ -1133,7 +1133,7 @@ OnTouch:
 	if (is_party_leader() == false)
 		end;
 	disablenpc();
-	mes "- In that treasure box, -";
+	mes "- En ese cofre del tesoro, -";
 	.@r = rand(100);
 	if (.@r < 32) {
 		.@item_id = 985;	// Oridecon
@@ -1162,43 +1162,43 @@ OnTouch:
 		specialeffect EF_PNEUMA;
 	}
 	getitem .@item_id, 1;
-	mes "- you've found the " + getitemname(.@item_id) + ". -";
+	mes "- has encontrado el" + getitemname(.@item_id) + ". -";
 	close;
 OnBar:
 	progressbar_npc "000000",3;
 	end;
 }
 
-1@sthc,116,137,4	duplicate(Sky Fortress Gold Treasure#1)	Sky Fortress Gold Treasure#2	4_TREASURE_BOX
-1@sthc,116,55,4	duplicate(Sky Fortress Gold Treasure#1)	Sky Fortress Gold Treasure#3	4_TREASURE_BOX
-1@sthc,66,55,4	duplicate(Sky Fortress Gold Treasure#1)	Sky Fortress Gold Treasure#4	4_TREASURE_BOX
+1@sthc,116,137,4	duplicate(Tesoro Fortaleza#1)	Tesoro Fortaleza#2	4_TREASURE_BOX
+1@sthc,116,55,4	duplicate(Tesoro Fortaleza#1)	Tesoro Fortaleza#3	4_TREASURE_BOX
+1@sthc,66,55,4	duplicate(Tesoro Fortaleza#1)	Tesoro Fortaleza#4	4_TREASURE_BOX
 
 // Cursed Knight
 1@sthc,16,132,4	script	Sky Fortress Treasure Box	CLEAR_NPC,{
-	mes "- You've found -";
-	mes "- the Shining Treasure Box. -";
+	mes "- Has encontrado -";
+	mes "- la Brillante Caja del Tesoro. -";
 	next;
-	if (select( "Open the box.", "Do not open the box." ) == 2) {
-		mes "- If you open the box, -";
-		mes "- there must be some good items. -";
+	if (select( "Abre la caja.", "No abras la caja." ) == 2) {
+		mes "- Si abres la caja, -";
+		mes "- debe haber algunos artículos buenos. -";
 		close;
 	}
 	if (is_party_leader() == false) {
-		mes "- Those other than the party leader -";
-		mes "- don't seem to be able to open the box. -";
+		mes "- Aquellos que no son el líder del grupo -";
+		mes "- no parece que pueda abrir la caja. -";
 		close;
 	}
 	if (checkweight(2655,1) == 0) {
-		mes "- It's full of items -";
-		mes "- so you can't open the box. -";
+		mes "- Está lleno de artículos -";
+		mes "- así que no puedes abrir la caja. -";
 		close;
 	}
-	mes "- The treasure box is opening up -";
-	mes "- and something suddenly -";
-	mes "- showed up in the front. -";
+	mes "- La caja del tesoro se está abriendo -";
+	mes "- y algo de repente -";
+	mes "- apareció en la parte delantera. -";
 	specialeffect EF_SILENT_BREEZE;
 	specialeffect EF_LOCKON;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : You may have touched something wrong...";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": Es posible que hayas tocado algo incorrecto...";
 	disablenpc instance_npcname("Sky Fortress Treasure Box");
 	stopnpctimer;
 	donpcevent instance_npcname("Immortal Cursed Knight#") + "::OnEvent";
@@ -1220,9 +1220,9 @@ OnTimer9000:
 OnEvent:
 	enablenpc instance_npcname("Immortal Cursed Knight#");
 	sleep 2000;
-	npctalk "Immortal Cursed Knight: What kind of intruder is trying to wake me up...";
+	npctalk "Caballero Maldito Inmortal: ¿Qué tipo de intruso está intentando despertarme...?";
 	sleep 2000;
-	npctalk "Immortal Cursed Knight: Doom to the petty thief coveting the treasure at the fortress...";
+	npctalk "Caballero Maldito Inmortal: Condenación al ladrón mezquino que codicia el tesoro en la fortaleza...";
 	sleep 2000;
 	disablenpc instance_npcname("Immortal Cursed Knight#");
 	monster 'sthc_map$,16,129,"Immortal Cursed Knight",3474,1, instance_npcname("Immortal Cursed Knight#") + "::OnKnightB";	// AS_BLOODY_KNIGHT
@@ -1233,17 +1233,17 @@ OnTimer2000:
 	if (mobcount('sthd_map$, instance_npcname("Immortal Cursed Knight#") + "::OnKnightB") < 1) {
 		stopnpctimer;
 		'cursed_knight = 0;
-		mapannounce 'sthc_map$, "Stefan Jack Earnest Wolf: Fell down... Immortal Cursed Knight... Sad... Will kill... The intruder...", bc_map,0xEBFF;
+		mapannounce 'sthc_map$, "Stefan Jack Earnest Wolf: Cayó... Caballero maldito inmortal... Triste... Matará... Al intruso...", bc_map,0xEBFF;
 		end;
 	}
 	if ('cursed_knight > 0) {
 		.@r = rand(30);
 		if (.@r == 0)
-			unittalk 'cursed_knight, "Immortal Cursed Knight: Glory to Bijou! Death to the intruders!";
+			unittalk 'cursed_knight, "Caballero Maldito Inmortal: ¡Gloria a Bijou! ¡Muerte a los intrusos!";
 		else if (.@r == 1)
-			unittalk 'cursed_knight, "Immortal Cursed Knight: The perishable is nothing but a handful of ash before the Immortal Knight!";
+			unittalk 'cursed_knight, "Caballero Maldito Inmortal: ¡Lo perecedero no es más que un puñado de ceniza ante el Caballero Inmortal!";
 		else if (.@r == 2)
-			unittalk 'cursed_knight, "Immortal Cursed Knight: I can't...I can't seem to control the power!";
+			unittalk 'cursed_knight, "Caballero Maldito Inmortal: ¡No puedo... no parece que pueda controlar el poder!";
 	}
 	end;
 OnTimer3000:
@@ -1254,29 +1254,29 @@ OnKnightB:
 }
 
 // Wind Ghost
-1@sthc,16,54,4	script	Wind Ghost in Experiment	CLEAR_NPC,{
-	if (select( "Examine the test tube.", "Do not examine the test tube." ) == 2) {
-		mes "- I'm sure there is something -";
-		mes "- extremely fearsome. -";
+1@sthc,16,54,4	script	Fantasma Viento	CLEAR_NPC,{
+	if (select( "Examine el tubo de ensayo.", "No examines el tubo de ensayo." ) == 2) {
+		mes "- Estoy seguro de que hay algo -";
+		mes "- extremadamente temible. -";
 		close;
 	}
 	if (is_party_leader() == false) {
-		mes "- Those other than the party leader -";
-		mes "- don't seem to be able operate the test tube. -";
+		mes "- Aquellos que no son el líder del grupo -";
+		mes "- no parece poder operar el tubo de ensayo. -";
 		close;
 	}
-	mes "- The test tube is opening up -";
-	mes "- and something suddenly -";
-	mes "- showed up in the front. -";
+	mes "- El tubo de ensayo se está abriendo -";
+	mes "- y algo de repente -";
+	mes "- apareció en la parte delantera. -";
 	specialeffect EF_SILENT_BREEZE;
 	specialeffect EF_LOCKON;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : What...what is this?";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": ¿Q-qué...qué es esto?";
 	donpcevent instance_npcname("Immortal Wind Ghost#01") + "::OnEvent";
 	stopnpctimer;
-	disablenpc instance_npcname("Wind Ghost in Experiment");
+	disablenpc instance_npcname("Fantasma Viento");
 	close;
 OnStart:
-	enablenpc instance_npcname("Wind Ghost in Experiment");
+	enablenpc instance_npcname("Fantasma Viento");
 	initnpctimer;
 	end;
 OnTimer8000:
@@ -1292,9 +1292,9 @@ OnTimer9000:
 OnEvent:
 	enablenpc instance_npcname("Immortal Wind Ghost#01");
 	sleep 2000;
-	npctalk "Immortal Wind Ghost: Foolish human...You're praying for death...";
+	npctalk "Fantasma del Viento Inmortal: Humano necio... Estás rezando por la muerte...";
 	sleep 2000;
-	npctalk "Immortal Wind Ghost: The power boiling inside my body...It sure feels good...";
+	npctalk "Fantasma del Viento Inmortal: El poder que hierve dentro de mi cuerpo... Se siente realmente bien...";
 	sleep 2000;
 	disablenpc instance_npcname("Immortal Wind Ghost#01");
 	monster 'sthc_map$,15,49,"Immortal Wind Ghost",3475,1, instance_npcname("Immortal Wind Ghost#01") + "::OnWindDead";	// AS_WIND_GHOST
@@ -1305,17 +1305,17 @@ OnTimer2000:
 	if (mobcount('sthd_map$, instance_npcname("Immortal Wind Ghost#01") + "::OnWindDead") < 1) {
 		stopnpctimer;
 		'wind_ghost = 0;
-		mapannounce 'sthc_map$, "Stefan Jack Earnest Wolf: Experiment... Became stronger... Immortal Wind Ghost...is dead...Death to all...", bc_map,0xEBFF;
+		mapannounce 'sthc_map$, "Stefan Jack Earnest Wolf: Experimento... Se volvió más fuerte... Fantasma del Viento Inmortal... está muerto... Muerte a todos...", bc_map,0xEBFF;
 		end;
 	}
 	if ('wind_ghost > 0) {
 		.@r = rand(30);
 		if (.@r == 0)
-			unittalk 'wind_ghost, "Immortal Wind Ghost: I feel more power filling up inside...";
+			unittalk 'wind_ghost, "Fantasma del Viento Inmortal: Siento más poder llenándose dentro de mí...";
 		else if (.@r == 1)
-			unittalk 'wind_ghost, "Immortal Wind Ghost: I will kill you slowly...from the deep side of your lung...";
+			unittalk 'wind_ghost, "Fantasma del Viento Inmortal: Te mataré lentamente... desde el lado profundo de tu pulmón...";
 		else if (.@r == 2)
-			unittalk 'wind_ghost, "Immortal Wind Ghost: Only death awaits the humans who dare to go against me...";
+			unittalk 'wind_ghost, "Fantasma del Viento Inmortal: Solo la muerte espera a los humanos que se atrevan a ir contra mí...";
 	}
 	end;
 OnTimer3000:
@@ -1485,19 +1485,19 @@ OnTouch:
 	setpcblock PCBLOCK_NPC, true;
 	sleep2 1000;
 	cutin "stephan_j_e_w.bmp",2;
-	npctalk "Stefan: ~Grunts~", instance_npcname("Stefan.J.E.Wolf#sthd_03");
+	npctalk "Stefan: ~Gruñe~", instance_npcname("Stefan.J.E.Wolf#sthd_03");
 	sleep2 2000;
-	npctalk "Earnest: Filthy humans...Stop them...Guard...the holy fortress...", instance_npcname("Stefan.J.E.Wolf#sthd_03");
+	npctalk "Earnest: Humanos inmundos... Detenedlos... Proteged... la fortaleza sagrada...", instance_npcname("Stefan.J.E.Wolf#sthd_03");
 	specialeffect2 EF_LOCKON;
 	sleep2 2000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : It's extremely vigilant of me.";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": Es extremadamente vigilante de mi parte.";
 	sleep2 2000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : I think there must be something if we keep following";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": Creo que debe haber algo si seguimos adelante";
 	sleep2 2000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : that Golem's trace!";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": ¡ese rastro del Gólem!";
 	sleep2 2000;
 	setpcblock PCBLOCK_NPC, false;
-	mapannounce 'sthb_map$, "Stefan Jack Earnest Wolf: Holy fortress...Intruders...How wicked...Stop them...", bc_map,0xEBFF;
+	mapannounce 'sthb_map$, "Stefan Jack Earnest Wolf: Fortaleza sagrada... Intrusos... Qué malvado... Detenedlos...", bc_map,0xEBFF;
 	cutin "",255;
 	specialeffect2 EF_LOCKON;
 	disablenpc instance_npcname("Stefan.J.E.Wolf#sthd_03");
@@ -1518,22 +1518,22 @@ OnTouch:
 	.@stephan$ = instance_npcname("Stefan.J.E.Wolf#sthd_04");
 	disablenpc instance_npcname("#Stefan for display3");
 	setpcblock PCBLOCK_NPC, true;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : So this is finally the last...I suppose he must be the cause of Prontera Invasion, isn't he?";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": Así que este es finalmente el último... Supongo que él debe ser la causa de la Invasión de Prontera, ¿no es así?";
 	sleep2 2000;
 	cutin "stephan_j_e_w.bmp",2;
-	npctalk "Wolf: Adventurers...A bunch of foolish greenhorns...", .@stephan$;
+	npctalk "Lobo: Aventureros... Un montón de novatos insensatos...", .@stephan$;
 	sleep2 2000;
-	npctalk "Jack: I must follow...order...from Bijou...", .@stephan$;
+	npctalk "Jack: Debo seguir... la orden... de Bijou...", .@stephan$;
 	sleep2 2000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : Bijou? So, was Golem the mere guardian around here? Is that it...?";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": ¿Bijou? Entonces, ¿era Golem el mero guardián por aquí? ¿Es eso...?";
 	sleep2 2000;
-	npctalk "Stefan: ~Growls~", .@stephan$;
+	npctalk "Stefan: ~Gruñe~", .@stephan$;
 	sleep2 2000;
-	npctalk "Earnest: Filthy worms...Can't lead life as intended...Immortal power...My body...", .@stephan$;
+	npctalk "Earnest: Gusanos asquerosos... No puedo llevar la vida como quería... Poder inmortal... Mi cuerpo...", .@stephan$;
 	sleep2 2000;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : I'd better defeat it first.";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": Será mejor que lo derrote primero.";
 	sleep2 2000;
-	mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Soldiers...Bijou's...fortress...Cut them all...I'll step up...I'll kill them...all...", bc_map,0xEBFF;
+	mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Soldados...Bijou...fortaleza...Córtenlos a todos...Yo daré un paso adelante...Los mataré...a todos...", bc_map,0xEBFF;
 	sleep2 2000;
 	cutin "",255;
 	specialeffect EF_LOCKON;
@@ -1546,7 +1546,7 @@ OnTouch:
 	end;
 OnTimer30000:
 	stopnpctimer;
-	mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Cursed soldiers...Come...Bring it on...", bc_map,0xEBFF;
+	mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Soldados malditos... Venid... Adelante...", bc_map,0xEBFF;
 	monster 'sthd_map$,0,0,"Cursed Soldier of Bijou",3485,5, instance_npcname("#Stefan for display3") + "::OnMobDead";	// AS_D_CURSED_SOLDIER
 	end;
 OnStop:
@@ -1586,11 +1586,11 @@ OnTimer1000:
 		if ('pantheon_event[0] == 0) {
 			'pantheon_event[0] = 1;
 			donpcevent instance_npcname("#Last_Boss2_Monster") + "::OnStart";
-			mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Strong...Adventurer... ~Growls~ My... soliders... Get out...", bc_map,0xEBFF;
+			mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Fuerte... Aventurero... ~Gruñe~ Mis... soldados... Salgan...", bc_map,0xEBFF;
 		}
 	}
 	else if (.@hp > 5000000 && .@hp < 6000001)
-		mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: I'll destroy you...I'll be smashing you...Come, the Cursed Soldiers...Ground-shaking...", bc_map,0xEBFF;
+		mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Te destruiré... Te estaré aplastando... Ven, los Soldados Malditos... Que estremecen la tierra...", bc_map,0xEBFF;
 	else if (.@hp < 5000001) {
 		if ('pantheon_event[1] == 0) {
 			'pantheon_event[1] = 1;
@@ -1861,13 +1861,13 @@ OnTimer1000:
 OnTimer1500:
 	.@r = rand(1,30);
 	if (.@r == 1)
-		unittalk 'boss_id, "Wolf: Don't get away... Come closer... I'll kill you...";
+		unittalk 'boss_id, "Lobo: No te escapes... Acércate más... Te voy a matar...";
 	else if (.@r < 11)
-		unittalk 'boss_id, "Stefan: ~Groans~ ~Growls~";
+		unittalk 'boss_id, "Stefan: ~Gime~ ~Gruñe~";
 	else if (.@r == 20)
-		unittalk 'boss_id, "Jack: I'm hurt... I'm scared... I take courage... I hit you...";
+		unittalk 'boss_id, "Jack: Estoy herido... Tengo miedo... Tomo coraje... Te golpeo...";
 	else if (.@r == 30)
-		unittalk 'boss_id, "Earnest: I'm angry... It's noisy... I'll wipe them all up...";
+		unittalk 'boss_id, "Earnest: Estoy enfadado... Hace ruido... Los limpiaré todos...";
 	end;
 OnTimer3000:
 OnTimer4500:
@@ -1887,9 +1887,9 @@ OnTimer6000:
 	initnpctimer;
 	end;
 OnLastWord:
-	mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Dead...I was...But...I won't be dead...", bc_map,0xEBFF;
+	mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Muerto... Yo estaba... Pero... No estaré muerto...", bc_map,0xEBFF;
 	sleep 3000;
-	mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Comes back...the power of Bijou...Eternal body...Again...", bc_map,0xEBFF;
+	mapannounce 'sthd_map$, "Stefan Jack Earnest Wolf: Vuelve... el poder de Bijou... Cuerpo eterno... Otra vez...", bc_map,0xEBFF;
 	end;
 }
 
@@ -1986,11 +1986,11 @@ OnTimer2000:
 1@sthd,90,90,0	duplicate(#pantheon_damage1)	#pantheon_damage27	HIDDEN_WARP_NPC,6,6
 
 1@sthd,104,96,4	script	Sky Fortress Escape Warp#end_warp	1_SHADOW_NPC,{
-	if (select( "Do not go outside of the Sky Fortress.", "Go outside of the Sky Fortress." ) == 1) {
-		mes "- The warp is emanating bright lights. -";
+	if (select( "No salgas de la Fortaleza del Cielo.", "Sal fuera de la Fortaleza del Cielo." ) == 1) {
+		mes "- La distorsión está emanando luces brillantes. -";
 		close;
 	}
-	mes "- You start to transport. -";
+	mes "- Empiezas a transportar. -";
 	close2;
 	if (fortress_entrance_loc == 0)
 		warp "prt_q",244,81;
@@ -2032,8 +2032,8 @@ OnInstanceInit:
 	disablenpc instance_npcname("#Stefan_Action1");
 
 	for ( .@i = 1; .@i <= 6; .@i++ ) {
-		disablenpc instance_npcname("Activated Warp#sthd_mov_" + .@i);
-		disablenpc instance_npcname("Deactivated Warp#sthd_mov_" + .@i);
+		disablenpc instance_npcname("Warp Activado#sthd_mov_" + .@i);
+		disablenpc instance_npcname("Warp Desactivado#sthd_mov_" + .@i);
 		disablenpc instance_npcname("#sthd_move_back_a_" + .@i);
 	}
 
@@ -2045,12 +2045,12 @@ OnInstanceInit:
 
 	disablenpc instance_npcname("#sthd_key_control");
 
-	disablenpc instance_npcname("Sky Fortress Gold Treasure#1");
-	disablenpc instance_npcname("Sky Fortress Gold Treasure#2");
-	disablenpc instance_npcname("Sky Fortress Gold Treasure#3");
-	disablenpc instance_npcname("Sky Fortress Gold Treasure#4");
+	disablenpc instance_npcname("Tesoro Fortaleza#1");
+	disablenpc instance_npcname("Tesoro Fortaleza#2");
+	disablenpc instance_npcname("Tesoro Fortaleza#3");
+	disablenpc instance_npcname("Tesoro Fortaleza#4");
 	disablenpc instance_npcname("Sky Fortress Treasure Box");
-	disablenpc instance_npcname("Wind Ghost in Experiment");
+	disablenpc instance_npcname("Fantasma Viento");
 	disablenpc instance_npcname("Immortal Cursed Knight#");
 	disablenpc instance_npcname("Immortal Wind Ghost#01");
 

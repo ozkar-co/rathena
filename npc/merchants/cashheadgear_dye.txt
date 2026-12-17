@@ -36,25 +36,25 @@ prt_in,253,168,4	script	Alora	862,{
 	setarray .@hg_7[1], 2256, 5217;
 
 	mes "[Alora]";
-	mes "Hello, I can change your headgear's color if you bring me a Mysterious Dyestuff.";
+	mes "Hola, puedo cambiar el color de tu sombrero si me traes un Mysterious Dyestuff.";
 	next;
 	mes "[Alora]";
-	mes "Do you have a headgear that you would like to dye?";
+	mes "¿Tienes un sombrero que quieras teñir?";
 	next;
 	for(set .@i,1; .@i < getarraysize(.@hgn$); set .@i,.@i+1) {
 		if(.@i == 1)    set .@menu$, .@hgn$[.@i];
 		else            set .@menu$, .@menu$ +":"+ .@hgn$[.@i];
 	}
-	set .@menu$, .@menu$ +":Cancel";
+	set .@menu$, .@menu$ +":Cancelar";
 	set .@t, select(.@menu$);
 	if(.@t == getarraysize(.@hgn$)) {
 		mes "[Alora]";
-		mes "Have a good journey adventurer!";
-		mes "If you ever are curious to try a new color on your Kafra headgear or the ones you found on your adventures please come to me!";
+		mes "¡Que tengas un buen viaje, aventurero!";
+		mes "Si alguna vez tienes curiosidad por probar un color nuevo en tu sombrero Kafra o en los que encontraste en tus aventuras, ¡ven a verme!";
 		close;
 	}
 	mes "[Alora]";
-	mes "Okay, what color do you want to change it to?";
+	mes "De acuerdo, ¿a qué color quieres cambiarlo?";
 	next;
 	for(set .@i,1; .@i < getarraysize(getd(".@hg_"+.@t+"")); set .@i,.@i+1) {
 		if(.@i == 1 && .@t != 5)
@@ -66,28 +66,28 @@ prt_in,253,168,4	script	Alora	862,{
 			set .@menu$, .@menu$ +":"+ .@colour$;
 		}
 	}
-	set .@menu$, .@menu$ +":Cancel";
+	set .@menu$, .@menu$ +":Cancelar";
 	set .@c, select(.@menu$);
 	if(.@c == getarraysize(getd(".@hg_"+.@t+""))) {
 		mes "[Alora]";
-		mes "Oh, okay no problem!";
+		mes "¡Oh, de acuerdo, no hay problema!";
 		close;
 	}
 	set .@dyHG, getd(".@hg_"+.@t+"["+.@c+"]");
 	mes "[Alora]";
-	mes "Oh I'm so excited aren't you?";
-	mes "And just to be sure, what color is the "+ .@hgn$[.@t] +" you want me to use?";
+	mes "¡Oh, estoy tan emocionada, ¿tú no?!";
+	mes "Y solo para confirmar, ¿de qué color es el "+ .@hgn$[.@t] +" que quieres que use?";
 	next;
 	mes "[Alora]";
-	mes "Please understand that I'm going to use the ^FF00001st "+ .@hgn$[.@t] +" of that color in your inventory!^000000";
+	mes "¡Ten en cuenta que voy a usar el^FF00001er "+ .@hgn$[.@t] +" de ese color en tu inventario!^000000";
 	next;
 	mes "[Alora]";
-	mes "Any upgrades and cards will be dissolved by the mysterious dye, so be sure you are ok with having a ^0000FF+0 "+ getitemname(.@dyHG) +" without any cards.^000000";
+	mes "Cualquier mejora y carta se disolverá con el tinte misterioso, así que asegúrate de estar bien con tener un^0000FF+0 "+ getitemname(.@dyHG) +" sin cartas.^000000";
 	next;
 	mes "["+ strcharinfo(0) +"]";
-	mes "Ok, thanks for the warning, I think I'll give you my";
+	mes "Ok, gracias por la advertencia, creo que te daré mi";
 	next;
-	set .@menu$, "Nevermind";
+	set .@menu$, "Mejor no";
 	for(set .@i,1; .@i < getarraysize(getd(".@hg_"+.@t+"")); set .@i,.@i+1) {
 		if(.@i == 1)    set .@menu$, .@menu$ +":Normal "+ getitemname(getd(".@hg_"+.@t+"["+.@i+"]"));
 		else            set .@menu$, .@menu$ +":"+ getitemname(getd(".@hg_"+.@t+"["+.@i+"]"));
@@ -95,23 +95,23 @@ prt_in,253,168,4	script	Alora	862,{
 	set .@mine, select(.@menu$) - 1;
 	if(!.@mine) {
 		mes "[Alora]";
-		mes "It's best to be very sure, have a safe journey.";
+		mes "Es mejor estar muy seguro; que tengas un viaje seguro.";
 		close;
 	}
 	set .@myHG, getd(".@hg_"+.@t+"["+.@mine+"]");
 	if(.@dyHG == .@myHG) {
 		mes "[Alora]";
-		mes "Woah what happened?";
+		mes "¡Guau, qué pasó?";
 		close;
 	}
 	if(!countitem(.@dyeID) || !countitem(.@myHG)) {
 		mes "[Alora]";
-		mes "Oh my, you seem to be missing something.";
+		mes "Oh cielos, parece que te falta algo.";
 		close;
 	}
 	mes "[Alora]";
-	mes "Looks great doesn't it?!";
-	mes "I hope you'll come back to dye more pretty headgears!";
+	mes "¡Se ve genial, ¿verdad?!";
+	mes "¡Espero que vuelvas a teñir más sombreros bonitos!";
 	delitem .@dyeID,1; // Dyestuff
 	delitem .@myHG,1;  // Your headgear
 	getitem .@dyHG,1;  // Dyed headgear

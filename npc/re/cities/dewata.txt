@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Dewata Town
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= Gennosuke Kouga, Muad_Dib
 //===== Current Version: ===================================== 
@@ -19,195 +20,195 @@
 
 // Dewata Transportation :: dewata_trans
 //============================================================
-alberta,212,202,4	script	Dewata Sailor#alberta	536,{
-	mes "[Dewata Sailor]";
-	mes "Do you want to visit ^8B4513Dewata Island^000000?";
-	mes "With its dazzling waves and charming vistas it's a great place to relax.";
+alberta,212,202,4	script	Marinero Dewata#alberta	536,{
+	mes "[Marinero Dewata]";
+	mes "¿Quieres visitar ^8B4513Isla Dewata^000000?";
+	mes "Con sus deslumbrantes olas y encantadoras vistas, es un gran lugar para relajarse.";
 	if (VIP_SCRIPT) {
 		set .@cost, vip_status(VIP_STATUS_ACTIVE)?1000:10000;
-		mes "The transit fee is 10,000 Zeny and 1,000 for VIP.";
+		mes "La tarifa de tránsito es de 10.000 zeny y 1.000 para VIP.";
 	} else {
 		set .@cost,10000;
-		mes "The transit fee is 10,000 Zeny.";
+		mes "La tarifa de tránsito es de 10.000 zeny.";
 	}
 	next;
-	switch(select("Yes!:No.")) {
+	switch(select("¡Sí!:No.")) {
 	case 1:
 		if (Zeny >= .@cost) {
-			mes "[Dewata Sailor]";
-			mes "^8B4513Dewata^000000 is a beautiful and peaceful island country.";
-			mes "Have a nice trip~";
+			mes "[Marinero Dewata]";
+			mes "^8B4513Dewata^000000 es un país insular hermoso y tranquilo.";
+			mes "Que tengas un buen viaje ~";
 			close2;
 			set Zeny, Zeny - .@cost;
 			warp "dewata",232,53;
 			end;
 		} else {
-			mes "[Dewata Sailor]";
-			mes "You don't have the dough, kid.";
-			mes "Come back when you have a bigger wallet.";
+			mes "[Marinero Dewata]";
+			mes "No tienes dinero, chico.";
+			mes "Vuelve cuando tengas una billetera más grande.";
 			close;
 		}
 	case 2:
-		mes "[Dewata Sailor]";
-		mes "Let me know";
-		mes "when you're ready to travel~";
+		mes "[Marinero Dewata]";
+		mes "Avísame";
+		mes "cuando estés listo para viajar ~";
 		close;
 	}
 }
 
-dewata,229,49,6	script	Alberta Sailor#dewata	536,{
-	mes "[Alberta Sailor]";
-	mes "Do you want to go back to Alberta?";
+dewata,229,49,6	script	Marinero Alberta#dewata	536,{
+	mes "[Marinero Alberta]";
+	mes "¿Quieres volver a Alberta?";
 	next;
-	switch(select("Yes.:No.")) {
+	switch(select("Sí.:No.")) {
 	case 1:
-		mes "[Alberta Sailor]";
-		mes "I hope you had a lot of fun on";
-		mes "your trip to ^8B4513Dewata^000000 Island.";
-		mes "Please come again!";
+		mes "[Marinero Alberta]";
+		mes "Espero que te hayas divertido mucho";
+		mes "su viaje a la isla ^8B4513Dewata^000000.";
+		mes "¡Por favor vuelve otra vez!";
 		close2;
 		warp "alberta",192,215;
 		end;
 	case 2:
-		mes "[Alberta Sailor]";
-		mes "Have some more fun before you go.";
-		mes "^8B4513Dewata^000000 Island still has more to offer.";
+		mes "[Marinero Alberta]";
+		mes "Diviértete un poco más antes de irte.";
+		mes "La isla ^8B4513Dewata^000000 todavía tiene más que ofrecer.";
 		close;
 	}
 }
 
 // Generic Dewata NPCs :: dewata_npc
 //============================================================ 
-dewata,221,237,5	script	Young Man#dew-1	536,{
-	mes "[Fruit Fancier]";
-	mes "What's wrong with your faaaaaace? You must really be clueless!";
+dewata,221,237,5	script	Joven#dew-1	536,{
+	mes "[Fanático de frutas]";
+	mes "¿Qué le pasa a tu caraaaaaace? ¡Debes estar realmente despistado!";
 	next;
-	mes "[Fruit Fancier]";
-	mes "Let me drop some knowledge on ya.";
+	mes "[Fanático de frutas]";
+	mes "Déjame dejarte algunos conocimientos.";
 	next;
-	mes "[Fruit Fancier]";
-	mes "I may be a youngling, but no one knows more than I do about ^777700Palm fruit^000000. All right! What do you want to know?";
+	mes "[Fanático de frutas]";
+	mes "Puede que sea un jovencito, pero nadie sabe más que yo sobre ^777700fruto de palma^000000. ¡Está bien! ¿Qué quieres saber?";
 	next;
-	switch(select("About the shell...:About the pulp...:About the palm kernel...:No thanks.")) {
+	switch(select("Sobre el caparazón...:Sobre la pulpa...:Sobre la palma...:No, gracias.")) {
 	case 1:
-		mes "[Fruit Fancier]";
-		mes "So you want to know about Palm fruit's pulp? Let me explain.";
+		mes "[Fanático de frutas]";
+		mes "¿Quieres saber más sobre la pulpa del fruto de la palma? Déjame explicarte.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "Normally Palm fruit shell is used for making oil. Palm Oil is a useful ingredient for many dishes.";
+		mes "[Fanático de frutas]";
+		mes "Normalmente la cáscara del fruto de la palma se utiliza para hacer aceite. El aceite de palma es un ingrediente útil para muchos platos.";
 		next;
-		mes "[Fruit Fancier]";
+		mes "[Fanático de frutas]";
 		if (dew_drink > 0)
-			mes "Hmm... Have you met Memo already? Then it should be easy for you to understand.";
+			mes "Hmm... ¿Ya conociste a Memo? Entonces debería resultarte fácil de entender.";
 		else
-			mes "If you want to know how to use Palm Oil, go find Memo on the north side of Dewata island. Everyday, he makes traditional drinks with Palm Oil.";
+			mes "Si quieres saber cómo utilizar el aceite de palma, busca a Memo en el lado norte de la isla Dewata. Todos los días elabora bebidas tradicionales con aceite de palma.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "Anyways, we refer to the oil that comes from the Palm fruit as Palm oil or Coconut oil, which is well known for it's quality.";
+		mes "[Fanático de frutas]";
+		mes "De todos modos, al aceite que proviene del fruto de la palma nos referimos como aceite de palma o aceite de coco, el cual es muy conocido por su calidad.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "The leftovers from oil production gets dried, and used for fuel in cooking or heating.";
+		mes "[Fanático de frutas]";
+		mes "Los restos de la producción de petróleo se secan y se utilizan como combustible para cocinar o calentarse.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "It burns well and has a good smell, can't get better than that.";
+		mes "[Fanático de frutas]";
+		mes "Quema bien y huele bien, no hay nada mejor que eso.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "Ok!! That is all about the pulp, it takes too long to explain all those useful effects for Palm fruit shells.";
+		mes "[Fanático de frutas]";
+		mes "¡¡De acuerdo!! Eso es todo acerca de la pulpa, lleva demasiado tiempo explicar todos esos efectos útiles de la cáscara del fruto de la palma.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "It's not like this is the extent of my knowledge. Don't get me wrong!";
+		mes "[Fanático de frutas]";
+		mes "No es que este sea el alcance de mis conocimientos. ¡No me malinterpretes!";
 		close;
 	case 2:
-		mes "[Fruit Fancier]";
-		mes "So you want to know about the Palm interior? Let me explain.";
+		mes "[Fanático de frutas]";
+		mes "¿Quieres saber más sobre el interior del Palm? Déjame explicarte.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "Palm tree fruit has 2 layers of pulp. Outside is very rough, and the inside is smooth...";
+		mes "[Fanático de frutas]";
+		mes "El fruto de la palmera tiene 2 capas de pulpa. El exterior es muy áspero y el interior es liso...";
 		next;
-		mes "[Fruit Fancier]";
-		mes "Hmm... Yes! the pulp of Palm tree fruit is a little bit harder than a walnut shell, must be the water it contains inside.";
+		mes "[Fanático de frutas]";
+		mes "Mmm... ¡Sí! La pulpa del fruto de la palmera es un poco más dura que la cáscara de una nuez, debe ser el agua que contiene en su interior.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "Inside of the shell, there's about 300cc water which is useful in quenching people's thirst since Dewata island has very hot weather.";
+		mes "[Fanático de frutas]";
+		mes "Dentro del caparazón hay alrededor de 300 cc de agua, que es útil para saciar la sed de la gente, ya que la isla Dewata tiene un clima muy caluroso.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "And it's not like we just throw it away once we drink the water inside!!";
+		mes "[Fanático de frutas]";
+		mes "¡¡Y no es que lo tiramos a la basura una vez que bebemos el agua que contiene!!";
 		next;
-		mes "[Fruit Fancier]";
-		mes "We also can make a quality canteen out of it! Like I said, it has really thick outer shell enough and can act as a water bottle.";
+		mes "[Fanático de frutas]";
+		mes "¡También podemos hacer una cantina de calidad con él! Como dije, tiene una capa exterior bastante gruesa y puede actuar como una botella de agua.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "It is also great to make charcoal. Charcoal made out of palm fruit is well known for long lasting and quality fire,";
+		mes "[Fanático de frutas]";
+		mes "También es genial hacer carbón. El carbón elaborado con frutos de palma es bien conocido por su fuego duradero y de calidad.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "People love to cook seafoods and chicken with Palm fruit charcoal..";
+		mes "[Fanático de frutas]";
+		mes "A la gente le encanta cocinar mariscos y pollo con carbón de fruta de palma.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "It has the extra bonus of being burning with a pleasant palm smell";
+		mes "[Fanático de frutas]";
+		mes "Tiene la ventaja extra de quemarse con un agradable olor a palma.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "Ok!! That is all for pulp information, it takes too long to explain all those useful effects.";
+		mes "[Fanático de frutas]";
+		mes "¡¡De acuerdo!! Eso es todo por información pulp, lleva demasiado tiempo explicar todos esos efectos útiles.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "It's not like this is all I know. Don't get me wrong!";
+		mes "[Fanático de frutas]";
+		mes "No es que esto sea todo lo que sé. ¡No me malinterpretes!";
 		close;
 	case 3:
-		mes "[Fruit Fancier]";
-		mes "So, you want to know about tender kernel inside? Let me explain for you";
+		mes "[Fanático de frutas]";
+		mes "Entonces, ¿quieres saber sobre el tierno núcleo por dentro? Déjame explicarte";
 		next;
-		mes "[Fruit Fancier]";
-		mes "The kernel inside of the hard pulp is used as a natural digestive.";
+		mes "[Fanático de frutas]";
+		mes "El grano dentro de la pulpa dura se utiliza como digestivo natural.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "Not much to say about the kernel inside..";
+		mes "[Fanático de frutas]";
+		mes "No hay mucho que decir sobre el núcleo interior.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "but we do make sure to use every part of the palm fruit.";
+		mes "[Fanático de frutas]";
+		mes "pero nos aseguramos de utilizar cada parte del fruto de la palma.";
 		next;
-		mes "[Fruit Fancier]";
-		mes "Wouldn't you agree?";
+		mes "[Fanático de frutas]";
+		mes "¿No estarías de acuerdo?";
 		close;
 	case 4:
-		mes "[Fruit Fancier]";
-		mes "Arrgg! You have no interest in the world!";
+		mes "[Fanático de frutas]";
+		mes "Arrgg! ¡No tienes ningún interés en el mundo!";
 		close;
 	}
 }
 
-dewata,114,243,6	script	Lazy Young Man#dew	536,1,1,{
+dewata,114,243,6	script	Joven flojo#dew	536,1,1,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 500) {
-		mes "[Lazy Young Man]";
-		mes "Why are you carrying so much? Isn't it heavy?";
+		mes "[Joven flojo]";
+		mes "¿Por qué llevas tanto? ¿No es pesado?";
 		close;
 	}
 	if (countitem(11534)) {
-		mes "[Lazy Young Man]";
-		mes "Wewt~!! Isn't that Palm Juice?";
-		mes "Can you give me that? I just woke";
-		mes "up, and my throat is parched!";
+		mes "[Joven flojo]";
+		mes "¡¡Qué bueno~!! ¿No es eso jugo de palma?";
+		mes "¿Puedes darme eso? acabo de despertar";
+		mes "arriba y tengo la garganta reseca!";
 		next;
-		switch(select("Give:Do not give")) {
+		switch(select("Dar:no dar")) {
 		case 1:
-			mes "[Lazy Young Man]";
-			mes "Really? For me?? I'll give you this in return... Thanks... Hehe~";
+			mes "[Joven flojo]";
+			mes "¿En realidad? ¿¿Para mí?? Te daré esto a cambio... Gracias... Jeje~";
 			delitem 11534,1; //Coco_Juice
 			getgroupitem(IG_GiftBox);
 			close;
 		case 2:
-			mes "[Lazy Young Man]";
-			mes "So be it~ Ok...";
+			mes "[Joven flojo]";
+			mes "Que así sea ~ Ok...";
 			close;
 		}
 	}
-	mes "[Lazy Young Man]";
-	mes "Ah~ Thristy~ Anyone have some Palm";
-	mes "juice for me?~";
+	mes "[Joven flojo]";
+	mes "Ah~ Thristy~ ¿Alguien tiene algo de Palm?";
+	mes "¿jugo para mí?~";
 	close;
 OnTouch:
 	if (countitem(11534) == 0) {
-		mes "[Lazy Young Man]";
-		mes "Arrgg~ I'm thirsty~~ so thirsty~~";
-		mes "Give me Palm juice... Palm Juuiice~~";
+		mes "[Joven flojo]";
+		mes "Arrgg~ Tengo sed~~ mucha sed~~";
+		mes "Dame jugo de palma... Juuiice de palma~~";
 		emotion ET_FRET;
 		next;
 		emotion ET_FRET;
@@ -220,277 +221,277 @@ OnTouch:
 	end;
 }
 
-dewata,159,81,4	script	Tourist#dew-1	881,{
+dewata,159,81,4	script	Turista#dew-1	881,{
 	mes "[Nasolo]";
-	mes "Wow~ Pure ocean, a warm beach...";
-	mes "Perfect for a date with a girlfriend...";
+	mes "Wow~ Océano puro, una playa cálida...";
+	mes "Perfecto para una cita con una novia...";
 	next;
 	mes "[Nasolo]";
-	mes "If only I had one...";
+	mes "Si tan solo tuviera uno...";
 	emotion ET_CRY;
 	next;
 	mes "[Nasolo]";
-	mes "I wonder when my princess will come...";
+	mes "Me pregunto cuando vendrá mi princesa...";
 	emotion ET_OHNO;
 	close;
 }
 
-dewata,146,109,5	script	Restauranteur#dew	886,{
+dewata,146,109,5	script	Restaurador#dew	886,{
 	if (checkweight(11532,1) == 0 || checkweight(11533,1) == 0 || MaxWeight - Weight < 500) {
-		mes "[Restauranteur]";
-		mes "You came to taste my dish? It is always good to eat with an empty stomach.";
+		mes "[Restaurador]";
+		mes "¿Viniste a probar mi plato? Siempre es bueno comer con el estómago vacío.";
 		close;
 	}
-	mes "[Restauranteur]";
-	mes "Welcome to the island of Dewata.";
-	mes "I hope you behave like a noble";
-	mes "traveler, unlike some of these";
-	mes "teenage punks...";
+	mes "[Restaurador]";
+	mes "Bienvenidos a la isla de Dewata.";
+	mes "Espero que te comportes como un noble.";
+	mes "viajero, a diferencia de algunos de estos";
+	mes "punks adolescentes...";
 	next;
-	switch(select("About Dewata dishes:Today's menu?:I'm okay.")) {
+	switch(select("Acerca de los platos de Dewata:¿El menú de hoy?:Estoy bien.")) {
 	case 1:
-		mes "[Restauranteur]";
-		mes "Need info about our foods? Well... I don't have much to talk about, but feel free to listen if you want.";
+		mes "[Restaurador]";
+		mes "¿Necesitas información sobre nuestros alimentos? Bueno... no tengo mucho de qué hablar, pero siéntete libre de escuchar si quieres.";
 		next;
-		mes "[Restauranteur]";
-		mes "So much to cover, let me begin.";
+		mes "[Restaurador]";
+		mes "Hay mucho que cubrir, déjame comenzar.";
 		next;
-		mes "[Restauranteur]";
-		mes "First, Dewata dishes have special names based on each cooking recipe,";
+		mes "[Restaurador]";
+		mes "Primero, los platos Dewata tienen nombres especiales basados ??en cada receta de cocina,";
 		next;
-		mes "[Restauranteur]";
-		mes "If dish name has 'Goreng' in it, then it is either stir or deep fried food.";
+		mes "[Restaurador]";
+		mes "Si el nombre del plato tiene \"Goreng\", entonces es comida revuelta o frita.";
 		next;
-		mes "[Restauranteur]";
-		mes "If it is a type of 'Bakar', then it is a grilled food.";
+		mes "[Restaurador]";
+		mes "Si es un tipo de 'Bakar', entonces es un alimento a la parrilla.";
 		next;
-		mes "[Restauranteur]";
-		mes "And if it's 'Satay', then you are eating a skewered dish.";
+		mes "[Restaurador]";
+		mes "Y si es 'Satay', entonces estás comiendo un plato ensartado.";
 		next;
-		mes "[Restauranteur]";
-		mes "Second, we have dishes named after basic ingredients,";
+		mes "[Restaurador]";
+		mes "En segundo lugar, tenemos platos que llevan el nombre de ingredientes básicos,";
 		next;
-		mes "[Restauranteur]";
-		mes "In Dewata island, we call rice as Nasi, noodle as Mie, bread as Roti, chicken as Ayam, fish as Ikan, and corn as Jagung.";
+		mes "[Restaurador]";
+		mes "En la isla Dewata, llamamos al arroz Nasi, a los fideos Mie, al pan Roti, al pollo Ayam, al pescado Ikan y al maíz Jagung.";
 		next;
-		mes "[Restauranteur]";
-		mes "So, if rice is fried we call it 'Nasi Goreng', and fried noodle is 'Mie Goreng'.";
+		mes "[Restaurador]";
+		mes "Entonces, si el arroz se fríe, lo llamamos 'Nasi Goreng' y los fideos fritos se llaman 'Mie Goreng'.";
 		next;
-		mes "[Restauranteur]";
-		mes "Well... This is enough to enjoy our foods in Dewata!! If you are hungry, we have our special set menu for only ^0000FF5000^000000 Zeny.";
+		mes "[Restaurador]";
+		mes "Bueno... ¡¡Esto es suficiente para disfrutar de nuestras comidas en Dewata!! Si tienes hambre, tenemos nuestro menú especial por sólo ^0000FF5000^000000 zeny.";
 		close;
 	case 2:
-		mes "[Restauranteur]";
-		mes "We have 2 items 'Nasi Goreng' and 'Satay'. Which one do you want?";
+		mes "[Restaurador]";
+		mes "Tenemos 2 artículos 'Nasi Goreng' y 'Satay'. ¿Cuál quieres?";
 		next;
-		switch(select("Nasi Goreng:Satay")) {
+		switch(select("Nasi Goreng:satay")) {
 		case 1:
-			mes "[Restauranteur]";
-			mes "This is Nasi Goreng fried with my special sauce plus egg fry on the top. It only costs ^0000FF5000^000000 Zeny.";
+			mes "[Restaurador]";
+			mes "Este es Nasi Goreng frito con mi salsa especial y huevo frito encima. Sólo cuesta ^0000FF5000^000000 zeny.";
 			set .@food,11532;
 			break;
 		case 2:
-			mes "[Restauranteur]";
-			mes "This is the Satay, a slice of meat skewered and grilled over Palm fruit charcoal. It costs only ^0000FF5000^000000 Zeny.";
+			mes "[Restaurador]";
+			mes "Se trata del Satay, una loncha de carne ensartada y asada sobre carbón de frutos de palma. Cuesta sólo ^0000FF5000^000000 zeny.";
 			set .@food,11533;
 			break;
 		}
 		next;
-		switch(select("Taste:Walk away")) {
+		switch(select("Gusto:Alejarse")) {
 		case 1:
 			if (Zeny < 5000) {
-				mes "[Restauranteur]";
-				mes "Where's the money kid? Sheesh! No free food here! Ok?";
+				mes "[Restaurador]";
+				mes "¿Dónde está el chico del dinero? ¡Dios mío! ¡Aquí no hay comida gratis! ¿De acuerdo?";
 				close;
 			}
-			mes "[Restauranteur]";
-			mes "Here's your "+getitemname(.@food)+", you won't regret it!";
+			mes "[Restaurador]";
+			mes "Aquí tienes tu "+getitemname(.@food)+", ¡no te arrepentirás!";
 			set Zeny, Zeny - 5000;
 			getitem .@food,1;
 			close;
 		case 2:
-			mes "[Restauranteur]";
-			mes "It's a shame you won't taste this great dish...";
+			mes "[Restaurador]";
+			mes "Es una pena que no pruebes este gran plato...";
 			close;
 		}
 	case 3:
-		mes "[Restauranteur]";
-		mes "Are you serious? This is not even funny.";
+		mes "[Restaurador]";
+		mes "¿Hablas en serio? Esto ni siquiera es gracioso.";
 		close;
 	}
 }
 
 dewata,147,107,6	script	Gourmet#dew	85,{
 	mes "[Gourmet]";
-	mes "Oh... it's like a party in my";
-	mes "mouth... and everyone's invited!";
+	mes "Oh... es como una fiesta en mi";
+	mes "boca... y ¡todos están invitados!";
 	emotion ET_CRY;
 	next;
 	mes "[Gourmet]";
-	mes "Master~ One more please~";
+	mes "Maestro ~ Uno más por favor ~";
 	emotion ET_BEST;
-	emotion ET_OK, getnpcid(0, "Restauranteur#dew");
+	emotion ET_OK, getnpcid(0, "Restaurador#dew");
 	next;
 	mes "[Gourmet]";
-	mes "You must try this! The Food here is succulent~";
+	mes "¡Debes probar esto! La comida aquí es suculenta~";
 	close;
 }
 
-dewata,154,107,4	script	Sightseer#dew	86,{
-	mes "[Tourist]";
-	mes "Wow...";
-	mes "How many has he already eaten?";
+dewata,154,107,4	script	Turista#dew	86,{
+	mes "[Turista]";
+	mes "Guau...";
+	mes "¿Cuantos ha comido ya?";
 	emotion ET_SCRATCH;
 	next;
-	mes "[Tourist]";
-	mes "He must be big eater, not the gourmet...";
+	mes "[Turista]";
+	mes "Debe ser un gran comensal, no un gourmet...";
 	next;
-	mes "[Tourist]";
-	mes "Have you been to Prontera yet? I think I've seen him somewhere..";
+	mes "[Turista]";
+	mes "¿Ya has estado en Prontera? Creo que lo he visto en alguna parte..";
 	close;
 }
 
-dewata,95,203,6	script	Travel Guide#dew	536,{
-	mes "[Guide]";
-	mes "This temple behind me is called Borobudur.";
-	mes "Borobudur temple was built in the 9th century";
-	mes "to venerate the Great Buddha, an ancient religious figure.";
+dewata,95,203,6	script	Guía turístico#dew	536,{
+	mes "[Guía]";
+	mes "Este templo detrás de mí se llama Borobudur.";
+	mes "El templo de Borobudur fue construido en el siglo IX.";
+	mes "para venerar al Gran Buda, una antigua figura religiosa.";
 	emotion ET_PROFUSELY_SWEAT;
 	next;
-	mes "[Guide]";
-	mes "This temple is made with 6 square platforms and 3 round platforms, and 2672 hand carved relief panels as well as 504 statue of various Buddhas.";
+	mes "[Guía]";
+	mes "Este templo está hecho con 6 plataformas cuadradas y 3 plataformas redondas, y 2672 paneles en relieve tallados a mano, así como 504 estatuas de varios Budas.";
 	emotion ET_PROFUSELY_SWEAT;
 	next;
-	mes "[Guide]";
-	mes "The central stupa, or shrine is located at the center of high platform, which is surrounded by 72 more statues.";
+	mes "[Guía]";
+	mes "La estupa central, o santuario, está ubicada en el centro de la plataforma alta, que está rodeada por 72 estatuas más.";
 	emotion ET_PROFUSELY_SWEAT;
 	next;
-	mes "[Guide]";
-	mes "Even in modern times Borobudur temple is a pilgrimage site for many monks worshiping the Buddha. It's also a major tourist attraction, as you can imagine.";
+	mes "[Guía]";
+	mes "Incluso en los tiempos modernos, el templo de Borobudur es un lugar de peregrinación para muchos monjes que adoran a Buda. También es una importante atracción turística, como puedes imaginar.";
 	emotion ET_PROFUSELY_SWEAT;
 	next;
-	mes "[Guide]";
-	mes "That is all I have on Borobudur temple, are there any questions?";
-	mes "If not, we can move to the next spot.";
+	mes "[Guía]";
+	mes "Eso es todo lo que tengo sobre el templo de Borobudur, ¿hay alguna pregunta?";
+	mes "Si no, podemos pasar al siguiente lugar.";
 	close;
 }
 
-dewata,97,207,4	script	Tourist#dew1	803,{
-	mes "[Tourist]";
-	mes "Oh, dag-nabbit... I've gone and";
-	mes "picked the wrong tour guide...";
+dewata,97,207,4	script	Turista#dew1	803,{
+	mes "[Turista]";
+	mes "Oh, dag-nabbit... he ido y";
+	mes "Elegí al guía turístico equivocado...";
 	next;
-	mes "[Tourist]";
-	mes "This hombre is a real snooze...";
-	mes "Why make it longer..";
+	mes "[Turista]";
+	mes "Este hombre es un verdadero dormilón...";
+	mes "¿Por qué hacerlo más largo?";
 	emotion ET_CONFUSE;
 	next;
-	mes "[Tourist]";
-	mes "I need to change my travel agent...";
+	mes "[Turista]";
+	mes "Necesito cambiar de agente de viajes...";
 	emotion ET_OHNO;
 	close;
 }
 
-dewata,100,206,4	script	Tourist#dew2	59,{
-	mes "[Tourist]";
-	mes "Hey, let's go there! Hurry up,";
-	mes "while the tour guide is explaining~";
+dewata,100,206,4	script	Turista#dew2	59,{
+	mes "[Turista]";
+	mes "¡Oye, vamos allí! Apresúrate,";
+	mes "Mientras el guía turístico explica ~";
 	next;
-	mes "[Tourist]";
-	mes "Come on... It doesn't sound like";
-	mes "he's going to stop talking anytime soon.";
+	mes "[Turista]";
+	mes "Vamos... no suena como";
+	mes "dejará de hablar pronto.";
 	close;
 }
 
-dewata,101,206,4	script	Tourist#dew3	90,{
-	mes "[Tourist]";
-	mes "Aren't we going to get lost without the guide?";
+dewata,101,206,4	script	Turista#dew3	90,{
+	mes "[Turista]";
+	mes "¿No nos vamos a perder sin el guía?";
 	next;
-	mes "[Tourist]";
-	mes "We got lost already last time...";
+	mes "[Turista]";
+	mes "Ya nos perdimos la última vez...";
 	close;
 }
 
-dewata,99,203,4	script	Tourist#dew4	755,{
-	mes "[Tourist]";
-	mes "Oh~ This is very interesting. A";
-	mes "temple that worships the Buddha...";
+dewata,99,203,4	script	Turista#dew4	755,{
+	mes "[Turista]";
+	mes "Oh ~ Esto es muy interesante. A";
+	mes "templo que adora al Buda...";
 	emotion ET_OK;
 	next;
-	mes "[Tourist]";
-	mes "But I don't really get all the";
-	mes "symbology here.";
+	mes "[Turista]";
+	mes "Pero realmente no entiendo todos los";
+	mes "simbología aquí.";
 	next;
-	mes "[Tourist]";
-	mes "So beautiful... I wonder who built";
-	mes "this place?";
+	mes "[Turista]";
+	mes "Tan hermoso... Me pregunto quién construyó";
+	mes "este lugar?";
 	close;
 }
 
-dewata,67,186,8	script	Monk#dew1	834,{
-	mes "[Monk]";
-	mes "I am a monk, content to spend my days in religious study.";
+dewata,67,186,8	script	Monje#dew1	834,{
+	mes "[Monje]";
+	mes "Soy un monje, contento de pasar mis días en estudios religiosos.";
 	next;
-	mes "[Monk]";
-	mes "I've just returned from a pilgrimage to Borobudur temple with my fellow monks...";
+	mes "[Monje]";
+	mes "Acabo de regresar de una peregrinación al templo de Borobudur con mis compañeros monjes...";
 	next;
-	mes "[Monk]";
-	mes "Borobudur temple has many pilgrims visiting, since it is one of few temples left for worshipping the Great Buddha.";
+	mes "[Monje]";
+	mes "El templo de Borobudur recibe la visita de muchos peregrinos, ya que es uno de los pocos templos que quedan para adorar al Gran Buda.";
 	close;
 }
 
-dewata,65,188,8	script	Monk#dew2	834,{
-	mes "[Monk]";
-	mes "Borobudur temple is one of few temples left for worshiping the Great Buddha.";
+dewata,65,188,8	script	Monje#dew2	834,{
+	mes "[Monje]";
+	mes "El templo de Borobudur es uno de los pocos templos que quedan para adorar al Gran Buda.";
 	next;
-	mes "[Monk]";
-	mes "I don't understand why there are only few temples left that follow our ways...";
+	mes "[Monje]";
+	mes "No entiendo por qué quedan pocos templos que siguen nuestros caminos...";
 	close;
 }
 
-dewata,63,190,8	script	Monk#dew3	834,{
-	mes "[Monk]";
-	mes "Are you a Tourist? You can make an offering and a wish to one of the shrines.";
+dewata,63,190,8	script	Monje#dew3	834,{
+	mes "[Monje]";
+	mes "¿Eres turista? Puedes hacer una ofrenda y un deseo a uno de los santuarios.";
 	next;
-	mes "[Monk]";
-	mes "Our great Buddha may grant your wish..";
+	mes "[Monje]";
+	mes "Nuestro gran Buda puede conceder tu deseo.";
 	close;
 }
 
-dewata,62,192,8	script	Monk#dew4	834,{
-	mes "[Monk]";
-	mes "Our great Buddha is the king of souls and the leader of all good Gods.";
+dewata,62,192,8	script	Monje#dew4	834,{
+	mes "[Monje]";
+	mes "Nuestro gran Buda es el rey de las almas y el líder de todos los dioses buenos.";
 	next;
-	mes "[Monk]";
-	mes "The Dewata tribes believes in Buddha, the strange thing is they all describe Buddha as different creatures.";
+	mes "[Monje]";
+	mes "Las tribus Dewata creen en Buda, lo extraño es que todos describen a Buda como criaturas diferentes.";
 	next;
-	mes "[Monk]";
-	mes "I'm not really sure about the reason for that. Maybe because there are many different tribes in Dewata with different characteristics.";
+	mes "[Monje]";
+	mes "No estoy muy seguro del motivo de eso. Quizás porque hay muchas tribus diferentes en Dewata con características diferentes.";
 	close;
 }
 
-dewata,89,191,6	script	Small Shrine#dew1	844,{
-	mes "There is a small shrine here. There are many people making wishes.";
+dewata,89,191,6	script	Santuario pequeño#dew1	844,{
+	mes "Hay un pequeño santuario aquí. Hay mucha gente pidiendo deseos.";
 	next;
-	switch(select("Make a donation.:Make a wish.:Walk away.")) {
+	switch(select("Haz una donación.:Pide un deseo.:Alejarse.")) {
 	case 1:
-		mes "Donation case says:";
-		mes "^FF00001,000 ~ 100,000 Zeny^000000";
-		mes "How much do you want to donate?";
+		mes "Caso de donación dice:";
+		mes "^FF00001.000 ~ 100.000 Zenys^000000";
+		mes "¿Cuanto quieres donar?";
 		next;
 		input .@input,0,100000;
 		if (.@input < 1000) {
-			mes "- Cancelled. -";
+			mes "- Cancelararado. -";
 			close;
 		} else if (.@input <= 50000)
 			set .@good_luck, rand(1,10000);
 		else
 			set .@good_luck, rand(1,5000);
 		if (.@input > Zeny) {
-			mes "- Not enough Zeny. -";
+			mes "- No hay suficiente zeny. -";
 			close;
 		}
-		mes "What is your wish?";
+		mes "¿Cuál es tu deseo?";
 		next;
 		input(.@wish$);
 
@@ -515,7 +516,7 @@ dewata,89,191,6	script	Small Shrine#dew1	844,{
 			}
 		}
 
-		mes "You make a wish for ^0000FF" + .@wish$ + "^000000 to the small shrine.";
+		mes "Pides un deseo por ^0000FF" + .@wish$ + "^000000 ante el santuario pequeño.";
 		next;
 		callsub L_Wish;
 		set Zeny, Zeny - .@input;
@@ -533,262 +534,262 @@ dewata,89,191,6	script	Small Shrine#dew1	844,{
 			consumeitem 12068; //Luk_Dish03
 		else if (.@stat & 64) {
 			specialeffect2 EF_ANGEL;
-			mes "- A celestial entity gives you a blessing. -";
+			mes "- Una entidad celestial te da una bendición. -";
 			next;
 		} else if (.@stat & 128) {
-			mes "- The shrine envelops you in a loving aura. -";
+			mes "- El santuario te envuelve en un aura de amor. -";
 			if ((Sex == SEX_FEMALE && compare(.@wish$,.@wishes$[26])) || (Sex == SEX_MALE && compare(.@wish$,.@wishes$[27])))
 				specialeffect2 EF_LIGHTSPHERE;
 			next;
 		}
-		mes "It feels like this wish could come true.";
+		mes "Parece que este deseo podría hacerse realidad.";
 		close;
 	case 2:
-		mes "What is your wish?";
+		mes "¿Cuál es tu deseo?";
 		next;
 		input .@wish$;
-		mes "You have made your wish for ^0000FF" + .@wish$ + "^000000 to the small shrine.";
+		mes "Has pedido un deseo por ^0000FF" + .@wish$ + "^000000 ante el santuario pequeño.";
 		next;
 		callsub L_Wish;
-		mes "It feels like this wish could come true.";
+		mes "Parece que este deseo podría hacerse realidad.";
 		close;
 	case 3:
 		close;
 	}
 
 L_Wish:
-	mes "Mysterious energy comes out from the shrine.";
-	specialeffect EF_FLASHER,AREA,"Small Shrine#dew1";
-	specialeffect EF_FLASHER,AREA,"Small Shrine#dew2";
-	specialeffect EF_FLASHER,AREA,"Small Shrine#dew3";
-	specialeffect EF_FLASHER,AREA,"Small Shrine#dew4";
+	mes "Una energía misteriosa sale del santuario.";
+	specialeffect EF_FLASHER,AREA,"Santuario pequeño#dew1";
+	specialeffect EF_FLASHER,AREA,"Santuario pequeño#dew2";
+	specialeffect EF_FLASHER,AREA,"Santuario pequeño#dew3";
+	specialeffect EF_FLASHER,AREA,"Santuario pequeño#dew4";
 	next;
-	mes "You have received the shrine's blessing.";
+	mes "Has recibido la bendición del santuario.";
 	specialeffect2 EF_BLESSING;
 	next;
 	return;
 }
-dewata,89,212,6	duplicate(Small Shrine#dew1)	Small Shrine#dew2	844
-dewata,68,212,6	duplicate(Small Shrine#dew1)	Small Shrine#dew3	844
-dewata,68,191,6	duplicate(Small Shrine#dew1)	Small Shrine#dew4	844
+dewata,89,212,6	duplicate(Santuario pequeño#dew1)	Santuario pequeño#dew2	844
+dewata,68,212,6	duplicate(Santuario pequeño#dew1)	Santuario pequeño#dew3	844
+dewata,68,191,6	duplicate(Santuario pequeño#dew1)	Santuario pequeño#dew4	844
 
-dewata,75,122,6	script	Monk#dewt1	834,{
-	mes "[Monk]";
-	mes "You are a stranger here. What brings here to this quiet place?";
+dewata,75,122,6	script	Monje#dewt1	834,{
+	mes "[Monje]";
+	mes "Eres un extraño aquí. ¿Qué trae aquí a este lugar tranquilo?";
 	next;
-	switch(select("I'm sightseeing.:No reason.")) {
+	switch(select("Estoy haciendo turismo.:Sin motivo.")) {
 	case 1:
-		mes "[Monk]";
-		mes "Oh, you are a tourist. This is the '^0000FFPagoda^000000' worshiping the great Buddha. Please be respectful of the monks praying here.";
+		mes "[Monje]";
+		mes "Oh, eres un turista. Esta es la '^0000FFPagoda^000000' que adora al gran Buda. Por favor sea respetuoso con los monjes que rezan aquí.";
 		close;
 	case 2:
-		mes "[Monk]";
-		mes "Good day to you...";
+		mes "[Monje]";
+		mes "Buen día para ti...";
 		close;
 	}
 }
 
-dewata,69,101,6	script	Monk#dewt2	834,{
-	mes "[Monk]";
-	mes "We have a pagoda for the worship of Buddhas. Each temple has one of these towers, though not many people come here besides other monks.";
+dewata,69,101,6	script	Monje#dewt2	834,{
+	mes "[Monje]";
+	mes "Contamos con una pagoda para el culto a los Budas. Cada templo tiene una de estas torres, aunque aquí no viene mucha gente aparte de otros monjes.";
 	next;
-	switch(select("I see...:Explain about Buddhas:Ah, okay.")) {
+	switch(select("Veo...:Explicar sobre los budas:Ah, está bien.")) {
 	case 1:
-		mes "[Monk]";
-		mes "You must feel the compassion of our Buddha!";
+		mes "[Monje]";
+		mes "¡Debes sentir la compasión de nuestro Buda!";
 		close;
 	case 2:
-		mes "[Monk]";
-		mes "Buddha is our God from Dewata myth, he is the king of souls and also the leader of good Gods.";
+		mes "[Monje]";
+		mes "Buda es nuestro Dios del mito de Dewata, es el rey de las almas y también el líder de los buenos dioses.";
 		next;
-		mes "[Monk]";
-		mes "Buddha is the guardian of souls whom often described in traditional dance as fighting against the magician Rangda.";
+		mes "[Monje]";
+		mes "Buda es el guardián de las almas, a quien a menudo se describe en la danza tradicional como luchando contra el mago Rangda.";
 		next;
-		mes "[Monk]";
-		mes "In Dewata we belive there are many deities protecting each island and tribal locale,";
+		mes "[Monje]";
+		mes "En Dewata creemos que hay muchas deidades que protegen cada isla y lugar tribal,";
 		next;
-		mes "[Monk]";
-		mes "so we do have different manifestations of the Buddha, usually described as a bear, tiger, dragon, snake, or lion";
+		mes "[Monje]";
+		mes "así que tenemos diferentes manifestaciones del Buda, generalmente descrito como un oso, un tigre, un dragón, una serpiente o un león.";
 		next;
-		mes "[Monk]";
-		mes "Great Lion is one of famous Buddhas worshipped in Dewata.";
+		mes "[Monje]";
+		mes "El Gran León es uno de los famosos Budas adorados en Dewata.";
 		next;
-		mes "[Monk]";
-		mes "Hope this was good explanation for you. Let me know if you have anything else you want to know.";
+		mes "[Monje]";
+		mes "Espero que esta haya sido una buena explicación para ti. Déjame saber si tienes algo más que quieras saber.";
 		close;
 	case 3:
-		mes "[Monk]";
-		mes "Good day to you...";
+		mes "[Monje]";
+		mes "Buen día para ti...";
 		close;
 	}
 }
 
-dewata,71,79,6	script	Monk#dewt3	834,{
-	mes "[Monk]";
-	mes "This tower is built on the edge of coastal cliff. You can pray with a cool ocean breeze in your hair.";
+dewata,71,79,6	script	Monje#dewt3	834,{
+	mes "[Monje]";
+	mes "Esta torre está construida al borde del acantilado costero. Puedes orar con la fresca brisa del mar en tu cabello.";
 	next;
-	mes "[Monk]";
-	mes "Come, you should feel the compassion of our Buddha in this pleasant weather.";
+	mes "[Monje]";
+	mes "Ven, deberías sentir la compasión de nuestro Buda en este clima agradable.";
 	close;
 }
 
-dewata,211,272,4	script	Lodge Owner#dew	534,2,3,{
+dewata,211,272,4	script	Dueño albergue#dew	534,2,3,{
 OnTouch:
-	mes "[Lodge Owner]";
-	mes "These days, we have many honeymooners visiting here.";
+	mes "[Dueño del lodge]";
+	mes "Estos días, tenemos muchos recién casados ??visitando aquí.";
 	next;
-	mes "[Lodge Owner]";
-	mes "It must be the beautiful scenery, right?";
+	mes "[Dueño del lodge]";
+	mes "Debe ser el hermoso paisaje, ¿verdad?";
 	next;
-	mes "[Lodge Owner]";
-	mes "I'm happy with my business. Hope all we have a lot more visitors like that.";
+	mes "[Dueño del lodge]";
+	mes "Estoy contento con mi negocio. Espero que tengamos muchos más visitantes así.";
 	next;
-	mes "[Lodge Owner]";
-	mes "Ah! You should bring your lover to Dewata on your honeymoon.";
-	mes "I'll give you a good price-";
+	mes "[Dueño del lodge]";
+	mes "¡Ah! Deberías llevar a tu amante a Dewata en tu luna de miel.";
+	mes "Te daré un buen precio.";
 	close;
 }
 
-dewata,245,244,4	script	Lodge Employee#dew	536,2,3,{
+dewata,245,244,4	script	Empleado albergue#dew	536,2,3,{
 OnTouch:
-	mes "[Lodge employee]";
-	mes "Argg~ This is really ticking me off!";
+	mes "[Empleado del lodge]";
+	mes "Argg ~ ¡Esto realmente me está molestando!";
 	emotion ET_FRET;
 	next;
-	mes "[Lodge employee]";
-	mes "How come more and more couples come here?";
+	mes "[Empleado del lodge]";
+	mes "¿Cómo es que cada vez vienen más parejas aquí?";
 	next;
-	mes "[Lodge employee]";
-	mes "And why do they have act so lovey-dovey? What's up with that?";
+	mes "[Empleado del lodge]";
+	mes "¿Y por qué se han portado tan cariñosos? ¿Qué pasa con eso?";
 	next;
-	mes "[Lodge employee]";
-	mes "C'mon, show some respect to the people who work here...";
+	mes "[Empleado del lodge]";
+	mes "Vamos, muestra un poco de respeto a la gente que trabaja aquí...";
 	close;
 }
 
-dewata,233,263,8	script	Sweet Married Couple#1	828,2,3,{
+dewata,233,263,8	script	Pareja feliz#1	828,2,3,{
 OnTouch:
-	mes "[Sweet Husband]";
-	mes "You are the most beautiful thing in the world baby~";
+	mes "[Esposo dulce]";
+	mes "Eres la cosa más hermosa del mundo bebé ~";
 	emotion ET_CHUP;
 	next;
-	mes "[Sweet Wife]";
-	mes "Really? I'm that beautiful? I love you, honey~";
-	emotion ET_CHUPCHUP, getnpcid(0, "Sweet Married Couple#2");
+	mes "[Esposa dulce]";
+	mes "¿En realidad? ¿Soy así de hermosa? Te amo cariño ~";
+	emotion ET_CHUPCHUP, getnpcid(0, "Pareja feliz#2");
 	next;
-	mes "[Sweet Married Couple]";
-	mes "Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahaha";
-	mes "Hohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohoho";
+	mes "[Pareja feliz]";
+	mes "Jajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajaja";
+	mes "Hohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohoho";
 	emotion ET_SMILE;
-	emotion ET_SMILE, getnpcid(0, "Sweet Married Couple#2");
+	emotion ET_SMILE, getnpcid(0, "Pareja feliz#2");
 	next;
-	mes "Come on now, I'm growing tired of this. Let's go.";
+	mes "Vamos, me estoy cansando de esto. Vamos.";
 	close;
 }
 
-dewata,234,263,8	script	Sweet Married Couple#2	727,2,3,{
+dewata,234,263,8	script	Pareja feliz#2	727,2,3,{
 OnTouch:
-	mes "[Sweet Wife]";
-	mes "Baby~ You know what flower that is~?";
+	mes "[Esposa dulce]";
+	mes "Bebé~ ¿Sabes qué flor es esa~?";
 	emotion ET_QUESTION;
 	next;
-	mes "[Sweet Husband]";
-	mes "Hmm? I don't know. But it's really pretty.";
+	mes "[Esposo dulce]";
+	mes "¿Mmm? No sé. Pero es realmente bonito.";
 	next;
-	mes "[Sweet Wife]";
-	mes "Baby~ Who's prettier, me or the flower?";
+	mes "[Esposa dulce]";
+	mes "Bebé ~ ¿Quién es más bonita, yo o la flor?";
 	emotion ET_QUESTION;
 	next;
-	mes "[Sweet Husband]";
-	mes "No matter how pretty the flower is, you are always more beautiful~";
-	emotion ET_CHUP, getnpcid(0, "Sweet Married Couple#1");
+	mes "[Esposo dulce]";
+	mes "No importa lo bonita que sea la flor, tú siempre eres más hermosa~";
+	emotion ET_CHUP, getnpcid(0, "Pareja feliz#1");
 	next;
-	mes "[Sweet Wife]";
-	mes "Really? I'm that pretty? I love you, sweetie~";
+	mes "[Esposa dulce]";
+	mes "¿En realidad? ¿Soy así de bonita? Te amo cariño ~";
 	emotion ET_CHUPCHUP;
 	next;
-	mes "[Sweet Married Couple]";
-	mes "Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahaha";
-	mes "Hohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohoho";
-	emotion ET_SMILE, getnpcid(0, "Sweet Married Couple#1");
+	mes "[Pareja feliz]";
+	mes "Jajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajajaja";
+	mes "Hohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohohoho";
+	emotion ET_SMILE, getnpcid(0, "Pareja feliz#1");
 	emotion ET_SMILE;
 	next;
-	mes "Come on now, this bores me. Let's move on.";
+	mes "Vamos, esto me aburre. Sigamos adelante.";
 	close;
 }
 
-dewata,279,213,4	script	Tourist#dew-2	887,2,3,{
+dewata,279,213,4	script	Turista#dew-2	887,2,3,{
 OnTouch:
-	mes "[Reclining Tourist]";
-	mes "Wow~ This is really comfy~";
+	mes "[Turista recostado]";
+	mes "Wow~ Esto es realmente cómodo~";
 	next;
-	mes "[Reclining Tourist]";
-	mes "I'm having a great time just relaxing.";
+	mes "[Turista recostado]";
+	mes "Me lo estoy pasando genial simplemente relajándome.";
 	next;
-	mes "[Reclining Tourist]";
-	mes "You should lie down here too.";
-	mes "Once you do, you'll never want to get up.";
+	mes "[Turista recostado]";
+	mes "Deberías acostarte aquí también.";
+	mes "Una vez que lo hagas, no querrás levantarte nunca más.";
 	next;
-	mes "[Reclining Tourist]";
-	mes "That's why I haven't moved in a whole week! Hahahaha~";
+	mes "[Turista recostado]";
+	mes "¡Por eso no me he movido en toda una semana! Jajajaja~";
 	emotion ET_SMILE;
 	close;
 }
 
-dewata,269,208,4	script	Little Kid in Town#dew	538,2,3,{
+dewata,269,208,4	script	Niño del pueblo#dew	538,2,3,{
 OnTouch:
-	mes "[Kid]";
-	mes "Hey "+((Sex == SEX_MALE)?"bro":"sis")+", look at that man!";
+	mes "[Niño]";
+	mes "Oye "+((Sex == SEX_MALE)?"bro":"sis")+", ¡mira a ese hombre!";
 	next;
-	mes "[Kid]";
-	mes "He's been lying there for a week doin' nothin'...";
+	mes "[Niño]";
+	mes "Ha estado ahí tirado durante una semana sin hacer nada...";
 	next;
-	mes "[Kid]";
-	mes "Who IS that man?";
+	mes "[Niño]";
+	mes "¿Quién ES ese hombre?";
 	emotion ET_QUESTION;
 	next;
-	mes "[Kid]";
-	mes "I don't want to be a lazybones like him when I grow up.";
+	mes "[Niño]";
+	mes "No quiero ser un vago como él cuando sea mayor.";
 	close;
 }
 
 dewata,227,129,4	script	Sarr#dew	538,2,3,{
 OnTouch:
 	mes "[Sarr]";
-	mes "They're hiding so I should seek.";
-	mes "I'll find them for sure!-";
+	mes "Se están escondiendo así que debería buscar.";
+	mes "¡Los encontraré seguro!-";
 	next;
 	mes "[Sarr]";
-	mes "One~";
+	mes "Uno ~";
 	next;
 	mes "[Sarr]";
-	mes "Two~ Three~";
+	mes "Dos ~ Tres ~";
 	next;
 	mes "[Sarr]";
-	mes "Four~ Five~ Six~";
+	mes "Cuatro ~ Cinco ~ Seis ~";
 	next;
 	mes "[Sarr]";
 	mes "... ... ... ...";
 	next;
 	mes "[Sarr]";
-	mes "Ninty nine~ One hundred!!! Now I'm coming~";
+	mes "Noventa y nueve~ ¡¡¡Cien!!! Ahora ya voy~";
 	close;
 }
 
 dewata,239,140,4	script	Siyak#dew	539,2,3,{
 OnTouch:
 	mes "[Siyak]";
-	mes "Hey come on, move over~ He's gonna find me~~";
+	mes "Oye, vamos, muévete ~ Él me encontrará ~~";
 	next;
 	mes "[Sarr]";
-	mes "I found Siyak!! Come out, come out!!";
+	mes "¡¡Encontré a Siyak!! ¡¡Sal, sal!!";
 	emotion ET_KIK, getnpcid(0, "Sarr#dew");
 	emotion ET_HUK;
 	emotion ET_KIK, getnpcid(0, "Sipo#dew");
 	emotion ET_HUK, playerattached();
 	next;
 	mes "[Siyak]";
-	mes "Arrgg!! This is all your fault~!!";
+	mes "Arrgg!! ¡¡Todo esto es tu culpa~!!";
 	emotion ET_FRET;
 	close;
 }
@@ -796,50 +797,50 @@ OnTouch:
 dewata,193,145,4	script	Sipo#dew	538,2,3,{
 OnTouch:
 	mes "[Sipo]";
-	mes "Sarr won't find me here, right?";
+	mes "Sarr no me encontrará aquí, ¿verdad?";
 	next;
 	mes "[Sarr]";
-	mes "I found Siyak!! Come out come out!!";
+	mes "¡¡Encontré a Siyak!! ¡¡Sal, sal!!";
 	emotion ET_KIK, getnpcid(0, "Sarr#dew");
 	emotion ET_HUK, getnpcid(0, "Siyak#dew");
 	emotion ET_KIK;
 	emotion ET_HUK, playerattached();
 	next;
 	mes "[Sipo]";
-	mes "Hehe~ Now Siyak is IT~ I'll just keep hiding in here.";
+	mes "Jeje~ Ahora Siyak lo es~ Seguiré escondiéndome aquí.";
 	close;
 }
 
 dewata,228,177,4	script	Majya#dew	538,2,3,{
 OnTouch:
 	mes "[Majya]";
-	mes "I was playing hide-and-seek with my friends...";
+	mes "Estaba jugando al escondite con mis amigos...";
 	next;
 	mes "[Majya]";
-	mes "I've been just standing here, and they haven't found me for 3 hours...";
+	mes "He estado aquí parado y no me han encontrado en 3 horas...";
 	emotion ET_SCRATCH;
 	next;
 	mes "[Majya]";
-	mes "What should I do? Come out? I don't want to be IT...";
+	mes "¿Qué tengo que hacer? ¿Salga? No quiero ser ESO...";
 	close;
 }
 
-dewata,278,100,4	script	Missing Child#dew	703,2,3,{
+dewata,278,100,4	script	Niño perdido#dew	703,2,3,{
 OnTouch:
-	mes "[Ukki]";
+	mes "[ukki]";
 	mes "WaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaa~";
 	emotion ET_CRY;
 	emotion ET_PROFUSELY_SWEAT;
 	next;
 	mes "["+strcharinfo(0)+"]";
-	mes "Hey, kid...";
+	mes "Oye, chico...";
 	next;
-	mes "[Ukki]";
+	mes "[ukki]";
 	mes "WaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaaWaa~";
 	emotion ET_CRY;
 	next;
-	mes "[Ukki]";
-	mes "Mama~ Papa~ Where are youuu~ Waa~";
+	mes "[ukki]";
+	mes "Mamá~ Papá~ ¿Dónde estás?~ Waa~";
 	emotion ET_CRY;
 	emotion ET_PROFUSELY_SWEAT;
 	next;
@@ -849,327 +850,327 @@ OnTouch:
 	close;
 }
 
-dewata,249,87,4	script	Mum#dew	101,2,3,{
+dewata,249,87,4	script	Mamá#dew	101,2,3,{
 OnTouch:
-	mes "[Mum]";
-	mes "Ukki~ Ukki~ Where did she go?";
+	mes "[Mamá]";
+	mes "Ukki~ Ukki~ ¿A dónde fue?";
 	emotion ET_KEK;
 	next;
-	mes "[Mum]";
-	mes "I can't take my eyes of her for a second...";
+	mes "[Mamá]";
+	mes "No puedo apartar mis ojos de ella ni por un segundo...";
 	next;
-	mes "[Mum]";
-	mes "Ukki~";
+	mes "[Mamá]";
+	mes "Ukki ~";
 	emotion ET_KEK;
 	close;
 }
 
-dewata,251,85,6	script	Poppa#dew	97,2,3,{
+dewata,251,85,6	script	Papá#dew	97,2,3,{
 OnTouch:
-	mes "[Poppa]";
-	mes "Honey, is Ukki lost again?";
+	mes "[Papá]";
+	mes "Cariño, ¿Ukki está perdida otra vez?";
 	emotion ET_QUESTION;
 	next;
-	mes "[Poppa]";
-	mes "Arrgg... I can't go anywhere with her... How many times already?";
+	mes "[Papá]";
+	mes "Arrgg... No puedo ir a ningún lado con ella... ¿Cuántas veces ya?";
 	emotion ET_PROFUSELY_SWEAT;
 	next;
-	mes "[Daddy]";
-	mes "She's gotten lost in Luoyang, Amatsu, Moscovia, Brasilis, Kunlun,";
-	mes "and in Ayothaya...";
+	mes "[Papá]";
+	mes "Se ha perdido en Luoyang, Amatsu, Moscovia, Brasilis, Kunlun,";
+	mes "y en Ayothaya...";
 	emotion ET_PROFUSELY_SWEAT;
 	next;
-	mes "[Daddy]";
-	mes "What!! It's already been 7 times including this time in Dewata... 7 times!!!!!!";
+	mes "[Papá]";
+	mes "¡¡Qué!! Ya han pasado 7 veces incluyendo esta vez en Dewata... ¡¡¡7 veces!!!!!!";
 	emotion ET_OTL;
 	close;
 }
 
-dewata,278,281,4	script	Happily Married Grandpa	534,{
-	mes "[Happily Married Grandpa]";
-	mes "Today, I should ask my lady to";
-	mes "cook me some ^006400fried rice^000000.";
+dewata,278,281,4	script	Abuelo feliz	534,{
+	mes "[Abuelo feliz]";
+	mes "Hoy debería pedirle a mi señora que";
+	mes "cocíname un poco de ^006400arroz frito^000000.";
 	next;
-	mes "[Happily Married Grandpa]";
-	mes "My wife's ^006400fried rice^000000 is";
-	mes "always very special!";
+	mes "[Abuelo feliz]";
+	mes "El ^006400arroz frito^000000 de mi esposa es";
+	mes "siempre muy especial!";
 	next;
-	mes "[Happily Married Grandpa]";
-	mes "It makes me love her even more.";
-	mes "You can't imagine the wonderful flavor!";
+	mes "[Abuelo feliz]";
+	mes "Me hace amarla aún más.";
+	mes "¡No te imaginas el maravilloso sabor!";
 	emotion ET_THROB;
 	close;
 }
 
-dewata,280,277,4	script	Happily Married Grandma	535,{
-	mes "[Happily Married Grandma]";
-	mes "In my younger days,";
-	mes "there were many gentleman callers";
-	mes "who wanted to court me.";
+dewata,280,277,4	script	Abuela feliz	535,{
+	mes "[Abuela feliz]";
+	mes "En mi juventud,";
+	mes "hubo muchos caballeros que llamaron";
+	mes "que quería cortejarme.";
 	emotion ET_PROFUSELY_SWEAT;
 	next;
-	mes "[Happily Married Grandma]";
-	mes "Yet, I met just the right guy,";
-	mes "and got married.";
-	mes "I asked what he likes best";
-	mes "about me, he said it was";
-	mes "my homemade ^006400fried rice^000000";
+	mes "[Abuela feliz]";
+	mes "Sin embargo, conocí al chico adecuado,";
+	mes "y se casó.";
+	mes "Le pregunté qué le gusta más";
+	mes "sobre mí, dijo que era";
+	mes "mi arroz frito casero ^006400^000000";
 	next;
-	mes "[Happily Married Grandma]";
-	mes "And since then, he only asks me";
-	mes "to make ^006400fried rice^000000 for dinner.";
-	mes "Over 40 years of marriage";
-	mes "and he still doesn't get tired ot it.";
+	mes "[Abuela feliz]";
+	mes "Y desde entonces solo me pregunta";
+	mes "para hacer ^006400arroz frito^000000 para la cena.";
+	mes "Más de 40 años de matrimonio";
+	mes "y todavía no se cansa de ello.";
 	next;
-	mes "[Happily Married Grandma]";
-	mes "I always think it was lucky";
-	mes "to be growing old with a guy";
-	mes "who loves what I cook.";
+	mes "[Abuela feliz]";
+	mes "Siempre pienso que fue suerte";
+	mes "envejecer con un chico";
+	mes "que ama lo que cocino.";
 	emotion ET_THROB;
 	close;
 }
 
-dewata,165,103,6	script	Adventurer Semangat#dew	534,{
-	mes "[Adventurer Semangat]";
-	mes "I also traveled around the World";
-	mes "When I was young like you.";
-	mes "^FF0000Monkey, Cuttlefish^000000";
-	mes "^FF0000Eagle, and Snake^000000,";
-	mes "all were good friends I met";
-	mes "during my travels.";
+dewata,165,103,6	script	Aventurero Semangat#dew	534,{
+	mes "[Aventurero Semangat]";
+	mes "También viajé por todo el mundo.";
+	mes "Cuando yo era joven como tú.";
+	mes "^FF0000Mono, Sepia^000000";
+	mes "^FF0000Águila y Serpiente^000000,";
+	mes "todos eran buenos amigos que conocí";
+	mes "durante mis viajes.";
 	next;
-	mes "[Adventurer Semangat]";
-	mes "I still have passion for adventure and traveling.";
-	mes "But, I can't just leave";
-	mes "my beloved wife and";
-	mes "grandchildren behind...";
+	mes "[Aventurero Semangat]";
+	mes "Todavía tengo pasión por la aventura y los viajes.";
+	mes "Pero no puedo simplemente irme";
+	mes "mi amada esposa y";
+	mes "nietos detrás...";
 	next;
-	mes "[Adventurer Semangat]";
-	mes "You will also have something";
-	mes "or someone that is as precious";
-	mes "in your heart someday.";
+	mes "[Aventurero Semangat]";
+	mes "Tu tambien tendras algo";
+	mes "o alguien que es tan precioso";
+	mes "en tu corazón algún día.";
 	close;
 }
 
-dewata,139,114,6	script	Semangat's Wife#dew	535,{
-	mes "[Semangat's Wife]";
-	mes "Where's that old man";
-	mes "gone off to again?";
-	mes "Have you seen my husband around?";
+dewata,139,114,6	script	Esposa de Semangat#dew	535,{
+	mes "[Esposa de Semangat]";
+	mes "¿Dónde está ese viejo?";
+	mes "¿Se fue de nuevo?";
+	mes "¿Has visto a mi marido por aquí?";
 	next;
-	switch(select("I think I saw him there..:No I haven't..")) {
+	switch(select("Creo que lo vi ahí..:No, no lo he hecho...")) {
 	case 1:
-		mes "[Semangat's Wife]";
-		mes "He ran away when";
-		mes "I was looking for him.";
-		mes "Should be somewhere, telling tall tales";
-		mes "to some travelers, like always.";
+		mes "[Esposa de Semangat]";
+		mes "Se escapó cuando";
+		mes "Lo estaba buscando.";
+		mes "Debería estar en algún lugar, contando cuentos fantásticos";
+		mes "a algunos viajeros, como siempre.";
 		next;
-		mes "[Semangat's Wife]";
-		mes "I apologize";
-		mes "on behalf of my husband.";
-		mes "Please don't believe his foolish stories";
-		mes "saying he met with ^FF0000Monkeys and Snakes^000000, or";
-		mes "that he fought alongside a ^FF0000Cuttlefish^000000.";
+		mes "[Esposa de Semangat]";
+		mes "Pido disculpas";
+		mes "en nombre de mi marido.";
+		mes "Por favor, no creas en sus tontas historias.";
+		mes "diciendo que se reunió con ^FF0000Monos y Serpientes^000000, o";
+		mes "que luchó junto a una ^FF0000Sepia^000000.";
 		next;
-		mes "[Semangat's Wife]";
-		mes "He has been living here";
-		mes "for entire life.";
-		mes "Yet, always find some travelers,";
-		mes "and who will listen to his made-up tales.";
+		mes "[Esposa de Semangat]";
+		mes "Él ha estado viviendo aquí.";
+		mes "para toda la vida.";
+		mes "Sin embargo, siempre encuentra algunos viajeros,";
+		mes "y quién escuchará sus cuentos inventados.";
 		close;
 	case 2:
-		mes "[Semangat's Wife]";
-		mes "Oh. Please let me know";
-		mes "if you ever see him around.";
+		mes "[Esposa de Semangat]";
+		mes "Oh. por favor avísame";
+		mes "si alguna vez lo ves por ahí.";
 		close;
 	}
 }
 
-dewata,181,88,6	script	Young Man#dew-2	536,{
-	mes "[Young Man]";
-	mes "Isn't ^8B4513Dewata^000000 beach";
-	mes "really beautiful?";
-	mes "The children always play";
-	mes "at this beach. It really";
-	mes "reminds me of my youth.";
+dewata,181,88,6	script	Joven#dew-2	536,{
+	mes "[Joven]";
+	mes "¿No es la playa ^8B4513Dewata^000000?";
+	mes "realmente hermoso?";
+	mes "Los niños siempre juegan.";
+	mes "en esta playa. realmente";
+	mes "Me recuerda a mi juventud.";
 	next;
-	mes "[Young Man]";
-	mes "At the evening, you can see";
-	mes "fireworks from the beach.";
-	mes "With ocean breeze, the crashing waves,";
-	mes "and fireworks lighting the sky,";
-	mes "the nighttime is a time of beauty here!";
+	mes "[Joven]";
+	mes "Por la tarde puedes ver";
+	mes "fuegos artificiales desde la playa.";
+	mes "Con la brisa del mar, las olas rompiendo,";
+	mes "y fuegos artificiales iluminando el cielo,";
+	mes "¡La noche es un momento de belleza aquí!";
 	close;
 }
 
-dewata,179,204,4	script	Young Lady#dew	537,{
-	mes "[Young Lady]";
-	mes "When you are outside of the town,";
-	mes "and meet ^FF0000Tiger, Monkey, or pig^000000,";
-	mes "make sure to avoid them.";
+dewata,179,204,4	script	Señorita#dew	537,{
+	mes "[Señorita]";
+	mes "Cuando estés fuera de la ciudad,";
+	mes "y conoce a ^FF0000Tigre, Mono o Cerdo^000000,";
+	mes "Asegúrate de evitarlos.";
 	next;
-	select("What do you mean?");
-	mes "[Young Lady]";
-	mes "I haven't seen yet,";
-	mes "but legend says there's a";
-	mes "cruel monster named ^FF0000Leak^000000";
-	mes "which can transform into an animal";
-	mes "and hypnotize people into killing.";
+	select("¿Qué quieres decir?");
+	mes "[Señorita]";
+	mes "No lo he visto todavía";
+	mes "pero la leyenda dice que hay un";
+	mes "monstruo cruel llamado ^FF0000Fuga^000000";
+	mes "que puede transformarse en un animal";
+	mes "e hipnotizar a la gente para que mate.";
 	next;
-	mes "[Young Lady]";
-	mes "You know the dangers of this world.";
-	mes "It's never hurts to be careful";
-	mes "even if it's just an urban legend.";
+	mes "[Señorita]";
+	mes "Conoces los peligros de este mundo.";
+	mes "Nunca está de más tener cuidado";
+	mes "aunque sea sólo una leyenda urbana.";
 	//emotion ET_SCRATCH; //TODO
 	close;
 }
 
-dewata,280,236,4	script	Settler#dew	726,{
-	mes "[Settler]";
-	mes "I'm not really from ^8B4513Dewata^000000.";
-	mes "But while traveling,";
-	mes "I found this place...";
-	mes "And made my decision";
-	mes "to live in this beautiful town.";
+dewata,280,236,4	script	Colono#dew	726,{
+	mes "[Colono]";
+	mes "Realmente no soy de ^8B4513Dewata^000000.";
+	mes "Pero mientras viaja,";
+	mes "Encontré este lugar...";
+	mes "Y tomé mi decisión";
+	mes "vivir en este hermoso pueblo.";
 	next;
-	mes "[Settler]";
-	mes "I've been happy to live here";
-	mes "and to find and experience";
-	mes "all these beautiful sights.";
-	mes "It's a dream come true.";
+	mes "[Colono]";
+	mes "He sido feliz de vivir aquí";
+	mes "y encontrar y experimentar";
+	mes "todas estas hermosas vistas.";
+	mes "Es un sueño hecho realidad.";
 	next;
-	mes "[Settler]";
-	mes "Would you ever think of";
-	mes "settling here too?";
+	mes "[Colono]";
+	mes "¿Alguna vez pensarías en";
+	mes "¿Instalándose aquí también?";
 	close;
 }
 
-dewata,204,230,6	script	Dieting Lady#dew	537,{
+dewata,204,230,6	script	Dama a dieta#dew	537,{
 	if (countitem(11533) == 0) {
-		mes "[Dieting Lady]";
-		mes "Ah~ I'm starving!!";
-		mes "I should be on a diet now.";
-		mes "Why am I still hungry?";
+		mes "[Dama a dieta]";
+		mes "¡¡Ah~ me muero de hambre!!";
+		mes "Debería estar a dieta ahora.";
+		mes "¿Por qué todavía tengo hambre?";
 		next;
-		mes "[Dieting Lady]";
-		mes "Don't talk to me too much!!";
-		mes "I want to try that grilled ^006400Satay^000000";
-		mes "so much~!!!!!";
+		mes "[Dama a dieta]";
+		mes "¡¡No me hables mucho!!";
+		mes "Quiero probar ese ^006400Satay^000000 a la parrilla.";
+		mes "mucho~!!!!!";
 		close;
 	}
-	mes "[Dieting Lady]";
-	mes "Is that mouth-watering";
-	mes "^006400Satay^000000 for me?";
+	mes "[Dama a dieta]";
+	mes "¿Eso es delicioso?";
+	mes "^006400Satay^000000 para mí?";
 	next;
-	switch(select("Yes, want a taste?:No, it's for me!")) {
+	switch(select("Sí, ¿quieres probarlo?:¡No, es para mí!")) {
 	case 1:
 		delitem 11533,1; //Satay
-		mes "[Dieting Lady]";
-		mes "Thanks so much!";
-		mes "I've been so hungry~!!";
-		mes "This smell of this ^006400Satay^000000";
-		mes "is so good~!";
+		mes "[Dama a dieta]";
+		mes "¡Muchas gracias!";
+		mes "¡¡He tenido tanta hambre~!!";
+		mes "Este olor de este ^006400Satay^000000";
+		mes "¡Es tan bueno~!";
 		next;
 		getitem 11533,1; //Satay
-		mes "[Dieting Lady]";
-		mes "Ah... gotta come back to my senses,";
-		mes "too much of a good thing is bad...";
-		mes "I should stick with my diet.";
-		mes "Sorry, I'll give it back to you.";
+		mes "[Dama a dieta]";
+		mes "Ah... tengo que volver a mis sentidos,";
+		mes "demasiado de algo bueno es malo...";
+		mes "Debería seguir con mi dieta.";
+		mes "Lo siento, te lo devolveré.";
 		emotion ET_CRY;
 		close;
 	case 2:
-		mes "[Dieting Lady]";
-		mes "Arrgg.. You are so greedy!";
-		mes "Since you don't want to share.";
-		mes "Anyway, I shouldn't cheat on my diet";
-		mes "even for something that looks and smells so good...";
+		mes "[Dama a dieta]";
+		mes "Arrgg... ¡Eres tan codicioso!";
+		mes "Ya que no quieres compartir.";
+		mes "De todos modos, no debería hacer trampa en mi dieta.";
+		mes "incluso para algo que se ve y huele tan bien...";
 		emotion ET_HNG;
 		close;
 	}
 }
 
-dewata,117,156,6	script	Dreaming Kid#dew	538,{
-	mes "[Dreaming Kid]";
-	mes "My granny says";
-	mes "There was once a bird named ^FF0000Garuda^000000";
-	mes "who flew above this town.";
-	mes "Afterwards we had some great harvests";
-	mes "and were able to live happily.";
+dewata,117,156,6	script	Niño soñador#dew	538,{
+	mes "[Niño soñador]";
+	mes "mi abuela dice";
+	mes "Había una vez un pájaro llamado ^FF0000Garuda^000000";
+	mes "que voló sobre este pueblo.";
+	mes "Después tuvimos grandes cosechas.";
+	mes "y pudimos vivir felices.";
 	next;
-	mes "[Dreaming Kid]";
-	mes "I want to see that bird";
-	mes "flying above our town again!";
-	mes "Then my mom, dad";
-	mes "granny, and grandpa";
-	mes "can be happy like the old times.";
-	mes "What do you think?";
+	mes "[Niño soñador]";
+	mes "quiero ver ese pájaro";
+	mes "volando sobre nuestro pueblo otra vez!";
+	mes "Entonces mi mamá, papá";
+	mes "abuela y abuelo";
+	mes "Puedes ser feliz como en los viejos tiempos.";
+	mes "¿Qué opinas?";
 	close;
 }
 
-dewata,144,216,4	script	Energetic Kid#dew	538,{
-	mes "[Energetic Kid]";
-	mes "My parents used to tell me...";
+dewata,144,216,4	script	Niño enérgico#dew	538,{
+	mes "[Niño enérgico]";
+	mes "Mis padres solían decirme...";
 	next;
-	mes "- ^006400Son,^000000 -";
-	mes "- ^006400You should study hard.^000000 -";
-	mes "- ^006400Be happy.^000000 -";
-	mes "- ^006400Live a slow^000000 -";
-	mes "- ^006400and safe life.^000000 -";
-	mes "- ^006400The mountain over yonder^000000 -";
-	mes "- ^006400will always be there for you.^000000 -";
+	mes "- ^006400Hijo,^000000-";
+	mes "- ^006400Deberías estudiar mucho.^000000-";
+	mes "- ^006400Sé feliz.^000000-";
+	mes "- ^006400Vive un lento^000000-";
+	mes "- ^006400y vida segura.^000000-";
+	mes "- ^006400La montaña más allá^000000-";
+	mes "- ^006400siempre estará ahí para ti.^000000 -";
 	next;
-	mes "[Energetic Kid]";
-	mes "Isn't it a great philosophy?";
-	mes "I want to live that way";
-	mes "and become a great person,";
-	mes "and help all of the people in our town";
-	mes "live happily ever after!";
+	mes "[Niño enérgico]";
+	mes "¿No es una gran filosofía?";
+	mes "quiero vivir de esa manera";
+	mes "y convertirte en una gran persona,";
+	mes "y ayudar a toda la gente de nuestro pueblo";
+	mes "¡Vive feliz para siempre!";
 	close;
 }
 
-dewata,127,248,6	script	Wishing Kid#dew	539,{
-	mes "[Kid wishing to be an adult]";
-	mes "My family has been brewing";
-	mes "traditional Dewata wine for ages.";
-	mes "I want to drink it myself,";
-	mes "but my dad says I'm too young.";
-	mes "He said I can drink it";
-	mes "only after I sleep for over ^FF0000100 days^000000.";
+dewata,127,248,6	script	Niño ilusionado#dew	539,{
+	mes "[Niño que quiere ser adulto]";
+	mes "Mi familia ha estado gestando";
+	mes "Vino tradicional Dewata desde hace siglos.";
+	mes "Quiero beberlo yo mismo";
+	mes "pero mi papá dice que soy demasiado joven.";
+	mes "dijo que puedo beberlo";
+	mes "sólo después de dormir durante más de ^FF0000100 días^000000.";
 	next;
-	mes "[Kid wishing to be an adult]";
-	mes "All grown-ups love to drink";
-	mes "my dad's wine.";
-	mes "I want to try some so bad.";
-	mes "But, what should I do...?";
-	mes "I've forgotten how many ^FF0000nights^000000";
-	mes "I've already slept... boo hoo!";
+	mes "[Niño que quiere ser adulto]";
+	mes "A todos los adultos les encanta beber";
+	mes "El vino de mi papá.";
+	mes "Tengo muchas ganas de probar algunos.";
+	mes "Pero, ¿qué debo hacer...?";
+	mes "He olvidado cuantas ^FF0000noches^000000";
+	mes "Ya he dormido... ¡buuuu!";
 	emotion ET_CRY;
 	close;
 }
 
-dew_fild01,101,259,6	script	Jaty Tribe Gatekeeper	541,{
-	mes "[Jaty Tribe Gatekeeper]";
-	mes "Welcome to ^FF0000Jaty^000000 town.";
-	mes "Our tribe reveres strength and bravery.";
-	mes "We wish you a safe and restful time here.";
+dew_fild01,101,259,6	script	Portero tribu Jaty	541,{
+	mes "[Portero de la tribu Jaty]";
+	mes "Bienvenidos al pueblo ^FF0000Jaty^000000.";
+	mes "Nuestra tribu venera la fuerza y ??la valentía.";
+	mes "Le deseamos un tiempo seguro y descansado aquí.";
 	close;
 }
 
-dew_fild01,106,306,4	script	R. Jaty Tribe Warrior	541,{
-	mes "[Reserved Jaty Warrior]";
-	mes "I want to be the very best";
-	mes "like no one ever was.";
+dew_fild01,106,306,4	script	Guerrero Jaty R.	541,{
+	mes "[Guerrero Jaty reservado]";
+	mes "quiero ser el mejor";
+	mes "como nunca nadie lo fue.";
 	next;
-	mes "[Reserved Jaty Warrior]";
-	mes "I'm learning hunting skills";
-	mes "these days. And I'm getting";
-	mes "better and better";
-	mes "every day!";
+	mes "[Guerrero Jaty reservado]";
+	mes "Estoy aprendiendo habilidades de caza.";
+	mes "estos días. Y estoy consiguiendo";
+	mes "cada vez mejor";
+	mes "¡cada día!";
 	next;
-	mes "[Reserved Jaty Warrior]";
-	mes "I won't stop until";
-	mes "I become a true warrior!";
+	mes "[Guerrero Jaty reservado]";
+	mes "no pararé hasta";
+	mes "¡Me convierto en un verdadero guerrero!";
 	close;
 }

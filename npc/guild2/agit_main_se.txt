@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= War of Emperium SE - Template File
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Euphy
 //===== Current Version: =====================================
@@ -43,7 +44,7 @@ OnRecvCastle2:
 		monster strnpcinfo(2),0,0,"Tower Keeper",1270,4;
 	}
 	if (getcastledata(strnpcinfo(2),CD_ENABLED_KAFRA) < 1)
-		disablenpc "Kafra Employee#"+substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
+		disablenpc "Empleada Kafra#"+substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
 	end;
 
 OnAgitStart2:
@@ -62,9 +63,9 @@ OnAgitEnd2:
 	gvgoff strnpcinfo(2);
 	if (getcastledata(strnpcinfo(2),CD_GUILD_ID)) {
 		set .@str$,substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
-		killmonster strnpcinfo(2),"Steward#"+.@str$+"::OnStartArena";
+		killmonster strnpcinfo(2),"Mayordomo#"+.@str$+"::OnStartArena";
 		donpcevent strnpcinfo(0)+"::OnReset";
-		donpcevent "Steward#"+.@str$+"::OnStop";
+		donpcevent "Mayordomo#"+.@str$+"::OnStop";
 	}
 	end;
 
@@ -72,10 +73,10 @@ OnGuildBreak:
 	if (strnpcinfo(2) == "template") end;
 	killmonster strnpcinfo(2),"gard1#"+strnpcinfo(2)+"::OnGuardianDied";
 	killmonster strnpcinfo(2),"gard2#"+strnpcinfo(2)+"::OnGuardianDied";
-	disablenpc "Kafra Employee#"+substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
+	disablenpc "Empleada Kafra#"+substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
 	setcastledata strnpcinfo(2),CD_GUILD_ID,0;
 	sleep 7000;
-	announce "Guild Base ["+getcastlename(strnpcinfo(2))+"] has been abandoned.",0;
+	announce "La base del gremio ["+getcastlename(strnpcinfo(2))+"] ha sido abandonada.",0;
 	donpcevent strnpcinfo(0)+"::OnRecvCastle2";
 	end;
 
@@ -94,7 +95,7 @@ OnStart:
 
 OnEmpSpawn:
 	set .@str$, substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
-	if (mobcount(strnpcinfo(2),"Steward#"+.@str$+"::OnStartArena")) end;
+	if (mobcount(strnpcinfo(2),"Mayordomo#"+.@str$+"::OnStartArena")) end;
 	if (compare(strnpcinfo(2),"arug")) {
 		if (strnpcinfo(2) == "arug_cas01") setarray .@i[0],87,219;
 		else if (strnpcinfo(2) == "arug_cas02") setarray .@i[0],89,256;
@@ -105,7 +106,7 @@ OnEmpSpawn:
 		else if (strnpcinfo(2) == "schg_cas03") setarray .@i[0],338,202;
 		else setarray .@i[0],120,272;	// Castles 1,4,5 are identical.
 	}
-	monster strnpcinfo(2),.@i[0],.@i[1],"Emperium",1288,1,"Steward#"+.@str$+"::OnStartArena";
+	monster strnpcinfo(2),.@i[0],.@i[1],"Emperium",1288,1,"Mayordomo#"+.@str$+"::OnStartArena";
 	end;
 
 OnReset:
@@ -114,10 +115,10 @@ OnReset:
 	donpcevent "df2#"+strnpcinfo(2)+"::OnDisable";
 	donpcevent "gard1#"+strnpcinfo(2)+"::OnReset";
 	donpcevent "gard2#"+strnpcinfo(2)+"::OnReset";
-	donpcevent "1st Guardian Stone#"+.@str$+"::OnDisable";
-	donpcevent "2nd Guardian Stone#"+.@str$+"::OnDisable";
+	donpcevent "1a Piedra Guardian#"+.@str$+"::OnDisable";
+	donpcevent "2a Piedra Guardian#"+.@str$+"::OnDisable";
 	for(set .@i,1; .@i<4; set .@i,.@i+1)
-		donpcevent "Control Device0"+.@i+"#"+.@str$+"::OnDisable";
+		donpcevent "Disp. Control0"+.@i+"#"+.@str$+"::OnDisable";
 	for(set .@i,0; .@i<4; set .@i,.@i+1)
 		donpcevent "RL"+.@i+"#"+strnpcinfo(2)+"::OnDisable";
 	if (agitcheck2())
@@ -128,9 +129,9 @@ OnChange:
 	set .@str$, substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
 	setarray getd("$agit_"+.@str$+"[0]"),2,2,1,1,2,0;
 	donpcevent strnpcinfo(0)+"::OnEmpSpawn";
-	donpcevent "Control Device03#"+.@str$+"::OnEnable";
-	donpcevent "1st Guardian Stone#"+.@str$+"::OnEnable";
-	donpcevent "2nd Guardian Stone#"+.@str$+"::OnEnable";
+	donpcevent "Disp. Control03#"+.@str$+"::OnEnable";
+	donpcevent "1a Piedra Guardian#"+.@str$+"::OnEnable";
+	donpcevent "2a Piedra Guardian#"+.@str$+"::OnEnable";
 	end;
 
 OnClock0001:
@@ -204,53 +205,53 @@ OnTreasureDied:
 
 // Guild Manager
 //============================================================
--	script	Steward#template	-1,{
+-	script	Mayordomo#template	-1,{
 	set .@GID, getcastledata(strnpcinfo(4),CD_GUILD_ID);
 	if (!.@GID) {
-		mes "[ Steward ]";
-		mes "I await for the master";
-		mes "whom destiny will choose";
-		mes "for me. Do you think you";
-		mes "have to courage and strength";
-		mes "to conquer this stronghold?";
+		mes "[ Mayordomo ]";
+		mes "espero al maestro";
+		mes "a quien el destino elegirá";
+		mes "para mí. ¿Crees que";
+		mes "hay que tener coraje y fuerza";
+		mes "para conquistar esta fortaleza?";
 		close;
 	}
 	if (is_guild_leader(.@GID) == false) {
-		mes "[ Steward ]";
-		mes "Hmpf. Your threats don't";
-		mes "scare me! Guardians, drive";
-		mes "this infidel away from here!";
-		mes "I will always be loyal to the";
-		mes "master of this stronghold,";
-		mes "the one and only ^FF0000"+getguildmaster(.@GID)+"^000000.";
+		mes "[ Mayordomo ]";
+		mes "Hmpf. Tus amenazas no";
+		mes "asustame! Guardianes, conducen";
+		mes "¡Fuera de aquí este infiel!";
+		mes "Siempre seré leal a";
+		mes "dueño de esta fortaleza,";
+		mes "el único ^FF0000"+getguildmaster(.@GID)+"^000000.";
 		close;
 	}
-	mes "[ Steward ]";
-	mes "Ah, Master ^FF0000"+getguildmaster(.@GID)+"^000000...";
-	mes "How shall I serve you today?";
-	mes "Was there an aspect of this";
-	mes "stronghold's maintenance";
-	mes "you wanted to discuss?";
+	mes "[ Mayordomo ]";
+	mes "Ah, Maestro ^FF0000"+getguildmaster(.@GID)+"^000000...";
+	mes "¿Cómo te serviré hoy?";
+	mes "¿Había algún aspecto de esto?";
+	mes "mantenimiento de la fortaleza";
+	mes "querias discutir?";
 	next;
-	switch(select("Stronghold Briefing:Invest in Commercial Growth:Invest in Defense growth:Hire/Fire Storage Staff:Go to Master's room")) {
+	switch(select("Información sobre la fortaleza:Invierta en crecimiento comercial:Invertir en el crecimiento de la defensa:Contratar/despedir personal de almacenamiento:Ir a la habitación del Maestro")) {
 	case 1:
-		mes "[ Steward ]";
-		mes "The Commercial Growth";
-		mes "Level of the stronghold is ^0000ff"+getcastledata(strnpcinfo(4),CD_CURRENT_ECONOMY)+".";
+		mes "[ Mayordomo ]";
+		mes "El crecimiento comercial";
+		mes "El nivel de la fortaleza es ^0000ff"+getcastledata(strnpcinfo(4),CD_CURRENT_ECONOMY)+".";
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY) > 0) {
-			mes "Last time, you invested in";
-			mes "Commercial Growth "+getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY)+".";
+			mes "La última vez invirtiste en";
+			mes "Crecimiento Comercial"+getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY)+".";
 		}
 		next;
-		mes "[ Steward ]";
-		mes "Our stronghold's";
-		mes "safeguard level is "+getcastledata(strnpcinfo(4),CD_CURRENT_DEFENSE)+".";
+		mes "[ Mayordomo ]";
+		mes "nuestra fortaleza";
+		mes "el nivel de salvaguardia es"+getcastledata(strnpcinfo(4),CD_CURRENT_DEFENSE)+".";
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE) > 0) {
-			mes "Last time, you invested";
-			mes "in defense "+getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE)+" times.";
+			mes "La última vez invertiste";
+			mes "en defensa"+getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE)+"veces.";
 		}
 		mes " ";
-		mes "That is all, master.";
+		mes "Eso es todo, maestro.";
 		close;
 	case 2:
 		set .@Economy,getcastledata(strnpcinfo(4),CD_CURRENT_ECONOMY);
@@ -265,84 +266,84 @@ OnTreasureDied:
 		}
 		// Quadruple the cost of investing if you've already invested once.
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY)) set .@eco_invest,.@eco_invest*4;
-		mes "[ Steward ]";
-		mes "Raising the stronghold's";
-		mes "commercial growth will";
-		mes "increase the quantity of";
-		mes "goods produced for the guild.";
-		mes "Investing in commercial growth";
-		mes "will help the guild's future.";
+		mes "[ Mayordomo ]";
+		mes "Levantando la fortaleza";
+		mes "el crecimiento comercial será";
+		mes "aumentar la cantidad de";
+		mes "bienes producidos para el gremio.";
+		mes "Invertir en crecimiento comercial";
+		mes "ayudará al futuro del gremio.";
 		next;
-		mes "[ Steward ]";
-		mes "You can make one investment";
-		mes "each day, but if you can make";
-		mes "two investments if you pay";
-		mes "more Zeny: this will speed";
-		mes "up commercial development,";
-		mes "but can be quite expensive.";
+		mes "[ Mayordomo ]";
+		mes "Puedes hacer una inversión.";
+		mes "cada día, pero si puedes hacer";
+		mes "dos inversiones si pagas";
+		mes "más Zeny: esto acelerará";
+		mes "aumentar el desarrollo comercial,";
+		mes "pero puede resultar bastante caro.";
 		next;
 		if (.@Economy == 100) {
-			mes "[ Steward ]";
-			mes "However, our stronghold's";
-			mes "commerical growth level is";
-			mes "at 100%. It's not possible to";
-			mes "develop commercial growth";
-			mes "any further than that.";
+			mes "[ Mayordomo ]";
+			mes "Sin embargo, nuestra fortaleza";
+			mes "El nivel de crecimiento comercial es";
+			mes "al 100%. No es posible";
+			mes "desarrollar el crecimiento comercial";
+			mes "más allá de eso.";
 			close;
 		}
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY) >= 2) {
-			mes "[ Steward ]";
-			mes "You've already made two";
-			mes "investments today, so you'll";
-			mes "have to wait until tomorrow";
-			mes "to make another investment.";
+			mes "[ Mayordomo ]";
+			mes "ya has hecho dos";
+			mes "inversiones hoy, por lo que podrás";
+			mes "hay que esperar hasta mañana";
+			mes "para hacer otra inversión.";
 			close;
 		}
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY) == 0) {
-			mes "[ Steward ]";
-			mes "You must pay ^FF0000"+.@eco_invest+"^000000 Zeny";
-			mes "to make an investment";
-			mes "Will you invest in this";
-			mes "stronghold's commerical";
-			mes "development now?";
+			mes "[ Mayordomo ]";
+			mes "Debes pagar ^FF0000"+.@eco_invest+"^000000 Zeny";
+			mes "hacer una inversión";
+			mes "¿Invertirás en esto?";
+			mes "comercial de la fortaleza";
+			mes "desarrollo ahora?";
 		}
 		else {
-			mes "[ Steward ]";
-			mes "You must pay ^FF0000"+.@eco_invest+"^000000";
-			mes "more Zeny to make a second";
-			mes "investment today. Will you";
-			mes "invest one more time?";
+			mes "[ Mayordomo ]";
+			mes "Debes pagar ^FF0000"+.@eco_invest+"^000000";
+			mes "más Zeny para hacer un segundo";
+			mes "inversión hoy. Quieres";
+			mes "invertir una vez más?";
 		}
 		next;
-		switch(select("Invest in Commercial Growth:Cancel")) {
+		switch(select("Invierta en crecimiento comercial:Cancelar")) {
 		case 1:
 			if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY) >= 2) {
-				mes "[ Steward ]";
-				mes "You've already made two";
-				mes "investments today, so you'll";
-				mes "have to wait until tomorrow";
-				mes "to make another investment.";
+				mes "[ Mayordomo ]";
+				mes "ya has hecho dos";
+				mes "inversiones hoy, por lo que podrás";
+				mes "hay que esperar hasta mañana";
+				mes "para hacer otra inversión.";
 				close;
 			}
 			if (Zeny < .@eco_invest) {
-				mes "[ Steward ]";
-				mes "I'm sorry, Master, but";
-				mes "you do not have enough";
-				mes "Zeny to make an investment";
-				mes "for the guild today.";
+				mes "[ Mayordomo ]";
+				mes "Lo siento, Maestro, pero";
+				mes "no tienes suficiente";
+				mes "Zeny para hacer una inversión";
+				mes "para el gremio hoy.";
 				close;
 			}
 			set Zeny, Zeny-.@eco_invest;
 			setcastledata strnpcinfo(4),CD_INVESTED_ECONOMY,getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY)+1;
-			mes "[ Steward ]";
-			mes "A wise use of the guild's";
-			mes "funds, Master. We can expect";
-			mes "to see the results of this";
-			mes "investment by tomorrow.";
+			mes "[ Mayordomo ]";
+			mes "Un uso inteligente del gremio";
+			mes "fondos, Maestro. podemos esperar";
+			mes "para ver los resultados de esto";
+			mes "inversión para mañana.";
 			close;
 		case 2:
-			mes "[ Steward ]";
-			mes "As you command, Master.";
+			mes "[ Mayordomo ]";
+			mes "Como tú ordene, Maestro.";
 			close;
 		}
 	case 3:
@@ -358,220 +359,220 @@ OnTreasureDied:
 		}
 		// Quadruple the cost of investing if you've already invested once.
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE)) set .@def_invest,.@def_invest*4;
-		mes "[ Steward ]";
-		mes "Investing in our stronghold's";
-		mes "defense will enhance the";
-		mes "durability of our Guardians";
-		mes "and the Emperium. We'll need";
-		mes "every advantage to protect";
-		mes "ourselves from our enemies.";
+		mes "[ Mayordomo ]";
+		mes "Invertir en nuestra fortaleza";
+		mes "La defensa mejorará la";
+		mes "durabilidad de nuestros Guardianes";
+		mes "y el Emperium. necesitaremos";
+		mes "todas las ventajas para proteger";
+		mes "nosotros mismos de nuestros enemigos.";
 		next;
-		mes "[ Steward ]";
-		mes "You can invest in defense";
-		mes "once per day, but if you pay";
-		mes "more Zeny, you can invest";
-		mes "a maximum of two times daily.";
+		mes "[ Mayordomo ]";
+		mes "Puedes invertir en defensa.";
+		mes "una vez al día, pero si pagas";
+		mes "más Zeny, puedes invertir";
+		mes "un máximo de dos veces al día.";
 		next;
-		mes "[ Steward ]";
+		mes "[ Mayordomo ]";
 		if (getcastledata(strnpcinfo(4),CD_CURRENT_DEFENSE) == 100) {
-			mes "The Defense Level of this";
-			mes "stronghold is 100%, and";
-			mes "cannot be increased further.";
+			mes "El nivel de defensa de este";
+			mes "la fortaleza es del 100%, y";
+			mes "no se puede aumentar más.";
 			close;
 		}
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE) >= 2) {
-			mes "Master, you've already";
-			mes "invested in Defense twice";
-			mes "today. You'll need to wait";
-			mes "until tomorrow if you really";
-			mes "want to increase our defenses.";
+			mes "Maestro, ya has";
+			mes "invertido en Defensa dos veces";
+			mes "hoy. tendrás que esperar";
+			mes "Hasta mañana si de verdad";
+			mes "Queremos aumentar nuestras defensas.";
 			close;
 		}
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE) == 0) {
-			mes "We need ^FF0000"+.@def_invest+"^000000";
-			mes "Zeny to invest in our";
-			mes "stronghold's defenses.";
-			mes "Will you invest now?";
+			mes "Necesitamos ^FF0000"+.@def_invest+"^000000";
+			mes "Zeny para invertir en nuestro";
+			mes "defensas de la fortaleza.";
+			mes "¿Invertirás ahora?";
 		}
 		else {
-			mes "We need ^FF0000"+.@def_invest+"^000000";
-			mes "Zeny to invest in our";
-			mes "stronghold's defenses";
-			mes "a second time today.";
-			mes "Will you invest now?";
+			mes "Necesitamos ^FF0000"+.@def_invest+"^000000";
+			mes "Zeny para invertir en nuestro";
+			mes "defensas de la fortaleza";
+			mes "por segunda vez hoy.";
+			mes "¿Invertirás ahora?";
 		}
 		next;
-		switch(select("Invest in Defense:Cancel")) {
+		switch(select("Invertir en defensa:Cancelar")) {
 		case 1:
 			if (getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE) >= 2) {
-				mes "[ Steward ]";
-				mes "Master, you've already";
-				mes "invested in Defense twice";
-				mes "today. You'll need to wait";
-				mes "until tomorrow if you really";
-				mes "want to increase our defenses.";
+				mes "[ Mayordomo ]";
+				mes "Maestro, ya has";
+				mes "invertido en Defensa dos veces";
+				mes "hoy. tendrás que esperar";
+				mes "Hasta mañana si de verdad";
+				mes "Queremos aumentar nuestras defensas.";
 				close;
 			}
 			if (Zeny < .@def_invest) {
-				mes "[ Steward ]";
-				mes "I'm sorry, Master, but";
-				mes "you do not have enough";
-				mes "Zeny to make an investment";
-				mes "for the guild today.";
+				mes "[ Mayordomo ]";
+				mes "Lo siento, Maestro, pero";
+				mes "no tienes suficiente";
+				mes "Zeny para hacer una inversión";
+				mes "para el gremio hoy.";
 				close;
 			}
 			set Zeny, Zeny-.@def_invest;
 			setcastledata strnpcinfo(4),CD_INVESTED_DEFENSE,getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE)+1;
-			mes "[ Steward ]";
-			mes "A wise use of the guild's";
-			mes "funds, Master. Increasing";
-			mes "the frequency of treasure";
-			mes "procured by the guild will";
-			mes "definitely help us all.";
+			mes "[ Mayordomo ]";
+			mes "Un uso inteligente del gremio";
+			mes "fondos, Maestro. Creciente";
+			mes "la frecuencia del tesoro";
+			mes "adquirido por el gremio";
+			mes "Definitivamente nos ayuda a todos.";
 			close;
 		case 2:
-			mes "[ Steward ]";
-			mes "As you command, Master.";
+			mes "[ Mayordomo ]";
+			mes "Como tú ordene, Maestro.";
 			close;
 		}
 	case 4:
 		if (getcastledata(strnpcinfo(4),CD_ENABLED_KAFRA) == 1) {
-			mes "[ Steward ]";
-			mes "Do you wish to dismiss";
-			mes "the Kafra Employee that";
-			mes "we've hired for the guild?";
+			mes "[ Mayordomo ]";
+			mes "¿Deseas despedir?";
+			mes "el Kafra Empleado que";
+			mes "¿Hemos contratado para el gremio?";
 			next;
-			switch(select("Dismiss:Cancel")) {
+			switch(select("Despedir:Cancelar")) {
 			case 1:
 				cutin "kafra_01",2;
-				mes "[ Hired Kafra Employee ]";
-				mes "Master, please reconsider!";
-				mes "I've been working very hard";
-				mes "for the success of the guild!";
-				mes "I'll try harder to serve the";
-				mes "guild members of this";
-				mes "stronghold, I promise!";
+				mes "[ Empleada Kafra Contratada ]";
+				mes "¡Maestro, por favor reconsidere!";
+				mes "he estado trabajando muy duro";
+				mes "¡Por el éxito del gremio!";
+				mes "Me esforzaré más para servir";
+				mes "miembros del gremio de este";
+				mes "fortaleza, lo prometo!";
 				next;
-				switch(select("Dismiss:Cancel")) {
+				switch(select("Despedir:Cancelar")) {
 				case 1:
-					mes "[ Hired Kafra Employee ]";
-					mes "Why?! What have I done";
-					mes "to deserve this? Waaah~!";
+					mes "[ Empleada Kafra Contratada ]";
+					mes "¡¿Por qué?! ¿Qué he hecho?";
+					mes "para merecer esto? ¡Waah~!";
 					next;
 					cutin "kafra_01",255;
 					break;
 				case 2:
-					mes "[ Hired Kafra Employee ]";
-					mes "Thank you, Master!";
-					mes "I'll obey your every";
-					mes "command as best I can!";
-					mes "You won't regret this!";
+					mes "[ Empleada Kafra Contratada ]";
+					mes "¡Gracias, Maestro!";
+					mes "";
+					mes "mando lo mejor que pueda!";
+					mes "¡No te arrepentirás!";
 					close;
 				}
 				break;
 			case 2:
-				mes "[ Steward ]";
-				mes "She works very hard,";
-				mes "in my opinion. It was in";
-				mes "all of our best interests to";
-				mes "allow her to stay with us.";
+				mes "[ Mayordomo ]";
+				mes "Ella trabaja muy duro";
+				mes "en mi opinión. fue en";
+				mes "todos nuestros mejores intereses para";
+				mes "déjala quedarse con nosotros.";
 				close;
 			}
-			disablenpc "Kafra Employee#"+strnpcinfo(2);
+			disablenpc "Empleada Kafra#"+strnpcinfo(2);
 			setcastledata strnpcinfo(4),CD_ENABLED_KAFRA,0;
-			mes "[ Steward ]";
-			mes "That Kafra Employee";
-			mes "has been dismissed.";
-			mes "Were really dissatisfied";
-			mes "by the quality of her service?";
+			mes "[ Mayordomo ]";
+			mes "Ese Kafra empleado";
+			mes "ha sido despedido.";
+			mes "Estaban realmente insatisfechos";
+			mes "por la calidad de su servicio?";
 			close;
 		}
 		else {
-			mes "[ Steward ]";
-			mes "Will you hire a";
-			mes "Kafra Employee to serve";
-			mes "our stronghold? You must";
-			mes "pay ^FF000010,000 Zeny^000000 to hire one.";
+			mes "[ Mayordomo ]";
+			mes "¿Contratarás a un";
+			mes "Kafra Empleado a servir";
+			mes "nuestra fortaleza? Tú debe";
+			mes "paga ^FF000010,000 Zeny^000000 para contratar uno.";
 			next;
-			switch(select("Hire:Cancel")) {
+			switch(select("Contratar:Cancelar")) {
 			case 1:
 				if (getgdskilllv(.@GID,10001) == 0) {
-					mes "[ Steward ]";
-					mes "Master, we cannot hire a";
-					mes "Kafra Employee because";
-					mes "you have not yet attained";
-					mes "the ^FF0000Contract with Kafra^000000";
-					mes "guild skill.";
+					mes "[ Mayordomo ]";
+					mes "Maestro, no podemos contratar a un";
+					mes "Kafra Empleado porque";
+					mes "aún no has alcanzado";
+					mes "el ^FF0000Contrato con Kafra^000000";
+					mes "habilidad del gremio.";
 					close;
 				}
 				if (Zeny < 10000) {
-					mes "[ Steward ]";
-					mes "Master, we cannot hire a";
-					mes "Kafra Employee because";
-					mes "we do not have enough";
-					mes "funds to pay the contract fee.";
+					mes "[ Mayordomo ]";
+					mes "Maestro, no podemos contratar a un";
+					mes "Kafra Empleado porque";
+					mes "no tenemos suficiente";
+					mes "fondos para pagar la tarifa del contrato.";
 					close;
 				}
 				set Zeny, Zeny-10000;
-				enablenpc "Kafra Employee#"+strnpcinfo(2);
+				enablenpc "Empleada Kafra#"+strnpcinfo(2);
 				setcastledata strnpcinfo(4),CD_ENABLED_KAFRA,1;
-				mes "[ Steward ]";
-				mes "Very well. We have formed";
-				mes "a contract with the Kafra";
-				mes "Head Office, and hired a";
-				mes "Kafra Employee for our";
-				mes "stronghold. Here she is~";
+				mes "[ Mayordomo ]";
+				mes "Muy bien. hemos formado";
+				mes "un contrato con el Kafra";
+				mes "Sede Central y contrató a un";
+				mes "Kafra Empleado de nuestro";
+				mes "fortaleza. Aquí ella está ~";
 				next;
 				cutin "kafra_01",2;
-				mes "[ Hired Kafra Employee ]";
-				mes "How do you do? I've";
-				mes "been dispatched by the";
-				mes "Kafra Head Office to";
-				mes "serve your guild's needs.";
-				mes "I'll do my best to follow";
-				mes "your every command, Master.";
+				mes "[ Empleada Kafra Contratada ]";
+				mes "¿Cómo estás? he";
+				mes "sido enviado por el";
+				mes "Kafra Oficina central a";
+				mes "satisfacer las necesidades de tu gremio.";
+				mes "Haré lo mejor que pueda para seguir";
+				mes "Cada una de tus órdenes, Maestro.";
 				next;
 				cutin "kafra_01",255;
-				mes "[ Steward ]";
-				mes "Our contract will expire";
-				mes "after one month, so we must";
-				mes "pay additional fees to keep";
-				mes "this Kafra Employee in";
-				mes "the service of our guild.";
+				mes "[ Mayordomo ]";
+				mes "Nuestro contrato expirará";
+				mes "después de un mes, por lo que debemos";
+				mes "pagar tarifas adicionales para mantener";
+				mes "este Kafra Empleado en";
+				mes "al servicio de nuestro gremio.";
 				close;
 			case 2:
-				mes "[ Steward ]";
-				mes "As you command, Master.";
-				mes "However, I suggest hiring";
-				mes "a Kafra Employee as soon";
-				mes "as possible since our guild";
-				mes "would greatly benefit from";
-				mes "the convenient Kafra services.";
+				mes "[ Mayordomo ]";
+				mes "Como tú ordene, Maestro.";
+				mes "Sin embargo, sugiero contratar";
+				mes "un Kafra Empleado tan pronto como";
+				mes "como sea posible desde nuestro gremio";
+				mes "se beneficiaría enormemente de";
+				mes "los cómodos servicios Kafra.";
 				close;
 			}
 		}
 	case 5:
-		mes "[ Steward ]";
-		mes "Do you wish to enter the";
-		mes "Guild Treasure Room?";
-		mes "Only you, the Guild Master,";
-		mes "are permitted to enter.";
+		mes "[ Mayordomo ]";
+		mes "¿Deseas ingresar al";
+		mes "";
+		mes "Sólo tú, el Maestro del Gremio,";
+		mes "se les permite entrar.";
 		next;
-		mes "[ Steward ]";
-		mes "Please remember to open";
-		mes "the Treasure Boxes at the";
-		mes "proper time. Otherwise, the";
-		mes "treasure may disappear if";
-		mes "something unexpected happens.";
+		mes "[ Mayordomo ]";
+		mes "Por favor recuerda abrir";
+		mes "las cajas del tesoro en el";
+		mes "momento adecuado. De lo contrario, el";
+		mes "El tesoro puede desaparecer si";
+		mes "sucede algo inesperado.";
 		next;
-		switch(select("Go to Treasure Room:Cancel")) {
+		switch(select("Ir a la sala del tesoro:Cancelar")) {
 		case 1:
-			mes "[ Steward ]";
-			mes "Allow me to guide you";
-			mes "on the secret path to";
-			mes "the Treasure Room.";
-			mes "Press the secret switch";
-			mes "when you wish to return here.";
+			mes "[ Mayordomo ]";
+			mes "Déjame guiarte";
+			mes "en el camino secreto hacia";
+			mes "la Sala del Tesoro.";
+			mes "Presione el interruptor secreto";
+			mes "cuando quieras volver aquí.";
 			close2;
 			if (compare(strnpcinfo(4),"arug")) {
 				if (strnpcinfo(4) == "arug_cas01") setarray .@i[0],250,363;
@@ -586,13 +587,13 @@ OnTreasureDied:
 			warp strnpcinfo(4),.@i[0],.@i[1];
 			end;
 		case 2:
-			mes "[ Steward ]";
-			mes "Items in the Treasure Room";
-			mes "are produced once each day.";
-			mes "Therefore, you must obtain";
-			mes "the treasure items everyday.";
-			mes "For the sake of the guild,";
-			mes "prioritize treasure harvesting!";
+			mes "[ Mayordomo ]";
+			mes "Objetos en la sala del tesoro";
+			mes "se producen una vez al día.";
+			mes "Por lo tanto, debe obtener";
+			mes "los objetos del tesoro todos los días.";
+			mes "Por el bien del gremio,";
+			mes "¡prioriza la recolección de tesoros!";
 			close;
 		}
 	}
@@ -618,10 +619,10 @@ OnStartArena:
 	for(set .@i,CD_INVESTED_ECONOMY; .@i<CD_ENABLED_GUARDIAN00; set .@i,.@i+1)
 		setcastledata strnpcinfo(4),.@i,0;
 	// Disable Kafra
-	disablenpc "Kafra Employee#"+strnpcinfo(2);
+	disablenpc "Empleada Kafra#"+strnpcinfo(2);
 
-	announce "The ["+getguildname(.@GID)+"] guild conquered the ["+.@region$+" "+charat(strnpcinfo(2),3)+"] stronghold of "+getcastlename(strnpcinfo(4))+"!",bc_all|bc_woe;
-	mapannounce strnpcinfo(4),"The emperium has been shattered!",bc_map,"0x00FF00",FW_NORMAL,20,0,40;
+	announce "El castillo ["+getguildname(.@GID)+"] gremio conquistó el ["+.@region$+" "+charat(strnpcinfo(2),3)+"] fortaleza de"+getcastlename(strnpcinfo(4))+"!",bc_all|bc_woe;
+	mapannounce strnpcinfo(4),"¡El Emperium ha sido destruido!",bc_map,"0x00FF00",FW_NORMAL,20,0,40;
 	donpcevent "Manager#"+strnpcinfo(4)+"::OnReset";
 	maprespawnguildid strnpcinfo(4),getcastledata(strnpcinfo(4),CD_GUILD_ID),2;
 	donpcevent "Manager#"+strnpcinfo(4)+"::OnRecvCastle2";
@@ -629,7 +630,7 @@ OnStartArena:
 	sleep 10000;
 	if (agitcheck2()) {
 		donpcevent "Manager#"+strnpcinfo(4)+"::OnChange";
-		mapannounce strnpcinfo(4),"Rebuild this stronghold's Guardian Stones and Fortress Gates to secure your guild's new aquisition!",bc_map,"0x00FF00",FW_NORMAL,20,0,40;
+		mapannounce strnpcinfo(4),"¡Reconstruyan las Piedras Guardián y las Puertas de Fortaleza de esta plaza para asegurar la nueva conquista del gremio!",bc_map,"0x00FF00",FW_NORMAL,20,0,40;
 	}
 	end;
 }
@@ -641,153 +642,153 @@ OnStartArena:
 	set .@n$, "["+strnpcinfo(1)+"]";
 	if (!.@GID) {
 		mes .@n$;
-		mes "Great job. Now, all you";
-		mes "need to do is destroy this";
-		mes "Emperium to gain ownership";
-		mes "over this stronghold.";
+		mes "Gran trabajo. Ahora todos ustedes";
+		mes "lo que hay que hacer es destruir esto";
+		mes "Emperium para obtener la propiedad";
+		mes "sobre esta fortaleza.";
 		close;
 	}
 	if (getcharid(2) == .@GID) {
 		if (is_guild_leader() == false) {
 			mes .@n$;
-			mes "As guardian of this";
-			mes "stronghold, I answer only";
-			mes "to the master of the guild";
-			mes "that controls this place.";
+			mes "Como guardián de este";
+			mes "fortaleza, respondo solo";
+			mes "al maestro del gremio";
+			mes "que controla este lugar.";
 			close;
 		}
 		else {
 			if (!agitcheck2()) {
 				mes .@n$;
-				mes "I am "+strnpcinfo(1)+", guardian of";
-				mes "this stronghold. For now,";
-				mes "all is quiet in this place.";
+				mes "Soy"+strnpcinfo(1)+", guardián de";
+				mes "esta fortaleza. Por ahora,";
+				mes "Todo está tranquilo en este lugar.";
 				next;
-				switch(select("Converse:Cancel")) {
+				switch(select("Conversar:Cancelar")) {
 				case 1:
 					mes .@n$;
-					mes "Do you have any questions";
-					mes "about this stronghold?";
+					mes "¿Tienes alguna pregunta?";
+					mes "sobre esta fortaleza?";
 					next;
-					switch(select("Guardian Stones:Fortress Gates:Link Flags:Battle Strategy:Cancel")) {
+					switch(select("Piedras Guardianas:Puertas de la fortaleza:Banderas de enlace:Estrategia de batalla:Cancelar")) {
 					case 1:
 						mes .@n$;
-						mes "There is one Emperium";
-						mes "and two Guardian Stones in";
-						mes "each fortress. These stones";
-						mes "are the first line of defense,";
-						mes "and must be destroyed before";
-						mes "enemies can even enter.";
+						mes "Hay un Emperium";
+						mes "y dos Piedras Guardián en";
+						mes "cada fortaleza. estas piedras";
+						mes "son la primera línea de defensa,";
+						mes "y debe ser destruido antes";
+						mes "Los enemigos pueden incluso entrar.";
 						next;
 						mes .@n$;
-						mes "The stones are located in";
-						mes "^4D4DFFGate Houses^000000 which must be";
-						mes "protected to prevent enemies";
-						mes "from reaching the Emperium.";
-						mes "Guardian Stones can ^4D4DFFrecall";
-						mes "your Guardians^000000 for protection.";
+						mes "Las piedras se encuentran en";
+						mes "^4D4DFFCasas de entrada^000000 que deben ser";
+						mes "Protegido para evitar enemigos.";
+						mes "de llegar al Emperium.";
+						mes "Las Piedras Guardián pueden ^4D4DFFllamar";
+						mes "tus Guardianes^000000 para protección.";
 						next;
 						mes .@n$;
-						mes "Fortresses with higher levels";
-						mes "of defense can summon more";
-						mes "Guardians: this is why it is";
-						mes "so important for guilds to";
-						mes "invest in Defense Growth.";
+						mes "Fortalezas con niveles más altos.";
+						mes "de defensa puede convocar más";
+						mes "Guardianes: por eso es";
+						mes "tan importante para los gremios";
+						mes "invertir en el crecimiento de la defensa.";
 						next;
 						mes .@n$;
-						mes "Guardian Stones that have";
-						mes "been destroyed can be revived";
-						mes "after a certain time, but one of the guild members must give";
-						mes "me the order. I can also report the status of the Guardian Stones.";
+						mes "Las Piedras Guardián que han";
+						mes "sido destruido puede ser revivido";
+						mes "después de cierto tiempo, pero uno de los miembros del gremio debe dar";
+						mes "la orden. También puedo informar el estado de las Piedras Guardián.";
 						close;
 					case 2:
 						mes .@n$;
-						mes "^4D4DFFFortress Gates^000000 are the second line of guild stronghold defense,";
-						mes "and are protected by extra barricades activated by the Guardian Stones.";
-						mes "These gates are located in three different parts of the fortress.";
+						mes "^4D4DFFPuertas de Fortaleza^000000 son la segunda línea de defensa de la fortaleza del gremio,";
+						mes "y están protegidas por barricadas extras activadas por las Piedras Guardián.";
+						mes "Estas puertas están ubicadas en tres partes diferentes de la fortaleza.";
 						next;
 						mes .@n$;
-						mes "Barricades are protected by";
-						mes "Guardian Stones, and are";
-						mes "restored when the Guardian";
-						mes "Stones are retrieved. However,";
-						mes "it is not as easy to restore";
-						mes "destroyed Fortress Gates.";
+						mes "Las barricadas están protegidas por";
+						mes "Piedras Guardián, y están";
+						mes "restaurado cuando el Guardián";
+						mes "Se recuperan las piedras. Sin embargo,";
+						mes "no es tan fácil de restaurar";
+						mes "destruyó las puertas de la fortaleza.";
 						next;
 						mes .@n$;
-						mes "Fortress Gates can only be";
-						mes "restored when the ^4D4DFFguild";
-						mes "master of a stronghold";
-						mes "changes^000000, or if ^4D4DFFrestoration";
-						mes "is requested by the guild";
-						mes "master of the stronghold^000000.";
+						mes "Las puertas de la fortaleza sólo pueden ser";
+						mes "restaurado cuando el ^4D4DFFgremio";
+						mes "maestro de una fortaleza";
+						mes "cambios^000000, o si ^4D4DFFrestauración";
+						mes "es solicitado por el gremio";
+						mes "maestro de la fortaleza^000000.";
 						close;
 					case 3:
 						mes .@n$;
-						mes "Strongholds have many";
-						mes "Link Flags that allow you";
-						mes "to access vital areas within";
-						mes "restrictions placed by the";
-						mes "Barricades. Usually, ^4D4DFFFlag 1";
-						mes "links to the Gate House^000000.";
+						mes "Las fortalezas tienen muchos";
+						mes "Banderas de enlace que te permiten";
+						mes "para acceder a áreas vitales dentro";
+						mes "restricciones impuestas por el";
+						mes "Barricadas. Generalmente, ^4D4DFFFlag 1";
+						mes "enlaces a Gate House^000000.";
 						next;
 						mes .@n$;
-						mes "Many flags link directly to";
-						mes "the flag near the Emperium.";
-						mes "The final numbered flag is";
-						mes "linked to the Convenience";
-						mes "Facility of the stronghold's";
-						mes "owner. Keep this in mind.";
+						mes "Muchas banderas enlazan directamente con";
+						mes "la bandera cerca del Emperium.";
+						mes "La bandera numerada final es";
+						mes "vinculado a la comodidad";
+						mes "Instalación de la fortaleza";
+						mes "dueño. Tenga esto en cuenta.";
 						close;
 					case 4:
 						mes .@n$;
-						mes "Strategy? It would be better";
-						mes "to develop your battle plan to";
-						mes "exploit your guild's advantages";
-						mes "and your enemies' weaknesses.";
-						mes "Use the Gate Houses and Barricades, and rebuild as quickly as you can!";
+						mes "¿Estrategia? Seria mejor";
+						mes "para desarrollar tu plan de batalla para";
+						mes "Aprovecha las ventajas de tu gremio.";
+						mes "y las debilidades de tus enemigos.";
+						mes "¡Usa las puertas de entrada y las barricadas y reconstruye lo más rápido que puedas!";
 						close;
 					case 5:
 						mes .@n$;
-						mes "You have no questions";
-						mes "to ask of me? Well, I'm";
-						mes "here to serve your needs.";
+						mes "No tienes preguntas";
+						mes "preguntarme? Bueno, yo soy";
+						mes "aquí para atender sus necesidades.";
 						close;
 					}
 				case 2:
 					mes .@n$;
-					mes "I'm always here, so";
-					mes "feel free to request my";
-					mes "assistance whenever";
-					mes "the need arises.";
+					mes "Siempre estoy aquí, así que";
+					mes "no dudes en solicitar mi";
+					mes "asistencia siempre que";
+					mes "surge la necesidad.";
 					close;
 				}
 			}
 			else {
 				mes .@n$;
-				mes "Greetings, "+strcharinfo(0)+".";
-				mes "What are your orders?";
+				mes "Saludos,"+strcharinfo(0)+".";
+				mes "¿Cuáles son sus órdenes?";
 				next;
-				switch(select("Increase Stronghold Defense:Situational Briefing:Cancel")) {
+				switch(select("Aumentar la defensa de la fortaleza:Informe situacional:Cancelar")) {
 				case 1:
 					if (!getd("$agit_"+strnpcinfo(2)+"[5]")) {
 						if (getgdskilllv(.@GID,10002) == 0) {
 							mes .@n$;
-							mes "I'm sorry, but the Guardian";
-							mes "Stones aren't powerful enough";
-							mes "to summon Guardians yet. We";
-							mes "need to accumulate more";
-							mes "knowledge before they can";
-							mes "summon any Guardians.";
+							mes "Lo siento, pero el guardián";
+							mes "Las piedras no son lo suficientemente poderosas";
+							mes "para convocar a los Guardianes todavía. Nosotros";
+							mes "Necesito acumular más";
+							mes "conocimiento antes de que puedan";
+							mes "convoca a cualquier guardián.";
 							close;
 						}
 						else {
 							mes .@n$;
-							mes "I shall endeavor to summon";
-							mes "a Guardian through a Guardian";
-							mes "Stone. However, keep in mind";
-							mes "that this will not work if the";
-							mes "Guardian Stone is destroyed.";
+							mes "Me esforzaré en convocar";
+							mes "un guardián a través de un";
+							mes "Piedra. Sin embargo, tenga en cuenta";
+							mes "que esto no funcionará si el";
+							mes "La Piedra Guardián está destruida.";
 							setd "$agit_"+strnpcinfo(2)+"[5]",1;
 							if (!getd("$agit_"+strnpcinfo(2)+"[0]"))
 								donpcevent "gard1#"+strnpcinfo(4)+"::OnEnable";
@@ -798,25 +799,25 @@ OnStartArena:
 					}
 					else {
 						mes .@n$;
-						mes "You've already commanded";
-						mes "me to summon a Guardian";
-						mes "to defend the stronghold.";
+						mes "ya has mandado";
+						mes "que convoque a un guardián";
+						mes "para defender la fortaleza.";
 						close;
 					}
 				case 2:
 					mes .@n$;
-					mes "Our defense status is...";
+					mes "Nuestro estado de defensa es...";
 					setarray .@status$[0],"^4D4DFFOperational","^FF0000Destroyed","^008000Repairing";
-					mes "1st Guardian Stone: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[0]")]+"^000000";
-					mes "2nd Guardian Stone: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[1]")]+"^000000";
-					mes "1st Fortress Gate: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[2]")]+"^000000";
-					mes "2nd Fortress Gate: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[3]")]+"^000000";
-					mes "3rd Fortress Gate: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[4]")]+"^000000";
+					mes "1a Piedra Guardian: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[0]")]+"^000000";
+					mes "2a Piedra Guardian: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[1]")]+"^000000";
+					mes "Primera puerta de la fortaleza:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[2]")]+"^000000";
+					mes "Segunda puerta de la fortaleza:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[3]")]+"^000000";
+					mes "Tercera puerta de la fortaleza:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[4]")]+"^000000";
 					close;
 				case 3:
 					mes .@n$;
-					mes "I'll be standing by,";
-					mes "awaiting your orders.";
+					mes "Estaré esperando,";
+					mes "esperando sus órdenes.";
 					close;
 				}
 			}
@@ -824,8 +825,8 @@ OnStartArena:
 	}
 	else {
 		mes .@n$;
-		mes "Who are you? Scoundrel!";
-		mes "Leave this stronghold now!";
+		mes "¿Quién eres? ¡Sinvergüenza!";
+		mes "¡Deja esta fortaleza ahora!";
 		close;
 	}
 
@@ -840,35 +841,35 @@ OnInit:
 	cutin "kafra_01",2;
 	set .@GID, getcastledata(strnpcinfo(4),CD_GUILD_ID);
 	if (getcharid(2) == .@GID && getgdskilllv(.@GID,10001)) {
-		mes "[Kafra Employee]";
-		mes "Welcome, proud member";
-		mes "of the ^FF0000"+GetGuildName(.@GID)+"^000000 Guild!";
-		mes "The Kafra Corporation is ready";
-		mes "to assist you wherever you go!";
+		mes "[Empleada Kafra]";
+		mes "Bienvenido, miembro orgulloso";
+		mes "del ^FF0000"+GetGuildName(.@GID)+"^000000 ¡Gremio!";
+		mes "La Corporación Kafra está lista";
+		mes "para ayudarte dondequiera que vayas!";
 		next;
-		switch(select("Use Storage:Use Warp Service:Rent Pushcart:Cancel")) {
+		switch(select("Usar Almacén:Usar el servicio Warp:Alquilar Carrito:Cancelar")) {
 		case 1:
 			if(!callfunc("F_CanOpenStorage")){
-				mes "[Kafra Employee]";
-				mes "I'm so sorry, but you must";
-				mes "have at least Novice Skill";
-				mes "Lv.6 to use the Storage.";
+				mes "[Empleada Kafra]";
+				mes "Lo siento mucho, pero debes";
+				mes "tener al menos Novice Habilidad";
+				mes "Lv.6 para usar el Almacén.";
 			}
 			else openstorage;
 			break;
 		case 2:
-			mes "[Kafra Employee]";
-			mes "Please tell me your";
-			mes "Warp destination.";
+			mes "[Empleada Kafra]";
+			mes "Por favor dime tu";
+			mes "Destino de deformación.";
 			next;
-			switch(select("Rachel -> 200 z:Cancel")) {
+			switch(select("Rachel -> 200 z:Cancelar")) {
 			case 1:
 				if (Zeny < 200) {
-					mes "[Kafra Employee]";
-					mes "I'm sorry, but you don't";
-					mes "have enough Zeny to pay";
-					mes "the warp fee. Would you";
-					mes "please check your funds again?";
+					mes "[Empleada Kafra]";
+					mes "Lo siento, pero no lo haces";
+					mes "tener suficiente Zeny para pagar";
+					mes "la tarifa de deformación. ¿Quieres";
+					mes "¿Por favor revisa tus fondos nuevamente?";
 					close2;
 					cutin "kafra_01",255;
 					end;
@@ -883,30 +884,30 @@ OnInit:
 			break;
 		case 3:
 			if (BaseClass != Job_Merchant) {
-				mes "[Kafra Employee]";
-				mes "I'm sorry, but the Pushcart";
-				mes "rental service can only be";
-				mes "used by Merchant, Blacksmith,";
-				mes "and Alchemist class characters.";
+				mes "[Empleada Kafra]";
+				mes "Lo siento, pero el Carrito";
+				mes "El servicio de alquiler sólo puede ser";
+				mes "utilizado por Merchant, Blacksmith,";
+				mes "y Alchemist caracteres de clase.";
 			}
 			else if (checkcart() == 1) {
-				mes "[Kafra Employee]";
-				mes "Hm? You've already";
-				mes "rented a Pushcart.";
+				mes "[Empleada Kafra]";
+				mes "¿Mmm? ya lo has hecho";
+				mes "alquilé un Carrito.";
 			}
 			else {
-				mes "[Kafra Employee]";
-				mes "The Pushcart rental fee";
-				mes "is 800 Zeny. Would you";
-				mes "like to rent a Pushcart?";
+				mes "[Empleada Kafra]";
+				mes "La tarifa de alquiler Carrito";
+				mes "es 800 Zeny. ¿Quieres";
+				mes "¿Te gustaría alquilar un Carrito?";
 				next;
-				switch(select("Rent Pushcart:Cancel")) {
+				switch(select("Alquilar Carrito:Cancelar")) {
 				case 1:
 					if (Zeny < 800) {
-						mes "[Kafra Employee]";
-						mes "I'm sorry, but you don't";
-						mes "have enough Zeny to rent";
-						mes "one of our Pushcarts.";
+						mes "[Empleada Kafra]";
+						mes "Lo siento, pero no lo haces";
+						mes "tener suficiente Zeny para alquilar";
+						mes "uno de nuestros Carritos.";
 						close2;
 						cutin "kafra_01",255;
 						end;
@@ -920,11 +921,11 @@ OnInit:
 			}
 			break;
 		case 4:
-			mes "[Kafra Employee]";
-			mes "Thank you for using the";
-			mes "Kafra Service. Wherever";
-			mes "you go, Kafra will be";
-			mes "there to support you!";
+			mes "[Empleada Kafra]";
+			mes "Gracias por usar el";
+			mes "Kafra Servicio. Lo que sea";
+			mes "ve, Kafra será";
+			mes "ahí para apoyarte!";
 			close2;
 			cutin "kafra_01",255;
 			end;
@@ -934,13 +935,13 @@ OnInit:
 		end;
 	}
 	else {
-		mes "[Kafra Employee]";
-		mes "I'm sorry, but I've been";
-		mes "exclusively contracted";
-		mes "to the members of the";
-		mes "^FF0000"+getguildname(.@GID)+"^000000 Guild.";
-		mes "You'll have to ask another";
-		mes "Kafra Employee to help you...";
+		mes "[Empleada Kafra]";
+		mes "Lo siento, pero he estado";
+		mes "contratado exclusivamente";
+		mes "a los miembros del";
+		mes "^FF0000"+getguildname(.@GID)+"^000000.";
+		mes "tendrás que preguntarle a otro";
+		mes "Kafra Empleado para ayudarte...";
 		close2;
 		cutin "kafra_01",255;
 		end;
@@ -949,77 +950,77 @@ OnInit:
 
 // Guardian Stones (2)
 //============================================================
--	script	Guardian Stone#template	-1,{
+-	script	Piedra Guardian#template	-1,{
 	set .@GID, getcastledata(strnpcinfo(4),CD_GUILD_ID);
 	set .@num, atoi(charat(strnpcinfo(1),0));
 	set .@var$,"$agit_"+strnpcinfo(2);
 	if (getcharid(2) == .@GID) {
-		mes "^3355FFYou will need the";
-		mes "following materials to";
-		mes "rebuild a destroyed";
-		mes "Guardian Stone.^000000";
+		mes "^3355FFNecesitarás el";
+		mes "siguientes materiales para";
+		mes "reconstruir un destruido";
+		mes "Piedra Guardián.^000000";
 		next;
 		mes "1 Oridecon";
-		mes "1 Elunium";
-		mes "30 Stones";
-		mes "5 Blue Gemstones";
-		mes "5 Yellow Gemstones";
-		mes "5 Red Gemstones";
+		mes "1 elunio";
+		mes "30 piedras";
+		mes "5 piedras preciosas azules";
+		mes "5 piedras preciosas amarillas";
+		mes "5 piedras preciosas rojas";
 		next;
-		mes "^3355FFDo you want to continue?^000000";
+		mes "^3355FF¿Quieres continuar?^000000";
 		next;
-		if(select("No:Continue") == 1) {
-			mes "^3355FFWork canceled.^000000";
+		if(select("No:Continuar") == 1) {
+			mes "^3355FFTrabajo cancelado.^000000";
 			close;
 		}
 		if ((countitem(984) > 0) && (countitem(985) > 0) && (countitem(7049) > 29) && (countitem(717) > 4) && (countitem(715) > 4) && (countitem(716) > 4)) {
-			mes "^3355FFArrange Stones, Elunium, and";
-			mes "Oridecon, in that order, in the";
-			mes "center. Then you must arrange";
-			mes "the enchanted Gemstones to";
-			mes "rebuild the Guardian Stone.^000000";
+			mes "^3355FFOrganizar piedras, elunium y";
+			mes "Oridecon, en ese orden, en el";
+			mes "centro. Entonces debes organizar";
+			mes "las piedras preciosas encantadas para";
+			mes "reconstruir la Piedra Guardián.^000000";
 			next;
-			setarray .@stone$[0],"Elunium","Oridecon","Stones";
-			set .@i, select("Elunium:Oridecon:Stone")-1;
+			setarray .@stone$[0],"elunio","Oridecon","Stones";
+			set .@i, select("elunio:Oridecon:Piedra")-1;
 			if (.@i == 2) set .@nice,.@nice+10;
-			mes "^3355FF"+.@stone$[.@i]+" has been";
-			mes "placed in the center.^000000";
+			mes "^3355FF"+.@stone$[.@i]+"ha sido";
+			mes "colocado en el centro.^000000";
 			next;
-			set .@i, select("Elunium:Oridecon:Stone")-1;
+			set .@i, select("elunio:Oridecon:Piedra")-1;
 			if (.@i == 0) set .@nice,.@nice+10;
-			mes "^3355FFYou have lined the";
-			mes "outside of the center";
-			mes "with some "+.@stone$[.@i]+".^000000";
+			mes "^3355FFHas forrado el";
+			mes "fuera del centro";
+			mes "con algunos"+.@stone$[.@i]+".^000000";
 			next;
-			set .@i, select("Elunium:Oridecon:Stone")-1;
+			set .@i, select("elunio:Oridecon:Piedra")-1;
 			if (.@i == 1) set .@nice,.@nice+10;
-			mes "^3355FFYou covered the";
-			mes "rest of the materials";
-			mes "with some "+.@stone$[.@i]+".^000000";
+			mes "^3355FFCubriste el";
+			mes "resto de materiales";
+			mes "con algunos"+.@stone$[.@i]+".^000000";
 			next;
-			mes "^3355FFNow you need to arrange";
-			mes "the enchanted Gemstones";
-			mes "accordingly. You can identify";
-			mes "their Magic properties by";
-			mes "their casting effect.^000000";
+			mes "^3355FFAhora necesitas organizar";
+			mes "las piedras preciosas encantadas";
+			mes "respectivamente. puedes identificar";
+			mes "sus propiedades mágicas por";
+			mes "su efecto de lanzamiento.^000000";
 			next;
 			setarray .@effect[0],EF_BEGINSPELL4,EF_BEGINSPELL2,EF_VOLCANO;
-			setarray .@color$[0],"Red","Yellow","Blue";
+			setarray .@color$[0],"Rojo","Yellow","Azul";
 			while(1) {
 				if (.@roof0 > 7) break;
 				set .@i, rand(getarraysize(.@effect));
 				specialeffect .@effect[.@i];
-				mes "^3355FFThe Gemstones must";
-				mes "be arranged in the correct";
-				mes "order according to their";
-				mes "magic properties and power.^000000";
+				mes "^3355FFLas piedras preciosas deben";
+				mes "estar arreglado en la forma correcta";
+				mes "ordenar según sus";
+				mes "propiedades mágicas y poder.^000000";
 				next;
-				set .@j, select("Red Gemstone:Yellow Gemstone:Blue Gemstone")-1;
-				mes "^3355FFYou placed the "+.@color$[.@j]+" Gemstone.^000000";
+				set .@j, select("Piedra preciosa roja:Piedra preciosa amarilla:Piedra preciosa azul")-1;
+				mes "^3355FFTú colocó el"+.@color$[.@j]+"Piedra preciosa.^000000";
 				if (.@i == .@j) {
-					mes "^3355FFHowever, the Guardian Stone";
-					mes "Repair System failed because";
-					mes "of a magic power conflict.^000000";
+					mes "^3355FFSin embargo, la Piedra Guardián";
+					mes "El sistema de reparación falló porque";
+					mes "de un conflicto de poder mágico.^000000";
 					close;
 				}
 				set .@nice,.@nice+10;
@@ -1029,23 +1030,23 @@ OnInit:
 			}
 			if (.@nice > 90) {
 				if (!getd(.@var$+"["+(.@num-1)+"]")) {
-					mes "^3355FFThe Guardian Stone";
-					mes "Repair System has";
-					mes "already completed.^000000";
+					mes "^3355FFLa Piedra Guardián";
+					mes "El sistema de reparación tiene";
+					mes "ya completado.^000000";
 					close;
 				}
 				else {
 					if (!agitcheck2()) {
-						mes "^3355FFIt is impossible to";
-						mes "rebuild the Guardian";
-						mes "Stone because the";
-						mes "Emperium is not present.^000000";
+						mes "^3355FFEs imposible";
+						mes "reconstruir el guardián";
+						mes "Piedra porque el";
+						mes "Emperium no está presente.^000000";
 						close;
 					}
 					else {
-						mes "^3355FFThe Gemstones have been";
-						mes "arranged, and the Guardian";
-						mes "Stone is successfully repaired.^000000";
+						mes "^3355FFLas piedras preciosas han sido";
+						mes "arreglado, y el Guardián";
+						mes "La piedra se reparó con éxito.^000000";
 						delitem 984,1; //Oridecon
 						delitem 985,1; //Elunium
 						delitem 7049,30; //Stone
@@ -1059,10 +1060,10 @@ OnInit:
 						setd .@var$+"["+(.@num-1)+"]",0;
 						set .@df_all,getd(.@var$+"[0]")+getd(.@var$+"[1]");
 						if (!.@df_all) {
-							mapannounce strnpcinfo(4),"Both Guardian Stones have been erected, bolstering this stronghold's defenses!",bc_map,"0x00ff00";
+							mapannounce strnpcinfo(4),"¡Ambas Piedras Guardián fueron erigidas y refuerzan las defensas de esta plaza!",bc_map,"0x00ff00";
 							donpcevent "RL0#"+strnpcinfo(4)+"::OnEnable";
 						}
-						else mapannounce strnpcinfo(4),"The "+strnpcinfo(1)+" has been repaired successfully.",bc_map,"0x00ff00";
+						else mapannounce strnpcinfo(4),"La "+strnpcinfo(1)+" ha sido reparada con éxito.",bc_map,"0x00ff00";
 						if (getd(.@var$+"[5]") == 1)
 							donpcevent "gard"+.@num+"#"+strnpcinfo(4)+"::OnEnable";
 						end;
@@ -1070,10 +1071,10 @@ OnInit:
 				}
 			}
 			else {
-				mes "^3355FFAfter all of that work...";
-				mes "It looks like you failed";
-				mes "to fix the Guardian Stone,";
-				mes "and lost some materials.^000000";
+				mes "^3355FFDespués de todo ese trabajo...";
+				mes "Parece que fallaste";
+				mes "para reparar la Piedra Guardián,";
+				mes "y perdí algunos materiales.^000000";
 				delitem 7049,10; //Stone
 				delitem 717,2; //Blue_Gemstone
 				delitem 715,2; //Yellow_Gemstone
@@ -1082,9 +1083,9 @@ OnInit:
 			}
 		}
 		else {
-			mes "^3355FFYou don't have enough";
-			mes "materials to repair";
-			mes "the Guardian Stone.^000000";
+			mes "^3355FFNo tienes suficiente";
+			mes "materiales para reparar";
+			mes "la Piedra Guardián.^000000";
 			close;
 		}
 	}
@@ -1110,24 +1111,24 @@ OnEnable:
 	if (getcharid(2) == .@GID) {
 		if (is_guild_leader() == true) {
 			if (getd(.@var$+"["+(.@num+1)+"]") == 2) {
-				mes "^3355FFDemolished Fortress";
-				mes "Gates can be repaired,";
-				mes "but you will need to gather";
-				mes "the following materials.^000000";
+				mes "^3355FFFortaleza demolida";
+				mes "Las puertas se pueden reparar,";
+				mes "pero necesitarás reunir";
+				mes "los siguientes materiales.^000000";
 				next;
-				mes "^4D4DFF10 Steel^000000,";
-				mes "^4D4DFF30 Trunks^000000,";
-				mes "^4D4DFF5 Oridecon^000000, and";
+				mes "^4D4DFF10 Acero^000000,";
+				mes "^4D4DFF30 Troncos^000000,";
+				mes "^4D4DFF5 Oridecon^000000, y";
 				mes "^4D4DFF10 Emveretarcon^000000.";
 				next;
-				select("Continue");
+				select("Continuar");
 				if ((countitem(1019) > 29) && (countitem(999) > 9) && (countitem(1011) > 9) && (countitem(984) > 4)) {
-					mes "^3355FFYou will need Trunks to";
-					mes "repair the support frame,";
-					mes "Oridecon to enhance the";
-					mes "gate's endurance, and";
-					mes "Emveretarcon to basically";
-					mes "hold everything together.^000000";
+					mes "^3355FFNecesitarás a Trunks para";
+					mes "reparar el marco de soporte,";
+					mes "Oridecon para mejorar la";
+					mes "la resistencia de la puerta, y";
+					mes "Emveretarcon a basicamente";
+					mes "mantener todo junto.^000000";
 					next;
 					set .@ro_of01,rand(10,15);
 					while(1) {
@@ -1135,68 +1136,68 @@ OnEnable:
 						else {
 							switch(rand(1,4)) {
 							case 1:
-								mes "^3355FFThe support frame";
-								mes "is badly damaged:";
-								mes "fixing this part";
-								mes "is a top priority.^000000";
+								mes "^3355FFEl marco de soporte";
+								mes "está muy dañado:";
+								mes "arreglando esta parte";
+								mes "es una máxima prioridad.^000000";
 								next;
-								switch(select("Trunk:Steel:Emveretarcon:Oridecon")) {
+								switch(select("Trompa:Acero:emveretarcon:Oridecon")) {
 								case 1:
-									mes "^3355FFThe frame has been";
-									mes "reinforced with wood.^000000";
+									mes "^3355FFEl marco ha sido";
+									mes "reforzado con madera.^000000";
 									set .@rp_temp,.@rp_temp+1;
 									set .@ro_of02,.@ro_of02+1;
 									specialeffect2 EF_REPAIRWEAPON;
 									next;
 									break;
 								case 2:
-									mes "^3355FFYou tried using steel,";
-									mes "but it's not working very";
-									mes "well. You'll have to try";
-									mes "something else.^000000";
+									mes "^3355FFIntentaste usar acero,";
+									mes "pero no está funcionando muy";
+									mes "Bueno. tendrás que intentarlo";
+									mes "algo más.^000000";
 									close;
 								case 3:
-									mes "^3355FFYou tried using emveretarcon";
-									mes "to reinforce the gate, but it's";
-									mes "not working well at all.";
-									mes "You'll have to start over.^000000";
+									mes "^3355FFIntentaste usar emveretarcon";
+									mes "para reforzar la puerta, pero es";
+									mes "no funciona nada bien.";
+									mes "Tendrás que empezar de nuevo.^000000";
 									close;
 								case 4:
-									mes "^3355FFYou tried using oridecon,";
-									mes "but it's not working very";
-									mes "well. You'll have to try";
-									mes "something else.^000000";
+									mes "^3355FFIntentaste usar oridecon,";
+									mes "pero no está funcionando muy";
+									mes "Bueno. tendrás que intentarlo";
+									mes "algo más.^000000";
 									close;
 								}
 								break;
 							case 2:
-								mes "^3355FFIt looks like the gate's";
-								mes "overall endurance needs to";
-								mes "be reinforced with something.^000000";
+								mes "^3355FFParece que la puerta";
+								mes "La resistencia general necesita";
+								mes "ser reforzado con algo.^000000";
 								next;
-								switch(select("Trunk:Steel:Emveretarcon:Oridecon")) {
+								switch(select("Trompa:Acero:emveretarcon:Oridecon")) {
 								case 1:
-									mes "^3355FFYou tried using wood";
-									mes "to reinforce the gate.^000000";
+									mes "^3355FFIntentaste usar madera.";
+									mes "para reforzar la puerta.^000000";
 									set .@ro_of02,.@ro_of02+1;
 									next;
 									break;
 								case 2:
-									mes "^3355FFYou tried using steel";
-									mes "to reinforce the gate, but";
-									mes "it's not working well at all.";
-									mes "You'll have to start over.^000000";
+									mes "^3355FFIntentaste usar acero.";
+									mes "para reforzar la puerta, pero";
+									mes "no funciona nada bien.";
+									mes "Tendrás que empezar de nuevo.^000000";
 									close;
 								case 3:
-									mes "^3355FFYou tried using emveretarcon";
-									mes "to reinforce the gate, but it's";
-									mes "not working well at all.";
-									mes "You'll have to start over.^000000";
+									mes "^3355FFIntentaste usar emveretarcon";
+									mes "para reforzar la puerta, pero es";
+									mes "no funciona nada bien.";
+									mes "Tendrás que empezar de nuevo.^000000";
 									close;
 								case 4:
-									mes "^3355FFYou hammered the";
-									mes "oridecon: it looks";
-									mes "like this will work.^000000";
+									mes "^3355FFTú golpeaste el";
+									mes "oridecon: parece";
+									mes "así funcionará.^000000";
 									set .@rp_temp,.@rp_temp+1;
 									set .@ro_of02,.@ro_of02+1;
 									specialeffect2 EF_REPAIRWEAPON;
@@ -1205,92 +1206,92 @@ OnEnable:
 								}
 								break;
 							case 3:
-								mes "^3355FFThe damage to the gate";
-								mes "has caused all these";
-								mes "cracks. You'll have to";
-								mes "weld them solid somehow.^000000";
+								mes "^3355FFEl daño a la puerta";
+								mes "ha causado todos estos";
+								mes "grietas. tendrás que";
+								mes "soldarlos sólidos de alguna manera.^000000";
 								next;
-								switch(select("Trunk:Steel:Emveretarcon:Oridecon")) {
+								switch(select("Trompa:Acero:emveretarcon:Oridecon")) {
 								case 1:
-									mes "^3355FFYou tried using wood to fix";
-									mes "this problem, but it seems";
-									mes "to have made it worse.";
-									mes "You'll have to start all over.^000000";
+									mes "^3355FFIntentaste usar madera para arreglar";
+									mes "este problema, pero parece";
+									mes "haberlo empeorado.";
+									mes "Tendrás que empezar de nuevo.^000000";
 									close;
 								case 2:
-									mes "^3355FFYou used steel to weld";
-									mes "all the cracks: the gate is";
-									mes "is starting to look more solid.^000000";
+									mes "^3355FFUsaste acero para soldar";
+									mes "todas las grietas: la puerta está";
+									mes "está empezando a verse más sólido.^000000";
 									set .@rp_temp,.@rp_temp+1;
 									set .@ro_of02,.@ro_of02+1;
 									specialeffect2 EF_REPAIRWEAPON;
 									next;
 									break;
 								case 3:
-									mes "^3355FFYou tried using emveretarcon";
-									mes "to reinforce the gate, but it's";
-									mes "not working well at all.";
-									mes "You'll have to start over.^000000";
+									mes "^3355FFIntentaste usar emveretarcon";
+									mes "para reforzar la puerta, pero es";
+									mes "no funciona nada bien.";
+									mes "Tendrás que empezar de nuevo.^000000";
 									close;
 								case 4:
-									mes "^3355FFYou tried using oridecon,";
-									mes "but it's not working very";
-									mes "well. You'll have to try";
-									mes "something else.^000000";
+									mes "^3355FFIntentaste usar oridecon,";
+									mes "pero no está funcionando muy";
+									mes "Bueno. tendrás que intentarlo";
+									mes "algo más.^000000";
 									close;
 								}
 								break;
 							case 4:
-								mes "^3355FFNow you need to make";
-								mes "sure that the gate is held";
-								mes "together pretty solidly.^000000";
+								mes "^3355FFAhora necesitas hacer";
+								mes "Asegúrese de que la puerta esté sujeta";
+								mes "juntos de manera bastante sólida.^000000";
 								next;
-								switch(select("Trunk:Steel:Emveretarcon:Oridecon")) {
+								switch(select("Trompa:Acero:emveretarcon:Oridecon")) {
 								case 1:
-									mes "^3355FFYou tried using wood to fix";
-									mes "this problem, but it seems";
-									mes "to have made it worse.";
-									mes "You'll have to start all over.^000000";
+									mes "^3355FFIntentaste usar madera para arreglar";
+									mes "este problema, pero parece";
+									mes "haberlo empeorado.";
+									mes "Tendrás que empezar de nuevo.^000000";
 									close;
 								case 2:
-									mes "^3355FFYou tried using steel,";
-									mes "but it's not working very";
-									mes "well. You'll have to try";
-									mes "something else.^000000";
+									mes "^3355FFIntentaste usar acero,";
+									mes "pero no está funcionando muy";
+									mes "Bueno. tendrás que intentarlo";
+									mes "algo más.^000000";
 									close;
 								case 3:
-									mes "^3355FFYou successfully used";
-									mes "the emveretarcon to repair";
-									mes "much of the gate's damage.^000000";
+									mes "^3355FFUsaste exitosamente";
+									mes "el emveretarcon para reparar";
+									mes "gran parte del daño de la puerta.^000000";
 									set .@rp_temp,.@rp_temp+1;
 									set .@ro_of02,.@ro_of02+1;
 									specialeffect2 EF_REPAIRWEAPON;
 									next;
 									break;
 								case 4:
-									mes "^3355FFYou tried using oridecon,";
-									mes "but it's not working very";
-									mes "well. You'll have to try";
-									mes "something else.^000000";
+									mes "^3355FFIntentaste usar oridecon,";
+									mes "pero no está funcionando muy";
+									mes "Bueno. tendrás que intentarlo";
+									mes "algo más.^000000";
 									close;
 								}
 							}
 						}
 					}
-					mes "^3355FFWell, it looks like";
-					mes "you're just about done";
-					mes "with repairing the gate.^000000";
+					mes "^3355FFBueno, parece que";
+					mes "ya casi terminaste";
+					mes "con la reparación de la puerta.^000000";
 					next;
 					if (!agitcheck2()) {
-						mes "^3355FFUnfortunately, the Fortress";
-						mes "Gate can't be reconstructed:";
-						mes "the Emperium is no longer here.^000000";
+						mes "^3355FFDesafortunadamente, la Fortaleza";
+						mes "La puerta no se puede reconstruir:";
+						mes "el Emperium ya no está aquí.^000000";
 						close;
 					}
 					else {
 						if (.@rp_temp == .@ro_of01) {
-							mes "^3355FFThe Fortress Gate has";
-							mes "been successfully repaired!^000000";
+							mes "^3355FFLa Puerta de la Fortaleza tiene";
+							mes "ha sido reparado con éxito!^000000";
 							delitem 1019,30; //Wooden_Block
 							delitem 999,10; //Steel
 							delitem 1011,10; //Emveretarcon
@@ -1301,20 +1302,20 @@ OnEnable:
 							if (.@num == 1) set .@str$,"1st";
 							else if (.@num == 2) set .@str$,"2nd";
 							else if (.@num == 3) set .@str$,"3rd";
-							mapannounce strnpcinfo(4),"The "+.@str$+" Fortress Gate has been reconstructed!",bc_map,"0x00ff00";
+							mapannounce strnpcinfo(4),"El"+.@str$+"¡La Puerta de la Fortaleza ha sido reconstruida!",bc_map,"0x00ff00";
 							if (.@num == 1) setd .@var$+"[2]",0;
 							else {
 								setarray getd(.@var$+"["+.@num+"]"),2,0;
-								donpcevent "Control Device0"+(.@num-1)+"#"+strnpcinfo(2)+"::OnEnable";
+								donpcevent "Disp. Control0"+(.@num-1)+"#"+strnpcinfo(2)+"::OnEnable";
 							}
 							end;
 						}
 						else {
-							mes "^3355FFThe wall has been breached,";
-							mes "and the attempt to repair the";
-							mes "Fortress Gate has failed.";
-							mes "You lost some of your";
-							mes "repair resources...^000000";
+							mes "^3355FFEl muro ha sido traspasado,";
+							mes "y el intento de reparar el";
+							mes "La Puerta de la Fortaleza ha fallado.";
+							mes "Perdiste algo de tu";
+							mes "recursos de reparación...^000000";
 							delitem 984,2; //Oridecon
 							delitem 999,4; //Steel
 							delitem 1019,14; //Wooden_Block
@@ -1324,9 +1325,9 @@ OnEnable:
 					}
 				}
 				else {
-					mes "^3355FFYou can't attempt to repair";
-					mes "the Fortress Gate if you don't";
-					mes "have all the needed materials.^000000";
+					mes "^3355FFNo puedes intentar reparar";
+					mes "la Puerta de la Fortaleza si no lo haces";
+					mes "tener todos los materiales necesarios.^000000";
 					close;
 				}
 			}
@@ -1393,11 +1394,11 @@ OnEnable:
 	else if (.@defence > 30) set getd(".MyMobCount_"+charat(strnpcinfo(1),4)+strnpcinfo(2)),3;
 	else if (.@defence > 10) set getd(".MyMobCount_"+charat(strnpcinfo(1),4)+strnpcinfo(2)),2;
 	if (.@w[4] && .@z)
-		guardian strnpcinfo(2),.@w[4],.@w[5],"Guardian Soldier",1899,strnpcinfo(0)+"::OnGuardianDied";
+		guardian strnpcinfo(2),.@w[4],.@w[5],"Soldado Guardián",1899,strnpcinfo(0)+"::OnGuardianDied";
 	else if (.@defence < 11) {
 		set getd(".MyMobCount_"+charat(strnpcinfo(1),4)+strnpcinfo(2)),2;
 		set .@i,(.@z)?2:0;
-		guardian strnpcinfo(2),.@w[.@i],.@w[.@i+1],"Guardian Soldier",1899,strnpcinfo(0)+"::OnGuardianDied";
+		guardian strnpcinfo(2),.@w[.@i],.@w[.@i+1],"Soldado Guardián",1899,strnpcinfo(0)+"::OnGuardianDied";
 	}
 	else for(set .@i,1; .@i<getd(".MyMobCount_"+charat(strnpcinfo(1),4)+strnpcinfo(2)); set .@i,.@i+1)
 		callsub OnSummon,.@i+.@z;
@@ -1405,7 +1406,7 @@ OnEnable:
 	copyarray getd(".x_"+strnpcinfo(2)+"[0]"),.@x[0],22;
 	copyarray getd(".y_"+strnpcinfo(2)+"[0]"),.@y[0],22;
 	setd ".timer_"+charat(strnpcinfo(1),4)+strnpcinfo(2),4+.@z;
-	setarray .count$[5],"1st","2nd","3rd","4th","5th";
+	setarray .count$[5],"1.o","2.o","3.o","4.o","5.o";
 	initnpctimer;
 	end;
 
@@ -1419,8 +1420,8 @@ OnTimer3600000:
 	setd .@var$, getd(.@var$)+1;
 	set getd(".MyMobCount_"+charat(strnpcinfo(1),4)+strnpcinfo(2)),getd(".MyMobCount_"+charat(strnpcinfo(1),4)+strnpcinfo(2))+1;
 	callsub OnSummon,getd(.@var$);
-	setarray .count$[5],"1st","2nd","3rd","4th","5th";
-	mapannounce strnpcinfo(2),"The "+.count$[getd(.@var$)]+" Guardian has been summoned from the Gate House.",bc_map,"0xff4500";
+	setarray .count$[5],"1.o","2.o","3.o","4.o","5.o";
+	mapannounce strnpcinfo(2),"El "+.count$[getd(.@var$)]+" guardián ha sido invocado desde la Casa de Puerta.",bc_map,"0xff4500";
 	if (getd(.@var$) == 9) {
 		setd .@var$,0;
 		stopnpctimer;
@@ -1444,7 +1445,7 @@ OnTimer3900000:
 	end;
 
 OnSummon:
-	guardian strnpcinfo(2),getd(".x_"+strnpcinfo(2)+"["+getarg(0)+"]"),getd(".y_"+strnpcinfo(2)+"["+getarg(0)+"]"),"Guardian Soldier",1899,strnpcinfo(0)+"::OnGuardianDied";
+	guardian strnpcinfo(2),getd(".x_"+strnpcinfo(2)+"["+getarg(0)+"]"),getd(".y_"+strnpcinfo(2)+"["+getarg(0)+"]"),"Soldado Guardián",1899,strnpcinfo(0)+"::OnGuardianDied";
 	return;
 
 OnGuardianDied:
@@ -1480,7 +1481,7 @@ OnEnable:
 	}
 	set .@num, atoi(charat(strnpcinfo(1),2));
 	set .@j,(.@num == 1)?0:2;
-	guardian strnpcinfo(2),.@i[.@j],.@i[.@j+1],((.@num == 1)?"1st":"2nd")+" Guardian Stone",1906+.@num,strnpcinfo(0)+"::OnGuardianStoneDied";
+	guardian strnpcinfo(2),.@i[.@j],.@i[.@j+1],((.@num == 1)?"1a":"2a")+" Piedra Guardian",1906+.@num,strnpcinfo(0)+"::OnGuardianStoneDied";
 	end;
 
 OnDisable:
@@ -1496,10 +1497,10 @@ OnGuardianStoneDied:
 	if (getd(.@var$+"[0]") == 1 || getd(.@var$+"[0]") == 2) set .@destroyed, .@destroyed+1;
 	if (getd(.@var$+"[1]") == 1 || getd(.@var$+"[1]") == 2) set .@destroyed, .@destroyed+1;
 	if (.@destroyed == 2) {
-		mapannounce strnpcinfo(2),"All of the Guardian Stones have been destroyed!",bc_map,"0x00ff00";
+		mapannounce strnpcinfo(2),"¡Todas las Piedras Guardián han sido destruidas!",bc_map,"0x00ff00";
 		donpcevent "RL0#"+strnpcinfo(2)+"::OnDisable";
 	}
-	else mapannounce strnpcinfo(2),"The "+((.@num == 1)?"1st":"2nd")+" Guardian Stone has been destroyed!",bc_map,"0x00ff00";
+	else mapannounce strnpcinfo(2),"¡La "+((.@num == 1)?"1a":"2a")+" Piedra Guardian ha sido destruida!",bc_map,"0x00ff00";
 	donpcevent "gard"+.@num+"#"+strnpcinfo(2)+"::OnReset";
 	initnpctimer;
 	end;
@@ -1507,7 +1508,7 @@ OnGuardianStoneDied:
 OnTimer300000:
 	set .@num, atoi(charat(strnpcinfo(1),2));
 	set .@str$,substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
-	donpcevent ((.@num == 1)?"1st":"2nd")+" Guardian Stone#"+.@str$+"::OnEnable";
+	donpcevent ((.@num == 1)?"1a":"2a")+" Piedra Guardian#"+.@str$+"::OnEnable";
 	setd "$agit_"+.@str$+"["+(atoi(charat(strnpcinfo(1),2))-1)+"]",2;
 	stopnpctimer;
 	end;
@@ -1694,7 +1695,7 @@ OnBarrierDestroyed:
 		set .@var$,substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
 		setd "$agit_"+.@var$+"["+(.@num+1)+"]",1;
 		setarray .@count$[0],"1st","2nd","3rd";
-		mapannounce strnpcinfo(2),"The "+.@count$[.@num-1]+" Fortress Gate is destroyed.",bc_map,"0x00ff00";
+		mapannounce strnpcinfo(2),"El"+.@count$[.@num-1]+"La puerta de la fortaleza está destruida.",bc_map,"0x00ff00";
 		delwall .@var$+"_"+strnpcinfo(1);
 	}
 	end;
@@ -1711,32 +1712,32 @@ OnDisable:
 //============================================================
 function	script	LinkFlag	{
 	if (!getcharid(2) || getcharid(2) != getcastledata(strnpcinfo(4),CD_GUILD_ID)) end;
-	if (getarg(0) == "Convenience Facility") {
-		mes "^3355FFThis is the Stronghold";
-		mes "Teleport Service. Would";
-		mes "you like to teleport to the";
-		mes "Convenience Facility for";
-		mes "guild members?^000000";
-		if(select("Go to Convenience Facility:Cancel") == 1)
+	if (getarg(0) == "Instalaciones") {
+		mes "^3355FFEsta es la Fortaleza";
+		mes "Servicio de teletransporte. Quería";
+		mes "te gusta teletransportarte al";
+		mes "Instalación de conveniencia para";
+		mes "¿Miembros del gremio?^000000";
+		if(select("Ir al centro de conveniencia:Cancelar") == 1)
 			warp strnpcinfo(4),getarg(1),getarg(2);
 		close;
 	}
-	if (getarg(0) == "Emperium Center") {
-		mes "^3355FFThis is the Stronghold";
-		mes "Teleport Service. Would";
-		mes "you like to teleport to";
-		mes "the Emperium Center?^000000";
-		if(select("Teleport:Cancel") == 1)
+	if (getarg(0) == "Centro Emperium") {
+		mes "^3355FFEsta es la Fortaleza";
+		mes "Servicio de teletransporte. Quería";
+		mes "te gusta teletransportarte a";
+		mes "el Emperium Centro?^000000";
+		if(select("Teletransportarse:Cancelar") == 1)
 			warp strnpcinfo(4),getarg(1),getarg(2);
 		close;
 	}
-	mes "^3355FFThis is the Stronghold";
-	mes "Teleport Service. Please";
-	mes "choose a destination";
-	mes "within the stronghold.^000000";
+	mes "^3355FFEsta es la Fortaleza";
+	mes "Servicio de teletransporte. Por favor";
+	mes "elige un destino";
+	mes "dentro de la fortaleza.^000000";
 	for(set .@i,0; .@i<getargcount(); set .@i,.@i+3)
 		set .@menu$, .@menu$+getarg(.@i)+":";
-	set .@menu$, .@menu$+"Cancel";
+	set .@menu$, .@menu$+"Cancelar";
 	set .@i, select(.@menu$)-1;
 	if (.@i != getargcount()/3)
 		warp strnpcinfo(4),getarg(.@i*3+1),getarg(.@i*3+2);
@@ -1750,22 +1751,22 @@ function	script	ReturnFlag	{
 	set .@str$, (compare(strnpcinfo(4),"aru"))?"Arunafeltz":"Schwarzwald";
 	.@GID =  getcastledata(.@map$,CD_GUILD_ID);
 	if (!.@GID) {
-		mes "[ "+.@str$+" Royal Edict ]";
-		mes "The Holy Kingdom of";
-		mes .@str$+" declares that";
-		mes "one has yet to claim lordship";
-		mes "over this stronghold. The one";
-		mes "that breaks the Emperium will";
-		mes "be recognized as its new owner.";
+		mes "[ "+.@str$+"Edicto Real]";
+		mes "El Santo Reino de";
+		mes .@str$+"declara que";
+		mes "uno todavía tiene que reclamar el señorío";
+		mes "sobre esta fortaleza. el uno";
+		mes "que rompe la voluntad Emperium";
+		mes "ser reconocido como su nuevo dueño.";
 		close;
 	}
 	if (getcharid(2) == .@GID && getarg(1,0)) {
-		mes "[ Ringing Voice ]";
-		mes "Courageous one,";
-		mes "do you wish to return";
-		mes "to your stronghold?";
+		mes "[Voz de timbre]";
+		mes "valiente,";
+		mes "deseas volver";
+		mes "a tu fortaleza?";
 		next;
-		if(select("Return to the Stronghold:Cancel") == 1 && getcharid(2) == getcastledata(.@map$,CD_GUILD_ID)) {
+		if(select("Regreso a la Fortaleza:Cancelar") == 1 && getcharid(2) == getcastledata(.@map$,CD_GUILD_ID)) {
 			if (compare(.@map$,"arug")) {
 				if (.@map$ == "arug_cas01") setarray .@i[0],67,193;
 				else if (.@map$ == "arug_cas02") setarray .@i[0],43,256;
@@ -1780,30 +1781,30 @@ function	script	ReturnFlag	{
 		}
 		close;
 	}
-	mes "[ "+.@str$+" Royal Edict ]";
-	mes "The Holy Kingdom of";
-	mes .@str$+" decrees that";
-	mes "this stronghold is owned";
-	mes "by the ^FF0000"+getguildname(.@GID)+"^000000 Guild.";
+	mes "[ "+.@str$+"Edicto Real]";
+	mes "El Santo Reino de";
+	mes .@str$+"decreta que";
+	mes "esta fortaleza es propiedad";
+	mes "por el ^FF0000"+getguildname(.@GID)+"^000000.";
 	next;
-	mes "[ "+.@str$+" Royal Edict ]";
-	mes "^FF0000"+getguildmaster(.@GID)+"^000000 is";
-	mes "Guild Master of ^FF0000"+getguildname(.@GID)+"^000000.";
-	mes "Any that object must claim this";
-	mes "stronghold through strength of";
-	mes "steel and magic during the";
-	mes "appointed Guild Siege times.";
+	mes "[ "+.@str$+"Edicto Real]";
+	mes "^FF0000"+getguildmaster(.@GID)+"^000000 es";
+	mes "Maestro del gremio de ^FF0000"+getguildname(.@GID)+"^000000.";
+	mes "Cualquier objeto debe reclamar esto.";
+	mes "fortaleza a través de la fuerza de";
+	mes "acero y magia durante el";
+	mes "tiempos de asedio del gremio designados.";
 	close;
 }
 
 // Treasure Room Switches
 //============================================================
--	script	Switch#template	-1,{
+-	script	Interruptor#template	-1,{
 	mes " ";
-	mes "^3355FFWill you pull";
-	mes "this small lever?^000000";
+	mes "^3355FF¿Quieres tirar?";
+	mes "¿Esta pequeña palanca?^000000";
 	next;
-	if(select("Pull Lever:Cancel") == 2) close;
+	if(select("Palanca de tracción:Cancelar") == 2) close;
 	if (compare(strnpcinfo(4),"arug")) {
 		if (strnpcinfo(4) == "arug_cas01") setarray .@i[0],121,357;
 		else if (strnpcinfo(4) == "arug_cas02") setarray .@i[0],387,323;
@@ -1820,11 +1821,11 @@ function	script	ReturnFlag	{
 
 // Guild Dungeon Warps
 //============================================================
--	script	Sunflower#template	-1,{
+-	script	Girasol#template	-1,{
 	if (getcharid(2) == getcastledata(strnpcinfo(4),CD_GUILD_ID)) {
-		mes "- It's an amazingly huge sunflower; as big as a human! ... You feel something mysterious emanating from the flower. -";
+		mes "- Es un girasol increíblemente enorme; ¡tan grande como un humano! ... Sientes algo misterioso que emana de la flor. -";
 		next;
-		switch(select("Hold the stem.:Do nothing.")) {
+		switch(select("Sostenga el tallo.:No hagas nada.")) {
 		case 1:
 			if (compare(strnpcinfo(4),"arug")) {
 				set .@map$,"arug_dun01";
@@ -1840,7 +1841,7 @@ function	script	ReturnFlag	{
 			warp .@map$,.@mapx[.@i],.@mapy[.@i];
 			close;
 		case 2:
-			mes "It's too scary to touch unknown things.";
+			mes "Da demasiado miedo tocar cosas desconocidas.";
 			close;
 		}
 	}

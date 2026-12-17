@@ -10,24 +10,24 @@
 
 gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 	if (BaseLevel < 130) {
-		mes "[Marry Jay]";
-		mes "Your base level is too low, come back when you hit level 130.";
+		mes "[Casarse Jay]";
+		mes "Tu nivel base es demasiado bajo, vuelve cuando alcances el nivel 130.";
 		close;
 	}
-	mes "^ff0000If you do any monster processing, such as monster taming within the dungeon, it won't count towards your progress. Please take note.^000000";
+	mes "^ff0000Si realizas cualquier tipo de procesamiento de monstruos, como domesticar monstruos dentro de la mazmorra, no contará para tu progreso. Por favor, toma nota.^000000";
 	next;
 	.@day = gettime(DT_DAYOFWEEK);
 	if (.@day != FRIDAY) {
-		mes "[Marry Jay]";
-		mes "Oh, a curious onlooker? I'm Marry Jay, the person in charge of Fridays among the days of the week.";
+		mes "[Casarse Jay]";
+		mes "Oh, ¿un curioso espectador? Soy Marry Jay, la persona a cargo de los viernes entre los días de la semana.";
 		next;
-		select( "When is the opening time?" );
-		mes "[Marry Jay]";
-		mes "The dungeon will be open during:";
-		mes "^0000FFFriday 00:00 ~ Friday 23:59^000000";
+		select( "¿Cuál es el horario de apertura?" );
+		mes "[Casarse Jay]";
+		mes "El mazmorra estará abierto durante:";
+		mes "^0000FFViernes 00:00 ~ Viernes 23:59^000000";
 		next;
-		mes "[Marry Jay]";
-		mes "I hope to see you when Friday arrives~";
+		mes "[Casarse Jay]";
+		mes "Espero verte cuando llegue el viernes~";
 		close;
 	}
 	.@md_name$ = "Friday Dungeon";
@@ -37,64 +37,64 @@ gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 		break;
 	case 0:
 	case 1:
-		mes "[Marry Jay]";
-		mes "Sorry, but the entry period to the " + .@md_name$ + " has expired.";
-		mes "Take a rest while waiting for the dungeon to be available again.";
+		mes "[Casarse Jay]";
+		mes "Lo siento, pero el período de inscripción para el" + .@md_name$ + "ha expirado.";
+		mes "Descansa mientras esperas a que la mazmorra esté disponible nuevamente.";
 		close;
 	case 2:
 		erasequest 12379;
-		mes "[Marry Jay]";
-		mes "The cooldown has expired.";
-		mes "You may re-enter the Memorial Dungeon.";
+		mes "[Casarse Jay]";
+		mes "El tiempo de espera terminó.";
+		mes "Puedes volver a entrar a la Mazmorra Conmemorativa.";
 		close;
 	}
-	mes "[Marry Jay]";
-	mes "You came just in time.";
-	mes "The memorial dungeon is just ready to be opened.";
-	mes "Would you like to enter now?";
+	mes "[Casarse Jay]";
+	mes "Llegaste justo a tiempo.";
+	mes "La mazmorra conmemorativa está lista para ser abierta.";
+	mes "¿Te gustaría entrar ahora?";
 	next;
 
 	if (is_party_leader() == true)
-		.@menu$ = "Prepare Friday Memorial";
+		.@menu$ = "Preparar el Memorial del viernes";
 
-	switch( select( .@menu$, "Enter Friday Memorial", "Cancel" ) ) {
+	switch( select( .@menu$, "Ingresar Memorial del Viernes", "Cancelar" ) ) {
 	case 1:
 		instance_create(.@md_name$);
-		mes "[Marry Jay]";
-		mes "The Memorial Dungeon has been created.";
-		mes "You may now enter.";
+		mes "[Casarse Jay]";
+		mes "La Mazmorra Conmemorativa ha sido creada.";
+		mes "Ya puedes entrar.";
 		close;
 	case 2:
 		switch( instance_enter(.@md_name$) ) {
 		case IE_NOMEMBER:
 			if (is_party_leader() == true)
 				end;
-			mes "Only party members can enter this Memorial dungeon.";
+			mes "Solo los miembros del grupo pueden entrar en esta mazmorra conmemorativa.";
 			close;
 		case IE_NOINSTANCE:
 			if (is_party_leader() == true) {
-				mes "There is no Memorial Dungeon registered.";
+				mes "No hay ninguna Mazmorra Conmemorativa registrada.";
 				close;
 			}
-			mes "The Friday Memorial Dungeon does not exist.";
-			mes "Your party leader has not yet created the Memorial dungeon.";
+			mes "La Mazmorra Conmemorativa del Viernes no existe.";
+			mes "El líder de tu grupo aún no ha creado la mazmorra del Memorial.";
 			close;
 		case IE_OTHER:
-			mes "An unknown error occurred.";
+			mes "Ocurrió un error desconocido.";
 			close;
 		case IE_OK:
-			mes "[Marry Jay]";
-			mes "Off you go!";
-			mapannounce "gef_tower", "" + strcharinfo(0) + " of the party, " + getpartyname( getcharid(1) ) + ", is entering the " + .@md_name$ + ".", bc_map, 0xFF99;
+			mes "[Casarse Jay]";
+			mes "¡Adelante!";
+			mapannounce "torre_gef", "" + strcharinfo(0) + "del grupo," + getpartyname( getcharid(1) ) + ", está entrando en el" + .@md_name$ + ".", bc_map, 0xFF99;
 			if (isbegin_quest(12379) < 1)
 				setquest 12379;
 			end;
 		}
 		end;
 	case 3:
-		mes "[Marry Jay]";
-		mes "You have not prepared?";
-		mes "Can't really help it I guess";
+		mes "[Casarse Jay]";
+		mes "¿No te has preparado?";
+		mes "Supongo que realmente no puedo evitarlo";
 		close;
 	}
 	end;
@@ -106,11 +106,11 @@ gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 1@md_gef,110,129,6	script	Marry Jay#0_1	4_F_JOB_BLACKSMITH,{
 	if (is_party_leader() == false)
 		end;
-	mes "[Marry Jay]";
-	mes "Before we start setting up the environment here, we'll give you the chance to choose an appropriate difficulty level.";
-	mes "I could make my own choice, but each person handles it differently based on their abilities.";
+	mes "[Casarse Jay]";
+	mes "Antes de que comencemos a configurar el entorno aquí, te daremos la oportunidad de elegir un nivel de dificultad apropiado.";
+	mes "Podría hacer mi propia elección, pero cada persona lo maneja de manera diferente según sus habilidades.";
 	next;
-	switch( select( "Cancel", "LV130 ~ 199", "LV200 + " ) ) {
+	switch( select( "Cancelar", "LV130 ~ 199", "LV200 +" ) ) {
 	case 1:
 		close;
 	case 2:
@@ -120,8 +120,8 @@ gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 		break;
 	case 3:
 		if (BaseLevel < 200) {
-			mes "[Marry Jay]";
-			mes "You can't choose this difficulty, because your base level is below 200.";
+			mes "[Casarse Jay]";
+			mes "No puedes elegir esta dificultad, porque tu nivel base está por debajo de 200.";
 			close;
 		}
 		'hard = 1;
@@ -129,14 +129,14 @@ gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 		break;
 	}
 	if (BaseLevel < 'mob[0]) {
-		mes "[Marry Jay]";
-		mes "Your base level is too low to select this, you need to be level " + 'mob[0] + " or above.";
+		mes "[Casarse Jay]";
+		mes "Tu nivel base es demasiado bajo para seleccionar esto, necesitas estar al nivel" + 'mob[0] + "o superior.";
 		close;
 	}
 	close2;
-	npctalk "Now, this place is about to become a hunting ground. I'll get out and close the front door.";
+	npctalk "Ahora, este lugar está a punto de convertirse en un terreno de caza. Saldré y cerraré la puerta principal.";
 	sleep 4000;
-	npctalk "Good Luck~";
+	npctalk "Buena suerte~";
 	sleep 3000;
 	if ('step == 0) {
 		'step = 1;
@@ -193,42 +193,42 @@ OnInstanceInit:
 
 
 1@md_gef,110,129,6	script(DISABLED)	Mary Juj#0_2	4_F_JOB_BLACKSMITH,{
-	npctalk "Hello";
+	npctalk "Hola";
 	end;
 }
 
 1@md_gef,183,222,5	script(DISABLED)	The Stranger#cadaver	4_TOWER_11,{
-	mes "It is a stranger's corpse.";
-	mes "Perhaps he died while wandering in this place on the search for treasure.";
+	mes "Es el cadáver de un extraño.";
+	mes "Quizás murió mientras vagaba por este lugar en busca de tesoro.";
 	next;
-	if (select( "Calm down", "Investigate the body" ) == 1) {
-		mes "You respect the dead and decided to leave the body alone.";
+	if (select( "Tranquilo", "Investigar el cuerpo" ) == 1) {
+		mes "Respetas a los muertos y decidiste dejar el cuerpo en paz.";
 		close;
 	}
-	mes "Looking at a hastily scribbled note in his pocket, perhaps the adventurer's name was Walter.";
+	mes "Mirando una nota garabateada apresuradamente en su bolsillo, quizás el nombre del aventurero era Walter.";
 	next;
-	mes "[Adventurer's Log]";
-	mes "My name is Walter. For the adventurers who will visit this place in the future, I'm leaving this so that you don't make the same mistake again.";
+	mes "[Diario del Aventurero]";
+	mes "Mi nombre es Walter. Para los aventureros que visiten este lugar en el futuro, dejo esto para que no cometan el mismo error nuevamente.";
 	next;
-	mes "[Adventurer's Log]";
-	mes "On the first day, I curiously put my hand on the slab of a strange Sculpture nearby.";
-	mes "...and I awokened something that I should not have.";
+	mes "[Diario del Aventurero]";
+	mes "El primer día, curiosamente puse mi mano sobre la losa de una extraña escultura cercana.";
+	mes "...y desperté algo que no debería haber despertado.";
 	next;
-	mes "[Adventurer's Log]";
-	mes "Right now the revived ancient king is wandering in front of me.";
-	mes "Perhaps he has no memories of his previous life.";
-	mes "One thing is certain, he will kill me.";
+	mes "[Diario del Aventurero]";
+	mes "En este momento, el rey antiguo resucitado está vagando frente a mí.";
+	mes "Quizás él no tenga recuerdos de su vida anterior.";
+	mes "Una cosa es segura, él me matará.";
 	next;
-	mes "[Adventurer's Log]";
-	mes "To the adventurers who will visit this place in the future, I hope you do not make the same mistake as me.";
-	mes "If you do see a suspicious slab, do not show any interest and pass by it.";
+	mes "[Diario del Aventurero]";
+	mes "A los aventureros que visiten este lugar en el futuro, espero que no cometan el mismo error que yo.";
+	mes "Si ves una losa sospechosa, no muestres ningún interés y pásala de largo.";
 	next;
-	mes "[Adventurer's Log]";
-	mes "Again, never touch the slab. Whatever temptation you may have.";
+	mes "[Diario del Aventurero]";
+	mes "De nuevo, nunca toques la losa. Cualquiera que sea la tentación que tengas.";
 	if ('freestones != 0)
 		close;
 	next;
-	mes "Several craft stones fall from his body. They were probably collected while exploring this place.";
+	mes "Varias piedras artesanales caen de su cuerpo. Probablemente fueron recolectadas mientras exploraba este lugar.";
 	close2;
 	if ('freestones == 0) {
 		'freestones = 1;
@@ -244,40 +244,40 @@ OnInstanceInit:
 
 1@md_gef,199,73,0	script(DISABLED)	Bizzare Sculpture#boss	CLEAR_NPC,{
 	if ('count < 100) {
-		mes "It is a strange sculpture with a lot of dust piled up. I don't see anything suspicious.";
+		mes "Es una escultura extraña con mucho polvo acumulado. No veo nada sospechoso.";
 		close;
 	}
 	if ('boss_actv >= 1) {
-		mes "Craft Stones have been melted by a powerful force into the sockets.";
-		mes "Seems like the sockets can't be used for a while.";
+		mes "Las piedras de artesanía han sido fundidas por una fuerza poderosa en las ranuras.";
+		mes "Parece que los enchufes no se pueden usar por un tiempo.";
 		close;
 	}
-	mes "At some point, the accumulated dust scatters, and 10 hollow holes are visible on the slab under the sculpture.";
+	mes "En algún momento, el polvo acumulado se dispersa, y 10 agujeros huecos son visibles en la losa bajo la escultura.";
 	next;
-	mes "Each of the 10 hollow sockets seem to perfectly fit a craft stone.";
+	mes "Cada una de las 10 cavidades huecas parece encajar perfectamente con una piedra de artesanía.";
 	next;
-	if (select( "Ignore", "Try inserting craft stones" ) == 1)
+	if (select( "Ignorar", "Intenta insertar piedras de artesanía" ) == 1)
 		end;
 	if (countitem(25235) < 10) {
-		mes "Craft Stones have been melted by a powerful force into the sockets.";
-		mes "Seems like the sockets can't be used for a while.";
+		mes "Las piedras de artesanía han sido fundidas por una fuerza poderosa en las ranuras.";
+		mes "Parece que los enchufes no se pueden usar por un tiempo.";
 		close;
 	}
-	mes "When you insert a craft stone into a hole, it emits a bright light and melts.";
+	mes "Cuando insertas una piedra de artesanía en un agujero, emite una luz brillante y se derrite.";
 	next;
 	delitem 25235,10;
 	specialeffect EF_ANGELUS;
 
 	if (rand(1,10) == 10) {
-		mes "Something seems to have changed in the air around me.";
-		instance_announce 0, "Lord of the Dead: Who Awakened Me? I will meet you in person and ask you why.", bc_map, "0xFFFF00";
+		mes "Parece que algo ha cambiado en el aire a mi alrededor.";
+		instance_announce 0, "Señor de los Muertos: ¿Quién me despertó? Te encontraré en persona y te preguntaré por qué.", bc_map, "0xFFFF00";
 		if ('boss_actv == 0) {
 			'boss_actv = 1;
 			monster 'map_md_gef$,210,110,"Lich King",'mob[1],1;
 		}
 	}
 	else {
-		mes "But nothing else happened.";
+		mes "Pero no pasó nada más.";
 		close2;
 		if ('boss_actv == 0) {
 			disablenpc();	// Disable NPC for 5 minutes when MVP didn't spawn.
@@ -328,7 +328,7 @@ OnTimer300000:
 
 OnStart:
 	enablenpc();
-	instance_announce 0, "A treasure chest appeared somewhere in the dungeon. It'll disappear after a while, so let's find it.", bc_map, "0xff5500";
+	instance_announce 0, "Un cofre del tesoro apareció en algún lugar de la mazmorra. Desaparecerá después de un tiempo, así que vamos a encontrarlo.", bc_map, "0xff5500";
 	initnpctimer;
 	end;
 OnTimer180000:	//3min before chest disappears
@@ -342,63 +342,63 @@ OnTimer180000:	//3min before chest disappears
 
 
 //Merchant
-gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
+gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 	disable_items;
 	function F_equip_menu;
 	function F_enchant;
 
 	if (checkweight(1201,1) == 0) {
-		mes "You have too many kinds of objects. Clear your inventory.";
+		mes "Tienes demasiados tipos de objetos. Vacía tu inventario.";
 		close;
 	}
 	if (MaxWeight - Weight < 10000) {
-		mes "Can't continue because you have too many heavy objects. Reduce your total weight by clearing your inventory.";
+		mes "No puedes continuar porque tienes demasiados objetos pesados. Reduce tu peso total vaciando tu inventario.";
 		close;
 	}
-	mes "[Amateur Collector]";
-	mes "If you bring me a " + mesitemlink(25235, false) + ", I can enchant a wonderful effect on your accessory!";
+	mes "[Coleccionista Amateur]";
+	mes "Si me traes un" + mesitemlink(25235, false) + ", ¡puedo encantar un efecto maravilloso en tu accesorio!";
 	next;
-	switch( select( "What can you do with the Crafting Stone?", "Accessory Enchantment", "Reset Enchant" ) ) {
+	switch( select( "¿Qué puedes hacer con la Piedra de Artesanía?", "Encantamiento de accesorio", "Reiniciar Encantamiento" ) ) {
 	case 1:
-		mes "[Amateur Collector]";
-		mes "I trade expensive stones from the dungeon in exchange for my craftsmanship. I'm still a beginner, but my skills are passable.";
-		mes "Please take care of me.";
+		mes "[Coleccionista Amateur]";
+		mes "Comercio piedras caras del mazmorra a cambio de mi artesanía. Aún soy principiante, pero mis habilidades son aceptables.";
+		mes "Por favor, cuida de mí.";
 		next;
-		if (select( "I've heard this before.", "I'm listening." ) == 1) {
-			mes "[Amateur Collector]";
-			mes "Is that so?";
+		if (select( "He escuchado esto antes.", "Estoy escuchando." ) == 1) {
+			mes "[Coleccionista Amateur]";
+			mes "¿Es así?";
 			close;
 		}
-		mes "[Amateur Collector]";
-		mes "By using the Craft Stone, I can enchant one of your accessories with abilities.";
+		mes "[Coleccionista Amateur]";
+		mes "Usando la Piedra de Artesanía, puedo encantar uno de tus accesorios con habilidades.";
 		next;
-		mes "[Amateur Collector]";
-		mes "I need 10 x " + mesitemlink(25235, false) + " and 100,000 Zeny.";
-		mes "There is no failure in the enchantment process.";
+		mes "[Coleccionista Amateur]";
+		mes "Necesito 10 x" + mesitemlink(25235, false) + "y 100,000 Zeny.";
+		mes "No hay fracaso en el proceso de encantamiento.";
 		next;
-		mes "[Amateur Collector]";
-		mes "However ^0000FFif the accessory has a random option, the random option will be removed after enchantment.^000000";
+		mes "[Coleccionista Amateur]";
+		mes "Sin embargo, ^0000FFsi el accesorio tiene una opción aleatoria, la opción aleatoria se eliminará después del encantamiento.^000000";
 		next;
-		select( "Anything else?" );
-		mes "[Amateur Collector]";
-		mes "Cards slotted to the accessory will remain after the enchantement.";
+		select( "¿Algo más?" );
+		mes "[Coleccionista Amateur]";
+		mes "Las cartas colocadas en el accesorio permanecerán después del encantamiento.";
 		next;
-		mes "[Amateur Collector]";
-		mes "A reset is possible, but I can't say that I'm experienced.";
-		mes "My success rate is:";
-		mes "Royal Ring: 80%";
-		mes "Other Accessory: 20%";
+		mes "[Coleccionista Amateur]";
+		mes "Un reinicio es posible, pero no puedo decir que tenga experiencia.";
+		mes "Mi tasa de éxito es:";
+		mes "Anillo Real: 80%";
+		mes "Otro accesorio: 20%";
 		next;
-		mes "[Amateur Collector]";
-		mes "^0000FFIf the accessory has a random option, the random option will be removed after initialization.^000000";
+		mes "[Coleccionista Amateur]";
+		mes "^0000FFSi el accesorio tiene una opción aleatoria, la opción aleatoria se eliminará después de la inicialización.^000000";
 		close;
 	case 2:
 		.@type = 1;
-		.@type_name$ = "enchant";
+		.@type_name$ = "encantar";
 		break;
 	case 3:
 		.@type = 2;
-		.@type_name$ = "reset";
+		.@type_name$ = "reiniciar";
 		break;
 	}
 
@@ -409,8 +409,8 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 	
 	switch( .@equip_id ) {
 	case 0:
-		mes "[Amateur Collector]";
-		mes "Please equip your accessory.";
+		mes "[Coleccionista Amateur]";
+		mes "Por favor, equipa tu accesorio.";
 		close;
 	case 28483:
 	case 2601:
@@ -536,8 +536,8 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 	case 2956:
 		break;
 	default:
-		mes "[Amateur Collector]";
-		mes "I cannot " + .@type_name$ + " this " + mesitemlink(.@equip_id, false) + " accessory.";
+		mes "[Coleccionista Amateur]";
+		mes "No puedo" + .@type_name$ + "esto" + mesitemlink(.@equip_id, false) + "accesorio.";
 		close;
 	}
 
@@ -545,16 +545,16 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 		switch( .@equip_id ) {
 		case 28483:	//Royal Ring Enchantment
 			if (.@equip_card[2] != 0) {
-				mes "[Amateur Collector]";
-				mes "The " + mesitemlink(.@equip_id, false) + " already has maximum enchantment.";
-				mes "I cannot work on this any further.";
+				mes "[Coleccionista Amateur]";
+				mes "The " + mesitemlink(.@equip_id, false) + "ya tiene el encantamiento máximo.";
+				mes "No puedo trabajar en esto más.";
 				close;
 			}
 			.@pos = .@equip_card[3] != 0 ? 2 : 3;
-			mes "[Amateur Collector]";
-			mes "Please select an enchantment type~";
+			mes "[Coleccionista Amateur]";
+			mes "Por favor, selecciona un tipo de encantamiento~";
 			next;
-			switch( select( "Physical", "Magical", "Ranged" ) ) {
+			switch( select( "Physical", "Magical", "A distancia" ) ) {
 			case 1:
 				if (.@pos == 2)
 					.@equip_card[2] = F_enchant(2);
@@ -575,21 +575,21 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 				break;
 			}
 			if (.@pos == 2) {
-				mes "[Amateur Collector]";
-				mes "Are you sure to enhance the " + mesitemlink(.@equip_id, false) + "?";
-				mes "^0000FFThere is a no chance of failure^000000.";
+				mes "[Coleccionista Amateur]";
+				mes "¿Estás seguro de mejorar el" + mesitemlink(.@equip_id, false) + "?";
+				mes "^0000FFNo hay ninguna posibilidad de fracaso^000000.";
 				next;
-				if (select( "Yes, please proceed", "Cancel" ) == 2)
+				if (select( "Sí, por favor continúe", "Cancelar" ) == 2)
 					end;
 			}
 			if (countitem(25235) < 10) {
-				mes "[Amateur Collector]";
-				mes "Please bring me 10 x " + mesitemlink(25235, false) + ".";
+				mes "[Coleccionista Amateur]";
+				mes "Por favor tráeme 10 x" + mesitemlink(25235, false) + ".";
 				close;
 			}
 			if (Zeny < 100000) {
-				mes "[Amateur Collector]";
-				mes "I need 100,000 zeny!";
+				mes "[Coleccionista Amateur]";
+				mes "¡Necesito 100,000 zeny!";
 				close;
 			}
 			delitem 25235,10; //Catalyst
@@ -601,32 +601,32 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 
 			delequip .@slot;
 			specialeffect2 EF_REPAIRWEAPON;
-			mes "[Amateur Collector]";
-			mes "The " + mesitemlink(.@equip_id, false) + " has been enchanted!!";
+			mes "[Coleccionista Amateur]";
+			mes "The " + mesitemlink(.@equip_id, false) + "¡ha sido encantado!!";
 			getitem2 .@equip_id,1,1,0,0,.@equip_card[0],.@equip_card[1],.@equip_card[2],.@equip_card[3];
 			close;
 
 		default:	// Normal Accessory Enchantment
 			if (.@equip_card[3] != 0) {
-				mes "[Amateur Collector]";
-				mes "The " + mesitemlink(.@equip_id, false) + " already has an enchant.";
-				mes "I cannot work on this any further.";
+				mes "[Coleccionista Amateur]";
+				mes "The " + mesitemlink(.@equip_id, false) + "ya tiene un encantamiento.";
+				mes "No puedo trabajar en esto más.";
 				close;
 			}
-			mes "[Amateur Collector]";
-			mes "Are you sure you want to enhance the " + mesitemlink(.@equip_id, false) + "?";
-			mes "^0000FFThere is a no chance of failure^000000.";
+			mes "[Coleccionista Amateur]";
+			mes "¿Estás seguro de que quieres mejorar el" + mesitemlink(.@equip_id, false) + "?";
+			mes "^0000FFNo hay ninguna posibilidad de fracaso^000000.";
 			next;
-			if (select( "Yes, please proceed", "Cancel") == 2)
+			if (select( "Sí, por favor continúe", "Cancelar") == 2)
 				end;
 			if (countitem(25235) < 10) {
-				mes "[Amateur Collector]";
-				mes "Please bring me 10 x " + mesitemlink(25235, false) + ".";
+				mes "[Coleccionista Amateur]";
+				mes "Por favor tráeme 10 x" + mesitemlink(25235, false) + ".";
 				close;
 			}
 			if (Zeny < 100000) {
-				mes "[Amateur Collector]";
-				mes "I need 100,000 zeny!";
+				mes "[Coleccionista Amateur]";
+				mes "¡Necesito 100,000 zeny!";
 				close;
 			}
 			delitem 25235,10; //Catalyst
@@ -639,8 +639,8 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 			delequip .@slot;
 			.@enchant = F_enchant(1);
 			specialeffect2 EF_REPAIRWEAPON;
-			mes "[Amateur Collector]";
-			mes "The " + mesitemlink(.@equip_id, false) + " has been enchanted with " + mesitemlink(.@enchant, false) + ".";
+			mes "[Coleccionista Amateur]";
+			mes "The " + mesitemlink(.@equip_id, false) + "ha sido encantado con" + mesitemlink(.@enchant, false) + ".";
 			getitem2 .@equip_id,1,1,0,0,.@equip_card[0],.@equip_card[1],.@equip_card[2],.@enchant;
 			close;
 		}
@@ -655,25 +655,25 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 			.@success = 20;	// success normal
 		}
 		if (.@equip_card[.@pos] == 0) {
-			mes "[Amateur Collector]";
-			mes "The " + mesitemlink(.@equip_id, false) + " is not at its maximum enchantment.";
-			mes "I cannot reset this accessory.";
+			mes "[Coleccionista Amateur]";
+			mes "The " + mesitemlink(.@equip_id, false) + "no está en su máximo encantamiento.";
+			mes "No puedo restablecer este accesorio.";
 			close;
 		}
-		mes "[Amateur Collector]";
-		mes "All enchanted effects will be removed from the " + mesitemlink(.@equip_id, false) + "?";
-		mes "^FF0000There is a " + .@success + "% chance of success. The accessory will be destroyed if the reset fails!^000000";
+		mes "[Coleccionista Amateur]";
+		mes "Todos los efectos encantados serán eliminados de" + mesitemlink(.@equip_id, false) + "?";
+		mes "^FF0000Hay una" + .@success + "% de probabilidad de éxito. ¡El accesorio será destruido si el reinicio falla!^000000";
 		next;
-		if (select( "I'll be back later", "Please proceed") == 1)
+		if (select( "Volveré más tarde", "Por favor, proceda") == 1)
 			end;
 		if (countitem(25235) < 10) {
-			mes "[Amateur Collector]";
-			mes "Please bring me 10 x " + mesitemlink(25235, false) + "";
+			mes "[Coleccionista Amateur]";
+			mes "Por favor tráeme 10 x" + mesitemlink(25235, false) + "";
 			close;
 		}
 		if (Zeny < 100000) {
-			mes "[Amateur Collector]";
-			mes "I need 100,000 zeny!";
+			mes "[Coleccionista Amateur]";
+			mes "¡Necesito 100,000 zeny!";
 			close;
 		}
 		delitem 25235,10; //Catalyst
@@ -686,15 +686,15 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 		delequip .@slot;
 		if (rand(100) > .@success) {
 			specialeffect2 EF_SUI_EXPLOSION;
-			mes "[Amateur Collector]";
-			mes "Darn it...";
-			mes "I have failed and the accessory has been destroyed. I'm so sorry.";
+			mes "[Coleccionista Amateur]";
+			mes "¡Maldita sea...!";
+			mes "He fallado y el accesorio ha sido destruido. Lo siento mucho.";
 			close;
 		}
 		specialeffect2 EF_REPAIRWEAPON;
-		mes "[Amateur Collector]";
-		mes "I have succeeded.";
-		mes "The " + mesitemlink(.@equip_id, false) + " has been initialized.";
+		mes "[Coleccionista Amateur]";
+		mes "He tenido éxito.";
+		mes "The " + mesitemlink(.@equip_id, false) + "ha sido inicializado.";
 		getitem2 .@equip_id,1,1,0,0,.@equip_card[0],.@equip_card[1],0,0;
 		close;
 	}

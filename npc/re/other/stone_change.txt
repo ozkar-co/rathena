@@ -1,67 +1,49 @@
 //===== rAthena Script ======================================= 
 //= Stone Changer
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= Euphy
-//===== Current Version: ===================================== 
-//= 1.1
-//===== Compatible With: ===================================== 
-//= rAthena Project
-//===== Description: ========================================= 
-//= [Official Conversion]
-//= Organizes ores in a player's inventory.
-//===== Additional Comments: ================================= 
-//= 1.0 First version.
 //= 1.1 Clean-up. [Capuche]
 //============================================================ 
 
 // Main NPC :: stonechange
 //============================================================
-geffen_in,99,174,5	script	Ore Tester#sorty	8_F_GIRL,{
-	mes "[Ore Tester Sorty]";
-	mes "Do you have ^3131FFany same type of ores in your inventories^000000 which take many spaces?";
-	mes "I can distinguish your ores and organize them right away~!";
+geffen_in,99,174,5	script	Probadora de Minerales#sorty	8_F_GIRL,{
+	mes "[Probadora Sorty]";
+	mes "¿Tienes ^3131FFminerales del mismo tipo en tu inventario^000000 que ocupan mucho espacio?";
+	mes "¡Puedo distinguirlos y organizarlos de inmediato~!";
 	next;
-	switch(select("Refine my Ore.:Cancel.")) {
+	switch(select("Organizar mis minerales.:Cancelar.")) {
 	case 1:
-		mes "[Ore Tester Sorty]";
-		mes "At the moment I can only distinguish ^FF0000Steel^000000, ^FF0000Iron^000000, ^FF0000Iron Ore^000000, and ^FF0000Rough Oridecon^000000 and organize them.";
-		mes "Please note that ^3131FFother items are unable^000000!";
+		mes "[Probadora Sorty]";
+		mes "Por ahora solo puedo distinguir ^FF0000Steel^000000, ^FF0000Iron^000000, ^FF0000Iron Ore^000000 y ^FF0000Rough Oridecon^000000 y organizarlos.";
+		mes "¡Ten en cuenta que ^3131FFotros objetos no se pueden^000000!";
 		next;
-		mes "[Ore Tester Sorty]";
-		mes "So, would you like me to organize your ores?";
+		mes "[Probadora Sorty]";
+		mes "Entonces, ¿quieres que organice tus minerales?";
 		next;
-		.@i = select("Steel, please.:Iron, please.:Iron Ore, please.:Rough Oridecon, please.:No, thanks.");
+		.@i = select("Steel, por favor.:Iron, por favor.:Iron Ore, por favor.:Rough Oridecon, por favor.:No, gracias.");
 		if (.@i == 5) {
-			mes "[Ore Tester Sorty]";
-			mes "Huh, I really hate messy people!";
+			mes "[Probadora Sorty]";
+			mes "Huh, ¡odio a la gente desordenada!";
 			close;
 		}
 		setarray .@ores[0],999,998,1002,756;
 		.@item = .@ores[.@i-1];
 		if (countitem(.@item) == 0) {
-			mes "[Ore Tester Sorty]";
-			mes "You don't have any "+getitemname(.@item)+"...";
+			mes "[Probadora Sorty]";
+			mes "No tienes ningún "+getitemname(.@item)+"...";
 			close;
 		}
-		// while(1) {
-			// if (countitem(.@item)) {
-				// set .@count, countitem(.@item);
-				// set .@total, .@total + .@count;
-				// delitem .@item, .@count;
-			// } else {
-				// getitem .@item, .@total;
-				// break;
-			// }
-		// }
 		.@count = countitem(.@item);
 		delitem .@item, .@count;
 		getitem .@item, .@count;
-		mes "[Ore Tester Sorty]";
-		mes "It's done. Looks great! Don't you think so?";
+		mes "[Probadora Sorty]";
+		mes "Listo. ¡Se ve genial! ¿No crees?";
 		close;
 	case 2:
-		mes "[Ore Tester Sorty]";
-		mes "It seems that your bag is clean? Huhu! You might be the master of cleaning!";
+		mes "[Probadora Sorty]";
+		mes "Parece que tu bolsa está limpia? ¡Juju! ¡Debes ser un maestro de la limpieza!";
 		close;
 	}
 }

@@ -15,43 +15,43 @@
 //= 1.2 Navigation system update. [Euphy]
 //============================================================ 
 
-xmas,140,137,3	script	Lutie Guide#xmas	717,{
-	mes "[Lutie Guide]";
-	mes "Welcome to ^8B4513Lutie^000000,";
-	mes "the Snow Village.";
-	mes "Do you need help navigating the village?";
-	F_Navi("[Lutie Guide]");
+xmas,140,137,3	script	Guía de Lutie#xmas	717,{
+	mes "[Guía de Lutie]";
+	mes "Bienvenido a ^8B4513Lutie^000000,";
+	mes "el Pueblo de la Nieve.";
+	mes "¿Necesitas ayuda para orientarte?";
+	F_Navi("[Guía de Lutie]");
 	while (1) {
 		next;
-		switch(select("[ Gift Shop ]:[ Church ]:[ Weapon & Armor Shop ]:[ Tool Shop ]:[ Santa's House ]:[ Toy Factory ]:Remove Marks from Mini-Map:Cancel")) {
+		switch(select("[ Tienda de regalos ]:[ Iglesia ]:[ Tienda de armas y armaduras ]:[ Tienda de herramientas ]:[ Casa de Santa ]:[ Fábrica de juguetes ]:Quitar marcas del mini-mapa:Cancelar")) {
 		case 1:
-			callsub L_Mark, F_Navi("Gift Shop","xmas,172,131","^008080");
+			callsub L_Mark, F_Navi("Tienda de regalos","xmas,172,131","^008080");
 			viewpoint 1,172,131,2,0x008080;
 			break;
 		case 2:
-			callsub L_Mark, F_Navi("Church","xmas,104,287","^006400");
+			callsub L_Mark, F_Navi("Iglesia","xmas,104,287","^006400");
 			viewpoint 1,104,287,1,0xAAFF00;
 			break;
 		case 3:
-			callsub L_Mark, F_Navi("Weapon & Armor Shop","xmas,171,158","^FF1493");
+			callsub L_Mark, F_Navi("Tienda de armas y armaduras","xmas,171,158","^FF1493");
 			viewpoint 1,171,158,3,0xFF1493;
 			break;
 		case 4:
-			callsub L_Mark, F_Navi("Tool Shop","xmas,122,131","^8B4513");
+			callsub L_Mark, F_Navi("Tienda de herramientas","xmas,122,131","^8B4513");
 			viewpoint 1,122,131,4,0x8B4513;
 			break;
 		case 5:
-			callsub L_Mark, F_Navi("Santa's House","xmas,149,237","^B9062F"),1;
+			callsub L_Mark, F_Navi("Casa de Santa","xmas,149,237","^B9062F"),1;
 			viewpoint 1,149,237,5,0x9400D3;
 			break;
 		case 6:
-			callsub L_Mark, F_Navi("Toy Factory","xmas,143,312","^9400D3");
+			callsub L_Mark, F_Navi("Fábrica de juguetes","xmas,143,312","^9400D3");
 			viewpoint 1,143,312,6,0xFF0000;
 			break;
 		case 7:
-			mes "[Lutie Guide]";
-			mes "Sure, I'll remove all marks from your mini-map.";
-			mes "Is there anything else I can do for you?";
+			mes "[Guía de Lutie]";
+			mes "Claro, voy a quitar todas las marcas de tu mini-mapa.";
+			mes "¿Hay algo más en lo que pueda ayudarte?";
 			viewpoint 2,1,1,0,0xFFFFFF;
 			viewpoint 2,1,1,1,0xFFFFFF;
 			viewpoint 2,1,1,2,0xFFFFFF;
@@ -61,17 +61,17 @@ xmas,140,137,3	script	Lutie Guide#xmas	717,{
 			viewpoint 2,1,1,6,0xFFFFFF;
 			break;
 		case 8:
-			mes "[Lutie Guide]";
-			mes "Be safe on your travels.";
+			mes "[Guía de Lutie]";
+			mes "Cuídate en tus viajes.";
 			close;
 		}
 	}
 	end;
 L_Mark:
-	mes "[Lutie Guide]";
-	mes "Let me mark the location of "+((getarg(1,0))?"":"the");
+	mes "[Guía de Lutie]";
+	mes "Voy a marcar la ubicación de "+((getarg(1,0))?"":"la ");
 	mes getarg(0)+"^000000";
-	mes "on your mini-map.";
-	mes "Would you like to check any other locations?";
+	mes "en tu mini-mapa.";
+	mes "¿Quieres revisar otro lugar?";
 	return;
 }

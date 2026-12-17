@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Advance Class jobchanger after kRO Normals.
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Nana
 //= finished, optimized and tested by Lupus
@@ -16,123 +17,123 @@
 //= 1.4 Creators did not get their homunculus skills [Lemongrass]
 //============================================================ 
 
-valkyrie,53,50,3	script	Biochemist#Valkyrie	122,{
+valkyrie,53,50,3	script	Bioquímico#Valkyrie	122,{
 	if (Class == Job_Creator && bioeth == 13 && getskilllv("AM_BIOETHICS") == 0) {
-		mes "[Biochemist]";
-		mes "Ah, have you come to";
-		mes "retrieve the memories";
-		mes "lost to you? Yes, you";
-		mes "must be here for the";
-		mes "secrets of life that";
-		mes "were once yours...";
+		mes "[Bioquímico]";
+		mes "Ah, ¿viniste a";
+		mes "recuperar los recuerdos";
+		mes "que perdiste? Sí,";
+		mes "debes de estar aquí por";
+		mes "los secretos de la vida que";
+		mes "alguna vez fueron tuyos...";
 		next;
-		if (select("Yes:No") == 1) {
-			mes "[Biochemist]";
-			mes "Close your eyes and";
-			mes "put your mind at rest.";
-			mes "We will return to your";
-			mes "past to recollect the";
-			mes "fragments of your lost";
-			mes "memories.";
+		if (select("Sí:No") == 1) {
+			mes "[Bioquímico]";
+			mes "Cierra los ojos y";
+			mes "tranquiliza tu mente.";
+			mes "Volveremos a tu";
+			mes "pasado a reunir los";
+			mes "fragmentos de tus";
+			mes "recuerdos perdidos.";
 			next;
-			mes "[Biochemist]";
-			mes "When you open your eyes,";
-			mes "you will clearly remember";
-			mes "the secret of life. You will";
-			mes "also remember the weight of";
-			mes "responsibility in using these";
-			mes "secrets for the right ends...";
+			mes "[Bioquímico]";
+			mes "Cuando abras los ojos,";
+			mes "recordarás con claridad";
+			mes "el secreto de la vida. También";
+			mes "recordarás el peso de";
+			mes "la responsabilidad de usar estos";
+			mes "secretos para fines justos...";
 			next;
 			skill "AM_BIOETHICS",1,SKILL_PERM;
-			mes "[Biochemist]";
-			mes "Open your eyes...";
-			mes "Now that you have";
-			mes "remembered how to";
-			mes "create artificial life, I only";
-			mes "ask that you treat all of your";
-			mes "creations with respect.";
+			mes "[Bioquímico]";
+			mes "Abre los ojos...";
+			mes "Ahora que has";
+			mes "recordado cómo";
+			mes "crear vida artificial, solo";
+			mes "te pido que trates a todas tus";
+			mes "creaciones con respeto.";
 			close;
 		}
-		mes "[Biochemist]";
-		mes "If you wish to";
-		mes "retrieve your lost";
-		mes "memories, please";
-		mes "come back to me.";
-		mes "The secret to creating";
-		mes "life is no trifling thing...";
+		mes "[Bioquímico]";
+		mes "Si deseas";
+		mes "recuperar tus";
+		mes "recuerdos perdidos,";
+		mes "vuelve conmigo.";
+		mes "El secreto de crear";
+		mes "vida no es cosa menor...";
 		close;
 	}
 	else if (ADVJOB == 0 || Upper != 1) {
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
-			mes "[Biochemist]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "[Bioquímico]";
+			mes "Felicidades.";
+			mes "¡Honor a los guerreros!";
 			close;
 		}
-		mes "[Biochemist]";
-		mes "It's strange that";
-		mes "someone like me is here.";
-		mes "But even someone skilled";
-		mes "in the ways of science";
-		mes "can manage to be a hero.";
+		mes "[Bioquímico]";
+		mes "Es extraño que";
+		mes "alguien como yo esté aquí.";
+		mes "Pero hasta alguien hábil";
+		mes "en las artes de la ciencia";
+		mes "puede llegar a ser un héroe.";
 		next;
-		mes "[Biochemist]";
-		mes "In this instance,";
-		mes "it's not necessarily";
-		mes "the means I've used, but";
-		mes "the ends for which I've";
-		mes "fought that earned me";
-		mes "a place in Valhalla...";
+		mes "[Bioquímico]";
+		mes "En este caso,";
+		mes "no son necesariamente";
+		mes "los medios que usé, sino";
+		mes "los fines por los que";
+		mes "luché lo que me ganó";
+		mes "un lugar en Valhalla...";
 		close;
 	}
 	else if (ADVJOB == Job_Creator && Class == Job_Merchant_High && JobLevel > 39) {
-		mes "[Biochemist]";
-		mes "Yes...";
-		mes "It's about time.";
-		mes "We need more geniuses";
-		mes "like you on Midgard.";
+		mes "[Bioquímico]";
+		mes "Sí...";
+		mes "Ya era hora.";
+		mes "Necesitamos más genios";
+		mes "como tú en Midgard.";
 		next;
-		mes "[Biochemist]";
-		mes "Would you like to";
-		mes "become a Biochemist?";
+		mes "[Bioquímico]";
+		mes "¿Te gustaría";
+		mes "convertirte en Bioquímico?";
 		next;
-		if (select("No.:Yes.") == 1) {
-			mes "[Biochemist]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+		if (select("No.:Sí.") == 1) {
+			mes "[Bioquímico]";
+			mes "Cuando estés listo,";
+			mes "vuelve cuando quieras.";
+			mes "¡Honor a los guerreros!";
 			close;
 		}
 		if (SkillPoint) {
-			mes "[Biochemist]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "[Bioquímico]";
+			mes "Todavía puedes aprender más habilidades. Usa";
+			mes "todos tus Puntos de Habilidad restantes antes de volver.";
 			close;
 		}
 		jobchange Job_Creator;
 		if (bioeth == 13)
 			skill "AM_BIOETHICS",1,SKILL_PERM;
 		set ADVJOB,0;
-		mes "[Biochemist]";
-		mes "Congratulations!";
-		mes "As a Biochemist,";
-		mes "I hope you use your";
-		mes "vast knowledge for the";
-		mes "right purposes.";
+		mes "[Bioquímico]";
+		mes "¡Felicidades!";
+		mes "Como Bioquímico,";
+		mes "espero que uses tu";
+		mes "vasto conocimiento para";
+		mes "fines correctos.";
 		close;
 	}
 	else {
-		mes "[Biochemist]";
-		mes "Welcome";
-		mes "to Valhalla,";
-		mes "the Hall of Honor.";
+		mes "[Bioquímico]";
+		mes "Bienvenido";
+		mes "a Valhalla,";
+		mes "el Salón de Honor.";
 		next;
-		mes "[Biochemist]";
-		mes "Please make";
-		mes "yourself comfortable";
-		mes "while you are here.";
-		mes "Honor to the warriors!";
+		mes "[Bioquímico]";
+		mes "Ponte";
+		mes "cómodo";
+		mes "mientras estés aquí.";
+		mes "¡Honor a los guerreros!";
 		close;
 	}
 }

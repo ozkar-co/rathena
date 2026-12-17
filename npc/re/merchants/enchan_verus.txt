@@ -1,57 +1,58 @@
+//===== Traduccion ES neutro LATAM (tuteo), Latin-1.
 //===== rAthena Script =======================================
 //= Enchants and exchange NPCs.
 //===== Description: ========================================= 
 //= [Official Conversion]
-//= Exchangers and enchanters NPCs on Verus.
+//= Cambiors and enchanters NPCs on Verus.
 //===== Additional Comments: =================================
 //= 1.0 Added NPCs coming along Charleston instance. [Capuche]
 //= 1.1 Added Excellion Wing/Suit trader and enchant NPCs. [Capuche]
 //============================================================
 
 // Charleston
-verus04,69,108,5	script	Mass Charleston#1	4_F_CHARLESTON01,{
+verus04,69,108,5	script	Charleston en masa#1	4_F_CHARLESTON01,{
 	if (!checkweight(1201,1) || (MaxWeight - Weight) < 1000) {
-		mes "^ff0000You have carried too many items, please reduce it and come back later.^000000";
+		mes "^ff0000Llevas demasiados objetos; reduce la carga y vuelve más tarde.^000000";
 		close;
 	}
 	cutin "dalle01.bmp",2;
 	if (countitem(6752) < 10) {
 		if (isbegin_quest(13186) == 0) {
-			mes "[Mass Charleston]";
-			mes "I don't know where you can find Charleston Components,";
+			mes "[Charleston en masa]";
+			mes "No sé dónde puedes encontrar Charleston Components,";
 			next;
-			mes "[Mass Charleston]";
-			mes "but if you have 10 or more, then I can exchange them with factory products.";
+			mes "[Charleston en masa]";
+			mes "pero si tienes 10 o más, entonces puedo cambiarlos con productos de fábrica.";
 			close3;
 		}
-		mes "[Mass Charleston]";
+		mes "[Charleston en masa]";
 		mes "A series of trials and errors was made before the mass version of Charleston was developed.";
 		next;
-		mes "[Mass Charleston]";
-		mes "I don't mean to depreciate myself, but mass versions are mass versions; they're cost-effective and practical, but never as good as the high-end versions.";
+		mes "[Charleston en masa]";
+		mes "No quiero depreciarme, pero las versiones en masa son versiones en masa; son rentables y prácticas, pero nunca tan buenas como las versiones de gama alta.";
 		next;
-		mes "[Mass Charleston]";
-		mes "Some Charlestons, especially in the development stage, are equipped with more advanced features. To study them, I need more components.";
+		mes "[Charleston en masa]";
+		mes "Algunos Charlestons, especialmente en la etapa de desarrollo, están equipados con características más avanzadas. Para estudiarlos, necesito más componentes.";
 		next;
-		mes "[Mass Charleston]";
-		mes "If you have 10 or more Charleston Components, then I can exchange them with factory products.";
+		mes "[Charleston en masa]";
+		mes "Si tú tiene 10 o más componentes de Charleston, entonces puedo cambiarlos con productos de fábrica.";
 		close3;
 	}
-	mes "[Mass Charleston]";
-	mes "You got some nice parts on you! Would you like to exchange it with the goods produced in the factory?";
+	mes "[Charleston en masa]";
+	mes "You got some nice parts on you! ¿Te gustaría? exchange it with the goods produced in the factory?";
 	next;
-	mes "[Mass Charleston]";
-	mes "Is a collection of Charleston advantages in a commodity, but can not be sold separately, IF bring good parts can be exchanged for you.";
+	mes "[Charleston en masa]";
+	mes "Es una colección de ventajas de Charleston en una mercancía, pero no se puede vender por separado, IF trae buenas partes se puede cambiar por tú.";
 	next;
-	.@s = select( "Quit.", "Exchange Reinforced parts", "Exchange Supplementary device" ) - 2;
+	.@s = select( "Deja.", "Cambio Reinforced parts", "Cambio Supplementary device" ) - 2;
 	if (.@s == -1) {
-		mes "[Mass Charleston]";
-		mes "I'll see you next time!";
+		mes "[Charleston en masa]";
+		mes "¡Te veré la próxima vez!";
 		close3;
 	}
 	setarray .@job_aft$[0], "Reinforced parts", "Supplementary device";
-	mes "[Mass Charleston]";
-	mes "Which part of " + .@job_aft$[.@s] + " do you want to select?";
+	mes "[Charleston en masa]";
+	mes "Que parte de" + .@job_aft$[.@s] + " do you want to select?";
 	next;
 	switch(.@s) {
 	case 0:
@@ -67,53 +68,53 @@ verus04,69,108,5	script	Mass Charleston#1	4_F_CHARLESTON01,{
 			2995;	// Supplement_Part_Dex
 		break;
 	default:
-		mes "[Mass Charleston]";
-		mes "I'll see you next time!";
+		mes "[Charleston en masa]";
+		mes "¡Te veré la próxima vez!";
 		close;
 	}
 	// custom translation from here
-	.@index = select( "Quit.", getitemname(.@item[0]) + " (garment)", getitemname(.@item[1]) + " (Shoes)", getitemname(.@item[2]) + " (Accessory)" ) - 2;
+	.@index = select( "Deja.", getitemname(.@item[0]) + " (garment)", getitemname(.@item[1]) + " (Zapatos)", getitemname(.@item[2]) + " (Accessory)" ) - 2;
 	if (.@index == -1) {
-		mes "[Mass Charleston]";
-		mes "I'll see you next time!";
+		mes "[Charleston en masa]";
+		mes "¡Te veré la próxima vez!";
 		close3;
 	}
 	if (countitem(6752) < 10) {
-		mes "[Mass Charleston]";
-		mes "If you find enough Charleston parts, can you come to me again?";
+		mes "[Charleston en masa]";
+		mes "Si encuentras suficientes partes de Charleston, ¿puedes venir a mí otra vez?";
 		close3;
 	}
 	delitem 6752,10;	// Charleston_Parts
 	getitem .@item[.@index],1;
-	mes "[Mass Charleston]";
-	mes "Exchanged 10 " + getitemname(6752) + " for " + .@job_aft$[.@s] + ". If you find more part, come to me again!";
+	mes "[Charleston en masa]";
+	mes "Intercambiado 10" + getitemname(6752) + " for " + .@job_aft$[.@s] + ". If you find more part, come to me again!";
 	close3;
 }
 
-verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
+verus04,71,106,5	script	Charleston en masa#2	4_F_CHARLESTON01,{
 	disable_items;
 	if (!checkweight(1201,1)) {
-		mes "You have too many types of items. Lighten your inventory first.";
+		mes "Tienes demasiadostipos de artículos. Enciende tu inventario primero.";
 		close;
 	}
 	if ((MaxWeight - Weight) < 10000) {
-		mes "The items in your inventory are weighing you down. Lighten your weight first.";
+		mes "Los artículos de tu inventario le están pesando. Enciende tu peso primero.";
 		close;
 	}
 	cutin "dalle01.bmp",2;
-	mes "[Mass Charleston]";
-	mes "I can upgrade the Charleston Factory products. Let me know if you're interested.";
+	mes "[Charleston en masa]";
+	mes "Puedo actualizar los productos de Charleston Factory. Avísame si estás interesado.";
 	next;
-	switch( select( "More information.", "Add abilities to your product.", "Reset product." ) ) {
+	switch( select( "Más información.", "Add abilities to your product.", "Reset product." ) ) {
 	case 1:
-		mes "[Mass Charleston]";
-		mes "Each Upgrade/resetting attempt costs 100,000 zeny and 1 Charleston Component.";
+		mes "[Charleston en masa]";
+		mes "Cada intento de actualización/reparación cuesta 100.000 zeny y 1 componente Charleston.";
 		next;
-		mes "[Mass Charleston]";
-		mes "I also provide a wider selection of Upgrade options for Charleston Equipment at ^ff0000+9^000000 or above.";
+		mes "[Charleston en masa]";
+		mes "También proveo una selección más amplia de opciones de actualización para Charleston Equipment en ^ff0000+9^000 o más.";
 		next;
-		mes "[Mass Charleston]";
-		mes "Rest assured, my Upgrade technology does not involve accidental damage on the item's Upgrade level or equipped cards.";
+		mes "[Charleston en masa]";
+		mes "Tenga la seguridad de que mi tecnología Upgrade no implica daño accidental en el nivel de actualización del artículo o tarjetas equipadas.";
 		close3;
 	case 2:
 		.@type_action = 1;
@@ -125,22 +126,22 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 		break;
 	}
 	if (Zeny < 100000 || countitem(6752) < 1) {
-		mes "[Mass Charleston]";
-		mes "" + .@string$ + " a Charleston product costs 1 Charleston Component and 100,000 zeny. Please know that all the expenses go into " + strtolower(.@string$) + " your product.";
+		mes "[Charleston en masa]";
+		mes "" + .@string$ + " a Charleston product costs 1 Charleston Component and 100,000 zeny. Ten en cuenta que todos los gastos van a " + strtolower(.@string$) + " your product.";
 		close3;
 	}
-	mes "[Mass Charleston]";
-	mes "Please make sure you're equipped with the Equipment you want to upgrade.";
+	mes "[Charleston en masa]";
+	mes "Por favor, asegúrese de que está equipado con el equipo que desea actualizar.";
 	next;
-	.@s = select( "Let me go equip it.", "Footgear", "Garment", "Clothes", "Accessory" ) - 2;
+	.@s = select( "Déjame equiparlo.", "Footgear", "Gargo", "Clothes", "Accessory" ) - 2;
 	if (.@s == -1) {
-		mes "[Mass Charleston]";
-		mes "Sure, please come back after you do.";
+		mes "[Charleston en masa]";
+		mes "Por favor, vuelve después de que lo hagas.";
 		close3;
 	}
 	if (Zeny < 100000 || countitem(6752) < 1) {
-		mes "[Mass Charleston]";
-		mes "Things needed for commodity upgrades seem inadequate!";
+		mes "[Charleston en masa]";
+		mes "¡Las cosas necesarias para mejorar los productos básicos parecen inadecuadas!";
 		close3;
 	}
 	setarray .@eq_num[0], EQI_SHOES, EQI_GARMENT, EQI_ARMOR, EQI_ACC_R;
@@ -153,8 +154,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 
 	switch(.@item_id) {
 	case -1:
-		mes "[Mass Charleston]";
-		mes "Because it is a customized upgrade be sure to wear equipment.";
+		mes "[Charleston en masa]";
+		mes "Debido a que es una actualización personalizada asegúrese de usar equipo.";
 		close3;
 	case 15111:	// Upgrade_Part_Plate
 		.@en_type = 3;
@@ -197,9 +198,9 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 		.@max_slot = 2;
 		break;
 	default:
-		mes "[Mass Charleston]";
+		mes "[Charleston en masa]";
 		mes "^990099" + getequipname(.@part) + "^000000??";
-		mes "I'm not interested in this Equipment.";
+		mes "No me interesa este equipo.";
 		close3;
 	}
 
@@ -210,55 +211,55 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				"Attack enhancement",
 				"Defense enhancement",
 				"Acceleration enhancements",
-				"Garment upgrade",
-				"Advanced Garment upgrade",
-				"Shoes upgrade",
-				"Advanced Shoes upgrade",
+				"Gargo upgrade",
+				"Advanced Gargo upgrade",
+				"Zapatos upgrade",
+				"Advanced Zapatos upgrade",
 				"Accessory upgrade";
 			if (.@menu_en_type$[.@en_type] == "" || .@menu_en_type$[.@en_type_9] == "") {
-				mes "[Mass Charleston]";
-				mes "Something's not right!";
+				mes "[Charleston en masa]";
+				mes "¡Algo no está bien!";
 				close3;
 			}
-			mes "[Mass Charleston]";
-			mes "This is a considerable level of enhanced equipment, this type can give enhanced expansion performance, choose from the following series of desirable to strengthen it!";
+			mes "[Charleston en masa]";
+			mes "Esto es un nivel considerable de equipo mejorado, este tipo puede dar mayor rendimiento de expansión, elegir de la siguiente serie de deseable para fortalecerlo!";
 			next;
 			if (select( .@menu_en_type$[.@en_type], .@menu_en_type$[.@en_type_9] ) == 2)
 				.@en_type = .@en_type_9;
 		}
 		if (.@card[3] < 1 && .@max_slot < 4) {
 			.@slot = 4;
-			mes "[Mass Charleston]";
-			mes "I'll be Upgrading the first ability. The existing Upgrade level and cards will not be damaged. Do you want to continue?";
+			mes "[Charleston en masa]";
+			mes "Voy a estar actualizando la primera habilidad. El nivel de actualización existente y las tarjetas no serán dañadas. ¿Quieres continuar?";
 			next;
-			if (select( "I'll come back later.", "Continue." ) == 1) {
-				mes "[Mass Charleston]";
-				mes "No problem. Come back if you change your mind.";
+			if (select( "Volveré más tarde.", "Continúa." ) == 1) {
+				mes "[Charleston en masa]";
+				mes "No hay problema. Vuelve si cambias de opinión.";
 				close3;
 			}
 		}
 		else if (.@card[2] < 1 && .@max_slot < 3) {
 			.@slot = 3;
-			mes "[Mass Charleston]";
-			mes "I'll be Upgrading the second ability. The existing Upgrade level and cards will not be damaged.";
+			mes "[Charleston en masa]";
+			mes "Voy a estar actualizando la segunda habilidad. El nivel de actualización existente y las tarjetas no serán dañadas.";
 			next;
-			mes "[Mass Charleston]";
-			mes "Though there is a slight chance of failure, in which case the existing Upgrade level will be reset. What would you like to do?";
+			mes "[Charleston en masa]";
+			mes "Aunque hay una ligera posibilidad de fracaso, en cuyo caso se restablecerá el nivel de actualización existente. ¿Qué quieres hacer?";
 			next;
-			if (select( "I'll come back later.", "Continue." ) == 1) {
-				mes "[Mass Charleston]";
-				mes "No problem. Come back if you change your mind.";
+			if (select( "Volveré más tarde.", "Continúa." ) == 1) {
+				mes "[Charleston en masa]";
+				mes "No hay problema. Vuelve si cambias de opinión.";
 				close3;
 			}
 		}
 		else if (.@card[1] < 1 && .@max_slot < 2) {
 			.@slot = 2;
-			mes "[Mass Charleston]";
-			mes "I'll be Upgrading the 3rd ability. This highest Upgrade stage incurs a  chance of ^990000destroying the Equipment or resetting its existing Upgrade level.^000000 Do you want to continue?";
+			mes "[Charleston en masa]";
+			mes "Voy a estar actualizando la tercera habilidad. Esta etapa de actualización más alta tiene la posibilidad de ^990000destruir el equipo o restablecer su nivel de actualización existente.^000000 ¿Quieres continuar?";
 			next;
-			if (select( "I'll come back later.", "Continue." ) == 1) {
-				mes "[Mass Charleston]";
-				mes "No problem. Come back if you change your mind.";
+			if (select( "Volveré más tarde.", "Continúa." ) == 1) {
+				mes "[Charleston en masa]";
+				mes "No hay problema. Vuelve si cambias de opinión.";
 				close3;
 			}
 		}
@@ -266,8 +267,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			.@slot = 1;
 		else {
 			cutin "dalle02.bmp",2;
-			mes "[Mass Charleston]";
-			mes "This Equipment is Upgraded to the maximum level. Please bring something else.";
+			mes "[Charleston en masa]";
+			mes "EstoEquipment se actualiza al nivel máximo. Por favor trae algo más.";
 			close3;
 		}
 		switch(.@en_type) {
@@ -285,8 +286,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				.@en_brk2 = 300;
 			}
 			else {
-				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "[Charleston en masa]";
+				mes "Ha ocurrido un error desconocido.";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -341,8 +342,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				.@en_brk2 = 310;
 			}
 			else {
-				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "[Charleston en masa]";
+				mes "Ha ocurrido un error desconocido.";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -397,8 +398,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				.@en_brk2 = 310;
 			}
 			else {
-				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "[Charleston en masa]";
+				mes "Ha ocurrido un error desconocido.";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -451,8 +452,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				.@en_brk2 = 310;
 			}
 			else {
-				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "[Charleston en masa]";
+				mes "Ha ocurrido un error desconocido.";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -514,8 +515,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				.@en_brk2 = 310;
 			}
 			else {
-				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "[Charleston en masa]";
+				mes "Ha ocurrido un error desconocido.";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -580,8 +581,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				.@en_brk2 = 310;
 			}
 			else {
-				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "[Charleston en masa]";
+				mes "Ha ocurrido un error desconocido.";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -634,8 +635,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				.@en_brk2 = 310;
 			}
 			else {
-				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "[Charleston en masa]";
+				mes "Ha ocurrido un error desconocido.";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -694,8 +695,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				.@en_brk2 = 111;
 			}
 			else {
-				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "[Charleston en masa]";
+				mes "Ha ocurrido un error desconocido.";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -714,13 +715,13 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			else .@en_name = 0;
 			break;
 		default:
-			mes "[Mass Charleston]";
-			mes "An unknown error has occurred.";
+			mes "[Charleston en masa]";
+			mes "Ha ocurrido un error desconocido.";
 			close3;
 		}
 		if (Zeny < 100000 || countitem(6752) < 1) {
-			mes "[Mass Charleston]";
-			mes "Things needed for commodity upgrades seem inadequate!";
+			mes "[Charleston en masa]";
+			mes "¡Las cosas necesarias para mejorar los productos básicos parecen inadecuadas!";
 			close3;
 		}
 
@@ -728,8 +729,8 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 		if (callfunc("F_IsEquipIDHack", .@part, .@item_id) ||
 				callfunc("F_IsEquipCardHack", .@part, .@card_saved[0], .@card_saved[1], .@card_saved[2], .@card_saved[3]) ||
 				callfunc("F_IsEquipRefineHack", .@part, .@refine)) {
-			mes "[Mass Charleston]";
-			mes "An unknown error has occurred.";
+			mes "[Charleston en masa]";
+			mes "Ha ocurrido un error desconocido.";
 			close3;
 		}
 
@@ -742,284 +743,284 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 		case 0:
 			cutin "dalle02.bmp",2;
 			specialeffect2 EF_SHIELDCHARGE;
-			mes "[Mass Charleston]";
-			mes "Since the balance of power does not match, the given existing ability has been destroyed. It is unfortunate but please try again next time.";// unknown text
+			mes "[Charleston en masa]";
+			mes "Dado que el equilibrio de poder no coincide, la capacidad existente dada ha sido destruida. Es desafortunado pero por favor intente de nuevo la próxima vez.";// unknown text
 			getitem2 .@item_id,1,1,.@refine,0, .@card[0], .@card[1], .@card[2], .@card[3];
 			close3;
 		case 9:
 			cutin "dalle04.bmp",2;
 			specialeffect2 EF_SUI_EXPLOSION;
-			mes "[Mass Charleston]";
-			mes "This!";
-			mes "I'm sorry but the equipment has been destroyed.";// unknown text
+			mes "[Charleston en masa]";
+			mes "¡Esto!";
+			mes "Lo siento, pero el equipo ha sido destruido.";// unknown text
 			close3;
 		default:
 			specialeffect2 EF_REPAIRWEAPON;
-			mes "[Mass Charleston]";
+			mes "[Charleston en masa]";
 			mes "^990000Socket" + .@slot + "^000000 will be Upgrade.";
 			getitem2 .@item_id,1,1,.@refine,0, .@card[0], .@card[1], .@card[2], .@card[3];
 			close3;
 		}
 	case 2:	// Reset
-		// Note: the NPC doesn't check if the equipment is already enhanced
+		// Nota: the NPC doesn't check if the equipment is already enhanced
 		if (getiteminfo(.@card[0], ITEMINFO_SUBTYPE) == CARD_ENCHANT) .@card[0] = 0;
 		if (getiteminfo(.@card[1], ITEMINFO_SUBTYPE) == CARD_ENCHANT) .@card[1] = 0;
 		if (getiteminfo(.@card[2], ITEMINFO_SUBTYPE) == CARD_ENCHANT) .@card[2] = 0;
 		if (getiteminfo(.@card[3], ITEMINFO_SUBTYPE) == CARD_ENCHANT) .@card[3] = 0;
 		specialeffect2 EF_REPAIRWEAPON;
-		mes "[Mass Charleston]";
-		mes "Reset the product's abilities.";
+		mes "[Charleston en masa]";
+		mes "Reiniciar las habilidades del producto.";
 		delitem 6752,1;	// Charleston_Parts
 		Zeny -= 100000;
 		delequip .@part;
 		getitem2 .@item_id,1,1,.@refine,0, .@card[0], .@card[1], .@card[2], .@card[3];
 		close3;
 	dfault:
-		mes "[Mass Charleston]";
-		mes "An unknown error has occurred.";
+		mes "[Charleston en masa]";
+		mes "Ha ocurrido un error desconocido.";
 		close3;
 	}
 	end;
 }
 
-verus04,63,112,4	script	Mass Charleston#3	4_F_CHARLESTON01,{
+verus04,63,112,4	script	Charleston en masa#3	4_F_CHARLESTON01,{
 	if (!checkweight(1201,1) || (MaxWeight - Weight) < 1000) {
-		mes "^ff0000You have carried too many items, please reduce it and come back later.^000000";
+		mes "^ff0000Llevas demasiados objetos; reduce la carga y vuelve más tarde.^000000";
 		close;
 	}
 	cutin "dalle03.bmp",2;
-	mes "[Mass Charleston]";
-	mes "Eh, do I have a customer? Activating Salesman mode...";
+	mes "[Charleston en masa]";
+	mes "¿Tengo un cliente? Activando el modo Salesman...";
 	next;
 	cutin "dalle01.bmp",2;
-	mes "[Mass Charleston]";
-	mes "Charleston Factory's best-selling items: ^FF0000Upgrade Part Plate^000000 and ^FF0000Supplement Part Str^000000 now on sale!";
+	mes "[Charleston en masa]";
+	mes "Charleston Factory's best-selling items: ^FF0000Placa de piezas de actualización^000000 and ^FF0000Suplemento Parte Str^000000 now on sale!";
 	next;
-	mes "[Mass Charleston]";
+	mes "[Charleston en masa]";
 	mes "For only ^FF00003,999,999^000000 zeny! Get yourself the ultra-performance action gears!";
 	next;
-	mes "[Mass Charleston]";
+	mes "[Charleston en masa]";
 	mes "Also available is the ^FF0000Pilebuncker^000000 ^FF0000Upgrade^000000 service!";
 	next;
-	switch( select( "Talk.", "Exchange Upgrade Parts.", "Exchange Supplementary devices.", "Upgrade Pilebuncker." ) ) {
+	switch( select( "Habla.", "Cambio Upgrade Parts.", "Cambio Supplementary devices.", "Upgrade Pilebuncker." ) ) {
 	case 1:
 		if (isbegin_quest(13186) == 0) {
-			mes "[Mass Charleston]";
-			mes "The Charleston Factory shut down, but its technology and products remain with us.";
+			mes "[Charleston en masa]";
+			mes "La fábrica Charleston se cerró, pero su tecnología y productos permanecen con nosotros.";
 			next;
-			mes "[Mass Charleston]";
-			mes "Oh, haven't you heard the news? Oops, my bad. Please forget I said that.";
+			mes "[Charleston en masa]";
+			mes "Oh, ¿no oíste la noticia? Ups, mi error. Olvida que dije eso.";
 			close3;
 		}
 		cutin "dalle03.bmp",2;
-		mes "[Mass Charleston]";
-		mes "I'm a mass version Charleston. I wasn't even given a serial number. Who knows how many copies of me were made? It could be a hundred, maybe even a thousand.";
+		mes "[Charleston en masa]";
+		mes "Soy una versión en masa Charleston. Ni siquiera me dieron un número de serie. ¿Quién sabe cuántas copias de mí fueron hechas? Podría ser cien, quizás incluso mil.";
 		next;
-		mes "[Mass Charleston]";
-		mes "The original Charleston is standing over there, but...";
+		mes "[Charleston en masa]";
+		mes "El original Charleston está parado allí, pero...";
 		next;
-		mes "[Mass Charleston]";
-		mes "By the time Charlestons 1 and 2 escaped the factory, they're severely damaged. The battle that took place that day was incredible.";
+		mes "[Charleston en masa]";
+		mes "Cuando Charlestons 1 y 2 escaparon de la fábrica, están gravemente dañados. La batalla que tuvo lugar ese día fue increíble.";
 		next;
-		mes "[Mass Charleston]";
-		mes "I can still remember Charlestons 1 and 2 destroying Dr. Ve's numerous creatures like it was yesterday.";
+		mes "[Charleston en masa]";
+		mes "Todavía puedo recordar a Charlestons 1 y 2 destruyendo a las numerosas criaturas del Dr. Ve como lo fue ayer.";
 		next;
-		mes "[Mass Charleston]";
+		mes "[Charleston en masa]";
 		mes "They also destroyed the mass version Charlestons modified by Dr. Ve to his bidding.";
 		next;
-		mes "[Mass Charleston]";
-		mes "Of course there are others--like us here working on product upgrades--that were lucky enough to escape Dr. Ve's clutches and meet Charleston 1, who saved us all.";
+		mes "[Charleston en masa]";
+		mes "Por supuesto que hay otros, como nosotros aquí trabajando en actualizaciones de productos, que tuvieron la suerte de escapar de las garras del Dr. Ve y conocer a Charleston 1, que nos salvó a todos.";
 		next;
-		mes "[Mass Charleston]";
-		mes "After escaping with the modified Charleston 3, we came here.";
+		mes "[Charleston en masa]";
+		mes "Después de escapar con el Charleston 3 modificado, vinimos aquí.";
 		next;
-		mes "[Mass Charleston]";
-		mes "Just so you know, this place was already in shambles when we arrived. We had nothing to do with its destruction. Perhaps...";
+		mes "[Charleston en masa]";
+		mes "Para que sepas, este lugar ya estaba en apuros cuando llegamos. No teníamos nada que ver con su destrucción. Tal vez...";
 		next;
-		mes "[Mass Charleston]";
-		mes "Sorry I sidetracked. Anyway, this is the problem.";
+		mes "[Charleston en masa]";
+		mes "Siento haberme distanciado. De todos modos, este es el problema.";
 		next;
-		mes "[Mass Charleston]";
-		mes "Charlestons 1 and 2 were destroyed to a point of impairment. They tried to repair each other, to no avail.";
+		mes "[Charleston en masa]";
+		mes "Charlestons 1 y 2 fueron destruidos hasta un punto de deterioro. Trataron de repararse el uno al otro.";
 		next;
-		mes "[Mass Charleston]";
-		mes "They realized they're damaged beyond repair. They salvaged however many parts they could, and built one body with one OS.";
+		mes "[Charleston en masa]";
+		mes "Se dieron cuenta de que están dañados más allá de la reparación. Salvaron muchas partes que podían, y construyeron un cuerpo con un sistema operativo.";
 		next;
-		mes "[Mass Charleston]";
-		mes "And that's the newly built body. They blamed themselves for the destruction of the factory, and wanted to fix it. I'm afraid their data is corrupted or missing important memory.";
+		mes "[Charleston en masa]";
+		mes "Y ese es el cuerpo recién construido. Se culparon por la destrucción de la fábrica, y querían arreglarla. Me temo que sus datos están dañados o faltan de memoria importante.";
 		next;
-		mes "[Mass Charleston]";
-		mes "The characteristics of the data show more traits of Charleston 2, while the access method of the OS is more similar to that of Charleston 1. Charleston 1 always was the more sentimental one.";
+		mes "[Charleston en masa]";
+		mes "Las características de los datos muestran más rasgos de Charleston 2, mientras que el método de acceso del sistema operativo es más similar al de Charleston 1. Charleston 1 siempre fue el más sentimental.";
 		next;
-		mes "[Mass Charleston]";
-		mes "I don't know if the new Charleston is Charleston 1 or 2. I can't even tell what it misses or remembers the most.";
+		mes "[Charleston en masa]";
+		mes "No sé si el nuevo Charleston es Charleston 1 o 2. Ni siquiera puedo decir lo que más extraña o recuerda.";
 		next;
-		mes "[Mass Charleston]";
-		mes "She keeps blaming herself for losing her data, for letting down her friends. Every time we try to console her,";
+		mes "[Charleston en masa]";
+		mes "por perderse los datos, por dejar a sus amigos. Cada vez que intentamos consolarla,";
 		next;
-		mes "[Mass Charleston]";
-		mes "she would say she doesn't have the heart or brain to remember or know. I wonder if she knows";
+		mes "[Charleston en masa]";
+		mes "Ella diría que no tiene el corazón o el cerebro para recordar o saber. Me pregunto si lo sabe.";
 		next;
-		mes "[Mass Charleston]";
-		mes "that the memories of Humans fade and get distorted or glorified with time.";
+		mes "[Charleston en masa]";
+		mes "que los recuerdos de los humanos se desvanecen y se distorsionan o glorifican con el tiempo.";
 		next;
-		mes "[Mass Charleston]";
-		mes "And that Humans learn from their mistakes and failures. I read that from those paper memory devices called ^FF0000books^000000 in the factory.";
+		mes "[Charleston en masa]";
+		mes "Y que los humanos aprenden de sus errores y fracasos. Leí eso de esos dispositivos de memoria de papel llamados ^FF0000books^000000 en la fábrica.";
 		next;
-		mes "[Mass Charleston]";
-		mes "There was a small study in the ^FF0000south wing of the factory^000000. Later, it was turned into a robot development room.";
+		mes "[Charleston en masa]";
+		mes "Hubo un pequeño estudio en el ala ^FF0000south de la fábrica ^000000. Más tarde, se convirtió en una sala de desarrollo robot.";
 		next;
-		mes "[Mass Charleston]";
-		mes "Maybe the Charleston is more like the Humans than the rest of us. I just hope she doesn't have to be so sad.";
+		mes "[Charleston en masa]";
+		mes "Tal vez el Charleston es más como los Humanos que el resto de nosotros. Espero que no tenga que estar tan triste.";
 		next;
-		mes "[Mass Charleston]";
-		mes "I feel so congested in the OS that I ranted. Perhaps I need to defragment my memory.";
+		mes "[Charleston en masa]";
+		mes "Me siento tan congestionada en el sistema operativo que corrí. Quizás necesito defraudar mi memoria.";
 		close3;
 	case 2:
-		mes "[Mass Charleston]";
-		mes "Upgrade Part Plate";
-		mes "Class: Armor, indestructible.";
-		mes "-10% damage from Small and Medium monsters.";
-		mes "-10% damage from Large monsters when Upgraded to +7.";
-		mes "Additional -5% damage from Small and Medium monsters when Upgraded to +9.";
+		mes "[Charleston en masa]";
+		mes "Placa de piezas de actualización";
+		mes "Clase: Armadura, indestructible.";
+		mes "-10% damage from Small and Medium monstruos.";
+		mes "-10% damage from Large monstruos when Upgraded to +7.";
+		mes "Daño adicional -5% de monstruos pequeños y medianos cuando Actualizado a +9.";
 		next;
-		mes "[Mass Charleston]";
-		mes "Weight: 300";
-		mes "Required Level: 100";
+		mes "[Charleston en masa]";
+		mes "Peso: 300";
+		mes "Nivel requerido: 100";
 		callsub S_Buy, 15111;	// Upgrade_Part_Plate
 	case 3:
-		mes "[Mass Charleston]";
-		mes "Supplement Part Str";
-		mes "ATK+ 5%!";
-		mes "Additional ATK +1% every 4 Upgrade levels.";
+		mes "[Charleston en masa]";
+		mes "Suplemento Parte Str";
+		mes "ATK+5%!";
+		mes "ATK +1% adicional cada 4 niveles de actualización.";
 		mes "Use with Vitality/Agility/Dexterity supplementary devices for best results.";
 		next;
-		mes "[Mass Charleston]";
-		mes "Weight: 200";
-		mes "Required Level: 100";
+		mes "[Charleston en masa]";
+		mes "Peso: 200";
+		mes "Nivel requerido: 100";
 		callsub S_Buy, 15110;	// Supplement_Part_Str
 	case 4:
-		mes "[Mass Charleston]";
-		mes "The last masterpiece of the Charleston Factory! You'll never find such fine Equipment anywhere else.";
+		mes "[Charleston en masa]";
+		mes "¡La última obra maestra de la fábrica Charleston! Nunca encontrarás tan buen equipo en ningún otro lugar.";
 		next;
-		mes "[Mass Charleston]";
-		mes "To Upgrade Pilebuncker,";
-		mes "^FF00001 Pilebuncker^000000,";
-		mes "^FF0000300 Dented Iron Plates^000000,";
-		mes "and ^FF000015 Broken Engines^000000 are required.";
+		mes "[Charleston en masa]";
+		mes "Para actualizar Pilebuncker,";
+		mes "Pilebuncker^000,";
+		mes "^FF0000300 Placas de hierro denegadas^000000,";
+		mes "y ^FF000015 Se requieren motores rotos^000000.";
 		next;
-		switch( select( "Pilebuncker S", "Pilebuncker P", "Pilebuncker T" ) ) {
+		switch( select( "- ¡Vuelve!", "...", "Pilebuncker T" ) ) {
 		case 1:
-			mes "[Mass Charleston]";
-			mes "Pilebuncker S";
-			mes "Class: Blunt Weapon";
+			mes "[Charleston en masa]";
+			mes "- ¡Vuelve!";
+			mes "Clase: arma blanca";
 			mes "ATK: 400";
-			mes "Attack Speed bonus every 2 Upgrade levels.";
+			mes "Ataque la bonificación de velocidad cada 2 niveles de actualización.";
 			next;
-			mes "[Mass Charleston]";
-			mes "Weight: 300";
-			mes "Weapon Level: 4";
-			mes "Required Level: 130";
-			mes "Mechanic only. Comes with 1 Card socket.";
+			mes "[Charleston en masa]";
+			mes "Peso: 300";
+			mes "Nivel de arma: 4";
+			mes "Nivel requerido: 130";
+			mes "Sólo mecánico. Comes with 1 Card socket.";
 			.@item_id = 16030;	// Pilebuncker_S
 			break;
 		case 2:
-			mes "[Mass Charleston]";
-			mes "Pilebuncker P";
-			mes "Class: Blunt Weapon";
+			mes "[Charleston en masa]";
+			mes "...";
+			mes "Clase: arma blanca";
 			mes "ATK: 450";
-			mes "ATK +5 every Upgrade level.";
+			mes "ATK +5 cada nivel de actualización.";
 			next;
-			mes "[Mass Charleston]";
-			mes "Weight: 400";
-			mes "Weapon Level: 4";
-			mes "Required Level: 130";
-			mes "Mechanic only.";
+			mes "[Charleston en masa]";
+			mes "Peso: 400";
+			mes "Nivel de arma: 4";
+			mes "Nivel requerido: 130";
+			mes "Sólo mecánico.";
 			.@item_id = 16031;	// Pilebuncker_P
 			break;
 		case 3:
-			mes "[Mass Charleston]";
+			mes "[Charleston en masa]";
 			mes "Pilebuncker T";
-			mes "Class: Blunt Weapon";
+			mes "Clase: arma blanca";
 			mes "ATK: 400";
-			mes "SP cost -1% every Upgrade level.";
+			mes "SP cuesta -1% cada nivel de actualización.";
 			next;
-			mes "[Mass Charleston]";
-			mes "Weight: 350";
-			mes "Weapon Level: 4";
-			mes "Required Level: 130";
-			mes "Mechanic only. Comes with 1 Card socket.";
+			mes "[Charleston en masa]";
+			mes "Peso: 350";
+			mes "Nivel de arma: 4";
+			mes "Nivel requerido: 130";
+			mes "Sólo mecánico. Comes with 1 Card socket.";
 			.@item_id = 16032;	// Pilebuncker_T
 			break;
 		}
 		break;
 	}
 	next;
-	mes "[Mass Charleston]";
-	mes "Do you really want to Upgrade ^FF0000" + getitemname(.@item_id) + "^000000?";
+	mes "[Charleston en masa]";
+	mes "¿De verdad quieres actualizar ^FF0000" + getitemname(.@item_id) + "^000000?";
 	next;
-	if (select( "I suggest you reconsider.", "Buy." ) == 1) {
-		mes "[Mass Charleston]";
+	if (select( "Te sugiero que lo reconsidera.", "Comprar." ) == 1) {
+		mes "[Charleston en masa]";
 		mes "It's a good buy, but you still need to make your decision carefully.";
 		close;
 	}
 	if (countitem(6751) > 299 && countitem(6750) > 14 && countitem(1549) > 0) {
-		mes "[Mass Charleston]";
-		mes "You won't regret it! She's a Charleston factory!";
+		mes "[Charleston en masa]";
+		mes "¡No te arrepentirás! ¡Es una fábrica de Charleston!";
 		delitem 6751,300;	// Distorted_Iron_Plate
 		delitem 6750,15;	// Wrong_Engine
 		delitem 1549,1;		// Pilebuncker
 		getitem .@item_id,1;
 		close3;
 	}
-	mes "[Mass Charleston]";
-	mes "Not enough materials for the Upgrade.";
+	mes "[Charleston en masa]";
+	mes "No suficientes materiales para el Upgrade.";
 	close3;
 
 S_Buy:
 	.@item_id = getarg(0);
-	mes "^FF0000Mechanic only^000000";
-	mes "^FF0000Price: 3,999,999 zeny^000000";
+	mes "^FF0000Mecanic only^000000";
+	mes "^FF0000Precio: 3,999,999 zeny^000";
 	next;
-	mes "[Mass Charleston]";
-	mes "Do you really want to buy ^FF0000" + getitemname(.@item_id) + "^000000?";
+	mes "[Charleston en masa]";
+	mes "¿De verdad quieres comprar ^FF0000" + getitemname(.@item_id) + "^000000?";
 	next;
-	if (select( "I suggest you reconsider.", "Buy." ) == 1) {
-		mes "[Mass Charleston]";
+	if (select( "Te sugiero que lo reconsidera.", "Comprar." ) == 1) {
+		mes "[Charleston en masa]";
 		mes "It's a good buy, but you still need to make your decision carefully.";
 		close3;
 	}
 	//if (Zeny >= 3999998) {// typo?
 	if (Zeny >= 3999999) {
-		mes "[Mass Charleston]";
-		mes "You won't regret it! She's a Charleston factory!";
+		mes "[Charleston en masa]";
+		mes "¡No te arrepentirás! ¡Es una fábrica de Charleston!";
 		Zeny -= 3999999;
 		getitem .@item_id,1;
 		close3;
 	}
-	mes "[Mass Charleston]";
-	mes "Good commodity value is not uncommon, please confirm your pocket depth!";
+	mes "[Charleston en masa]";
+	mes "El buen valor de la mercancía no es raro, por favor confirme su profundidad de bolsillo!";
 	close3;
 }
 
 
 // Excellion
-verus04,161,222,4	script	Grandpa picking up scrap iron	1_M_HOF,{
+verus04,161,222,4	script	Abuelo chatarra	1_M_HOF,{
 	switch( isbegin_quest(12368) ) {
 	case 0:
-		mes "[Grandpa picking up scrap iron]";
-		mes "There are two pieces of scrap iron I see the value of not Fibonacci to pick up and sell to the recycling bin, the result is not willing to deal with me.";
+		mes "[Abuelo chatarra]";
+		mes "Hay dos pedazos de hierro de chatarra que veo el valor de no Fibonacci para recoger y vender al contenedor de reciclaje, el resultado no está dispuesto a lidiar conmigo.";
 		next;
-		mes "[Grandpa picking up scrap iron]";
-		mes "Because it's not iron? Each resource recycling are not willing to buy, is nerve-racking!";
+		mes "[Abuelo chatarra]";
+		mes "¿Porque no es hierro? Cada reciclaje de recursos no está dispuesto a comprar, ¡es la piratería nerviosa!";
 		close;
 	case 1:
-		mes "[Grandpa picking up scrap iron]";
-		mes "Hey! Did you just talk to that piece of junk? Or am I losing my sight?";
+		mes "[Abuelo chatarra]";
+		mes "¡Oye! ¿Has hablado con esa basura? ¿O estoy perdiendo la vista?";
 		close;
 	case 2:
-		mes "[Grandpa picking up scrap iron]";
-		mes "Oh, my God! That can't be sold to the Recycle Bin!";
+		mes "[Abuelo chatarra]";
+		mes "¡Dios mío! ¡Eso no se puede vender a la papelera de reciclaje!";
 		close;
 	}
 }
@@ -1027,7 +1028,7 @@ verus04,161,222,4	script	Grandpa picking up scrap iron	1_M_HOF,{
 verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 	disable_items;
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 10000) {
-		mes "^ff0000You have carried too many items, please reduce it and come back later.^000000";
+		mes "^ff0000Llevas demasiados objetos; reduce la carga y vuelve más tarde.^000000";
 		close;
 	}
 	if (isbegin_quest(12368) < 2) {
@@ -1036,36 +1037,36 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 	}
 	mes "^0000ffWhen the strange dinosaur pattern appears, go to the introduction screen.^000000";
 	next;
-	mes "[PLUTO_09]";
+	mes "[PLUTO 09]";
 	mes "" + strcharinfo(0) + ",";
-	mes "Hello. How can I help you?";
+	mes "Hola. ¿Cómo puedo ayudarte?";
 	next;
-	switch( select( "Note", "Old Fuel and Huge Metal Scrap to exchange for gear.", "Design drawings for the production of Enchantment" ) ) {
+	switch( select( "Nota", "Old Fuel and Huge Metal Scrap to exchange for gear.", "Design drawings for the production of Enchantment" ) ) {
 	case 1:
-		mes "^0000ffDinosaur forward screen appears and a description of the cute girl voice.^000000";
+		mes "^0000ffLa pantalla delantera de Dinosaur aparece y una descripción de la linda voz de la chica. ^000000";
 		next;
-		mes "[PLUTO_09]";
-		mes "This is 100 years since the genesis of the new PLUTO_09.";
+		mes "[PLUTO 09]";
+		mes "Esto es 100 años desde la génesis del nuevo PLUTO 09.";
 		next;
-		mes "[PLUTO_09]";
-		mes "Bring Huge Metal Scrap and Old Fuel can help you make useful to you Equipment Oh~";
+		mes "[PLUTO 09]";
+		mes "Trae Huge Metal Scrap y Old Fuel puede ayudarle a hacer útil para tú Equipo Oh~";
 		next;
-		mes "[PLUTO_09]";
-		mes "Do you want to make enchantment equipment? You bring the tank! I can make enchant with a design for you. Oh, good luck.";
+		mes "[PLUTO 09]";
+		mes "¿Quieres hacer equipo de encantamiento? ¡Trae el tanque! Puedo hacer el encanto con un diseño para ti. Buena suerte.";
 		next;
-		mes "[PLUTO_09]";
-		mes "This is the Tyrannosaurus rex that appeared in the dinosaur fairy tale, very beautiful... (Continue to appear boring dinosaur story)";
+		mes "[PLUTO 09]";
+		mes "Esto es el rex de Tyrannosaurus que apareció en el cuento de hadas de dinosaurios, muy hermoso... (Continúe pareciendo una historia aburrida de dinosaurios)";
 		next;
-		mes "^0000ffIn this introduction to the screen, presumed that the psychological state of the robot maker is extremely unstable.^000000";
+		mes "^0000ffEn esta introducción a la pantalla, se presume que el estado psicológico del robotizador es extremadamente inestable. ^000000";
 		close;
 	case 2:
 		setarray .@id[0],20773,15128; // Excelion_Wing, Excelion_Suit
-		mes "[PLUTO_09]";
-		mes "Production equipment needs ^0000ff10 Huge Metal Scrap and 5 Old Fuel^000000.";
+		mes "[PLUTO 09]";
+		mes "El equipo de producción necesita ^0000ff10 Chatarra Metálica Enorme y 5 Combustible Viejo^000000.";
 		next;
-		switch( select( "Quit.", "Making the " + getitemname(.@id[0]), "Making the " + getitemname(.@id[1]) ) ) {
+		switch( select( "Dejar.", "Fabricar " + getitemname(.@id[0]), "Fabricar " + getitemname(.@id[1]) ) ) {
 		case 1:
-			mes "^0000ffDinosaurs gazed at the picture here after staying a bit closed.^000000";
+			mes "^0000ffDinosaurs miró a la foto aquí después de permanecer un poco cerrado. ^000000";
 			close;
 		case 2:
 			.@item_id = .@id[0];
@@ -1075,30 +1076,30 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 			break;
 		}
 		if (countitem(6961) < 10 || countitem(6962) < 5) {
-			mes "[PLUTO_09]";
-			mes "I have already talked about the production equipment needs ^0000ff10 " + getitemname(6961) + " and 5 " + getitemname(6962) + "^000000, you don't have enough.";
+			mes "[PLUTO 09]";
+			mes "Ya te hablé de lo que necesita el equipo de producción: ^0000ff10 " + getitemname(6961) + " y 5 " + getitemname(6962) + "^000000; no tienes suficiente.";
 			close;
 		}
 		specialeffect EF_SPELLBREAKER;
 		delitem 6962,5;// OldTank
 		delitem 6961,10;// LargeScrap
 		getitem .@item_id,1;
-		mes "[PLUTO_09]";
-		mes "Your equipment is ready. Let's see if it fits.";
+		mes "[PLUTO 09]";
+		mes "Tu equipo está listo. Veamos si encaja.";
 		close;
 	case 3:
 		while(1) {
 			if (countitem(6962) < 5)
-				.@string$ = "^aaaaaaInsufficient fuel for making design drawings.^000000";
+				.@string$ = "^aaaaaaCombustible insuficiente para hacer planos de diseño.^000000";
 			else
-				.@string$ = "Production design (^ff0000 success rate 30%^000000)";
-			mes "[PLUTO_09]";
-			mes "If you give me 5 " + getitemname(6962) + ", I can do the production of design drawings look!";
+				.@string$ = "Diseño de producción (^ff0000 tasa de éxito 30%^000000)";
+			mes "[PLUTO 09]";
+			mes "Si me das 5 " + getitemname(6962) + ", ¡puedo fabricar planos de diseño!";
 			mes "----------";
-			mes "^0000ffLittle dinosaur running around on the screen.^000000";
+			mes "^0000ffPequeño dinosaurio corriendo en la pantalla. ^000000";
 			next;
-			if (select( "Quit.", .@string$ ) == 1) {
-				mes "^0000ffIt's over after showing that the dinosaurs are stuffing themselves.^000000";
+			if (select( "Deja.", .@string$ ) == 1) {
+				mes "Se acabó después de demostrar que los dinosaurios se están rellenando.";
 				close;
 			}
 			.@fail = false;
@@ -1140,22 +1141,22 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 					.@en_name = 7054;	// Brigan
 			}
 			if (countitem(6962) < 5)
-				mes "^0000ffThe picture shows the dinosaur silently looking at the empty bowl, it may be an error message when the material is insufficient!^000000";
+				mes "^0000ffLa imagen muestra al dinosaurio mirando silenciosamente el tazón vacío, puede ser un mensaje de error cuando el material es insuficiente! ^000000";
 			else {
 				specialeffect EF_SPELLBREAKER;
 				delitem 6962,5;// OldTank
 				getitem .@en_name,1;
-				mes "[PLUTO_09]";
+				mes "[PLUTO 09]";
 				if (.@fail)
-					mes "What a pity, the design failed.";
+					mes "Qué lástima, el diseño falló.";
 				else
-					mes "Great, the design was made.";
+					mes "Genial, el diseño fue hecho.";
 			}
 			next;
 		}
 		end;
 	default:
-		mes "^0000ffA screen showing howling that a dinosaur may not understand the command.^000000";
+		mes "^0000ffA pantalla que muestra aullando que un dinosaurio puede no entender el comando. ^000000";
 		close;
 	}
 	end;
@@ -1164,88 +1165,88 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 	disable_items;
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 10000) {
-		mes "^ff0000You have carried too many items, please reduce it and come back later.^000000";
+		mes "^ff0000Llevas demasiados objetos; reduce la carga y vuelve más tarde.^000000";
 		close;
 	}
 	switch( isbegin_quest(12368) ) {
 	case 0:
-		mes "Blurred LCD screen may be frightened or happy and intense shaking, perhaps due to lack of power and can not complete the presentation.";
+		mes "Pantalla LCD borrosa puede estar asustada o feliz e intensa temblor, quizás debido a la falta de poder y no puede completar la presentación.";
 		next;
-		if (select( "Just ignore it.", "Press every button." ) == 1) {
-			mes "It may be a pre-scrap robot that is common everywhere and doesn't require much attention.";
+		if (select( "Solo ignóralo.", "Pulsar todos los botones." ) == 1) {
+			mes "Tal vez sea un robot casi de chatarra, común en todas partes, y no merezca mucha atención.";
 			close;
 		}
 		mes "[?????]";
-		mes "Hello! I'm MARS_01, an exploration robot. Currently, I have entered hibernation mode to save power. The related functions are set as follows.";
+		mes "¡Hola! Soy MARS 01, un robot de exploración. Actualmente, he entrado en modo hibernación para ahorrar energía. Las funciones conexas se establecen como sigue.";
 		next;
-		if (select( "Interrupt the machine", "Supply of fuel" ) == 1) {
-			mes "The robot re-enters hibernation mode after a faint sound.";
+		if (select( "Interrumpir la máquina", "Suministrar combustible" ) == 1) {
+			mes "El robot vuelve a entrar en modo de hibernación después de un sonido débil.";
 			close;
 		}
-		mes "[MARS_01]";
-		mes "We are super power robot, as long as the old oil 1 will let me and the companion PLUTO has more than 90% of the power.";
+		mes "[MARS 01]";
+		mes "Somos super robot de energía, siempre y cuando el viejo aceite 1 me permita y el compañero PLUTO tiene más del 90% del poder.";
 		next;
-		mes "[MARS_01]";
-		mes "If you find Old Fuel, please insert the fuel into the mouth of the bottom of the screen, so you can lift the hibernation mode.";
+		mes "[MARS 01]";
+		mes "Si encuentra Old Fuel, inserte el combustible en la boca de la parte inferior de la pantalla, para que pueda levantar el modo de hibernación.";
 		setquest 12368;	// Operate the old robot
 		close;
 	case 1:
 		if (countitem(6962) < 1) {
-			mes "[MARS_01]";
-			mes "If you find 1 " + getitemname(6962) + ", please insert the fuel into the mouth of the bottom of the screen, so you can lift the hibernation mode.";
+			mes "[MARS 01]";
+			mes "Si encuentras 1 " + getitemname(6962) + ", inserta el combustible en la boca de la parte inferior de la pantalla para salir del modo hibernación.";
 			close;
 		}
-		mes "Maybe we ran out of power when we went looking for fuel. should we put in the fuel?";
+		mes "Tal vez nos quedamos sin energía cuando fuimos a buscar combustible. ¿Deberíamos poner el combustible?";
 		next;
-		if (select( "Quit.", "Put in the fuel" ) == 1) {
-			mes "The old robot may be running out of power and not responding at all.";
+		if (select( "Dejar.", "Poner el combustible" ) == 1) {
+			mes "El viejo robot puede estar sin energía y no responder en absoluto.";
 			close;
 		}
-		mes "When the fuel is put in, the sound screen opens.";
-		npctalk "Whoa, whoa?! It moves!!!", "Grandpa picking up scrap iron";
+		mes "Cuando se pone el combustible, se abre la pantalla de sonido.";
+		npctalk "¡Ey, ey! ¡Se mueve!", "Abuelo chatarra";
 		next;
-		mes "[MARS_01]";
-		mes "Start the inspection system and confirm the damage of each part.";
+		mes "[MARS 01]";
+		mes "Iniciar el sistema de inspección y confirmar el daño de cada parte.";
 		next;
-		mes "[MARS_01]";
+		mes "[MARS 01]";
 		mes "Power meter 10%, dashboard normal, body skeleton 13%, perform mining operations well.";
 		next;
-		mes "[MARS_01]";
-		mes "Pluto_09 began to inject energy for mining auxiliary robot.";
-		npctalk "Energy response confirmed. It's working.", "PLUTO_09#pa0829";
+		mes "[MARS 01]";
+		mes "Pluto 09 comenzó a inyectar energía para robot auxiliar minero.";
+		npctalk "Respuesta energética confirmada. Está funcionando.", "PLUTO_09#pa0829";
 		next;
-		mes "[MARS_01]";
-		mes "Thank you for getting me started, I will reset the person who started me to be a manager.";
+		mes "[MARS 01]";
+		mes "Gracias por arrancarme; reiniciaré a la persona que me inició para que sea gerente.";
 		next;
-		select("Enter a name.");
-		mes "[MARS_01]";
+		select("Escribe un nombre.");
+		mes "[MARS 01]";
 		mes "" + strcharinfo(0) + ",";
-		mes "Hello! The fuel has been fully charged.";
+		mes "¡Hola! El combustible ha sido totalmente cargado.";
 		delitem 6962,1;// OldTank
 		completequest 12368;
 		close;
 	case 2:
 		break;
 	}
-	mes "[MARS_01]";
+	mes "[MARS 01]";
 	mes "" + strcharinfo(0) + ",";
-	mes "Hello! Can I help you?";
+	mes "¡Hola! ¿Puedo ayudarte?";
 	next;
-	switch( select( "Note", "Enhanced " + getitemname(20773), "Enhanced " + getitemname(15128) ) ) {	// Excelion_Wing, Excelion_Suit
+	switch( select( "Nota", "Enhanced " + getitemname(20773), "Enhanced " + getitemname(15128) ) ) {	// Excelion_Wing, Excelion_Suit
 	case 1:
-		mes "^0000ffSoon the instructions again.^000000";
+		mes "^0000ffSoon the instructions again.^000";
 		next;
-		mes "[MARS_01]";
-		mes "While waiting for the new owner, we continue to update to the latest version.";
+		mes "[MARS 01]";
+		mes "Mientras esperamos al nuevo propietario, continuamos actualizando a la última versión.";
 		next;
-		mes "[MARS_01]";
-		mes "If you bring aak Seri Wong propulsion wing, aak Seri Wong jacket equipment and strengthen the design, I will strengthen the equipment according to the design.";
+		mes "[MARS 01]";
+		mes "Si trae aak Seri Wong ala de propulsión, aak Seri Wong equipo de chaqueta y fortalecer el diseño, fortaleceré el equipo de acuerdo con el diseño.";
 		next;
-		mes "[MARS_01]";
-		mes "According to the standard design drawings of the operation, the equipment will not be damaged during the process, but the number of maximum upgrade will change depending on the type of equipment.";
+		mes "[MARS 01]";
+		mes "Según los dibujos de diseño estándar de la operación, el equipo no será dañado durante el proceso, pero el número de actualización máxima cambiará dependiendo del tipo de equipo.";
 		next;
-		mes "[MARS_01]";
-		mes "Welcome back again~";
+		mes "[MARS 01]";
+		mes "Bienvenido de nuevo";
 		close;
 	case 2:
 		.@part = EQI_GARMENT;
@@ -1286,14 +1287,14 @@ verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 		else
 			.@menu$ += sprintf( "%s:", getitemname(.@list[.@i]) );
 	}
-	mes "[MARS_01]";
+	mes "[MARS 01]";
 	mes "" + strcharinfo(0) + ",";
-	mes "Choose the enchant you want to use!";
+	mes "¡Elige el encanto que quieres usar!";
 	next;
-	.@s = select("Quit.:" + .@menu$) - 2;
+	.@s = select("Deja." + .@menu$) - 2;
 	if (.@s < 0) {
-		mes "[MARS_01]";
-		mes "So far.";
+		mes "[MARS 01]";
+		mes "Hasta ahora.";
 		close;
 	}
 	.@s *= 5;
@@ -1306,8 +1307,8 @@ verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 	setarray .@card[0], getequipcardid(.@part,0), getequipcardid(.@part,1), getequipcardid(.@part,2), getequipcardid(.@part,3);
 
 	if (countitem(.@item_req) < 1) {
-		mes "[MARS_01]";
-		mes "So far.";
+		mes "[MARS 01]";
+		mes "Hasta ahora.";
 		close;
 	}
 	if (.@part == EQI_ARMOR)
@@ -1315,15 +1316,15 @@ verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 	else if (.@part == EQI_GARMENT)
 		.@max_num_enchant = .@list[.@s+3];
 	else {
-		mes "[MARS_01]";
-		mes "Please contact the administrator.";
+		mes "[MARS 01]";
+		mes "Por favor contacte con el administrador.";
 		close;
 	}
 
 	// anti-hack
 	if (callfunc("F_IsEquipIDHack", .@part, .@equip_id) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]) || callfunc("F_IsEquipRefineHack", .@part, .@equip_refine)) {
-		mes "[MARS_01]";
-		mes "Did you remove your gear?";
+		mes "[MARS 01]";
+		mes "¿Te quitaste el equipo?";
 		close;
 	}
 
@@ -1333,30 +1334,30 @@ verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 	if (.@card[3] > 0 && .@item_enchant_id == .@card[3]) { .@slot_sum++; }
 
 	if (.@max_num_enchant < 1) {
-		mes "[MARS_01]";
-		mes "The design you choose is incompatible with the equipment.";
+		mes "[MARS 01]";
+		mes "El diseño que elijas es incompatible con el equipo.";
 		close;
 	}
 	if (.@first_slot_only > 0 && .@card[3] != 0) {
-		mes "[MARS_01]";
-		mes "This design is only for the first time to strengthen the use, but the equipment has other performance, please use other design to strengthen it!";
+		mes "[MARS 01]";
+		mes "Estodesign es sólo por primera vez para fortalecer el uso, pero el equipo tiene otro rendimiento, por favor utilice otro diseño para fortalecerlo!";
 		close;
 	}
 	if (.@slot_sum >= .@max_num_enchant) {
-		mes "[MARS_01]";
-		mes "The maximum number of enchants is " + .@max_num_enchant + ". The item has reached the upper limit.";
+		mes "[MARS 01]";
+		mes "El número máximo de enchants es" + .@max_num_enchant + ". The item has reached the upper limit.";
 		close;
 	}
 	if (.@card[1] != 0) {
-		mes "[MARS_01]";
-		mes "The number of equipment has reached the limit.";
+		mes "[MARS 01]";
+		mes "El número de equipos ha llegado al límite.";
 		close;
 	}
 
 	// anti-hack
 	if (callfunc("F_IsEquipIDHack", .@part, .@equip_id) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]) || callfunc("F_IsEquipRefineHack", .@part, .@equip_refine)) {
-		mes "[MARS_01]";
-		mes "Please pay special attention if the equipment will be removed.";
+		mes "[MARS 01]";
+		mes "Preste atención especial si el equipo será eliminado.";
 		close;
 	}
 
@@ -1365,18 +1366,18 @@ verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 	case 15128:	// Excelion_Suit
 		break;
 	default:
-		mes "[MARS_01]";
-		mes "The product does not have a serial number, does not meet the specifications of the product can not be strengthened.";
+		mes "[MARS 01]";
+		mes "El producto no tiene un número de serie, no cumple con las especificaciones del producto no se puede fortalecer.";
 		close;
 	}
-	mes "[MARS_01]^0000ff";
-	mes "Choose " + getequipname(.@part) + " + " + getitemname(.@item_req) + ",";
+	mes "[MARS 01]^0000ff";
+	mes "Elige" + getequipname(.@part) + " + " + getitemname(.@item_req) + ",";
 	mes "^000000------------------";
-	mes "Your selected design can be upgraded to the equipment limit ^0000ff" + .@max_num_enchant + " the same design, ^000000so far, enhanced ^0000ff" + .@slot_sum + " times^000000, do you want to continue?";
+	mes "El diseño seleccionado se puede actualizar al límite de equipo ^0000ff" + .@max_num_enchant + " the same design, ^000000so far, enhanced ^0000ff" + .@slot_sum + " times^000000, do you want to continue?";
 	next;
-	if (select( "I'll think about it...", "Go on." ) == 1) {
-		mes "[MARS_01]";
-		mes "Come back next time you need me~";
+	if (select( "Lo pensaré...", "Go on." ) == 1) {
+		mes "[MARS 01]";
+		mes "Vuelve la próxima vez que me necesites.";
 		close;
 	}
 
@@ -1397,16 +1398,16 @@ verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 		.@card[1] = .@item_enchant_id;
 	}
 	else {
-		mes "[MARS_01]";
-		mes "The equipment has reached the upper limit of strengthening Hello!";
+		mes "[MARS 01]";
+		mes "El equipo ha alcanzado el límite superior del fortalecimiento ¡Hola!";
 		close;
 	}
 	specialeffect2 EF_REPAIRWEAPON;
-	mes "[MARS_01]";
+	mes "[MARS 01]";
 	if (.@enchant_count < 5)
-		mes "The first equipment has been upgraded ^990000" + .@enchant_count + " times^000000.";
+		mes "El primer equipo ha sido actualizado ^990000" + .@enchant_count + " times^000000.";
 	else
-		mes "For additional performance equipment^990000 ^000000 upgrade.";	// never displayed
+		mes "Para equipo de rendimiento adicional^990000 ^000000 actualización.";	// never displayed
 
 	delitem .@item_req, 1;
 	delequip .@part;

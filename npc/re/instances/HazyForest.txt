@@ -22,148 +22,148 @@ bif_fild01,158,340,5	script	Laphine Soldier#mist	447,{
 	set .@party_id,getcharid(1);
 	set .@md_name$,"Mistwood Maze";
 
-	mes "[Laphine Soldier]";
-	mes "Are you going into the forest?";
+	mes "[Soldado de Laphine]";
+	mes "¿Vas a entrar en el bosque?";
 	next;
 	if (!.@party_id) {
-		mes "[Laphine Soldier]";
-		mes "Well, well, well, aren't you being too rash?";
-		mes "Why don't you at least organize a party?";
+		mes "[Soldado de Laphine]";
+		mes "Bueno, bueno, bueno, ¿no estás siendo demasiado imprudente?";
+		mes "¿Por qué no organizas al menos un grupo?";
 		close;
 	}
 	set .@playtime, checkquest(7211,PLAYTIME);
 	if (is_party_leader() == true) {
 		if (.@playtime == 0 || .@playtime == 1) {
-			mes "[Laphine Soldier]";
-			mes "...Are you sure you're not doing too much?";
-			mes "I think you'd better get some rest.";
-			mes "You'll only wear yourself out by trying to do too much";
+			mes "[Soldado de Laphine]";
+			mes "...¿Estás seguro de que no estás haciendo demasiado?";
+			mes "Creo que sería mejor que descansaras un poco.";
+			mes "Solo te agotarás intentando hacer demasiado";
 			next;
-			mes "[Laphine Soldier]";
-			mes "I don't think the authority will give you permission, either.";
-			mes "...Even a Sapha would be stopped from entering the forest.";
+			mes "[Soldado de Laphine]";
+			mes "No creo que la autoridad te dé permiso, tampoco.";
+			mes "...Incluso un Sapha sería detenido de entrar al bosque.";
 			next;
-			select("You speak our language quite well, don't you?");
-			mes "[Laphine Soldier]";
-			mes "...Do I?";
-			mes "Actually I'm not speaking your language.";
-			mes "I'm speaking Laphine language.";
+			select("Hablas nuestro idioma bastante bien, ¿verdad?");
+			mes "[Soldado de Laphine]";
+			mes "...¿Lo hago?";
+			mes "En realidad, no estoy hablando tu idioma.";
+			mes "Estoy hablando el idioma Laphine.";
 			next;
-			mes "[Laphine Soldier]";
-			mes "But it's one of the mysteries of Bifrost.";
-			mes "That we can understand each other even if we speak different languages.";
+			mes "[Soldado de Laphine]";
+			mes "Pero es uno de los misterios de Bifrost.";
+			mes "Que podamos entendernos incluso si hablamos diferentes idiomas.";
 			next;
-			mes "[Laphine Soldier]";
-			mes "To be able to talk with everybody...";
-			mes "Perhaps that's the power of Bifrost.";
+			mes "[Soldado de Laphine]";
+			mes "Poder hablar con todos...";
+			mes "Quizás ese sea el poder de Bifrost.";
 			close;
 		} else if (.@playtime == 2) {
-			mes "[Laphine Soldier]";
-			mes "Great, great.";
-			mes "Now the forest won't reject you.";
-			mes "What are you going to do now?";
+			mes "[Soldado de Laphine]";
+			mes "Genial, genial.";
+			mes "Ahora el bosque no te rechazará.";
+			mes "¿Qué vas a hacer ahora?";
 			erasequest 7211;
 		} else {
-			mes "[Laphine Soldier]";
-			mes "You human adventurers are incredible.";
-			mes "You're always going into the forest, where no one else dares to go.";
+			mes "[Soldado de Laphine]";
+			mes "Ustedes, los aventureros humanos, son increíbles.";
+			mes "Siempre estás yendo al bosque, donde nadie más se atreve a ir.";
 			next;
-			mes "[Laphine Soldier]";
-			mes "Phew. But I have to report to the authority";
-			mes "everyone who goes into the forest, just in case.";
+			mes "[Soldado de Laphine]";
+			mes "Uf. Pero tengo que reportarme a la autoridad";
+			mes "todos los que van al bosque, por si acaso.";
 			next;
-			mes "[Laphine Soldier]";
-			mes "You'll get permission";
-			mes "after you register.";
-			mes "Are you going to venture into the Hazy Forest?";
+			mes "[Soldado de Laphine]";
+			mes "Recibirás permiso";
+			mes "después de que te registres.";
+			mes "¿Vas a aventurarte en el Bosque Brumoso?";
 		}
 		next;
-		switch(select("Venture into the Hazy Forest.:Give up.")) {
+		switch(select("Adéntrate en el Bosque Brumoso.:Ríndete.")) {
 		case 1:
-			mes "[Laphine Soldier]";
-			mes "Party Name "+getpartyname(.@party_id)+"...";
-			mes "Party Leader "+strcharinfo(0)+"...";
+			mes "[Soldado de Laphine]";
+			mes "Nombre del grupo"+getpartyname(.@party_id)+"...";
+			mes "Líder del grupo"+strcharinfo(0)+"...";
 			if (instance_create(.@md_name$) < 0) {
 				mes "Hmm...";
 				next;
-				mes "[Laphine Soldier]";
+				mes "[Soldado de Laphine]";
 				if (.@playtime == -1)
-					mes "It's dangerous in the forest.";
+					mes "Es peligroso en el bosque.";
 				else
-					mes "The atmosphere is somewhat tense in the forest.";
-				mes "...Why don't you just go back today?";
+					mes "La atmósfera es algo tensa en el bosque.";
+				mes "...¿Por qué no vuelves hoy?";
 				close;
 			}
-			mes "I've got it. I've written them down on the report here.";
+			mes "Lo tengo. Los he escrito en el informe aquí.";
 			next;
-			mes "[Laphine Soldier]";
-			mes "You'll get permission soon.";
-			mes "Now go to the log tunnel, the only way to get into the Hazy Forest.";
-			mes "You understand?";
+			mes "[Soldado de Laphine]";
+			mes "Pronto obtendrás permiso.";
+			mes "Ahora ve al túnel de troncos, la única manera de entrar en el Bosque Brumoso.";
+			mes "¿Entiendes?";
 			next;
-			mes "[Laphine Soldier]";
-			mes "We can't go against the forest,";
-			mes "but maybe you humans can.";
-			mes "Good luck!";
+			mes "[Soldado de Laphine]";
+			mes "No podemos ir contra el bosque,";
+			mes "pero quizás ustedes los humanos puedan.";
+			mes "¡Buena suerte!";
 			close;
 		case 2:
-			mes "[Laphine Soldier]";
-			mes "Well, you've made the right decision.";
+			mes "[Soldado de Laphine]";
+			mes "Bueno, has tomado la decisión correcta.";
 			if (.@playtime == -1)
-				mes "That's what's good for you.";
+				mes "Eso es lo que es bueno para ti.";
 			close;
 		}
 	} else {
-		mes "[Laphine Soldier]";
-		mes "Where's your party leader?";
-		mes "It's dangerous in there.";
+		mes "[Soldado de Laphine]";
+		mes "¿Dónde está el líder de tu partido?";
+		mes "Es peligroso allí adentro.";
 		next;
 		if (.@playtime == 2) {
-			mes "[Laphine Soldier]";
-			mes "I see you've been into the forest before.";
-			mes "Okay, at least the forest won't reject you.";
-			mes "However...";
+			mes "[Soldado de Laphine]";
+			mes "Veo que has estado en el bosque antes.";
+			mes "Está bien, al menos el bosque no te rechazará.";
+			mes "Sin embargo...";
 			erasequest 7211;
 			next;
 		}
-		mes "[Laphine Soldier]";
-		mes "Put yourself in my shoes, the entrance guard, and let me meet the representative of your party.";
-		mes "I have to discuss some things with him/her.";
+		mes "[Soldado de Laphine]";
+		mes "Ponte en mi lugar, el guardia de la entrada, y déjame conocer al representante de tu partido.";
+		mes "Tengo que discutir algunas cosas con él/ella.";
 		close;
 	}
 }
 
 bif_fild01,161,355,0	script	Log Tunnel	844,{
-	mes "I see the forest through the log tunnel.";
-	mes "It looks like I can enter the forest through the log tunnel.";
+	mes "Veo el bosque a través del túnel de troncos.";
+	mes "Parece que puedo entrar al bosque a través del túnel de troncos.";
 	next;
-	if(select("Enter the tunnel.:Give up.") == 2)
+	if(select("Entra en el túnel.:Ríndete.") == 2)
 		close;
 	switch(instance_enter("Mistwood Maze")) {
 	case IE_OTHER:
-		mes "[Laphine Soldier]";
-		mes "Something doesn't feel right. Looks like something dangerous is going on, so you'd better turn back today.";
+		mes "[Soldado de Laphine]";
+		mes "Algo no se siente bien. Parece que está ocurriendo algo peligroso, así que será mejor que regreses hoy.";
 		close;
 	case IE_NOINSTANCE:
-		mes "You try to crawl into the log, but some mysterious power pushes you back with a gush of wind.";
-		mes "It seems like you can't force your way into the forest.";
+		mes "Intentas meterte en el tronco, pero algún poder misterioso te empuja hacia atrás con una ráfaga de viento.";
+		mes "Parece que no puedes forzar tu entrada al bosque.";
 		close;
 	case IE_NOMEMBER:
-		mes "[Laphine Soldier]";
-		mes "Hey, look!";
-		mes "Are you going alone?";
-		mes "That's impossible. Too rash.";
-		mes "Team up with some friends and go together!";
+		mes "[Soldado de Laphine]";
+		mes "¡Oye, mira!";
+		mes "¿Vas solo?";
+		mes "Eso es imposible. Demasiado precipitado.";
+		mes "¡Únete con algunos amigos y vayan juntos!";
 		close;
 	case IE_OK:
 		if (checkquest(7211,PLAYTIME) == 2) erasequest 7211;
 		if (checkquest(7211,PLAYTIME) == -1) setquest 7211;
-		mapannounce "bif_fild01",getpartyname(getcharid(1))+" party's "+strcharinfo(0)+" member is entering the Mistwood Maze.",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+		mapannounce "bif_fild01",getpartyname(getcharid(1))+"del grupo"+strcharinfo(0)+"un miembro está entrando en el Laberinto de Mistwood.",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 		//warp "1@mist",89,29;
 		close;
 	default:
-		mes "The world beyond the log tunnel looks dark and suffocating.";
-		mes "Your instinct is screaming that this forest is dangerous.";
+		mes "El mundo más allá del túnel de troncos se ve oscuro y sofocante.";
+		mes "Tu instinto está gritando que este bosque es peligroso.";
 		close;
 	}
 }
@@ -181,16 +181,16 @@ OnTouch_:
 	end;
 OnTimer10000:
 OnTimer20000:
-	mapannounce instance_mapname("1@mist"),"Whisper: Who's this? Who's this!? The forest is open! Tom, Tomba, Tired Rem, Remi! Wake up!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro: ¿Quién es este? ¡¿Quién es este!? ¡El bosque está abierto! ¡Tom, Tomba, Cansado Rem, Remi! ¡Despierten!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	end;
 OnTimer60000:
-	mapannounce instance_mapname("1@mist"),"Loud Whisper: What are the forest keepers doing? What are the gardeners doing??",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro fuerte: ¿Qué están haciendo los guardianes del bosque? ¿Qué están haciendo los jardineros??",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	end;
 OnTimer120000:
-	mapannounce instance_mapname("1@mist"),"Loud Whisper: Don't go out, wander around forever, and play with us!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro fuerte: ¡No salgas, deambula para siempre y juega con nosotros!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	end;
 OnTimer180000:
-	mapannounce instance_mapname("1@mist"),"Loud Whisper: Useless, useless. Wandering around and around, you'll meet your end!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro fuerte: Inútil, inútil. Vagando una y otra vez, ¡encontrarás tu fin!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	stopnpctimer;
 	end;
 }
@@ -199,12 +199,12 @@ OnTimer180000:
 function	script	F_Mora_Mist	{
 	set .@map$, instance_mapname("1@mist");
 	if (mobcount(.@map$,instance_npcname(strnpcinfo(0))+"::OnMyMobDead") == 0) {
-		mes "Obviously no one is taking care of it.";
-		mes "It seems like you can chop down the garden tree.";
+		mes "Obviamente nadie lo está cuidando.";
+		mes "Parece que puedes talar el árbol del jardín.";
 		next;
-		if(select("Chop down the garden tree.:Give up.") == 2)
+		if(select("Derriba el árbol del jardín.:Ríndete.") == 2)
 			close;
-		mes "You chop down the tree, which was blocking the path of the maze, "+((getarg(3,0))?"clearing the way out of the forest.":"so now you can continue.");
+		mes "Tú cortas el árbol, que estaba bloqueando el camino del laberinto,"+((getarg(3,0))?"despejando el camino para salir del bosque.":"así que ahora puedes continuar.");
 		mapannounce .@map$,getarg(1),bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 		enablenpc instance_npcname(getarg(0));
 		disablenpc();
@@ -212,7 +212,7 @@ function	script	F_Mora_Mist	{
 			initnpctimer;
 		close;
 	} else
-		mapannounce .@map$,((getarg(3,0))?getarg(2):getarg(2)+"'s Cry: Huh? Who's doing bad things to my tree?!"),bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+		mapannounce .@map$,((getarg(3,0))?getarg(2):getarg(2)+"¡El llanto de 's: ¿Eh? ¿Quién le está haciendo cosas malas a mi árbol?!"),bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	end;
 }
 
@@ -270,13 +270,13 @@ OnInstanceInit:
 	monster instance_mapname("1@mist"),101,107,"Rem the Gardener",2136,1,instance_npcname("Tired Rem's Garden Tree")+"::OnMyMobDead";
 	end;
 OnTimer10000:
-	mapannounce instance_mapname("1@mist"),"Whisper of the Forest: So Tom's, Tomba's, Remi's, and Rem's garden trees were all chopped down?",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro del Bosque: ¿Así que los árboles del jardín de Tom, Tomba, Remi y Rem fueron todos talados?",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	end;
 OnTimer15000:
-	mapannounce instance_mapname("1@mist"),"Whisper of the Forest: Trouble, trouble, we're in big trouble.",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro del Bosque: Problemas, problemas, estamos en grandes problemas.",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	end;
 OnTimer20000:
-	mapannounce instance_mapname("1@mist"),"Loud Whisper: They've come to the second deepest forest. Gardeners of the deep forest, watch out!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro fuerte: Han llegado al segundo bosque más profundo. ¡Jardineros del bosque profundo, cuidado!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	stopnpctimer;
 	end;
 OnMyMobDead:
@@ -365,16 +365,16 @@ OnInstanceInit:
 	monster instance_mapname("1@mist"),209,200,"Spyder the Eight-Legged",2132,1,instance_npcname("Spyder's Garden Tree")+"::OnMyMobDead";
 	end;
 OnTimer5000:
-	mapannounce instance_mapname("1@mist"),"Roaring Whisper: The path is about to open. The tight bolts have been removed!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro Rugiente: El camino está a punto de abrirse. ¡Los pernos apretados han sido retirados!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	end;
 OnTimer9000:
-	mapannounce instance_mapname("1@mist"),"Roaring Whisper: A forest opened, another opened, and the other is going to open as well. Tito and Pumba, they are heading your way!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro Rugiente: Un bosque se abrió, otro se abrió, y el otro también se va a abrir. ¡Tito y Pumba, vienen hacia ti!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	end;
 OnTimer13000:
-	mapannounce instance_mapname("1@mist"),"Roaring Whisper: Where you get after wandering around, around and around, everybody you've met while wandering around, around and around,",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro Rugiente: A lo que llegas después de vagar, de aquí para allá, con todos los que has conocido mientras vagabas, de aquí para allá,",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	end;
 OnTimer17000:
-	mapannounce instance_mapname("1@mist"),"Roaring Whisper: all the gardeners will be waiting for you, with their clippers in their hands-!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Susurro Rugiente: todos los jardineros te estarán esperando, ¡con sus tijeras en las manos!",bc_map,"0xccffcc"; //FW_NORMAL 12 0 0
 	stopnpctimer;
 	end;
 OnMyMobDead:
@@ -527,154 +527,154 @@ OnMyMobDead:
 		donpcevent instance_npcname("Collapsed Girl#mist")+"::OnEnable";
 		donpcevent instance_npcname("Mysterious Young Man#mis")+"::OnDisable";
 		donpcevent instance_npcname("Loki#mist")+"::OnEnable";
-		mapannounce .@map$,"The Dragon's Cry: Am I being punished... for abandoning the way... of the guardian...?",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+		mapannounce .@map$,"El grito del dragón: ¿Estoy siendo castigado... por abandonar el camino... del guardián...?",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
 		disablenpc instance_npcname("#Dragon Herder");
 		initnpctimer;
 	}
 	end;
 OnTimer3000:
 	stopnpctimer;
-	mapannounce instance_mapname("1@mist"),"Voice in your head: ...Will you... save... me... please......?",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@niebla"),"Voz en tu cabeza: ...¿Me salvarás... por favor......?",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
 	end;
 }
 
 1@mist,97,30,3	script	Mysterious Young Man#mis	512,{
 	if (BaseLevel < 98) {
-		mes "[Mysterious Young Man]";
-		mes "Huh? Do you plan to pass through here?";
-		mes ".....I'm afraid it's beyond your ability, but I won't meddle in your affairs.";
-		mes "We'll meet again, if you survive.";
+		mes "[Joven Misterioso]";
+		mes "¿Eh? ¿Planeas pasar por aquí?";
+		mes ".....Me temo que está más allá de tu capacidad, pero no me entrometeré en tus asuntos.";
+		mes "Nos volveremos a ver, si sobrevives.";
 		close;
 	}
 	if (ep14_1_mistwoods == 0) {
 		if (ep13_3_secret > 23) {
-			mes "[Mysterious Young Man]";
-			mes "You... I remember seeing you at the camp.";
-			mes "The information you gave on Ahat was useful.";
-			mes "Thanks!";
+			mes "[Joven Misterioso]";
+			mes "Tú... recuerdo haberte visto en el campamento.";
+			mes "La información que diste sobre Ahat fue útil.";
+			mes "¡Gracias!";
 			next;
-			mes "[Mysterious Young Man]";
-			mes "But do you plan to pass through here?";
-			mes "What good is it to go across Bifrost?";
+			mes "[Joven Misterioso]";
+			mes "¿Pero planeas pasar por aquí?";
+			mes "¿De qué sirve cruzar el Bifrost?";
 			next;
 		} else {
-			mes "[Mysterious Young Man]";
-			mes "Do you plan to pass through here?";
-			mes "I will advise against it if you're just curious.";
-			mes "It will only bring about your untimely death...";
+			mes "[Joven Misterioso]";
+			mes "¿Planeas pasar por aquí?";
+			mes "Yo desaconsejaré hacerlo si solo tienes curiosidad.";
+			mes "Solo traerá tu muerte prematura...";
 			next;
 		}
-		mes "[Mysterious Young Man]";
-		mes "If you are determined to pass through here,";
-		mes "I will ask for your help with something.";
+		mes "[Joven Misterioso]";
+		mes "Si estás decidido a pasar por aquí,";
+		mes "Te pediré ayuda con algo.";
 		next;
-		select("Who are you?");
+		select("¿Quién eres tú?");
 		mes "[Loki]";
-		mes "Loki... from the Assassin's Guild.";
-		mes "That's my name.";
-		mes "And yours?";
+		mes "Loki... de la Gremio de Asesinos.";
+		mes "Ese es mi nombre.";
+		mes "¿Y el tuyo?";
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "....";
-		mes "...."+strcharinfo(0)+" sir.";
+		mes "...."+strcharinfo(0)+"señor.";
 		next;
 		mes "[Loki]";
-		mes "I see. "+strcharinfo(0)+".";
-		mes "I'm asking you again.";
-		mes "Do you plan to pass through this forest?";
+		mes "Ya veo."+strcharinfo(0)+".";
+		mes "Te lo estoy pidiendo de nuevo.";
+		mes "¿Planeas pasar por este bosque?";
 		next;
-		switch(select("Yes, I do.:No, I don't.")) {
+		switch(select("Sí, lo hago.:No, no lo hago.")) {
 		case 1:
 			mes "[Loki]";
-			mes "Then I'll ask you a question.";
-			mes "Have you ever seen a guard... a girl with purple hair?";
+			mes "Entonces te haré una pregunta.";
+			mes "¿Alguna vez has visto a un guardia... a una chica con el cabello púrpura?";
 			next;
-			switch(select("No, I haven't.:Yes, I might have...")) {
+			switch(select("No, no lo he hecho.:Sí, podría haberlo hecho...")) {
 			case 1:
 				mes "[Loki]";
-				mes "So you haven't.";
-				mes "You're telling the truth.";
+				mes "Entonces no lo has hecho.";
+				mes "Estás diciendo la verdad.";
 				next;
 				break;
 			case 2:
 				mes "[Loki]";
-				mes "Wait.";
-				mes "(Loki comes closer.)";
+				mes "Espera.";
+				mes "(Loki se acerca.)";
 				mes "... No.";
-				mes "You're telling the truth.";
+				mes "Estás diciendo la verdad.";
 				next;
 				break;
 			}
 			mes "[Loki]";
-			mes "Now we have to say goodbye here.";
-			mes "If you survive this forest, of course.";
+			mes "Ahora tenemos que despedirnos aquí.";
+			mes "Si sobrevives a este bosque, por supuesto.";
 			set ep14_1_mistwoods,2;
 			setquest 7212;
 			close;
 		case 2:
 			mes "[Loki]";
-			mes "I understand.";
-			mes "Step back if you aren't ready.";
-			mes "This forest doesn't like strangers.";
+			mes "Entiendo.";
+			mes "Da un paso atrás si no estás listo.";
+			mes "Este bosque no le gustan los extraños.";
 			set ep14_1_mistwoods,1;
 			close;
 		}
 	} else if (ep14_1_mistwoods == 1) {
 		mes "[Loki]";
-		mes "I told you - step back if you don't want to die.";
-		mes "It's not easy going through the forest.";
-		mes "It may cost you your life.";
+		mes "Te lo dije: aléjate si no quieres morir.";
+		mes "No es fácil atravesar el bosque.";
+		mes "Puede costarte la vida.";
 		next;
-		switch(select("Okay.:What do you want?")) {
+		switch(select("Está bien.:¿Qué quieres?")) {
 		case 1:
-			mes "- When you step back,";
-			mes "Loki nods slightly and then looks away. -";
+			mes "- Cuando te apartas,";
+			mes "Loki asiente ligeramente y luego mira hacia otro lado.";
 			close;
 		case 2:
 			mes "[Loki]";
-			mes "I'm looking for somebody.";
-			mes "Have you ever seen a guard... a girl with purple hair?";
+			mes "Estoy buscando a alguien.";
+			mes "¿Alguna vez has visto a un guardia... a una chica con el cabello púrpura?";
 			next;
-			switch(select("No, I haven't.:Yes, I might have...")) {
+			switch(select("No, no lo he hecho.:Sí, podría haberlo hecho...")) {
 			case 1:
 				mes "[Loki]";
-				mes "So you haven't.";
-				mes "You're telling the truth.";
+				mes "Entonces no lo has hecho.";
+				mes "Estás diciendo la verdad.";
 				next;
 				break;
 			case 2:
 				mes "[Loki]";
-				mes "Wait.";
-				mes "(Loki comes closer.)";
+				mes "Espera.";
+				mes "(Loki se acerca.)";
 				mes "... No.";
-				mes "You're telling the truth.";
+				mes "Estás diciendo la verdad.";
 				next;
 				break;
 			}
 			mes "[Loki]";
-			mes "Now we have to say goodbye here.";
-			mes "Hopefully, we will see each other again in Mora.";
+			mes "Ahora tenemos que despedirnos aquí.";
+			mes "Con suerte, nos volveremos a ver en Mora.";
 			set ep14_1_mistwoods,2;
 			setquest 7212;
 			close;
 		}
 	} else if (ep14_1_mistwoods == 2) {
 		mes "[Loki]";
-		mes "I don't want to go with you.";
-		mes "Hopefully, we will see each other again in Mora.";
+		mes "No quiero ir contigo.";
+		mes "Con suerte, nos volveremos a ver en Mora.";
 		close;
 	} else if (ep14_1_mistwoods == 3) {
 		mes "[Loki]";
-		mes "So we meet again.";
-		mes "Are you used to this place?";
-		mes "Come to the inn in Mora.";
-		mes "I have something to give to you.";
+		mes "Así que nos encontramos de nuevo.";
+		mes "¿Estás acostumbrado a este lugar?";
+		mes "Ven a la posada en Mora.";
+		mes "Tengo algo que darte.";
 		close;
 	} else {
 		mes "[Loki]";
-		mes "We're seeing a lot of each other these days.";
-		mes "It seems you are completely comfortable with the place.";
-		mes "You'd better not be too proud of yourself.";
+		mes "Nos estamos viendo mucho estos días.";
+		mes "Parece que te sientes completamente cómodo con el lugar.";
+		mes "Más te vale no estar demasiado orgulloso de ti mismo.";
 		close;
 	}
 	end;
@@ -689,45 +689,45 @@ OnDisable:
 1@mist,183,304,3	script	Loki#mist	512,{
 	if (ep14_1_mistwoods < 2) {
 		mes "[Loki]";
-		mes "An adventurer in the forest.";
+		mes "Un aventurero en el bosque.";
 		mes ".....";
-		mes "You can go to Mora through this forest.";
+		mes "Puedes ir a Mora a través de este bosque.";
 		close;
 	} else if (ep14_1_mistwoods == 2) {
 		mes "[Loki]";
-		mes "Is it you that took care of this unruly girl?";
-		mes "I guess I have to thank you.";
-		mes "You've calmed her down.";
+		mes "¿Eres tú quien se ocupó de esta chica rebelde?";
+		mes "Supongo que tengo que agradecerte.";
+		mes "La has calmado.";
 		next;
-		select("What's happening?:This girl...?");
+		select("¿Qué está pasando?: ¿Esta chica...?");
 		mes "[Loki]";
-		mes "You might be able to change your appearance, but you cannot change your unique, innate light.";
-		mes "A scent strong enough to burn your nose.";
+		mes "Podrías ser capaz de cambiar tu apariencia, pero no puedes cambiar tu luz única e innata.";
+		mes "Un aroma lo suficientemente fuerte como para quemarte la nariz.";
 		next;
 		mes "[Loki]";
-		mes "This is Nydhogg, the Guardian of Yggdrasil,";
-		mes "whom I was looking for.";
-		mes "Now she won't wander around crazy any more.";
+		mes "Este es Nydhogg, el Guardián de Yggdrasil,";
+		mes "a quien estaba buscando.";
+		mes "Ahora ella ya no deambulará por ahí loca.";
 		next;
-		select("What are you going to do now?");
+		select("¿Qué vas a hacer ahora?");
 		mes "[Loki]";
-		mes "I'll wait for her to wake up and get out of this forest.";
-		mes "I can manage it on my own.";
-		mes "I'll see you in Mora.";
+		mes "Esperaré a que ella se despierte y salga de este bosque.";
+		mes "Puedo manejarlo por mi cuenta.";
+		mes "Te veré en Mora.";
 		set ep14_1_mistwoods,3;
 		erasequest 7212;
 		setquest 7213;
 		close;
 	} else if (ep14_1_mistwoods == 3) {
 		mes "[Loki]";
-		mes "I don't want to go with you.";
-		mes "I can manage her on my own.";
-		mes "If you have something to say, say it after we get out of the forest.";
+		mes "No quiero ir contigo.";
+		mes "Puedo manejarla por mi cuenta.";
+		mes "Si tienes algo que decir, dilo después de que salgamos del bosque.";
 		close;
 	} else {
 		mes "[Loki]";
-		mes "I don't want to go with you.";
-		mes "If you have something to say, say it after we get out of the forest.";
+		mes "No quiero ir contigo.";
+		mes "Si tienes algo que decir, dilo después de que salgamos del bosque.";
 		close;
 	}
 	end;
@@ -741,8 +741,8 @@ OnEnable:
 }
 
 1@mist,181,303,3	script	Collapsed Girl#mist	511,{
-	mes "You see a girl with mysterious hair collapsed on the ground.";
-	mes "As you approach her, you smell the scent of flowers so strong that it makes you dizzy.";
+	mes "Ves a una chica con el cabello misterioso caída en el suelo.";
+	mes "Al acercarte a ella, hueles el aroma de las flores tan fuerte que te mareas.";
 	close;
 OnInstanceInit:
 OnDisable:
@@ -756,161 +756,161 @@ OnEnable:
 // --------------- Part of md_mistwoods_enter ----------------
 mora,46,152,5	script	Flower Smelling Lady	510,{
 	if (ep14_1_mistwoods < 3) {
-		mes "[Flower Smell Lady]";
-		mes "I need rest.";
-		mes "I'm too tired to talk to you.";
-		mes "I'm sorry.";
+		mes "[Señora del Olor a Flor]";
+		mes "Necesito descansar.";
+		mes "Estoy demasiado cansado para hablar contigo.";
+		mes "Lo siento.";
 		close;
 	} else if (ep14_1_mistwoods == 3) {
-		mes "[Nydhogg the Guardian]";
-		mes "I've been waiting for you.";
-		mes "I'm still confused, but I know what I did wrong.";
+		mes "[Nydhogg la Guardiana]";
+		mes "He estado esperándote.";
+		mes "Todavía estoy confundido, pero sé lo que hice mal.";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "If it weren't for you, I would still be wandering in the abyssal darkness.";
-		mes "I thank you, from the bottom of my heart.";
+		mes "[Nydhogg la Guardiana]";
+		mes "Si no fuera por ti, todavía estaría vagando en la oscuridad abisal.";
+		mes "Te agradezco, desde el fondo de mi corazón.";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "I'm ashamed of myself, falling for the sweet but empty words that came to me in my loneliness.";
+		mes "[Nydhogg la Guardiana]";
+		mes "Me avergüenzo de mí mismo, de haber caído por las palabras dulces pero vacías que me llegaron en mi soledad.";
 		mes "....";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "I don't deserve to be a guardian any more.";
-		mes "A dragon gone crazy is not a guardian any more.";
+		mes "[Nydhogg la Guardiana]";
+		mes "Ya no merezco ser un guardián.";
+		mes "Un dragón que se ha vuelto loco ya no es un guardián.";
 		next;
 		mes "[Loki]";
-		mes "Yggdrasil doesn't think so.";
-		mes "Nidi, don't forget your duties.";
+		mes "Yggdrasil no lo cree.";
+		mes "Nidi, no olvides tus deberes.";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "Are you...?";
-		mes "I see...";
-		mes "I thought I was forsaken...";
+		mes "[Nydhogg la Guardiana]";
+		mes "¿Estás tú...?";
+		mes "Ya veo...";
+		mes "Pensé que estaba abandonado...";
 		next;
-		mes "The Guardian slowly looked away as if deep in thought.";
+		mes "El guardián apartó la mirada lentamente como si estuviera profundamente pensativo.";
 		set ep14_1_mistwoods,4;
 		close2;
 	} else if (ep14_1_mistwoods == 4) {
-		mes "- He seems to be deep in thought. -";
+		mes "- Parece estar profundamente pensativo. -";
 		close;
 	} else {
-		mes "[Nydhogg the Guardian]";
-		mes "I haven't gotten all of my powers back.";
-		mes "I'm sorry I can't protect you.";
+		mes "[Nydhogg la Guardiana]";
+		mes "No he recuperado todos mis poderes.";
+		mes "Lo siento, no puedo protegerte.";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "Loki said...";
-		mes "that I won't cry from loneliness again,";
-		mes "that I will always have new friends like you...";
+		mes "[Nydhogg la Guardiana]";
+		mes "Loki dijo...";
+		mes "que no lloraré de soledad otra vez,";
+		mes "que siempre tendré nuevos amigos como tú...";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "...I've lost everything, but I'm happy now.";
+		mes "[Nydhogg la Guardiana]";
+		mes "...He perdido todo, pero ahora soy feliz.";
 		close;
 	}
 }
 
 mora,48,152,3	script	Sharp Eyed Man	512,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 1000) {
-		mes "- You have too many items to do this quest. -";
+		mes "- Tienes demasiados objetos para hacer esta misión. -";
 		close;
 	}
 	if (ep14_1_mistwoods < 3) {
-		mes "He won't look at you. It's like he's not interested at all.";
+		mes "Él no te mira. Es como si no estuviera interesado en absoluto.";
 		close;
 	} else if (ep14_1_mistwoods == 3) {
 		mes "[Loki]";
-		mes "So you've passed through the forest.";
-		mes "It seems Niddy has something to say to you.";
+		mes "Así que has pasado por el bosque.";
+		mes "Parece que Niddy tiene algo que decirte.";
 		close;
 	} else if (ep14_1_mistwoods == 4) {
 		mes "[Loki]";
-		mes "Nydhogg was one of the guardians of the World Tree.";
-		mes "But he abandoned his duties as a guardian when he gave in to Morocc's temptation.";
+		mes "Nydhogg era uno de los guardianes del Árbol del Mundo.";
+		mes "Pero abandonó sus deberes como guardián cuando sucumbió a la tentación de Morocc.";
 		next;
 		mes "[Loki]";
-		mes "Some fools performed a ritual to break the seal that held Morocc.";
-		mes "But the ritual didn't work right. The servant of Morocc failed to break the seal.";
+		mes "Algunos tontos realizaron un ritual para romper el sello que contenía a Morocc.";
+		mes "Pero el ritual no funcionó correctamente. El sirviente de Morocc no logró romper el sello.";
 		next;
 		mes "[Loki]";
-		mes "But the seal is so weak that it can break open any time.";
-		mes "It's Yggdrasil the World Tree's will that has kept the seal from breaking.";
+		mes "Pero el sello es tan débil que puede romperse en cualquier momento.";
+		mes "Es la voluntad de Yggdrasil, el Árbol del Mundo, la que ha impedido que el sello se rompa.";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "That's right. The power of the World Tree is linked to the whole world.";
-		mes "When the bond between the guardians and Yggdrasil broke, Yggdrasil became unstable.";
+		mes "[Nydhogg la Guardiana]";
+		mes "Así es. El poder del Árbol del Mundo está vinculado a todo el mundo.";
+		mes "Cuando el vínculo entre los guardianes y Yggdrasil se rompió, Yggdrasil se volvió inestable.";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "That's why all those disasters happened to Yggdrasil.";
-		mes "As the World Tree became unstable, the influence it had on the seal grew weak.";
-		next;
-		mes "[Loki]";
-		mes "And Morocc broke himself free from the seal.";
-		mes "Although it seems like he used most of his powers just to break the seal...";
-		next;
-		mes "[Nydhogg the Guardian]";
-		mes "It's all my fault.";
-		mes "I couldn't break free from Morocc's temptation.";
-		mes "For too... too long...";
-		next;
-		mes "[Nydhogg the Guardian]";
-		mes "...I wanted to be relieved of my thousands of years of loneliness.";
-		mes "I wasn't in my right mind then.";
-		mes "It was none other than I that broke my bond with Yggdrasil.";
-		next;
-		mes "[Nydhogg the Guardian]";
-		mes "I lost control of myself, and did what I shouldn't have done.";
-		mes "The other side of me became a shadow and a reckless tyrant.";
-		next;
-		mes "[Nydhogg the Guardian]";
-		mes "Facing the world, I realized...";
-		mes "I felt too great a sense of loss... it was much more painful than the loneliness I had endured for thousands of years.";
-		next;
-		mes "[Nydhogg the Guardian]";
-		mes "That's how I was left alone.";
-		mes "I felt too great a sense of loss... it was much more painful than the loneliness I had endured for thousands of years.";
-		next;
-		mes "[Nydhogg the Guardian]";
-		mes "So I became a sinner, forgotten to the world.";
+		mes "[Nydhogg la Guardiana]";
+		mes "Por eso todos esos desastres le sucedieron a Yggdrasil.";
+		mes "A medida que el Árbol del Mundo se volvió inestable, la influencia que tenía sobre el sello se debilitó.";
 		next;
 		mes "[Loki]";
-		mes "It's not too late.";
-		mes "You're still a guardian.";
-		mes "You still have things to do.";
+		mes "Y Morocc se liberó del sello.";
+		mes "Aunque parece que usó la mayor parte de sus poderes solo para romper el sello...";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "...Oh, yes. It's late, but I have to fulfill my duties as a guardian.";
-		mes "Now I know. I'll destroy Morocc with my own hands.";
-		mes "I will fulfill my duties as a guardian.";
+		mes "[Nydhogg la Guardiana]";
+		mes "Es todo mi culpa.";
+		mes "No pude liberarme de la tentación de Morocc.";
+		mes "Durante demasiado... demasiado tiempo...";
 		next;
-		switch(select("You're not alone.:Those are very important duties.")) {
+		mes "[Nydhogg la Guardiana]";
+		mes "...Quería liberarme de mis miles de años de soledad.";
+		mes "No estaba en mi sano juicio en ese entonces.";
+		mes "No fue otro que yo quien rompió mi vínculo con Yggdrasil.";
+		next;
+		mes "[Nydhogg la Guardiana]";
+		mes "Perdí el control de mí mismo y hice lo que no debía haber hecho.";
+		mes "El otro lado de mí se convirtió en una sombra y un tirano imprudente.";
+		next;
+		mes "[Nydhogg la Guardiana]";
+		mes "Frente al mundo, me di cuenta...";
+		mes "Sentí un sentido de pérdida demasiado grande... era mucho más doloroso que la soledad que había soportado durante miles de años.";
+		next;
+		mes "[Nydhogg la Guardiana]";
+		mes "Así es como me quedé solo.";
+		mes "Sentí un sentido de pérdida demasiado grande... era mucho más doloroso que la soledad que había soportado durante miles de años.";
+		next;
+		mes "[Nydhogg la Guardiana]";
+		mes "Así que me convertí en un pecador, olvidado por el mundo.";
+		next;
+		mes "[Loki]";
+		mes "No es demasiado tarde.";
+		mes "Todavía eres un guardián.";
+		mes "Todavía tienes cosas que hacer.";
+		next;
+		mes "[Nydhogg la Guardiana]";
+		mes "...Oh, sí. Es tarde, pero tengo que cumplir con mis deberes como guardián.";
+		mes "Ahora lo sé. Destruiré a Morocc con mis propias manos.";
+		mes "Cumpliré con mis deberes como guardián.";
+		next;
+		switch(select("No estás solo.: Esos son deberes muy importantes.")) {
 		case 1:
-			mes "[Nydhogg the Guardian]";
-			mes "You're right.";
-			mes "It may be why I haven't been forsaken - to realize that I'm not alone.";
-			mes "You are a kind soul.";
+			mes "[Nydhogg la Guardiana]";
+			mes "Tienes razón.";
+			mes "Puede ser la razón por la que no he sido abandonado: darme cuenta de que no estoy solo.";
+			mes "Eres un alma bondadosa.";
 			next;
 			break;
 		case 2:
-			mes "[Nydhogg the Guardian]";
-			mes "But this is my atonement.";
-			mes "I'm happy, though.";
-			mes "I don't have to fight the loneliness any more.";
+			mes "[Nydhogg la Guardiana]";
+			mes "Pero esto es mi expiación.";
+			mes "Sin embargo, estoy feliz.";
+			mes "Ya no tengo que luchar contra la soledad.";
 			next;
 			break;
 		}
-		mes "[Nydhogg the Guardian]";
+		mes "[Nydhogg la Guardiana]";
 		mes strcharinfo(0)+"...";
-		mes "Thanks for listening to my long story.";
+		mes "Gracias por escuchar mi larga historia.";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "It's what I always have with me.";
-		mes "I'm sure it will protect you someday.";
+		mes "[Nydhogg la Guardiana]";
+		mes "Es lo que siempre tengo conmigo.";
+		mes "Estoy seguro de que te protegerá algún día.";
 		next;
 		mes "[Loki]";
-		mes "(Removes his scarf from around his neck and hands it to you.)";
+		mes "(Se quita la bufanda del cuello y te la entrega.)";
 		next;
-		mes "[Nydhogg the Guardian]";
-		mes "May the blessing of Mother Yggdrasil be with you...";
+		mes "[Nydhogg la Guardiana]";
+		mes "Que la bendición de la Madre Yggdrasil esté contigo...";
 		set ep14_1_mistwoods,10;
 		completequest 7213;
 		getitem 2568,1; //Muffler_Of_Roki
@@ -919,12 +919,12 @@ mora,48,152,3	script	Sharp Eyed Man	512,{
 		close;
 	} else {
 		mes "[Loki]";
-		mes "I'll be staying here for a while.";
-		mes "We may meet again.";
+		mes "Me quedaré aquí por un tiempo.";
+		mes "Podemos encontrarnos de nuevo.";
 		next;
 		mes "[Loki]";
-		mes "The day when Morocc reveals his despicable nature...";
-		mes "I will be waiting for him.";
+		mes "El día en que Morocc revela su naturaleza despreciable...";
+		mes "Estaré esperándolo.";
 		close;
 	}
 }
@@ -1007,25 +1007,25 @@ OnInstanceInit:
 // Warp Portals :: md_mist_in_link
 //============================================================
 bif_fild01,38,374,0	script	Mysterious Flower#ep14_1	844,{
-	mes "It's a giant flower with mysterious energy.";
+	mes "Es una flor gigante con energía misteriosa.";
 	if (countitem(12561)) {
-		mes "It's reacting to the Mysterious Flower Seeds you have with you.";
+		mes "Está reaccionando a las Semillas de Flor Misteriosa que llevas contigo.";
 		next;
-		switch(select("Observe the reaction.:Stop the reaction.")) {
+		switch(select("Observe la reacción.:Detenga la reacción.")) {
 		case 1:
-			mes "The flower started to shake violently";
-			mes "and swing forward as if trying to send the seeds as far away as possible!!!";
+			mes "La flor empezó a temblar violentamente";
+			mes "y oscila hacia adelante como si intentaras enviar las semillas lo más lejos posible!!!";
 			close2;
 			delitem 12561,1; //Mysterious_Seed
 			warp "bif_fild02",160,230;
 			end;
 		case 2:
-			mes "As you hold onto the Mysterious Flower Seeds tightly,";
-			mes "the flower shook violently and then became calm again.";
+			mes "Mientras sostienes firmemente las Semillas de Flor Misteriosa,";
+			mes "la flor se sacudió violentamente y luego volvió a calmarse.";
 			close;
 		}
 	}
-	mes "It looks like it has some special use, but you're not sure what.";
+	mes "Parece que tiene algún uso especial, pero no estás seguro de cuál.";
 	close;
 }
 

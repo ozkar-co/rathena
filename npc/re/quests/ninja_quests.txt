@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Kagerou/Oboro Equipment Quests
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Euphy
 //===== Current Version: =====================================
@@ -16,26 +17,26 @@
 
 // Armor and Weapon NPCs :: kaboro_gearmix
 //============================================================
-que_ng,21,72,6	script	Master Armor Craftsman	4_M_RASWORD,{
+que_ng,21,72,6	script	Maestro armaduras	4_M_RASWORD,{
 	mes "[Gyo]";
-	mes "How would you define victory?";
-	mes "To fell the enemy...";
-	mes "However, the most important thing is...";
-	mes "Never to fall yourself!";
+	mes "¿Cómo definirías la victoria?";
+	mes "Derribar al enemigo...";
+	mes "Sin embargo, lo más importante es...";
+	mes "¡Nunca caigas tú mismo!";
 	next;
 	mes "[Gyo]";
-	mes "For that, you must better protect yourself.";
-	mes "You cannot protect 'others' while you hinder your 'own' protection.";
+	mes "Para eso, debes protegerte mejor.";
+	mes "No puedes proteger a 'otros' mientras obstaculizas tu propia protección.";
 	next;
 	if(select("Combine armor.:End conversation.") == 2) {
 		mes "[Gyo]";
-		mes "Prudence is also an important virtue in battle.";
+		mes "La prudencia también es una virtud importante en la batalla.";
 		close;
 	}
-	switch(select("Wolf Armguard[1]:Crescent Armguard[1]:Ninja Scale Armor[1]:Tenebris Latitantes[1]:Quit.")) {
+	switch(select("Guardabrazos de lobo[1]:Crescent Armguard[1]:Armadura de Escala Ninja[1]:Acechadores en la oscuridad:Abandonar.")) {
 	case 1:
 		mes "[Gyo]";
-		mes "Wolf Armguard... One beastly piece of armor.";
+		mes "Brazalete de lobo... Una pieza de armadura bestial.";
 		next;
 		callsub L_Select,2172;
 		if (countitem(2171) > 0 && countitem(6252) > 9) {  //custom translation
@@ -43,14 +44,14 @@ que_ng,21,72,6	script	Master Armor Craftsman	4_M_RASWORD,{
 			delitem 6252,10; //Wolf_Blood
 			getitem 2172,1; //Wolf_Armguard
 			mes "[Gyo]";
-			mes "Do you feel the nature of the wolf?";
-			mes "Both wild and charming...";
+			mes "¿Sientes la naturaleza del lobo?";
+			mes "ado.";
 			close;
 		}
 		break;
 	case 2:
 		mes "[Gyo]";
-		mes "Crescent Armguard... A thing of beauty and strength... With none the lesser.";
+		mes "Guardia Crescente... Una cosa de belleza y fuerza... Con ninguno menos.";
 		next;
 		callsub L_Select,2173;
 		if (countitem(2171) > 0 && countitem(7321) > 99) {  //custom translation
@@ -58,14 +59,14 @@ que_ng,21,72,6	script	Master Armor Craftsman	4_M_RASWORD,{
 			delitem 7321,100; //Fragment_Of_Crystal
 			getitem 2173,1; //Crescent_Armguard
 			mes "[Gyo]";
-			mes "Such beauty...";
-			mes "As if the whole body is overflowing with magic.";
+			mes "Tal belleza...";
+			mes "Como si todo el cuerpo estuviera desbordando la magia.";
 			close;
 		}
 		break;
 	case 3:
 		mes "[Gyo]";
-		mes "Ninja Scale Armor... It's said that a legendary Ninja once wore it.";
+		mes "Armadura de escamas de ninja... Se dice que un ninja legendario la usó una vez.";
 		next;
 		callsub L_Select,15054;
 		if (countitem(7451) > 29 && countitem(7562) > 29 && countitem(6091) > 29) {  //custom translation
@@ -74,14 +75,14 @@ que_ng,21,72,6	script	Master Armor Craftsman	4_M_RASWORD,{
 			delitem 6091,30; //Dark_Red_Scale
 			getitem 15054,1; //Ninja_Scale_Armor
 			mes "[Gyo]";
-			mes "This is truly a legendary armor...";
-			mes "Even if I don't believe in legends...";
+			mes "Esta es realmente una armadura legendaria...";
+			mes "Aunque no crea en leyendas...";
 			close;
 		}
 		break;
 	case 4:
 		mes "[Gyo]";
-		mes "Shadow King's Armor... It was made to protect others.";
+		mes "La armadura del Rey Sombra... Fue hecha para proteger a los demás.";
 		next;
 		callsub L_Select,15055;
 		if (countitem(15056) > 0 && countitem(6089) > 9) {  //custom translation
@@ -89,8 +90,8 @@ que_ng,21,72,6	script	Master Armor Craftsman	4_M_RASWORD,{
 			delitem 6089,10; //Piece_Of_Darkness
 			getitem 15055,1; //Tenebris_Latitantes
 			mes "[Gyo]";
-			mes "How is it?";
-			mes "Does the armor not appear as if there are two?";
+			mes "¿Cómo está?";
+			mes "¿No aparece la armadura como si hubiera dos?";
 			close;
 		}
 		break;
@@ -98,8 +99,8 @@ que_ng,21,72,6	script	Master Armor Craftsman	4_M_RASWORD,{
 		close;
 	}
 	mes "[Gyo]";
-	mes "You don't have enough ingredients.";
-	mes "Look again...";
+	mes "No tienes suficientes ingredientes.";
+	mes "Mira de nuevo...";
 	close;
 
 L_Select:
@@ -120,7 +121,7 @@ L_Select:
 			return;
 		case 4:
 			mes "[Gyo]";
-			mes "Looks like you need more time to decide.";
+			mes "Parece que necesitas más tiempo para decidir.";
 			close;
 		}
 	}
@@ -129,20 +130,20 @@ L_Ingredients:
 	mes "[Gyo]";
 	switch (getarg(0)) {
 	case 2172:	//Wolf_Armguard
-		mes "To make a ^ff0000Wolf Armguard, you need 1 Fox Armguard and 10 Blood of Wolf^000000.";
-		mes "Can you feel it? The throbbing of the wolf blood...";
+		mes "Para hacer un ^ff0000Brazalete de Lobo, necesitas 1 Brazalete de Zorro y 10 Sangres de Lobo^000000.";
+		mes "¿Puedes sentirlo? El robo de la sangre del lobo...";
 		break;
 	case 2173:	//Crescent_Armguard
-		mes "To make a ^ff0000Crescent Armguard, you need 1 Fox Armguard and 100 Crystal Fragments^000000.";
-		mes "A crescent as beautiful and clear as a crystal will be engraved on it.";
+		mes "Para hacer un ^ff0000Brazalete Creciente, necesitas 1 Brazalete de Zorro y 100 Fragmentos de Cristal^000000.";
+		mes "Una crescent tan hermosa y clara como un cristal se grabará en él.";
 		break;
 	case 15054:	//Ninja_Scale_Armor
-		mes "To make a ^ff0000Ninja Scale Armor, you need 30 Fire Dragon Scales, 30 Ice Scales, and 30 Darkred Scale Pieces^000000.";
-		mes "You can feel its legendary powers.";
+		mes "Para hacer una ^ff0000Armadura de Escamas de Ninja, necesitas 30 Escamas de Dragón de Fuego, 30 Escamas de Hielo y 30 Piezas de Escama Rojo Oscuro^000000.";
+		mes "Puedes sentir sus poderes legendarios.";
 		break;
 	case 15055:	//Tenebris_Latitantes
-		mes "To make a ^ff0000Shadow King's Armor, you'll need a Special Ninja Suit with a slot and 10 Dark Pieces^000000.";
-		mes "With the darkness it erases existence itself...";
+		mes "Para hacer una ^ff0000Armadura del Rey Sombrío, necesitarás un Traje Ninja Especial con un espacio y 10 Piezas Oscuras^000000.";
+		mes "Con la oscuridad borra la propia existencia...";
 		break;
 	}
 	next;
@@ -152,24 +153,24 @@ L_Stats:
 	mes "[" + getitemname(getarg(0)) + "]";
 	switch (getarg(0)) {
 	case 2172:	//Wolf_Armguard
-		mes "Chance to have 5 sec. of ATK+100, FLEE -50 upon melee attack.";
-		mes "Shield Type, Defense 45, Slot 1";
-		mes "Required Level 100, Ninja Type Only";
+		mes "Oportunidad de tener 5 seg. de ATQ+100, ESQUIVA -50 al atacar cuerpo a cuerpo.";
+		mes "Tipo de escudo, Defensa 45, Ranura 1";
+		mes "Nivel Requerido 100, Solo Tipo Ninja";
 		break;
 	case 2173:	//Crescent_Armguard
-		mes "Decreases post skill delay for 2% for every enhancement.";
-		mes "Shield Type, Defense 70, Slot 1";
-		mes "Required Level 100, Ninja Type Only";
+		mes "Disminuye el retraso post habilidad para 2% para cada mejora.";
+		mes "Tipo de escudo, Defensa 70, Casilla 1";
+		mes "Nivel Requerido 100, Solo Tipo Ninja";
 		break;
 	case 15054:	//Ninja_Scale_Armor
 		mes "MHP+15%, MSP-30%";
-		mes "Armor Type, Defense 90, Slot 1";
-		mes "Required Level 100, Ninja Type Only";
+		mes "Tipo de armadura, Defensa 90, Ranura 1";
+		mes "Nivel Requerido 100, Solo Tipo Ninja";
 		break;
 	case 15055:	//Tenebris_Latitantes
-		mes "Chance to activate Lvl. 1 Illusion - Shadow when attacked by melee attacks.";
-		mes "Armor Type, Defense 60, Slot 1";
-		mes "Required Level 100, Ninja Type Only";
+		mes "Chance para activar Lvl. 1 Ilusión - Sombra cuando es atacado por ataques de melee.";
+		mes "Tipo de armadura, Defensa 60, Ranura 1";
+		mes "Nivel Requerido 100, Solo Tipo Ninja";
 		break;
 	}
 	next;
@@ -177,45 +178,45 @@ L_Stats:
 
 L_Combine:
 	mes "[Gyo]";
-	mes "Make sure that ^ff0000you have the correct ingredients and equipment at hand^000000.";
-	mes "No use crying over it later.";
+	mes "Asegúrate de que ^ff0000tienes los ingredientes y el equipo correctos a mano^000000.";
+	mes "No llores por eso después.";
 	next;
-	switch(select("Combine.:Quit.")) {
+	switch(select("Combina.:Abandonar.")) {
 	case 1:
 		if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2000) {
-			mes "- Hold on!! -";
-			mes "- You cannot receive items -";
-			mes "- because you carry too much. -";
-			mes "- Please try again -";
-			mes "- after lightening your burden. -";
+			mes "- ¡¡Esperar!! -";
+			mes "- No puedes recibir artículos -";
+			mes "- porque llevas demasiado. -";
+			mes "- Inténtalo de nuevo -";
+			mes "- después de aligerar tu carga. -";
 			close;
 		}
 		return;
 	case 2:
 		mes "[Gyo]";
-		mes "Looks like you need more time to decide.";
+		mes "Parece que necesitas más tiempo para decidir.";
 		close;
 	}
 	end;
 }
 
-que_ng,23,70,3	script	Master Weapon Craftsman	4_DST_SOLDIER,{
+que_ng,23,70,3	script	Maestro armas	4_DST_SOLDIER,{
 	mes "[Ki]";
-	mes "To attack is the best means of defense.";
-	mes "A powerful weapon ill make you truly complete.";
+	mes "Atacar es el mejor medio de defensa.";
+	mes "Un arma poderosa enferma te hace realmente completo.";
 	next;
 	mes "[Ki]";
-	mes "Of course, it would be better to have something special at hand.";
+	mes "Por supuesto, sería mejor tener algo especial a mano.";
 	next;
 	if(select("Combine weapon.:End conversation.") == 2) {
 		mes "[Ki]";
-		mes "Being too careful could sometimes be lethal.";
+		mes "Ser demasiado cuidadoso a veces podría ser letal.";
 		close;
 	}
-	switch(select("Raksasa Dagger[1]:Mikatsuki[1]:Huuma Swirling Petal[2]:Quit.")) {
+	switch(select("Daga Raksasa[1]:Mikatsuki[1]:Pétalo Remolino Huuma[2]:Abandonar.")) {
 	case 1:
 		mes "[Ki]";
-		mes "Raksasa Dagger can only be used after plenty of training.";
+		mes "El Daga Raksasa solo puede usarse después de mucho entrenamiento.";
 		next;
 		callsub L_Select,13076;
 		if (countitem(13013) > 0 && countitem(718) > 0) {  //custom translation
@@ -224,16 +225,16 @@ que_ng,23,70,3	script	Master Weapon Craftsman	4_DST_SOLDIER,{
 			getitem 13076,1; //Raksasa_Dagger
 			mes "[Ki]";
 			mes "Ah...";
-			mes "What a beautiful luster...";
+			mes "Qué hermoso lustre...";
 			close;
 		}
 		mes "[Ki]";
-		mes "Hmm... You do not have enough to make a Raksasa Dagger.";
+		mes "Hmm... No tienes suficiente para fabricar una Daga Raksasa.";
 		break;
 	case 2:
 		mes "[Ki]";
-		mes "Mikatsuki... A beautiful curve like the crescent moon...";
-		mes "There aren't many who can make them.";
+		mes "Mikatsuki... Una curva hermosa como la luna creciente...";
+		mes "No hay muchos que puedan hacerlos.";
 		next;
 		callsub L_Select,13078;
 		if (countitem(13015) > 0 && countitem(727) > 0) {  //custom translation
@@ -241,16 +242,16 @@ que_ng,23,70,3	script	Master Weapon Craftsman	4_DST_SOLDIER,{
 			delitem 727,1; //White_Jewel
 			getitem 13078,1; //Mikatsuki
 			mes "[Ki]";
-			mes "Truly beautiful...";
-			mes "I am so fortunate to be able to see such a magnificent dagger.";
+			mes "Verdaderamente hermoso...";
+			mes "Soy tan afortunado de poder ver un puñal tan magnífico.";
 			close;
 		}
 		mes "[Ki]";
-		mes "Hmm... You do not have enough to make a Mikatsuki.";
+		mes "Hmm... No tienes suficiente para hacer un Mikatsuki.";
 		break;
 	case 3:
 		mes "[Ki]";
-		mes "Huuma Swirling Petal... Have you ever seen petals swirl?";
+		mes "Huuma Pétalo Giratorio... ¿Alguna vez has visto pétalos girar?";
 		next;
 		callsub L_Select,13313;
 		if (countitem(13304) > 0 && countitem(7156) > 99) {  //custom translation
@@ -258,17 +259,17 @@ que_ng,23,70,3	script	Master Weapon Craftsman	4_DST_SOLDIER,{
 			delitem 7156,100; //Broken_Shuriken
 			getitem 13313,1; //Huuma_Swirling_Petal
 			mes "[Ki]";
-			mes "Flying... petals!!";
+			mes "¡Pétalos voladores!!";
 			close;
 		}
 		mes "[Ki]";
-		mes "Hmm... You do not have enough to make a Huuma Swirling Petal.";
+		mes "Hmm... No tienes suficiente para hacer un Pétalo Giratorio de Huuma.";
 		break;
 	case 4:
 		close;
 	}
-	mes "Why don't you check again?";
-	mes "Some just can't give up what they hold.";
+	mes "¿Por qué no revisas de nuevo?";
+	mes "Algunos simplemente no pueden renunciar a lo que tienen.";
 	close;
 
 L_Select:
@@ -289,7 +290,7 @@ L_Select:
 			return;
 		case 4:
 			mes "[Ki]";
-			mes "Think carefully~~";
+			mes "Piensa cuidadosamente~~";
 			close;
 		}
 	}
@@ -298,16 +299,16 @@ L_Ingredients:
 	mes "[Ki]";
 	switch (getarg(0)) {
 	case 13076:	//Raksasa_Dagger
-		mes "For a ^ff0000Raksasa Dagger, you need 1 Murasame with 2 sockets and 1 Garnet^000000.";
-		mes "The garnet gives the Raksasa Dagger its unique color.";
+		mes "Para un ^ff0000Daga Raksasa, necesitas 1 Murasame con 2 ranuras y 1 Granate^000000.";
+		mes "El granate le da al Daga Raksasa su color único.";
 		break;
 	case 13078:	//Mikatsuki
-		mes "For a ^ff0000Mikatsuki, you need a Hakujin with a Slot and an Opal^000000.";
-		mes "The opal is what gives off the translucent glow.";
+		mes "Para un ^ff0000Mikatsuki, necesitas un Hakujin con un Slot y un Ópalo^000000.";
+		mes "El ópalo es lo que emite el brillo translúcido.";
 		break;
 	case 13313:	//Huuma_Swirling_Petal
-		mes "For a ^ff0000Huuma Swirling Petal, you need one Huuma Calm Mind Shuriken and 100 Broken Shurikens^000000.";
-		mes "It may seem like too many shurikens are needed... But it is essential for the beautiful fluttering effect.";
+		mes "Para un ^ff0000Huuma Pétalo Giratorio, necesitas un Shuriken de Mente Tranquila Huuma y 100 Shurikens Rotos^000000.";
+		mes "Puede parecer que se necesitan demasiados shurikens... Pero es esencial para el hermoso efecto de aleteo.";
 		break;
 	}
 	next;
@@ -318,19 +319,19 @@ L_Stats:
 	switch (getarg(0)) {
 	case 13076:	//Raksasa_Dagger
 		mes "INT+3 MATK+100.";
-		mes "Dagger Type, ATK 120, Slot 1";
-		mes "Required Level 110, Ninja Type Only";
+		mes "Tipo de daga, ATK 120, Ranura 1";
+		mes "Nivel Requerido 110, Solo Tipo Ninja";
 		break;
 	case 13078:	//Mikatsuki
-		mes "MATK + 120, Flucuated Casting and SP use decreased by 5% upon skill use.";
-		mes "Dagger Type, ATK 50, Weapon Lvl. 4 Slot 1";
-		mes "Required Level 100, Ninja Type Only";
+		mes "MATK + 120, el lanzamiento fluctuante y el uso de SP disminuyen en un 5% al usar la habilidad.";
+		mes "Dagger Tipo, ATK 50, Weapon Lvl. 4 Ranura 1";
+		mes "Nivel Requerido 100, Solo Tipo Ninja";
 		break;
 	case 13313:	//Huuma_Swirling_Petal
-		mes "MATK + 50, Huuma Swirling Petal skill damage increased by 20%.";
-		mes "Shuriken Type, ATK 150";
-		mes "Weapon Lvl. 3, Slot 2";
-		mes "Required Level 110, Ninja Type Only";
+		mes "MATK + 50, daño de la habilidad Pétalo Giratorio de Huuma aumentado en un 20%.";
+		mes "Tipo Shuriken, ATQ 150";
+		mes "Arma Nvl. 3, Ranura 2";
+		mes "Nivel Requerido 110, Solo Tipo Ninja";
 		break;
 	}
 	next;
@@ -338,23 +339,23 @@ L_Stats:
 
 L_Combine:
 	mes "[Ki]";
-	mes "Make sure that ^ff0000you have the correct ingredients and equipment at hand^000000.";
-	mes "Once done, it cannot be undone.";
+	mes "Asegúrate de que ^ff0000tienes los ingredientes y el equipo correctos a mano^000000.";
+	mes "Una vez hecho, no se puede deshacer.";
 	next;
-	switch(select("Combine.:Quit.")) {
+	switch(select("Combina.:Abandonar.")) {
 	case 1:
 		if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2000) {
-			mes "- Hold on!! -";
-			mes "- You cannot receive items -";
-			mes "- because you carry too much. -";
-			mes "- Please try again -";
-			mes "- after lightening your burden. -";
+			mes "- ¡¡Esperar!! -";
+			mes "- No puedes recibir artículos -";
+			mes "- porque llevas demasiado. -";
+			mes "- Inténtalo de nuevo -";
+			mes "- después de aligerar tu carga. -";
 			close;
 		}
 		return;
 	case 2:
 		mes "[Ki]";
-		mes "Think carefully~~";
+		mes "Piensa cuidadosamente~~";
 		close;
 	}
 	end;

@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Advance Class jobchanger after kRO Normals.
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Nana
 //= finished, optimized and tested by Lupus
@@ -17,67 +18,67 @@
 //=     Thanks to Myllena.
 //============================================================ 
 
-valkyrie,53,54,3	script	Minstrel#Valkyrie	741,{
+valkyrie,53,54,3	script	Trovador#Valkyrie	741,{
 	if (ADVJOB == 0 || Upper != 1) {
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
-			mes "[Minstrel]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "[Trovador]";
+			mes "Felicidades.";
+			mes "¡Honor a los guerreros!";
 			close;
 		}
-		mes "[Minstrel]";
-		mes "Do you want to";
-		mes "sing a song with me?";
+		mes "[Trovador]";
+		mes "¿Quieres";
+		mes "cantar una canción conmigo?";
 		mes "Sha la la la la~";
 		close;
 	}
 	else if (ADVJOB == Job_Clown && Class == Job_Archer_High && JobLevel > 39) {
-		mes "[Minstrel]";
-		mes "The dreary world";
-		mes "of mortals is in need";
-		mes "of more cheerful song.";
-		mes "Will you bring it to them";
-		mes "and turn the tide in the";
-		mes "battle against evil?";
+		mes "[Trovador]";
+		mes "El sombrío mundo";
+		mes "de los mortales necesita";
+		mes "más canciones alegres.";
+		mes "¿Se las llevarás";
+		mes "y cambiarás el rumbo en la";
+		mes "batalla contra el mal?";
 		next;
-		mes "[Minstrel]";
-		mes "Will you do this";
-		mes "for Midgard...";
-		mes "As a Minstrel?";
+		mes "[Trovador]";
+		mes "¿Harás esto";
+		mes "por Midgard...";
+		mes "como Trovador?";
 		next;
-		if (select("No.:Yes.") == 1) {
-			mes "[Minstrel]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+		if (select("No.:Sí.") == 1) {
+			mes "[Trovador]";
+			mes "Cuando estés listo,";
+			mes "vuelve cuando quieras.";
+			mes "¡Honor a los guerreros!";
 			close;
 		}
 		if (SkillPoint) {
-			mes "[Minstrel]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "[Trovador]";
+			mes "Todavía puedes aprender más habilidades. Usa";
+			mes "todos tus Puntos de Habilidad restantes antes de volver.";
 			close;
 		}
 		jobchange Job_Clown;
 		set ADVJOB,0;
-		mes "[Minstrel]";
-		mes "Congratulations!";
-		mes "As a Minstrel, your";
-		mes "your songs will bring";
-		mes "hope to your allies, and";
-		mes "desperation to your foes.";
+		mes "[Trovador]";
+		mes "¡Felicidades!";
+		mes "Como Trovador, tus";
+		mes "canciones traerán";
+		mes "esperanza a tus aliados, y";
+		mes "desesperación a tus enemigos.";
 		close;
 	}
-	mes "[Minstrel]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "[Trovador]";
+	mes "Bienvenido";
+	mes "a Valhalla,";
+	mes "el Salón de Honor.";
 	next;
-	mes "[Minstrel]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors!";
+	mes "[Trovador]";
+	mes "Ponte";
+	mes "cómodo";
+	mes "mientras estés aquí.";
+	mes "¡Honor a los guerreros!";
 	close;
 }

@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Renewal Archer Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= Kisuka
 //===== Current Version: ===================================== 
@@ -12,118 +13,118 @@
 //= 1.0 First Version. [Kisuka]
 //= 1.1 Added support for Baby classes. [Euphy]
 //============================================================ 
-payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
+payon_in02,64,71,4	script	Gremio arqueros#archer	85,{
 	if (Upper == 1) {
 		if (Class == Job_Novice_High && (ADVJOB == Job_Sniper || ADVJOB == Job_Clown || ADVJOB == Job_Gypsy)) {
-			mes "[Archer Guildsman]";
-			mes "Hey, I know you.";
-			mes "You took this test";
-			mes "before, didn't you?";
+			mes "[Gremio de Arquero s]";
+			mes "Oye, te conozco.";
+			mes "Tomaste esta prueba";
+			mes "antes, ¿no?";
 			next;
-			mes "[Archer Guildsman]";
-			mes "Ah, you must have been";
-			mes "to Valhalla and been reborn.";
-			mes "Wow, that's so impressive!";
+			mes "[Gremio de Arquero s]";
+			mes "Ah, debes haber sido";
+			mes "a Valhalla y renació.";
+			mes "¡Wow, eso es tan impresionante!";
 			next;
 			if (!callfunc("F_CanChangeJob")) {
-				mes "[Archer Guildsman]";
-				mes "Err...";
-				mes "You'd better learn all the Basic Skills first before you can become an Archer.";
+				mes "[Gremio de Arquero s]";
+				mes "Errar...";
+				mes "Será mejor que aprendas todas las habilidades básicas primero antes de que puedas convertirte en un Arquero.";
 				next;
-				mes "[Archer Guildsman]";
-				mes "Alright, see you later.";
+				mes "[Gremio de Arquero s]";
+				mes "Muy bien, nos vemos luego.";
 				close;
 			}
-			mes "[Archer Guildsman]";
-			mes "Well then. I don't";
-			mes "need to say anything else.";
-			mes "I know you'll make a great Archer...";
+			mes "[Gremio de Arquero s]";
+			mes "Bueno entonces. No.";
+			mes "necesidad de decir otra cosa.";
+			mes "Sé que harás un gran Archer...";
 			next;
 			skill "NV_TRICKDEAD",0,SKILL_PERM;
 			jobchange Job_Archer_high;
 			skill "AC_MAKINGARROW",1,SKILL_PERM;
 			skill "AC_CHARGEARROW",1,SKILL_PERM;
-			mes "[Archer Guildsman]";
-			mes "Although there's no special";
-			mes "reward for you this time, I hope you understand. Take care of yourself.";
+			mes "[Gremio de Arquero s]";
+			mes "Aunque no hay nada especial";
+			mes "recompensa por ti esta vez, espero que entiendas. Cuídate.";
 			close;
 		}else{
-			mes "[Archer Guildsman]";
+			mes "[Gremio de Arquero s]";
 			mes "Oh...?";
-			mes "Hey, what are";
-			mes "you doing here...?";
+			mes "Oye, ¿cuáles son?";
+			mes "que haces aquí...";
 			next;
-			mes "[Archer Guildsman]";
-			mes "I can tell that you're not cut out to be an Archer. It sort of feels like you're meant to do";
-			mes "something else...";
+			mes "[Gremio de Arquero s]";
+			mes "Puedo decir que no estás cortado para ser un Arquero. Se siente como si estuvieras destinado a hacer";
+			mes "algo más...";
 			close;
 		}
 	}
-	mes "[Archer Guildsman]";
-	mes "Nice to meet you. How may I help you?";
+	mes "[Gremio de Arquero s]";
+	mes "Encantado de conocerte. ¿Cómo puedo ayudarle?";
 	next;
-	switch(select("I want to be an Archer.:I need the requirements, please.:Nothing, thanks.")) {
+	switch(select("Quiero ser un Arquero.:Necesito los requisitos, por favor.:Nada, gracias.")) {
 	case 1:
-		mes "[Archer Guildsman]";
+		mes "[Gremio de Arquero s]";
 		if(BaseJob != Job_Novice) {
 			if(BaseJob == Job_Archer)
-				mes "Haha, you are kidding me...";
+				mes "Jaja, estás bromeando...";
 			else {
-				mes "I feel sorry but only Novices can change their job.";
-				mes "You already have your own decent job, don't you?";
+				mes "Siento pena, pero sólo Novice s puede cambiar su trabajo.";
+				mes "Ya tienes tu propio trabajo decente, ¿no?";
 			}
 			close;
 		}else{
-			mes "You are... "+strcharinfo(0)+", right?";
+			mes "Tú eres..."+strcharinfo(0)+", ¿bien?";
 			next;
 			if (!callfunc("F_CanChangeJob")) {
-				mes "[Archer Guildsman]";
-				mes "Well, you're not at the right skill level.";
-				mes "Your job level must be at least ^4A4AFF10^000000 and your Basic Skill level should reach ^4A4AFFlevel 9";
+				mes "[Gremio de Arquero s]";
+				mes "de que se trate de un modo de";
+				mes "Su nivel de trabajo debe ser al menos^4A4AFF10^000000y su nivel de habilidad básica debe alcanzar el nivel^4A4AFF9";
 				next;
-				mes "[Archer Guildsman]";
-				mes "Because an Archer needs extremely high concentration, so we do not accept those who have little patience.";
+				mes "[Gremio de Arquero s]";
+				mes "Debido a que un Arquero necesita una concentración extremadamente alta, no aceptamos a aquellos que tienen poca paciencia.";
 				close;
 			}
-			mes "[Archer Guildsman]";
-			mes "Your Basic Skill is now enough..";
-			mes "....Hm~~ so you are now ready to be an Archer. I will take the step right away.";
+			mes "[Gremio de Arquero s]";
+			mes "Tu habilidad básica ahora es suficiente.";
+			mes "....Hm~~ así que ahora estás listo para ser un Arquero. Daré el paso de inmediato.";
 			next;
-			mes "[Archer Guildsman]";
-			mes "Congratulations! You are now an Archer! Also, we hope that you actively participate in many programs for the revival of the Archer Guild.";
-			mes "Ah, items have arrived from the Production Department. Here, take these! These are all yours!";
+			mes "[Gremio de Arquero s]";
+			mes "¡Felicidades! ¡Ahora eres un arquero! Además, esperamos que participe activamente en muchos programas para el resurgimiento del Arquero Guild.";
+			mes "Ah, han llegado artículos del Departamento de Producción. ¡Toma, toma esto! ¡Estos son todos tuyos!";
 			callfunc "Job_Change",Job_Archer;
 			getitem 1742,1;	// N_Composite_Bow
 			getitem 12004,1;	// Arrow_Container
 			getitem 12009,1;	// Silver_Arrow_Container
 			getitem 12008,1;	// Fire_Arrow_Container
 			next;
-			mes "[Archer Guildsman]";
-			mes "Having a bow and arrows, now you became a real Archer.";
-			mes "If you open the arrow container, there are arrows in it and then you can equip them.";
-			mes "Well, I expect to hear better news from you. It's time to say goodbye.";
-			mes "Bye.";
+			mes "[Gremio de Arquero s]";
+			mes "Teniendo un arco y flechas, ahora te convertiste en un verdadero arquero.";
+			mes "Si abres el contenedor de flechas, hay flechas en él y entonces puedes equiparlas.";
+			mes "Bueno, espero oír mejores noticias de ti. Es hora de despedirse.";
+			mes "Adiós.";
 			close;
 		}
 	case 2:
-		mes "[Archer Guildsman]";
-		mes "An Archer has skills using a bow and has various talents.";
-		mes "The greatest ability of an Archer is attacking enemies from a long distance.";
+		mes "[Gremio de Arquero s]";
+		mes "Un arquero tiene habilidades para usar el arco y varios talentos.";
+		mes "La mayor capacidad de un Archer es atacar enemigos desde una larga distancia.";
 		next;
-		mes "[Archer Guildsman]";
-		mes "Although an Archer has weaker HP, he or she can shoot enemies at a long range,";
-		mes "so an Archer is safer in a real battle.";
+		mes "[Gremio de Arquero s]";
+		mes "Aunque un arquero tiene menos HP, puede disparar a los enemigos a larga distancia.";
+		mes "por lo que un Archer es más seguro en una batalla real.";
 		next;
-		mes "[Archer Guildsman]";
-		mes "Although an Archer in Ragnarok has lower HP, he or she has high accuracy and attack rate so that the archer can kill monsters before they get close to an Archer.";
+		mes "[Gremio de Arquero s]";
+		mes "Aunque un arquero en Ragnarok tiene menos HP, tiene una alta precisión y tasa de ataque, por lo que puede matar monstruos antes de que se acerquen a un arquero.";
 		next;
-		mes "[Archer Guildsman]";
-		mes "^8C2121An Archer can change jobs to a Hunter.^000000";
-		mes "^8C2121Other than Hunter, if you are a man, you can change your job to Bard and if you are a woman, you can change your job to Dancer.^000000";
+		mes "[Gremio de Arquero s]";
+		mes "^8Archer121 Un Archer puede cambiar de trabajo a un Cazador. ^000000";
+		mes "^8Hunter121 Aparte de Hunter, si eres un hombre, puedes cambiar tu trabajo a Bard y si eres una mujer, puedes cambiar tu trabajo a Dancer. ^000000";
 		close;
 	case 3:
-		mes "[Archer Guildsman]";
-		mes "If you have any questions, feel free to come and ask me.";
+		mes "[Gremio de Arquero s]";
+		mes "Si tienes alguna pregunta, no dudes en venir a preguntarme.";
 		close;
 	}
 }

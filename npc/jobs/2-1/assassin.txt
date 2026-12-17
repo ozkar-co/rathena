@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Assassin Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== Description: =========================================
 //= [Official Conversion]
 //= Job Change quest for Assassin class.
@@ -47,48 +48,48 @@
 //= 3.8 Another 'unofficial fix'. Player can't change job if time out after the necklace is deleted. [Atemo]
 //============================================================
 
-in_moc_16,19,33,1	script	Guildsman#asn	55,{
+in_moc_16,19,33,1	script	Miembro gremio#asn	55,{
 	if (Upper == 1) {
-		mes "[Ferocious-looking guy]";
-		mes "Hm? You....?";
-		mes "I sense that you're different than most people...";
+		mes "[Tipo de aspecto feroz]";
+		mes "¿Mmm? Tú....?";
+		mes "Siento que eres diferente a la mayoría de la gente...";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "I've never met anyone as intimidating as you! For some reason, I don't like you. I think you should leave!";
+		mes "[Tipo de aspecto feroz]";
+		mes "Nunca he conocido a nadie tan intimidante como tú! Por alguna razón, no me gustas. ¡Creo que deberías irte!";
 		close;
 	}
 	if (SkillPoint) {
-		mes "[Ferocious-looking guy]";
-		mes "You can't change your job if you have any unused skill points from the 1st job. You better go and use those up first.";
+		mes "[Tipo de aspecto feroz]";
+		mes "No puedes cambiar tu trabajo si tienes algún punto de habilidad no utilizado del primer trabajo. Será mejor que vayas a usarlas primero.";
 		close;
 	}
 	if (ASSIN_Q == 4) {
-		mes "[Ferocious-looking guy]";
-		mes "Oh, stop making that face. Can you really be in that much pain?";
+		mes "[Tipo de aspecto feroz]";
+		mes "Deja de hacer esa cara. ¿Puede tú realmente estar en tanto dolor?";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "Wah wah wah, you're hurting, I can see that. Look, I'll restore HP and SP. Happy?";
+		mes "[Tipo de aspecto feroz]";
+		mes "Wah wah wah, estás lastimando, puedo ver eso. Mira, restauraré HP y SP. ¿Feliz?";
 		percentheal 100,100;
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "Is it that hard to stay alive?";
-		mes "Why don't you try harder next time? You can't force yourself too hard to become an Assassin...";
+		mes "[Tipo de aspecto feroz]";
+		mes "¿Es difícil permanecer vivo?";
+		mes "¿Por qué no te esfuerzas más la próxima vez? No se puede forzar demasiado duro para convertirse en un Assassin...";
 		next;
-		if (select("I will become an Assassin no matter what!:Oh man, I gotta take a break.") == 1) {
-			mes "[Ferocious-looking guy]";
+		if (select("¡Me convertiré en un Assassin sin importar qué!:Oh hombre, tengo que tomar un descanso.") == 1) {
+			mes "[Tipo de aspecto feroz]";
 			mes "Oh...";
-			mes "Well then,";
-			mes "go for it!";
+			mes "Pues bien,";
+			mes "¡Vamos por él!";
 			close2;
 			ASSIN_Q = 0;
 			warp "in_moc_16",19,76;
 			end;
 		}
-		mes "[Ferocious-looking guy]";
-		mes "Take a break? Oh alright, have it your way. When you feel like you're ready to become an Assassin, come back.";
+		mes "[Tipo de aspecto feroz]";
+		mes "¿Tomar un descanso? De acuerdo, a tu manera. Cuando sientas que estás listo para convertirte en un Asesino, vuelve.";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "You'll have to walk if you want to get back to town. Oh, and don't forget to save your spawn point, alright?";
+		mes "[Tipo de aspecto feroz]";
+		mes "Tendrás que caminar si quieres volver a la ciudad. Oh, y no te olvides de salvar tu punto de desove, ¿de acuerdo?";
 		close2;
 		ASSIN_Q = 0;
 		ASSIN_Q2 = 0;
@@ -99,158 +100,158 @@ in_moc_16,19,33,1	script	Guildsman#asn	55,{
 		end;
 	}
 	if (BaseJob == Job_Thief && countitem(1008) == 0 && ASSIN_Q > 7) {
-		mes "[Assassin Expert 'Huey']";
-		mes "Hey, what happened...? How come you didn't bring the ^006699Necklace of Oblivion^000000? You're supposed to carry that with you, so where is it?";
+		mes "[Experto Asesino 'Huey']";
+		mes "Oye, ¿qué pasó...? ¿Cómo es que no trajiste el ^006699Necklace of Oblivion^000000? Se supone que debes llevarlo contigo, entonces, ¿dónde está?";
 		next;
-		mes "[Assassin Expert 'Huey']";
-		mes "You get better get that ^006699Necklace of Oblivion^000000 again before the guildmaster finds out! Hurry, and do your best to get it!";
+		mes "[Experto Asesino 'Huey']";
+		mes "¡Más te vale conseguir que^006699Collar de Oblivion^000000otra vez antes de que el guildmaster se entere! ¡Deprisa, y haz lo que puedas para conseguirlo!";
 		next;
-		mes "[Assassin Expert 'Huey']";
-		mes "When you finally succeed in getting it, bring it to me! ^666666*Sigh...*^000000";
+		mes "[Experto Asesino 'Huey']";
+		mes "¡Cuando finalmente tengas éxito en conseguirlo, tráemelo!^666666*Sigh...* ^000000";
 		close;
 	}
 	if (BaseJob == Job_Thief && countitem(1008) > 0 && ASSIN_Q > 7) {
-		mes "[Assassin Expert 'Huey']";
-		mes "Well well well, you got it. Congratulations! But since it's been clearly scratched, I can't accept it. You'll never become an Assassin!";
+		mes "[Experto Asesino 'Huey']";
+		mes "Bueno, bueno, lo tienes. ¡Enhorabuena! Pero como está claramente arañada, no puedo aceptarlo. Nunca te convertirás en un Assassin!";
 		next;
-		mes "[Assassin Expert 'Huey']";
-		mes "Hahahah~! I'm just joking, don't take it seriously. But I do need to check this necklace with the guildmaster first.";
+		mes "[Experto Asesino 'Huey']";
+		mes "¡Jajajaja~! Sólo estoy bromeando, no te lo tomes en serio. Pero primero necesito comprobar este collar con el maestro del gremio.";
 		next;
-		mes "[Assassin Expert 'Huey']";
+		mes "[Experto Asesino 'Huey']";
 		mes "...";
 		next;
-		mes "[Assassin Expert 'Huey']";
+		mes "[Experto Asesino 'Huey']";
 		mes "...";
 		mes "......";
 		next;
-		mes "[Assassin Expert 'Huey']";
-		mes "Alright!";
-		mes "You've been approved!";
+		mes "[Experto Asesino 'Huey']";
+		mes "¡Está bien!";
+		mes "Has sido aprobado!";
 		next;
 		delitem 1008,1; //Frozen_Heart
 		changequest 8007,8008;
 		completequest 8008;
 		callfunc "Job_Change",Job_Assassin;
 		callfunc "F_ClearJobVar";		// clears all job variables for the current player
-		mes "[Assassin Expert 'Huey']";
-		mes "Now! Do your best to be a great Assassin! Travel with faith and kill with dignity. Come by anytime and pay us a visit. Once again, congratulations.";
+		mes "[Experto Asesino 'Huey']";
+		mes "¡Ahora! ¡Haz tu mejor esfuerzo para ser un gran Asesino! Viaja con fe y mata con dignidad. Ven a visitarnos en cualquier momento. Una vez más, felicidades.";
 		close;
 	}
 	else if (countitem(1008) > 0 && BaseJob == Job_Thief && ASSIN_Q < 7) {
-		mes "[Ferocious-looking guy]";
-		mes "Eh?";
-		mes "What do you want?";
+		mes "[Tipo de aspecto feroz]";
+		mes "¿Eh?";
+		mes "¿Qué quieres?";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "I see you're carrying a ^006699Necklace of Oblivion^000000... You want to become an Assassin, don't you? Let me check it...";
+		mes "[Tipo de aspecto feroz]";
+		mes "Veo que tú está llevando un collar^006699del olvido^000000... Quieres convertirte en un Asesino, ¿no? Permítanme comprobarlo...";
 		next;
-		mes "[Ferocious-looking guy]";
+		mes "[Tipo de aspecto feroz]";
 		mes "...";
 		next;
-		mes "[Ferocious-looking guy]";
+		mes "[Tipo de aspecto feroz]";
 		mes "...";
 		mes "......";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "Wait a second...";
-		mes "Why you no good BASTARD! THIS IS A FAKE!";
+		mes "[Tipo de aspecto feroz]";
+		mes "Espera un segundo...";
+		mes "¡Por qué no eres bueno! ESTO ES UNA FAKE!";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "How dare you think of trying to trick me with a fake! Are you stupid or what!? I should kill you...";
+		mes "[Tipo de aspecto feroz]";
+		mes "¡Cómo te atreves a intentar engañarme con una falsificación! ¿Eres estúpido o qué? Debería matarte...";
 		close2;
 		warp "moc_fild16",206,229;
 		end;
 	}
 	else {
-		mes "[Ferocious-looking guy]";
-		mes "What brings you here?";
-		mes "I don't think I like the way you're looking at me... Punk.";
+		mes "[Tipo de aspecto feroz]";
+		mes "¿Qué te trae aquí?";
+		mes "No creo que me guste la forma en que me estás mirando... Punk.";
 		next;
 		if (BaseClass == Job_Novice) {
-			mes "[Ferocious-looking guy]";
-			mes "Hey Newbie. You should really get out of here as soon as you can. I can't guarantee your safety.";
+			mes "[Tipo de aspecto feroz]";
+			mes "Hola novato. Realmente deberías salir de aquí tan pronto como puedas. No puedo garantizar tu seguridad.";
 			close;
 		}
 		else if (BaseClass == Job_Swordman) {
-			mes "[Ferocious-looking guy]";
-			mes "What brings a man of the sword to this place? Why don't you try smashing stuff somewhere else, ya lunkhead.";
+			mes "[Tipo de aspecto feroz]";
+			mes "¿Qué trae a un hombre de espada a este lugar? ¿Por qué no intentas romper cosas en otro lugar, tirón.";
 			close;
 		}
 		else if (BaseClass == Job_Mage) {
-			mes "[Ferocious-looking guy]";
-			mes "Now what would a magic user be doing here?";
+			mes "[Tipo de aspecto feroz]";
+			mes "¿Qué haría un usuario mágico aquí?";
 			next;
-			mes "[Ferocious-looking guy]";
-			mes "There's a library in Prontera and Juno where you're welcome, so why don't you make like a magic trick and disappear?";
+			mes "[Tipo de aspecto feroz]";
+			mes "Hay una biblioteca enPronterayJunodonde eres bienvenido, así que ¿por qué no haces como un truco mágico y desapareces?";
 			close;
 		}
 		else if (BaseClass == Job_Archer) {
-			mes "[Ferocious-looking guy]";
-			mes "Well well well.";
-			mes "Look at that purdy bow.";
+			mes "[Tipo de aspecto feroz]";
+			mes "Bueno bien bien.";
+			mes "Mira ese arco de purdy.";
 			next;
-			mes "[Ferocious-looking guy]";
-			mes "There aren't many Bowmen with the gall to even come close to this place. Well, what do you think you're doin' here?!";
+			mes "[Tipo de aspecto feroz]";
+			mes "No hay muchos Bowmen con el gall para acercarse a este lugar. Bueno, ¿qué crees que estás haciendo aquí?";
 			close;
 		}
 		else if (BaseClass == Job_Acolyte) {
-			mes "[Ferocious-looking guy]";
-			mes "I thought something smelled funny. What's a servant of God doing in this place? You don't belong here.";
+			mes "[Tipo de aspecto feroz]";
+			mes "Pensé que algo olía divertido. ¿Qué hace un siervo de Dios en este lugar? No perteneces aquí.";
 			close;
 		}
 		else if (BaseClass == Job_Merchant) {
-			mes "[Ferocious-looking guy]";
-			mes "We don't like greedy people around these parts. You better sell your stuff somewhere else, Moneybags.";
+			mes "[Tipo de aspecto feroz]";
+			mes "No nos gusta la gente avaricia alrededor de estas partes. Será mejor que vendas tus cosas en otro lugar, Moneybags.";
 			close;
 		}
 		else if (BaseJob == Job_Rogue) {
-			mes "[Ferocious-looking guy]";
-			mes "You look like you don't have a care in the world. Well, I hope you enjoy your rest while you stay here. It's okay, since the Rogue and Assassin Guilds have always gotten along pretty well.";
+			mes "[Tipo de aspecto feroz]";
+			mes "Te ves como si no tuvieras cuidado en el mundo. Bueno, espero que disfrutes tu descanso mientras te quedas aquí. - De acuerdo, de ' - De acuerdo'.";
 			next;
-			mes "[Ferocious-looking guy]";
-			mes "By the way...";
-			mes "Have you ever seen";
-			mes "a girl named Markie?";
+			mes "[Tipo de aspecto feroz]";
+			mes "Por cierto...";
+			mes "¿Alguna vez has visto";
+			mes "una chica llamada Markie?";
 			next;
-			mes "[Ferocious-looking guy]";
+			mes "[Tipo de aspecto feroz]";
 			mes "Markie...";
-			mes "We promised that we'd be together forever. ^666666*Sigh...*^000000 I don't even think she remembers that promise anymore. Then again, we were pretty young back then...";
+			mes "Prometimos estar juntos para siempre.^666666*Sigh...*^000000Ni siquiera creo que recuerde esa promesa. Entonces éramos muy jóvenes...";
 			close;
 		}
 		else if (BaseJob == Job_Assassin) {
-			mes "[Assassin Expert 'Huey']";
-			mes "Hey, I remember you~";
-			mes "Wasn't your name, umm, I remember 'cause it sounded funny to me...";
+			mes "[Experto Asesino 'Huey']";
+			mes "Oye, te recuerdo ~";
+			mes "No era tu nombre, umm, recuerdo porque me pareció gracioso...";
 			next;
-			mes "[Assassin Expert 'Huey']";
-			mes ":+:" + strcharinfo(0) + ":+:, right? No wait, just "+ strcharinfo(0) +". Yeah, how's it goin'?";
+			mes "[Experto Asesino 'Huey']";
+			mes ":+:" + strcharinfo(0) + ":+:, ¿verdad? No espera, solo"+ strcharinfo(0) +". Sí, ¿cómo te va?";
 			next;
-			mes "[Assassin Expert 'Huey']";
-			mes "Unfortunately, I don't have any requests for you at this time from the guild. Just keep focusing on your training. Till then, see ya.";
+			mes "[Experto Asesino 'Huey']";
+			mes "Desafortunadamente, no tengo ninguna solicitud para tú en este momento del gremio. Sigue centrándote en tu entrenamiento. Hasta entonces, nos vemos.";
 			close;
 		}
 		else if (BaseJob == Job_Thief && JobLevel > 39) {
 			if (SkillPoint) {
-				mes "[Ferocious-looking guy]";
-				mes "You can't change your job if you still have unused skill points from First Job. You better use up those skill points first.";
+				mes "[Tipo de aspecto feroz]";
+				mes "No puedes cambiar tu trabajo si aún tienes puntos de habilidad sin usar de First Job. Es mejor que uses esos puntos de habilidad primero.";
 				close;
 			}
 			else {
-				mes "[Ferocious-looking guy]";
-				mes "Hmm...";
-				mes "A Thief...?";
+				mes "[Tipo de aspecto feroz]";
+				mes "Mmm...";
+				mes "¿Un ladrón...?";
 				next;
-				mes "[Ferocious-looking guy]";
-				mes "And a well-experienced Thief since I can't seem to find my wallet. We do need people like you, you know.";
+				mes "[Tipo de aspecto feroz]";
+				mes "Y un ladrón con mucha experiencia, ya que parece que no puedo encontrar mi billetera. Necesitamos gente como tú, ¿sabes?";
 				next;
-				mes "[Ferocious-looking guy]";
-				mes "So how about taking the next step and becoming an Assassin?";
+				mes "[Tipo de aspecto feroz]";
+				mes "Entonces, ¿qué tal dar el siguiente paso y convertirme en Asesino?";
 				next;
-				switch(select("Yes. I've picked my last pocket.:What's the requirements?:Maybe later, I need to steal some things first.")) {
+				switch(select("Sí. He elegido mi último bolsillo.:¿Cuáles son los requisitos?:Tal vez más tarde, necesito robar algunas cosas primero.")) {
 				case 1:
-					mes "[Ferocious-looking guy]";
-					mes "It's been a while since I've received a guest. I'm sending";
-					mes "you to the office.";
+					mes "[Tipo de aspecto feroz]";
+					mes "Ha pasado un tiempo desde que recibí un invitado. Estoy enviando";
+					mes "a la oficina.";
 					close2;
 					ASSIN_Q = 0;
 					if (checkquest(8000) != -1) {
@@ -261,292 +262,292 @@ in_moc_16,19,33,1	script	Guildsman#asn	55,{
 					warp "in_moc_16",19,76;
 					end;
 				case 2:
-					mes "[Ferocious-looking guy]";
-					mes "Requirements? Well, first you need to be a Thief. Second, you need to be at least Thief job level 40.";
+					mes "[Tipo de aspecto feroz]";
+					mes "Requisitos? Bueno, primero necesitas ser un Ladrón. Segundo, necesita ser al menos Thief nivel de trabajo 40.";
 					next;
-					mes "[Ferocious-looking guy]";
-					mes "And third, you need to pass a test to become an Assassin. You got";
-					mes "all that? If you're sure of your ability as a Thief, you won't have to worry.";
+					mes "[Tipo de aspecto feroz]";
+					mes "Y en tercer lugar, debes pasar una prueba para convertirte en Asesino. tienes";
+					mes "todo eso? Si estás seguro de tu habilidad como Ladrón, no tendrás que preocuparte.";
 					close;
 				case 3:
-					mes "[Ferocious-looking guy]";
-					mes "Hmm...";
-					mes "Alright then.";
-					mes "But come back when";
-					mes "you think you're ready.";
+					mes "[Tipo de aspecto feroz]";
+					mes "Mmm...";
+					mes "Muy bien entonces.";
+					mes "Pero vuelve cuando";
+					mes "se cree que está listo.";
 					close;
 				}
 			}
 		}
 		else {
-			mes "[Ferocious-looking guy]";
-			mes "Huh. You're not qualified to become an Assassin yet. There are requirements you need to meet first, you know.";
+			mes "[Tipo de aspecto feroz]";
+			mes "Huh. Aún no estás calificado para convertirte en Asesino. Hay requisitos que necesitas cumplir primero, sabes.";
 			next;
-			mes "[Ferocious-looking guy]";
-			mes "Well, keep training. You need to be at least job level 40, got it? But if you're above job level 40, that will probably be even better.";
+			mes "[Tipo de aspecto feroz]";
+			mes "Bueno, mantenga el entrenamiento. Tienes que estar al menos en el nivel 40, ¿entiendes? Pero si estás por encima del nivel 40, eso probablemente será aún mejor.";
 			close;
 		}
 	}
 }
 
-in_moc_16,25,90,1	script	Guildsman#ASN2	730,2,2,{
-	mes "[Assassin 'Khai']";
-	mes "Umm?!";
+in_moc_16,25,90,1	script	Miembro gremio#ASN2	730,2,2,{
+	mes "[Asesino 'Khai']";
+	mes "¡¿Emm?!";
 	emotion ET_SURPRISE;
 	next;
-	mes "[Assassin 'Khai']";
-	mes "Come closer. I prefer to talk to people face to face. It really irritates me if I have to raise my voice, just so you can hear me.";
-	mes "I feel irritated when somebody talks to me behind my back.";
+	mes "[Asesino 'Khai']";
+	mes "Acércate. Prefiero hablar con la gente cara a cara. Realmente me irrita si tengo que levantar la voz sólo para que puedas oírme.";
+	mes "Me siento irritado cuando alguien me habla detrás de mi espalda.";
 	close;
 
 OnTouch_:
 	if (ASSIN_Q2 == 4) {
-		mes "[Assassin 'Khai']";
-		mes "Ehhh?";
-		mes "Didn't you just";
-		mes "pass me a minute ago?";
+		mes "[Asesino 'Khai']";
+		mes "¿Ehh?";
+		mes "¿No acabas de";
+		mes "¿pasarme hace un minuto?";
 		next;
-		mes "[Assassin 'Khai']";
-		mes "Eh...?!";
-		mes "You failed?";
-		mes "Even on the";
-		mes "writing test?";
-		mes "Bwahahahahaha!";
+		mes "[Asesino 'Khai']";
+		mes "¿Eh...?";
+		mes "¿Has fallado?";
+		mes "Incluso en el";
+		mes "¿La prueba de escritura?";
+		mes "¡Bwahahahahaha!";
 		next;
-		mes "[Assassin 'Khai']";
-		mes "Well...";
-		mes "It's been a long time since";
-		mes "I've met such a big failure.";
+		mes "[Asesino 'Khai']";
+		mes "Bueno...";
+		mes "Ha pasado mucho tiempo desde";
+		mes "He conocido un gran fracaso.";
 		next;
-		mes "[Assassin 'Khai']";
-		mes "HAH!";
-		mes "Hahahahah~!";
-		mes "Oh, you're killing me....";
+		mes "[Asesino 'Khai']";
+		mes "¡JA!";
+		mes "¡Jajajajaja~!";
+		mes "Oh, me estás matando....";
 		next;
-		mes "[Assassin 'Khai']";
-		mes "Sorry for laughing, but this is hilarious! Hahaha~ So do you want me to give you some hints?";
+		mes "[Asesino 'Khai']";
+		mes "Perdón por reírte, pero esto es hilarante! Hahahaha Así que ¿quieres que te dé algunas pistas?";
 		next;
-		switch(select("I beg you, give me hints.:Don't laugh at me! Now, give me hints!:...Shut up, I don't need your help!")) {
+		switch(select("Te lo ruego, dame consejos.:¡No te rías de mí! ¡Ahora, dame pistas!:... ¡Cállate, no necesito tu ayuda!")) {
 		case 1:
-			mes "[Assassin 'Khai']";
-			mes "Haaahahahaha!!!";
-			mes "Well well, aren't we honest. You're not even an Assassin yet, but you're killing me, I tell you, killing me!";
+			mes "[Asesino 'Khai']";
+			mes "Haaahahahahaha!";
+			mes "Bueno, bueno, no somos honestos. Aún no eres un Asesino, pero me estás matando, ¡te digo que me estás matando!";
 			next;
-			mes "[The Anonymous One]";
+			mes "[El Anónimo]";
 			mes "Ho ho ho...";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Did you hear that Anonymous one?! 'I beg you, give me hints.' Hahahah!";
+			mes "[Asesino 'Khai']";
+			mes "¿Escuchaste ese de Anónimo? 'Te lo ruego, dame pistas.' ¡Jajajaja!";
 			next;
-			mes "[The Anonymous One]";
-			mes "Yes.";
-			mes "This one is quite hilarious";
-			mes "in a pathetic sort of way.";
+			mes "[El Anónimo]";
+			mes "Sí.";
+			mes "Este es bastante hilarante";
+			mes "de una forma patética.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Hahahahahahah!";
-			mes "Soooooo, you wanted";
-			mes "some hints, right?";
+			mes "[Asesino 'Khai']";
+			mes "Jajajajajajaja!";
+			mes "Soooooo, querías";
+			mes "algunas pistas, ¿verdad?";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[Asesino 'Khai']";
 			mes "...";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[Asesino 'Khai']";
 			mes "...";
 			mes "......";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[Asesino 'Khai']";
 			mes "...";
 			mes "......";
 			mes ".........";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[Asesino 'Khai']";
 			mes "...";
 			mes "......";
 			mes ".........";
 			mes "............";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[Asesino 'Khai']";
 			mes "...";
 			mes "......";
 			mes ".........";
 			mes "............";
 			mes "...............";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Nah.";
-			mes "I changed my mind!";
-			mes "I'm not gonna give you any hints after all. Hee hee hee~";
+			mes "[Asesino 'Khai']";
+			mes "No.";
+			mes "He cambiado de opinión!";
+			mes "No te daré ninguna pista después de todo. Hee hee hee~";
 			close;
 		case 2:
-			mes "[Assassin 'Khai']";
+			mes "[Asesino 'Khai']";
 			if (Sex == SEX_MALE) {
-				mes "Huh. You must have a lot of self confidence to be a Thief nowadays.";
+				mes "Huh. Debes tener mucha confianza para ser un Thief hoy en día.";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Yeah yeah, I understand. Everyone messes up from time to time. Sorry for laughing at your mistakes.";
+				mes "[Asesino 'Khai']";
+				mes "Sí, sí, lo entiendo. Todo el mundo se equivoca de vez en cuando. Perdón por reírse de sus errores.";
 			}
 			else
-				mes "Hmm. I like your attitude. You should keep your pride as a Thief. Sorry for laughing at your mistakes. I think you'll do better next time.";
+				mes "Mmm. Me gusta tu actitud. Debes mantener tu orgullo de ladrón. Perdón por reírme de tus errores. Creo que lo harás mejor la próxima vez.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "I'm not allowed to give you hints, I can tell you more about being an Assassin...";
+			mes "[Asesino 'Khai']";
+			mes "No se me permite dar consejos, puedo decirle más sobre ser un Assassin...";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Above all else, we value our dignity. We're Assassins, after all and people will need us.";
+			mes "[Asesino 'Khai']";
+			mes "Por encima de todo, valoramos nuestra dignidad. Después de todo, somos asesinos y la gente nos necesitará.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "If people are close to you in some way, they might not understand what I'm saying. We're born to be loners due to our nature.";
+			mes "[Asesino 'Khai']";
+			mes "Si la gente está cerca de ti de alguna manera, podrían no entender lo que estoy diciendo. Nacemos para ser solitarios debido a nuestra naturaleza.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Imagine if a lover or a friend saw the blood on your hands. There's a chance that they might not stay with you.";
+			mes "[Asesino 'Khai']";
+			mes "Imagina si un amante o un amigo viera la sangre en tus manos. Hay una posibilidad de que no se queden contigo.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Sometimes it gets lonely but it's not that bad. At least I can do what I want to do, you know, and do things my way.";
+			mes "[Asesino 'Khai']";
+			mes "A veces se siente solo pero no es tan malo. Al menos puedo hacer lo que quiero hacer, sabes, y hacer las cosas a mi manera.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Well, that's all I can tell you for now. Does being an Assassin";
-			mes "seem depressing to you?";
+			mes "[Asesino 'Khai']";
+			mes "Bueno, eso es todo lo que puedo decirte por ahora. El ser un Asesino";
+			mes "te parece deprimente?";
 			close;
 		case 3:
-			mes "[Assassin 'Khai']";
+			mes "[Asesino 'Khai']";
 			mes "...Hm.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Right, that's the spirit. Don't ever let anyone else look down";
-			mes "on you. We're Assassins...";
+			mes "[Asesino 'Khai']";
+			mes "Correcto, ese es el espíritu. No dejes que nadie más mire";
+			mes "a ti. Somos Assassin s...";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "I apologize for laughing at you earlier. I want you to remember to keep that sense of pride and dignity as an Assassin.";
+			mes "[Asesino 'Khai']";
+			mes "Me disculpo por reírme de ti antes. Quiero que recuerdes mantener ese sentido de orgullo y dignidad como Asesino.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Along with keeping your pride,";
-			mes "I want that you respect the blood that may stain your Katar or Dagger.";
+			mes "[Asesino 'Khai']";
+			mes "Además de mantener tu orgullo,";
+			mes "Quiero que respetes la sangre que puede manchar tu Katar o Dagger.";
 			next;
-			if (select("...Got you.:...I'm confused.") == 1) {
-				mes "[Assassin 'Khai']";
-				mes "Yeah, I can trust you now. Let me give you some important tips.";
+			if (select("...Te atrapé.:...Estoy confundido.") == 1) {
+				mes "[Asesino 'Khai']";
+				mes "Sí, puedo confiar en ti ahora. Permítanme darle algunos consejos importantes.";
 				next;
 				switch(rand(1,3)) {
 				case 1:
-					mes "[Assassin 'Khai']";
-					mes "First of all, Grimtooth is ...A skill specifically for the Katar. Therefore, it doesn't require any skills related to Dagger weapons.";
+					mes "[Asesino 'Khai']";
+					mes "En primer lugar, Grimtooth es... Una habilidad específica para los Katar. Por lo tanto, no requiere ninguna habilidad relacionada con las armas Daga.";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Double attack ...Haven't you tried it? It allows you to attack an enemy twice at a time.";
+					mes "[Asesino 'Khai']";
+					mes "Doble ataque... ¿No lo has probado? Te permite atacar a un enemigo dos veces a la vez.";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Red Blood is an elemental stone, Blue Gemstone doesn't have to do the Assassin job at all!";
+					mes "[Asesino 'Khai']";
+					mes "La sangre roja es una piedra elemental, la piedra gemela azul no tiene que hacer el trabajo Assassin en absoluto!";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Have you ever seen Mages hunt Elder willow using the Cold Bolt skill? Water overpowers Fire. Water puts Fire under control, and Wind puts water under control.";
+					mes "[Asesino 'Khai']";
+					mes "¿Alguna vez has visto a los magos cazar a Elder Willow usando la habilidad Cold Bolt? El agua vence al fuego. El agua controla el fuego y el viento controla el agua.";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "As long as you stick close to the shadows, by walls and things like that, Cloaking will hide you from sight perfectly! Unless some bastard uses a certain detecting skill, you know.";
+					mes "[Asesino 'Khai']";
+					mes "¡Mientras te mantengas cerca de las sombras, las paredes y cosas así, Cloaking te ocultará perfectamente de la vista! A menos que algún bastardo use cierta habilidad de detección, ya sabes.";
 					next;
 					break;
 				case 2:
-					mes "[Assassin 'Khai']";
-					mes "'Sharpened Legbone of Ghoul' possesses the Undead property.";
+					mes "[Asesino 'Khai']";
+					mes "'Sharpened Legbone of Ghoul' posee la propiedad Undead.";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "What kind of weapon have you used so far? Damascus? Gladius? Stiletto? Or Main Gauche? What is that you're carrying now?";
+					mes "[Asesino 'Khai']";
+					mes "¿Qué clase de arma has usado hasta ahora? ¿Damasco? Gladius? ¿Stiletto? ¿O Gauche Principal? ¿Qué es lo que llevas ahora?";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "It's possible to get a slotted Katar from Desert Wolf. Well, just keep that in mind. You will need this information someday.";
+					mes "[Asesino 'Khai']";
+					mes "Es posible conseguir un Katar ranurado de Desert Wolf. Bueno, tenlo en cuenta. Tú necesitará esta información algún día.";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "You can gain a slotted Jur from a buddy living in a dark and damp place under the ground. Well, I have no idea why that dude has that weapon... Maybe he needs it to dig a hole?";
+					mes "[Asesino 'Khai']";
+					mes "Tú puede ganar un Jur ranurado de un amigo que vive en un lugar oscuro y húmedo bajo el suelo. Bueno, no tengo idea de por qué ese tipo tiene ese arma... ¿Quizá lo necesite para cavar un agujero?";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "And...";
-					mes "I've always wanted a frog as a pet. But it's impossible!";
+					mes "[Asesino 'Khai']";
+					mes "Y...";
+					mes "Siempre he querido una rana como mascota. ¡Pero es imposible!";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "As far as I know, a Goblin carrying a hammer possesses the Earth property. Keep in mind that Fire overcomes the Earth property.";
+					mes "[Asesino 'Khai']";
+					mes "Hasta donde yo sé, un Goblin que lleva un martillo posee la propiedad de la Tierra. Tenga en cuenta que el Fuego supera la propiedad de la Tierra.";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "You know elemental weapons? The names of Blacksmiths are engraved on them usually...";
+					mes "[Asesino 'Khai']";
+					mes "¿Conoces armas elementales? Los nombres de Blacksmith s son grabados en ellos generalmente...";
 					next;
 					break;
 				case 3:
-					mes "[Assassin 'Khai']";
-					mes "Sell an Elder Willow Card to a Mage as soon as you can. They are mad about the card for some reason. Doesn't it increase the INT of a character? Hmmm...";
+					mes "[Asesino 'Khai']";
+					mes "Vender una tarjeta Willow Elder a un Mage tan pronto como puedas. Están locos por la tarjeta por alguna razón. ¿No aumenta la INT de un personaje? Hmmm...";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "For us, Dodge and Attack is more important than defense. Don't ever think about wearing a helm. It's heavy, uncomfortable and will even block your sight.";
+					mes "[Asesino 'Khai']";
+					mes "Para nosotros, esquivar y atacar es más importante que defender. Nunca pienses en usar un yelmo. Es pesado, incómodo e incluso bloqueará tu vista.";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "'Increase Dodge' allows you to have +3% flee rate per skill lvl.";
+					mes "[Asesino 'Khai']";
+					mes "'Aumentar esquiva' te permite tener +3% de tasa de huida por nivel de habilidad.";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "As I have told you repeatedly: Katar class weapons (Jamadhar/Jur/Katar etc) are two-handed!";
+					mes "[Asesino 'Khai']";
+					mes "Como te he dicho repetidamente: ¡las armas de clase Katar (Jamadhar/Jur/Katar, etc.) son de dos manos!";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "City of desert... I miss my hometown, Morocc. I haven't been there for a long time. I feel like I became a Thief a few days ago. Time flies so fast...";
+					mes "[Asesino 'Khai']";
+					mes "Ciudad del desierto... Extraño mi ciudad natal, Marruecos. Hace mucho que no estoy allí. Siento que me convertí en ladrón hace unos días. El tiempo pasa tan rápido...";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Heh. I remember my Thief quest. I was so damn nervous when I broke into the farm to get Mushrooms...";
+					mes "[Asesino 'Khai']";
+					mes "Je. Recuerdo mi búsqueda del ladrón. Estaba tan nervioso cuando entré en la granja para conseguir hongos...";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Insects detect hiding/cloaking skills. Their feelers never fail to find targets.";
+					mes "[Asesino 'Khai']";
+					mes "Los insectos detectan destrezas ocultas y ocultas. Sus sentimientos nunca fallan en encontrar objetivos.";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "I've heard that the Baphomet Jr. Card adds +3 points to Agility and +1 point on Critical Attack...";
+					mes "[Asesino 'Khai']";
+					mes "He oído que la tarjeta Baphomet Jr. añade +3 puntos a la agilidad y +1 punto sobre ataque crítico...";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Yeah, we Assassins specialize in training Agility. We can gain a bonus of 10 Agility points even before mastering job level. The problem is it won't go up anymore after that, you know.";
+					mes "[Asesino 'Khai']";
+					mes "Sí, nos especializamos en el entrenamiento de Agility. Podemos ganar un bono de 10 puntos de agilidad incluso antes de dominar el nivel de trabajo. El problema es que no subirá más después de eso, ya sabes.";
 					next;
 				}
-				mes "[Assassin 'Khai']";
-				mes "^666666*Phew*^000000 That's all I can tell you, though that's a lot of hints. I don't doubt that I told you almost everything.";
+				mes "[Asesino 'Khai']";
+				mes "^666666 *Phew*^000000Eso es todo lo que puedo decirte, aunque eso es muchas pistas. No dudo que te dijera casi todo.";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Well then, go ask to take the test again with 'The Anonymous.'";
+				mes "[Asesino 'Khai']";
+				mes "Bueno, entonces, ve a pedir que vuelvas a hacer la prueba con 'El Anónimo.'";
 				close2;
 				warp "in_moc_16",19,144;
 				end;
 			}
-			mes "[Assassin 'Khai']";
-			mes "^666666*Sigh...*^000000";
-			mes "How can you not understand the concept of dignity? You just showed some to me just now!";
+			mes "[Asesino 'Khai']";
+			mes "^666666 *Susto...* ^000000";
+			mes "¿Cómo no puedes entender el concepto de dignidad? ¡Me acabas de enseñar un poco!";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Oh, I get it. It wasn't pride you were showing, you were just being a jerk!";
+			mes "[Asesino 'Khai']";
+			mes "Entiendo. No era orgullo que estuvieras mostrando, ¡sólo estabas siendo un idiota!";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Grrrrr...";
-			mes "WARP PORTAL!";
+			mes "[Asesino 'Khai']";
+			mes "Grrrrrr...";
+			mes "Portal WARP!";
 			close2;
 			warp "c_tower4",64,76;
 			end;
 		}
 	}
 	else {
-		mes "[Assassin 'Khai']";
-		mes "Oh, you must be an Assassin trainee. You are here to become";
-		mes "an Assassin, aren't you?";
+		mes "[Asesino 'Khai']";
+		mes "Debes ser una aprendiz Asesino. Tú está aquí para convertirse en";
+		mes "un Assassin, ¿no?";
 		next;
-		if (select("Yes, I am. :...No, I'm not.") == 1) {
-			mes "[Assassin 'Khai']";
-			mes "Okay, good. Let's fill out the application form. Please sign your name and include your job level.";
+		if (select("Sí, lo soy.:...No, no lo soy.") == 1) {
+			mes "[Asesino 'Khai']";
+			mes "Bien, bien. Llenemos el formulario de solicitud. Por favor, firme su nombre e incluya su nivel de trabajo.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Let's see.";
-			mes "Your name is";
+			mes "[Asesino 'Khai']";
+			mes "Veamos.";
+			mes "Tu nombre es";
 			mes "" + strcharinfo(0) + "...";
-			mes "Job level " + JobLevel + "...";
+			mes "Job level" + JobLevel + "...";
 			next;
 			if (JobLevel > 48) {
-				mes "[Assassin 'Khai']";
-				mes "Wait, Job level " + JobLevel + "?! I can see you've been training pretty hard! My bosses will like this~";
+				mes "[Asesino 'Khai']";
+				mes "Espera, nivel de trabajo" + JobLevel + "?! ¡Puedo ver que has estado entrenando bastante duro! A mis jefes les gustará esto ~";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Did you finish the form? Alright, go ahead and give it to me. Give me a second and I'll transport you to the Test Hall.";
+				mes "[Asesino 'Khai']";
+				mes "¿Terminaste el formulario? Muy bien, adelante, dámelo. Dame un segundo y te transportaré a la sala de pruebas.";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Alright then,";
-				mes "best of luck to you!";
+				mes "[Asesino 'Khai']";
+				mes "Muy bien entonces,";
+				mes "mejor suerte para ti!";
 				close2;
 				if (ASSIN_Q3 < 3)
 					ASSIN_Q3 = 1;
@@ -556,21 +557,21 @@ OnTouch_:
 				end;
 			}
 			else if (JobLevel < 49) {
-				mes "[Assassin 'Khai']";
-				mes "Well, you passed";
-				mes "the requirements.";
-				mes "Not bad at all.";
+				mes "[Asesino 'Khai']";
+				mes "Bueno, has pasado";
+				mes "los requisitos.";
+				mes "No está nada mal.";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Go ahead and give";
-				mes "me the form when you're";
-				mes "done filling it out.";
-				mes "Alright, thanks.";
+				mes "[Asesino 'Khai']";
+				mes "Adelante y dale";
+				mes "mí la forma cuando tú es";
+				mes "hecho llenarlo.";
+				mes "Muy bien, gracias.";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "I'll transport you";
-				mes "to the Test Hall.";
-				mes "Best of luck~";
+				mes "[Asesino 'Khai']";
+				mes "Te transportaré";
+				mes "al Test Hall.";
+				mes "Mucha suerte ~";
 				close2;
 				if (ASSIN_Q3 < 3)
 					ASSIN_Q3 = 2;
@@ -580,24 +581,24 @@ OnTouch_:
 				end;
 			}
 			else {
-				mes "[Assassin 'Khai']";
-				mes "Who the";
-				mes "hell are you?";
-				mes "...Guards!";
+				mes "[Asesino 'Khai']";
+				mes "Quien";
+				mes "¿Eres tú?";
+				mes "... ¡Guardias!";
 				close2;
 				warp "moc_fild16",206,229;
 				end;
 			}
 		}
 		else {
-			mes "[Assassin 'Khai']";
-			mes "Huh...?";
-			mes "What, are you trying to trick me or something? Don't you wanna be an Assassin?";
+			mes "[Asesino 'Khai']";
+			mes "¿Eh?";
+			mes "¿Qué, estás tratando de engañarme o algo así? ¿No quieres ser un Asesino?";
 			next;
-			if (select("No.:Yes, I want to be an Assassin.") == 1) {
-				mes "[Assassin 'Khai']";
-				mes "Eh, get outta here.";
-				mes "Stop wastin' my time...";
+			if (select("No.:Sí, quiero ser una prueba de cambio Asesino.") == 1) {
+				mes "[Asesino 'Khai']";
+				mes "Eh, lárgate de aquí.";
+				mes "Deja de perder mi tiempo...";
 				close2;
 				ASSIN_Q = 0;
 				ASSIN_Q2 = 0;
@@ -605,26 +606,26 @@ OnTouch_:
 				warp "moc_fild16",206,229;
 				end;
 			}
-			mes "[Assassin 'Khai']";
+			mes "[Asesino 'Khai']";
 			mes "...";
-			mes "What the hell?";
-			mes "Okay, then.";
+			mes "¿Qué demonios?";
+			mes "Ok, entonces.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Fill out the application form with your name and job level.";
+			mes "[Asesino 'Khai']";
+			mes "Complete el formulario de solicitud con su nombre y nivel de trabajo.";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[Asesino 'Khai']";
 			mes "" + strcharinfo(0) + "?";
-			mes "That's your name?";
-			mes "It sounds funny.";
-			mes "Let's see... Job Level " + JobLevel + "...";
+			mes "¿Ese es tu nombre?";
+			mes "Suena divertido.";
+			mes "Veamos... Nivel de trabajo" + JobLevel + "...";
 			next;
 			if (JobLevel > 48) {
-				mes "[Assassin 'Khai']";
-				mes "Ho? Job Level " + JobLevel + "?! You must have been training really hard. The bosses will like that for sure...";
+				mes "[Asesino 'Khai']";
+				mes "¿Ho? Job Level" + JobLevel + "?! Debes haber estado entrenando muy duro. A los jefes seguro que les gustará...";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Are you done filling out the form? Alright, give it to me so I can send you to the Test Hall. Good luck~";
+				mes "[Asesino 'Khai']";
+				mes "¿Terminaste de completar el formulario? Muy bien, dámelo para que pueda enviarte a la sala de pruebas. Buena suerte ~";
 				next;
 				if (ASSIN_Q3 < 3)
 					ASSIN_Q3 = 1;
@@ -634,12 +635,12 @@ OnTouch_:
 				end;
 			}
 			else if (JobLevel < 49) {
-				mes "[Assassin 'Khai']";
-				mes "Not bad. You fulfilled our requirements. Not bad at all. Now are you done filling out the form?";
+				mes "[Asesino 'Khai']";
+				mes "No está mal. Cumplió nuestros requisitos. No está nada mal. ¿Ya terminaste de llenar el formulario?";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Then give me the form so that I can send you to the Test Hall, alright?";
-				mes "Good luck...";
+				mes "[Asesino 'Khai']";
+				mes "Entonces dame el formulario para que pueda enviarte al Test Hall, ¿de acuerdo?";
+				mes "Buena suerte...";
 				next;
 				if (ASSIN_Q3 < 3)
 					ASSIN_Q3 = 2;
@@ -649,10 +650,10 @@ OnTouch_:
 				end;
 			}
 			else {
-				mes "[Assassin 'Khai']";
-				mes "How the hell did";
-				mes "you get in here?";
-				mes "Get out!";
+				mes "[Asesino 'Khai']";
+				mes "Cómo diablos hizo";
+				mes "entrar aquí.";
+				mes "¡Salir!";
 				close2;
 				warp "moc_fild16",206,229;
 				end;
@@ -665,335 +666,335 @@ in_moc_16,19,154,0	script	nameless_one	-1,8,2,{
 OnTouch_:
 	if (ASSIN_Q2 < 5) {
 		if (ASSIN_Q2 < 3) {
-			mes "[The Anonymous One]";
-			mes "Welcome, guest.";
-			mes "Mwahaha, it's useless";
-			mes "to try to find or see me...";
+			mes "[El Anónimo]";
+			mes "Bienvenido, invitado.";
+			mes "Mwahahaha, es inútil";
+			mes "para tratar de encontrarme o verme...";
 			next;
-			mes "[The Anonymous One]";
-			mes "I am perfectly hidden!";
-			mes "To become undetectable can only be done by the greatest Assassins!";
+			mes "[El Anónimo]";
+			mes "Estoy perfectamente oculto!";
+			mes "Ser indetectable sólo puede ser hecho por el mayor Assassin s!";
 			next;
-			mes "[The Anonymous One]";
-			mes "Aren't you scared that you can't see me? I could kill you at any time and it would be so easy...";
+			mes "[El Anónimo]";
+			mes "¿No tienes miedo de no poder verme? Podría matarte en cualquier momento y sería tan fácil...";
 			next;
-			if (select("I think I crapped my pants!:You're all talk. I challenge you!") == 1) {
-				mes "[The Anonymous One]";
-				mes "Now I see that";
-				mes "you're nothing";
-				mes "but a wimp.";
+			if (select("Creo que me cagué los pantalones!:Todos hablan. ¡Te desafío!") == 1) {
+				mes "[El Anónimo]";
+				mes "Ahora veo que";
+				mes "no eres nada";
+				mes "pero un wimp.";
 				next;
-				mes "[The Anonymous One]";
-				mes "Bwahahahahahah!";
-				mes "Stop cowering in fear!";
-				mes "It's making me laugh!";
+				mes "[El Anónimo]";
+				mes "¡Bwahahahahahah!";
+				mes "¡Deja de vagar en miedo!";
+				mes "Me está haciendo reír!";
 				close;
 			}
-			mes "[The Anonymous One]";
-			mes "So...";
-			mes "You wish for";
-			mes "a challenge?";
-			mes "From me?!";
+			mes "[El Anónimo]";
+			mes "Entonces...";
+			mes "¿Quieres";
+			mes "un desafío!";
+			mes "¡¿De mí?!";
 			next;
-			mes "[The Anonymous One]";
-			mes "A river of blood follows my every footstep. I am nameless, for the sting of my blades is all anyone needs to know.";
+			mes "[El Anónimo]";
+			mes "Un río de sangre sigue cada uno de mis pasos. No tengo nombre, porque todo lo que cualquiera necesita saber es el aguijón de mis espadas.";
 			next;
-			mes "[The Anonymous One]";
-			mes "I am here to test your knowledge, as well as your capacity for heartlessness. Those are both necessary to become an Assassin.";
+			mes "[El Anónimo]";
+			mes "Estoy aquí para probar su conocimiento, así como su capacidad para la impureza. Ambos son necesarios para convertirse en un Asesino.";
 			next;
-			mes "[The Anonymous One]";
-			mes "For your challenge, you must";
-			mes "answer my questions correctly. Very difficult questions that only an Assassin can answer.";
+			mes "[El Anónimo]";
+			mes "Para tu desafío, debes";
+			mes "responde correctamente a mis preguntas. Preguntas muy difíciles que sólo un Assassin puede responder.";
 			next;
-			mes "[The Anonymous One]";
-			mes "Although I am heartless,";
-			mes "I am not necessarily cruel. Before we proceed, is there anything you wish to know?";
+			mes "[El Anónimo]";
+			mes "Aunque soy desalmado,";
+			mes "No soy necesariamente cruel. Antes de proceder, ¿hay algo que tú desee saber?";
 			next;
 			ASSIN_Q2 = 0;
 			while(ASSIN_Q2 < 3) {
-				switch(select("...Skills?:...Stats?:Hmpf, I know it all.")) {
+				switch(select("...Skills?:¿Stats?:Hmpf, lo sé todo.")) {
 				case 1:
-					mes "[The Anonymous One]";
-					mes "Skills...?";
-					mes "Although skills can have circumstantial applications, I will tell you about the basic concepts.";
+					mes "[El Anónimo]";
+					mes "Habilidades...";
+					mes "Aunque las habilidades pueden tener aplicaciones circunstanciales, te hablaré de los conceptos básicos.";
 					next;
-					mes "[The Anonymous One]";
-					mes "First, ^3355FFKatar Mastery^000000. This skill increases the damage of Katar class weapons. The higher the skill level, the more damage is increased.";
+					mes "[El Anónimo]";
+					mes "Primero, ^3355FFKatar Mastery^000000. Esta habilidad aumenta el daño de las armas clase Katar. Cuanto mayor sea el nivel de habilidad, mayor será el daño.";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFLeft Hand Mastery^000000 and ^3355FFRight Hand Mastery^000000. Assassins can equip different weapons in each hand when using Dagger class weapons.";
+					mes "[El Anónimo]";
+					mes "^3355FF Left Hand Mastery^000000y^3355FFRight Hand Mastery^000000.Assassin s puede equipar diferentes armas en cada mano al usar las armas de clase Dagger.";
 					next;
-					mes "[The Anonymous One]";
-					mes "But it is obviously more difficult to handle 2 weapons at a time than using just one. The Left and Right Hand Mastery skills increase the damage when using two Daggers.";
+					mes "[El Anónimo]";
+					mes "Pero obviamente es más difícil manejar 2 armas a la vez que usar solo una. Las habilidades de dominio de la mano izquierda y derecha aumentan el daño al usar dos dagas.";
 					next;
-					mes "[The Anonymous One]";
-					mes "However, if you don't want to use two Daggers, you won't need this skill. You will see how 'Left Hand Mastery' works as soon as you reach 'Right Hand Mastery' Level 2.";
+					mes "[El Anónimo]";
+					mes "Sin embargo, si no quieres usar dos Daggers, no necesitarás esta habilidad. Tú verá cómo 'Maestría de Mano Left' funciona tan pronto como tú alcanza 'Maestría de Mano derecha' Nivel 2.";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFSonic Blow^000000 allows you to strike an enemy 8 times at once. This skill only works with Katar weapons because of the speed it requires.";
+					mes "[El Anónimo]";
+					mes "^3355FF Sonic Blow^000000te permite atacar a un enemigo 8 veces a la vez. Esta habilidad sólo funciona con las armas de Katar debido a la velocidad que requiere.";
 					next;
-					mes "[The Anonymous One]";
-					mes "Of course, the damage is affected by STR and weapon damage. You'll understand how this skill works when you reach Level 4 Katar Mastery.";
+					mes "[El Anónimo]";
+					mes "Por supuesto, el daño se ve afectado por el STR y el daño de armas. Comprenderás cómo funciona esta habilidad cuando llegues a la Mastería Katar Nivel 4.";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFGrimtooth^000000 allows you to attack enemies while hiding under the ground. As you master it, you'll be able to attack foes from a distance.";
+					mes "[El Anónimo]";
+					mes "^3355FF Grimtooth^000000te permite atacar enemigos mientras te escondes bajo el suelo. Como tú lo domina, tú será capaz de atacar enemigos desde una distancia.";
 					next;
-					mes "[The Anonymous One]";
-					mes "Since it's a ranged attack, it can be very useful when you're surrounded by enemies.";
+					mes "[El Anónimo]";
+					mes "Dado que es un ataque variado, puede ser muy útil cuando estás rodeado de enemigos.";
 					next;
-					mes "[The Anonymous One]";
-					mes "Because you're required to perfectly hide yourself to use this skill, you must first learn Level 2 Cloaking before you can learn Grimtooth.";
+					mes "[El Anónimo]";
+					mes "Debido a que debes esconderte perfectamente para usar esta habilidad, primero debes aprender el nivel 2 de camuflaje antes de poder aprender Grimtooth.";
 					next;
-					mes "[The Anonymous One]";
-					mes "To learn ^3355FFCloaking^000000, you must learn Level 2 Hiding. Then you will be able to move while hiding if you are close to a wall.";
+					mes "[El Anónimo]";
+					mes "Para aprender^3355FFCloaking^000000, debe aprender Nivel 2 Hiding. Entonces podrás moverte mientras te escondes si estás cerca de una pared.";
 					next;
-					mes "[The Anonymous One]";
-					mes "The ^3355FFEnchant Poison^000000 skill allows you to enchant poison on the weapon you're using. This will temporarily give the weapon the Poison property.";
+					mes "[El Anónimo]";
+					mes "La habilidad^3355FFEnchant Poison^000000te permite encantar el veneno en el arma que usas. Esto dará temporalmente al arma la propiedad del veneno.";
 					next;
-					mes "[The Anonymous One]";
-					mes "This will also make your attacks poison the enemy by chance. You can also use this skill to enchant the weapons of your party members...";
+					mes "[El Anónimo]";
+					mes "Esto también hará que sus ataques envenenan al enemigo por casualidad. También puede utilizar esta habilidad para encantar las armas de sus miembros del partido...";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFPoison React^000000 shields the user from attacks with the Poison property, and can be used on other people as well. However, you must learn Level 3 Enchant Poison first.";
+					mes "[El Anónimo]";
+					mes "^3355FF Poison React^000000protege al usuario de ataques con la propiedad Poison, y también se puede utilizar en otras personas. Sin embargo, tú debe aprender nivel 3 Enchant Poison primero.";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFVenom Dust^000000 consumes a Red Gemstone to contaminate an area with poison. The duration of contamination increases with the level of this skill.";
+					mes "[El Anónimo]";
+					mes "^3355FF Venom Dust^000000consume una Gemstone Roja para contaminar un área con veneno. La duración de la contaminación aumenta con el nivel de esta habilidad.";
 					next;
-					mes "[The Anonymous One]";
-					mes "You can learn the Venom Dust skill after you learn Level 5 Enchant Poison.";
+					mes "[El Anónimo]";
+					mes "Puedes aprender la habilidad del polvo de veneno después de aprender el veneno de nivel 5.";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFVenom Splasher^000000 is a skill that, after it is used on a target, will cause it to explode when its HP is less than a certain amount after three seconds.";
+					mes "[El Anónimo]";
+					mes "^3355FF Venom Splasher^000000es una habilidad que, después de que se utiliza en un objetivo, hará que explote cuando su HP es menos que una cierta cantidad después de tres segundos.";
 					next;
-					mes "[The Anonymous One]";
-					mes "When the target explodes, the enemies in the vicinity are also damaged. This is an essential skill for Assassins. It requires Level 5 Poison React and Level 5 Venom Dust.";
+					mes "[El Anónimo]";
+					mes "Cuando el blanco explota, los enemigos en las inmediaciones también están dañados. Esta es una habilidad esencial para Assassin s. Requiere el nivel 5 de Poison React y el nivel 5 Venom Dust.";
 					next;
-					mes "[The Anonymous One]";
-					mes "Now...";
-					mes "That's all I have to tell you";
-					mes "about Assassin skills.";
+					mes "[El Anónimo]";
+					mes "Ahora...";
+					mes "Eso es todo lo que tengo que decirte";
+					mes "sobre las habilidades Asesino.";
 					ASSIN_Q2 = 1;
 					next;
 					break;
 				case 2:
-					mes "[The Anonymous One]";
-					mes "Hmm, Stats...";
-					mes "For Assassins, Agility, or AGI, is the most important stat.";
+					mes "[El Anónimo]";
+					mes "Mmmm, estadísticas...";
+					mes "Para los asesinos, la agilidad o AGI es la estadística más importante.";
 					next;
-					mes "[The Anonymous One]";
-					mes "For the sake of assassination, STR is probably the second most important stat. But that is only my recommendation.";
+					mes "[El Anónimo]";
+					mes "En aras del asesinato, STR es probablemente la segunda estadística más importante. Pero esa es sólo mi recomendación.";
 					next;
-					mes "[The Anonymous One]";
-					mes "I cannot give you better advice than that in regards to Stats. You should research and see which stats suit you, and decide what kind of Assassin you want to be.";
+					mes "[El Anónimo]";
+					mes "No puedo darle mejor consejo que eso en lo que respecta a Stats. Deberías investigar y ver qué estadísticas te convienen, y decidir qué tipo de Assassin quieres ser.";
 					ASSIN_Q2 = 2;
 					next;
 					break;
 				case 3:
 					if (ASSIN_Q2 == 0) {
-						mes "[The Anonymous One]";
-						mes "Know everything do you?!";
-						mes "I'll be the judge of that!";
+						mes "[El Anónimo]";
+						mes "¿Sabe todo lo que hace?";
+						mes "¡Seré el juez de eso!";
 						next;
 					}
 					ASSIN_Q2 = 3;
 					break;
 				}
 			}
-			mes "[The Anonymous One]";
-			mes "Hmpf. It is now time to test your knowledge. You are not allowed to miss more than one question.";
+			mes "[El Anónimo]";
+			mes "Hmpf. Ahora es el momento de probar su conocimiento. No se le permite perder más de una pregunta.";
 			next;
-			mes "[The Anonymous One]";
-			mes "In other words, if you want to pass this test, you must give me 9 correct answers out of 10 questions. I won't let you know which answer you got wrong...";
+			mes "[El Anónimo]";
+			mes "En otras palabras, si quieres pasar esta prueba, debes darme 9 respuestas correctas de 10 preguntas. No te haré saber qué respuesta te equivocaste...";
 			next;
-			mes "[The Anonymous One]";
-			mes "Are you ready?";
-			mes "Prepare yourself!";
+			mes "[El Anónimo]";
+			mes "¿Estás listo?";
+			mes "Prepárate!";
 		}
 		else if (ASSIN_Q2 < 5) {
-			mes "[The Anonymous One]";
-			mes "Having problems";
-			mes "passing a simple test?";
-			mes "You should have";
-			mes "known better.";
+			mes "[El Anónimo]";
+			mes "Tener problemas";
+			mes "";
+			mes "Debes tener";
+			mes "conocido mejor.";
 			next;
-			if (select("Help me, how do I pass?:I challenge you again!") == 1) {
-				mes "[The Anonymous One]";
-				mes "Well, that's a damn good question. But you're banished from the Assassin Guild, so it's no concern of mine...";
+			if (select("Ayúdame, ¿cómo paso?:¡Te reto de nuevo!") == 1) {
+				mes "[El Anónimo]";
+				mes "Bueno, es una pregunta muy buena. Pero estás desterrado de la Assassin Guild, así que no es asunto mío...";
 				close2;
 				warp "moc_fild16",206,151;
 				end;
 			}
-			mes "[The Anonymous One]";
-			mes "So I see...";
-			mes "Now go, but do not fear. I will be by your side as you learn the outcome of your choice...";
+			mes "[El Anónimo]";
+			mes "Así que veo...";
+			mes "Ahora ve, pero no temas. Estaré a tu lado mientras aprendes el resultado de tu elección...";
 			next;
-			mes "[The Anonymous One]";
-			mes "Now, we shall test you once more! Keep in mind, you must answer 9 questions out of 10 correctly. Remember I am doing you a favor...";
+			mes "[El Anónimo]";
+			mes "¡Ahora te probaremos una vez más! Tenga en cuenta, debe responder 9 preguntas de 10 correctamente. Recuerda que te estoy haciendo un favor...";
 			next;
-			mes "[The Anonymous One]";
-			mes "You must answer 9 questions out of 10 correctly. If you miss more than one question, you can never become an Assassin.";
+			mes "[El Anónimo]";
+			mes "Debes responder 9 preguntas de 10 correctamente. Si se pierde más de una pregunta, nunca se puede convertir en un Asesino.";
 			next;
-			mes "[The Anonymous One]";
-			mes "Okay,";
-			mes "are you ready?";
-			mes "Good luck.";
+			mes "[El Anónimo]";
+			mes "Bueno,";
+			mes "¿estás listo?";
+			mes "Buena suerte.";
 		}
 		next;
 		switch(rand(1,3)) {
 		case 1:
-			mes "[The Anonymous One]";
-			mes "1. Choose skill that is not required to learn Grimtooth.";
+			mes "[El Anónimo]";
+			mes "1. Elige una habilidad que no sea necesaria para aprender Grimtooth.";
 			next;
-			if (select("Cloaking level 2:Sonic Blow level 5:Katar Mastery level 4:Right hand Mastery level 2") == 4)
+			if (select("Nivel de cierre 2:Nivel de flujo Sonic 5:Katar Mastery nivel 4:Mano derecha Mastery nivel 2") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "2. What property does Enchant Poison possess?";
+			mes "[El Anónimo]";
+			mes "2. ¿Qué propiedad posee Enchant Poison?";
 			next;
-			if (select("Poison:Earth:Fire:Wind") == 1)
+			if (select("Veneno:Tierra:Fuego:Viento") == 1)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "3. How does Level 4 Right Hand Mastery work?";
+			mes "[El Anónimo]";
+			mes "3. ¿Cómo funciona el nivel 4 de dominio de la mano derecha?";
 			next;
-			if (select("Recover 80% of damage decrease:Recover 90% of damage decrease:Increase 90% of damage:Increase 108% of damage") == 2)
+			if (select("Recuperar el 80% del daño disminuye:Recuperar 90% de daño disminuye:Aumentar el 90% de los daños:Aumenta el 108% de los daños") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "4. What is the item required for using Venom Dust?";
+			mes "[El Anónimo]";
+			mes "4. ¿Cuál es el elemento necesario para utilizar Venom Dust?";
 			next;
-			if (select("Red Blood:Blue Gemstone:Yellow Gemstone:Red Gemstone") == 4)
+			if (select("Sangre Roja:Blue Gemstone:Piedra Amarilla:Piedra roja") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "5. Which skill can you learn when you reach Level 5 Enchant Poison?";
+			mes "[El Anónimo]";
+			mes "5. ¿Qué habilidad puedes aprender cuando alcances el nivel 5 de Encantar veneno?";
 			next;
-			if (select("Envenom:Sonic Blow:Venom Splasher:Venom Dust") == 4)
+			if (select("Envenom:Sopla Sonic:Esparcir veneno:Venom Dust") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "6. Among the following skills, which allows you to walk while invisible?";
+			mes "[El Anónimo]";
+			mes "6. Entre las siguientes habilidades, ¿cuál te permite caminar siendo invisible?";
 			next;
-			if (select("Hiding:Back Slide:Cloaking:Sand Attack") == 3)
+			if (select("Contratando:Back Slide:Cierre:Ataque de arena") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "7. Choose the condition that is unrelated to Venom Splasher.";
+			mes "[El Anónimo]";
+			mes "7. Elija la condición que no esté relacionada con Venom Splasher.";
 			next;
-			if (select("Poisoned target.:Red Gemstone.:Remaing HP of Target.") == 2)
+			if (select("Meta envenenada.:Red Gemstone.:Remaing HP of Target.") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "8. Which monster is weak to a weapon with Vadon card (adds 20% damage on Fire property monster)?";
+			mes "[El Anónimo]";
+			mes "8. ¿Qué monstruo es débil ante un arma con la carta Vadon (agrega un 20% de daño al monstruo con propiedad Fuego)?";
 			next;
-			if (select("Steel Chonchon:Deviruchi:Elder Willow:Baphomet") == 3)
+			if (select("Chonchon de acero:Deviruchi:Elder Willow:Baphomet") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "9. How much SP does";
-			mes "Double Attack need?";
+			mes "[El Anónimo]";
+			mes "9. ¿Cuánto SP hace?";
+			mes "¿Necesita doble ataque?";
 			next;
-			if (select("15:It's a passive skill, so SP use is 0.:It's passive skill, so SP use is 10.:54") == 2)
+			if (select("15:Es una habilidad pasiva, por lo que el uso SP es 0.:Es una habilidad pasiva, por lo que el uso SP es 10.:54") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "10. What is the best elemental Main Gauche weapon for hunting in Izlude dungeon?";
+			mes "[El Anónimo]";
+			mes "10. ¿Cuál es la mejor arma elemental de Main Gauche para cazar en la mazmorra de Izlude?";
 			next;
-			if (select("Wind Main Gauche:Ice Main Gauche:Earth Main Gauche:Fire Main Gauche") == 1)
+			if (select("Wind Main Gauche:Manómetro de hielo:Earth Main Gauche:Fuego principal Gauche") == 1)
 				.@assassin_t += 10;
 			break;
 		case 2:
-			mes "[The Anonymous One]";
-			mes "1. Which monster";
-			mes "drops a slotted Katar?";
+			mes "[El Anónimo]";
+			mes "1. ¿Qué monstruo?";
+			mes "";
 			next;
-			if (select("Thief Bug:Peco Peco:Desert Wolf:Hammer Cobolt") == 3)
+			if (select("Ladrón Bug:Peco Peco:Lobo del desierto:Hammer Cobolt") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "2. Which monster";
-			mes "drops a slotted Jur?";
+			mes "[El Anónimo]";
+			mes "2. ¿Qué monstruo?";
+			mes "";
 			next;
-			if (select("Martin:Desert Wolf:Marionette:Myst") == 1)
+			if (select("Martín:Lobo del desierto:Marionette:misterio") == 1)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "3. Which class is allowed to craft elemental weapons?";
+			mes "[El Anónimo]";
+			mes "3. ¿Qué clase puede fabricar armas elementales?";
 			next;
-			if (select("Merchant:Blacksmith:Thief:Priest") == 2)
+			if (select("Mercader:Herrero:Ladrón:Sacerdote") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "4. Choose the weapon which is not in the Katar class.";
+			mes "[El Anónimo]";
+			mes "4. Elige el arma que no sea de la clase Katar.";
 			next;
-			if (select("Jamadhar:Jur:Katar:Gladius") == 4)
+			if (select("Jamadhar:jur:katar:Gladius") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "5. What property do Izlude dungeon monsters posses?";
+			mes "[El Anónimo]";
+			mes "5. ¿Qué propiedad poseen los monstruos de las mazmorras de Izlude?";
 			next;
-			if (select("Water:Fire:Wind:Earth") == 1)
+			if (select("Agua:Fuego:Viento:Tierra") == 1)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "6. Which monster";
-			mes "cannot be a Cute Pet?";
+			mes "[El Anónimo]";
+			mes "6. ¿Qué monstruo?";
+			mes "";
 			next;
-			if (select("Poporing:Roda Frog:Smokie:Poison Spore") == 2)
+			if (select("Poporación:Roda Frog:ahumado:Esponja de veneno") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "7. Choose a monster that Fire property Daggers work the best on.";
+			mes "[El Anónimo]";
+			mes "7. Elige un monstruo en el que las Dagas de propiedad de Fuego funcionen mejor.";
 			next;
 			if (select("Dagger Goblin:Mace Goblin:Morning Star Goblin:Hammer Goblin") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "8. Choose the non-elemental Katar from the following:";
+			mes "[El Anónimo]";
+			mes "8. Elija el Katar no elemental de los siguientes:";
 			next;
-			if (select("Katar of Raging Blaze:Katar of Dusty Thornbush:Sharpened Legbone of Ghoul:Infiltrator") == 4)
+			if (select("Katar of Raging Blaze:Katar de Dusty Thornbush:Espina doblada de Ghoul:Infiltrador") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "9. Which is the uncommon monster?";
+			mes "[El Anónimo]";
+			mes "9. ¿Cuál es el monstruo poco común?";
 			next;
-			if (select("Poring:Mastering:Ghostring:Spore") == 3)
+			if (select("estudiando minuciosamente:Mastering:Fantasma:Espora") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "10. Choose the monster";
-			mes "that is not Undead.";
+			mes "[El Anónimo]";
+			mes "10. Elige el monstruo";
+			mes "Eso no es Undead.";
 			next;
-			if (select("Drake:Megalodon:Spore:Khalitzburg") == 3)
+			if (select("Pato:Megalodon:Espora:Khalitzburg") == 3)
 				.@assassin_t += 10;
 			break;
 		case 3:
-			mes "[The Anonymous One]";
-			mes "1. Choose the correct amount of the maximum dodge rate increase from the 'Increase Dodge' skill when at level 10.";
+			mes "[El Anónimo]";
+			mes "1. Elija la cantidad correcta de aumento máximo de la tasa de esquiva de la habilidad 'Aumentar esquiva' cuando esté en el nivel 10.";
 			next;
 			if (select("30:40:160:20") == 1)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "2. Choose a monster which detects hiding/cloaking Thieves and Assassins.";
+			mes "[El Anónimo]";
+			mes "2. Elige un monstruo que detecte ladrones y asesinos escondidos/encubiertos.";
 			next;
-			if (select("Worm Tail:Andre:Mummy:Soldier Skeleton") == 2)
+			if (select("Lámina de gusano:andré:Momia:Esqueleto Soldado") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "3. Choose a group of weapons that cannot be used by an Assassin at once.";
+			mes "[El Anónimo]";
+			mes "3. Elige un grupo de armas que un Asesino no pueda usar a la vez.";
 			next;
-			if (select("Main Gaughe + Gladius:Stiletto + Main Gauche:Katar + Maingauche:Hammer + Stiletto") == 3)
+			if (select("Gaughe principal + Gladius:Stiletto + Gauche principal:Katar + Maingauche:Martillo + Stiletto") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "4. Choose the town where Thieves can change their jobs.";
+			mes "[El Anónimo]";
+			mes "4. Elige la ciudad donde los ladrones pueden cambiar de trabajo.";
 			next;
-			if (select("Prontera:Lutie:Alberta:Morocc") == 4)
+			if (select("Prontera:lutié:Alberta:Morocc") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "5. Choose a card that does not affect the AGI stat.";
+			mes "[El Anónimo]";
+			mes "5. Elija una tarjeta que no afecte la estadística AGI.";
 			next;
-			if (select("Baphomet Jr. card:Whisper Card:Female Thiefbug card:Male Thiefbug card") == 2)
+			if (select("Baphomet Jr. card:Carta de Whisper:Tarjeta de error Mujer Ladrón:Tarjeta de error macho Ladrón") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "6. Choose the correct specialty of the Assassin class.";
+			mes "[El Anónimo]";
+			mes "6. Elige la especialidad correcta de la clase Asesino.";
 			next;
-			if (select("Excellent singing talent:Excellent reading talent:Excellent dancing talent:Excellent dodge ability") == 4)
+			if (select("Excelente talento de canto:Excelente talento de lectura:Excelente talento de baile:Excelente habilidad de esquiciar") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "7. Choose the maximum AGI bonus an Assassin can get at job level 50.";
+			mes "[El Anónimo]";
+			mes "7. Elija la bonificación AGI máxima que un Asesino puede obtener en el nivel de trabajo 50.";
 			next;
 			if (select("7:8:9:10") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "8. Choose the item that an Assassin cannot equip.";
+			mes "[El Anónimo]";
+			mes "8. Elige el objeto que un Asesino no puede equipar.";
 			next;
-			if (select("Dagger:Helm:Boots:Brooch") == 2)
+			if (select("Daga:Timón:Botas:Broche") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "9. Choose the job change item for Thief.";
+			mes "[El Anónimo]";
+			mes "9. Elija el elemento de cambio de trabajo para Ladrón.";
 			next;
-			switch(select("Orange Gooey Mushroom:Red Gooey Mushroom:Orange Net Mushroom:Orange Hair Mushroom")) {
+			switch(select("Naranja Gooey Mushroom:Red Gooey Mushroom:Orange Net Mushroom:Naranja Salón de pelo")) {
 			case 1:
 			case 3:
 				.@assassin_t += 10;
@@ -1001,47 +1002,47 @@ OnTouch_:
 			default:
 				break;
 			}
-			mes "[The Anonymous One]";
-			mes "10. Choose a card that would typically benefit an Assassin the least.";
+			mes "[El Anónimo]";
+			mes "10. Elige una carta que normalmente beneficie menos a un Asesino.";
 			next;
-			if (select("Whisper card:Elder Willow card:Soldier Skeleton card:Cobold card") == 2)
+			if (select("Tarjeta de Whisper:Tarjeta Willow mayor:Tarjeta Esqueleto Soldado:Tarjeta de Cobold") == 2)
 				.@assassin_t += 10;
 			break;
 		}
 		if (ASSIN_Q2 == 3) {
 			next;
-			mes "[The Anonymous One]";
+			mes "[El Anónimo]";
 			mes "Hmpf.";
-			mes "Somehow, you";
-			mes "have shown me";
-			mes "great effort.";
+			mes "De alguna manera,";
+			mes "me ha mostrado";
+			mes "gran esfuerzo.";
 			next;
-			mes "[The Anonymous One]";
-			mes "Let's see...";
-			mes "You scored";
-			mes "" + .@assassin_t + " percent...";
+			mes "[El Anónimo]";
+			mes "Veamos...";
+			mes "Anotaste";
+			mes "" + .@assassin_t + "por ciento...";
 			if (.@assassin_t > 80) {
 				ASSIN_Q2 = 5;
 				changequest 8002,8003;
-				mes "Well done.";
-				mes "You pass.";
+				mes "Bien hecho.";
+				mes "Pasas.";
 				next;
-				mes "[The Anonymous One]";
-				mes "However, another test awaits you. When you go inside the next area, you will receive your instructions...";
+				mes "[El Anónimo]";
+				mes "Sin embargo, otra prueba le espera. Cuando entres en el siguiente área, recibirás tus instrucciones...";
 				close;
 			}
 			else {
 				ASSIN_Q2 = 4;
-				mes "That means you fail!";
+				mes "¡Eso significa que fallas!";
 				next;
-				mes "[The Anonymous One]";
-				mes "How could you expect to be an Assassin with this score? Keep training and come back when you're ready.";
+				mes "[El Anónimo]";
+				mes "¿Cómo puedes esperar ser un Assassin con esta puntuación? Mantenga el entrenamiento y vuelva cuando esté listo.";
 				next;
-				mes "[The Anonymous One]";
-				mes "I would ask 'Khai,' the one who processed your application, for advice.";
+				mes "[El Anónimo]";
+				mes "Yo pediría 'Khai,' el que procesaba su solicitud, para consejo.";
 				next;
-				mes "[The Anonymous One]";
-				mes "You may also use this code: ^880000iro.ragnarokonline.com^000000. Somehow, those words are linked to a vast body of otherworldly knowledge...";
+				mes "[El Anónimo]";
+				mes "También puede utilizar este código:^880000iro.ragnarokonline.com^000000. De alguna manera, esas palabras están vinculadas a un vasto cuerpo de conocimiento...";
 				close2;
 				warp "in_moc_16",19,76;
 				end;
@@ -1049,40 +1050,40 @@ OnTouch_:
 		}
 		else if (ASSIN_Q2 == 4) {
 			next;
-			mes "[The Anonymous One]";
-			mes "You showed";
-			mes "great effort...";
+			mes "[El Anónimo]";
+			mes "Tú mostró";
+			mes "gran esfuerzo...";
 			next;
-			mes "[The Anonymous One]";
-			mes "Let's see...";
-			mes "You scored";
-			mes "" + .@assassin_t + " points...";
+			mes "[El Anónimo]";
+			mes "Veamos...";
+			mes "Anotaste";
+			mes "" + .@assassin_t + "agujas...";
 			if (.@assassin_t > 80) {
 				ASSIN_Q2 = 5;
 				changequest 8002,8003;
 				next;
-				mes "[The Anonymous One]";
-				mes "You didn't fail this time! But you're not done just yet. You have another test ahead of you. Once you proceed, you will be informed about your next trial.";
+				mes "[El Anónimo]";
+				mes "¡No fallaste esta vez! Pero aún no has terminado. Tienes otra prueba por delante. Una vez que proceda, se le informará sobre su próximo juicio.";
 				close;
 			}
 			else {
 				ASSIN_Q2 = 4;
-				mes "You failed!";
+				mes "¡Has fallado!";
 				next;
-				mes "[The Anonymous One]";
-				mes "You're too underqualified. How can you even think about becoming an Assassin?!";
+				mes "[El Anónimo]";
+				mes "Son muy útiles. ¿Cómo se te ocurren?";
 				next;
-				mes "[The Anonymous One]";
-				mes "I'm surprised that you were even able to become a Thief. Go away, and come back only when you know what the hell you're doing.";
+				mes "[El Anónimo]";
+				mes "Me sorprende que haya sido capaz de convertirse en un Ladrón. Vete, y vuelve sólo cuando sepas qué demonios estás haciendo.";
 				next;
-				mes "[The Anonymous One]";
-				mes "Hmpf, if you really don't have a clue, I will give you a little advice.";
+				mes "[El Anónimo]";
+				mes "Hmpf, si realmente no tienes una pista, te daré un pequeño consejo.";
 				next;
-				mes "[The Anonymous One]";
-				mes "Go ask 'Khai,' the guy who takes care of your test application, maybe he will help you.";
+				mes "[El Anónimo]";
+				mes "Pregúntale a 'Khai', el tipo que se encarga de tu solicitud de examen, tal vez te ayude.";
 				next;
-				mes "[The Anonymous One]";
-				mes "You may also wish to take advantage of the ancient code, ^3355FFiro.ragnarokonline.com^000000. Supposedly, those words are linked to a vast body of otherworldly knowledge...";
+				mes "[El Anónimo]";
+				mes "También puede desear aprovechar el código antiguo,^3355FFiro.ragnarokonline.com^000000. Supuestamente, esas palabras están vinculadas a un vasto cuerpo de conocimiento de otro mundo...";
 				close2;
 				warp "in_moc_16",19,76;
 				end;
@@ -1090,19 +1091,19 @@ OnTouch_:
 		}
 	}
 	else {
-		mes "[The Anonymous One]";
-		mes "...I will keep watching you.";
+		mes "[El Anónimo]";
+		mes "...Seguiré vigilándote.";
 		close;
 	}
 }
 
-in_moc_16,21,165,2	script	Standby Room#ASNTEST	725,{
+in_moc_16,21,165,2	script	Sala espera#ASNTEST	725,{
 	end;
 
 OnInit:
 	//disablenpc "Standby Room#ASNTEST";
 	hideonnpc "Standby Room#ASNTEST";
-	waitingroom "Standby Room",10,"Standby Room#ASNTEST::OnStartArena",1;
+	waitingroom "Sala de reserva",10,"Sala de espera#ASNTEST:OnStartArena",1;
 	enablewaitingroomevent;
 	end;
 
@@ -1124,13 +1125,13 @@ OnStart:
 	end;
 }
 
-in_moc_16,21,165,2	script	Test Guide#ASN	725,4,4,{
+in_moc_16,21,165,2	script	Guía prueba#ASN	725,4,4,{
 	end;
 
 OnTouch_:
 	if (ASSIN_Q2 < 5) {
 		mes "[Barcardi]";
-		mes "You can't take the next trial without passing the written test first. You better speak to the Anonymous One...";
+		mes "No puedes tomar el próximo juicio sin pasar la prueba escrita primero. Será mejor que hables con el Anónimo...";
 		close2;
 		warp "in_moc_16",19,76;
 		end;
@@ -1138,59 +1139,59 @@ OnTouch_:
 	if (ASSIN_Q == 1 && ASSIN_Q2 == 5) {
 		mes "[Barcardi]";
 		mes "" + strcharinfo(0) + "...";
-		mes "You passed the test..?";
+		mes "Pasaste la prueba..";
 		next;
 		mes "[Barcardi]";
-		mes "To be honest, I want to grant you the job change without any other condition. Too many pathetic people don't even have the basic knowledge to be Assassins...";
+		mes "Para ser honesto, quiero concederte el cambio de trabajo sin ninguna otra condición. Mucha gente patética ni siquiera tiene el conocimiento básico de ser Assassin s...";
 		next;
 		mes "[Barcardi]";
-		mes "We must keep our dignity as Assassins and be truly great! Regrettably, there are too many idiots that don't have any pride.";
+		mes "Debemos mantener nuestra dignidad como Assassin s y ser realmente grandes! Lamentablemente, hay demasiados idiotas que no tienen orgullo.";
 		next;
 		mes "[Barcardi]";
-		mes "All Assassins must respect the enemies they slay, the blood that they spill, and above all, maintain their sense of dignity!";
+		mes "Todos los Asesino s deben respetar a los enemigos que matan, la sangre que derraman y, sobre todo, ¡mantener su sentido de dignidad!";
 		next;
 		mes "[Barcardi]";
-		mes "Alright. This next trial will test your ability to quickly find your target.";
+		mes "Está bien. La próxima prueba pondrá a prueba tu capacidad para encontrar rápidamente tu objetivo.";
 		next;
 		mes "[Barcardi]";
-		mes "If you're going to be an Assassin, we need to determine whether or not you can distinguish friend from foe in an instant.";
+		mes "Si tú va a ser un Assassin, necesitamos determinar si tú puede distinguir amigo de enemigo en un instante.";
 		next;
 		mes "[Barcardi]";
-		mes "The main goal of this test is to find and kill as many monsters named ^008800Job change target^000000 as possible.";
+		mes "El objetivo principal de esta prueba es encontrar y matar tantos monstruos llamados^008800Job cambio objetivo^000000como sea posible.";
 		next;
 		mes "[Barcardi]";
-		mes "You must kill at least";
-		mes "6 ^008800Job change target^000000 monsters. They're intermingled among similar looking monsters, so you need to be careful...";
+		mes "Debes matar al menos";
+		mes "6 monstruos ^008800Job change target^000000. Están entremezclados con monstruos de apariencia similar, por lo que debes tener cuidado...";
 		next;
 		mes "[Barcardi]";
-		mes "If you fail, you'll have to restart this test. Go to the room above";
-		mes "me to be transported to the Test Hall.";
+		mes "Si fallas, tendrás que reiniciar esta prueba. Ve a la habitación de arriba";
+		mes "para que me lleven al Test Hall.";
 		next;
 		mes "[Barcardi]";
-		mes "Only one person is allowed to take the test at a time, so if anyone is taking the test, you'll have to wait until that person finishes.";
+		mes "Sólo una persona puede tomar la prueba a la vez, así que si alguien está tomando la prueba, tendrá que esperar hasta que esa persona termine.";
 		close;
 	}
 	else {
 		mes "[Barcardi]";
-		mes "Hey, don't be too hard";
-		mes "on yourself. Cheer up!";
+		mes "Oye, no seas tan duro";
+		mes "sobre ti mismo. ¡Más fuerte!";
 		next;
 		mes "[Barcardi]";
-		mes "Hmm, if you're exhausted, I'm willing to bring you back. Of course, if you leave, you'll have to take the job test over again. So what do you want to do?";
+		mes "Hmm, si estás agotado, estoy dispuesto a traerte de regreso. Por supuesto, si te vas, tendrás que volver a realizar la prueba laboral. Entonces, ¿qué quieres hacer?";
 		next;
-		if (select("Continue!:Quit the job change test for now.") == 1) {
+		if (select("¡Continúe!:Deja la prueba de cambio de trabajo por ahora.") == 1) {
 			mes "[Barcardi]";
-			mes "Good choice!";
-			mes "Remember, you";
-			mes "must find and kill";
-			mes "6 ^008800Job change target^000000 monsters!";
-			mes "Good luck!";
+			mes "¡Buena elección!";
+			mes "Recuerde, tú";
+			mes "tiene que encontrar y matar";
+			mes "¡6 monstruos ^008800Job change target^000000!";
+			mes "¡Buena suerte!";
 			close;
 		}
 		mes "[Barcardi]";
-		mes "Alright...";
-		mes "I guess you";
-		mes "could use a break...";
+		mes "Está bien...";
+		mes "Supongo que";
+		mes "podría usar un descanso...";
 		close2;
 		ASSIN_Q = 0;
 		ASSIN_Q2 = 0;
@@ -1266,7 +1267,7 @@ OnResetmob:
 OnMyMobDead:
 	.MyMobs--;
 	if (.MyMobs < 1) {
-		mapannounce "in_moc_16","You seem to be doing quite well. Keep it up!",bc_map;
+		mapannounce "in moc 16","Pareces estar haciendo bastante bien.",bc_map;
 		ASSIN_Q = 3;
 		changequest 8003,8004;
 		donpcevent "timestopper#1::OnEnable";
@@ -1276,68 +1277,68 @@ OnMyMobDead:
 		stopnpctimer;
 	}
 	else {
-		mapannounce "in_moc_16","Okay, you're doing good! Hang in there, you're almost there!",bc_map;
+		mapannounce "in moc 16","Está bien, tú está haciendo bien! Aguanta ahí, ¡ya casi estás!",bc_map;
 	}
 	end;
 
 OnMyMobDead2:
-	mapannounce "in_moc_16",strcharinfo(0) + "! You made a mistake! I'm bringing you back!",bc_map;
+	mapannounce "in moc 16",strcharinfo(0) + "! ¡Cometiste un error! ¡Te traeré de vuelta!",bc_map;
 	ASSIN_Q = 2;
 	warp "in_moc_16",19,161;
 	donpcevent "Beholder#ASNTEST::OnReset";
 	end;
 
 OnTimer1000:
-	mapannounce "in_moc_16"," Okay, let the test begin!",bc_map;
+	mapannounce "in moc 16","Bien, ¡que comience la prueba!",bc_map;
 	end;
 
 OnTimer2000:
-	mapannounce "in_moc_16","As you've been told before, find and only kill monsters named 'Job change target!'",bc_map;
+	mapannounce "in moc 16","Como te han dicho antes, encuentra y mata solo monstruos llamados '¡Objetivo de cambio de trabajo!'",bc_map;
 	end;
 
 OnTimer3000:
-	mapannounce "in_moc_16","The purpose of this test is to examine your ability to quickly distinguish enemies from other people!",bc_map;
+	mapannounce "in moc 16","El propósito de esta prueba es examinar su capacidad de distinguir rápidamente enemigos de otras personas!",bc_map;
 	end;
 
 OnTimer4000:
-	mapannounce "in_moc_16","You will have 3 minutes for the test! We will inform you of every minute passed.",bc_map;
+	mapannounce "in moc 16","¡Tendrás 3 minutos para la prueba! Te informaremos de cada minuto que pase.",bc_map;
 	end;
 
 OnTimer5000:
-	mapannounce "in_moc_16","Ok, now you've got exactly 3 minutes. Move! Move!",bc_map;
+	mapannounce "in moc 16","Ok, ahora tienes exactamente 3 minutos. ¡Muévanse! ¡Muévanse!",bc_map;
 	end;
 
 OnTimer65000:
-	mapannounce "in_moc_16","2 minutes left. As I've told you, get the 'Job change target' monsters!",bc_map;
+	mapannounce "in moc 16","Quedan 2 minutos. Como te dije, ¡consigue los monstruos 'Objetivo de cambio de trabajo'!",bc_map;
 	end;
 
 OnTimer125000:
-	mapannounce "in_moc_16","1 minute left.",bc_map;
+	mapannounce "in moc 16","Queda 1 minuto.",bc_map;
 	end;
 
 OnTimer180000:
-	mapannounce "in_moc_16","5 seconds left...",bc_map;
+	mapannounce "in moc 16","Quedan 5 segundos...",bc_map;
 	end;
 
 OnTimer181000:
-	mapannounce "in_moc_16","4 seconds left...",bc_map;
+	mapannounce "in moc 16","Quedan 4 segundos...",bc_map;
 	end;
 
 OnTimer182000:
-	mapannounce "in_moc_16","3 seconds left...",bc_map;
+	mapannounce "in moc 16","Quedan 3 segundos...",bc_map;
 	end;
 
 OnTimer183000:
-	mapannounce "in_moc_16","2 seconds left...",bc_map;
+	mapannounce "in moc 16","Quedan 2 segundos...",bc_map;
 	end;
 
 OnTimer184000:
-	mapannounce "in_moc_16","1 second left.",bc_map;
+	mapannounce "in moc 16","Queda 1 segundo.",bc_map;
 	end;
 
 OnTimer185000:
-	mapannounce "in_moc_16","Time's up!",bc_map;
-	mapannounce "in_moc_16","Well, good job... If you wanted to waste your time. You'll have to try again!",bc_map;
+	mapannounce "in moc 16","¡Se ha levantado el tiempo!",bc_map;
+	mapannounce "in moc 16","Bueno, buen trabajo... Si querías perder tu tiempo. ¡Tendrás que intentarlo de nuevo!",bc_map;
 	//ASSIN_Q = 2;
 	end;
 
@@ -1353,7 +1354,7 @@ OnTimer187000:
 in_moc_16,68,158,0	script	01_1::SinTrap	-1,0,0,{
 OnTouch_:
 	if (getvariableofnpc(.DisableTraps,"Beholder#ASNTEST")  < 1) {
-		mapannounce "in_moc_16",strcharinfo(0) + ", you're trapped. You will be sent back.",bc_map;
+		mapannounce "in moc 16",strcharinfo(0) + ", estás atrapado. Serás enviado de regreso.",bc_map;
 		ASSIN_Q = 2;
 		warp "in_moc_16",19,161;
 		donpcevent "Beholder#ASNTEST::OnResetmob";
@@ -1446,7 +1447,7 @@ in_moc_16,86,147,0	duplicate(SinTrap)	18_2	-1,0,0
 in_moc_16,87,146,0	duplicate(SinTrap)	18_3	-1,0,0
 in_moc_16,87,147,0	duplicate(SinTrap)	18_4	-1,0,0
 
-in_moc_16,87,137,0	script	Keeper of the Door#ASN	45,2,1,{
+in_moc_16,87,137,0	script	Guardián puerta#ASN	45,2,1,{
 OnInit:
 	disablenpc "Keeper of the Door#ASN";
 	end;
@@ -1462,7 +1463,7 @@ OnTouch_:
 	end;
 
 OnEnable:
-	mapannounce "in_moc_16","The door to the next room, at coordinates 87 137, has opened.",bc_map;
+	mapannounce "in moc 16","La puerta de la habitación siguiente, en las coordenadas 87 137, se ha abierto.",bc_map;
 	enablenpc "Keeper of the Door#ASN";
 	end;
 
@@ -1486,8 +1487,8 @@ OnDisable:
 	end;
 
 OnMyMobDead:
-	mapannounce "in_moc_16","Hey, what the hell was that?! I told you: No killing monsters!",bc_map;
-	mapannounce "in_moc_16","I'm bringing you back... *Sigh...*",bc_map;
+	mapannounce "in moc 16","¡¿Oye, qué diablos fue eso?! Te lo dije: ¡No mates monstruos!",bc_map;
+	mapannounce "in moc 16","Te estoy trayendo de vuelta... *Suspira...*",bc_map;
 	ASSIN_Q = 3;
 	warp "in_moc_16",87,102;
 	killmonster "in_moc_16","timestopper#1::OnMyMobDead";
@@ -1500,28 +1501,28 @@ in_moc_16,89,98,1	script	Thomas#ASNTEST	118,5,1,{
 OnTouch_:
 	if (ASSIN_Q == 4) {
 		mes "[Thomas]";
-		mes "Damn...! You look like you're in a lot of pain. ^666666*Sigh*^000000 Give me a second, let me try to restore your HP and SP...";
+		mes "Maldición...! Parece que estás sufriendo mucho. ^666666*Sigh*^000000 Dame un segundo, déjame intentar restaurar tu HP y SP...";
 		percentheal 100,100;
 		next;
 		mes "[Thomas]";
-		mes "It looks like you're having a tough time. You're either trying too hard, or not trying hard";
-		mes "enough, kid.";
+		mes "Parece que lo estás pasando mal. Tú está tratando demasiado duro, o no tratando duro";
+		mes "suficiente, niño.";
 		next;
-		switch(select("I'm gonna try it again!:I... I quit!")) {
+		switch(select("Voy a intentarlo de nuevo!:Yo... ¡Renuncio!")) {
 		case 1:
 			mes "[Thomas]";
-			mes "Hmm. Well, okay.";
-			mes "Good luck out there.";
+			mes "Mmm. Bueno, está bien.";
+			mes "Buena suerte ahí fuera.";
 			close;
 		case 2:
 			mes "[Thomas]";
-			mes "Huh...";
-			mes "Quit the test, eh? Well, I guess you don't wanna waste any more of our time.";
+			mes "Eh...";
+			mes "Deja de probar, ¿eh? Bueno, supongo que no quieres perder más tiempo.";
 			next;
 			mes "[Thomas]";
-			mes "Oh hey, don't forget to save your respawn point in town.";
+			mes "No olvides salvar tu punto de revancha en la ciudad.";
 			close2;
-			mapannounce "in_moc_16",strcharinfo(0) + " got scared and quit the test...Who's Next?!",bc_map;
+			mapannounce "in moc 16",strcharinfo(0) + "se asustó y abandonó la prueba... ¡¿Quién sigue?!",bc_map;
 			ASSIN_Q = 0;
 			ASSIN_Q2 = 0;
 			changequest 8004,8000;
@@ -1533,16 +1534,16 @@ OnTouch_:
 	}
 
 	mes "[Thomas]";
-	mes "Hey, I'm Thomas. I'm in charge of testing your use of the hiding skill. Think you're up to it?";
+	mes "Hola, soy Tomás. Estoy a cargo de probar tu uso de la habilidad de esconderte. ¿Crees que estás a la altura?";
 	next;
 	mes "[Thomas]";
-	mes "Listen. In this test, you can't kill any monsters. Your goal is to reach 'Barcardi' at the opposite side of this room.";
+	mes "Escucha. En esta prueba, no puedes matar a ningún monstruo. Su objetivo es llegar a 'Barcardi' en el lado opuesto de esta habitación.";
 	next;
 	mes "[Thomas]";
-	mes "So basically, get to the other side of this room and meet 'Barcardi' without killing a single monster. Understand?";
+	mes "Así que básicamente, llegar al otro lado de esta habitación y conocer 'Barcardi' sin matar a un solo monstruo. ¿Entiendes?";
 	next;
 	mes "[Thomas]";
-	mes "If you run away, get a nose bleed and pass out or something like that, I'll fail ya'. Enough talk. Let's see what you got.";
+	mes "Si huyes, sangra la nariz y te desmayas o algo así, te fallaré. Basta de hablar. Veamos lo que tienes.";
 	close2;
 	ASSIN_Q = 4;
 
@@ -1589,8 +1590,8 @@ OnTouch_:
 	donpcevent "timestopper#1::OnDisable";
 	donpcevent "Thomas#ASNTEST::OnDisable";
 	mes "[Barcardi]";
-	mes "Oh! Congratulations!";
-	mes "You may now proceed to our Guildmaster's room. Good luck!!";
+	mes "¡Oh! ¡Felicitaciones!";
+	mes "Puede proceder a la habitación de nuestro Guild master. Buena suerte!";
 	close2;
 	ASSIN_Q = 5;
 	changequest 8004,8005;
@@ -1598,7 +1599,7 @@ OnTouch_:
 	end;
 }
 
-in_moc_16,182,169,0	script	Maze Assistant	45,1,1,{
+in_moc_16,182,169,0	script	Asistente laberinto	45,1,1,{
 OnTouch_:
 	if (ASSIN_Q == 5 || ASSIN_Q == 6) {
 		warp "in_moc_16",181,183;
@@ -1607,36 +1608,36 @@ OnTouch_:
 			changequest 8005,8006;
 	}
 	else {
-		mapannounce "in_moc_16",strcharinfo(0)+" has entered 'Guildmaster's room.'",bc_map;
+		mapannounce "in moc 16",strcharinfo(0)+"ha entrado en la 'habitación del Guild master'.",bc_map;
 		savepoint "in_moc_16",181,183,1,1;
-		donpcevent "Guildmaster#ASN1::OnCast";
+		donpcevent "Guild master#ASN1::OnCast";
 		warp "in_moc_16",167,113;
 		end;
 	}
 }
 
-in_moc_16,167,110,0	script	Guildmaster#ASN1	-1,3,1,{
+in_moc_16,167,110,0	script	Maestro gremio#ASN1	-1,3,1,{
 OnTouch_:
 	savepoint "in_moc_16",167,110,1,1;
-	mes "[Guildmaster]";
-	mes "Welcome. ";
-	mes "This place is called the 'Guildmaster's room,' the deepest place in the Assassin guild.";
+	mes "[Maestro del Gremio]";
+	mes "Bienvenido.";
+	mes "Este lugar se llama la sala 'Guild master', el lugar más profundo del gremio Asesino.";
 	next;
-	mes "[Guildmaster]";
-	mes "I'm going to give you a simple test. Please find your way through this maze and come to me. It is this maze that protects our guild from intruders.";
+	mes "[Maestro del Gremio]";
+	mes "Te voy a dar una prueba simple. Por favor, encuentra tu camino a través de este laberinto y ven a mí. Es este laberinto que protege a nuestro gremio de intrusos.";
 	next;
-	mes "[Guildmaster]";
-	mes "I look forward";
-	mes "to meeting you";
-	mes "at the end of maze.";
+	mes "[Maestro del Gremio]";
+	mes "Miro adelante";
+	mes "para conocerte";
+	mes "al final del laberinto.";
 	close;
 
 OnCast:
-	mapannounce "in_moc_16","...Next volunteer, please come in.",bc_map;
+	mapannounce "in moc 16","...Próximo voluntario, por favor entre.",bc_map;
 	end;
 }
 
-in_moc_16,149,80,4	script	Guildmaster#ASN2	106,1,1,{
+in_moc_16,149,80,4	script	Maestro gremio#ASN2	106,1,1,{
 	end;
 OnTouch_:
 	if (checkre(0))
@@ -1645,309 +1646,309 @@ OnTouch_:
 		savepoint "moc_ruins",79,99,1,1;
 	if (ASSIN_Q == 7 && BaseJob == Job_Thief) {
 		ASSIN_Q = 8;
-		mes "[Guildmaster]";
-		mes "Welcome.";
-		mes "I apologize for";
-		mes "making you go";
-		mes "through the maze.";
+		mes "[Maestro del Gremio]";
+		mes "Bienvenido.";
+		mes "Me disculpo por";
+		mes "Haciendo que te vayas";
+		mes "a través del laberinto.";
 		next;
-		mes "[Guildmaster]";
-		mes "I saw your resume just now. You're well known as a Thief with guts. Rarely do we receive potential Assassins of your stature.";
+		mes "[Maestro del Gremio]";
+		mes "Vi tu curriculum vitae justo ahora. Eres conocido como Thief con tripas. Raramente recibimos potencial Assassin s de su estatura.";
 		next;
-		mes "[Guildmaster]";
-		mes "May I ask you some questions if you don't mind? You don't have to be nervous. Just remember: if you lie, I will kill you.";
+		mes "[Maestro del Gremio]";
+		mes "¿Puedo hacerle algunas preguntas si no le importa? No tienes que estar nervioso. Sólo recuerda: si mientes, te mataré.";
 		next;
-		mes "[Guildmaster]";
-		mes "First off, what do you think is the priority of an Assassin?";
+		mes "[Maestro del Gremio]";
+		mes "En primer lugar, ¿cuál crees que es la prioridad de un Asesino?";
 		next;
-		switch(select("More power.:An Assassin's pride.:Endless practice.")) {
+		switch(select("Más poder.:Un orgullo de Asesino.:Práctica sin fin.")) {
 		case 1:
-			mes "[Guildmaster]";
-			mes "More power...";
-			mes "Yes, you may think";
-			mes "of Assassins as much";
-			mes "stronger than Thieves.";
+			mes "[Maestro del Gremio]";
+			mes "Más poder...";
+			mes "Sí, se puede pensar";
+			mes "de Assassin s tanto";
+			mes "más fuerte que Thieves.";
 			next;
-			mes "[Guildmaster]";
-			mes "However, for what reason do you wish for more power? To show off? Personal revenge? For what purpose will you use this power?";
+			mes "[Maestro del Gremio]";
+			mes "Sin embargo, ¿por qué razón desea más poder? ¿Para mostrar? ¿Revancha personal? ¿Para qué propósito utilizarás este poder?";
 			next;
-			mes "[Guildmaster]";
-			mes "Why do you want";
-			mes "to be stronger";
-			mes "than you are now?";
+			mes "[Maestro del Gremio]";
+			mes "¿Por qué quieres";
+			mes "para ser más fuerte";
+			mes "de lo que eres ahora?";
 			next;
-			switch(select("Revenge...!:Money~:I want to travel.")) {
+			switch(select("Venganza...:Dinero ~:Quiero viajar.")) {
 			case 1:
-				mes "[Guildmaster]";
-				mes "Revenge...?";
-				mes "Yes, I understand. All of us hold grudges against someone else eventually.";
+				mes "[Maestro del Gremio]";
+				mes "Venganza...";
+				mes "Sí, lo entiendo. Todos tenemos rencor contra otra persona eventualmente.";
 				next;
-				mes "[Guildmaster]";
-				mes "However, keep in mind that we are not allowed to be emotionally attached. Carry out your duties without question. That is our way.";
+				mes "[Maestro del Gremio]";
+				mes "Sin embargo, tenga en cuenta que no se nos permite estar emocionalmente unidos. Cuida tus deberes sin duda. Ese es nuestro camino.";
 				next;
-				mes "[Guildmaster]";
-				mes "Being an Assassin means";
-				mes "to abandon the ego.";
+				mes "[Maestro del Gremio]";
+				mes "Ser un asesino significa";
+				mes "para abandonar el ego.";
 				next;
 				break;
 			case 2:
 				ASSIN_Q = 9;
-				mes "[Guildmaster]";
-				mes "Financial reasons...? I won't deny that we all need money to live. But being Assassin means living for a higher purpose.";
+				mes "[Maestro del Gremio]";
+				mes "¿Razones financieras...? No negaré que todos necesitamos dinero para vivir. Pero ser Asesino significa vivir con un propósito superior.";
 				next;
-				mes "[Guildmaster]";
-				mes "Being an Assassin means";
-				mes "to abandon such worldly";
-				mes "attachments...";
+				mes "[Maestro del Gremio]";
+				mes "Ser un asesino significa";
+				mes "";
+				mes "apegos...";
 				next;
 				break;
 			case 3:
 				ASSIN_Q = 10;
-				mes "[Guildmaster]";
-				mes "Good idea. Traveling around the world will allow you to broaden your experiences.";
+				mes "[Maestro del Gremio]";
+				mes "Buena idea. Viajar por el mundo te permitirá ampliar tus experiencias.";
 				next;
-				mes "[Guildmaster]";
-				mes "Most of us tend to avoid gathering into groups though, but I'm sure you already caught that, yes?";
+				mes "[Maestro del Gremio]";
+				mes "La mayoría de nosotros tiende a evitar reunirse en grupos, pero estoy seguro de que ya lo has pillado, ¿sí?";
 				next;
-				mes "[Guildmaster]";
-				mes "In a way, being an Assassin is to live life in loneliness...";
+				mes "[Maestro del Gremio]";
+				mes "De una manera, ser un Assassin es vivir la vida en soledad...";
 				next;
 				break;
 			}
 			break;
 		case 2:
-			mes "[Guildmaster]";
-			mes "An Assassin's pride...";
-			mes "Did other Assassins tell you that...?";
+			mes "[Maestro del Gremio]";
+			mes "El orgullo de un asesino...";
+			mes "¿Te dijeron otros Asesino s que...?";
 			next;
-			mes "[Guildmaster]";
-			mes "Pride is certainly important, but pride is worth nothing if you do not have any ability.";
+			mes "[Maestro del Gremio]";
+			mes "El orgullo es ciertamente importante, pero el orgullo no vale nada si tú no tiene ninguna habilidad.";
 			next;
-			mes "[Guildmaster]";
-			mes "Most of the Assassins you've met before me are brethren that have shared many difficult times together.";
+			mes "[Maestro del Gremio]";
+			mes "La mayoría de los Assassin que has conocido ante mí son hermanos que han compartido muchos tiempos difíciles juntos.";
 			next;
-			mes "[Guildmaster]";
-			mes "I can understand why their pride and dignity would be so important to them. Now, for what reason do you wish to become an Assassin?";
+			mes "[Maestro del Gremio]";
+			mes "Puedo entender por qué su orgullo y dignidad serían tan importantes para ellos. Ahora, ¿por qué razón deseas convertirte en un Asesino?";
 			next;
-			switch(select("I like the solitude.:Making money being an Assassin.:They just look interesting.")) {
+			switch(select("Me gusta la soledad.:Haciendo dinero siendo Asesino.:Sólo se ven interesantes.")) {
 			case 1:
 				ASSIN_Q = 11;
-				mes "[Guildmaster]";
-				mes "You got the point...";
-				mes "We are lonely. We will always be alone, even amongst each other...";
+				mes "[Maestro del Gremio]";
+				mes "Tienes el punto...";
+				mes "Estamos solos. Siempre estaremos solos, incluso entre uno y otro...";
 				next;
-				mes "[Guildmaster]";
-				mes "In a way, being";
-				mes "an Assassin equals";
-				mes "nothing, I would say.";
+				mes "[Maestro del Gremio]";
+				mes "De una manera, siendo";
+				mes "un Assassin equivale a";
+				mes "nada, yo diría.";
 				next;
-				mes "[Guildmaster]";
-				mes "But, as I told you before, we have comrades. I recommend having at least one comrade to back up you when you're on a mission.";
+				mes "[Maestro del Gremio]";
+				mes "Pero, como les dije antes, tenemos camaradas. Recomiendo tener al menos un compañero que te respalde cuando estés en una misión.";
 				next;
 				break;
 			case 2:
 				ASSIN_Q = 12;
-				mes "[Guildmaster]";
-				mes "Well, I can't deny it, we do need money to make a living. But don't you think we should pursue something even more important than money?";
+				mes "[Maestro del Gremio]";
+				mes "Bueno, no puedo negarlo, necesitamos dinero para ganarse la vida. Pero ¿no crees que deberíamos buscar algo aún más importante que el dinero?";
 				next;
 				break;
 			case 3:
 				ASSIN_Q = 13;
-				mes "[Guildmaster]";
-				mes "Style and appearance is only superficial. It is sad that many people think this way...";
+				mes "[Maestro del Gremio]";
+				mes "El estilo y la apariencia son sólo superficiales. Es triste que muchas personas piensen así...";
 				next;
-				mes "[Guildmaster]";
-				mes "Such disgraceful Assassins that have lost their true focus are dealt with in our own manner...";
+				mes "[Maestro del Gremio]";
+				mes "Tal deshonroso Assassin s que han perdido su verdadero enfoque se tratan de nuestra propia manera...";
 				next;
-				mes "[Guildmaster]";
-				mes "Don't forget...";
-				mes "Assassins don't toy around. We are not into a style or trend, and we never will be.";
+				mes "[Maestro del Gremio]";
+				mes "No lo olvides...";
+				mes "Los asesinos no juegan. No nos gusta un estilo o tendencia, y nunca lo estaremos.";
 				next;
 				break;
 			}
 			break;
 		case 3:
-			mes "[Guildmaster]";
-			mes "Endless Practice...";
-			mes "I think you have what it takes. Is there a reason you want to be an Assassin?";
+			mes "[Maestro del Gremio]";
+			mes "Práctica sin fin...";
+			mes "Creo que tienes lo que se necesita. ¿Hay alguna razón por la que quieres ser Asesino?";
 			next;
-			mes "[Guildmaster]";
-			mes "Unlike the Thief class, the Assassin job doesn't allow self-indulgence. Tell me the";
-			mes "reason you train endlessly.";
+			mes "[Maestro del Gremio]";
+			mes "A diferencia de la clase Ladrón, el trabajo Assassin no permite la auto-indulgencia. Dime el";
+			mes "razón por la que entrenas sin fin.";
 			next;
-			switch(select("To broaden my skills.:It's a goal of mine.:For spiritual improvement.")) {
+			switch(select("Para ampliar mis habilidades.:Es una meta mía.:Para la mejora espiritual.")) {
 			case 1:
 				ASSIN_Q = 14;
-				mes "[Guildmaster]";
-				mes "Learning skills comes naturally with the Assassin job. But don't think of skills as the best value of your training.";
+				mes "[Maestro del Gremio]";
+				mes "Aprender habilidades viene naturalmente con el trabajo Asesino. Pero no pienses en las habilidades como el mejor valor de tu entrenamiento.";
 				next;
-				mes "[Guildmaster]";
-				mes "You won't be satisfied in becoming an Assassin if you think this...";
+				mes "[Maestro del Gremio]";
+				mes "No te conformarás con convertirte en un Assassin si piensas esto...";
 				next;
 				break;
 			case 2:
 				ASSIN_Q = 15;
-				mes "[Guildmaster]";
-				mes "It's a goal of yours, eh? Well, I guess you've got to have goals...";
+				mes "[Maestro del Gremio]";
+				mes "Es una meta tuya, ¿eh? Bueno, supongo que tienes que tener metas...";
 				next;
-				mes "[Guildmaster]";
-				mes "I once knew a person who had goals. Long ago, I met someone on assignment who wanted to keep from getting killed before becoming a level 54 knight.";
+				mes "[Maestro del Gremio]";
+				mes "Una vez conocí a una persona que tenía metas. Hace mucho tiempo, conocí a alguien en misión que quería evitar ser asesinado antes de convertirse en un nivel de 54 caballeros.";
 				next;
-				mes "[Guildmaster]";
-				mes "It's to bad I had to kill him before he was level 52... ^666666*Sigh*^000000 Oh well.";
+				mes "[Maestro del Gremio]";
+				mes "Es para mal que tuve que matarlo antes de que fuera el nivel 52...^666666*Sigh*^000000Oh bien.";
 				next;
-				mes "I'm a bit worried about you. I hope you realize that once you become an Assassin, there's no turning back...";
+				mes "Estoy un poco preocupada por ti. Espero que te des cuenta que una vez que te conviertes en Asesino, no hay vuelta atrás...";
 				next;
 				break;
 			case 3:
 				ASSIN_Q = 16;
-				mes "[Guildmaster]";
-				mes "Good idea...";
-				mes "That is a good way to improve yourself. I've seen many people who know how to be strong physically but not in their mental state.";
+				mes "[Maestro del Gremio]";
+				mes "Buena idea...";
+				mes "Esa es una buena manera de mejorarse. He visto a muchas personas que saben cómo ser fuertes físicamente pero no en su estado mental.";
 				next;
-				mes "[Guildmaster]";
-				mes "I hope you're not a hypocrite. Spiritual discipline is the best way for you to survive.";
+				mes "[Maestro del Gremio]";
+				mes "Espero que no seas hipócrita. La disciplina espiritual es la mejor manera de sobrevivir.";
 				next;
 				break;
 			}
 			break;
 		}
-		mes "[Guildmaster]";
-		mes "Sadly, there are some nit-wits who are eager to be Assassins even though they don't know anything...";
+		mes "[Maestro del Gremio]";
+		mes "Lamentablemente, hay algunos nit-wits que están deseosos de ser Assassin s aunque no saben nada...";
 		next;
-		mes "[Guildmaster]";
-		mes "They cause problems and bring us disgrace. Their activities often result in horrible situations.";
+		mes "[Maestro del Gremio]";
+		mes "Causan problemas y nos traen vergüenza. Sus actividades a menudo resultan en situaciones horribles.";
 		next;
-		mes "[Guildmaster]";
-		mes "Be careful lest you become one of them once you become an Assassin. The responsibility rests solely on your shoulders...";
+		mes "[Maestro del Gremio]";
+		mes "Ten cuidado de no convertirte en uno de ellos una vez que te conviertas en Asesino. La responsabilidad recae únicamente sobre tus hombros...";
 		next;
-		mes "[Guildmaster]";
-		mes "So if you could become an Assassin right now, what is the first thing you would do?";
+		mes "[Maestro del Gremio]";
+		mes "Así que si pudieras convertirte en un Assassin ahora mismo, ¿qué es lo primero que harías?";
 		next;
-		switch(select("I would go hunt right away.:There are people waiting for me.:Check how I can help as an Assassin.")) {
+		switch(select("iría a cazar de inmediato.:Hay gente que me espera.:Compruebe cómo puedo ayudar como un Asesino.")) {
 		case 1:
-			mes "[Guildmaster]";
-			mes "Hunt...";
-			mes "Is that all...?";
+			mes "[Maestro del Gremio]";
+			mes "Caza...";
+			mes "¿Es que todos...?";
 			next;
-			switch(select("I would level up fast.:I want to explore my Assassin skills.:I will go where I couldn't go as a Thief.")) {
+			switch(select("Yo nivelaría rápidamente.:Quiero explorar mis habilidades Asesino.:Iré donde no pude ir como Ladrón.")) {
 			case 1:
 				.@assassin_sangdam += 10;
-				mes "[Guildmaster]";
-				mes "Don't act recklessly...";
-				mes "Being an Assassin never makes you a different person. And don't rely on chance.";
+				mes "[Maestro del Gremio]";
+				mes "No actúes imprudentemente...";
+				mes "Ser un Asesino nunca te convierte en una persona diferente. Y no confíes en el azar.";
 				next;
 				break;
 			case 2:
 				.@assassin_sangdam += 5;
-				mes "[Guildmaster]";
-				mes "It is good for one to examine oneself. I can understand that you will be excited by the great change in your ability.";
+				mes "[Maestro del Gremio]";
+				mes "Es bueno que uno se examine. Puedo entender que estará emocionado por el gran cambio en su habilidad.";
 				next;
-				mes "[Guildmaster]";
-				mes "In the meantime, I hope you won't forget the Assassin mentality.";
+				mes "[Maestro del Gremio]";
+				mes "Mientras tanto, espero que no olvides la mentalidad Asesino.";
 				next;
 				break;
 			case 3:
-				mes "[Guildmaster]";
-				mes "Very well...";
-				mes "Exploring places you've never seen before. But know that being an Assassin never makes you a different person.";
+				mes "[Maestro del Gremio]";
+				mes "Muy bien...";
+				mes "Explorando lugares que nunca has visto antes. Pero debes saber que ser un Asesino nunca te convierte en una persona diferente.";
 				next;
-				mes "[Guildmaster]";
-				mes "Don't force yourself too much.";
-				mes "Take your time and travel wisely.";
+				mes "[Maestro del Gremio]";
+				mes "No te fuerces demasiado.";
+				mes "Tómese su tiempo y viaje sabiamente.";
 				next;
 				break;
 			}
 			break;
 		case 2:
-			mes "[Guildmaster]";
-			mes "Who is waiting";
-			mes "for you, might I ask?";
+			mes "[Maestro del Gremio]";
+			mes "¡Quién espera";
+			mes "para ti, ¿puedo preguntar?";
 			next;
-			switch(select("My friends.:My Guildsmen.:My lover.")) {
+			switch(select("Mis amigos.:Mis culpables.:Mi amante.")) {
 			case 1:
 				.@assassin_sangdam += 5;
-				mes "[Guildmaster]";
-				mes "I see...";
-				mes "Appreciate them for caring about you, even when you're alone.";
+				mes "[Maestro del Gremio]";
+				mes "Ya veo...";
+				mes "Aprecielos por preocuparse por tú, incluso cuando esté solo.";
 				next;
 				break;
 			case 2:
 				.@assassin_sangdam += 5;
-				mes "[Guildmaster]";
-				mes "Great...";
-				mes "Comrades for whom you would die for...";
+				mes "[Maestro del Gremio]";
+				mes "Excelente...";
+				mes "Camaradas por quienes morirías...";
 				next;
-				mes "[Guildmaster]";
-				mes "As an Assassin, find a job that you can do for them without them knowing..";
+				mes "[Maestro del Gremio]";
+				mes "Como Asesino, encuentra un trabajo que puedas hacer por ellos sin que lo sepan.";
 				next;
 				break;
 			case 3:
-				mes "[Guildmaster]";
-				mes "Haha, the needs of the body are sometimes hard to ignore. It's best to accept that part of human nature.";
+				mes "[Maestro del Gremio]";
+				mes "Jaja, las necesidades del cuerpo a veces son difíciles de ignorar. Lo mejor es aceptar esa parte de la naturaleza humana.";
 				next;
-				mes "[Guildmaster]";
+				mes "[Maestro del Gremio]";
 				if (Sex == SEX_MALE)
-					mes "But you must never reveal to her the Assassin side of your life. No matter what it takes.";
+					mes "Pero nunca debes revelarle el lado Asesino de tu vida. No importa lo que haga falta.";
 				else
-					mes "But you must never reveal to him the Assassin side of your life, no matter what it takes.";
+					mes "Pero nunca debes revelarle el lado Asesino de tu vida, sin importar lo que cueste.";
 				next;
-				mes "[Guildmaster]";
-				mes "Love your beloved forever, even if you can't openly express it. Sometimes, life doesn't allow you to find true love more than once.";
+				mes "[Maestro del Gremio]";
+				mes "Ama a tu amado para siempre, aunque no puedas expresarlo abiertamente. A veces, la vida no te permite encontrar el verdadero amor más de una vez.";
 				next;
 				break;
 			}
 			break;
 		case 3:
-			mes "[Guildmaster]";
-			mes "That's most admirable. Is there anything that you would like to ask me about?";
+			mes "[Maestro del Gremio]";
+			mes "Es muy admirable. ¿Hay algo que le gustaría preguntarme?";
 			next;
-			switch(select("Places where Assassins can level up...:Main goals as an Assassin.:Financial consulting.")) {
+			switch(select("Lugares donde Assassin s puede nivelar...:Las principales metas como Asesino.:Consultoría financiera.")) {
 			case 1:
 				.@assassin_sangdam += 5;
-				mes "[Guildmaster]";
-				mes "It all depends on your mind. Any place could be the best to level up according to your mind state.";
+				mes "[Maestro del Gremio]";
+				mes "Todo depende de tu mente. Cualquier lugar podría ser el mejor para nivelar según su estado mental.";
 				next;
-				mes "[Guildmaster]";
-				mes "You must know how to";
-				mes "survive in any situation.";
+				mes "[Maestro del Gremio]";
+				mes "Debes saber cómo";
+				mes "sobrevivir en cualquier situación.";
 				next;
 				break;
 			case 2:
-				mes "[Guildmaster]";
-				mes "There are many Assassins out there. Look to them as your trainers, and ask for their opinions.";
+				mes "[Maestro del Gremio]";
+				mes "Hay muchos Assassin ahí fuera. Míralos como entrenadores y pide sus opiniones.";
 				next;
-				mes "[Guildmaster]";
-				mes "I hope you will become an excellent Assassin. And when you reach a certain level, you must guide newbies as your trainers have.";
+				mes "[Maestro del Gremio]";
+				mes "Espero que te conviertas en un excelente Asesino. Y cuando llegues a cierto nivel, debes guiar a los novatos como tus entrenadores tienen.";
 				next;
 				break;
 			case 3:
 				.@assassin_sangdam += 10;
-				mes "[Guildmaster]";
-				mes "Oh my lord...";
-				mes "Are you planning to become an Assassin in order to make money?";
+				mes "[Maestro del Gremio]";
+				mes "Oh mi señor...";
+				mes "¿Estás planeando convertirte en Asesino para ganar dinero?";
 				next;
-				mes "[Guildmaster]";
-				mes "People of that nature are unwelcome. If such is your goal, you may wish to reconsider your job...";
+				mes "[Maestro del Gremio]";
+				mes "Las personas de esa naturaleza no son bienvenidas. Si tal es su objetivo, puede que desee reconsiderar su trabajo...";
 				next;
 				break;
 			}
 			break;
 		}
-		mes "[Guildmaster]";
-		mes "It was nice to meet you. You reminded me of the good ol' days.";
+		mes "[Maestro del Gremio]";
+		mes "Fue un placer conocerte. Me recordabas los buenos días.";
 		next;
-		mes "[Guildmaster]";
-		mes "Please give me";
-		mes "one second...";
+		mes "[Maestro del Gremio]";
+		mes "Por favor dame";
+		mes "un segundo...";
 		next;
-		mapannounce "in_moc_16","Those involved with the testing of " + strcharinfo(0) + ", please gather before me.",bc_map;
-		mes "[Guildmaster]";
-		mes "Those involved with the testing of " + strcharinfo(0) + ", please gather before me.";
+		mapannounce "in moc 16","Los involucrados en la prueba de" + strcharinfo(0) + ", por favor reúnete ante mí.",bc_map;
+		mes "[Maestro del Gremio]";
+		mes "Los involucrados en la prueba de" + strcharinfo(0) + ", por favor reúnete ante mí.";
 		next;
-		mes "[Guildmaster]";
-		mes "They will";
-		mes "be here soon.";
+		mes "[Maestro del Gremio]";
+		mes "Lo harán.";
+		mes "estar aquí pronto.";
 		next;
 		enablenpc "[Huey]";
 		enablenpc "[Khai]";
@@ -1956,151 +1957,151 @@ OnTouch_:
 		enablenpc "[Beholder]";
 		enablenpc "[Thomas]";
 		enablenpc "[Gayle Maroubitz]";
-		mes "[The Anonymous One]";
-		mes "I am here.";
+		mes "[El Anónimo]";
+		mes "Estoy aquí.";
 		next;
-		mes "[Guildmaster]";
-		mes "I would like to listen to your opinion of " + strcharinfo(0) + " for the job change test.";
+		mes "[Maestro del Gremio]";
+		mes "Me gustaría escuchar su opinión sobre" + strcharinfo(0) + "para la prueba de cambio de trabajo.";
 		next;
-		mes "[The Anonymous One]";
-		mes "Ah yeah...";
-		mes "I think";
+		mes "[El Anónimo]";
+		mes "Ah si...";
+		mes "Creo";
 		mes ""+ strcharinfo(0) +"";
-		mes "is decent.";
+		mes "es decente.";
 		next;
-		mes "[Guildmaster]";
-		mes "Well...";
-		mes "The Anonymous One";
-		mes "supports you. How";
-		mes "about you, Huey?";
+		mes "[Maestro del Gremio]";
+		mes "Bueno...";
+		mes "El Anónimo";
+		mes "te apoya. Cómo";
+		mes "sobre tú, Huey?";
 		next;
 		if (ASSIN_Q3 == 1) { // player Job Level was above 48
 			mes "[Huey]";
-			mes "A rarity.";
-			mes "You can tell";
-			mes "by the job level.";
+			mes "Una rareza.";
+			mes "Puedes decir";
+			mes "por el nivel de trabajo.";
 			next;
 			mes "[Huey]";
-			mes "I agree with";
-			mes "the Anonymous One.";
+			mes "Estoy de acuerdo con";
+			mes "el Anónimo.";
 		}
 		else { // player Job Level was below 48
 			mes "[Huey]";
-			mes "Although "+ strcharinfo(0) +" looks too mellow and gentle, kind of like a pussycat, "+ strcharinfo(0) +" has the stuff.";
+			mes "A pesar de"+ strcharinfo(0) +"Parece demasiado apacible y gentil, como un minino."+ strcharinfo(0) +"tiene las cosas.";
 			next;
 			mes "[Huey]";
-			mes "If it's alright with you, I'd like to get back to my job.";
+			mes "Si te parece bien, me gustaría volver a mi trabajo.";
 			next;
-			mes "[Guildmaster]";
-			mes "Yes...";
-			mes "That is all, Huey.";
+			mes "[Maestro del Gremio]";
+			mes "Sí...";
+			mes "Es todo, Huey.";
 		}
 		next;
-		mes "[Guildmaster]";
-		mes "So...";
-		mes "'Beholder,' what";
-		mes "is your opinion?";
+		mes "[Maestro del Gremio]";
+		mes "Entonces...";
+		mes "'Espectador', ¿qué";
+		mes "es tu opinión.";
 		next;
 		disablenpc "[Huey]";
-		mes "[Beholder]";
-		mes "Well, I don't like the course score. But, somehow the whole test was passed. I'm okay with this person.";
+		mes "[Puerta]";
+		mes "Bueno, no me gusta la puntuación del curso. Pero, de alguna manera todo el examen fue aprobado. Estoy bien con esta persona.";
 		next;
-		mes "[Guildmaster]";
-		mes "Hmm...";
-		mes "It seems we are all in agreement. Good. I don't have any problem with "+ strcharinfo(0) +" as well...";
+		mes "[Maestro del Gremio]";
+		mes "Mmm...";
+		mes "Parece que todos estamos de acuerdo. Bien. No tengo ningún problema con"+ strcharinfo(0) +"también...";
 		next;
 		switch(ASSIN_Q) {
 		case 8:
-			mes "[Guildmaster]";
-			mes "Even though you're driven by personal revenge, I hope it will go away as you train...";
+			mes "[Maestro del Gremio]";
+			mes "Aunque te mueve la venganza personal, espero que desaparezca mientras entrenas...";
 			next;
 			break;
 		case 9:
-			mes "[Guildmaster]";
-			mes "Even though your main concern for now is being a rich, I'm sure you'll pursue something even greater...";
+			mes "[Maestro del Gremio]";
+			mes "Aunque tu principal preocupación por ahora es ser rico, estoy seguro de que perseguirás algo aún mayor...";
 			next;
 			break;
 		case 10:
-			mes "[Guildmaster]";
-			mes "Eager to travel all around the world, I hope your real identity is found in your journeys...";
+			mes "[Maestro del Gremio]";
+			mes "Con muchas ganas de viajar por todo el mundo, espero que tu verdadera identidad se encuentre en tus viajes...";
 			next;
 			break;
 		case 11:
-			mes "[Guildmaster]";
-			mes "You seem to know a lot about Assassins. I don't think frustration from being alone will be difficult for you...";
+			mes "[Maestro del Gremio]";
+			mes "Pareces saber mucho sobre Assassin s. No creo que la frustración de estar solo sea difícil para ti...";
 			next;
 			break;
 		case 12:
-			mes "[Guildmaster]";
-			mes "You have an idiocy about money, but I believe that you should be able to overcome it.";
+			mes "[Maestro del Gremio]";
+			mes "Tú tiene una idiotez sobre el dinero, pero creo que tú debe ser capaz de superarlo.";
 			next;
-			mes "[Guildmaster]";
-			mes "Although I do not trust you for now, I will give you a chance...";
+			mes "[Maestro del Gremio]";
+			mes "Aunque por ahora no confío en ti, te daré una oportunidad...";
 			next;
 			break;
 		case 13:
-			mes "[Guildmaster]";
-			mes "Even though you're enamored with Assassins superficially, I believe you will realize the real value of the Assassin job sooner or later.";
+			mes "[Maestro del Gremio]";
+			mes "Aunque estés superficialmente enamorado de los Asesino s, creo que tarde o temprano te darás cuenta del valor real del trabajo de Asesino.";
 			next;
 			break;
 		case 14:
-			mes "[Guildmaster]";
-			mes "One of the rare people who seeks better skills, I hope you will realize the importance of spiritual discipline sooner or later.";
+			mes "[Maestro del Gremio]";
+			mes "Una de las personas raras que busca mejores habilidades, espero que se den cuenta de la importancia de la disciplina espiritual tarde o temprano.";
 			next;
 			break;
 		case 15:
-			mes "[Guildmaster]";
-			mes "Sooner or later, you will find a new goal to which you can devote yourself...";
+			mes "[Maestro del Gremio]";
+			mes "Tarde o temprano, encontrarás un nuevo objetivo al que puedes dedicarte...";
 			next;
 			break;
 		case 16:
-			mes "[Guildmaster]";
-			mes "I know some people care only about their physical training, but";
-			mes "I believe you stand out amongst them...";
+			mes "[Maestro del Gremio]";
+			mes "Sé que algunas personas sólo se preocupan por su entrenamiento físico, pero";
+			mes "Creo que te destacas entre ellos...";
 			next;
 		}
 		switch(ASSIN_Q3) {
 		case 1: // player Job Level was above 48
-			mes "[Guildmaster]";
-			mes "Well, I've said too much. Please choose a weapon as a present.";
+			mes "[Maestro del Gremio]";
+			mes "Bueno, he dicho demasiado. Por favor, elija un arma como presente.";
 			next;
-			mes "[Guildmaster]";
-			mes "You can choose a Jur, Katar, Main Gauche, or a Gladius. As a master, I love them all.";
+			mes "[Maestro del Gremio]";
+			mes "Puedes elegir un Jur, Katar, Main Gauche, o un Gladius. Como maestro, los amo a todos.";
 			next;
-			switch(select("Jur:Katar:Main Gauche:Gladius")) {
+			switch(select("jur:katar:Main Gauche:Gladius")) {
 			case 1:
-				mes "[Guildmaster]";
-				mes "A Jur...";
-				mes "Good choice. There you are. I hope it will serve you well.";
+				mes "[Maestro del Gremio]";
+				mes "Un ju...";
+				mes "Buena elección. Ahí estás. Espero que te sirva bien.";
 				getitem 1251,1; //Jur_
 				break;
 			case 2:
-				mes "[Guildmaster]";
-				mes "A Katar...";
-				mes "Here you are.";
-				mes "Although it's used,";
-				mes "I know it will";
-				mes "serve you well.";
+				mes "[Maestro del Gremio]";
+				mes "Un Katar...";
+				mes "Aquí tiene.";
+				mes "Aunque es usado,";
+				mes "Sé que";
+				mes "te sirven bien.";
 				getitem 1253,1; //Katar_
 				break;
 			case 3:
-				mes "[Guildmaster]";
-				mes "I see. You want to use both hands. Here, take your Main Gauche.";
+				mes "[Maestro del Gremio]";
+				mes "Veo. Quieres usar ambas manos. Toma tu Gauche principal.";
 				getitem 1208,1; //Main_Gauche_
 				break;
 			case 4:
-				mes "[Guildmaster]";
-				mes "A Gladius...";
-				mes "It used to rule over the Assassin weapon market. Please take care of my gladius.";
+				mes "[Maestro del Gremio]";
+				mes "Un Gladio...";
+				mes "Solía dominar el mercado de armas Asesino. Por favor cuide de mi gladioo.";
 				getitem 1220,1; //Gladius_
 			}
 			ASSIN_Q3 = 3;
 			next;
 			break;
 		case 2: // player Job Level was below 48
-			mes "[Guildmaster]";
-			mes "Well, I talked too much.";
-			mes "Please take this first.";
+			mes "[Maestro del Gremio]";
+			mes "Bueno, hablé demasiado.";
+			mes "Por favor, toma esto primero.";
 			next;
 			switch(rand(1,5)) {
 			case 1:
@@ -2120,14 +2121,14 @@ OnTouch_:
 			}
 			ASSIN_Q3 = 3;
 		}
-		mes "[Guildmaster]";
-		mes "Well, I am giving you a token. Please return to the Assassin expert, the Ferocious-Looking Huey, at the entrance.";
+		mes "[Maestro del Gremio]";
+		mes "Bueno, te estoy dando una señal. Por favor, vuelva al experto Asesino, el Huey de aspecto feroz, a la entrada.";
 		next;
-		mes "[Guildmaster]";
-		mes "Upon receiving this token, Huey will promote you to an Assassin.";
+		mes "[Maestro del Gremio]";
+		mes "Al recibir este token, Huey te promoverá a un Asesino.";
 		next;
-		mes "[Guildmaster]";
-		mes "You, " + strcharinfo(0) + ", have chosen to live as an Assassin. May you learn our ways and be an honorable example to others.";
+		mes "[Maestro del Gremio]";
+		mes "Tú," + strcharinfo(0) + ", ha elegido vivir como un Asesino. Que aprendas nuestros caminos y seas un ejemplo honorable para los demás.";
 		if (checkre(0))
 			savepoint "morocc",100,100,1,1;
 		else
@@ -2136,8 +2137,8 @@ OnTouch_:
 		ASSIN_Q = 17;
 		changequest 8006,8007;
 		next;
-		mes "[Guildmaster]";
-		mes "Okay, all of you may go back to your positions. I will send you to the entrance as well. Let's move...";
+		mes "[Maestro del Gremio]";
+		mes "Bien, todos ustedes pueden volver a sus posiciones. También te enviaré a la entrada. Vamos...";
 		disablenpc "[Huey]";
 		disablenpc "[Khai]";
 		disablenpc "[The Anonymous One]";
@@ -2150,102 +2151,102 @@ OnTouch_:
 		end;
 	}
 	else if (ASSIN_Q == 17) {
-		mes "[Guildmaster]";
-		mes "Umm...?";
-		mes "How come you're in here...?";
+		mes "[Maestro del Gremio]";
+		mes "Umm...";
+		mes "¿Cómo es que estás aquí?";
 		next;
-		mes "[Guildmaster]";
-		mes "You already finished your test. Why don't you go try to get the ^006699Necklace of Oblivion^000000 so you can change your job?";
+		mes "[Maestro del Gremio]";
+		mes "Ya terminaste tu prueba. ¿Por qué no intentas conseguir el collar^006699del olvido^000000para que puedas cambiar tu trabajo?";
 		close2;
 		warp "in_moc_16",17,19;
 		end;
 	}
 	else if (ASSIN_Q > 7 && ASSIN_Q < 17) {
 		ASSIN_Q = 7;
-		mes "[Guildmaster]";
-		mes "What the hell? You pressed 'Cancel' during the process. Do you want to change your job or what?";
+		mes "[Maestro del Gremio]";
+		mes "¿Qué demonios? Tú presionó 'Cancel' durante el proceso. ¿Quieres cambiar tu trabajo o qué?";
 		next;
-		mes "[Guildmaster]";
-		mes "^666666*Sigh...*^000000";
-		mes "Ok, let's start again. If you don't listen this time, you won't leave this room alive. You got me?";
+		mes "[Maestro del Gremio]";
+		mes "^666666 *Susto...* ^000000";
+		mes "Ok, empecemos de nuevo. Si no escuchas esta vez, no dejarás esta habitación viva. ¿Me tienes?";
 		close;
 	}
 	else {
-		mes "[Guildmaster]";
-		mes "Umm? How come your in here?";
+		mes "[Maestro del Gremio]";
+		mes "Umm?";
 		next;
-		mes "[Guildmaster]";
-		mes "You already finished your test, go give your ^006699Necklace of Oblivion^000000 to the Ferocious-looking guy so you can change your job!";
+		mes "[Maestro del Gremio]";
+		mes "Ya terminaste tu prueba, ve a dar tu collar^006699del olvido^000000al tipo de aspecto feroz para que puedas cambiar tu trabajo!";
 		close2;
 		warp "in_moc_16",17,19;
 		end;
 	}
 }
 
-in_moc_16,186,81,1	script	Master Assist	55,1,1,{
-	mes "[Assistent Gayle Maroubitz]";
-	mes "Sorry, but I'm not in charge of job changes. Go to the Guildmaster, as he has told you.";
+in_moc_16,186,81,1	script	Asistente maestro	55,1,1,{
+	mes "[Asistente Gayle Maroubitz]";
+	mes "Lo siento, pero no estoy a cargo de los cambios de trabajo. Ve al Guild master, como te ha dicho.";
 	close;
 }
 
 in_moc_16,170,90,0	script	info 1	-1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "Huh.";
-	mes "Now, that place is blocked. You might want to check the other side.";
+	mes "[Maestro del Gremio]";
+	mes "Eh.";
+	mes "Ahora, ese lugar está bloqueado. Quizás quieras revisar el otro lado.";
 	close;
 }
 
-in_moc_16,153,85,0	script	info 2	-1,1,1,{
+in_moc_16,153,85,0	script	información 2	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "You're getting warmer. You're almost there. Just, turn around a little bit.";
+	mes "[Maestro del Gremio]";
+	mes "Te estás poniendo más caliente. Ya casi estás ahí. Date la vuelta un poco.";
 	close;
 }
 
-in_moc_16,160,85,0	script	info 3	-1,1,1,{
+in_moc_16,160,85,0	script	información 3	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "Hmm.";
-	mes "Now, that place";
-	mes "is blocked.";
+	mes "[Maestro del Gremio]";
+	mes "Mmm.";
+	mes "Ahora, ese lugar";
+	mes "está bloqueado.";
 	close;
 }
 
 in_moc_16,175,89,0	script	info 4	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "Umm...";
-	mes "You're heading for my assistant. Do you still need to talk to him?";
+	mes "[Maestro del Gremio]";
+	mes "Mmm...";
+	mes "Te diriges a mi asistente. ¿Todavía necesitas hablar con él?";
 	close;
 }
 
-in_moc_16,164,88,0	script	info 5	-1,{
+in_moc_16,164,88,0	script	información 5	-1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "Well done...";
-	mes "I can feel your steps near me.";
+	mes "[Maestro del Gremio]";
+	mes "Bien hecho...";
+	mes "Puedo sentir tus pasos cerca de mí.";
 	close;
 }
 
-in_moc_16,149,95,0	script	info 6	-1,1,1,{
+in_moc_16,149,95,0	script	información 6	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "Hm? Not bad. You're almost here.";
+	mes "[Maestro del Gremio]";
+	mes "¿Mmm? Nada mal. Ya casi estás aquí.";
 	close;
 }
 
-in_moc_16,180,101,0	script	info 7	-1,1,1,{
+in_moc_16,180,101,0	script	información 7	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "I don't think you're going the right way.";
+	mes "[Maestro del Gremio]";
+	mes "No creo que vayas por el camino correcto.";
 	close;
 }
 
 in_moc_16,186,107,0	script	info 8	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "No sense of direction, eh?";
+	mes "[Maestro del Gremio]";
+	mes "No hay sentido de dirección, ¿eh?";
 	close;
 }
 
@@ -2258,8 +2259,8 @@ OnInit:
 }
 in_moc_16,156,87,1	duplicate(#moc_assin_dup)	[Huey]	55
 in_moc_16,156,85,1	duplicate(#moc_assin_dup)	[Khai]	730
-in_moc_16,156,83,1	duplicate(#moc_assin_dup)	[The Anonymous One]	106
+in_moc_16,156,83,1	duplicate(#moc_assin_dup)	[El Anónimo]	106
 in_moc_16,156,81,2	duplicate(#moc_assin_dup)	[Barcardi]	725
-in_moc_16,156,79,1	duplicate(#moc_assin_dup)	[Beholder]	118
+in_moc_16,156,79,1	duplicate(#moc_assin_dup)	[Puerta]	118
 in_moc_16,156,77,1	duplicate(#moc_assin_dup)	[Thomas]	118
 in_moc_16,156,75,1	duplicate(#moc_assin_dup)	[Gayle Maroubitz]	55

@@ -1,3 +1,4 @@
+//===== Traduccion ES neutro LATAM (tuteo), Latin-1.
 //===== rAthena Script ======================================= 
 //= Mora Enchants
 //===== By: ================================================== 
@@ -19,72 +20,72 @@
 
 // Arch Bishop Enchants :: coin_arc
 //============================================================
-mora,88,89,5	script	Keeper of Secrets#pa082	495,{
+mora,88,89,5	script	Guardián de Secretos#pa082	495,{
 	if (checkweight(1201,1) == 0) {
-		mes "You have too many kinds of things with you to do that. Throw out some of them and try again.";
+		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much weight to do that. Reduce the weight and try again.";
+		mes "Estás cargando demasiado peso para hacer eso. Reduzca el peso y vuelve a intentarlo.";
 		close;
 	}
 	disable_items;
 	if (countitem(6380) < 10) {
-		mes "[Artifice]";
-		mes "Relics for Archbishops are meant for defense and support!";
+		mes "[Artifico]";
+		mes "¡Las reliquias para los arzobispos están destinadas a defensa y apoyo!";
 		next;
-		mes "[Artifice]";
+		mes "[Artifico]";
 		mes "Like the other Guardians, they may trade coins for their relics, so collect Mora Coins!";
 		next;
-		mes "[Artifice]";
-		mes "If you collect more than 10 coins then come to me to trade!";
+		mes "[Artifico]";
+		mes "Si recoges más de 10 monedas entonces ven a mí a comerciar!";
 		close;
 	}
-	mes "[Artifice]";
-	mes "By the light! You look like you are ready to gain access to our relics.";
+	mes "[Artifico]";
+	mes "¡Por la luz! Parece que estás listo para acceder a nuestras reliquias.";
 	next;
-	mes "[Artifice]";
-	mes "Ring, Shoes, Shawl, Robe, Shield, or Weapon.";
-	mes "Select one of the six kinds of relics to receive.";
+	mes "[Artifico]";
+	mes "Anillo, Zapatos, Shawl, Robe, Shield o Weapon.";
+	mes "Seleccione uno de los seis tipos de reliquias a recibir.";
 	next;
-	mes "[Artifice]";
-	mes "I'll randomly give you one of 2 types of the equipment, depending upon the weather and my mood.";
+	mes "[Artifico]";
+	mes "Te daré aleatoriamente uno de los 2 tipos del equipo, dependiendo del tiempo y mi estado de ánimo.";
 	next;
-	mes "[Artifice]";
-	mes "All I need is 10 Mora Coins of yours to grant you a relic!";
+	mes "[Artifico]";
+	mes "Todo lo que necesito es 10 monedas de Mora para darte una reliquia!";
 	next;
-	switch(select("I don't think I'm ready.:I'm ready to exchange my Mora Coins.:Exchange my Ring.")) {
+	switch(select("No creo que esté listo.:I'm ready to exchange my Mora Coins.:Cambiar mi anillo.")) {
 	case 1:
-		mes "[Artifice]";
-		mes "See you next time!";
+		mes "[Artifico]";
+		mes "¡La próxima vez!";
 		close;
 	case 2:
-		mes "[Artifice]";
+		mes "[Artifico]";
 		// What does this even mean? (custom dialogue below)
-		//mes "You influence what part are you?";
-		mes "What kind of relic do you want?";
+		//mes "¿Influyes en qué parte eres?";
+		mes "¿Qué clase de reliquia quieres?";
 		next;
-		switch(select("I'm not ready.:Ring:Shoes:Shawl:Robe:Shield:Weapon")) {
+		switch(select("No estoy lista.:Anillo:Zapatos:Shawl:Robe:Shield:Weapon")) {
 		case 1:
-			mes "[Artifice]";
-			mes "Go with the light.";
+			mes "[Artifico]";
+			mes "Ve con la luz.";
 			close;
 		case 2:
 			if (countitem(2864) || countitem(2865) || countitem(2866)) {
-				mes "[Artifice]";
-				mes "You are already allowed access to our relics by your possession of a Ring!";
+				mes "[Artifico]";
+				mes "¡Ya se le permite el acceso a nuestras reliquias por su posesión de un Anillo!";
 				close;
 			}
 			if (Class == Job_Arch_Bishop || Class == Job_Arch_Bishop_T || Class == Job_Baby_Arch_Bishop) {
-				setarray .@items[0],2864,2865,2866; //Light_Of_Cure,Seal_Of_Cathedral,Ring_Of_Archbishop
+				setarray .@items[0],2864,2865,2866; //Light_Of_Cure,Seal_Of_Cathedral,Anillo_Of_Archbishop
 				break;
 			} else {
-				mes "[Artifice]";
-				mes "We prefer to only deal with Arch-Bishops.";
+				mes "[Artifico]";
+				mes "Preferimos tratar con Arch-Bishops.";
 				close;
 			}
 		case 3:
-			setarray .@items[0],2471,2472; //Shoes_Of_Affection,Shoes_Of_Judgement
+			setarray .@items[0],2471,2472; //Zapatos_Of_Affection,Zapatos_Of_Judgement
 			break;
 		case 4:
 			setarray .@items[0],2569,2570; //Shawl_Of_Affection,Shawl_Of_Judgement
@@ -102,88 +103,88 @@ mora,88,89,5	script	Keeper of Secrets#pa082	495,{
 		set .@item, .@items[rand(getarraysize(.@items))];
 		delitem 6380,10; //Mora_Coin
 		getitem .@item,1;
-		mes "[Artifice]";
-		mes "You have obtained ^aa00aa"+getitemname(.@item)+"^000000. May the Blessing of the Light be with you.";
+		mes "[Artifico]";
+		mes "Tú ha obtenido ^aa00a"+getitemname(.@item)+"^000000. May the Blessing of the Light be with you.";
 		close;
 	case 3:
 		if (Class == Job_Arch_Bishop || Class == Job_Arch_Bishop_T || Class == Job_Baby_Arch_Bishop) {
-			mes "[Artifice]";
+			mes "[Artifico]";
 			mes "We exchange rings into coins for those who cannot control the ring.";
 			next;
-			mes "[Artifice]";
-			mes "It seems that you have power to control the ring so I cannot exchange it into coins.";
+			mes "[Artifico]";
+			mes "Parece que tienes poder para controlar el anillo así que no puedo cambiarlo en monedas.";
 			close;
 		}
 		     if (countitem(2864)) set .@item,2864; //Light_Of_Cure
 		else if (countitem(2865)) set .@item,2865; //Seal_Of_Cathedral
-		else if (countitem(2866)) set .@item,2866; //Ring_Of_Archbishop
+		else if (countitem(2866)) set .@item,2866; //Anillo_Of_Archbishop
 		else {
-			mes "[Artifice]";
-			mes "Did you change something?";
+			mes "[Artifico]";
+			mes "¿Cambiaste algo?";
 			close;
 		}
-		mes "[Artifice]";
-		mes "You have a "+getitemname(.@item)+". Do you really want to trade it for 10 Mora Coins?";
+		mes "[Artifico]";
+		mes "Tienes razón."+getitemname(.@item)+". Do you really want to trade it for 10 Mora Coins?";
 		next;
-		switch(select("I'm not ready:Exchange my "+getitemname(.@item))) {
+		switch(select("No estoy lista.:Intercambio de mi"+getitemname(.@item))) {
 		case 1:
-			mes "[Artifice]";
-			mes "If you change your mind, please stop by again.";
+			mes "[Artifico]";
+			mes "Si cambias de opinión, por favor, vuelve a pasar.";
 			close;
 		case 2:
 			delitem .@item,1;
 			getitem 6380,10; //Mora_Coin
-			mes "[Artifice]";
-			mes "I think that was an even trade.";
+			mes "[Artifico]";
+			mes "Creo que fue un comercio uniforme.";
 			close;
 		}
 	}
 }
 
-mora,96,74,5	script	Master of Relics#pa0829	495,{
+mora,96,74,5	script	Maestro de Reliquias#pa0829	495,{
 	if (checkweight(1201,1) == 0) {
-		mes "You have too many kinds of things with you to do that. Throw out some of them and try again.";
+		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much weight to do that. Reduce the weight and try again.";
+		mes "Estás cargando demasiado peso para hacer eso. Reduzca el peso y vuelve a intentarlo.";
 		close;
 	}
 	disable_items;
 	mes "[Relice]";
-	mes "I enhance Relics that holy Arch-Bishops use, it will take 2 Mora Coins and the relic to allow me to attempt to enhance it.";
+	mes "Aumento las Reliquias que usan los Arco-Bishops santos, tomará 2 Mora Coins y la reliquia para permitirme intentar mejorarlo.";
 	next;
-	switch(select("More details please.:Please Enhance my Relic.")) {
+	switch(select("Más detalles por favor.:Por favor, mejora mi Relic.")) {
 	case 1:
 		mes "[Relice]";
-		mes "Let me briefly explain, for 2 Mora Coins and the relic I can give you a single Enchantment on that relic.";
+		mes "Permítanme explicar brevemente, para 2 monedas de Mora y la reliquia puedo darle un solo encantamiento en esa reliquia.";
 		next;
 		mes "[Relice]";
 		mes "Even though this relic was already enchanted, we will re-enchant it without checking its status.";
 		next;
 		mes "[Relice]";
-		mes "So it you have already enchanted relic, please put it some place safe and come back.";
+		mes "Así que ya has encantado la reliquia, por favor ponla a salvo y vuelve.";
 		next;
 		mes "[Relice]";
-		mes "Ah, one more thing! It is possible I can fail though and if that happens the relic is lost forever.";
+		mes "¡Una cosa más! Es posible que pueda fallar y si eso sucede la reliquia se pierde para siempre.";
 		close;
 	case 2:
 		mes "[Relice]";
-		mes "Ok, you can get a new Relic from Artifice if it fails.";
+		mes "Ok, puedes conseguir una nueva Reliquia de Artifice si falla.";
 		next;
 		mes "[Relice]";
-		mes "If you have a ritual for luck, you should use it now!";
+		mes "¡Si tienes un ritual para la suerte, deberías usarlo ahora!";
 		next;
-		set .@select, select("Wait a minute!:Light of Cure:Seal of Cathedral:Ring of Archbishop:Shoes of Affection:Shoes of Judgement:Shawl of Affection:Shawl of Judgement:Robe of Affection:Robe of Judgement:Bible of Promise 1st Vol:Wand of Affection:Mace of Judgement");
+		set .@select, select("¡Un momento!:Luz de Cure:Sello de Catedral:Anillo of Archbishop:Zapatos de afecto:Zapatos de fallo:Shawl of Affection:Shawl of Judgement:Robe of Affection:Robo de fallos:La Biblia de la Promesa 1er Vol:Wand of Affection:Mace of Judgement");
 		switch(.@select) {
 		case 1:
 			mes "[Relice]";
-			mes "Certainly. Go with the Light.";
+			mes "Por supuesto. Ve con la Luz.";
 			close;
 		case 2:
 		case 3:
 		case 4:
-			setarray .@items[0],2864,2865,2866; //Light_Of_Cure,Seal_Of_Cathedral,Ring_Of_Archbishop
+			setarray .@items[0],2864,2865,2866; //Light_Of_Cure,Seal_Of_Cathedral,Anillo_Of_Archbishop
 			setarray .@special[0],4803,4804,4805; //Highness_Heal_3sec,Coluceo_Heal30,Heal_Amount2
 			set .@item, .@items[.@select-2];
 			set .@sp, .@special[.@select-2];
@@ -196,7 +197,7 @@ mora,96,74,5	script	Master of Relics#pa0829	495,{
 		case 9:
 		case 10:
 		case 11:
-			setarray .@items[0],2471,2472,2569,2570,15029,15030,2156; //Shoes_Of_Affection,Shoes_Of_Judgement,Shawl_Of_Affection,Shawl_Of_Judgement,Robe_Of_Affection,Robe_Of_Judgement,Bible_Of_Promise1
+			setarray .@items[0],2471,2472,2569,2570,15029,15030,2156; //Zapatos_Of_Affection,Zapatos_Of_Judgement,Shawl_Of_Affection,Shawl_Of_Judgement,Robe_Of_Affection,Robe_Of_Judgement,Bible_Of_Promise1
 			set .@item, .@items[.@select-5];
 			set .@enchant_type,2;
 			break;
@@ -211,7 +212,7 @@ mora,96,74,5	script	Master of Relics#pa0829	495,{
 		}
 		if (countitem(6380) < 2 || countitem(.@item) == 0) {
 			mes "[Relice]";
-			mes "For 2 Mora Coins I can strengthen the relic you have in many ways!";
+			mes "Para 2 monedas de Mora puedo fortalecer la reliquia que tiene de muchas maneras!";
 			close;
 		}
 		specialeffect2 EF_REPAIRWEAPON;
@@ -232,7 +233,7 @@ mora,96,74,5	script	Master of Relics#pa0829	495,{
 			else if (.@i <= 1040) setarray .@enchants[2],.@sp,.@sp; //[sp] [sp]
 			else if (.@i <= 1487) {
 				mes "[Relice]";
-				mes "Sometimes things just don't work out the way you want. I hope next time things go better for you. Until then, good bye.";
+				mes "A veces las cosas no funcionan como tú quieres. Espero que la próxima vez las cosas vayan mejor para ti. Hasta entonces, adiós.";
 				close;
 			}
 			break;
@@ -259,7 +260,7 @@ mora,96,74,5	script	Master of Relics#pa0829	495,{
 			else if (.@i <= 1040) setarray .@enchants[1],4767,4767,4767; //Atk3 Atk3 Atk3
 			else if (.@i <= 1487) {
 				mes "[Relice]";
-				mes "Sometimes things just don't work out the way you want. I hope next time things go better for you. Until then, good bye.";
+				mes "A veces las cosas no funcionan como tú quieres. Espero que la próxima vez las cosas vayan mejor para ti. Hasta entonces, adiós.";
 				close;
 			}
 			break;
@@ -282,7 +283,7 @@ mora,96,74,5	script	Master of Relics#pa0829	495,{
 			else if (.@i <= 1996) setarray .@enchants[2],4723,4723; //Dexterity4 Dexterity4
 			else if (.@i <= 2852) {
 				mes "[Relice]";
-				mes "Sometimes things just don't work out the way you want. I hope next time things go better for you. Until then, good bye.";
+				mes "A veces las cosas no funcionan como tú quieres. Espero que la próxima vez las cosas vayan mejor para ti. Hasta entonces, adiós.";
 				close;
 			}
 			break;
@@ -305,68 +306,68 @@ mora,96,74,5	script	Master of Relics#pa0829	495,{
 			else if (.@i <= 1996) setarray .@enchants[2],4723,4723; //Dexterity4 Dexterity4
 			else if (.@i <= 2852) {
 				mes "[Relice]";
-				mes "Sometimes things just don't work out the way you want. I hope next time things go better for you. Until then, good bye.";
+				mes "A veces las cosas no funcionan como tú quieres. Espero que la próxima vez las cosas vayan mejor para ti. Hasta entonces, adiós.";
 				close;
 			}
 			break;
 		}
 		getitem2 .@item,1,1,0,0,0,.@enchants[1],.@enchants[2],.@enchants[3];
 		mes "[Relice]";
-		mes "The strengthening went well, lucky you!";
+		mes "¡El fortalecimiento fue bien, afortunado!";
 		close;
 	}
 }
 
 // Warlock Enchants :: coin_warrock
 //============================================================
-mora,104,76,4	script	Guardian of Artifacts#p	495,{
+mora,104,76,4	script	Guardián Artefactos#p	495,{
 	if (checkweight(1201,1) == 0) {
-		mes "You have too many kinds of things with you to do that. Throw out some of them and try again.";
+		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much weight to do that. Reduce the weight and try again.";
+		mes "Estás cargando demasiado peso para hacer eso. Reduzca el peso y vuelve a intentarlo.";
 		close;
 	}
 	if (countitem(6380) < 10) {
-		mes "[Guardian of Artifacts]";
-		mes "My job is to guard the Warlock's ancient artifacts.";
+		mes "[Guardián Artefactos]";
+		mes "Mi trabajo es proteger los artefactos antiguos del Warlock.";
 		next;
-		mes "[Guardian of Artifacts]";
-		mes "Well, it's not a big deal actually. I give out artifacts to those who deserve them for the price of a few Mora Coins.";
+		mes "[Guardián Artefactos]";
+		mes "Bueno, en realidad no es gran cosa. Dedico artefactos a aquellos que los merecen por el precio de unos pocos Mora Coins.";
 		next;
-		mes "[Guardian of Artifacts]";
-		mes "You can trade with me when you have 10 or more Coins. See you later.";
+		mes "[Guardián Artefactos]";
+		mes "Puedes cambiar conmigo cuando tengas 10 o más monedas. Hasta luego.";
 		close;
 	}
-	mes "[Guardian of Artifacts]";
-	mes "Wow~ I see you're ready for the Warlock's Ancient Artifacts.";
+	mes "[Guardián Artefactos]";
+	mes "Veo que estás listo para los artefactos antiguos del Warlock.";
 	next;
-	mes "[Guardian of Artifacts]";
-	mes "You can choose from four types of items:";
-	mes "staffs, orbs, shoes, and robes.";
+	mes "[Guardián Artefactos]";
+	mes "Puede elegir entre cuatro tipos de elementos:";
+	mes "personal, orbes, zapatos y túnicas.";
 	next;
-	mes "[Guardian of Artifacts]";
-	mes "There are four options available for each type, but the item available will change day to day, depending on my mood.";
+	mes "[Guardián Artefactos]";
+	mes "Hay cuatro opciones disponibles para cada tipo, pero el artículo disponible cambiará día a día, dependiendo de mi estado de ánimo.";
 	next;
-	mes "[Guardian of Artifacts]";
-	mes "Do you want to buy an artifact with your Mora Coins?";
+	mes "[Guardián Artefactos]";
+	mes "¿Quieres comprar un artefacto con tus Mora Coins?";
 	next;
-	if(select("Maybe later... I have things to do.:Yes, I do.") == 1) {
-		mes "[Guardian of Artifacts]";
-		mes "Okay, see you later then.";
+	if(select("Maybe later... I have things to do.:Sí") == 1) {
+		mes "[Guardián Artefactos]";
+		mes "Vale, nos vemos luego entonces.";
 		close;
 	}
-	mes "[Guardian of Artifacts]";
-	mes "What type of item do you want to buy?";
+	mes "[Guardián Artefactos]";
+	mes "¿Qué tipo de artículo quieres comprar?";
 	next;
-	switch(select("Quit:Shoes:Orbs:Robes:Staves")) {
+	switch(select("Quit:Zapatos:Orbes:Robes:Staves")) {
 	case 1:
-		mes "[Guardian of Artifacts]";
-		mes "Okay, see you later then.";
+		mes "[Guardián Artefactos]";
+		mes "Vale, nos vemos luego entonces.";
 		close;
  	case 2:
-		setarray .@items[0],2467,2468,2469,2470; //Golden_Rod_Shoes,Aqua_Shoes,Crimson_Shoes,Forest_Shoes
+		setarray .@items[0],2467,2468,2469,2470; //Golden_Rod_Zapatos,Aqua_Zapatos,Crimson_Zapatos,Forest_Zapatos
 		set .@plural,1;
 		break;
 	case 3:
@@ -380,53 +381,53 @@ mora,104,76,4	script	Guardian of Artifacts#p	495,{
 		break;
 	}
 	if (countitem(6380) < 10) {
-		mes "[Guardian of Artifacts]";
-		mes "Would you please come back when you have enough Coins?";
+		mes "[Guardián Artefactos]";
+		mes "¿Podrías volver cuando tengas suficientes monedas?";
 		close;
 	}
 	set .@item, .@items[rand(getarraysize(.@items))];
 	delitem 6380,10; //Mora_Coin
 	getitem .@item,1;
-	mes "[Guardian of Artifacts]";
-	mes "I have ^aa00aa"+getitemname(.@item)+"^000000 available today. I hope "+((.@plural)?"they":"it")+" will come in handy...";
+	mes "[Guardián Artefactos]";
+	mes "Tengo "+getitemname(.@item)+"^000000 available today. I hope "+((.@plural)?"they":"it")+" will come in handy...";
 	close;
 }
 
-mora,99,93,5	script	Artifact Crafter#pa0829	495,{
+mora,99,93,5	script	Fabricante Artefactos#pa0829	495,{
 	if (checkweight(1201,1) == 0) {
-		mes "You have too many kinds of things with you to do that. Throw out some of them and try again.";
+		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much weight to do that. Reduce the weight and try again.";
+		mes "Estás cargando demasiado peso para hacer eso. Reduzca el peso y vuelve a intentarlo.";
 		close;
 	}
 	disable_items;
-	mes "[Artifact Crafter]";
-	mes "My job is to imbue artifacts with new power. If you have enough Coins, you can have one of the following items reinforced.";
+	mes "[Fabricante Artefactos]";
+	mes "Mi trabajo es incomprar artefactos con nuevo poder. Si tiene suficientes monedas, puede tener uno de los siguientes elementos reforzados.";
 	next;
-	if(select("Tell me more.:I want to have my item reinforced.") == 1) {
-		mes "[Artifact Crafter]";
-		mes "Let me explain. One reinforcement costs you two Coins.";
+	if(select("Dime más.:I want to have my item reinforced.") == 1) {
+		mes "[Fabricante Artefactos]";
+		mes "Déjame explicarte. Un refuerzo cuesta a ustedes dos monedas.";
 		next;
 		set .@info_only,1;
 	}
-	mes "[Artifact Crafter]";
-	mes "And, I'll work on the item whether it's been already reinforced or not.";
+	mes "[Fabricante Artefactos]";
+	mes "Y trabajaré en el tema si ya se ha reforzado o no.";
 	next;
-	mes "[Artifact Crafter]";
-	mes "So if you have an artifact reinforced to your liking, put it in a safe place and come back.";
+	mes "[Fabricante Artefactos]";
+	mes "Así que si tienes un artefacto reforzado a tu gusto, ponlo en un lugar seguro y vuelve.";
 	next;
-	mes "[Artifact Crafter]";
-	mes "And another thing, the artifact will be destroyed if the reinforcement fails. Please keep that in mind.";
+	mes "[Fabricante Artefactos]";
+	mes "Y otra cosa: el artefacto se destruirá si falla el refuerzo. Tenlo en mente.";
 	if (.@info_only)
 		close;
 	next;
-	set .@select, select("Maybe next time.:Golden Rod Staff:Aqua Staff:Crimson Staff:Forest Staff:Golden Rod Shoes:Aqua Shoes:Crimson Shoes:Forest Shoes:Golden Rod Orb:Aqua Orb:Crimson Orb:Forest Orb:Golden Rod Robe:Aqua Robe:Crimson Robe:Forest Robe");
+	set .@select, select("Quizá la próxima vez.:Golden Rod Staff:Aqua Staff:Crimson Staff:Forest Staff:Zapatos de varilla de oro:Zapatos Aqua:Zapatos Crimson:Zapatos forestales:Golden Rod Orb:Aqua Orb:Crimson Orb:Forest Orb:Golden Rod Robe:Aqua Robe:Crimson Robe:Forest Robe");
 	switch(.@select) {
 	case 1:
-		mes "[Artifact Crafter]";
-		mes "As you wish.";
+		mes "[Fabricante Artefactos]";
+		mes "Como quieras.";
 		close;
 	case 2:
 	case 3:
@@ -439,7 +440,7 @@ mora,99,93,5	script	Artifact Crafter#pa0829	495,{
 	case 7:
 	case 8:
 	case 9:
-		setarray .@items[0],2467,2468,2469,2470; //Golden_Rod_Shoes,Aqua_Shoes,Crimson_Shoes,Forest_Shoes
+		setarray .@items[0],2467,2468,2469,2470; //Golden_Rod_Zapatos,Aqua_Zapatos,Crimson_Zapatos,Forest_Zapatos
 		set .@enchant_type,2;
 		break;
 	case 10:
@@ -459,8 +460,8 @@ mora,99,93,5	script	Artifact Crafter#pa0829	495,{
 	}
 	set .@item, .@items[(.@select-2)%4];
 	if (countitem(6380) < 2 || countitem(.@item) == 0) {
-		mes "[Artifact Crafter]";
-		mes "You have to have 2 Mora Coins and an item to be reinforced before I can do my work.";
+		mes "[Fabricante Artefactos]";
+		mes "Tienes que tener 2 monedas de Mora y un artículo para ser reforzado antes de que pueda hacer mi trabajo.";
 		close;
 	}
 	specialeffect2 EF_REPAIRWEAPON;
@@ -483,8 +484,8 @@ mora,99,93,5	script	Artifact Crafter#pa0829	495,{
 		else if (.@i <= 1990) setarray .@enchants[2],4761,4761; //Matk2 Matk2
 		else if (.@i <= 1992) setarray .@enchants[2],4761,4713; //Matk2 Inteligence4
 		else if (.@i <= 2847) {
-			mes "[Artifact Crafter]";
-			mes "Oh no... it broke... Well, it happens. Better luck next time.";
+			mes "[Fabricante Artefactos]";
+			mes "Oh no... se rompió... Bueno, pasa. Mejor suerte la próxima vez.";
 			close;
 		}
 		break;
@@ -510,121 +511,121 @@ mora,99,93,5	script	Artifact Crafter#pa0829	495,{
 		else if (.@i <= 1998) setarray .@enchants[1],4722,4761,4761; //Dexterity3 Matk2 Matk2
 		else if (.@i <= 2000) setarray .@enchants[1],4722,4761,4713; //Dexterity3 Matk2 Inteligence4
 		else if (.@i <= 2858) {
-			mes "[Artifact Crafter]";
-			mes "Oh no... it broke... Well, it happens. Better luck next time.";
+			mes "[Fabricante Artefactos]";
+			mes "Oh no... se rompió... Bueno, pasa. Mejor suerte la próxima vez.";
 			close;
 		}
 		break;
 	}
 	getitem2 .@item,1,1,0,0,0,.@enchants[1],.@enchants[2],.@enchants[3];
-	mes "[Artifact Crafter]";
-	mes "Looks like my effort was successful.";
+	mes "[Fabricante Artefactos]";
+	mes "Parece que mi esfuerzo fue exitoso.";
 	close;
 }
 
-// Rune Knight, Guillotine Cross, & Ranger Enchants :: new_artifact
+// Rune Knight, Guillotine Cross, & Rangor Enchants :: new_artifact
 //============================================================
 mora,152,97,5	script	Guardian of Power#pa082	515,{
 	if (checkweight(1201,1) == 0) {
-		mes "Reduce the amount of items that you have in your inventory before continuing.";
+		mes "Reduzca la cantidad de artículos que tiene en tu inventario antes de continuar.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much in your inventory.";
+		mes "Llevas demasiado en tu inventario.";
 		close;
 	}
 	if (countitem(6380) < 10) {
 		mes "[Guardian of Power]";
-		mes "I give Rune Knights, Guillotine Crosses, and Rangers ancient artifacts to help them carry out their missions.";
+		mes "Le doy a Rune Knights, Guillotine Crosses y a Rangors artefactos antiguos para ayudarles a cumplir sus misiones.";
 		next;
 		mes "[Guardian of Power]";
-		mes "There are guardians that give Mora Village coins which you can use to exchange for these artifacts.";
+		mes "Hay guardianes que dan monedas de Mora Village que tú puede utilizar para intercambiar por estos artefactos.";
 		next;
 		mes "[Guardian of Power]";
-		mes "If you collect 10 or more Mora coins, then I can trade them for the artifacts.";
+		mes "Si recoges 10 o más monedas de Mora, entonces puedo cambiarlas por los artefactos.";
 		close;
 	}
 	mes "[Guardian of Power]";
-	mes "I think that you're ready to receive the ancient artifacts.";
+	mes "Creo que estás listo para recibir los artefactos antiguos.";
 	next;
 	mes "[Guardian of Power]";
-	mes "Based on what class you specify, there are various artifacts available.";
+	mes "Basado en la clase que especifique, hay varios artefactos disponibles.";
 	next;
 	mes "[Guardian of Power]";
-	mes "^ff0000Choose carefully because these artifacts aren't easy to come by^000000. So what class do you want it for?";
+	mes "^ff0000Eligecarefully because these artifacts are not easy to come by^000000. ¿Para qué clase lo quieres?";
 	next;
-	setarray .@jobs$[0],"Rune Knight","Guillotine Cross","Ranger";
-	set .@job, select("Cancel:Rune Knight:Guillotine Cross:Ranger")-2;
+	setarray .@jobs$[0],"Rune Knight","Guillotine Cross","Rangor";
+	set .@job, select("Cancelarar:Rune Knight:Guillotine Cross:Rangor")-2;
 	if (.@job == -1) {
 		mes "[Guardian of Power]";
-		mes "Talk to me later then.";
+		mes "Háblame más tarde.";
 		close;
 	}
 	mes "[Guardian of Power]";
 	mes .@jobs$[.@job]+"?";
-	mes "Which artifact do you want?";
+	mes "¿Qué artefacto quieres?";
 	next;
 	switch(.@job) {
 	case 0: // Rune Knight
 		setarray .@items[0],2475,2476,2574,2575;
-		set .@i, select("Cancel:Ur's Greaves (Shoes):Peuz's Greaves (Shoes):Ur's Manteau (Garment):Peuz's Manteau (Garment)")-2;
+		set .@i, select("Cancelarar:Ur's Greaves:Peuz Greaves (Zapatos):Ur's Manteau (Gargo):Manteau de Peuz (Gargo)")-2;
 		break;
 	case 1: // Guillotine Cross
 		setarray .@items[0],2477,2478,2577,2578;
-		set .@i, select("Cancel:Sapha Shoes (Shoes):Nab Shoes (Shoes):Sapha Hood (Garment):Nab Hood (Garment)")-2;
+		set .@i, select("Cancelarar:Zapatos Sapha (Zapatos):Zapatos Nab (Zapatos):Sapha Hood (Gargo):Nab Hood (Gargo)")-2;
 		break;
-	case 2: // Ranger
+	case 2: // Rangor
 		setarray .@items[0],2479,2480,2580,2581;
-		set .@i, select("Cancel:White Wing Boots (Shoes):Black Wing Boots (Shoes):White Wing Manteau (Garment):Black Wing Manteau (Garment)")-2;
+		set .@i, select("Cancelarar:Botas de ala blanca (Zapatos):Botas de Ala Negra (Zapatos):White Wing Manteau (Gargo):Black Wing Manteau (Gargo)")-2;
 		break;
 	}
 	if (.@i == -1) {
 		mes "[Guardian of Power]";
-		mes "Talk to me later then.";
+		mes "Háblame más tarde.";
 		close;
 	}
 	if (countitem(6380) < 10) {
 		mes "[Guardian of Power]";
-		mes "Didn't I tell you to bring the correct amount of Mora Coins?";
+		mes "¿No te dije que trajeras la cantidad correcta de Mora Coins?";
 		close;
 	}
 	delitem 6380,10; //Mora_Coin
 	getitem .@items[.@i],1;
 	mes "[Guardian of Power]";
-	mes "Thank you for the 10 Mora Coins. Here is your artifact for the "+.@jobs$[.@job]+" job. Come back whenever you get more Mora Coins.";
+	mes "Gracias por las 10 monedas de Mora. Aquí está su artefacto para el"+.@jobs$[.@job]+" job. Come back whenever you get more Mora Coins.";
 	close;
 }
 
-mora,148,98,3	script	Artifact Researcher#new	521,{
+mora,148,98,3	script	Investigador Artefacto#new	521,{
 	if (checkweight(1201,1) == 0) {
-		mes "Reduce the amount of items that you have in your inventory before continuing.";
+		mes "Reduzca la cantidad de artículos que tiene en tu inventario antes de continuar.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much in your inventory.";
+		mes "Llevas demasiado en tu inventario.";
 		close;
 	}
 	disable_items;
-	mes "[Artifact Researcher]";
-	mes "Nice to meet you.";
-	mes "I'm here in Mora studying ancient relics and artifacts. The new discoveries of Adventurers has made this village very exciting for me.";
+	mes "[Investigador de artefactos]";
+	mes "Encantado.";
+	mes "Estoy aquí en Mora estudiando reliquias y artefactos antiguos. Los nuevos descubrimientos de los aventureros han hecho este pueblo muy emocionante para mí.";
 	next;
-	switch(select("Tell me more...:Give abilities to artifacts.:Reset Enhanced abilities.")) {
+	switch(select("Dime más...:Dar habilidades a artefactos.:Reiniciar habilidades mejoradas.")) {
 	case 1:
-		mes "[Artifact Researcher]";
-		mes "New artifacts have been found here in Mora village, haven't you heard the news?";
+		mes "[Investigador de artefactos]";
+		mes "Nuevos artefactos han sido encontrados aquí en el pueblo de Mora, ¿no has oído las noticias?";
 		next;
-		mes "[Artifact Researcher]";
-		mes "If you come across any of these artifacts, there are hidden powers that can be extracted from them.";
+		mes "[Investigador de artefactos]";
+		mes "Si te encuentras con alguno de estos artefactos, hay poderes ocultos que se pueden extraer de ellos.";
 		next;
-		mes "[Artifact Researcher]";
-		mes "I'm going to continue my research for these artifacts. We researchers are taking Mora Coins as payment for our services...";
+		mes "[Investigador de artefactos]";
+		mes "Voy a continuar mi investigación por estos artefactos. Los investigadores están tomando Mora Coins como pago por nuestros servicios...";
 		next;
-		mes "[Artifact Researcher]";
-		mes "I'm offering my services to give abilities to the artifacts for 100,000 zeny and 1 Mora Coin.";
+		mes "[Investigador de artefactos]";
+		mes "Ofrezco mis servicios para dar habilidades a los artefactos por 100.000 zeny y 1 Mora Coin.";
 		next;
-		mes "[Artifact Researcher]";
-		mes "The best part of my service is that any enhancements that you have in these artifacts will not be harmed.";
+		mes "[Investigador de artefactos]";
+		mes "La mejor parte de mi servicio es que cualquier mejora que tengas en estos artefactos no será dañada.";
 		close;
 	case 2:
 		set @mora_enchant_select,1;
@@ -634,24 +635,24 @@ mora,148,98,3	script	Artifact Researcher#new	521,{
 		break;
 	}
 	if (Zeny < 100000 || countitem(6380) == 0) {
-		mes "[Artifact Researcher]";
-		mes "I'm not giving these services out for free pal. 100,000 zeny and 1 Mora Coin. Is that too much to ask?";
+		mes "[Investigador de artefactos]";
+		mes "No voy a dar estos servicios por libre amigo. 100.000 zeny y 1 Mora Coin. ¿Es demasiado pedir?";
 		close;
 	}
-	mes "[Artifact Researcher]";
-	mes "Ok, so are you ready? Before I start working on this, what kind of equipment did you want me to enhance?";
+	mes "[Investigador de artefactos]";
+	mes "¿Estás listo? Antes de empezar a trabajar en esto, ¿qué tipo de equipo querías que mejorara?";
 	next;
-	set .@i, select("I'm not wearing the equipment:1. Weapon:2. Shoes:3. Garment:4. Armor:5. Accessory")-2;
+	set .@i, select("No llevo el equipo.:1. Arma:2. Zapatos:3. Garaje:4. Armadura:5. Accesorio")-2;
 	if (.@i == -1) {
-		mes "[Artifact Researcher]";
-		mes "Make sure you're wearing the equipment first.";
+		mes "[Investigador de artefactos]";
+		mes "Asegúrate de usar el equipo primero.";
 		close;
 	}
 	setarray .@parts[0], EQI_HAND_R, EQI_SHOES, EQI_GARMENT, EQI_ARMOR, EQI_ACC_L;
 	set .@part, .@parts[.@i];
 	if (!getequipisequiped(.@part)) {
-		mes "[Artifact Researcher]";
-		mes "Make sure you're wearing the equipment first.";
+		mes "[Investigador de artefactos]";
+		mes "Asegúrate de usar el equipo primero.";
 		close;
 	}
 	set .@equip_id, getequipid(.@part);
@@ -659,7 +660,7 @@ mora,148,98,3	script	Artifact Researcher#new	521,{
 
 	//callsub L_Socket,<enchant type>,<bonus enchant type>,<4-x enchants possible>;
 	// Enchant types:
-	//   [1]ATK [2]CRIT [3]EVA [4]Healer [5]Spell 1 [6]Assist 1 [7]Assist 2 [8]STR [9]Range [10]Physical [11]Spell 2
+	//   [1]ATK [2]CRIT [3]EVA [4]Healer [5]Spell 1 [6]Assist 1 [7]Assist 2 [8]STR [9]Rango [10]Física [11]Spell 2
 	switch(.@part) {
 	case EQI_HAND_R:
 		switch(.@equip_id) {
@@ -675,8 +676,8 @@ mora,148,98,3	script	Artifact Researcher#new	521,{
 		switch(.@equip_id) {
 			case 2475: callsub L_Socket,6,8,1;  //Ur_Greave
 			case 2476: callsub L_Socket,6,10,1; //Peuz_Greave
-			case 2477: callsub L_Socket,6,2,1;  //Sabah_Shoes
-			case 2478: callsub L_Socket,6,1,1;  //Nab_Shoes
+			case 2477: callsub L_Socket,6,2,1;  //Sabah_Zapatos
+			case 2478: callsub L_Socket,6,1,1;  //Nab_Zapatos
 			case 2479: callsub L_Socket,6,2,1;  //White_Wing_Boots
 			case 2480: callsub L_Socket,6,1,1;  //Black_Wing_Boots
 		}
@@ -705,16 +706,16 @@ mora,148,98,3	script	Artifact Researcher#new	521,{
 		switch(.@equip_id) {
 			case 2883: callsub L_Socket,6,0,2; //Ur_Seal
 			case 2884: callsub L_Socket,6,0,2; //Peuz_Seal
-			case 2886: callsub L_Socket,6,0,2; //Sabah_Ring
-			case 2887: callsub L_Socket,6,0,2; //Nab_Ring
+			case 2886: callsub L_Socket,6,0,2; //Sabah_Anillo
+			case 2887: callsub L_Socket,6,0,2; //Nab_Anillo
 			case 2890: callsub L_Socket,6,0,2; //White_Wing_Brooch
 			case 2891: callsub L_Socket,6,0,2; //Black_wing_Brooch
 		}
 		break;
 	}
-	mes "[Artifact Researcher]";
+	mes "[Investigador de artefactos]";
 	mes "^990099"+getequipname(.@part)+"^000000??";
-	mes "I really want to study this equipment...";
+	mes "Realmente quiero estudiar este equipo...";
 	set @mora_equip_part,0;
 	close;
 
@@ -735,13 +736,13 @@ L_Socket:
 		// If refine is +9 or higher, unlock bonus enchant type.
 		if (.@equip_refine >= 9 && .@bonus_enchant > 0) {
 			if (.@enchant_type < 1 || .@enchant_type > 11 || .@bonus_enchant > 11) {
-				mes "[Artifact Researcher]";
-				mes "Mm-hmm something is wrong.";
+				mes "[Investigador de artefactos]";
+				mes "Algo está mal.";
 				close;
 			}
-			setarray .@enchant_type$[1],"ATK Type","Critical Type","Evasion Type","Healer Type","Spell Ability 1","Assist Ability 1","Assist Ability 2","Strength","Range Type","Physical Type","Spell Ability 2";
-			mes "[Artifact Researcher]";
-			mes "It's a considerable reinforcement to the equipment. In this case extended enhancements can be granted. Which stat do you want to enhance?";
+			setarray .@enchant_type$[1],"ATK Type","Critical Type","Evasion Type","Healer Type","Spell Ability 1","Assist Ability 1","Assist Ability 2","Strength","Rango Type","Física Type","Spell Ability 2";
+			mes "[Investigador de artefactos]";
+			mes "Es un refuerzo considerable para el equipo. En este caso se pueden conceder mejoras ampliadas. ¿Qué punto quieres mejorar?";
 			next;
 			switch(select(.@enchant_type$[.@enchant_type],.@enchant_type$[.@bonus_enchant])) {
 			case 1:
@@ -753,28 +754,28 @@ L_Socket:
 		}
 		if (.@equip_card[3] == 0 && .@allowed_slot < 4) {
 			set .@slot,4;
-			mes "[Artifact Researcher]";
-			mes "Attempting to strengthen the ability further. The previous enforcement won't be affected. Do you want to continue?";
+			mes "[Investigador de artefactos]";
+			mes "Intentando fortalecer aún más la capacidad. La aplicación anterior no se verá afectada. ¿Quieres continuar?";
 		} else if (.@equip_card[2] == 0 && .@allowed_slot < 3) {
 			set .@slot,3;
-			mes "[Artifact Researcher]";
+			mes "[Investigador de artefactos]";
 			mes "Attempting second enhancement. The previous enforcement won't be affected.";
 			next;
-			mes "[Artifact Researcher]";
-			mes "I may have a chance to fail now with this attempt. Do you wish to continue?";
+			mes "[Investigador de artefactos]";
+			mes "Puede que tenga la oportunidad de fracasar ahora con este intento. ¿Quieres continuar?";
 		} else if (.@equip_card[1] == 0 && .@allowed_slot < 2) {
 			set .@slot,2;
-			mes "[Artifact Researcher]";
-			mes "Let's start the third enhancement. I can give the best stats at this stage but remember, ^990000there is now a chance for the artifact to be destroyed and previous enhancements will be erased^000000. Continue?";
+			mes "[Investigador de artefactos]";
+			mes "Empecemos la tercera mejora. Puedo dar las mejores estadísticas en esta etapa, pero recuerde, ^990000hay ahora es una oportunidad para que el artefacto sea destruido y las mejoras anteriores serán borrados^000000. ¿Continúa?";
 		} else {
-			mes "[Artifact Researcher]";
-			mes "This artifact has been strengthened to the limit. Further enhancement is impossible at its current state.";
+			mes "[Investigador de artefactos]";
+			mes "Estoartifact has been strengthened to the limit. Further enhancement is impossible at its current state.";
 			close;
 		}
 		next;
-		if(select("I'll come back later.:Please continue!") == 1) {
-			mes "[Artifact Researcher]";
-			mes "If you change your mind, please come back.";
+		if(select("Volveré más tarde.:¡Por favor, continúe!") == 1) {
+			mes "[Investigador de artefactos]";
+			mes "Si cambias de opinión, regresa.";
 			close;
 		}
 		switch(.@enchant_type) {
@@ -783,8 +784,8 @@ L_Socket:
 			else if (.@slot == 3) set .@i, rand(301,655);
 			else if (.@slot == 2) set .@i, rand(451,750);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4700; //Strength1
@@ -810,8 +811,8 @@ L_Socket:
 			else if (.@slot == 3) set .@i, rand(201,610);
 			else if (.@slot == 2) set .@i, rand(381,750);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4750; //Luck1
@@ -837,8 +838,8 @@ L_Socket:
 			else if (.@slot == 3) set .@i, rand(301,670);
 			else if (.@slot == 2) set .@i, rand(451,800);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4859; //Evasion1
@@ -864,8 +865,8 @@ L_Socket:
 			else if (.@slot == 3) set .@i, rand(201,535);
 			else if (.@slot == 2) set .@i, rand(301,650);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4710; //Inteligence1
@@ -891,8 +892,8 @@ L_Socket:
 			else if (.@slot == 3) set .@i, rand(401,760);
 			else if (.@slot == 2) set .@i, rand(401,766);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4710; //Inteligence1
@@ -918,8 +919,8 @@ L_Socket:
 			else if (.@slot == 3) set .@i, rand(321,720);
 			else if (.@slot == 2) set .@i, rand(521,850);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 81)  set .@enchant,4792; //Def6
@@ -945,8 +946,8 @@ L_Socket:
 			else if (.@slot == 3) set .@i, rand(321,720);
 			else if (.@slot == 2) set .@i, rand(521,850);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 81)  set .@enchant,4792; //Def6
@@ -972,8 +973,8 @@ L_Socket:
 			else if (.@slot == 3) set .@i, rand(301,685);
 			else if (.@slot == 2) set .@i, rand(451,800);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4740; //Vitality1
@@ -994,13 +995,13 @@ L_Socket:
 			//else if (.@i < 690) set .@enchant,02; // ??
 			else set .@enchant,9;
 			break;
-		case 9: //Range
+		case 9: //Rango
 			     if (.@slot == 4) set .@i, rand(1,470);
 			else if (.@slot == 3) set .@i, rand(201,610);
 			else if (.@slot == 2) set .@i, rand(321,750);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4750; //Luck1
@@ -1021,13 +1022,13 @@ L_Socket:
 			else if (.@i < 618) set .@enchant,4835; //Expert_Archer4
 			else set .@enchant,9;
 			break;
-		case 10: //Physical
+		case 10: //Física
 			     if (.@slot == 4) set .@i, rand(1,600);
 			else if (.@slot == 3) set .@i, rand(401,800);
 			else if (.@slot == 2) set .@i, rand(601,930);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4791; //Def3
@@ -1053,8 +1054,8 @@ L_Socket:
 			else if (.@slot == 3) set .@i, rand(401,760);
 			else if (.@slot == 2) set .@i, rand(401,766);
 			else {
-				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "[Investigador de artefactos]";
+				mes "Ha ocurrido un error desconocido.";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4711; //Inteligence2
@@ -1076,8 +1077,8 @@ L_Socket:
 			else set .@enchant,9;
 			break;
 		default:
-			mes "[Artifact Researcher]";
-			mes "Well I guess I was wrong...";
+			mes "[Investigador de artefactos]";
+			mes "Bueno, supongo que me equivoqué...";
 			close;
 		}
 
@@ -1101,13 +1102,13 @@ L_Socket:
 				set .@equip_card[3],0;
 			}
 		} else {
-			mes "[Artifact Researcher]";
-			mes "I think there was an enhancing limit to the artifacts.";
+			mes "[Investigador de artefactos]";
+			mes "Creo que había un límite de mejora para los artefactos.";
 			close;
 		}
 		if (Zeny < 100000 || countitem(6380) == 0) {
-			mes "[Artifact Researcher]";
-			mes "I'm not going to do the work unless you pay the fee.";
+			mes "[Investigador de artefactos]";
+			mes "No voy a hacer el trabajo a menos que pagues la cuota.";
 			close;
 		}
 		delitem 6380,1; //Mora_Coin
@@ -1115,21 +1116,21 @@ L_Socket:
 		delequip .@part;
 		if (.@enchant == 9) {
 			specialeffect2 EF_SUI_EXPLOSION;
-			mes "[Artifact Researcher]";
-			mes "This!";
- 			mes "I... I'm sorry but the equipment has been destroyed.";
+			mes "[Investigador de artefactos]";
+			mes "¡Esto!";
+ 			mes "Lo siento, pero el equipo ha sido destruido.";
 			close;
 		}
 		if (.@enchant == 0) {
 			specialeffect2 EF_SHIELDCHARGE;
-			mes "[Artifact Researcher]";
-			mes "Since the balance of power does not match, the given existing ability has been destroyed. It is unfortunate but please try again next time.";
+			mes "[Investigador de artefactos]";
+			mes "Dado que el equilibrio de poder no coincide, la capacidad existente dada ha sido destruida. Es desafortunado pero por favor intente de nuevo la próxima vez.";
 		} else {
 			specialeffect2 EF_REPAIRWEAPON;
-			mes "[Artifact Researcher]";
+			mes "[Investigador de artefactos]";
 			// Replacing original dialogue since it doesn't make sense.
-			//mes "The artifact ^990000"+.@slot+" will have the first enhancement retained.";
-			mes "I've successfully enhanced the artifact ^990000"+.@equip_name$+"^000000 at socket "+.@slot+".";
+			//mes "El artefacto ^990000"+.@slot+" will have the first enhancement retained.";
+			mes "He mejorado con éxito el artefacto ^990000"+.@equip_name$+"^000000 at socket "+.@slot+".";
 		}
 
 //		GetNonSlotItemSock2 .@equip_refine .@equip_id .@equip_card[0] .@equip_card[1] .@equip_card[2] .@equip_card[3]
@@ -1138,13 +1139,13 @@ L_Socket:
 		close;
 	} else if (.@select == 2) {
 		if (Zeny < 100000 || countitem(6380) == 0) {
-			mes "[Artifact Researcher]";
-			mes "You've got to pay if you want the services.";
+			mes "[Investigador de artefactos]";
+			mes "Tienes que pagar si quieres los servicios.";
 			close;
 		}
 		specialeffect2 EF_REPAIRWEAPON;
-		mes "[Artifact Researcher]";
-		mes "The ability to enhance remains.";
+		mes "[Investigador de artefactos]";
+		mes "La capacidad de mejorar los restos.";
 		delitem 6380,1; //Mora_Coin
 		set Zeny, Zeny-100000;
 
@@ -1157,7 +1158,7 @@ L_Socket:
 //		GetNonSlotItemSock2 .@equip_refine .@equip_id .@equip_card[0] .@equip_card[1] .@equip_card[2] .@equip_card[3]
 		for ( .@i = getiteminfo(.@equip_id, ITEMINFO_SLOT); .@i < MAX_SLOTS; .@i++ ) {
 			if (getiteminfo(.@equip_card[.@i], ITEMINFO_SUBTYPE) == CARD_ENCHANT)
-				.@equip_card[.@i] = 0;// Armor Enchant System
+				.@equip_card[.@i] = 0;// Armadura Enchant System
 		}
 		getitem2 .@equip_id,1,1,.@equip_refine,0,.@equip_card[0],.@equip_card[1],.@equip_card[2],.@equip_card[3];
 
@@ -1167,134 +1168,134 @@ L_Socket:
 
 // Arch Bishop & Warlock Empowering :: relic_change
 //============================================================
-mora,124,82,4	script	Artifact Collector#blan	522,{
+mora,124,82,4	script	Coleccionista Artefacto#blan	522,{
 	if (checkweight(1201,1) == 0) {
-		mes "Reduce the amount of items that you have in your inventory before continuing.";
+		mes "Reduzca la cantidad de artículos que tiene en tu inventario antes de continuar.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much in your inventory.";
+		mes "Llevas demasiado en tu inventario.";
 		close;
 	}
 	disable_items;
 	emotion ET_DELIGHT;
-	mes "Those Mora Artifacts look so perfect!";
-	mes "But I know you want them to be even better!";
+	mes "¡Esos artefactos de Mora se ven tan perfectos!";
+	mes "¡Pero sé que quieres que sean aún mejores!";
 	next;
-	mes "[Artifact Collector]";
-	mes "Greetings Adventurer. We will be great friends in a moment after I tell you how to Empower your Artifacts!";
+	mes "[Coleccionista de artefactos]";
+	mes "Saludos de Adventurer. Seremos grandes amigos en un momento después de que le diga cómo potenciar sus artefactos!";
 	next;
-	switch(select("Let's do this!:Empower Artifacts?:Nope, not for me!")) {
+	switch(select("¡Hagámoslo!:Empower Artifacts?:¡No, no para mí!")) {
 	case 1:
 		break;
 	case 2:
 		emotion ET_OK;
-		mes "[Artifact Collector]";
-		mes "You seem like a pretty good judge of character.";
+		mes "[Coleccionista de artefactos]";
+		mes "Pareces un buen juez de carácter.";
 		next;
-		mes "[Artifact Collector]";
-		mes "For over 200 years I've been working with Artifacts here in Mora. Toiling to get the perfect +9!";
+		mes "[Coleccionista de artefactos]";
+		mes "Llevo más de 200 años trabajando con Artifacts aquí en Mora. ¡Toiling para conseguir el +9 perfecto!";
 		next;
-		select("Gulp... +9?!");
+		select("Gulp... ¡ +9!");
 		emotion ET_HUK, playerattached();
-		mes "[Artifact Collector]";
+		mes "[Coleccionista de artefactos]";
 		mes "My business is collecting the old relics and refining them to their essence!";
 		next;
 		emotion ET_CRY;
-		mes "[Artifact Collector]";
+		mes "[Coleccionista de artefactos]";
 		mes "Finding the perfect Artifact for me to experiment on is my life's work.";
 		mes "Plus seeing the wonder of our ancestor's legacy is also gratifying.";
 		next;
-		select("I can see how that could be fun.");
+		select("Puedo ver cómo podría ser divertido.");
 		emotion ET_GOODBOY;
-		mes "[Artifact Collector]";
-		mes "Thank you human.";
+		mes "[Coleccionista de artefactos]";
+		mes "Gracias humano.";
 		next;
-		mes "[Artifact Collector]";
-		mes "I've been doing this for over 200 years, and honestly the readily available supply is gone, and Artificer and Artifact Crafter won't trade me anymore...";
+		mes "[Coleccionista de artefactos]";
+		mes "He estado haciendo esto durante más de 200 años, y honestamente la oferta disponible se ha ido, y Artificer y Fabricante Artefactos no me cambiarán más...";
 		next;
 		emotion ET_THINK;
-		mes "[Artifact Collector]";
-		mes "But maybe the Humans that are starting to visit can bring in some new stock!";
+		mes "[Coleccionista de artefactos]";
+		mes "Pero tal vez los humanos que están empezando a visitar pueden traer algunas nuevas acciones!";
 		next;
-		select("Humans... Stock?");
+		select("Humanos... ¿ Stock?");
 		emotion ET_QUESTION, playerattached();
-		mes "[Artifact Collector]";
-		mes "Yes! If the humans can bring me new artifacts I can work on my ultimate achievement!";
+		mes "[Coleccionista de artefactos]";
+		mes "¡Sí! If the humans can bring me new artifacts I can work on my ultimate achievement!";
 		next;
-		select("Ultimate Achievement?");
+		select("¿El logro final?");
 		emotion ET_QUESTION, playerattached();
 		emotion ET_OK;
-		mes "[Artifact Collector]";
-		mes "Patience, we'll get to that...";
+		mes "[Coleccionista de artefactos]";
+		mes "Paciencia, llegaremos a eso...";
 		next;
-		mes "[Artifact Collector]";
+		mes "[Coleccionista de artefactos]";
 		mes "I am a collector, by trade, but my greatest achievement is empowering some artifacts with greater power!";
-		mes "I have only perfected my ability on a few Artifact types so far.";
+		mes "Sólo he perfeccionado mi habilidad en algunos tipos de artefactos hasta ahora.";
 		next;
-		mes "[Artifact Collector]";
-		mes "You might just be the human to help me complete my plan.";
+		mes "[Coleccionista de artefactos]";
+		mes "Podrías ser el humano para ayudarme a completar mi plan.";
 		next;
 		emotion ET_OTL;
-		mes "[Artifact Collector]";
-		mes "Oh how I love how fate works sometimes...";
+		mes "[Coleccionista de artefactos]";
+		mes "Oh cómo me encanta cómo funciona el destino a veces...";
 		next;
-		mes "[Artifact Collector]";
+		mes "[Coleccionista de artefactos]";
 		mes "+1, +2, +3, +4, +5, +6 those refinements are not strong enough to work on my craft.";
 		next;
 		emotion ET_OTL;
-		mes "[Artifact Collector]";
+		mes "[Coleccionista de artefactos]";
 		mes "But +7! +7 is rare and just barely strong enough to work in my crafting attempts.";
 		next;
-		select("I'm gonna be abused again...");
+		select("Voy a ser abusado de nuevo...");
 		emotion ET_SCRATCH, playerattached();
-		mes "[Artifact Collector]";
-		mes "Right you are! I know it is natural for you Humans to help a friend, even without the friend asking...";
+		mes "[Coleccionista de artefactos]";
+		mes "¡Así es! Sé que es natural que los humanos ayuden a un amigo, incluso sin que el amigo pregunte...";
 		next;
-		select("I'm not sure if...");
+		select("No estoy seguro si...");
 		emotion ET_QUESTION, playerattached();
-		mes "[Artifact Collector]";
-		mes "Of course I'll accept your help!  Find me...";
+		mes "[Coleccionista de artefactos]";
+		mes "¡Por supuesto que aceptaré tu ayuda! Encuéntrame...";
 		next;
 		mes "- Golden Rod Staff -";
 		mes "- Aqua Staff -";
-		mes "- Crimson Staff -";
+		mes "- Personal de Crimson -";
 		mes "- Forest Staff -";
-		mes "- Staff of Mercy -";
+		mes "- Personal de Mercy -";
 		mes "- Mace of Judgement -";
 		next;
-		select("Anything else?");
+		select("¿Algo más?");
 		emotion ET_QUESTION, playerattached();
-		mes "[Artifact Collector]";
-		mes "Well aside from the +7, there are very specific enchantments that need to be on the artifact that help catalyze the process.";
+		mes "[Coleccionista de artefactos]";
+		mes "Bueno, aparte de los +7, hay encantamientos muy específicos que necesitan estar en el artefacto que ayudan a catalizar el proceso.";
 		next;
-		mes "[Artifact Collector]";
-		mes "If either the +7 or the specific enchantment is missing I can't do it.";
+		mes "[Coleccionista de artefactos]";
+		mes "Si falta el +7 o el encantamiento específico, no puedo hacerlo.";
 		next;
-		select("So the Refining will be preserved?");
+		select("¿Entonces se conservará el Refining?");
 		emotion ET_HUK, playerattached();
 		emotion ET_FRET;
-		mes "[Artifact Collector]";
-		mes "No, but what you'll get back is so much better!";
+		mes "[Coleccionista de artefactos]";
+		mes "No, pero lo que vas a volver es mucho mejor!";
 		next;
-		mes "[Artifact Collector]";
-		mes "By now you are wondering more about the artifacts I'm looking for?";
+		mes "[Coleccionista de artefactos]";
+		mes "¿Ahora te estás preguntando más sobre los artefactos que estoy buscando?";
 		next;
 		emotion ET_QUESTION;
-		mes "[Artifact Collector]";
-		mes "Go ahead and ask!";
+		mes "[Coleccionista de artefactos]";
+		mes "¡Adelante y pregunta!";
 		next;
 		setarray .@artifacts[0],1657,16013,2007,2008,2009,2010;
 		setarray .@empowered[0],1660,16018,2011,2012,2013,2014;
 		while(1) {
-			set .@i, select("I don't think I'm interested:Staff of Mercy:Mace of Judgement:Golden Rod Staff:Aqua Staff:Crimson Staff:Forest Staff")-2;
+			set .@i, select("No creo que me interese.:Staff of Mercy:Mace of Judgement:Golden Rod Staff:Aqua Staff:Crimson Staff:Forest Staff")-2;
 			if (.@i == -1) {
 				emotion ET_QUESTION;
-				mes "[Artifact Collector]";
-				mes "Ok, well maybe someday you will be.";
+				mes "[Coleccionista de artefactos]";
+				mes "Bueno, quizás algún día lo estés.";
 				close;
 			}
-			mes "[Artifact Collector]";
+			mes "[Coleccionista de artefactos]";
 			mes getitemname(.@artifacts[.@i])+" must of course be refined to +7 or higher for me to distill it to an enchantment.";
 			next;
 			switch(.@i) {
@@ -1311,28 +1312,28 @@ mora,124,82,4	script	Artifact Collector#blan	522,{
 				set .@str$, "MATK+2%, INT+4";
 				break;
 			}
-			mes "[Artifact Collector]";
-			mes "It must also carry any of these enchantments: "+.@str$+" to be craftable by me.";
+			mes "[Coleccionista de artefactos]";
+			mes "También debe llevar cualquiera de estos encantos:"+.@str$+" to be craftable by me.";
 			next;
 			select(getitemname(.@empowered[.@i])+" attributes?");
 			callsub L_ShowInfo, .@empowered[.@i];
-			mes "[Artifact Collector]";
-			mes "But please if you do get one, please let me work on it, I'm begging you.";
+			mes "[Coleccionista de artefactos]";
+			mes "Pero por favor, si consigues uno, por favor déjame trabajar en él, te lo ruego.";
 			next;
 		}
 	case 3:
-		mes "[Artifact Collector]";
-		mes "Have yourself a great day. Bye~";
+		mes "[Coleccionista de artefactos]";
+		mes "Have yourself a great day. Adiós.";
 		close;
 	}
 	emotion ET_SPARK;
-	mes "[Artifact Collector]";
-	mes "Let me take a look at what you have brought me.";
+	mes "[Coleccionista de artefactos]";
+	mes "Déjame echar un vistazo a lo que me has traído.";
 	next;
 	if (!getequipisequiped(EQI_HAND_R)) {
 		emotion ET_FRET;
-		mes "[Artifact Collector]";
-		mes "I don't know what you are trying to do... I can't enhance what you don't have.";
+		mes "[Coleccionista de artefactos]";
+		mes "No sé qué intentas hacer... No puedo mejorar lo que no tienes.";
 		close;
 	}
 	set .@equip_id, getequipid(EQI_HAND_R);
@@ -1361,51 +1362,51 @@ mora,124,82,4	script	Artifact Collector#blan	522,{
 		break;
 	default:
 		emotion ET_FRET;
-		mes "[Artifact Collector]";
-		mes "The weapon you have isn't one of the Artifacts I can work with.";
+		mes "[Coleccionista de artefactos]";
+		mes "El arma que tienes no es uno de los artefactos con los que puedo trabajar.";
 		close;
 	}
 	if (.@equip_refine < 7) {
 		emotion ET_FRET;
-		mes "[Artifact Collector]";
-		mes "I must insist that the refine level of the Artifact be at least +7!";
+		mes "[Coleccionista de artefactos]";
+		mes "Debo insistir en que el nivel de refinación del artefacto sea al menos +7!";
 		close;
 	}
 	if (!.@empowered) {
 		emotion ET_FRET;
-		mes "[Artifact Collector]";
+		mes "[Coleccionista de artefactos]";
 		mes "These attributes just won't do for my research process, try re-randoming them.";
 		close;
 	}
 	emotion ET_SEXY;
-	mes "[Artifact Collector]";
-	mes "I'm tingling with excitement!";
-	mes "You've brought me everything I need!!";
+	mes "[Coleccionista de artefactos]";
+	mes "¡Estoy cantando de emoción!";
+	mes "¡Me has traído todo lo que necesito!";
 	next;
 	emotion ET_OK;
-	mes "[Artifact Collector]";
-	mes "If you are ready I am about to show you what I can do with your +" + .@equip_refine + " Artifact!";
+	mes "[Coleccionista de artefactos]";
+	mes "Si estás listo estoy a punto de mostrarte lo que puedo hacer con tu +" + .@equip_refine + " Artifact!";
 	next;
-	mes "[Artifact Collector]";
-	mes "I'm going to take your ^FF0000"+getequipname(EQI_HAND_R)+"^000000 and exchange it, are you ready?";
+	mes "[Coleccionista de artefactos]";
+	mes "Voy a tomar su "+getequipname(EQI_HAND_R)+"^000000 and exchange it, are you ready?";
 	next;
-	switch(select("NOOO!:Yes, I'm ready!:What will it be after?")) {
+	switch(select("¡No!:¡Sí, estoy listo!:¿Qué será después?")) {
 	case 1:
 		emotion ET_FRET;
-		mes "[Artifact Collector]";
-		mes "You've got to be kidding... you got my hopes up...";
+		mes "[Coleccionista de artefactos]";
+		mes "Tienes que estar bromeando... tienes mis esperanzas...";
 		close;
 	case 2:
 		break;
 	case 3:
 		callsub L_ShowInfo, .@empowered;
-		mes "[Artifact Collector]";
-		mes "Surely you want to go on?";
+		mes "[Coleccionista de artefactos]";
+		mes "¿Seguro que quieres seguir?";
 		next;
-		if(select("No, I don't.:Yes, do it!") == 1) {
+		if(select("No.:¡Sí, hazlo!") == 1) {
 			emotion ET_FRET;
-			mes "[Artifact Collector]";
-			mes "You've got to be kidding... you got my hopes up...";
+			mes "[Coleccionista de artefactos]";
+			mes "Tienes que estar bromeando... tienes mis esperanzas...";
 			close;
 		}
 		break;
@@ -1418,74 +1419,74 @@ mora,124,82,4	script	Artifact Collector#blan	522,{
 
 	delequip EQI_HAND_R;
 	getitem .@empowered,1;
-	mes "[Artifact Collector]";
-	mes "It is perfectly done, you will be so happy! Good bye friend~";
+	mes "[Coleccionista de artefactos]";
+	mes "Está perfectamente hecho, serás tan feliz! Adiós amigo.";
 	close;
 
 L_ShowInfo:
-	mes "[Artifact Collector]";
+	mes "[Coleccionista de artefactos]";
 	mes getitemname(getarg(0));
 	switch(getarg(0)) {
 	case 1660: //Wand_Of_Affection2
-		mes "One handed Staff / Attack : 30";
-		mes "Weight : 50 / Any Sex";
-		mes "Archbishop only";
-		mes "Weapon Level : 4 / ^ff0000Required Level: 130^000000";
+		mes "Una entrega Personal / Ataque : 30";
+		mes "Peso : 50 / Cualquier sexo";
+		mes "Sólo arzobispo";
+		mes "Nivel de arma : 4 / ^ff0000 Nivel requerido: 130^000";
 		mes "MATK + 180, INT + 4.";
-		mes "Adds 20% Heal Bonus.";
-		mes "If worn with Robes, Shoes, and Robe of Mercy Increase Heal Bonus by an additional 45% and SP consumption of 'Heal' by 50.";
+		mes "Añade un 20% de Hueso de Curación.";
+		mes "Si se usa con Robes, Zapatos y Robe of Mercy Aumentan el Hueso de Curación por un 45% adicional y el consumo de SP de 'Heal' por 50.";
 		mes "When receives close physical attack, Lv.1 Silentium will be excuted at a certain rate.";
 		mes "Recuces 3 seconds of delay after excuting Clearance, Laudaramus, and Laudaagnus skills.";
 		break;
 	case 16018: //Mace_Of_Judgement2
 		mes "Mace / Attack : 170";
-		mes "Weight : 120 / Any Sex";
-		mes "Archbishop only";
-		mes "Weapon Level : 4 / ^ff0000Required Level: 130^000000";
+		mes "Peso : 120 / Cualquier sexo";
+		mes "Sólo arzobispo";
+		mes "Nivel de arma : 4 / ^ff0000 Nivel requerido: 130^000";
 		mes "MATK + 180, STR + 2, INT + 2.";
-		mes "Physical and Magical Attacks have a chance to increase damage by 40% to Demon monsters for 7 seconds.";
-		mes "If worn with Judgement Golves, Shoes and Shawl, increase Damage against Undead by 30%.";
-		mes "Increase damage of Adoramus by 200%, and increase SP cost of Adoramus by 30.";
+		mes "Física and Magical Attacks have a chance to increase damage by 40% to Demon monsters for 7 seconds.";
+		mes "If worn with Judgement Golves, Zapatos and Shawl, increase Damage against Undead by 30%.";
+		mes "Aumentar el daño de Adoramus en 200%, y aumentar el costo de SP de Adoramus en 30.";
 		break;
 	case 2011: //Golden_Rod_Staff2
-		mes "Staff / Attack: 30";
-		mes "Weight : 90 / Any Sex";
-		mes "Warlock only";
-		mes "Weapon Level : 4 / ^ff0000Required Level : 130^000000";
+		mes "Personal / Ataque: 30";
+		mes "Peso : 90 / Cualquier sexo";
+		mes "Reloj de guerra sólo";
+		mes "Nivel de arma : 4 / ^ff0000";
 		mes "INT + 5, MATK + 270.";
-		mes "Increase Jupitel Thunder damage by 30%.";
-		mes "If worn with Golden Robe, Golden Shoes, and Golden Orb Increase Wind Magic damage by 60%.";
-		mes "Lower Earth Magic damage by 60% and resistance to Earth by 50%.";
+		mes "Aumente el daño Jupitel Thunder en un 30%.";
+		mes "If worn with Golden Robe, Golden Zapatos, and Golden Orb Increase Wind Magic damage by 60%.";
+		mes "Baja Tierra Daño mágico en un 60% y resistencia a la Tierra en un 50%.";
 		break;
 	case 2012: //Aqua_Staff2
-		mes "Staff / Attack : 30";
-		mes "Weight : 90 / Any Sex";
-		mes "Warlock only";
-		mes "Weapon Level : 4 / ^ff0000Required Level: 130^000000";
+		mes "Personal / Ataque : 30";
+		mes "Peso : 90 / Cualquier sexo";
+		mes "Reloj de guerra sólo";
+		mes "Nivel de arma : 4 / ^ff0000 Nivel requerido: 130^000";
 		mes "INT + 5, MATK + 270.";
-		mes "Increase Cold Bolt and Frost Diver damage by 30%.";
-		mes "If worn with Aqua Robe, Shoes, and Orb Increase Water Magic damage by 60%.";
-		mes "Lower Wind Magic damage by 60% and resistance to Wind by 50%.";
+		mes "Incrementar el daño de Cold Bolt y Frost Diver en 30%.";
+		mes "Si se usa con Aqua Robe, Zapatos y Orb aumentan los daños de Water Magic en un 60%.";
+		mes "Baja Viento Daño mágico en un 60% y resistencia al Viento en un 50%.";
 		break;
 	case 2013: //Crimson_Staff2
-		mes "Staff / Attack : 30";
-		mes "Weight : 90 / Any Sex";
-		mes "Warlock only";
-		mes "Weapon Level : 4 / ^ff0000Required Level: 130^000000";
+		mes "Personal / Ataque : 30";
+		mes "Peso : 90 / Cualquier sexo";
+		mes "Reloj de guerra sólo";
+		mes "Nivel de arma : 4 / ^ff0000 Nivel requerido: 130^000";
 		mes "INT + 5, MATK + 270.";
-		mes "Increase Fire Bolt and Fireball damage by 30%.";
-		mes "If worn with Crimson Robe, Shoes, and Orb Increase Fire Magic damage by 60%.";
-		mes "Lower Water Magic damage by 60% and resistance to Water by 50%.";
+		mes "Aumentar el Bolt de Fuego y el daño de bola de fuego en un 30%.";
+		mes "If worn with Crimson Robe, Zapatos, and Orb Increase Fire Magic damage by 60%.";
+		mes "Bajo Agua Daño Mágico en un 60% y resistencia al Agua en un 50%.";
 		break;
 	case 2014: //Forest_Staff2
-		mes "Staff / Attack : 30";
-		mes "Weight : 90 / Any Sex";
-		mes "Warlock only";
-		mes "Weapon Level : 4 / ^ff0000Required Level: 130^000000";
+		mes "Personal / Ataque : 30";
+		mes "Peso : 90 / Cualquier sexo";
+		mes "Reloj de guerra sólo";
+		mes "Nivel de arma : 4 / ^ff0000 Nivel requerido: 130^000";
 		mes "INT + 5, MATK + 270.";
-		mes "Increase Earth Spike and Heaven's Drive damage by 30%.";
-		mes "If worn with Forest Robe, Shoes, and Orb Increase Earth Magic damage by 60%.";
-		mes "Lower Fire Magic damage by 60% and resistance to Fire by 50%.";
+		mes "Aumente el daño de la Tierra Spike y la Conducción del Cielo en un 30%.";
+		mes "Si se usa con Forest Robe, Zapatos y Orb Aumentan el daño de Earth Magic en un 60%.";
+		mes "Bajo Incendio Daño mágico en un 60% y resistencia al Fuego en un 50%.";
 		break;
 	}
 	next;
@@ -1528,94 +1529,94 @@ function	script	F_Mora_Enchant	{
 	getitem2 getarg(0),1,1,0,0,0,.@enchants[1],.@enchants[2],.@enchants[3];
 	return 1;
 }
-mora,105,176,4	script	Master Tailor#pa0829	509,{
+mora,105,176,4	script	Sastre Maestro#pa0829	509,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "You have too many kinds of things with you to do that. Throw out some of them and try again.";
+		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much weight to do that. Reduce the weight and try again.";
+		mes "Estás cargando demasiado peso para hacer eso. Reduzca el peso y vuelve a intentarlo.";
 		close;
 	}
 	if (countitem(6380) < 5 || countitem(15024) < 1) {
-		mes "[Master Tailor]";
-		mes "With my touch, I can turn a typical army padding into a piece of art. I'm Kay the Master Tailor, creating art with army paddings.";
+		mes "[Sastre Maestro]";
+		mes "Con mi toque, puedo convertir un típico ejército en una pieza de arte. Soy Kay el Maestro Tailor, creando arte con rellenos del ejército.";
 		next;
-		mes "[Master Tailor]";
-		mes "Well, what's in a name? I can turn your army padding into a piece of art if you bring ^ff00005 Mora Coins and an Army Padding^000000.";
+		mes "[Sastre Maestro]";
+		mes "Bueno, ¿cómo se llama? Puedo convertir tu ejército en un pedazo de arte si traes ^ff00005 Mora monedas y un ejército Padding^000000.";
 		if (countitem(6380)) {
 			next;
-			mes "[Master Tailor]";
-			mes "I happen to have a few army paddings in stock. Would you like to buy one? The price is 1 Mora Coin. So cheap.";
+			mes "[Sastre Maestro]";
+			mes "I happen to have a few army paddings in stock. ¿Te gustaría comprarone? The price is 1 Mora Coin. So cheap.";
 			next;
-			switch(select("Maybe next time.:I'll buy one now.")) {
+			switch(select("Quizá la próxima vez.:Voy a comprar uno ahora.")) {
 	 		case 1:
-				mes "[Master Tailor]";
-				mes "Okay, I understand.";
-				mes "Come back for one if you change your mind.";
+				mes "[Sastre Maestro]";
+				mes "Vale, lo entiendo.";
+				mes "Vuelve por uno si cambias de opinión.";
 				close;
 			case 2:
 				delitem 6380,1; //Mora_Coin
 				getitem 15024,1; //Army_Padding
-				mes "[Master Tailor]";
-				mes "Here it is.";
-				mes "It's very nice and fluffy. Please come back.";
+				mes "[Sastre Maestro]";
+				mes "Aquí está.";
+				mes "Es muy agradable y suave. Por favor, vuelve.";
 				close;
 			}
 		}
 		close;
 	}
-	mes "[Master Tailor]";
-	mes "Have you come to add art to one of your army paddings?";
+	mes "[Sastre Maestro]";
+	mes "¿Has venido a añadir arte a uno de tus paddings del ejército?";
 	next;
-	switch(select("Please tell me more.:Yes, I have.")) {
+	switch(select("Por favor, dime más.:Sí, lo hice.")) {
 	case 1:
-		mes "[Master Tailor]";
-		mes "A typical army padding isn't warm enough. It feels rough on your skin and doesn't look good. And artistic value? It has next to none.";
+		mes "[Sastre Maestro]";
+		mes "Un padding típico del ejército no es lo suficientemente caliente. Se siente duro en tu piel y no se ve bien. ¿Y valor artístico? No tiene al lado de nadie.";
 		next;
-		mes "[Master Tailor]";
-		mes "However, I'll embroider it with velvet threads, and add three options to it.";
+		mes "[Sastre Maestro]";
+		mes "Sin embargo, lo borré con hilos de terciopelo y le añadiré tres opciones.";
 		next;
-		mes "[Master Tailor]";
-		mes "Bring me ^8888005 Mora Coins^000000 and an Army Padding, and we can add some art together!";
+		mes "[Sastre Maestro]";
+		mes "Tráeme un artículo seleccionado, y podemos añadir un poco de arte.";
 		close;
 	case 2:
-		mes "[Master Tailor]";
-		mes "I'm telling you just in case - I'll do whatever I need to do with your army padding, whether it's brand-new or has been mended before.";
+		mes "[Sastre Maestro]";
+		mes "Te lo digo por si acaso... Haré lo que sea que tenga que ver con tu puñetazo del ejército, ya sea nuevo o haya sido arreglado antes.";
 		next;
-		mes "[Master Tailor]";
-		mes "So if you have with you an army padding mended to your liking, put it in a safe place and come back.";
+		mes "[Sastre Maestro]";
+		mes "Así que si tienes un ejército acolchado a tu gusto, ponlo en un lugar seguro y vuelve.";
 		next;
-		mes "[Master Tailor]";
-		mes "And another thing - once I fail to add art to it, it becomes unusable... you'll need to buy a new one in that case.";
+		mes "[Sastre Maestro]";
+		mes "Y otra cosa - una vez que no agregue arte a ella, se vuelve inutilizable ... tendrá que comprar una nueva en ese caso.";
 		next;
-		switch(select("Come on, what's the rush?:Okay! Let's do it!!")) {
+		switch(select("Vamos, ¿cuál es la prisa?:¡Está bien! ¡Hagámoslo!")) {
 		case 1:
-			mes "[Master Tailor]";
-			mes "What's wrong with you?";
-			mes "The villagers keep me busy enough.";
+			mes "[Sastre Maestro]";
+			mes "¿Qué te pasa?";
+			mes "Los aldeanos me mantienen ocupado.";
 			close;
 		case 2:
 			if (countitem(6380) < 5 || countitem(15024) == 0) {
-				mes "[Master Tailor]";
-				mes "It looks like you don't have everything you need.";
+				mes "[Sastre Maestro]";
+				mes "Parece que no tienes todo lo que necesitas.";
 				next;
-				mes "[Master Tailor]";
-				mes "You have to have 5 Mora Coins and an Army Padding with you before I can do my work.";
+				mes "[Sastre Maestro]";
+				mes "Tienes que tener 5 monedas de Mora y un ejercito contigo antes de que pueda hacer mi trabajo.";
 				close;
 			}
 			if (callfunc("F_Mora_Enchant",15024) == 0) {
-				mes "[Master Tailor]";
+				mes "[Sastre Maestro]";
 				mes "Oh......";
-				mes "I can't believe I messed up.";
+				mes "No puedo creer que lo haya estropeado.";
 				next;
-				mes "[Master Tailor]";
-				mes "I want to be alone. Go away!";
+				mes "[Sastre Maestro]";
+				mes "Quiero estar solo. ¡Vete!";
 				close;
 			}
-			mes "[Master Tailor]";
-			mes "My art looks great.";
+			mes "[Sastre Maestro]";
+			mes "Mi arte se ve genial.";
 			close;
 		}
 	}
@@ -1624,69 +1625,69 @@ mora,105,176,4	script	Master Tailor#pa0829	509,{
 mora,123,177,6	script	Pendant Crafter#pa0829	509,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "You have too many kinds of things with you to do that. Throw out some of them and try again.";
+		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much weight to do that. Reduce the weight and try again.";
+		mes "Estás cargando demasiado peso para hacer eso. Reduzca el peso y vuelve a intentarlo.";
 		close;
 	}
 	if (countitem(6380) < 5 || countitem(2858) == 0) {
 		mes "[Pendant Crafter]";
-		mes "My job is to polish the stone in a Guardian's Pendant, and then carve a symbol with special power on it.";
+		mes "Mi trabajo es pulir la piedra en el colgante de un guardián, y luego tallar un símbolo con poder especial en ella.";
 		next;
 		mes "[Pendant Crafter]";
 		mes "The process gives the Guardian's Pendant more power than an ordinary accessory.";
 		next;
 		mes "[Pendant Crafter]";
-		mes "If you're interested, I can work on your pendant for ^ff00005 Mora Coins^000000. Of course you need to have a Guardian's Pendant so I can work on with you.";
+		mes "Si te interesa, puedo trabajar en tu colgante para ^ff00005 Mora Coins^000000. Por supuesto que necesitas tener un colgante de Guardian para que pueda trabajar contigo.";
 		close;
 	}
 	mes "[Pendant Crafter]";
-	mes "Have you come to have your Guardian's Pendant upgraded?";
+	mes "¿Has venido a mejorar el colgante de tu Guardián?";
 	next;
-	switch(select("Please tell me more.:Yes, I have.")) {
+	switch(select("Por favor, dime más.:Sí, lo hice.")) {
 	case 1:
 		mes "[Pendant Crafter]";
-		mes "My job is to polish the stone in a Guardian's Pendant, and then carve a symbol with special power on it.";
+		mes "Mi trabajo es pulir la piedra en el colgante de un guardián, y luego tallar un símbolo con poder especial en ella.";
 		next;
 		mes "[Pendant Crafter]";
 		mes "The process gives the Guardian's Pendant more power than an ordinary accessory.";
 		next;
 		mes "[Pendant Crafter]";
-		mes "If you're interested, I can work on your pendant for ^ff00005 Mora Coins^000000. Of course you need to have a Guardian's Pendant so I can work on with you.";
+		mes "Si te interesa, puedo trabajar en tu colgante para ^ff00005 Mora Coins^000000. Por supuesto que necesitas tener un colgante de Guardian para que pueda trabajar contigo.";
 		close;
 	case 2:
 		mes "[Pendant Crafter]";
-		mes "I'm telling you just in case - ";
+		mes "Te lo digo por si acaso...";
 		mes "If I work on a Guardian's Pendant that's been upgraded before, it loses its original power.";
 		next;
 		mes "[Pendant Crafter]";
-		mes "And worse, it can lose its power and become an ordinary pendant. Of course, stone is not as susceptible to damage as cloth, so you won't lose the pendant itself.";
+		mes "Y peor, puede perder su poder y convertirse en un colgante ordinario. Por supuesto, la piedra no es tan susceptible al daño como la tela, así que no perderás el colgante en sí mismo.";
 		next;
-		switch(select("Come on, what's the rush?:Okay! Let's do it!!")) {
+		switch(select("Vamos, ¿cuál es la prisa?:¡Está bien! ¡Hagámoslo!")) {
 		case 1:
 			mes "[Pendant Crafter]";
-			mes "Come back when you're not in a hurry. I always have a lot of time on my hands.";
+			mes "Vuelve cuando no tengas prisa. Siempre tengo mucho tiempo en mis manos.";
 			close;
 		case 2:
 			if (countitem(6380) < 5 || countitem(2858) == 0) {
 				mes "[Pendant Crafter]";
-				mes "It looks like you don't have everything you need.";
+				mes "Parece que no tienes todo lo que necesitas.";
 				next;
 				mes "[Pendant Crafter]";
-				mes "You must have 5 Mora Coins and a Guardian's Pendant with you before I can do my work.";
+				mes "Debes tener 5 monedas de Mora y un colgante de Guardian contigo antes de que pueda hacer mi trabajo.";
 				close;
 			}
 			if (callfunc("F_Mora_Enchant",2858) == 0) {
 				getitem 2858,1; //Pendant_Of_Guardian
 				mes "[Pendant Crafter]";
-				mes "What~!!";
-				mes "What on earth is wrong with it!!";
+				mes "¡Qué!";
+				mes "¡Qué demonios tiene de malo!";
 				close;
 			}
 			mes "[Pendant Crafter]";
-			mes "Looks like I did it!";
+			mes "¡Parece que lo hice!";
 			close;
 		}
 	}
@@ -1695,86 +1696,86 @@ mora,123,177,6	script	Pendant Crafter#pa0829	509,{
 mora,134,166,4	script	Bulberry Westhood#pa0829	509,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "You have too many kinds of things with you to do that. Throw out some of them and try again.";
+		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "You are carrying too much weight to do that. Reduce the weight and try again.";
+		mes "Estás cargando demasiado peso para hacer eso. Reduzca el peso y vuelve a intentarlo.";
 		close;
 	}
 	if (countitem(6380) < 5 || countitem(2568) == 0) {
 		mes "[Bulberry Westhood]";
-		mes "I'm Bulberry Westhood, keeping the tradition of quality hoods alive.";
+		mes "Soy Bulberry Westhood, manteniendo viva la tradición de capuchas de calidad.";
 		next;
 		mes "[Bulberry Westhood]";
-		mes "I only handle quality items - not random scarfs from a marketplace.";
+		mes "Sólo manejo artículos de calidad - no bufandas aleatorias de un mercado.";
 		next;
 		mes "[Bulberry Westhood]";
-		mes "If you have anything that you think is of high enough quality, come find me with ^ff00005 Mora Coins^000000.";
+		mes "Si tú tiene algo que tú piensa que es de la suficientemente alta calidad, ven a buscarme con ^ff00005 Mora Coins^000000.";
 		next;
 		mes "[Bulberry Westhood]";
-		mes "I can improve its high quality with my own hands.";
+		mes "Puedo mejorar su alta calidad con mis propias manos.";
 		close;
 	}
 	mes "[Bulberry Westhood]";
-	mes "So you have a Loki's Scarf 1042 Special Edition. You really have an eye for quality. Can I start working on it right away?";
+	mes "Así que tienes una Edición Especial Scarf 1042 de Loki. Realmente tienes un ojo por la calidad. ¿Puedo empezar a trabajar de inmediato?";
 	next;
-	switch(select("I don't get it.:Yes, please.")) {
+	switch(select("No lo entiendo.:Sí, por favor.")) {
 	case 1:
 		mes "[Bulberry Westhood]";
-		mes "Like I said, I only handle quality items - not random scarfs from a marketplace.";
+		mes "Like I said, Sólo manejo artículos de calidad - no bufandas aleatorias de un mercado.";
 		next;
 		mes "[Bulberry Westhood]";
-		mes "This Loki's Scarf you have is awesome. It's a limited edition product with Loki's crest on it!";
+		mes "La bufanda de EstoLoki que tienes es impresionante. ¡Es un producto de edición limitada con la cresta de Loki!";
 		next;
 		mes "[Bulberry Westhood]";
-		mes "My specialty is bringing out the hidden power at the small cost of... ";
+		mes "Mi especialidad está sacando el poder oculto al pequeño costo de...";
 		mes "5 Mora Coins.";
 		next;
 		mes "[Bulberry Westhood]";
-		mes "Come back if you change your mind.";
+		mes "Regresa si cambias de opinión.";
 		close;
 	case 2:
 		mes "[Bulberry Westhood]";
-		mes "I'm telling you just in case - ";
+		mes "Te lo digo por si acaso...";
 		mes "If I work on a Loki's Scarf that's been upgraded before, it loses its original power.";
 		next;
 		mes "[Bulberry Westhood]";
-		mes "And worse, it can lose all its power becoming an ordinary scarf.";
+		mes "Y peor, puede perder todo su poder convirtiéndose en una bufanda ordinaria.";
 		next;
 		mes "[Bulberry Westhood]";
-		mes "Of course, the Loki's Scarf is a quality item, so you won't lose the scarf itself in the process.";
+		mes "Por supuesto, el Scarf de Loki es un elemento de calidad, así que no perderás la bufanda en el proceso.";
 		next;
-		switch(select("Maybe later, sir...:I'd like to own a quality item!")) {
+		switch(select("Tal vez más tarde, señor...:I'd like to own a quality item!")) {
 		case 1:
 			mes "[Bulberry Westhood]";
 			mes "Ha...!";
-			mes "You say 'later' when you can have the best quality item right away? Well, have it your own way.";
+			mes "¿Dices "más tarde" cuando puedes tener el mejor artículo de calidad de inmediato? Bueno, tenlo a tu manera.";
 			close;
 		case 2:
 			if (countitem(6380) < 5 || countitem(2568) == 0) {
 				mes "[Bulberry Westhood]";
-				mes "It looks like you don't everything you need.";
+				mes "Parece que no necesitas todo.";
 				next;
 				mes "[Bulberry Westhood]";
-				mes "You must have 5 Mora Coins and a Loki's Scarf with you before you can have the best quality item.";
+				mes "Tú debe tener 5 monedas de Mora y una bufanda de Loki con tú antes de que pueda tener el mejor artículo de calidad.";
 				close;
 			}
 			if (callfunc("F_Mora_Enchant",2568) == 0) {
 				getitem 2568,1; //Muffler_Of_Roki
 				mes "[Bulberry Westhood]";
-				mes "Aaarrgghh, this is impossible!";
-				mes "My! My Loki's Scarf!....";
+				mes "¡¡¡Aaarrgghh, esto es imposible!";
+				mes "¡Mi! ¡La bufanda de mi Loki!...";
 				next;
 				mes "[Bulberry Westhood]";
-				mes "Oh, I apologize for my disgraceful behavior. I was too upset.";
+				mes "Me disculpo por mi comportamiento desagradecido. Estaba muy molesto.";
 				next;
 				mes "[Bulberry Westhood]";
-				mes "Fortunately, it's still in its original state before I started working on it. It's not torn or stretched. It's a quality item after all. Oh ho ho~";
+				mes "Afortunadamente, todavía está en su estado original antes de empezar a trabajar en él. No está roto ni estirado. Es un artículo de calidad después de todo. Oh ho ho...";
 				close;
 			}
 			mes "[Bulberry Westhood]";
-			mes "Wow~ mission complete!";
+			mes "¡Una misión completa!";
 			close;
 		}
 	}

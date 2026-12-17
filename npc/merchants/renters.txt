@@ -28,205 +28,205 @@
 
 // PecoPeco Breeder (for Knights) :: breeder
 //============================================================
-prontera,55,350,5	script	Peco Peco Breeder#knt	105,{
+prontera,55,350,5	script	Criador Peco Peco#knt	105,{
 	if(Upper==0) set .@price,2500; //Normal Peco - default price
 	if(Upper==1) set .@price,2500; //Armored Peco
 	if(Upper==2) set .@price,2500; //Baby Peco
 
-	mes "[Peco Peco Breeder]";
+	mes "[Criador Peco Peco]";
 	if (BaseJob == Job_Knight && Class < Job_Rune_Knight) {
-		mes "Welcome.";
+		mes "Bienvenido.";
 		mes "Honorable Knight,";
-		mes "would you like to rent";
-		mes "a Peco Peco? The rental";
-		mes "fee is "+.@price+" zeny.";
+		mes "¿te gustaría alquilar";
+		mes "un Peco Peco? La tarifa";
+		mes "de alquiler es "+.@price+" zeny.";
 		next;
-		switch(select("Rent Peco Peco:Cancel")) {
+		switch(select("Alquilar Peco Peco:Cancelar")) {
 		case 1:
 			if (Zeny < .@price) {
-				mes "[Peco Peco Breeder]";
-				mes "You do not";
-				mes "have enough zeny.";
-				mes "Are you...";
-				mes "bankrupt?";
+				mes "[Criador Peco Peco]";
+				mes "No";
+				mes "tienes suficiente zeny.";
+				mes "¿Estás...";
+				mes "en bancarrota?";
 				close;
 			}
 			else if(getskilllv("KN_RIDING") == 0) {
-				mes "[Peco Peco Breeder]";
-				mes "I'm sorry, but you're";
-				mes "not eligible for this";
-				mes "service. Please go learn";
-				mes "the Peco Peco Ride skill first.";
+				mes "[Criador Peco Peco]";
+				mes "Lo siento, pero no";
+				mes "eres elegible para este";
+				mes "servicio. Por favor ve a aprender";
+				mes "la skill Peco Peco Ride primero.";
 				close;
 			}
 			else if(checkriding()) {
-				mes "[Peco Peco Breeder]";
-				mes "You're already";
-				mes "mounted on a";
+				mes "[Criador Peco Peco]";
+				mes "Ya estás";
+				mes "montado en un";
 				mes "Peco Peco.";
 				close;
 			}
 			else if(ismounting()) {
-				mes "[Peco Peco Breeder]";
-				mes "Please remove your cash mount.";
+				mes "[Criador Peco Peco]";
+				mes "Por favor quita tu montura cash.";
 				close;
 			}
 			set Zeny, Zeny-.@price;
 			setriding;
 			close;
 		case 2:
-			mes "[Peco Peco Breeder]";
-			mes "I see.";
-			mes "Well then,";
-			mes "have a good day.";
+			mes "[Criador Peco Peco]";
+			mes "Ya veo.";
+			mes "Bueno entonces,";
+			mes "que tengas un buen día.";
 			close;
 		}
 	} else {
-		mes "I'm sorry, but these";
-		mes "Peco Pecos are only";
-		mes "available for Knights";
-		mes "and Lord Knights.";
+		mes "Lo siento, pero estos";
+		mes "Peco Peco solo están";
+		mes "disponibles para Knights";
+		mes "y Lord Knights.";
 		close;
 	}
 }
 
 // Grand PecoPeco Breeder (for Crusaders)
 //============================================================
-prontera,232,318,3	script	Peco Peco Breeder#cru	105,{
+prontera,232,318,3	script	Criador Peco Peco#cru	105,{
 	if(Upper==0) set .@price,3500; //Normal Peco - default price
 	if(Upper==1) set .@price,3500; //Armored Peco
 	if(Upper==2) set .@price,3500; //Baby Peco
 
-	mes "[Peco Peco Breeder]";
+	mes "[Criador Peco Peco]";
 	if (BaseJob == Job_Crusader && Class < Job_Rune_Knight) {
-		if(Upper != 1 ) mes "Welcome, Crusader.";
-		else mes "Welcome, Paladin.";
-		mes "We have a special";
-		mes "Peco Peco prepared";
-		mes "for you. To rent one";
-		mes "will cost "+.@price+" zeny.";
+		if(Upper != 1 ) mes "Bienvenido, Crusader.";
+		else mes "Bienvenido, Paladin.";
+		mes "Tenemos un Peco Peco";
+		mes "especial preparado";
+		mes "para ti. Alquilar uno";
+		mes "costará "+.@price+" zeny.";
 		next;
-		switch(select("Rent a PecoPeco:Quit")) {
+		switch(select("Alquilar un PecoPeco:Salir")) {
 		case 1:
 			if (Zeny < .@price) {
-				mes "[Peco Peco Breeder]";
-				mes "You do not";
-				mes "have enough zeny.";
-				mes "If you would like";
-				mes "a Peco Peco please";
-				mes "bring "+.@price+" zeny...";
+				mes "[Criador Peco Peco]";
+				mes "No";
+				mes "tienes suficiente zeny.";
+				mes "Si te gustaría";
+				mes "un Peco Peco por favor";
+				mes "trae "+.@price+" zeny...";
 				close;
 			}
 			else if(getskilllv("KN_RIDING") == 0) {
-				mes "[Peco Peco Breeder]";
-				mes "You must first learn";
-				mes "to ride a PecoPeco before";
-				mes "I can rent one to you.";
+				mes "[Criador Peco Peco]";
+				mes "Primero debes aprender";
+				mes "a montar un PecoPeco antes";
+				mes "de que pueda alquilarte uno.";
 				close;
 			}
 			else if(checkriding()) {
-				mes "[Peco Peco Breeder]";
-				mes "You are already";
-				mes "mounted on a Peco Peco.";
+				mes "[Criador Peco Peco]";
+				mes "Ya estás";
+				mes "montado en un Peco Peco.";
 				close;
 			}
 			else if(ismounting()) {
-				mes "[Peco Peco Breeder]";
-				mes "Please remove your cash mount.";
+				mes "[Criador Peco Peco]";
+				mes "Por favor quita tu montura cash.";
 				close;
 			}
 			set Zeny, Zeny-.@price;
 			setriding;
 			close;
 		case 2:
-			mes "[Peco Peco Breeder]";
-			mes "See you around.";
+			mes "[Criador Peco Peco]";
+			mes "Nos vemos.";
 			close;
 		}
 	} else {
-		mes "What can I do for you?";
-		mes "Please be aware that";
-		mes "this Peco Peco rental";
-		mes "service is strictly for";
-		mes "Crusaders and Paladins.";
+		mes "¿Qué puedo hacer por ti?";
+		mes "Ten en cuenta que";
+		mes "este servicio de alquiler";
+		mes "de Peco Peco es estrictamente";
+		mes "para Crusaders y Paladins.";
 		close;
 	}
 }
 
 // Falcon Master :: breeder
-//============================================================
-hu_in01,381,304,5	script	Falcon Breeder#hnt	105,{
+//=============================================================
+hu_in01,381,304,5	script	Criador de Falcon#hnt	105,{
 	if(Upper==0) set .@price,2500; //Normal Falcon - default price
 	if(Upper==1) set .@price,2500; //Scarf Falcon
 	if(Upper==2) set .@price,2500; //Baby Falcon
 
-	mes "[Falcon Breeder]";
+	mes "[Criador de Falcon]";
 	if (BaseJob == Job_Hunter) {
 		if (checkwug()) {
 			mes "Um...";
-			mes "You can't rent a Falcon";
-			mes "until you dismiss your warg first!";
+			mes "¡No puedes alquilar un Falcon";
+			mes "hasta que despidas a tu warg primero!";
 			close;
 		}
-		mes "Do you need a Falcon?";
-		mes "You can rent your own";
-		mes "trusty bird of prey for a";
-		mes "fee of just "+.@price+" zeny~";
+		mes "¿Necesitas un Falcon?";
+		mes "Puedes alquilar tu propia";
+		mes "ave de presa de confianza por una";
+		mes "tarifa de solo "+.@price+" zeny~";
 		next;
-		switch(select("Rent Falcon:Cancel")) {
+		switch(select("Alquilar Falcon:Cancelar")) {
 		case 1:
 			if (checkwug()) {
-				mes "[Falcon Breeder]";
+				mes "[Criador de Falcon]";
 				mes "Um...";
-				mes "You can't rent a Falcon";
-				mes "until you dismiss your warg first!";
+				mes "¡No puedes alquilar un Falcon";
+				mes "hasta que despidas a tu warg primero!";
 				close;
 			}
 			if (Zeny < .@price) {
-				mes "[Falcon Breeder]";
-				mes "What is this?";
-				mes "You don't have";
-				mes "enough zeny?!";
-				mes "You better start";
-				mes "hunting money";
-				mes "instead of monsters~";
+				mes "[Criador de Falcon]";
+				mes "¿Qué es esto?";
+				mes "¡¿No tienes";
+				mes "suficiente zeny?!";
+				mes "Mejor empieza a";
+				mes "cazar dinero";
+				mes "en vez de monstruos~";
 				close;
 			}
 			else if(getskilllv("HT_FALCON") == 0) {
-				mes "[Falcon Breeder]";
-				mes "Gosh~";
-				mes "Go learn how to";
-				mes "manage a Falcon";
-				mes "first! I can't rent one";
-				mes "to you if you can't";
-				mes "handle it, you know.";
+				mes "[Criador de Falcon]";
+				mes "¡Caray~";
+				mes "Ve a aprender a";
+				mes "manejar un Falcon";
+				mes "primero! No puedo alquilarte";
+				mes "uno si no puedes";
+				mes "controlarlo, ¿sabes?";
 				close;
 			}
 			else if(checkfalcon()) {
-				mes "[Falcon Breeder]";
+				mes "[Criador de Falcon]";
 				mes "Um...";
-				mes "You already have";
-				mes "a Falcon. It's right";
-				mes "there, can't you see it?";
+				mes "Ya tienes";
+				mes "un Falcon. Está ahí";
+				mes "mismo, ¿no lo ves?";
 				close;
 			}
 			set Zeny, Zeny-.@price;
 			setfalcon;
 			close;
 		case 2:
-			mes "[Falcon Breeder]";
-			mes "W-wait, where're";
-			mes "you goin'? These";
-			mes "Falcons are top notch,";
-			mes "I guarantee it! C'mon, yo~";
+			mes "[Criador de Falcon]";
+			mes "E-espera, ¿a dónde";
+			mes "vas? Estos";
+			mes "Falcon son de primera,";
+			mes "¡lo garantizo! Vamos, yo~";
 			close;
 		}
 	} else {
-		mes "Young fool!";
-		mes "Falcons can only";
-		mes "be used by Hunters";
-		mes "and Snipers, capish?";
-		mes "...Heh heh, jealous?";
+		mes "¡Joven tonto!";
+		mes "Los Falcon solo";
+		mes "pueden ser usados por Hunters";
+		mes "y Snipers, ¿capisci?";
+		mes "...Je je, ¿celos?";
 		close;
 	}
 }

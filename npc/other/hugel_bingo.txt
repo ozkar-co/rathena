@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Hugel Bingo script
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= SinSloth
 //===== Current Version: =====================================
@@ -22,11 +23,11 @@
 //= 1.9 Some optimization/standardization. [Euphy]
 //============================================================
 
-que_bingo,48,84,5	script	Bingo Waiting Room	124,{
+que_bingo,48,84,5	script	Sala Espera Bingo	124,{
 	end;
 
 OnInit:
-	waitingroom "Bingo Waiting Room - 5 People",50,"Bingo Waiting Room::OnWarp",5,1000;
+	waitingroom "Sala de Espera Bingo - 5 Personas",50,"Sala Espera Bingo::OnWarp",5,1000;
 	end;
 
 OnWarp:
@@ -85,10 +86,10 @@ OnTouch:
 L_Fill:
 	set @bingo_fill,callfunc("Func_Bingo",@bingo_case);
 	if (!@bingo_fill) {
-		mes "The numbers you have entered";
-  		mes "exceed the limit, or you have";
-		mes "already entered these numbers.";
-		mes "Please enter your numbers again.";
+		mes "Los números que ingresaste";
+  		mes "superan el límite, o ya";
+		mes "ya ingresaste estos números.";
+		mes "Ingresa tus números de nuevo.";
 		next;
 	} else if (@bingo_fill) {
 		if(@bingoplate[25] < 10) set @bingo_e5$,"0"+@bingoplate[25]+""; else set @bingo_e5$,@bingoplate[25];
@@ -142,7 +143,7 @@ OnTimer192000:
 	end;
 
 OnTimer200000:
-	mapannounce "que_bingo","Eukran: I'm sorry, but the game has been canceled. Please come again and enjoy a game of Bingo with us!",1,0xFFAB54;
+	mapannounce "que_bingo","Eukran: Lo siento, pero el juego fue cancelado. Por favor vuelve again and enjoy a game of Bingo with us!",1,0xFFAB54;
 	end;
 
 OnTimer202000:
@@ -270,7 +271,7 @@ OnTimer445000:
 	end;
 
 OnTimer460000:
-	mapannounce "que_bingo","Eukran: I'm sorry, but this game has ended without a winner. Thanks for playing, everyone~",1,0xFFAB54;
+	mapannounce "que_bingo","Eukran: Lo siento, pero este juego terminó sin ganador. Thanks for playing, everyone~",1,0xFFAB54;
 	donpcevent "1a#bingo::OnInit";
 	areawarp "que_bingo",44,115,54,126,"que_bingo",40,121;
 	set $@hu_bingoa,0;
@@ -457,17 +458,17 @@ OnTouch:
 	mes "["+@bingo_c1$+"] ["+@bingo_c2$+"] ["+@bingo_c3$+"] ["+@bingo_c4$+"] ["+@bingo_c5$+"]";
 	mes "["+@bingo_d1$+"] ["+@bingo_d2$+"] ["+@bingo_d3$+"] ["+@bingo_d4$+"] ["+@bingo_d5$+"]";
 	mes "["+@bingo_e1$+"] ["+@bingo_e2$+"] ["+@bingo_e3$+"] ["+@bingo_e4$+"] ["+@bingo_e5$+"]";
-	mes "[Currently Finished Lines - "+@bingowin+" ]";
+	mes "[Líneas Completadas - "+@bingowin+" ]";
 	if ($@bingoresult > 15) {
 		if (@bingowin > 4) {
 			next;
-			mes "We just have made 5 lines!";
-			mes "Say ^ff0000Bingo^000000!";
-			mes "W-we just matched";
-			mes "5 numbers in a row!";
-			mes "Quickly, say ''^FF0000Bingo^000000!''";
-			mes "Remember, you'll only";
-			mes "have one chance to say it!";
+			mes "¡Acabamos de hacer 5 líneas!";
+			mes "¡Di ^ff0000Bingo^000000!";
+			mes "A-acabamos de completar";
+			mes "¡5 números en fila!";
+			mes "Rápido, di ''^FF0000Bingo^000000!''";
+			mes "Recuerda, solo";
+			mes "tienes una chance de decirlo!";
 			input @bingoyell$;
 			if (@bingoyell$ == "Bingo") {
 				if ($@hu_bingoa == 5) {
@@ -479,20 +480,20 @@ OnTouch:
 
 				} else if ($@hu_bingoa == 6) {
 					next;
-					mes "Oh no! I'm sorry, but";
-					mes "someone already yelled";
-					mes "''bingo'' before you did.";
-					mes "I'm sorry, but you missed";
-					mes "your chance! Better luck,";
-					mes "next time, alright?";
+					mes "¡Oh no! Lo siento, pero";
+					mes "alguien ya gritó";
+					mes "''bingo'' antes que tú.";
+					mes "Lo siento, pero te perdiste";
+					mes "tu chance! Mejor suerte,";
+					mes "la próxima, ¿ok?";
 					close;
 				}
 			} else {
 				next;
-				mes "I'm sorry, but you";
-				mes "said it wrong. Next time,";
-				mes "make sure that you yell";
-				mes "out the word, ''^FF0000Bingo^000000,'' okay?";
+				mes "Lo siento, pero";
+				mes "lo dijiste mal. La próxima,";
+				mes "asegúrate de gritar";
+				mes "la palabra, ''^FF0000Bingo^000000,'' ¿ok?";
 				close;
 			}
 		}
@@ -872,99 +873,99 @@ function	script	Func_BingoResult	{
 }
 
 que_bingo,49,31,4	script	Arcade Helper#1	47,{
-	mes "[Helper]";
-	mes "If you'd like to play";
-	mes "a game of bingo, then";
-	mes "please proceed this way.";
+	mes "[Ayudante]";
+	mes "Si quieres jugar";
+	mes "una partida de bingo, entonces";
+	mes "por favor sigue por aquí.";
 	close;
 }
 que_bingo,42,31,4	duplicate(Arcade Helper#1)	Arcade Helper#2	66
 
-que_bingo,54,17,5	script	Arcade Owner	712,{
-	mes "[Arcade Owner]";
-	mes "Welcome to the";
-	mes "Bingo Game Arcade.";
-	mes "Care to play a game of";
-	mes "bingo? If you have any";
-	mes "questions, feel free to ask.";
+que_bingo,54,17,5	script	Dueño del Arcade	712,{
+	mes "[Dueño del Arcade]";
+	mes "Bienvenido al";
+	mes "Arcade de Bingo.";
+	mes "¿Te animas a una partida de";
+	mes "bingo? Si tienes alguna";
+	mes "pregunta, no dudes en preguntar.";
 	next;
 	switch(select("Rules for Bingo:Bingo Room:Marvelous Medals")) {
 	case 1:
-		mes "[Arcade Owner]";
-		mes "The rules for playing bingo";
-		mes "are simple. First, take a board";
-		mes "with 25 boxes organized so that";
-		mes "there are five rows and five";
-		mes "columns. Then, number the";
-		mes "boxes in any order you like.";
+		mes "[Dueño del Arcade]";
+		mes "Las reglas para jugar bingo";
+		mes "son simples. Primero, toma un tablero";
+		mes "con 25 casillas organizadas de modo que";
+		mes "hay cinco filas y cinco";
+		mes "columnas. Luego, numera las";
+		mes "casillas en el orden que quieras.";
 		next;
-		mes "[Arcade Owner]";
-		mes "Of course, you must use";
-		mes "the numbers 1 through 25.";
-		mes "When everyone's bingo board";
-		mes "is ready, the game will begin.";
-		mes "Our game coordinator will call out a number from 1 to 25 at random.";
+		mes "[Dueño del Arcade]";
+		mes "Por supuesto, debes usar";
+		mes "los números del 1 al 25.";
+		mes "Cuando el tablero de bingo de todos";
+		mes "esté listo, empezará el juego.";
+		mes "Nuestro coordinador dirá un número del 1 al 25 al azar.";
 		next;
-		mes "[Arcade Owner]";
-		mes "Each time the coordinator";
-		mes "calls out a number, make sure";
-		mes "that you mark the corresponding";
-		mes "numbered square on your bingo";
-		mes "board. Now, these are the";
-		mes "conditions for winning...";
+		mes "[Dueño del Arcade]";
+		mes "Cada vez que el coordinador";
+		mes "dice un número, asegúrate";
+		mes "de marcar la casilla correspondiente";
+		mes "casilla numerada de tu bingo";
+		mes "tablero. Ahora, estas son las";
+		mes "condiciones para ganar...";
 		next;
-		mes "[Arcade Owner]";
-		mes "If you can make a line of";
-		mes "5 squares in a row, horizontally, vertically, or diagonally, using";
-		mes "the numbers called out by the";
-		mes "coordinator, you quickly yell";
-		mes "the word, ''Bingo.''";
+		mes "[Dueño del Arcade]";
+		mes "Si puedes hacer una línea de";
+		mes "5 casillas en fila, horizontal, vertical o diagonal, usando";
+		mes "los números dichos por el";
+		mes "coordinador, gritas rápido";
+		mes "la palabra, ''Bingo.''";
 		next;
-		mes "[Arcade Owner]";
-		mes "If you are the first to yell";
-		mes "the word, ''Bingo,'' you'll";
-		mes "win! But if someone beats you";
-		mes "to it, then it can't be helped.";
-		mes "Anyway, it costs 1,000 zeny";
-		mes "to play each bingo game~";
+		mes "[Dueño del Arcade]";
+		mes "Si eres el primero en gritar";
+		mes "la palabra, ''Bingo,''";
+		mes "¡ganas! Pero si alguien te gana";
+		mes "a eso, entonces no se puede evitar.";
+		mes "De todos modos, cuesta 1.000 zeny";
+		mes "para jugar cada partida de bingo~";
 		close;
 	case 2:
-		mes "[Arcade Owner]";
-		mes "Ah, if you want to join a";
-		mes "bingo game, enter the right";
-		mes "door. There must be at least";
-		mes "5 people to play a game, so";
-		mes "you may need to wait until";
-		mes "that requirement is fulfilled.";
+		mes "[Dueño del Arcade]";
+		mes "Ah, si quieres unirte a un";
+		mes "partida de bingo, entra por la";
+		mes "puerta. Debe haber al menos";
+		mes "5 personas para jugar, así que";
+		mes "puede que debas esperar hasta que";
+		mes "ese requisito se cumpla.";
 		next;
-		mes "[Arcade Owner]";
-		mes "If you just want to";
-		mes "watch the bingo game,";
-		mes "then you may enter the";
-		mes "left door as a spectator";
-		mes "in the Bingo Room.";
+		mes "[Dueño del Arcade]";
+		mes "Si solo quieres";
+		mes "ver la partida de bingo,";
+		mes "entonces puedes entrar a la";
+		mes "puerta izquierda como espectador";
+		mes "en la Sala de Bingo.";
 		close;
 	case 3:
-		mes "[Arcade Owner]";
-		mes "When you win a bingo";
-		mes "game, you will be rewarded";
-		mes "with ''Marvelous Medals,''";
-		mes "which can only be used within";
-		mes "this arcade. You also can't trade medals with other players.";
+		mes "[Dueño del Arcade]";
+		mes "Cuando ganas un bingo";
+		mes "partida, serás recompensado";
+		mes "con ''Marvelous Medals,''";
+		mes "que solo se pueden usar dentro de";
+		mes "este arcade. Tampoco puedes intercambiar medallas con otros jugadores.";
 		next;
-		mes "[Arcade Owner]";
-		mes "You usually get 1 Marvelous";
-		mes "Medal for winning a bingo game,";
-		mes "but you can win 50 at one time";
-		mes "under special conditions. You";
-		mes "can also play Monster Racing";
-		mes "games to win more medals.";
+		mes "[Dueño del Arcade]";
+		mes "Normalmente obtienes 1 Marvelous";
+		mes "Medal por ganar una partida de bingo,";
+		mes "pero puedes ganar 50 de una vez";
+		mes "bajo condiciones especiales. Tú";
+		mes "también puedes jugar Monster Racing";
+		mes "partidas para ganar más medallas.";
 		next;
-		mes "[Arcade Owner]";
-		mes "Collect as many Marvelous";
-		mes "Medals as you can, and trade";
-		mes "them for products in the Monster Racing Arena. I hear there's also";
-		mes "a place in Einbroch where you can use them, but I wouldn't know.";
+		mes "[Dueño del Arcade]";
+		mes "Junta tantas Marvelous";
+		mes "Medals que puedas, y cámbialas";
+		mes "por productos en la Arena de Monster Racing. También oí que hay";
+		mes "un lugar en Einbroch donde puedes usarlas, pero yo no sabría.";
 		close;
 	}
 }

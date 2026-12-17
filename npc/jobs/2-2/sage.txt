@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Sage Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= jAthena (0.9) - I guess
 //= Unknown Translator (1.0)
@@ -29,44 +30,44 @@
 //= 2.8 Removed the need for use of 'goto.' [L0ne_W0lf]
 //============================================================ 
 
-yuno_in02,38,61,5	script	Dean of the Academy#sa	743,{
+yuno_in02,38,61,5	script	Decano academia#sa	743,{
 	cutin "job_sage_kayron",2;
 	mes "[Kayron Grik]";
 	if (Upper == 1) {
-		mes "Haha, I have seen many people";
-		mes "but it seems you possess special power and abilities.";
+		mes "jaja he visto mucha gente";
+		mes "pero parece que posees poder y habilidades especiales.";
 		next;
 		mes "[Kayron Grik]";
-		mes "You'd better leave and increase your reputation.";
-		mes "Never forget that once you also used to be a novice.";
+		mes "Será mejor que te vayas y aumentes tu reputación.";
+		mes "Nunca olvides que una vez que también fuiste un novicio.";
 		close2;
 		cutin "job_sage_kayron",255;
 		end;
 	}
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "What brings you here? Is there anything bothering you recently?";
-			mes "Although you're already a Sage, that doesn't mean you can stop studying.";
+			mes "¿Qué te trae aquí? ¿Te molesta algo recientemente?";
+			mes "Aunque ya seas un Sabio, eso no significa que puedas dejar de estudiar.";
 			next;
 			mes "[Kayron Grik]";
-			mes "Our knowledge is the mainspring of activity which helps the kingdom to be developed faster.";
-			mes "Please keep this in mind: you must study and record everything you've discovered so that all in the kingdom may benefit.";
+			mes "Nuestro conocimiento es la fuente principal de actividad que ayuda al reino a ser desarrollado más rápido.";
+			mes "Por favor, ten esto en cuenta: debes estudiar y registrar todo lo que has descubierto para que todo en el reino se beneficie.";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "Hahah, so my little Novice, what brings you this way? ...I guess you're on a sightseeing trip?";
-			mes "You must have had a really hard time to reach this place. I must say, you seem interested in the Sage class.";
+			mes "Jaja, entonces mi pequeño novato, ¿qué te trae por este camino? ... ¿Supongo que estás en un viaje de turismo?";
+			mes "Debes haber tenido un momento difícil para llegar a este lugar. Debo decir que pareces interesado en la clase Sabio.";
 			next;
 			mes "[Kayron Grik]";
-			mes "If you aspire to become a Sage, you must first live life as a Mage. Only then shall you have a chance.";
-			mes "I am looking forward seeing you again.";
+			mes "Si aspira a convertirse en un Sage, primero debe vivir la vida como un Mage. Sólo entonces tendrás una oportunidad.";
+			mes "Estoy deseando verte de nuevo.";
 		}
 		else {
-			mes "*Chuckle* Although we've been studying this world for a long time, I know that studying in itself will fulfill all the needs of the people.";
-			mes "Other classes are just as important to the welfare of Rune-Midgarts...";
+			mes "*Risa* Aunque hemos estado estudiando este mundo durante mucho tiempo, sé que estudiar en sí mismo satisfará todas las necesidades de las personas.";
+			mes "Otras clases son tan importantes para el bienestar de Rune-Midgarts...";
 			next;
 			mes "[Kayron Grik]";
-			mes "However, if you happen to meet a Sage down the road, I hope you will lend him your assistance.";
-			mes "And if you do, he shall repay you in kind...";
+			mes "Sin embargo, si se encuentra con un Sage en el camino, espero que le preste su ayuda.";
+			mes "Y si lo haces, te lo pagará del mismo modo...";
 		}
 		close2;
 		cutin "job_sage_kayron",255;
@@ -74,52 +75,52 @@ yuno_in02,38,61,5	script	Dean of the Academy#sa	743,{
 	}
 	if (SAGE_Q == 0) {
 		cutin "job_sage_kayron",2;
-		mes "Welcome, young one. I can see that you're intrigued by the wonders of magic.";
-		mes "So what kind of business brings you to me?";
+		mes "Bienvenido, joven. Puedo ver que estás intrigado por las maravillas de la magia.";
+		mes "¿Qué tipo de negocio me trae?";
 		next;
-		switch(select("I would like to be a Sage.:Let me know about the Sage job change.:Nothing.")) {
+		switch(select("Me gustaría ser un Sabio.:Avísame del cambio de trabajo Sabio.:Nada.")) {
 		case 1:
 			mes "[Kayron Grik]";
-			mes "Hm? Do you wish to become a Sage?";
-			mes "Well then, I would like to suggest a few things that are required of a Sage.";
+			mes "¿Mmm? ¿Quieres convertirte en un Sabio?";
+			mes "Entonces, me gustaría sugerir algunas cosas que se requieren de un Sabio.";
 			next;
 			mes "[Kayron Grik]";
-			mes "Sages are those who promote the development of this continent through the endless studying and recording of all knowledge related to this world.";
-			mes "Becoming a Sage is more than just a costume change: It's an important job where you must be always aware of your duty and responsibility to the people.";
+			mes "Sabio s son los que promueven el desarrollo de este continente a través del estudio y registro sin fin de todo conocimiento relacionado con este mundo.";
+			mes "Convertirse en Sabio es más que un simple cambio de disfraz: es un trabajo importante en el que debes estar siempre consciente de tu deber y responsabilidad hacia la gente.";
 			next;
 			mes "[Kayron Grik]";
-			mes "You may want to enter an enrollment application to the Schweicherbil Magic Academy.";
-			mes "I believe they can explain in detail what you need to become a Sage.";
+			mes "Es posible que desee introducir una solicitud de inscripción en la Academia Mágica Schweicherbil.";
+			mes "Creo que pueden explicar en detalle lo que necesita para convertirse en un Sabio.";
 			break;
 		case 2:
 			mes "[Kayron Grik]";
-			mes "Sage job change...hmm...an interesting turn of phrase, I must say.";
-			mes "Although that is what we say, it is very inappropriate to think of becoming a Sage as merely changing a job.";
+			mes "Sabio cambio de trabajo...hmm...un giro interesante de la frase, debo decir.";
+			mes "Aunque eso es lo que decimos, es muy inapropiado pensar que convertirse en Sabio es simplemente cambiar de trabajo.";
 			next;
 			mes "[Kayron Grik]";
-			mes "In order to be a Sage, you must enter an application to the Schweicherbil Magic Academy.";
-			mes "You will then take the entrance examination.";
+			mes "Para ser un Sabio, debe ingresar una aplicación a la Academia Mágica Schweicherbil.";
+			mes "Luego tomarás el examen de entrada.";
 			next;
 			mes "[Kayron Grik]";
-			mes "After the examination, you will be assigned to study a specific subject...";
-			mes "and finally, you will submit your dissertation to the university.";
+			mes "Después del examen, se le asignará estudiar una materia específica...";
+			mes "y, finalmente, someterás tu tesis a la universidad.";
 			next;
 			mes "[Kayron Grik]";
-			mes "I am the one who evaluates your dissertation.";
-			mes "When you pass all the courses, you will become a Sage.";
+			mes "Yo soy el que evalúa tu tesis.";
+			mes "Cuando pasas todos los cursos, te convertirás en un Sabio.";
 			next;
 			mes "[Kayron Grik]";
-			mes "Please visit the Schweicherbil Magic Academy.";
-			mes "A young Sage named Metheus Sylphe will accept your application.";
+			mes "Por favor visite la Academia Mágica Schweicherbil.";
+			mes "Un joven sabio llamado Metheus Sylphe aceptará tu solicitud.";
 			break;
 		case 3:
 			mes "[Kayron Grik]";
-			mes "I see...Well, seeing as you have leisure time to spare, I encourage you to peruse as many books as you can.";
-			mes "You can find and research every worldly matter within their pages.";
+			mes "Veo... Bueno, ya que tú tiene tiempo de ocio para ahorrar, le animo a perutilizar tantos libros como pueda.";
+			mes "Tú puede encontrar e investigar cada materia mundano dentro de sus páginas.";
 			next;
 			mes "[Kayron Grik]";
-			mes "Ah yes, you can not become the most intelligent person merely by reading all the books around you...";
-			mes "However, for a Sage such as myself, the knowledge found in books is most important.";
+			mes "Ah, sí, no puedes convertirte en la persona más inteligente simplemente leyendo todos los libros que te rodean...";
+			mes "Sin embargo, para un Sage como yo, el conocimiento encontrado en los libros es más importante.";
 		}
 		close2;
 		cutin "job_sage_kayron",255;
@@ -129,397 +130,397 @@ yuno_in02,38,61,5	script	Dean of the Academy#sa	743,{
 		if (countitem(1550) > 0) {
 			if (JobLevel < 40) {
 				set SAGE_Q,0;
-				mes "You don't seem to be qualified yet.";
-				mes "Remember, you must reach at least job level 40 to become a Sage.";
+				mes "Aún no pareces estar calificado.";
+				mes "Recuerde, debe alcanzar al menos el nivel de trabajo 40 para convertirse en un Sabio.";
 				close2;
 				cutin "job_sage_kayron",255;
 				end;
 			}
 			if (SkillPoint) {
-				mes "You possess remaining skill points...";
-				mes "Before you submit your dissertation, please take care this matter first.";
+				mes "Tú posee puntos de habilidad restantes...";
+				mes "Antes de enviar su tesis, ocúpese primero de este asunto.";
 				close2;
 				cutin "job_sage_kayron",255;
 				end;
 			}
-			mes "Ho~ So? Did you finally complete your dissertation? Well done.";
-			mes "Let me see.";
+			mes "¿Entonces? ¿Terminaste tu tesis? Bien hecho.";
+			mes "Déjame ver.";
 			next;
 			mes "[Kayron Grik]";
-			mes "Hmm...";
+			mes "Mmm...";
 			next;
 			mes "[Kayron Grik]";
-			mes "Huh...";
+			mes "Eh...";
 			next;
 			mes "[Kayron Grik]";
-			mes "Interesting...";
+			mes "Interesante...";
 			next;
 			mes "[Kayron Grik]";
-			mes "Although it's roughly written, it's well done for a beginner.";
-			mes "Ah yes...you seem to be proficient in studying.";
+			mes "Aunque está escrito de forma tosca, está bien hecho para un principiante.";
+			mes "Ah, sí... pareces ser competente en el estudio.";
 			next;
 			completequest 2052;
 			callfunc "Job_Change",Job_Sage;
 			callfunc "F_ClearJobVar";
 			mes "[Kayron Grik]";
-			mes "Congratulations! You have now become a Sage.";
-			mes "Always remember to keep a studious and analytical mindset.";
+			mes "¡Felicidades! Ahora te has convertido en un Sabio.";
+			mes "Recuerde siempre mantener una mentalidad estudiosa y analítica.";
 			next;
 			mes "[Kayron Grik]";
-			mes "Also, keep this dissertation and treat it with care, since it is one and only book you have written.";
-			mes "You may have need of it one of these days. And it shall forever remind of this grandiose moment.";
+			mes "Además, conserve esta tesis y trátela con cuidado, ya que es el único libro que ha escrito.";
+			mes "Es posible que lo necesites uno de estos días. Y recordará para siempre este momento grandioso.";
 			next;
 			mes "[Kayron Grik]";
-			mes "Well then...May God fill your path with knowledge.";
-			mes "Study with diligence!!";
+			mes "Bien entonces... Que Dios rellene su camino con conocimiento.";
+			mes "Estudiad con diligencia!";
 		}
 		else {
-			mes "Hmm? What has happened to you? Where did you leave your dissertation?";
-			mes "Please bring it to me so that you may pass the test.";
+			mes "¿Mmm? ¿Qué te ha pasado? ¿Dónde dejaste tu tesis?";
+			mes "Por favor, tráigamelo para que pueda pasar la prueba.";
 			next;
 			mes "[Kayron Grik]";
-			mes "Wait...you didn't lose it, did you?";
-			mes "Well...that's your business. It is regrettable that you won't be able to get a chance to write a book anymore.";
+			mes "Espera...no lo perdiste, ¿verdad?";
+			mes "Bueno... eso es asunto tuyo. Es lamentable que ya no puedas tener la oportunidad de escribir un libro.";
 		}
 	}
 	else {
-		mes "*Chuckle* Becoming a Sage isn't as simple as you may have assumed.";
-		mes "You cannot become a Sage because your magic skills are inadequate...";
+		mes "*Risas* Convertirse en un sabio no es tan simple como podrías haber asumido.";
+		mes "No puede convertirse en un Sage porque sus habilidades mágicas son inadecuadas...";
 		next;
 		mes "[Kayron Grik]";
-		mes "Study diligently, and return when you finish your dissertation.";
-		mes "Until then, farewell!";
+		mes "Estudiar diligentemente, y volver cuando termine su disertación.";
+		mes "¡Hasta entonces, adiós!";
 	}
 	close2;
 	cutin "",255;
 	end;
 }
 
-yuno_in03,154,35,4	script	Staff of the Academy#a	742,{
+yuno_in03,154,35,4	script	Personal academia#a	742,{
 	mes "[Metheus Sylphe]";
 	if (Upper == 1) {
-		mes "Welcome to the";
+		mes "Bienvenido a la";
 		mes "Schweicherbil Magic";
-		mes "Academy. W-wait a second...";
-		mes "Do I know you from somewhere?";
+		mes "Academia. E-espera un segundo...";
+		mes "¿Te conozco de alguna parte?";
 		next;
 		mes "[Metheus Sylphe]";
-		mes "We've met before, haven't";
-		mes "we? Oh gosh, I must sound";
-		mes "pretty crazy. I'm sorry, I guess it's because I haven't been";
-		mes "sleeping too well? Oh well,";
-		mes "have a good day, adventurer~";
+		mes "Nos hemos visto antes, no hemos";
+		mes "¿Nosotros? Oh Dios, debo sonar";
+		mes "bastante loco. Lo siento, supongo que es porque no he sido";
+		mes "¿Dormir demasiado bien? Oh bien,";
+		mes "tener un buen día, aventurero~";
 		close;
 	}
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Oh nice to meet you again, long time no see.";
-			mes "So how's it going with the studying?";
+			mes "Encantado de conocerte de nuevo, mucho tiempo sin ver.";
+			mes "¿Cómo va con el estudio?";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "It's okay to study books and magic scrolls all day, ";
-			mes "but you must go outside and fight with monsters as much as you can in order to be a well experienced Sage.";
+			mes "Está bien estudiar libros y pergaminos mágicos todo el día,";
+			mes "pero debes salir y luchar con monstruos tanto como puedas para ser un Sage bien experimentado.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "If you know any Sage candidates, please give them some advice...";
-			mes "Also, please give my regards to your colleagues as well.";
+			mes "Si conoce algún candidato de Sabio, por favor déle un consejo...";
+			mes "Además, envíe mis saludos a sus colegas también.";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "Welcome to the Schweicherbil Magic Academy.";
+			mes "Bienvenidos a la Academia Mágica Schweicherbil.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "This place is specialized in Sage class training. Mostly, what we do is study about monsters and magic spells.";
-			mes "We always welcome new students.";
+			mes "Este lugar está especializado en formación de clase Sabio. Sobre todo, lo que hacemos es estudiar sobre monstruos y hechizos mágicos.";
+			mes "Siempre damos la bienvenida a nuevos estudiantes.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "People who are at job jevel 40 as Mage class are qualified to apply for enrollment.";
-			mes "By passing selected courses, we will then approve them as Sages.";
+			mes "Las personas que están en empleo jevel 40 como clase Mage están calificadas para solicitar la inscripción.";
+			mes "Al aprobar cursos seleccionados, los aprobaremos como Sabio s.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "If you're interested in the Sage class, please come again.";
-			mes "And have a good day.";
+			mes "Si tú está interesado en la clase Sabio, por favor venga de nuevo.";
+			mes "Y que tengas un buen día.";
 		}
 		else {
-			mes "Welcome to the Schweicherbil Magic Academy.";
+			mes "Bienvenidos a la Academia Mágica Schweicherbil.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "This place is specialized in Sage class training. What we do is study about monsters and magic spells.";
-			mes "People who are at job jevel 40 as Mage class are qualified to apply for enrollment.";
+			mes "Este lugar está especializado en formación de clase Sabio. Lo que hacemos es estudiar sobre monstruos y hechizos mágicos.";
+			mes "Las personas que están en empleo jevel 40 como clase Mage están calificadas para solicitar la inscripción.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "If you have any Mage friends, please let them know about this academy.";
-			mes "Have a good day.";
+			mes "Se trata de una empresa que está a su disposición.";
+			mes "Que tenga un buen día.";
 		}
 		close;
 	}
 	if (SAGE_Q == 0) {
-		mes "Welcome to the Schweicherbil Magic Academy.";
-		mes "Oh, You're a Mage. How may I assist you?";
+		mes "Bienvenidos a la Academia Mágica Schweicherbil.";
+		mes "Eres un Mago. ¿Cómo puedo ayudarle?";
 		next;
-		switch(select("Let me know about the Sage job change.:I want to enroll in the school.:Nothing.")) {
+		switch(select("Avísame del cambio de trabajo Sabio.:Quiero inscribirme en la escuela.:Nada.")) {
 		case 1:
 			mes "[Metheus Sylphe]";
-			mes "I see. Do you wish to become a Sage?";
-			mes "Unfortunately, we are not in charge of changing your job to the Sage class.";
+			mes "Veo. ¿Desea convertirse en un Sabio?";
+			mes "Desafortunadamente, no estamos a cargo de cambiar su trabajo a la clase Sabio.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "After you enter this academy and pass certain courses...";
-			mes "you will receive official approval to conduct studies as a Sage.";
+			mes "Después de ingresar a esta academia y aprobar ciertos cursos...";
+			mes "recibirá la aprobación oficial para realizar estudios como Sabio.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "For this reason, we do not speak of this proccess as a job change, but as graduation.";
-			mes "Anyway, if you enter your application for this academy, I will inform you about the registration fee and will let you take the test.";
+			mes "Por eso no hablamos de este proceso como cambio de trabajo, sino de graduación.";
+			mes "De todos modos, si ingresas tu solicitud para esta academia, te informaré sobre el costo de inscripción y te dejaré realizar el examen.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "For your information, if you bring ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000, ";
-			mes "you don't have to pay for the Registration Fee to enroll in the school.";
+			mes "Para tu información, si traes ^3355FFOld Magicbook^000000 y ^3355FFNecklace of Wisdom^000000,";
+			mes "no tienes que pagar por la matrícula de la escuela.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "After you register, you will be able to take the entrance test.";
-			mes "If you pass the test, you will write a thesis for a given subject.";
+			mes "Después de registrarte, podrás realizar la prueba de ingreso.";
+			mes "Si pasas la prueba, escribirás una tesis para un tema dado.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "The Dean of the academy will decide whether or not you are qualified.";
-			mes "If you're granted admission, you will be able to join in study and research activities as a Sage.";
+			mes "El Decano de la academia decidirá si tú está calificado o no.";
+			mes "Si se le concede la admisión, podrá participar en actividades de estudio e investigación como Sabio.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "You're always welcome to join us.";
-			mes "Have a good day.";
+			mes "Siempre es bienvenido a unirse a nosotros.";
+			mes "Que tenga un buen día.";
 			close;
 		case 2:
 			mes "[Metheus Sylphe]";
-			mes "I see, you want to join the academy. Once again, welcome to the Schweicherbil Magic Academy.";
+			mes "Veo, quieres unirte a la academia. Una vez más, bienvenido a la Academia Mágica Schweicherbil.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "People who have already met the basic requirement by reaching at Mage job level 40 are qualified for enrollment.";
-			mes "A small registration fee will also be required.";
+			mes "Las personas que ya han cumplido el requisito básico al llegar al nivel de trabajo Mage40 están calificadas para inscribirse.";
+			mes "También se requerirá una pequeña tarifa de inscripción.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "The registration fee is 70,000 zeny.";
-			mes "However, if you bring ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000, you will be exempt from this fee.";
+			mes "La tasa de inscripción es de 70.000 zeny.";
+			mes "Sin embargo, si tú trae^3355FFOld Magicbook^000000y^3355FFCollar de Sabiduría^000000, tú estará exento de esta cuota.";
 			next;
 			mes "[Metheus Sylphe]";
-			mes "So, do you wish to apply immediately?";
+			mes "Entonces, ¿quieres aplicar inmediatamente?";
 			next;
-			switch(select("Yes, I do.:The fee is much too expensive.:I will come back later.")) {
+			switch(select("Sí, lo hago.:El precio es demasiado caro.:Volveré más tarde.")) {
 			case 1:
 				if (JobLevel < 40) {
 					mes "[Metheus Sylphe]";
-					mes "I'm sorry, but you haven't met the basic requirements yet.";
-					mes "Please go study more and reach Mage job level 40 first.";
+					mes "Lo siento, pero aún no has cumplido los requisitos básicos.";
+					mes "Por favor, vaya a estudiar más y alcance Mage nivel de trabajo 40 primero.";
 					close;
 				}
 				if (SkillPoint) {
 					mes "[Metheus Sylphe]";
-					mes "You have unused skill points left. Please go learn all those skills you've been planning to learn.";
-					mes "We do not accept any ambiguous candidates.";
+					mes "Te quedan puntos de habilidad sin usar. Por favor, aprenda todas esas habilidades que has estado planeando para aprender.";
+					mes "No aceptamos candidatos ambiguos.";
 					close;
 				}
 				mes "[Metheus Sylphe]";
-				mes "Very well. Let's complete your application form.";
-				mes "Please put your signature here.";
+				mes "Muy bien. Vamos a completar su formulario de solicitud.";
+				mes "Por favor, ponga su firma aquí.";
 				next;
 				select(strcharinfo(0));
 				mes "[Metheus Sylphe]";
-				mes "Your name is ... " + strcharinfo(0) + ". It's a very nice name.";
+				mes "Tu nombre es ..." + strcharinfo(0) + ". Es un nombre muy bonito.";
 				next;
 				if (JobLevel == 50) {
 					mes "[Metheus Sylphe]";
-					mes "Oh, you've mastered the Mage job! You're great!! *Clap Clap Clap*";
-					mes "In reward for your great effort, you will be exempt from the registration fee!";
+					mes "¡Has dominado el trabajo de Mago! ¡Eres genial! *Clap Clap Clap*";
+					mes "En recompensa por su gran esfuerzo, tú estará exento de la cuota de registro!";
 					next;
 					mes "[Metheus Sylphe]";
-					mes "Yes, everything's ready.";
-					mes "Next, you will take an entrance test.";
+					mes "Sí, , todo está listo.";
+					mes "A continuación, tú tomará una prueba de entrada.";
 					set SAGE_Q,4;
 					setquest 2041;
 					next;
 					mes "[Metheus Sylphe]";
-					mes "Please visit Professor Claytos.";
-					mes "He's in the left room.";
+					mes "Por favor visite ProfessorClaytos.";
+					mes "Está en la habitación de la izquierda.";
 					close;
 				}
 				mes "[Metheus Sylphe]";
-				mes "Will you pay the registration fee with 70,000 zeny?";
-				mes "Or will you give me ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000?";
+				mes "¿Pagarás la cuota de registro con 70.000 zeny?";
+				mes "¿O me dará^3355FFOld Magicbook^000000y^3355FFCollar de Sabiduría^000000?";
 				next;
-				if (select("Pay 70,000 zeny.:Give him Old Magicbook and Necklace of Wisdom.") == 1) {
+				if (select("Pagar 70.000 zeny.:Dale Old Magicbook y collar de sabiduría.") == 1) {
 					if (Zeny > 69999) {
 						set Zeny, Zeny-70000;
 						mes "[Metheus Sylphe]";
-						mes "Thank you, your application has been accepted.";
-						mes "Next, you will take an entrance test.";
+						mes "Gracias, su solicitud ha sido aceptada.";
+						mes "A continuación, tú tomará una prueba de entrada.";
 						set SAGE_Q,4;
 						setquest 2041;
 						next;
 						mes "[Metheus Sylphe]";
-						mes "Please visit Professor Claytos.";
-						mes "He's in the left room.";
+						mes "Por favor visite ProfessorClaytos.";
+						mes "Está en la habitación de la izquierda.";
 						close;
 					}
 					mes "[Metheus Sylphe]";
-					mes "What a shame! It seems you didn't bring enough money for tuition.";
-					mes "Please make sure you have at least 70,000 zeny to enroll in classes.";
+					mes "¡Qué vergüenza! Parece que no trajiste suficiente dinero para la matrícula.";
+					mes "Por favor asegúrate de tener al menos 70.000 zeny para inscribirte en clases.";
 					close;
 				}
 				if (countitem(1006) > 0 && countitem(1007) > 0) {
 					delitem 1006,1; //Old_Magic_Book
 					delitem 1007,1; //Penetration
 					mes "[Metheus Sylphe]";
-					mes "Thank you, your application has been accepted.";
-					mes "Next, you will take the entrance test.";
+					mes "Gracias, su solicitud ha sido aceptada.";
+					mes "A continuación, se realizará la prueba de entrada.";
 					set SAGE_Q,4;
 					setquest 2041;
 					next;
 					mes "[Metheus Sylphe]";
-					mes "Please visit Professor Claytos.";
-					mes "He's in the left room.";
+					mes "Por favor visite ProfessorClaytos.";
+					mes "Está en la habitación de la izquierda.";
 					close;
 				}
 				mes "[Metheus Sylphe]";
-				mes "Umm...It seems you didn't bring any of those?";
-				mes "I suppose you left them somewhere behind. Please go get them, and then come back.";
+				mes "Umm... ¿Parece que no trajiste ninguno de esos?";
+				mes "Supongo que los dejaste por algún lado. Por favor, ve a buscarlos, y luego vuelve.";
 				close;
 			case 2:
 				if (JobLevel < 40) {
 					mes "[Metheus Sylphe]";
-					mes "Before we talk about the registration fee, it seems you haven't met the basic requirement yet, Mage job level 40.";
-					mes "Please go study more, and then come back to enroll.";
+					mes "Antes de hablar sobre la tarifa de registro, parece que aún no has cumplido con el requisito básico: nivel de trabajo de mago 40.";
+					mes "Por favor, vaya a estudiar más y vuelva a inscribirse.";
 					close;
 				}
 				if (JobLevel == 50) {
 					mes "[Metheus Sylphe]";
-					mes "Well, I can't help you with that issue. If you don't have the fee, you are not allowed to enter the academy.";
-					mes "Even if you might think it's absurdly expensive, it's a justifiable price to pay in order to become a Sage.";
+					mes "Bueno, no puedo ayudarte con ese problema. Si no tiene la cuota, no se le permite entrar en la academia.";
+					mes "Incluso si piensas que es absurdamente caro, es un precio justificable a pagar para convertirte en un Sabio.";
 					next;
 					mes "[Metheus Sylphe]";
-					mes "Anyway... oh! You mastered the Mage job! You're truly exemplary!! *Clap Clap Clap*.";
-					mes "As a reward for your great effort, you will be exempt from the registration fee!";
+					mes "En fin... ¡ay! ¡Dominaste el trabajo de mago! ¡¡Eres verdaderamente ejemplar!! *Aplaudir, aplaudir, aplaudir*.";
+					mes "¡Como recompensa a tu gran esfuerzo, quedarás exento del pago de la inscripción!";
 					next;
 					mes "[Metheus Sylphe]";
-					mes "Okay, let's complete the application form.";
-					mes "Please put your signature here.";
+					mes "Bien, terminemos el formulario de solicitud.";
+					mes "Por favor, ponga su firma aquí.";
 					next;
 					select(strcharinfo(0));
 					mes "[Metheus Sylphe]";
-					mes "Your name is ... " + strcharinfo(0) + ". It's a very nice name.";
+					mes "Tu nombre es ..." + strcharinfo(0) + ". Es un nombre muy bonito.";
 					next;
 					mes "[Metheus Sylphe]";
-					mes "Yes, everything's ready.";
-					mes "Next, you will take the entrance test.";
+					mes "Sí, , todo está listo.";
+					mes "A continuación, se realizará la prueba de entrada.";
 					set SAGE_Q,4;
 					setquest 2041;
 					next;
 					mes "[Metheus Sylphe]";
-					mes "Please visit professor Claytos.";
-					mes "He's in the left room.";
+					mes "Por favor visite al profesor Claytos.";
+					mes "Está en la habitación de la izquierda.";
 					close;
 				}
 				if (Zeny > 43210) {
 					mes "[Metheus Sylphe]";
-					mes "Well, I can't help you with that issue. If you don't have the fee, you are not allowed to enter the academy.";
-					mes "Even if you may think it's absurdly expensive, it's a justifiable price to pay in order to become a Sage.";
+					mes "Bueno, no puedo ayudarte con ese problema. Si no tiene la cuota, no se le permite entrar en la academia.";
+					mes "Incluso si piensas que es absurdamente caro, es un precio justificable a pagar para convertirte en un Sabio.";
 					next;
 					mes "[Metheus Sylphe]";
-					mes "Alternatively, you could try to find ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000.";
-					mes "If you don't wish to do that, you must save some money for the registration fee.";
+					mes "Alternativamente, puedes intentar encontrar ^3355FFOld Magicbook^000000 y ^3355FFNecklace of Wisdom^000000.";
+					mes "Si tú no desea hacer eso, tú debe ahorrar algo de dinero para la cuota de registro.";
 					next;
 					mes "[Metheus Sylphe]";
-					mes "Goodbye, and have a good day.";
+					mes "Adiós y que tengas un buen día.";
 					close;
 				}
 				else {
 					mes "[Metheus Sylphe]";
-					mes "Oh, I guess you don't have enough money?";
-					mes "Under the existing provisions, you must pay 70,000 zeny for the application...";
+					mes "¿No tienes suficiente dinero?";
+					mes "Con arreglo a las disposiciones existentes, debe pagar 70.000 zeny para la aplicación...";
 					next;
-					if (select("Please...is there any way?:Ok, I will come back later.") == 1) {
+					if (select("Por favor... ¿hay alguna manera?:Ok, volveré más tarde.") == 1) {
 						mes "[Metheus Sylphe]";
-						mes "Hmmm...then I shall offer a special option!";
-						mes "You will pay 30,000 zeny and bring some items as compensation for the tuition discount.";
+						mes "Hmmm...entonces voy a ofrecer una opción especial!";
+						mes "Tú pagará 30.000 zeny y traer algunos artículos como compensación para el descuento de la matrícula.";
 						next;
 						switch(rand(1,3)) {
 						case 1:
 							set SAGE_Q,1;
 							setquest 2043;
 							mes "[Metheus Sylphe]";
-							mes "Please gather the following items.";
-							mes "50 ^3355FFFeather of Birds^000000";
-							mes "50 ^3355FFFluff^000000";
-							mes "25 ^3355FFIron Ore^000000";
+							mes "Por favor reúna los siguientes elementos.";
+							mes "50^3355FFFeather of Birds ^000000";
+							mes "50^3355FFFluff ^000000";
+							mes "25^3355FFIron Ore ^000000";
 							next;
 							mes "[Metheus Sylphe]";
-							mes "If you bring those items, your tuition will be 30,000 zeny, in lieu of the original 70,000 zeny fee.";
+							mes "Si traes esos artículos, tu matrícula será de 30.000 zeny, en lugar de la cuota original de 70.000 zeny.";
 							break;
 						case 2:
 							set SAGE_Q,2;
 							setquest 2044;
 							mes "[Metheus Sylphe]";
-							mes "Please gather the following items.";
-							mes "50 ^3355FFClover^000000";
-							mes "50 ^3355FFFeather^000000";
-							mes "25 ^3355FFSquid Ink^000000";
+							mes "Por favor reúna los siguientes elementos.";
+							mes "50^3355FFClover ^000000";
+							mes "50^3355FFFeather ^000000";
+							mes "25^3355FFSquid Ink ^000000";
 							next;
 							mes "[Metheus Sylphe]";
-							mes "If you bring the aforementioned items, the tuition fee will be 30,000 zeny, rather than the original 70,000 zeny fee.";
+							mes "Si tú trae los artículos antes mencionados, la cuota de matrícula será de 30.000 zeny, en lugar de la cuota original de 70.000 zeny.";
 							break;
 						case 3:
 							set SAGE_Q,3;
 							setquest 2045;
 							mes "[Metheus Sylphe]";
-							mes "Please gather the following items.";
-							mes "50 ^3355FFFeather of Birds^000000";
-							mes "50 ^3355FFFluff^000000";
-							mes "50 ^3355FFClover^000000";
-							mes "50 ^3355FFFeather^000000";
+							mes "Por favor reúna los siguientes elementos.";
+							mes "50^3355FFFeather of Birds ^000000";
+							mes "50^3355FFFluff ^000000";
+							mes "50^3355FFClover ^000000";
+							mes "50^3355FFFeather ^000000";
 							next;
 							mes "[Metheus Sylphe]";
-							mes "If you bring those items, your tuition will only be 30,000 zeny, instead of the original 70,000 zeny fee.";
+							mes "Si tú trae esos artículos, su matrícula será sólo 30.000 zeny, en lugar de la cuota original de 70.000 zeny.";
 						}
-						mes "I am sure it's a very reasonable option for you.";
+						mes "Estoy seguro de que es una opción muy razonable para tú.";
 						next;
 						mes "[Metheus Sylphe]";
-						mes "Ah yes, before gathering all of those items, if you happen to have 70,000 zeny, I will be more than happy to receive the full payment.";
-						mes "That is, after all, our original policy.";
+						mes "Ah, sí, antes de reunir todos esos artículos, si tienes 70.000 zenys, estaré más que feliz de recibir el pago completo.";
+						mes "Esa es, después de todo, nuestra política original.";
 						next;
 						mes "[Metheus Sylphe]";
-						mes "Alternatively, you can bring me ^3355FFOld Magicbook^000000 and ^3355FFNecklace of Wisdom^000000.";
-						mes "Goodbye, and have a good day.";
+						mes "Alternativamente, puedes traerme ^3355FFOld Magicbook^000000 y ^3355FFNecklace of Wisdom^000000.";
+						mes "Adiós y que tengas un buen día.";
 						close;
 					}
 					mes "[Metheus Sylphe]";
-					mes "Ah yes, take your time...";
-					mes "Goodbye, and have a good day.";
+					mes "Ah si, tómate tu tiempo...";
+					mes "Adiós y que tengas un buen día.";
 					close;
 				}
 			case 3:
 				mes "[Metheus Sylphe]";
-				mes "Ah yes, take your time...";
-				mes "Goodbye, and have a good day.";
+				mes "Ah si, tómate tu tiempo...";
+				mes "Adiós y que tengas un buen día.";
 				close;
 			}
 		case 3:
 			mes "[Metheus Sylphe]";
-			mes "I see, take your time. You can also take a look around.";
-			mes "Goodbye, and have a good day.";
+			mes "Veo, toma tu tiempo. También puedes echar un vistazo.";
+			mes "Adiós y que tengas un buen día.";
 			close;
 		}
 	}
 	else if (SAGE_Q >= 1 && SAGE_Q <= 3) {
-		mes "Welcome, once again.";
+		mes "Bienvenida, una vez más.";
 		next;
 		if (countitem(1006) > 0 && countitem(1007) > 0) {
 			delitem 1006,1; //Old_Magic_Book
 			delitem 1007,1; //Penetration
 			mes "[Metheus Sylphe]";
-			mes "Well done. Let me proceed with your application request.";
+			mes "Bien hecho. Permítanme continuar con su solicitud de solicitud.";
 			set SAGE_Q,4;
 			next;
 		}
 		else if (Zeny > 69999) {
 			set Zeny, Zeny-70000;
 			mes "[Metheus Sylphe]";
-			mes "Well done. Let me proceed with your application request.";
+			mes "Bien hecho. Permítanme continuar con su solicitud de solicitud.";
 			set SAGE_Q,4;
 			next;
 		}
@@ -549,41 +550,41 @@ yuno_in03,154,35,4	script	Staff of the Academy#a	742,{
 						delitem .@item[.@i], .@count[.@i];  
 					set Zeny, Zeny-30000;
 					mes "[Metheus Sylphe]";
-					mes "Well done. Let me proceed with your application request.";
+					mes "Bien hecho. Permítanme continuar con su solicitud de solicitud.";
 					set .@SAGE_Q_T,SAGE_Q;
 					set SAGE_Q,4;
 					next;
 				}
 				mes "[Metheus Sylphe]";
-				mes "I am sorry to say that you are not ready yet.";
-				mes "Although you brought all of the items, the money you have now is less than 30,000 zeny.";
+				mes "Siento decir que aún no estás listo.";
+				mes "Aunque trajiste todos los artículos, el dinero que tienes ahora es menos de 30.000 zenys.";
 				next;
 				mes "[Metheus Sylphe]";
-				mes "As I told you before, you must bring all of those items, as well as the 30,000 zeny together.";
-				mes "Please make sure that you have the required items and money.";
+				mes "Como te dije antes, debes reunir todos esos artículos, así como los 30.000 zenys.";
+				mes "Por favor, asegúrese de que tú tiene los artículos y dinero requeridos.";
 				close;
 			}
 			else {
 				mes "[Metheus Sylphe]";
-				mes "I am sorry to say that it seems you didn't bring all of the required items.";
-				mes "I shall remind you what to bring, in case you have forgotten.";
+				mes "Siento decir que parece que no has traído todos los artículos necesarios.";
+				mes "Te recordaré qué traer, por si te has olvidado.";
 				next;
 				mes "[Metheus Sylphe]";
-				mes "Please bring the following items to me.";
+				mes "Por favor, tráeme los siguientes artículos.";
 				mes .@count[0]+" ^3355FF"+getitemname(.@item[0])+"^000000";
 				mes .@count[1]+" ^3355FF"+getitemname(.@item[1])+"^000000";
 				mes .@count[2]+" ^3355FF"+getitemname(.@item[2])+"^000000";
 				if (SAGE_Q == 3) mes .@count[3]+" ^3355FF"+getitemname(.@item[3])+"^000000";
 				next;
 				mes "[Metheus Sylphe]";
-				mes "If you bring all of these items, your tuition fee will be reduced from 70,000 zeny to 30,000 zeny.";
-				mes "Good luck.";
+				mes "Si tú trae todos estos artículos, su cuota de matrícula se reducirá de 70.000 zeny a 30.000 zeny.";
+				mes "Buena suerte.";
 				close;
 			}
 		}
 		mes "[Metheus Sylphe]";
-		mes "Let's complete the application form.";
-		mes "Please put your signature here.";
+		mes "Vamos a completar el formulario de solicitud.";
+		mes "Por favor, ponga su firma aquí.";
 		next;
 		select(strcharinfo(0));
 		mes "[Metheus Sylphe]";
@@ -594,8 +595,8 @@ yuno_in03,154,35,4	script	Staff of the Academy#a	742,{
 		}
 		next;
 		mes "[Metheus Sylphe]";
-		mes "Ah yes, everything is in readiness.";
-		mes "Next, you will take an entrance test.";
+		mes "Ah sí, todo está listo.";
+		mes "A continuación, tú tomará una prueba de entrada.";
 		set SAGE_Q,4;
 		if(checkquest(2043) != -1) {
 			changequest 2043,2041;
@@ -611,874 +612,874 @@ yuno_in03,154,35,4	script	Staff of the Academy#a	742,{
 		}
 		next;
 		mes "[Metheus Sylphe]";
-		mes "Please visit Professor Claytos.";
-		mes "He's in the left room.";
+		mes "Por favor visite ProfessorClaytos.";
+		mes "Está en la habitación de la izquierda.";
 		close;
 	}
 	else if (SAGE_Q == 4) {
-		mes "Huh? What are you doing here? You're supposed to be taking the entrance test by now.";
-		mes "Please visit Professor Claytos in the left room.";
+		mes "¿Eh? ¿Qué haces aquí? Se supone que estás tomando la prueba de entrada por ahora.";
+		mes "Por favor visite ProfessorClaytos en la sala izquierda.";
 		close;
 	}
 	else if (SAGE_Q == 15) {
-		mes "Oh, are you done with the dissertation?";
-		mes "Sure, you can submit it to Dean Kayron.";
+		mes "Oh, ¿estás hecho con la tesis?";
+		mes "Claro, puedes someterlo a Dean Kayron.";
 		next;
 		mes "[Metheus Sylphe]";
-		mes "So long as you make the effort, you should achieve good results.";
-		mes "Good luck.";
+		mes "Mientras haga el esfuerzo, debe lograr buenos resultados.";
+		mes "Buena suerte.";
 		close;
 	}
 	else {
-		mes "Oh sorry, this is a rather inconvenient time to converse.";
-		mes "Please come back later. I apologize for troubling you.";
+		mes "Oh lo siento, este es un tiempo bastante incómodo para conversar.";
+		mes "Por favor, vuelve más tarde. Me disculpo por preocuparte.";
 		close;
 	}
 }
 
-yuno_in03,105,177,5	script	Written Test Professor#s	754,{
+yuno_in03,105,177,5	script	Prof. examen escrito#s	754,{
 	mes "[Claytos Verdo]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Eh? What? Why are you back here?";
-			mes "Do you want to enter the school again?";
+			mes "¿Eh? ¿Qué? ¿Por qué estás de vuelta aquí?";
+			mes "¿Quieres volver a entrar a la escuela?";
 			next;
 			mes "[Claytos Verdo]";
-			mes "Now, I understand how you feel. Since you graduated, you have become a Sage. A Sage...until the end of your days.";
-			mes "So, be strong and independent. Try to explore some places where nobody else has ventured to go.";
+			mes "Entiendo cómo te sientes. Desde que te graduaste, te has convertido en un Sabio. Un Sage hasta el final de tus días.";
+			mes "Así, ser fuerte e independiente. Trate de explorar algunos lugares donde nadie más se ha aventurado a ir.";
 			next;
 			mes "[Claytos Verdo]";
-			mes "Don't forget to record everything you've experienced.";
-			mes "You must share your knowledge with others by taking excellent notes.";
+			mes "No olvides registrar todo lo que has experimentado.";
+			mes "Debes compartir su conocimiento con otros tomando excelentes notas.";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "What are you doing here, kid?";
-			mes "This is a Magic Academy, not a day care center.";
+			mes "¿Qué haces aquí, chico?";
+			mes "Esta es una Academia Mágica, no un centro de atención diurna.";
 			next;
 			mes "[Claytos Verdo]";
-			mes "Go outside and play with the Porings. That's your job.";
-			mes "Go out, chop chop!!";
+			mes "Sal y juega con los Poring. Ese es tu trabajo.";
+			mes "¡¡Sal, pica, pica!!";
 		}
 		else if (Class == Job_Wizard) {
-			mes "Well...look who came crawling back. Magic addict.";
-			mes "Yeah yeah, so it's not so bad to be devoted to magic.";
+			mes "Bueno... mira quién vino arrastrando hacia atrás. Adicto mágico.";
+			mes "Sí, sí, así que no es tan malo ser dedicado a la magia.";
 			next;
 			mes "[Claytos Verdo]";
-			mes "But I hope you remember, no one can live alone.";
-			mes "Although you're strong enough for solo play, you must cooperate and help other people. That's what a Wizard shoud stand for.";
+			mes "Pero espero que recuerdes que nadie puede vivir solo.";
+			mes "Aunque eres lo suficientemente fuerte para jugar en solitario, debes cooperar y ayudar a otras personas. Eso es lo que debería representar un mago.";
 		}
 		else {
-			mes "Hmm... I understand that you want to enter our prestigious academy, but since you chose to live as a different class,";
-			mes "I don't think you can become a Sage.";
+			mes "Hmm... entiendo que quieras ingresar a nuestra prestigiosa academia, pero como elegiste vivir como una clase diferente,";
+			mes "No creo que puedas convertirte en un Sabio.";
 			next;
 			mes "[Claytos Verdo]";
-			mes "So, don't go around regretting why you chose a job other than Sage. You'd better go out and hunt, leveling up your current job.";
+			mes "Así que no te vayas lamentando por qué escogiste un trabajo más que Sabio. Será mejor que salgas a cazar, nivelando tu trabajo actual.";
 		}
 		close;
 	}
 	if (SAGE_Q == 0) {
-		mes "What, do you want to be a Sage?";
-		mes "I can tell by your eyes, hungering for wisdom.";
+		mes "¿Qué, quieres ser un Sabio?";
+		mes "Puedo decir por tus ojos, hambriento de sabiduría.";
 		next;
 		mes "[Claytos Verdo]";
-		mes "Of course, if you want to be a Sage, you must first enter the academy.";
-		mes "Apply for enrollment, and then come again.";
+		mes "Por supuesto, si quieres ser un Sabio, primero debes entrar en la academia.";
+		mes "Solicite la inscripción y luego vuelva.";
 		close;
 	}
 	else if (SAGE_Q == 1 || SAGE_Q == 2 || SAGE_Q == 3) {
-		mes "Hah! You didn't even finish the application process!?";
-		mes "I see...did Metheus tell you something?";
+		mes "¡Hah! ¡Ni siquiera terminaste el proceso de aplicación!";
+		mes "Veo... ¿Metheus te dijo algo?";
 		next;
 		mes "[Claytos Verdo]";
-		mes "Do your best. It'll be a good experience for you.";
-		mes "Come again when you finish the application.";
+		mes "Haz tu mejor esfuerzo. Será una buena experiencia para ti.";
+		mes "Vuelve cuando termines la solicitud.";
 		close;
 	}
 	else if (SAGE_Q == 4) {
-		mes "Welcome to the Schweicherbil Magic Academy.";
-		mes "You applied for this test already, didn't you?";
+		mes "Bienvenidos a la Academia Mágica Schweicherbil.";
+		mes "Ya has solicitado esta prueba, ¿no es así?";
 		next;
 		mes "[Claytos Verdo]";
-		mes "Let's see, your name is " + strcharinfo(0) + "...";
-		mes "Okay, let's get started!";
+		mes "Veamos, tu nombre es" + strcharinfo(0) + "...";
+		mes "¡Bien, empecemos! «";
 		next;
 		mes "[Claytos Verdo]";
-		mes "The test that I am going to give you will test your knowledge on all of the academic subjects in the world.";
-		mes "I will give you 20 questions, with each question being worth 5 points. When you earn a grade of 80 points, you will pass the test.";
+		mes "La prueba que voy a darle probará su conocimiento sobre todos los temas académicos del mundo.";
+		mes "Te daré 20 preguntas, con cada pregunta que vale 5 puntos. Cuando tú gana un grado de 80 puntos, tú pasará la prueba.";
 		next;
 		mes "[Claytos Verdo]";
-		mes "Okay, there's no need to wait. Let's start right away";
-		mes "Oh, and if you don't answer immediately, the test will be cancelled.";
+		mes "Ok, no hay necesidad de esperar. Empecemos enseguida.";
+		mes "Y si no responde inmediatamente, la prueba será cancelada.";
 L_AskQuestions:
 		next;
 		switch(rand(1,3)) {
 		case 1:
-			mes "1. Choose an item that the Gift merchant in Prontera does not sell.";
+			mes "1. Elija un artículo que el comerciante de regalos en Prontera no venda.";
 			next;
-			if (select("China:Red Frame:Bouquet:Glass Bead") == 3)
+			if (select("Porcelana:Marco rojo:Ramo:Cargas de vidrio") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "2. Choose a city where you cannot purchase a Stiletto.";
+			mes "2. Elige una ciudad donde no puedas comprar un Stiletto.";
 			next;
-			if (select("Prontera:Morocc:Geffen:Lutie") == 1)
+			if (select("Prontera:Morocc:Geffen:lutié") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "3. Choose the closest city to Turtle Island.";
+			mes "3. Elige la ciudad más cercana a Isla Tortuga.";
 			next;
 			if (select("Al De Baran:Alberta:Comodo:Izlude") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "4. Choose the monster that is a different type than the others.";
+			mes "4. Elige el monstruo que sea de un tipo diferente a los demás.";
 			next;
-			if (select("Raggler:Pest:Frilldora:Aster") == 4)
+			if (select("Raggler:Parásito:Frilldora:A un lado.") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "5. Choose the monster that has a different attribute than the others.";
+			mes "5. Elige el monstruo que tenga un atributo diferente a los demás.";
 			next;
-			if (select("Mantis:Metaller:Rocker:Horn") == 2)
+			if (select("Mantis:Metaller:Rocker:Bocina") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "6. Choose the monster that is different sized than the others.";
+			mes "6. Elige el monstruo que tenga un tamaño diferente al de los demás.";
 			next;
-			if (select("Raydric:Raydric Archer:Wanderer:Dark Frame") == 1)
+			if (select("Raydric:Raydric Arquero:Wanderer:Marco oscuro") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "7. Choose the monster which doesn't drop 'Alcohol'.";
+			mes "7. Elige el monstruo que no suelta 'Alcohol'.";
 			next;
-			if (select("Horong:Plankton:Poison Spore:Toad") == 3)
+			if (select("Horong:Plancton:Esponja de veneno:Sapo") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "8. Choose the NPC that is irrelevant to the Knight job change quest.";
+			mes "8. Elige el NPC que sea irrelevante para la misión de cambio de trabajo de Caballero.";
 			next;
-			if (select("Sir Siracuse:Thomas Servantes:Sir Windsor:Lady Amy") == 2)
+			if (select("Sir Siracusa:Thomas Servantes:Sir Windsor:Dama Amy") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "9. Choose the NPC that is not a citizen of Prontera.";
+			mes "9. Elige el NPC que no sea ciudadano de Prontera.";
 			next;
-			if (select("Tono:Pina:YuPi:Hollgrehenn") == 2)
+			if (select("tono:piña:yupi:Hollgrehenn") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "10. Choose the right name for the Kafra lady who wears glasses.";
+			mes "10. Elige el nombre correcto para la dama Kafra que usa gafas.";
 			next;
-			if (select("Pavianne:Roxie:Leilah:Curly Sue") == 3)
+			if (select("Pavianne:roxie:leila:Curly Sue") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "11. How much SP is spent to use lvl 7 Thunderstorm?";
+			mes "11. ¿Cuánto SP se gasta para usar Thunderstorm de nivel 7?";
 			next;
 			if (select("49:59:69:74") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "12. Choose the right amount of damage reduction and SP consumption of the Energy Coat skill when the caster's remaining SP is 50%.";
+			mes "12. Elige la cantidad correcta de reducción de daño y consumo de SP de la habilidad Energy Coat cuando el SP restante del lanzador sea del 50%.";
 			next;
-			if (select("Damage -24% SP1.5%:Damage -24% SP2%:Damage -18% SP1.5%:Damage -18% SP2%") == 4)
+			if (select("Daño -24% SP1.5%:Daño -24% SP2%:Daño -18% SP1.5%:Daño -18% SP2%") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "13. Choose the property that is irrelevant to 'Bolt' type skills for the Mage class.";
+			mes "13. Elija la propiedad que sea irrelevante para las habilidades de tipo 'Bolt' para la clase Mago.";
 			next;
-			if (select("Water:Earth:Fire:Wind") == 2)
+			if (select("Agua:Tierra:Fuego:Viento") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "14. Choose the right chance and attack strength for lvl 7 Double Attack, the Thief skill.";
+			mes "14. Elige la oportunidad adecuada y la fuerza de ataque para el nivel 7 de Doble Ataque, la habilidad Ladrón.";
 			next;
 			if (select("35% / 120%:35% / 140%:40% / 120%:40% / 140%") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "15. Choose the skill that is irrelevant to learning Magnus Exorcismus, the Priest skill.";
+			mes "15. Elige la habilidad que sea irrelevante para aprender Magnus Exorcismus, la habilidad del Sacerdote.";
 			next;
-			if (select("Divine Protection:Heal:Ruwach:Aqua Benedicta") == 1)
+			if (select("Protección Divina:Sanar:Ruwach:Aqua Benedicta") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "16. Choose the correct defense and ability of the Bunny Band.";
+			mes "16. Elige la defensa y habilidad correctas de Bunny Band.";
 			next;
 			if (select("1 / LUK +2:1 / LUK +5:2 / LUK +2:2 / LUK +5") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "17. Choose the class that cannot equip Padded Armor.";
+			mes "17. Elige la clase que no puede equipar armadura acolchada.";
 			next;
-			if (select("Swordman:Merchant:Thief:Archer") == 4)
+			if (select("Espadachín:Mercader:Ladrón:Arquero") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "18. Choose the item that cures all abnormal status and restores full HP and SP at the same time.";
+			mes "18. Elija el elemento que cura todos los estados anormales y restaura todos los HP y SP al mismo tiempo.";
 			next;
-			if (select("Royal Jelly:Yggdrasil Seed:Yggdrasilberry:Mastella Fruit") == 3)
+			if (select("Jalea Real:Yggdrasil Semillas:Yggdrasil baya:Mastella Fruit") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "19. Who rules the Rune-Midgarts kingdom right now?";
+			mes "19. ¿Quién gobierna el reino de Rune-Midgarts en este momento?";
 			next;
-			if (select("Tristun the 3rd:Tristram the 3rd:Tristar the 3rd:Trast the 3rd") == 2)
+			if (select("Tristun el 3er:Tristram el tercero:Tristar el 3er:Traste la tercera") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "20. Choose the god of Crusaders.";
+			mes "20. Elige el dios de los cruzados.";
 			next;
-			if (select("Odin:Loki:Thor:Venadin") == 1)
+			if (select("Odín:Loki:Thor:Venadin") == 1)
 				set .@sage_t,.@sage_t+5;
 			break;
 		case 2:
-			mes "1. Choose the jewel that the Morocc Jewel Merchant does not sell.";
+			mes "1. Elige la joya que el Comerciante de Joyas Morocc no vende.";
 			next;
-			if (select("Topaz:Garnet:Diamond:Sapphire") == 2)
+			if (select("Topacio:Granate:Diamante:Zafiro") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "2. Choose the city where users cannot purchase Monster's Feed from an NPC.";
+			mes "2. Elija la ciudad donde los usuarios no pueden comprar Monster's Feed de un NPC.";
 			next;
 			if (select("Prontera:Morocc:Al De Baran:Alberta") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "3. Choose the closest city to the Maze.";
+			mes "3. Elige la ciudad más cercana al Laberinto.";
 			next;
 			if (select("Prontera:Morocc:Geffen:Payon") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "4. Choose the monster that is a different type than the others.";
+			mes "4. Elige el monstruo que sea de un tipo diferente a los demás.";
 			next;
-			if (select("Muka:Drops:Plankton:Penomena") == 4)
+			if (select("Muka:Gotas:Plancton:Penomena") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "5. Choose the monster with the different attribute.";
+			mes "5. Elige el monstruo con el atributo diferente.";
 			next;
 			if (select("Dokebi:Isis:Giearth:Deviruchi") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "6. Choose the monster that is different in size.";
+			mes "6. Elige el monstruo que sea de diferente tamaño.";
 			next;
-			if (select("Thiefbug (Aggressive):Horn:Metaller:Argos") == 4)
+			if (select("Error Thief(Agresivo):Bocina:Metaller:argos") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "7. Choose the monster which does not drop 'Yggdrasil Leaf'.";
+			mes "7. Elige el monstruo que no suelta 'Yggdrasil Leaf'.";
 			next;
 			if (select("Marduk:Baphomet Jr.:Angeling:Wanderer") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "8. Choose the NPC that is irrelevant to the Priest job change quest.";
+			mes "8. Elige el NPC que sea irrelevante para la misión de cambio de trabajo de Sacerdote.";
 			next;
-			if (select("Paul:Sir Windsor:Peter S. Alberto:Cecilia") == 2)
+			if (select("Pablo:Sir Windsor:Peter S. Alberto:Cecilia") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "9. Choose the NPC that is not a citizen of Morocc.";
+			mes "9. Elige el NPC que no sea ciudadano de Marruecos.";
 			next;
-			if (select("Syvia:Akira:Antonio:Dmitrii") == 3)
+			if (select("sivia:akira:Antonio:Dmitrii") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "10. Choose the Kafra lady who has gorgeous blue hair.";
+			mes "10. Elige a la dama Kafra que tiene un hermoso cabello azul.";
 			next;
-			if (select("Pavianne:Roxie:Leilah:Curly Sue") == 1)
+			if (select("Pavianne:roxie:leila:Curly Sue") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "11. Choose the skill that is irrelevant to learning Fire Wall, the Mage skill.";
+			mes "11. Elige la habilidad que sea irrelevante para aprender Fire Wall, la habilidad Mago.";
 			next;
-			if (select("lvl 4 Fire Bolt:lvl 4 Napalm Beat:lvl 5 Fire Ball:lvl 1 Sight") == 2)
+			if (select("lvl 4 Fire Bolt:lvl 4 Napalm Beat:lvl 5 Fire Ball:lvl 1 Vista") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "12. How much SP can be restored when learning SP recovery at lvl 6 (without being affected by INT)?";
+			mes "12. ¿Cuánto SP se puede restaurar al aprender a recuperar SP en el nivel 6 (sin verse afectado por INT)?";
 			next;
 			if (select("14:16:18:21") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "13. How many INT points does a Mage receive as a bonus at job lvl 33?";
+			mes "13. ¿Cuántos puntos INT recibe un mago como bonificación en el nivel de trabajo 33?";
 			next;
 			if (select("7:6:5:4") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "14. Choose the correct SP consumption and the skill duration for Improve Concentration lvl 5 (Archer skill).";
+			mes "14. Elija el consumo de SP correcto y la duración de la habilidad para Mejorar la concentración nivel 5 (habilidad de Arquero).";
 			next;
 			if (select("45 / 80 sec:50 / 80 sec:45 / 90 sec:50 / 90 sec") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "15. Choose the skill that is irrelevant to learning Maximize Power, the Blacksmith skill.";
+			mes "15. Elige la habilidad que sea irrelevante para aprender Maximizar Poder, la habilidad de Herrero.";
 			next;
-			if (select("Hilt Binding:Skin Tempering:Hammer Fall:Weapon Perfection") == 2)
+			if (select("Hilt Binding:Tendencia de la piel:Caída de martillo:Perfección del arma") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "16. What is the correct defense rate and ability of Cute Ribbon?";
+			mes "16. ¿Cuál es la tasa de defensa y la capacidad correctas de Cute Ribbon?";
 			next;
 			if (select("0 / SP +20:0 / SP +30:1 / SP +20:1 / SP +30") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "17. Choose the class that cannot equip Saint Robe.";
+			mes "17. Elige la clase que no puede equipar a Saint Robe.";
 			next;
-			if (select("Swordman:Merchant:Thief:Acolyte") == 3)
+			if (select("Espadachín:Mercader:Ladrón:Acólito") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "18. Choose the abnormal status that cannot be cured by Green Potion.";
+			mes "18. Elija el estado anormal que no se puede curar con Green Potion.";
 			next;
-			if (select("Silence:Chaos:Blind:Curse") == 4)
+			if (select("Silencio:Caos:Ciego:Maldición") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "19. Choose the correct name for the ancient kingdom that disappeared somewhere in Geffen.";
+			mes "19. Elige el nombre correcto para el antiguo reino que desapareció en algún lugar de Geffen.";
 			next;
-			if (select("Geffayon:Geffenia:Gefenn:Jaffen") == 2)
+			if (select("Geffayon:Geffen ia:Gefenn:Jaffen") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "20. Choose the correct name for the tree that has become the root of this world.";
+			mes "20. Elige el nombre correcto para el árbol que se ha convertido en la raíz de este mundo.";
 			next;
 			if (select("Yggdrasil:Iggdrassil:Mastella:Dead Branch") == 1)
 				set .@sage_t,.@sage_t+5;
 			break;
 		case 3:
-			mes "1. Choose the item that the Magical Tool merchant in Geffen does not sell.";
+			mes "1. Elija el artículo que el comerciante de herramientas mágicas en Geffen no vende.";
 			next;
-			if (select("Mantle:Wand:Circlet:Silver Robe") == 1)
+			if (select("Manto:Varita mágica:Circlet:Robe de plata") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "2. Choose the city where users cannot purchase Blade from an NPC.";
+			mes "2. Elija la ciudad donde los usuarios no pueden comprar Blade a un NPC.";
 			next;
 			if (select("Prontera:Izlude:Al De Baran:Payon") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "3. Choose the closest city to Glast Heim.";
+			mes "3. Elige la ciudad más cercana a Glast Heim.";
 			next;
 			if (select("Prontera:Geffen:Morocc:Payon") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "4. Choose the monster that is a different type than the others.";
+			mes "4. Elige el monstruo que sea de un tipo diferente a los demás.";
 			next;
-			if (select("Aster:Marc:Marse:Marin") == 4)
+			if (select("A un lado.:Bagazo:Marsé:Marín") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "5. Choose the monster that has a different attribute.";
+			mes "5. Elige el monstruo que tiene un atributo diferente.";
 			next;
-			if (select("Baby Desert Wolf:Smokie:Picky:Choco") == 2)
+			if (select("Baby Desert Wolf:ahumado:Quisquilloso:Chocó") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "6. Choose the monster that is different sized.";
+			mes "6. Elige el monstruo de diferente tamaño.";
 			next;
-			if (select("Drake:Wraith:Evil Druid:Khalitzburg") == 1)
+			if (select("Pato:Espectro:Malvada Druid:Khalitzburg") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "7. Choose the monster that does not drop 'Phracon'.";
+			mes "7. Elige el monstruo que no suelta 'Phracon'.";
 			next;
-			if (select("Pupa:Peco Peco Egg:Savage Bebe:Baby Desert Wolf") == 2)
+			if (select("Crisálida:Peco Peco Egg:Savage Bebe:Baby Desert Wolf") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "8. Choose the NPC that is irrelevant to the Blacksmith job change quest.";
+			mes "8. Elige el NPC que sea irrelevante para la misión de cambio de trabajo de Herrero.";
 			next;
 			if (select("Altiregen:Geschupenschte:Barcadi:Baisulist") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "9. Choose the NPC that is not a citizen of Al De Baran.";
+			mes "9. Elige el NPC que no sea ciudadano de Al De Baran.";
 			next;
-			if (select("RS125:GOD-POING:Stromme:Chemirre") == 2)
+			if (select("RS125:DIOS-POYO:Stromme:Chemirre") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "10. Choose the Kafra lady who is the youngest among the staff.";
+			mes "10. Elija a la señora Kafra, que es la más joven del personal.";
 			next;
-			if (select("Pavianne:Roxie:Leilah:Curly Sue") == 4)
+			if (select("Pavianne:roxie:leila:Curly Sue") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "11. Choose the correct SP consumption and the number of evasions when using Safety Wall lvl 6.";
+			mes "11. Elija el consumo correcto de SP y el número de evasiones cuando utilice Safety Wall lvl 6.";
 			next;
-			if (select("SP 40, 6 times:SP 35, 6 times:SP 40, 7 times:SP 35, 7 times") == 3)
+			if (select("SP 40, 6 veces:SP 35, 6 veces:SP 40, 7 veces:SP 35, 7 veces") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "12. Choose the correct amount of magic attack for Napalm Beat lvl 6.";
+			mes "12. Elige la cantidad correcta de ataque mágico para Napalm Beat lvl 6.";
 			next;
 			if (select("MATK * 1.2:MATK * 1.3:MATK * 1.4:MATK * 1.5") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "13. Choose the catalyst stone for Mage Solution no. 4 that is used for the Mage job change quest.";
+			mes "13. Elija la piedra catalizadora para Mago Solution no. 4 que se utiliza para la misión de cambio de trabajo de mago.";
 			next;
-			if (select("Blue Gemstone:Red Gemstone:Yellow Gemstone:1 carat Diamond") == 4)
+			if (select("Blue Gemstone:Piedra roja:Piedra Amarilla:1 quilate Diamante") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "14. Choose the correct attack strength and SP consumption for Bash lvl 6, the Swordman skill.";
+			mes "14. Elige la fuerza de ataque y el consumo de SP correctos para Bash lvl 6, la habilidad Espadachín.";
 			next;
 			if (select("250% / 8:280% / 8:280% / 15:310% / 15") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "15. Choose the skill that is irrelevant to learning Claymore Trap, the Hunter skill.";
+			mes "15. Elige la habilidad que sea irrelevante para aprender Claymore Trap, la habilidad Cazador.";
 			next;
-			if (select("Remove Trap:Land Mine:Ankle Snare:Flasher") == 1)
+			if (select("Remove Trap:Mina de tierra::") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "16. Choose the correct defense and ability of Wedding Veil.";
+			mes "16. Elige la defensa y habilidad correctas de Wedding Veil.";
 			next;
 			if (select("0 / MDEF +3:0 / MDEF +5:1 / MDEF +3:1 / MDEF +5") == 2)
 				set .@sage_t,.@sage_t+5;
-			mes "17. Choose the class that cannot equip Coat.";
+			mes "17. Elige la clase que no puede equipar Coat.";
 			next;
-			if (select("Swordman:Merchant:Thief:Novice") == 4)
+			if (select("Espadachín:Mercader:Ladrón:Novato") == 4)
 				set .@sage_t,.@sage_t+5;
-			mes "18. Choose the item that is not an ingredient for Blue Dyestuffs.";
+			mes "18. Elija el artículo que no sea un ingrediente de los colorantes azules.";
 			next;
-			if (select("Alcohol:Detrimindexta:Karvodailnirol:Blue Herb") == 3)
+			if (select("Alcohol:Detrimindexta:Karvodailnirol:Herb azul") == 3)
 				set .@sage_t,.@sage_t+5;
-			mes "19. When the world was created by the god Odin, what did he use for the material?";
+			mes "19. Cuando el dios Odín creó el mundo, ¿qué material utilizó?";
 			next;
-			if (select("The heart of Ymir:The nail of Ymir:The tooth of Ymir:The memento of Ymir") == 1)
+			if (select("El corazón de Ymir:El clavo de Ymir:El diente de Ymir:El recuerdo de Ymir") == 1)
 				set .@sage_t,.@sage_t+5;
-			mes "20. Choose the metal that has rumored to bring fortune and fame to a person with the destiny.";
+			mes "20. Elige el metal que se rumorea que traerá fortuna y fama a una persona con el destino.";
 			next;
-			if (select("Empelium Gold:Emperium:Emperor:Phracon") == 2)
+			if (select("Empelium Gold:Emperium:Emperador:Phracon") == 2)
 				set .@sage_t,.@sage_t+5;
 		}
 		mes "[Claytos Verdo]";
 		if (SAGE_Q == 4) {
-			mes "Well, you answered all 20 of the questions.";
-			mes "Okay, let me check your answers and add up your score.";
+			mes "Bueno, tú respondió a las 20 preguntas.";
+			mes "Ok, permítanme revisar sus respuestas y agregar su puntuación.";
 		}
 		else {
-			mes "Well, we finished all 20 questions.";
-			mes "Now, let's check how many points you got.";
+			mes "Bueno, terminamos las 20 preguntas.";
+			mes "Ahora, vamos a comprobar cuántos puntos tienes.";
 		}
 		next;
 		mes "[Claytos Verdo]";
-		mes "Let's see...";
-		mes "Hmm... hmm...";
+		mes "Veamos...";
+		mes "Mmmm...mmm...";
 		next;
 		mes "[Claytos Verdo]";
-		mes "You got " + .@sage_t + " points.";
+		mes "Tienes" + .@sage_t + "agujas.";
 		if (.@sage_t == 100) {
 			if (SAGE_Q == 4)
-				mes "Excellent! You seem fully qualified to become a Sage!";
+				mes "¡Excelente! ¡Pareces completamente calificado para convertirte en un Sabio!";
 			else
-				mes "Excellent! You must have studed really hard for this test!";
+				mes "¡Excelente! ¡Debes haber estudiado mucho para este examen!";
 			set SAGE_Q,6;
 			changequest 2041,2046;
 			next;
 			mes "[Claytos Verdo]";
-			mes "You have passed the written test.";
-			mes "Go visit Professor Hermes for the practical examination.";
+			mes "Has pasado la prueba escrita.";
+			mes "Visite al profesor Hermes para el examen práctico.";
 		}
 		else if (.@sage_t >= 80) {
 			set SAGE_Q,6;
 			changequest 2041,2046;
-			mes "Yeah, not bad. I assume that you will at least understand what you're going to learn in class.";
+			mes "Sí, no mal. Supongo que al menos entenderás lo que vas a aprender en clase.";
 			next;
 			mes "[Claytos Verdo]";
-			mes "You passed the written test.";
-			mes "Go visit Professor Hermes for the practical examination.";
+			mes "Pasaste la prueba escrita.";
+			mes "Visite al profesor Hermes para el examen práctico.";
 		}
 		else {
 			if (SAGE_Q == 4) {
 				set SAGE_Q,5;
-				mes "Oh well...what a shame: You failed.";
+				mes "Oh bien... qué vergüenza: fracasaste.";
 				next;
 				mes "[Claytos Verdo]";
-				mes "But I'll give you another chance to take the written test,";
-				mes "Go study harder and come back later.";
+				mes "Pero te daré otra oportunidad de hacer el examen escrito.";
+				mes "Estudia más y vuelve más tarde.";
 			}
 			else {
-				mes "Oh what a shame: You failed.";
+				mes "Qué vergüenza: fracasaste.";
 				next;
 				mes "[Claytos Verdo]";
-				mes "But I'll give you another chance,";
-				mes "Go study even harder and come back.";
+				mes "Pero te daré otra oportunidad,";
+				mes "Ve a estudiar aún más y vuelve.";
 			}
 		}
 		close;
 	}
 	else if (SAGE_Q == 5) {
-		mes "Welcome back.";
-		mes "So, did you study harder this time?";
+		mes "Bienvenido de nuevo.";
+		mes "Así, ¿estudió más duro esta vez?";
 		next;
 		mes "[Claytos Verdo]";
-		mes "You will take the written test under the same conditions as the test you took before. I'll give you 20 questions.";
-		mes "Each correct answer will give you 5 points. When your score reaches 80 points, you pass the test.";
+		mes "Tú tomará la prueba escrita bajo las mismas condiciones que la prueba que tú tomó antes. Te daré 20 preguntas.";
+		mes "Cada respuesta correcta te dará 5 puntos. Cuando tu puntuación alcance los 80 puntos, pasarás la prueba.";
 		next;
 		set sage_m2,rand(1,3);
 		mes "[Claytos Verdo]";
-		mes "Okay, there's no need to wait.";
-		mes "Answer immediately, or I'll fail you again.";
+		mes "Ok, no hay necesidad de esperar.";
+		mes "Responde inmediatamente o te fallaré otra vez.";
 		set SAGE_Q,5;
 		goto L_AskQuestions;
 		end;
 	}
 	else if (SAGE_Q == 6) {
-		mes "What else do you want?! Do you want to take this test again?";
-		mes "You've already passed!";
+		mes "¿Qué más quieres? ¿Quieres tomar esta prueba de nuevo?";
+		mes "¡Ya has pasado!";
 		next;
 		mes "[Claytos Verdo]";
-		mes "Go visit Professor Hermes for the practical examination.";
-		mes "Move!";
+		mes "Visite al profesor Hermes para el examen práctico.";
+		mes "¡Mover!";
 		close;
 	}
 	else if (SAGE_Q == 15) {
-		mes "Heh heh, It seems you're done with your dissertation.";
-		mes "But I'm not the person handling that part of the test.";
+		mes "Je je, parece que has terminado con tu disertación.";
+		mes "Pero no soy la persona que maneja esa parte de la prueba.";
 		next;
 		mes "[Claytos Verdo]";
-		mes "submit your thesis to Dean Kayron.";
-		mes "He will decide whether you are qualified to graduate or not.";
+		mes "somete tu tesis a Dean Kayron.";
+		mes "Él decidirá si estás calificado para graduarte o no.";
 		close;
 	}
 	else {
-		mes "I'm too busy to take care of written tests.";
-		mes "Come back later, and I'll spare some time to talk.";
+		mes "Estoy demasiado ocupado para hacer pruebas escritas.";
+		mes "Vuelve más tarde y tendré algo de tiempo para hablar.";
 		close;
 	}
 }
 
 //Practical Examination Professer
-yuno_in03,169,180,3	script	Practical Examination P	755,{
+yuno_in03,169,180,3	script	Examen práctico	755,{
 	mes "[Hermes Tris]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Welcome. How have you been?";
-			mes "I guess you've been through a lot of hard times...I can tell by your appearance.";
+			mes "Bienvenido. ¿Cómo has estado?";
+			mes "Supongo que has pasado por muchos momentos difíciles... puedo decir por tu apariencia.";
 			next;
 			mes "[Hermes Tris]";
-			mes "I know how hard it is to explore all those perilous areas, but it will help you to gain more knowledge.";
-			mes "Book smarts never can beat street smarts.";
+			mes "Sé lo difícil que es explorar todas esas áreas peligrosas, pero te ayudará a ganar más conocimiento.";
+			mes "La inteligencia de los libros nunca puede superar a la inteligencia de la calle.";
 			next;
 			mes "[Hermes Tris]";
-			mes "However, it's a very dangerous idea to go deep inside a dungeon alone. ";
-			mes "You'd better look for trustworthy comrades.";
+			mes "Sin embargo, es una idea muy peligrosa para entrar en una mazmorra solo.";
+			mes "Será mejor que busque camaradas confiables.";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "Heh heh, now ain't that a cute little Novice?";
+			mes "Je je, ¿no es un lindo novato?";
 			next;
 			mes "[Hermes Tris]";
-			mes "In this continent of Rune-Midgarts, there are a lot of unknown places and objects that haven't been fully discovered.";
-			mes "The monsters, mysterious objects and heroes of myths...";
+			mes "En este continente de Rune-Midgarts, hay muchos lugares y objetos desconocidos que no han sido completamente descubiertos.";
+			mes "Los monstruos, objetos misteriosos y héroes de los mitos...";
 			next;
 			mes "[Hermes Tris]";
-			mes "Why don't you consider being a Sage in the future?";
-			mes "You will love studying the world.";
+			mes "¿Por qué no consideras ser un Sage en el futuro?";
+			mes "Te encantará estudiar el mundo.";
 			next;
 			mes "[Hermes Tris]";
-			mes "If by chance you do decide to do that, we'll meet again.";
-			mes "Take care, kiddy.";
+			mes "Si por casualidad decides hacerlo, nos encontraremos de nuevo.";
+			mes "Cuídate, nena.";
 		}
 		else {
-			mes "Welcome to the Schweicherbil Magic Academy.";
+			mes "Bienvenidos a la Academia Mágica Schweicherbil.";
 			next;
 			mes "[Hermes Tris]";
-			mes "We Sages are more like scholars than Mages.";
-			mes "We are very helpful and powerful as members of a party.";
+			mes "Nosotros Sage s son más como eruditos que Mage s.";
+			mes "Somos muy útiles y poderosos como miembros de un partido.";
 			next;
 			mes "[Hermes Tris]";
-			mes "Try to make a party with a Sage next time.";
-			mes "The wisdom a Sage will bring will be more than helpful for your party...";
+			mes "Trate de hacer una fiesta con Sage la próxima vez.";
+			mes "La sabiduría que un Sage traerá será más que útil para su partido...";
 		}
 		close;
 	}
 	if (SAGE_Q >= 0 && SAGE_Q <= 3) {
-		mes "I am Professor Hermes, in charge of practical examinations.";
-		mes "Are you a candidate for the Sage class?";
+		mes "Soy ProfessorHermes, a cargo de exámenes prácticos.";
+		mes "¿Eres candidato para la clase Sabio?";
 		next;
 		mes "[Hermes Tris]";
-		mes "Register your application and take the written test first.";
+		mes "Registra tu solicitud y toma primero la prueba escrita.";
 		close;
 	}
 	else if (SAGE_Q == 4 || SAGE_Q == 5) {
-		mes "I am professor Hermes, in charge of practical examinations.";
-		mes "Are you a candidate for the Sage class?";
+		mes "Soy el profesor Hermes, a cargo de exámenes prácticos.";
+		mes "¿Eres candidato para la clase Sabio?";
 		next;
 		mes "[Hermes Tris]";
-		mes "Go pass the written test with Professor Claytos first.";
-		mes "Then I will take care of you.";
+		mes "Primero pasa el examen escrito con el profesor Claytos.";
+		mes "Entonces yo cuidaré de ti.";
 		close;
 	}
 	else if (SAGE_Q == 6) {
-		mes "Welcome, you just passed the written test, didn't you?";
-		mes "Now it's time for the practical examination.";
+		mes "Bienvenida, acabas de pasar la prueba escrita, ¿no?";
+		mes "Ahora es el momento para el examen práctico.";
 		next;
 		mes "[Hermes Tris]";
-		mes "There is nothing difficult or special about this test.";
-		mes "All you have to do is kill all the monsters within the time limit.";
+		mes "No hay nada difícil o especial en esta prueba.";
+		mes "Todo lo que tienes que hacer es matar a todos los monstruos dentro del límite de tiempo.";
 		next;
 		mes "[Hermes Tris]";
-		mes "It's better to experience this for yourself, rather than be told about this test 100 times.";
-		mes "How about it? Are you ready to take this test?";
+		mes "Es mejor experimentar esto por ti mismo, en lugar de ser dicho sobre esta prueba 100 veces.";
+		mes "¿Qué te parece? ¿Estás listo para tomar esta prueba?";
 		next;
-		if (select("Yes, I am.:Sorry, give me some time.") == 1) {
+		if (select("Sí, lo soy.:Lo siento, dame algo de tiempo.") == 1) {
 			set SAGE_Q,7;
 			mes "[Hermes Tris]";
-			mes "Good, let's start immediately.";
-			mes "Do your best and come back safely!";
+			mes "Bien, comencemos de inmediato.";
+			mes "¡Haz tu mejor esfuerzo y regresa sano y salvo!";
 			close2;
 			warp "job_sage",50,154;
 			end;
 		}
 		set SAGE_Q,7;
 		mes "[Hermes Tris]";
-		mes "Yes, you don't need to hurry... take your time and come back.";
+		mes "Sí, no necesitas apurarte... tomar tu tiempo y volver.";
 		close;
 	}
 	else if (SAGE_Q == 7) {
-		mes "Welcome again! So, did you fully prepare yourself this time?";
-		mes "Oh well, it's not that hard. Give it your all, okay?";
+		mes "¡Bienvenido de nuevo! Entonces, ¿te preparaste completamente esta vez?";
+		mes "Oh bien, no es tan difícil. Dale todo, ¿de acuerdo?";
 		next;
 		mes "[Hermes Tris]";
-		mes "Are you ready?";
+		mes "¿Estás listo?";
 		next;
-		if (select("Yes, I am.:Sorry, give me some time.") == 1) {
+		if (select("Sí, lo soy.:Lo siento, dame algo de tiempo.") == 1) {
 			mes "[Hermes Tris]";
-			mes "Good, let's start immediately.";
-			mes "Do your best and come back safely!";
+			mes "Bien, comencemos de inmediato.";
+			mes "¡Haz tu mejor esfuerzo y regresa sano y salvo!";
 			close2;
 			warp "job_sage",50,154;
 			end;
 		}
 		mes "[Hermes Tris]";
-		mes "Yes, you don't need to hurry... take your time and come back.";
+		mes "Sí, no necesitas apurarte... tomar tu tiempo y volver.";
 		close;
 	}
 	else if (SAGE_Q == 8) {
-		mes "Good job~ Since you passed the practical examination as well...";
-		mes "I'll accept your admission.";
+		mes "Buen trabajo~ Ya que también pasaste el examen práctico...";
+		mes "Aceptaré tu admisión.";
 		next;
 		mes "[Hermes Tris]";
-		mes "Now I need to decide what subject you will learn and study...";
-		mes "Let's see... let me check your written test grade and the time spent on the practical examination.";
+		mes "Ahora necesito decidir qué tema aprenderás y estudiarás...";
+		mes "Veamos... déjame revisar tu grado de prueba escrito y el tiempo que pasa en el examen práctico.";
 		next;
 		mes "[Hermes Tris]";
-		mes "Hmm, hmm... I see.";
-		mes "Well... I think you're okay.";
+		mes "Mmm, mmm... ya veo.";
+		mes "Bueno... Creo que estás bien.";
 		next;
 		switch(rand(1,3)) {
 		case 1:
 			set SAGE_Q,9;
 			changequest 2046,2047;
 			mes "[Hermes Tris]";
-			mes "Now, you will study Yggdrasil.";
-			mes "Yggdrasil is the tree that was rumored to be the source of life for this world.";
+			mes "Ahora, estudiarás Yggdrasil.";
+			mes "Yggdrasil es el árbol que se rumoreaba que era la fuente de vida para este mundo.";
 			next;
 			mes "[Hermes Tris]";
-			mes "That is a good subject which helps us to recognize changes in the world, as well as the direction of its improvement.";
-			mes "Go ask for help from Professor Saphien. He's in the Lecture Room.";
+			mes "Ese es un buen tema que nos ayuda a reconocer los cambios en el mundo, así como la dirección de su mejora.";
+			mes "Pide ayuda al profesor Saphien. Está en la sala de conferencias.";
 			next;
 			mes "[Hermes Tris]";
-			mes "I wish you luck.";
+			mes "Te deseo suerte.";
 			close;
 		case 2:
 			set SAGE_Q,11;
 			changequest 2046,2048;
 			mes "[Hermes Tris]";
-			mes "Now, you will study monsters.";
-			mes "The purpose of this study is to learn and understand more about creatures existing all over the continent.";
+			mes "Ahora, estudiarás monstruos.";
+			mes "El objetivo de este estudio es aprender y comprender más sobre las criaturas existentes en todo el continente.";
 			next;
 			mes "[Hermes Tris]";
-			mes "This is a good subject which will help you lead your life as a well-experienced Sage.";
-			mes "Go ask for help from Professor Lucius. He's in the Monster Museum.";
+			mes "Este es un buen tema que te ayudará a guiar tu vida como un Sage bien experimentado.";
+			mes "Ve a pedir ayuda al profesor Lucius. Está en el Museo de los Monstruos.";
 			next;
 			mes "[Hermes Tris]";
-			mes "I wish you luck.";
+			mes "Te deseo suerte.";
 			close;
 		case 3:
 			set SAGE_Q,13;
 			changequest 2046,2049;
 			mes "[Hermes Tris]";
-			mes "Now, you will study magic skills that have certain properties.";
-			mes "The purpose of this study is to better understand basic magic skills that we use in everyday life.";
+			mes "Ahora, estudiarás habilidades mágicas que tienen ciertas propiedades.";
+			mes "El objetivo de este estudio es comprender mejor las habilidades mágicas básicas que usamos en la vida cotidiana.";
 			next;
 			mes "[Hermes Tris]";
-			mes "That is a good subject which helps you to deeply understand of the truth of magic.";
-			mes "Go ask Professor Aebecee for help...He's in the Somatology Laboratory.";
+			mes "Ese es un buen tema que te ayuda a comprender profundamente la verdad de la magia.";
+			mes "Pídele ayuda al profesor Aebecee... Está en el laboratorio de somatología.";
 			next;
 			mes "[Hermes Tris]";
-			mes "I wish you luck.";
+			mes "Te deseo suerte.";
 			close;
 		}
 	}
 	else if (SAGE_Q == 9) {
-		mes "Huh? Didn't you understand what I said?";
-		mes "I told you to study Yggdrasil.";
+		mes "¿Eh? ¿No entendiste lo que dije?";
+		mes "Te dije que estudiaras Yggdrasil.";
 		next;
 		mes "[Hermes Tris]";
-		mes "Go ask for help from Professor Saphien. He's in the Lecture Room.";
+		mes "Pide ayuda al profesor Saphien. Está en la sala de conferencias.";
 		close;
 	}
 	else if (SAGE_Q == 11) {
-		mes "Huh? Didn't you understand what I said?";
-		mes "I told you to study monsters.";
+		mes "¿Eh? ¿No entendiste lo que dije?";
+		mes "Te dije que estudiaras monstruos.";
 		next;
 		mes "[Hermes Tris]";
-		mes "Go ask for help from Professor Lucius. He's in the Monster Museum.";
+		mes "Ve a pedir ayuda al profesor Lucius. Está en el Museo de los Monstruos.";
 		close;
 	}
 	else if (SAGE_Q == 13) {
-		mes "Huh? Didn't you understand what I said?";
-		mes "I told you to study magic spells that possess certain properties.";
+		mes "¿Eh? ¿No entendiste lo que dije?";
+		mes "Te dije que estudias hechizos mágicos que poseen ciertas propiedades.";
 		next;
 		mes "[Hermes Tris]";
-		mes "Go ask a help from Professor Aebecee. He's in the Somatology Laboratory.";
+		mes "Pide ayuda al profesor Aebecee. Está en el Laboratorio de Somatología.";
 		close;
 	}
 	else if (SAGE_Q == 15) {
-		mes "What are you doing here? Aren't you supposed to be with Dean Kayron?";
-		mes "Oh well, there's no harm in showing me your dissertation though...";
+		mes "¿Qué haces aquí? ¿No se supone que estás con Dean Kayron?";
+		mes "Oh bueno, no hay daño en mostrarme tu disertación sin embargo...";
 		next;
 		mes "[Hermes Tris]";
-		mes "But then again, maybe there is. Go see Dean Kayron.";
+		mes "Pero, de nuevo, tal vez lo haya. Ve a ver a Dean Kayron.";
 		close;
 	}
 	else {
-		mes "Oh sorry, I'm quite busy at the moment...";
-		mes "If you have any questions, go visit the professor I've assigned to you.";
+		mes "Lo siento, estoy bastante ocupado en este momento...";
+		mes "Si tienes alguna preguntas, visita al profesor que te he asignado.";
 		close;
 	}
 }
 
-yuno_in03,62,176,2	script	History Professor#sa	109,{
+yuno_in03,62,176,2	script	Prof. historia#sa	109,{
 	mes "[Saphien Layless]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Do I know you? Were you one of my students?";
-			mes "Oh, it doesn't matter anyway. You wouldn't be a Sage without graduating from this academy...";
+			mes "¿Te conozco? ¿Eras uno de mis alumnos?";
+			mes "No importa. No serías un Sage sin graduarte de esta academia...";
 			next;
 			mes "[Saphien Layless]";
-			mes "In any case, you must study the past in order to better understand the present and to predict...the future.";
-			mes "This sentence contains all the truth of the world.";
+			mes "En cualquier caso, debe estudiar el pasado para comprender mejor el presente y predecir... el futuro.";
+			mes "Esta frase contiene toda la verdad del mundo.";
 			next;
 			mes "[Saphien Layless]";
-			mes "I guess you're treading the right path...";
-			mes "One of these days you'll look back to this moment and realize it changed your life.";
+			mes "Supongo que estás caminando por el camino correcto...";
+			mes "Uno de estos días volverás a este momento y te darás cuenta de que cambió tu vida.";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "A Novice? Why is a novice here?";
+			mes "¿Un novato? ¿Por qué hay un novato aquí?";
 			next;
 			mes "[Saphien Layless]";
-			mes "One whose life has many possibilities... ";
-			mes "How do you wish to lead your life?";
+			mes "Una cuya vida tiene muchas posibilidades...";
+			mes "¿Cómo quieres llevar tu vida?";
 			next;
 			mes "[Saphien Layless]";
-			mes "No matter what you decide to be, everything depends on your choice.";
-			mes "May God bless you so that you can choose the path best for you...";
+			mes "No importa lo que decidas ser, todo depende de tu elección.";
+			mes "Que Dios te bendiga para que puedas elegir el camino mejor para ti...";
 		}
 		else {
-			mes "Welcome, I am in charge of historical studies here in the academy.";
+			mes "Bienvenida, estoy a cargo de estudios históricos aquí en la academia.";
 			next;
 			mes "[Saphien Layless]";
-			mes "The world as we know it is a result of events that described in the records of the ages. It is historical events that have shaped the world as it is today.";
-			mes "Therefore, knowing the past means you will better understand the present and...the future.";
+			mes "El mundo como sabemos es el resultado de acontecimientos que se describen en los registros de las edades. Son acontecimientos históricos que han modelado el mundo como lo es hoy.";
+			mes "Por lo tanto, conocer el pasado significa que comprenderás mejor el presente y el futuro.";
 			next;
 			mes "[Saphien Layless]";
-			mes "Reflect upon your past.";
-			mes "You will see your path in the future...";
+			mes "Refleja sobre tu pasado.";
+			mes "Tú verá su camino en el futuro...";
 		}
 		close;
 	}
 	if (SAGE_Q == 9) {
 		if (SAGE_Q2 == 0) {
-			mes "Welcome, " + strcharinfo(0) + ". I am glad to meet you.";
-			mes "My name is Saphien Layless, I will be in charge of your class for a while.";
+			mes "Bienvenido," + strcharinfo(0) + ". Me alegro de conocerte.";
+			mes "Mi nombre es Saphien Layless, estaré a cargo de tu clase por un tiempo.";
 			next;
 			mes "[Saphien Layless]";
-			mes "The subject you're studying is Yggdrasil.";
-			mes "So...do you even know what Yggdrasil is?";
+			mes "El tema que estás estudiando es Yggdrasil.";
+			mes "Así que... ¿sabéis lo que es Yggdrasil?";
 			next;
-			switch(select("Yes, I know very well.:No, I don't.")) {
+			switch(select("Sí, lo sé muy bien.:No, no lo hago.")) {
 			case 1:
 				mes "[Saphien Layless]";
-				mes "Okay then, what is Yggdrasil?";
-				mes "Please answer me.";
+				mes "¿Qué es Yggdrasil?";
+				mes "Por favor contestame.";
 				next;
-				switch(select("It's a name of a health item.:It's the source of life in the world.:Suckah, I lied.")) {
+				switch(select("Es un nombre de un tema de salud.:Es la fuente del mundo.:Suckah, mentí.")) {
 				case 1:
 					mes "[Saphien Layless]";
-					mes "Wrong. " + strcharinfo(0) + ", you got - 10 points.";
-					mes "That's just one of the gifts from Yggdrasil.";
+					mes "Incorrecto." + strcharinfo(0) + ", obtuviste - 10 puntos.";
+					mes "Ese es sólo uno de los regalos de Yggdrasil.";
 					next;
 					mes "[Saphien Layless]";
-					mes "Yggdrasil is the name of the tree that is the source of life in this world.";
+					mes "Yggdrasil es el nombre del árbol que es la fuente de la vida en este mundo.";
 					break;
 				case 2:
 					mes "[Saphien Layless]";
-					mes "That's right. Yggdrasil, the so-called 'World Tree', ";
-					mes "is the name of the tree that has been the source of life in this world.";
+					mes "Así es. Yggdrasil, el llamado 'Árbol Mundial',";
+					mes "es el nombre del árbol que ha sido la fuente de vida en este mundo.";
 					break;
 				case 3:
 					mes "[Saphien Layless]";
-					mes "Great Schott...If you don't know, just say so.";
-					mes "By the way, " + strcharinfo(0) + ", you just got - 10 points for lying and for being wrong.";
+					mes "Genial Schott... Si no lo sabes, dímelo.";
+					mes "Por cierto," + strcharinfo(0) + ", acabas de conseguir - 10 puntos por mentir y equivocarte.";
 					break;
 				}
 				next;
 				break;
 			case 2:
 				mes "[Saphien Layless]";
-				mes "Ah well, I expected you would know at least a little bit about Yggdrasil...";
-				mes "Yggdrasil is the name of the tree that is the source of life in this world.";
+				mes "Ah, bueno, esperaba que supieras al menos un poco sobre Yggdrasil...";
+				mes "Yggdrasil es el nombre del árbol que es la fuente de la vida en este mundo.";
 				next;
 				break;
 			}
 			mes "[Saphien Layless]";
-			mes "Before we start the class, I'll need some reserve items.";
-			mes "It's for better understanding of Yggdrasil.";
+			mes "Antes de comenzar la clase, necesitaré algunos artículos de reserva.";
+			mes "Es para una mejor comprensión deYggdrasil.";
 			next;
 			mes "[Saphien Layless]";
-			mes "Anything is fine as long as it's related to the Yggdrasil tree.";
-			mes "Seeds or fruits of the tree would be good. I know it's difficult to find, but please try.";
+			mes "Todo está bien siempre que esté relacionado con el árbol Yggdrasil.";
+			mes "Las semillas o los frutos del árbol serían buenos. Sé que es difícil de encontrar, pero por favor intente.";
 			next;
 			set SAGE_Q2,1;
 			changequest 2047,2050;
 			mes "[Saphien Layless]";
-			mes "When we have the reserve items, we will start the class.";
-			mes "Please come back.";
+			mes "Cuando tengamos los elementos de reserva, comenzaremos la clase.";
+			mes "Por favor, vuelve.";
 			close;
 		}
 		else {
 			if (countitem(607) > 0) {
 				mes "[Saphien Layless]";
-				mes "Oh, did you bring them with you? Excellent!";
-				mes "You brought Yggdrasilberry!";
+				mes "¿Los trajiste contigo? ¡Excelente!";
+				mes "¡Trajiste aYggdrasilBerry!";
 				next;
 				mes "[Saphien Layless]";
-				mes "Okay, now I am starting the class.";
-				mes "Listen carefully, I will not accept dozing off in the middle of class.";
+				mes "Bien, ahora estoy empezando la clase.";
+				mes "Escucha con cuidado, no aceptaré que te vayas en medio de clase.";
 				next;
 			}
 			else if (countitem(608) > 0) {
 				mes "[Saphien Layless]";
-				mes "Hmm, did you prepare for class? Let's see...";
-				mes "Oh! So you brought me the Yggdrasil Seed?";
+				mes "Hmm, ¿te preparaste para la clase? Vamos a ver...";
+				mes "¡Oh! ¿Así que me trajiste la semilla Yggdrasil?";
 				next;
 				mes "[Saphien Layless]";
-				mes "Very well. Now I am starting the class..";
-				mes "Listen carefully, I will not accept dozing off in the middle of class.";
+				mes "Muy bien. Ahora estoy empezando la clase..";
+				mes "Escucha con cuidado, no aceptaré que te vayas en medio de clase.";
 				next;
 			}
 			else if (countitem(610) > 0) {
 				mes "[Saphien Layless]";
-				mes "Hmm, did you prepare for class? Let's see...";
-				mes "Yggdrasil Leaf...";
+				mes "Hmm, ¿te preparaste para la clase? Vamos a ver...";
+				mes "Hoja Yggdrasil...";
 				next;
 				mes "[Saphien Layless]";
-				mes "You can purchase this item from the town of Al De Baran! You didn't show any effort.";
-				mes "So, I must give you - 10 points, " + strcharinfo(0) + ".";
+				mes "Tú puede comprar este artículo de la ciudad deAl De Baran! No mostraste ningún esfuerzo.";
+				mes "Así que, debo darte - 10 puntos," + strcharinfo(0) + ".";
 				next;
 				mes "[Saphien Layless]";
-				mes "Okay, now I am starting the class.";
-				mes "Listen carefully, I will not accept you dozing off in the middle of class, or any more slacking.";
+				mes "Bien, ahora estoy empezando la clase.";
+				mes "Escucha con cuidado, no te aceptaré sacudiendo en medio de clase, o más latiendo.";
 				next;
 			}
 			else {
 				mes "[Saphien Layless]";
-				mes "Huh? You're not ready to this class yet!";
-				mes "I told you to bring me any items related Yggdrasil.";
+				mes "Huh? ¡Aún no estás listo para esta clase!";
+				mes "Te dije que me trajeras cualquier artículo relacionado Yggdrasil.";
 				next;
 				mes "[Saphien Layless]";
-				mes "Tell me when you're ready.";
-				mes "Don't worry about being late, we professors are paid to wait around.";
+				mes "Dime cuando estés listo.";
+				mes "No te preocupes por llegar tarde, a los profesores nos pagan por esperar.";
 				close;
 			}
 			mes "[Saphien Layless]";
-			mes "The root of this world, Yggdrasil, is a gigantic tree.";
-			mes "It takes root all over the continent of Rune-Midgarts and its leaves reach the sky.";
+			mes "La raíz de este mundo, Yggdrasil, es un árbol gigantesco.";
+			mes "Tiene raíces por todo el continente de Rune-Midgarts y sus hojas llegan al cielo.";
 			next;
 			mes "[Saphien Layless]";
-			mes "Outside of this continent, there is a ocean where a giant snake named Yormungandr is coiled up.";
-			mes "The world as we know it consists of 3 places: Asgard, Midgard and Utgard.";
+			mes "Fuera de este continente, hay un océano donde una serpiente gigante llamada Yormungandr está enrollada.";
+			mes "El mundo como sabemos está compuesto por 3 lugares: Asgard, Midgard y Utgard.";
 			next;
 			mes "[Saphien Layless]";
-			mes "Utgard is where all the titans live.";
+			mes "Utgard es donde viven todos los titanes.";
 			next;
 			mes "[Saphien Layless]";
-			mes "Midgard is where all human beings live.";
+			mes "Midgard es donde viven todos los seres humanos.";
 			next;
 			mes "[Saphien Layless]";
-			mes "And Asgard is where the gods reside...";
-			mes "An ash tree taking root in the middle of the Rune-Midgarts continent, that is Yggdrasil.";
+			mes "Y Asgard es donde residen los dioses...";
+			mes "Un fresno que echa raíces en medio del continente Rune-Midgarts, ese es Yggdrasil.";
 			next;
 			mes "[Saphien Layless]";
-			mes "This continent was born from the heart of Ymir, and Yggdrasil holds the continent together by grasping it with its 3 roots.";
-			mes "These roots stretch into 3 different places.";
+			mes "Este continente nació del corazón de Ymir, yYggdrasilmantiene el continente unido al agarrarlo con sus 3 raíces.";
+			mes "Estas raíces se extienden en 3 lugares diferentes.";
 			next;
 			mes "[Saphien Layless]";
-			mes "The first root reaches Asgard where the gods live and ";
-			mes "where we, mere humans, haven't yet explored or experienced.";
+			mes "La primera raíz llega a Asgard donde viven los dioses y";
+			mes "donde nosotros, meros seres humanos, no hemos explorado ni experimentado.";
 			next;
 			mes "[Saphien Layless]";
-			mes "The second root reaches Jotunnheim where all the giants live.";
-			mes "We've been told this name many times through myths and legends.";
+			mes "La segunda raíz llega a Jotunnheim donde viven todos los gigantes.";
+			mes "Se nos ha dicho este nombre muchas veces a través de mitos y leyendas.";
 			next;
 			mes "[Saphien Layless]";
-			mes "The third one reaches Niflheim.";
-			mes "That place is rumored to be covered with a thick, black fog.";
+			mes "El tercero llega a Niflheim.";
+			mes "Ese lugar se rumorea que está cubierto con una gruesa niebla negra.";
 			next;
 			mes "[Saphien Layless]";
-			mes "Items, such as Seed of Yggdrasil, Yggdrasilbrry and Leaf of Yggdrasil are";
-			mes "considered a part of Yggdrasil tree.";
+			mes "Artículos, como Semilla deYggdrasil,Yggdrasilcerezo y hoja deYggdrasilson";
+			mes "considerado una parte del árbol Yggdrasil.";
 			next;
 			mes "[Saphien Layless]";
-			mes "Yggdrasilberry has a fascinating scent that is rumored to";
-			mes "restore full HP and SP at once.";
+			mes "La bayaYggdrasiltiene un aroma fascinante que se rumorea a";
+			mes "";
 			next;
 			mes "[Saphien Layless]";
-			mes "The seed of Yggdrasil which has the fragrance of a blooming flower and the flavor of nut is rumored to";
-			mes "restore half of HP and SP at once.";
+			mes "La semilla deYggdrasilque tiene la fragancia de una flor floreciente y el sabor de la nuez se rumorea a";
+			mes "restaura la mitad de HP y SP inmediatamente.";
 			next;
 			mes "[Saphien Layless]";
-			mes "The leaf of Yggdrasil which is filled with vital force is rumored to";
-			mes "revive the dead, bringing them back to this world.";
+			mes "La hoja deYggdrasilque está llena de fuerza vital se rumorea a";
+			mes "revive a los muertos, trayéndolos de vuelta a este mundo.";
 			next;
 			mes "[Saphien Layless]";
-			mes "Lastly... if by some chance you discover a way into Asgard in the future, ";
-			mes "I hope you will find the Yggdrasil tree.";
+			mes "Por último... si por casualidad descubres un camino hacia Asgard en el futuro,";
+			mes "Espero que encuentres el árbol Yggdrasil.";
 			next;
 			mes "[Saphien Layless]";
-			mes "Even though the story of the Yggdrasil tree only exists in myths and legends, ";
-			mes "we Sages are obligated to discover the truth of the Yggdrasil tree.";
+			mes "Aunque la historia del árbol Yggdrasil sólo existe en mitos y leyendas,";
+			mes "nosotros Sage s estamos obligados a descubrir la verdad del árbol Yggdrasil.";
 			next;
 			mes "[Saphien Layless]";
-			mes "That is the end of today's class.";
-			mes "Please record the articles you've learned today, and try to remember as much as you can.";
+			mes "Ese es el final de la clase de hoy.";
+			mes "Por favor registre los artículos que ha aprendido hoy, e intente recordar tanto como pueda.";
 			next;
 			mes "[Saphien Layless]";
-			mes "In the next class, you will write a thesis about Yggdrasil...";
-			mes "Please bring the following items to prepare for class.";
+			mes "En la siguiente clase, tú escribirá una tesis sobreYggdrasil...";
+			mes "Por favor, trae los siguientes elementos para prepararse para la clase.";
 			next;
 			mes "[Saphien Layless]";
-			mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-			mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-			mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-			mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-			mes "^3355FF1 Empty Bottle^000000 which will be used for holding the squid ink.";
+			mes "^3355FF 1 Feather of Birds^000000que se utilizará como pluma,";
+			mes "^3355FF 1 Esquía animal^000000que se utilizará como papel,";
+			mes "^3355FF 1 Trunk^000000que se utilizará para atar un libro,";
+			mes "^3355FF 1 Tinta de calamar^000000que se utilizará como tinta,";
+			mes "^3355FF 1 botella vacía^000000que se utilizará para sostener la tinta de calamar.";
 			next;
 			set SAGE_Q2,0;
 			set SAGE_Q,10;
 			changequest 2050,2051;
 			mes "[Saphien Layless]";
-			mes "I will help you to write your thesis when you're ready with all those items.";
-			mes "I am looking forward to the next class with you.";
+			mes "Te ayudaré a escribir tu tesis cuando estés listo con todos esos artículos.";
+			mes "Estoy esperando a la siguiente clase contigo.";
 			close;
 		}
 	}
@@ -1489,8 +1490,8 @@ yuno_in03,62,176,2	script	History Professor#sa	109,{
 			delitem 1019,1; //Wooden_Block
 			delitem 1024,1; //Chinese_Ink
 			delitem 713,1; //Empty_Bottle
-			mes "Now, you're writing your thesis.";
-			mes "I will assist you with your writing.";
+			mes "Ahora, tú está escribiendo su tesis.";
+			mes "Te ayudaré con tu escritura.";
 			next;
 			mes "..........";
 			next;
@@ -1498,109 +1499,109 @@ yuno_in03,62,176,2	script	History Professor#sa	109,{
 			next;
 			mes ".................................";
 			next;
-			mes ".....There is a ocean around the continent,";
-			mes "The ocean is coiled up by";
-			switch(select("A giant ash tree.:A giant snake Yormungandr.:A giant turtle and elephants.:A giant dragon.")) {
+			mes ".....Hay un océano alrededor del continente,";
+			mes "El océano está lleno de";
+			switch(select("Un fresno gigante.:Una serpiente gigante Yormungandr.:Una tortuga gigante y elefantes.:Un dragón gigante.")) {
 			case 1:
 				set .@w_point,.@w_point+1;
-				mes "A giant ash tree.";
+				mes "Un fresno gigante.";
 				break;
 			case 2:
-				mes "A giant snake Yormungandr.";
+				mes "Una serpiente gigante Yormungandr.";
 				break;
 			case 3:
 				set .@w_point,.@w_point+1;
-				mes "A giant turtle and elephants.";
+				mes "Una tortuga gigante y elefantes.";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "A giant dragon.";
+				mes "Un dragón gigante.";
 				break;
 			}
-			mes "The continent consists of three places such as,";
-			switch(select("Mt.Mjolnir, where spiders live,:Uranos, where titans live,:Utgard, where titans live,:Lutie, the winter land,")) {
+			mes "El continente consta de tres lugares como,";
+			switch(select("Teniente Mjolnir, donde viven las arañas,:Uranos, donde viven los titanes,:Utgard, donde viven los titanes,:Lutie, la tierra invernal,")) {
 			case 1:
 				set .@w_point,.@w_point+1;
-				mes "Mt.Mjolnir where spiders live,";
+				mes "Mt.Mjolnirdonde viven las arañas,";
 				break;
 			case 2:
 				set .@w_point,.@w_point+1;
-				mes "Uranos where titans live,";
+				mes "Uranos donde viven los titanes,";
 				break;
 			case 3:
-				mes "Utgard where titans live,";
+				mes "Utgard donde viven los titanes,";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "Lutie, the winter land,";
+				mes "Lutie, la tierra invernal,";
 				break;
 			}
-			switch(select("Midgard, where humans live,:Rune-Midgarts where humans live,:Tritonia, where mermaids live,:Morocc, the desert city,")) {
+			switch(select("Midgard, donde viven los humanos,:Rune-Midgarts donde viven los humanos,:Tritonia, donde viven las sirenas,:Morocc, la ciudad del desierto,")) {
 			case 1:
-				mes "Midgard, where humans live in,";
+				mes "Midgard, donde viven los humanos,";
 				break;
 			case 2:
 				set .@w_point,.@w_point+1;
-				mes "Rune-Midgarts, where humans live,";
+				mes "Rune-Midgarts, donde viven los humanos,";
 				break;
 			case 3:
 				set .@w_point,.@w_point+1;
-				mes "Tritonia, where mermaids live,";
+				mes "Tritonia, donde viven las sirenas,";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "Morocc, the desert city,";
+				mes "Morocc, la ciudad del desierto,";
 				break;
 			}
-			switch(select("Abguard, where gods live.:Asgard, where gods live.:Schwarzwald, where citizens live.:Prontera, the capital of Rune-Midgarts.")) {
+			switch(select("Abguard, donde viven los dioses.:Asgard, donde viven los dioses.:Schwarzwald, donde viven los ciudadanos.:Prontera, la capital de Rune-Midgarts.")) {
 			case 1:
 				set .@w_point,.@w_point+1;
-				mes "Abguard where gods live.";
+				mes "Abguardar donde viven los dioses.";
 				break;
 			case 2:
-				mes "Asgard, where gods live.";
+				mes "Asgard, donde viven los dioses.";
 				break;
 			case 3:
 				set .@w_point,.@w_point+1;
-				mes "Schwarzwald, where citizens live.";
+				mes "Schwarzwald, donde viven los ciudadanos.";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "Prontera, the capital of Rune-Midgarts.";
+				mes "Prontera, la capital de Rune-Midgarts.";
 				break;
 			}
-			mes "The continent consists of the three places stated above.";
+			mes "El continente consta de los tres lugares mencionados anteriormente.";
 			next;
 			if (.@w_point > 0) {
 				mes "[Saphien Layless]";
-				mes "..." + strcharinfo(0) + ", have you lost your mind?";
-				mes "Your work is too poor to be considered as a thesis!";
+				mes "..." + strcharinfo(0) + ", ¿has perdido la cabeza?";
+				mes "¡Tu trabajo es demasiado pobre para ser considerado como una tesis!";
 				next;
 				mes "[Saphien Layless]";
-				mes "I don't think you can submit your work to the dean.";
-				mes "Go study harder and try again!";
+				mes "No creo que tú pueda someter su trabajo al decano.";
+				mes "¡Estudia más y vuelve a intentarlo!";
 				close;
 			}
-			mes ".....as we studied from the last class,";
-			mes "Yggdrasil is...";
-			switch(select("A giant ash tree.:A fabulous Mastella tree.:A giant willow.:A giant dead branch.")) {
+			mes ".....como estudiamos en la última clase,";
+			mes "Yggdrasil es...";
+			switch(select("Un fresno gigante.:Un fabuloso árbol de Mastella.:Un sauce gigante.:Una rama muerta gigante.")) {
 			case 1:
-				mes "A giant ash tree.";
+				mes "Un fresno gigante.";
 				break;
 			case 2:
 				set .@w_point,.@w_point+1;
-				mes "A fabulous Mastella tree.";
+				mes "Un fabuloso árbol de Mastella.";
 				break;
 			case 3:
 				set .@w_point,.@w_point+1;
-				mes "A giant willow.";
+				mes "Un sauce gigante.";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "A giant dead branch.";
+				mes "Una rama muerta gigante.";
 				break;
 			}
-			mes "The root of Yggdrasil is divided into 3 parts. Those parts reach to 3 places...";
+			mes "La raíz deYggdrasilse divide en 3 partes. Esas partes llegan a 3 lugares...";
 			switch(select("Schwarzwald, Jotunnheim, Niflheim.:Midgard, Jotunnheim, Naffleheim.:Asgard, Jotunnheim, Naffleheim.:Asgard, Jotunnheim, Niflheim.")) {
 			case 1:
 				set .@w_point,.@w_point+1;
@@ -1618,33 +1619,33 @@ yuno_in03,62,176,2	script	History Professor#sa	109,{
 				mes "Asgard, Jotunnheim, Niflheim.";
 				break;
 			}
-			mes "One who has a Seed of Yggdrasil,";
-			switch(select("can be cured from all the abnormal statuses.:can restore full HP and SP at once.:can restore half of total HP and SP.:can be cured from Silence, Curse and Chaos.")) {
+			mes "Uno que tiene una semilla de Yggdrasil,";
+			switch(select("puede ser curado de todos los estados anormales.:can restore full HP and SP at once.:puede restaurar la mitad de HP total y SP.:que se desprendió de la situación.")) {
 			case 1:
 				set .@w_point,.@w_point+1;
-				mes "can be cured from all the abnormal statuses.";
+				mes "puede ser curado de todos los estados anormales.";
 				break;
 			case 2:
 				set .@w_point,.@w_point+1;
 				mes "can restore full HP and SP at once.";
 				break;
 			case 3:
-				mes "can restore half of total HP and SP.";
+				mes "puede restaurar la mitad de HP total y SP.";
 				break;
 			case 4:
 				set .@w_point,.@w_point+1;
-				mes "can be cured from Silence, Curse and Chaos.";
+				mes "que se desprendió de la situación.";
 				break;
 			}
 			next;
 			if (.@w_point > 0) {
 				mes "[Saphien Layless]";
-				mes "..." + strcharinfo(0) + ", have you lost your mind?";
-				mes "Your work is too poor to be considered as a thesis!";
+				mes "..." + strcharinfo(0) + ", ¿has perdido la cabeza?";
+				mes "¡Tu trabajo es demasiado pobre para ser considerado como una tesis!";
 				next;
 				mes "[Saphien Layless]";
-				mes "I don't think you can submit your work to the dean.";
-				mes "Go study harder and try again!";
+				mes "No creo que tú pueda someter su trabajo al decano.";
+				mes "¡Estudia más y vuelve a intentarlo!";
 				close;
 			}
 			mes "..........";
@@ -1656,146 +1657,146 @@ yuno_in03,62,176,2	script	History Professor#sa	109,{
 			set SAGE_Q,15;
 			changequest 2051,2052;
 			mes "[Saphien Layless]";
-			mes "Oh, did you finish already? Well done.";
-			mes "Please handle this with care, because you won't be able to do this ever again.";
+			mes "¿Ya terminaste? Bien hecho.";
+			mes "Por favor, maneje esto con cuidado, porque no serás capaz de hacer esto nunca más.";
 			getitem 1550,1; //Book
 			next;
 			mes "[Saphien Layless]";
-			mes "I assume you're ready to submit your work to the dean.";
-			mes "Whether you will pass the test or not is his decision.";
+			mes "Supongo que estás listo para someter tu trabajo al decano.";
+			mes "Si pasará la prueba o no es su decisión.";
 			close;
 		}
 		else {
-			mes "I am not sure that you're ready to write a thesis.";
-			mes "I am afraid to say I already informed you of what you need.";
+			mes "No estoy seguro de que estés listo para escribir una tesis.";
+			mes "Tengo miedo de decir que ya te he informado de lo que necesitas.";
 			next;
 			mes "[Saphien Layless]";
-			mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-			mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-			mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-			mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-			mes "^3355FF1 Empty Bottle^000000 which will be used for holding squid ink.";
+			mes "^3355FF 1 Feather of Birds^000000que se utilizará como pluma,";
+			mes "^3355FF 1 Esquía animal^000000que se utilizará como papel,";
+			mes "^3355FF 1 Trunk^000000que se utilizará para atar un libro,";
+			mes "^3355FF 1 Tinta de calamar^000000que se utilizará como tinta,";
+			mes "^3355FF 1 Botella vacía^000000que se utilizará para sostener la tinta de calamar.";
 			next;
 			mes "[Saphien Layless]";
-			mes "I will assist you in writing your thesis.";
-			mes "Please bring all those items with you.";
+			mes "Te ayudaré a escribir tu tesis.";
+			mes "Por favor, trae todos esos artículos contigo.";
 			close;
 		}
 	}
 	else if (SAGE_Q == 15) {
-		mes "Huh? Aren't you supposed to head over to the dean?";
-		mes "If you've finished writing your thesis, please bring it to the dean.";
+		mes "Huh? ¿No se supone que debes ir al decano?";
+		mes "Si has terminado de escribir tu tesis, por favor tráela al decano.";
 		next;
 		mes "[Saphien Layless]";
-		mes "You can have only one chance to write your thesis before you become a Sage.";
-		mes "So please move on.";
+		mes "Tú puede tener sólo una oportunidad de escribir su tesis antes de convertirse en un Sabio.";
+		mes "Por favor, siga adelante.";
 		close;
 	}
 	else {
-		mes "I am not sure if you have business with me, but please come back later.";
-		mes "I have some issues to think about..";
+		mes "No estoy seguro si tienes negocios conmigo, pero por favor vuelve más tarde.";
+		mes "Tengo algunos problemas que pensar.";
 		close;
 	}
 }
 
-yuno_in03,32,102,1	script	Biology Professor#sa	755,{
+yuno_in03,32,102,1	script	Prof. biología#sa	755,{
 	mes "[Lucius Celsus]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "What is your business with me?";
-			mes "You must make a reservation a week in advance if you have any questions.";
+			mes "¿Qué te pasa conmigo?";
+			mes "Debes hacer una reserva por semana con antelación si tiene alguna pregunta.";
 			next;
 			mes "[Lucius Celsus]";
-			mes "You don't know how busy person I am...don't you?";
-			mes "If you're a Sage, you're supposed to know about me by now.";
+			mes "No sabes cuán ocupada soy... ¿verdad?";
+			mes "Si eres un Sage, se supone que debes saber sobre mí por ahora.";
 			next;
 			mes "[Lucius Celsus]";
-			mes "You have too much time on your hands. Go explore some dungeons.";
-			mes "I think it will be more helpful than wasting your time on me.";
+			mes "Tienes demasiado tiempo en tus manos. Vaya a explorar algunas mazmorras.";
+			mes "Creo que será más útil que perder tu tiempo en mí.";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "What brings you to me, kid?";
+			mes "¿Qué me trae, chico?";
 			next;
 			mes "[Lucius Celsus]";
-			mes "You'd better go out and play with your pals. ";
-			mes "This is not a place where you can fool around.";
+			mes "Será mejor que salgas y juegues con tus amigos.";
+			mes "Este no es un lugar donde se puede engañar.";
 		}
 		else {
-			mes "Hmm? What brings you to me? Are you interested in watching monsters?";
+			mes "¿Mmm? ¿Qué te trae a mí? ¿Estás interesado en ver monstruos?";
 			next;
 			mes "[Lucius Celsus]";
-			mes "You're allowed to watch. However, do not disturb them by making any fuss.";
-			mes "And keep your hands off, some of these guys are way too dangerous to touch.";
+			mes "¿Qué? Sin embargo, no los molesten haciendo ningún escándalo.";
+			mes "Y mantén tus manos alejadas, algunos de estos tipos son demasiado peligrosos para tocarlos.";
 			next;
 			mes "[Lucius Celsus]";
-			mes "By the way, if you catch any rare monsters in future, let me know.";
-			mes "I am willing to purchase those at any cost.";
+			mes "Por cierto, si atrapas algún monstruo raro en el futuro, házmelo saber.";
+			mes "Estoy dispuesto a comprarlas a cualquier costo.";
 		}
 		close;
 	}
 	if (SAGE_Q == 11) {
 		if (SAGE_Q2 == 0) {
-			mes "Welcome to my class, did you earn good results in the practical exam?";
-			mes "My name is Lucius Celsus, the expert of Biology.";
+			mes "Bienvenidos a mi clase, ¿ganaste buenos resultados en el examen práctico?";
+			mes "Mi nombre es Lucius Celsus, el experto de Biología.";
 			next;
 			mes "[Lucius Celsus]";
-			mes "Huh...how rude of you! You're expected to introduce yourself to me as soon as I greet you!";
-			mes "What is your name, young one?";
+			mes "¡Qué grosero eres! ¡Se espera que te presentes a mí tan pronto como te salude!";
+			mes "¿Cómo te llamas, joven?";
 			next;
 			select(strcharinfo(0));
 			mes "[Lucius Celsus]";
-			mes "A fine name. It's nice to meet you.";
-			mes "So, are you aware of the subject you're studying?";
+			mes "Un buen nombre. Encantado de conocerte.";
+			mes "Entonces, ¿estás consciente del tema que estás estudiando?";
 			next;
 			mes "[Lucius Celsus]";
-			mes "As you know, your topic of study is monsters.";
-			mes "How many times have you fought with monsters?";
+			mes "Como sabes, tu tema de estudio son los monstruos.";
+			mes "¿Cuántas veces has luchado con los monstruos?";
 			next;
-			if (select("Well, I can't even count.:A few times, I guess...") == 1) {
+			if (select("Bueno, ni siquiera puedo contar.:Algunas veces, supongo...") == 1) {
 				mes "[Lucius Celsus]";
-				mes "Oh shut up, you brat. Don't be so sure about yourself.";
-				mes "Even if you have much experience with monsters, you will have a hard time comprehending my lecture.";
+				mes "Cállate, mocoso. No estés tan seguro de ti mismo.";
+				mes "Incluso si tienes mucha experiencia con monstruos, te resultará difícil comprender mi conferencia.";
 			}
 			mes "[Lucius Celsus]";
-			mes "Yes, that's what I guessed about you. You're just book smart.";
-			mes "However, I am sure you will encounter most of the monsters mentioned in my lecture.";
+			mes "Sí, eso es lo que supongo de ti. Sólo tienes que reservar inteligente.";
+			mes "Sin embargo, estoy seguro de que encontrará la mayoría de los monstruos mencionados en mi conferencia.";
 			next;
 			set sage_m4,rand(1,3);
 			mes "[Lucius Celsus]";
-			mes "Let's get started.";
-			mes "Make sure you're ready for the practical examination during my lecture.";
+			mes "Empecemos.";
+			mes "Asegúrate de estar listo para el examen práctico durante mi conferencia.";
 			next;
 			if (sage_m4 == 1) {
 				set SAGE_Q2,1;
 				changequest 2048,2053;
 				mes "[Lucius Celsus]";
-				mes "Go bring the following items to me.";
-				mes "5 ^3355FFTentacle^000000,";
-				mes "5 ^3355FFSingle Cell^000000,";
-				mes "5 ^3355FFFish Tail^000000.";
+				mes "Ve y tráeme los siguientes artículos.";
+				mes "5^3355FFTentacle^000000,";
+				mes "5^3355FFSingle Cell^000000,";
+				mes "5^3355FFFish Tail^000000.";
 			}
 			else if (sage_m4 == 2) {
 				set SAGE_Q2,2;
 				changequest 2048,2054;
 				mes "[Lucius Celsus]";
-				mes "Go bring the following items to me.";
-				mes "5 ^3355FFNipper^000000,";
-				mes "5 ^3355FFClam Flesh^000000,";
-				mes "5 ^3355FFHeart of Mermaid^000000.";
+				mes "Ve y tráeme los siguientes artículos.";
+				mes "5^3355FFNipper^000000,";
+				mes "5^3355FFClam Flesh^000000,";
+				mes "5^3355FFCorazón de Sirena^000000.";
 			}
 			else {
 				set SAGE_Q2,3;
 				changequest 2048,2054;
 				mes "[Lucius Celsus]";
-				mes "Go bring following items to me.";
-				mes "5 ^3355FFTendon^000000,";
-				mes "5 ^3355FFNipper^000000,";
-				mes "5 ^3355FFSharp Scale^000000.";
+				mes "Ve y tráeme los siguientes artículos.";
+				mes "5^3355FFTendon^000000,";
+				mes "5^3355FFNipper^000000,";
+				mes "5^3355FFSharp Scale^000000.";
 			}
 			next;
 			mes "[Lucius Celsus]";
-			mes "I will proceed with the class when you bring those to me.";
-			mes "Have fun.";
+			mes "Procederé con la clase cuando me traigas a mí.";
+			mes "Divertirse.";
 			close;
 		}
 		else if (SAGE_Q2 >= 1 && SAGE_Q2 <=3) {
@@ -1807,78 +1808,78 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			case 3: setarray .@items[0],1050,960,963; break;
 			}
 			if (countitem(.@items[0]) > 4 && countitem(.@items[1]) > 4 && countitem(.@items[2]) > 4) {
-				mes "You showed great effort to gather all of those.";
-				mes "Well, I am not sure if you gathered them by yourself or bought them from shops...";
+				mes "Mostraste un gran esfuerzo para reunirlos.";
+				mes "Bueno, no estoy seguro si los recogiste por ti mismo o los compraste en tiendas...";
 				next;
 				mes "[Lucius Celsus]";
-				mes "Somehow the monsters that drop those items have something in common.";
-				mes "Can you tell me what that similarity is?";
+				mes "De alguna manera los monstruos que dejan esos artículos tienen algo en común.";
+				mes "¿Puedes decirme cuál es esa similitud?";
 				next;
-				switch(select("They possess water property.:They are fishes.:They are aggressive.:Um...they monsters.")) {
+				switch(select("Poseen propiedad de agua.:Son peces.:Son agresivos.:Um...ellos monstruos.")) {
 				case 1:
 					mes "[Lucius Celsus]";
-					mes "Yes, they possess water property and at the same time they are fishes.";
-					mes "Most fish class monsters live underwater, so they are attributed with the water property.";
+					mes "Sí, poseen propiedades de agua y al mismo tiempo son peces.";
+					mes "La mayoría de los monstruos de clase de peces viven bajo el agua, por lo que se atribuyen con la propiedad del agua.";
 					break;
 				case 2:
 					mes "[Lucius Celsus]";
-					mes "Yes, they possess water property and at the same time they are fishes.";
-					mes "Most fish class monsters live underwater, so they are attributed with the water property.";
+					mes "Sí, poseen propiedades de agua y al mismo tiempo son peces.";
+					mes "La mayoría de los monstruos de clase de peces viven bajo el agua, por lo que se atribuyen con la propiedad del agua.";
 					break;
 				case 3:
 					set sage_m4,4;
 					mes "[Lucius Celsus]";
-					mes "...I didn't know Phens were aggressive nowadays?";
-					mes "Or do Marina and Plankton team up to start a fight with you?";
+					mes "...¿No sabía que los Phens eran agresivos hoy en día?";
+					mes "¿O Marina y Plankton se unen para comenzar una pelea con tú?";
 					next;
 					mes "[Lucius Celsus]";
-					mes "All the monsters from which you obtained these items are not agressive... get a grip.";
-					mes "They are all fishes and possess water property.";
+					mes "Todos los monstruos de los que obtuviste estos objetos no son agresivos... controla.";
+					mes "Todos son peces y poseen propiedades de agua.";
 					break;
 				case 4:
 					set sage_m4,4;
 					mes "[Lucius Celsus]";
-					mes "What...! What are you here for!? You are here to study about specific monsters, microcephalic moron!";
-					mes "Sigh...they are all fishes and possess water property.";
+					mes "¡Qué...! ¿Para qué estás aquí? Tú está aquí para estudiar sobre monstruos específicos, moron microcefálico!";
+					mes "Suspiro...todos son peces y poseen propiedad de agua.";
 					break;
 				}
 				next;
 				mes "[Lucius Celsus]";
-				mes "Not all fish class monsters possess water property, but most of them do.";
-				mes "So which kind of magic would work best on most fish class monsters?";
+				mes "No todos los monstruos de clase de peces poseen propiedad del agua, pero la mayoría de ellos lo hacen.";
+				mes "¿Qué clase de magia funcionaría mejor en la mayoría de los monstruos de clase de peces?";
 				next;
-				switch(select("Lightening Bolt.:Fire Bolt.:Thunder Storm.:Frost Diver.")) {
+				switch(select("Bolt de encendedor.:Bolt de fuego.:Tormenta del Trueno.:Frost Diver.")) {
 				case 1:
 					mes "[Lucius Celsus]";
-					mes "That's right, Lightening Bolt, which possesses the wind property, works best on water property monsters.";
-					mes "Although you might want to be careful of monsters that recognize magic casting.";
+					mes "Así es, Lightening Bolt, que posee la propiedad del viento, trabaja mejor en monstruos de propiedad del agua.";
+					mes "Aunque es posible que quieras tener cuidado con los monstruos que reconocen el lanzamiento de magia.";
 					break;
 				case 2:
 					set sage_m4,4;
 					mes "[Lucius Celsus]";
-					mes "What? Fire Bolt! Fire cannot beat water, you imbecile!";
-					mes "Most fishes are attributed with the water property. Therefore, they are weak to wind property magic spells. Don't you get it?";
+					mes "¿Qué? ¡Fuego Bolt! ¡El fuego no puede vencer el agua, imbécil!";
+					mes "La mayoría de los peces son atribuidos con la propiedad del agua. Por lo tanto, son débiles para la propiedad del viento hechizos mágicos. ¿No lo entiendes?";
 					break;
 				case 3:
 					mes "[Lucius Celsus]";
-					mes "Yeah, Thunder Storm spell is fine... it's a wind property spell.";
-					mes "However, you will be in trouble if you use the spell in a poorly chosen spot.";
+					mes "Sí, el hechizo de la Tormenta del Trueno está bien... es un hechizo de propiedad del viento.";
+					mes "Sin embargo, tú estará en problemas si tú utiliza el hechizo en un punto mal elegido.";
 					break;
 				case 4:
 					set sage_m4,4;
 					mes "[Lucius Celsus]";
-					mes "I can't fathom such stupidity! This question asks you to choose a property that counters water! Don't you get it?";
-					mes "Logically, any magic spell possessing the water property cannot overcome the water atrribute monsters!";
+					mes "¡No puedo engordar tanta estupidez! Esta pregunta le pide que elija una propiedad que contrarrestar el agua! ¿No lo entiendes?";
+					mes "Lógicamente, cualquier hechizo mágico que posea la propiedad del agua no puede superar los monstruos arributos del agua!";
 					break;
 				}
 				next;
 				mes "[Lucius Celsus]";
-				mes "By the way, although some monsters such as Penomena or Aster are considered to be fish class monsters, ";
-				mes "they have a different property than the others. You'd better be careful with them.";
+				mes "Por cierto, aunque algunos monstruos como Penómena o Aster se consideran monstruos de clase pez,";
+				mes "tienen una propiedad diferente que los demás. Será mejor que tengas cuidado con ellos.";
 				next;
 				mes "[Lucius Celsus]";
-				mes "Okay, let me teach you about insect monsters.";
-				mes "Let's see... hmm... hmm...";
+				mes "Ok, déjame enseñarte sobre monstruos de insectos.";
+				mes "Veamos... hmm...";
 				next;
 				switch(rand(1,4)) {
 				case 1:
@@ -1892,9 +1893,9 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 					else {
 						changequest 2055,2056;
 					}
-					mes "5 ^3355FFCobweb^000000,";
-					mes "5 ^3355FFShell^000000,";
-					mes "5 ^3355FFInsect Feeler^000000.";
+					mes "5^3355FFCobweb^000000,";
+					mes "5^3355FFShell^000000,";
+					mes "5^3355FFSensador de insectos^000000.";
 					break;
 				case 2:
 					set SAGE_Q2,5;
@@ -1907,9 +1908,9 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 					else {
 						changequest 2055,2057;
 					}
-					mes "5 ^3355FFHorn^000000,";
-					mes "5 ^3355FFSnail's Shell^000000,";
-					mes "5 ^3355FFMoth Dust^000000.";
+					mes "5^3355FFHorn^000000,";
+					mes "5^3355FFShell de Snail^000000,";
+					mes "de la empresa";
 					break;
 				case 3:
 					set SAGE_Q2,6;
@@ -1922,9 +1923,9 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 					else {
 						changequest 2055,2058;
 					}
-					mes "5 ^3355FFMantis Scythe^000000,";
-					mes "5 ^3355FFWorm Peeling^000000,";
-					mes "5 ^3355FFRainbow Shell^000000.";
+					mes "5^3355FFMantis Scythe^000000,";
+					mes "5^3355FFWorm Peeling^000000,";
+					mes "5^3355FFRainbow Shell^000000.";
 					break;
 				case 4:
 					set SAGE_Q2,7;
@@ -1937,18 +1938,18 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 					else {
 						changequest 2055,2059;
 					}
-					mes "5 ^3355FFCobweb^000000,";
-					mes "5 ^3355FFMantis Scythe^000000,";
-					mes "5 ^3355FFSolid Shell^000000.";
+					mes "5^3355FFCobweb^000000,";
+					mes "5^3355FFMantis Scythe^000000,";
+					mes "5^3355FFShell Sólido^000000.";
 				}
 				next;
 				mes "[Lucius Celsus]";
-				mes "I will proceed with the class when you bring those to me.";
-				mes "Have fun.";
+				mes "Procederé con la clase cuando me traigas a mí.";
+				mes "Divertirse.";
 				close;
 			}
-			mes "What, you already forgot what I told you just a minute before?";
-			mes "What a nusance... listen carefully this time.";
+			mes "¿Qué, ya olvidaste lo que te dije un minuto antes?";
+			mes "Qué molestia... escucha atentamente esta vez.";
 			next;
 			mes "[Lucius Celsus]";
 			mes "5 ^3355FF"+getitemname(.@items[0])+"^000000,";
@@ -1967,40 +1968,40 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			case 7: setarray .@items[0],1025,1031,943; break;
 			}
 			if (countitem(.@items[0]) > 4 && countitem(.@items[1]) > 4 && countitem(.@items[2]) > 4) {
-				mes "Well done. So, did you watch insects while gathering those items?";
-				mes "Oh well, I believe you did a good job with the task.";
+				mes "Bien hecho. Entonces, ¿viste insectos mientras recogiendo esos artículos?";
+				mes "Oh bien, creo que hiciste un buen trabajo con la tarea.";
 				next;
 				mes "[Lucius Celsus]";
-				mes "Insect class monsters do not share the same property most of the time, ";
-				mes "You must think twice before you cast a magic spell on an insect.";
+				mes "Los monstruos de la clase de insectos no comparten la misma propiedad la mayor parte del tiempo,";
+				mes "Debes pensar dos veces antes de lanzar un hechizo mágico en un insecto.";
 				next;
 				mes "[Lucius Celsus]";
-				mes "It's remarkable that insects can detect hidden objects.";
-				mes "Therefore, any hiding skill such as the Hiding skill or Cloaking skill will not work on insect monsters.";
+				mes "Es notable que los insectos puedan detectar objetos ocultos.";
+				mes "Por lo tanto, cualquier habilidad de escondite como la habilidad de Hiding o Cloaking no funcionará en monstruos insectos.";
 				next;
 				mes "[Lucius Celsus]";
-				mes "Some insects form a group and live together.";
-				mes "They are controlled by the head of the group...";
+				mes "Algunos insectos forman un grupo y viven juntos.";
+				mes "Son controlados por la cabeza del grupo...";
 				next;
 				mes "[Lucius Celsus]";
-				mes "For instance, Maya the queen ant...";
-				mes "Mistress, the queen of hornets,";
-				mes "or Golden Thiefbug, the king of thiefbugs...";
+				mes "Por ejemplo, Maya, la hormiga reina...";
+				mes "Señora, la reina de los cuernos,";
+				mes "o Insecto Dorado Ladrón, el rey de los ladrones...";
 				next;
 				mes "[Lucius Celsus]";
-				mes "You cannot beat those boss monsters alone, ";
-				mes "you'd better form a party if you want to fight with them.";
+				mes "No puedes vencer solo a esos monstruos jefes,";
+				mes "será mejor que formes una fiesta si quieres luchar con ellos.";
 				next;
 				mes "[Lucius Celsus]";
-				mes "That's the end of my class...it's time for you to write a thesis.";
-				mes "Bring me following items for writing the thesis.";
+				mes "Ese es el final de mi clase... es el momento de que escribas una tesis.";
+				mes "Tráeme los siguientes elementos para escribir la tesis.";
 				next;
 				mes "[Lucius Celsus]";
-				mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-				mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-				mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-				mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-				mes "^3355FF1 Empty Bottle^000000 which will be used for holding squid ink.";
+				mes "^3355FF 1 Feather of Birds^000000que se utilizará como pluma,";
+				mes "^3355FF 1 Esquía animal^000000que se utilizará como papel,";
+				mes "^3355FF 1 Trunk^000000que se utilizará para atar un libro,";
+				mes "^3355FF 1 Tinta de calamar^000000que se utilizará como tinta,";
+				mes "^3355FF 1 Botella vacía^000000que se utilizará para sostener la tinta de calamar.";
 				next;
 				set SAGE_Q2,0;
 				set SAGE_Q,12;
@@ -2017,12 +2018,12 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 					changequest 2059,2051;
 				}
 				mes "[Lucius Celsus]";
-				mes "I will help you in writing the thesis when you bring all of those items.";
-				mes "You're almost there. Isn't learning easy?";
+				mes "Te ayudaré por escrito la tesis cuando traigas todos esos artículos.";
+				mes "Ya casi estás ahí. ¿No es fácil aprender?";
 				close;
 			}
-			mes "What, you already forgot what I told you?";
-			mes "What a nuisance...listen carefully this time.";
+			mes "¿Qué, ya olvidaste lo que te dije?";
+			mes "Qué molestia... escudriña cuidadosamente esta vez.";
 			next;
 			mes "[Lucius Celsus]";
 			mes "5 ^3355FF"+getitemname(.@items[0])+"^000000,";
@@ -2030,7 +2031,7 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			mes "5 ^3355FF"+getitemname(.@items[2])+"^000000,";
 			close;
 		}
-		mes "Zzz...Zzz...";
+		mes "Zzz...";
 		close;
 	}
 	else if (SAGE_Q == 12) {
@@ -2040,16 +2041,16 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			delitem 1019,1; //Wooden_Block
 			delitem 1024,1; //Chinese_Ink
 			delitem 713,1; //Empty_Bottle
-			mes "Hmph. Lucky brat brought all of the items.";
-			mes "Well, I don't expect you to write an outrageously great thesis though...";
+			mes "Hmph. El mocoso afortunado trajo todos los elementos.";
+			mes "Bueno, no espero que escribas una gran tesis, aunque...";
 			next;
 			mes "[Lucius Celsus]";
-			mes "Well, if you really want to write it by yourself, I can let you handle it but...";
-			mes "I will give you a work of staggering genius. Just make a copy of it under your name.";
+			mes "Bueno, si realmente quieres escribirlo por ti mismo, puedo dejarte manejarlo pero...";
+			mes "Te daré un trabajo de genio asombroso. Haz una copia bajo tu nombre.";
 			next;
 			mes "[Lucius Celsus]";
-			mes "You got a problem with that? Tough, that's my style.";
-			mes "Just do what I say.";
+			mes "¿Tienes algún problema con eso? Tough, ese es mi estilo.";
+			mes "Haz lo que digo.";
 			next;
 			mes "..........";
 			next;
@@ -2057,18 +2058,18 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			next;
 			mes ".................................";
 			next;
-			select(".....Monsters vary by physical appearance,");
-			mes ".....Monsters vary by physical appearance,";
-			select("...and possess various elemental properties.");
-			mes "...and possess various elemental properties.";
-			select("You must be aware of each monster's properties,");
-			mes "You must be aware of each monster's properties,";
-			select("...and be aware that certain spells work differently on different monsters.");
-			mes "...and be aware that certain spells work differently on different monsters.";
-			select("You must be especially careful of holy property and shadow property monsters.");
-			mes "You must be especially careful of holy property and shadow property monsters.";
-			select("These monsters are most dangerous, though occasionally cute.");
-			mes "These monsters are most dangerous.";
+			select(".....Los monstruos varían según la apariencia física,");
+			mes ".....Los monstruos varían según la apariencia física,";
+			select("...y posee varias propiedades elementales.");
+			mes "...y posee varias propiedades elementales.";
+			select("Debes ser consciente de las propiedades de cada monstruo,");
+			mes "Debes ser consciente de las propiedades de cada monstruo,";
+			select("...y ten en cuenta que ciertos hechizos funcionan de manera diferente en diferentes monstruos.");
+			mes "...y ten en cuenta que ciertos hechizos funcionan de manera diferente en diferentes monstruos.";
+			select("Debes tener especialmente cuidado de la propiedad santa y monstruos de la propiedad sombra.");
+			mes "Debes tener especialmente cuidado de la propiedad santa y monstruos de la propiedad sombra.";
+			select("Estos monstruos son más peligrosos, aunque ocasionalmente lindos.");
+			mes "Estos monstruos son más peligrosos.";
 			next;
 			mes "..........";
 			next;
@@ -2079,280 +2080,280 @@ yuno_in03,32,102,1	script	Biology Professor#sa	755,{
 			set SAGE_Q,15;
 			changequest 2051,2052;
 			mes "[Lucius Celsus]";
-			mes "Are you done? Okay, then it's over.";
-			mes "You won't be able to write another thesis again, handle this with care.";
+			mes "¿Terminaste? Bien, entonces se acabó.";
+			mes "No podrás escribir otra tesis otra vez, manejar esto con cuidado.";
 			getitem 1550,1; //Book
 			next;
 			mes "[Lucius Celsus]";
-			mes "Show this masterpiece to the dean.";
-			mes "Then, he will let you graduate from the academy. See you.";
+			mes "Muestra esta obra maestra al decano.";
+			mes "Entonces, te dejará graduarte de la academia. Nos vemos.";
 			close;
 		}
 		else {
-			mes "What, are you sure that you're ready? No, I don't think so.";
-			mes "Oh well... listen carefully this time.";
+			mes "¿Estás seguro de que estás listo? No, no lo creo.";
+			mes "Oh bien... escuche cuidadosamente esta vez.";
 			next;
 			mes "[Lucius Celsus]";
-			mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-			mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-			mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-			mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-			mes "^3355FF1 Empty Bottle^000000 which will be used for holding squid ink.";
+			mes "^3355FF 1 Feather of Birds^000000que se utilizará como pluma,";
+			mes "^3355FF 1 Esquía animal^000000que se utilizará como papel,";
+			mes "^3355FF 1 Trunk^000000que se utilizará para atar un libro,";
+			mes "^3355FF 1 Tinta de calamar^000000que se utilizará como tinta,";
+			mes "^3355FF 1 Botella vacía^000000que se utilizará para sostener la tinta de calamar.";
 			next;
 			mes "[Lucius Celsus]";
-			mes "You have been doing fine, I guess you can do this without a problem.";
-			mes "Go get them. Hurry up.";
+			mes "Has estado bien, supongo que puedes hacer esto sin problemas.";
+			mes "Ve a buscarlos. Apresúrate.";
 			close;
 		}
 	}
 	else if (SAGE_Q == 15) {
-		mes "What are you doing here, Go show your thesis to the dean!";
-		mes "Don't wasn't any more time here.";
+		mes "¡Qué haces aquí, ve a mostrar tu tesis al decano!";
+		mes "No pasó más tiempo aquí.";
 		next;
 		mes "[Lucius Celsus]";
-		mes "It seems you have too much time on your hands. Okay, I will assign you some tasks.";
-		mes "Hahaha, did you say no? Alright then, fine. Scram.";
+		mes "Parece que tienes demasiado tiempo en tus manos. Ok, te asignaré algunas tareas.";
+		mes "Jajaja ¿dijiste que no? Muy bien entonces, está bien. Largarse.";
 		close;
 	}
 	else {
-		mes "Wah~! My brain is gonna blow up soon! Why must I have to prepare all of these things?!";
-		mes "Who are you?! Don't disturb me, I'm busy!!";
+		mes "¡Wah! ¡Mi cerebro explotará pronto! ¿Por qué tengo que preparar todas estas cosas?";
+		mes "¿Quién eres? ¡No me molestes, estoy ocupado!";
 		next;
 		mes "[Lucius Celsus]";
-		mes "If you just want to watch monsters here, fine with me...";
-		mes "Just don't ask me any questions.";
+		mes "Si sólo quieres ver monstruos aquí, bien conmigo...";
+		mes "No me hagas preguntas.";
 		close;
 	}
 }
 
-yuno_in03,244,31,3	script	Physics Professor#sa	120,{
+yuno_in03,244,31,3	script	Prof. física#sa	120,{
 	mes "[Aebecee George]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
-			mes "Tee hee, hello there! What brings you here again, sweetie?";
-			mes "Oh, I see... you're just excited because you finally became a Sage? Tee hee~";
+			mes "Tee hee, ¡hola! ¿Qué te trae aquí de nuevo, cariño?";
+			mes "Oh, ya veo... sólo estás emocionado porque finalmente te convertiste en un Sabio? Tee hee~";
 			next;
 			mes "[Aebecee George]";
-			mes "Oh well, although you have become a Sage, you're just doing the same thing, tee hee...we're mages down to the core!";
-			mes "We're way better than any other class because we're pretty good with our heads, you know?";
+			mes "Oh bien, aunque te hayas convertido en un Sabio, sólo estás haciendo lo mismo, tee hee...¡somos magos hasta el núcleo!";
+			mes "Somos mucho mejores que cualquier otra clase porque somos muy buenos con nuestras cabezas, ¿sabes?";
 			next;
 			mes "[Aebecee George]";
-			mes "Okay, is there anything you want to talk about?";
-			mes "Oh dearie, don't be nervous...where's your sense of adventure?";
+			mes "Ok, ¿hay algo de lo que quieras hablar?";
+			mes "Oh dearie, no estés nervioso... ¿dónde está tu sentido de aventura?";
 		}
 		else if (BaseJob == Job_Novice) {
-			mes "Well, aren't you the cutest little Novice~";
+			mes "Bueno, ¿no eres el más pequeño Novice~";
 			next;
 			mes "[Aebecee George]";
-			mes "What are you doing here, sweetcakes? Do you just come over to see what's in here?";
-			mes "Do you want some candy? Candy, my precious? Tee hee.";
+			mes "¿Qué haces aquí, tortitas? ¿Acabas de venir a ver qué hay aquí?";
+			mes "¿Quieres unos dulces? ¿Candy, preciosa? Je, je.";
 			next;
 			mes "[Aebecee George]";
-			mes "Oh gosh...Sorry, I thought I had some...";
-			mes "But I've got other treats, you catch my drift?";
+			mes "Oh Dios... Lo siento, pensé que tenía...";
+			mes "Pero tengo otras delicias, ¿me entiendes?";
 		}
 		else {
-			mes "Hey there, tee hee, how's it going sailor?";
+			mes "Hola, ji ji, ¿cómo te va marinero?";
 			next;
 			mes "[Aebecee George]";
-			mes "Did you come here to look around? Huh...?";
-			mes "Well, if you're not here for business, you must be here...";
+			mes "¿Viniste aquí para mirar a tu alrededor? Eh...?";
+			mes "Bueno, si no estás aquí por negocios, debes estar aquí...";
 			next;
 			mes "[Aebecee George]";
-			mes "...for PLEASURE.";
-			mes "Hey wait! Come back~!";
+			mes "...por PLACER.";
+			mes "¡Oye espera! ¡Vuelve ~!";
 		}
 		close;
 	}
 	if (SAGE_Q == 13) {
 		if (SAGE_Q2 == 0) {
-			mes "Hello~? Nice to meet you, tee hee.";
-			mes "Did you come to see me? Oh, you're a student!";
+			mes "¿Hola~? Encantado de conocerte, ji, ji.";
+			mes "¿Viniste a verme? ¡Oh, eres estudiante!";
 			next;
 			mes "[Aebecee George]";
-			mes "Tee hee, I am the Professor in charge of you, Abecee George.";
-			mes "So...aren't you happy to be with me, dearie? Aren't you gay? Tee hee~";
+			mes "Tee hee, soy el Professor a cargo de ti, Abecee George.";
+			mes "Así que... ¿No te alegras de estar conmigo, querida? ¿No eres gay? Tee hee...";
 			next;
 			mes "[Aebecee George]";
-			mes "However, before we get start class, I need you to do me...a favor.";
-			mes "Don't be scared, its just an eensy weensy favor. Tee hee~";
+			mes "Sin embargo, antes de empezar la clase, necesito que me hagas... un favor.";
+			mes "No te asustes, es sólo un pequeño favor. Je, je ~";
 			next;
 			mes "[Aebecee George]";
-			mes "Please bring me ^3355FF30 Stone^000000, that's all.";
-			mes "It's not so hard, isn't it?";
+			mes "Por favor tráeme^3355FF30 Piedra^000000, eso es todo.";
+			mes "No es tan difícil, ¿no es así?";
 			next;
 			set SAGE_Q2,1;
 			changequest 2049,2060;
 			mes "[Aebecee George]";
-			mes "Why don't you ask a thief pal for help?";
-			mes "We'll start the class when you bring me those stones~ Tee hee~";
+			mes "¿Por qué no pides ayuda a un ladrón?";
+			mes "Empezaremos la clase cuando me traigas esas piedras Tee hee~";
 			close;
 		}
 		else if (SAGE_Q2 == 1) {
 			if (countitem(7049) > 29) {
-				mes "Oh~ how sweet! You brought them all~ thank you~";
-				mes "Oh, can you wait a little bit? I need to do something before we start. Tee hee~";
+				mes "¡Qué dulce! Los trajiste a todos gracias.";
+				mes "¿Puedes esperar un poco? Necesito hacer algo antes de empezar. Tee hee~";
 				next;
 				mes "[Aebecee George]";
-				mes "Hocus-focus!!";
+				mes "Hocus-focus!";
 				next;
 				mes "[Aebecee George]";
-				mes "Hocus~focus!!";
+				mes "Hocus~focus!";
 				next;
 				mes "[Aebecee George]";
-				mes "Ho~cus~fo~cus!!";
+				mes "Ho~cus~fo~cus!";
 				next;
 				delitem 7049,30; //Stone
 				mes "[Aebecee George]";
-				mes "Tee hee, you naughty stone~";
-				mes "Only 3 of them worked for me. Tee hee~";
+				mes "Tee hee, piedra traviesa~";
+				mes "Sólo tres de ellos trabajaron para mí. Tee hee...";
 				next;
 				mes "[Aebecee George]";
-				mes "Here's my other favor to ask of you. Oh, are those tears of...joy?";
-				mes "Oh, I'm sooo excited too! Tee hee~";
+				mes "Este es mi otro favor que pedirte. Oh, ¿son esas lágrimas de... alegría?";
+				mes "¡Oh, yo también estoy tan emocionado! Tee hee...";
 				next;
 				getitem 991,1; //Crystal_Blue
 				getitem 993,1; //Yellow_Live
 				getitem 992,1; //Wind_Of_Verdure
 				mes "[Aebecee George]";
-				mes "I will give you these elemental ores...but...they are not for free.";
-				mes "Whoa there cowboy! Don't pull out so soon~ Listen, tee hee~";
+				mes "Te daré estos ores elementales... pero... no son gratis.";
+				mes "¡Vaya, vaquero! No salgas tan pronto. Escucha, tee hee~";
 				set SAGE_Q2,2;
 				changequest 2060,2061;
 				next;
 				mes "[Aebecee George]";
-				mes "Please make arrows using these items and bring them to me, pretty please~";
-				mes "50 ^3355FFCrystal Arrow^000000,";
-				mes "50 ^3355FFStone Arrow^000000,";
-				mes "50 ^3355FFWind Arrow^000000.";
+				mes "Por favor, haz flechas usando estos elementos y tráemelos, bastante por favor~";
+				mes "50^3355FFCristal Arrow^000000,";
+				mes "50^3355FFStone Arrow^000000,";
+				mes "50^3355FFWind Arrow^000000.";
 				next;
 				mes "[Aebecee George]";
-				mes "Ask any of your Archer friends if you know any.";
-				mes "I am looking forward to seeing you again, tee hee~";
+				mes "Pregúntale a cualquiera de tus amigos Arquero si conoces a alguno.";
+				mes "Estoy deseando verte de nuevo, tee hee~";
 				close;
 			}
 			else {
-				mes "You don't have all the items? And here I was, getting all hot and bothered.";
-				mes "Go on, sweetheart, and hurry baaack~";
+				mes "¿No tienes todos los artículos? Y aquí estaba, poniéndome todo caliente y molestado.";
+				mes "Continúa, cariño, y date prisa para regresar~";
 				next;
 				mes "[Aebecee George]";
-				mes "I asked you to bring ^3355FF30 Stone^000000.";
-				mes "There are many out there, so you won't have too hard a time getting them~ tee hee.";
+				mes "Te pedí que trajeras^3355FF30 Piedra^000000.";
+				mes "Hay muchos ahí fuera, así que no tendrás mucho tiempo para conseguirlos.";
 				close;
 			}
 		}
 		else if (SAGE_Q2 == 2) {
 			if (countitem(1754) > 49 && countitem(1756) > 49 && countitem(1755) > 49) {
-				mes "Oh~ how sweet! You brought them all~ Oh thank you~";
-				mes "Well now, let's get down to business. Tee hee~";
+				mes "¡Qué dulce! Los trajiste a todos. Oh gracias~";
+				mes "Bueno, vamos a trabajar. Tee hee~";
 				next;
 				mes "[Aebecee George]";
-				mes "I'll say something, and you just write everything down.";
-				mes "Don't forget to underline the important sentences~";
+				mes "Diré algo, y acabas de escribir todo.";
+				mes "No olvides subrayar las frases importantes~";
 				next;
 				mes "[Aebecee George]";
-				mes "Water property magic is sooo strong against the fire property.";
-				mes "Just remember those burly, sexay fire fighters, shall we say, putting out that fire with water. Ooh, wet!";
+				mes "La magia de la propiedad del agua es sooo fuerte contra la propiedad del fuego.";
+				mes "Recordad a los luchadores de fuego burdos y sexay, diremos, apagando el fuego con agua. Ooh, mojado!";
 				next;
 				mes "[Aebecee George]";
-				mes "Wind property magic totally dominates the water property! Oh, yes~";
-				mes "Think of a hot flash, and by that I mean ligntening, striking a lake. Oh, I'm bad!";
+				mes "La magia de la propiedad del viento domina totalmente la propiedad del agua! Oh, sí~";
+				mes "Piensa en un flash caliente, y por eso me refiero a encender, golpear un lago. ¡Oh, soy malo!";
 				next;
 				mes "[Aebecee George]";
-				mes "In terms of strength, magic with earth property goes on top of wind property magic! Ho~~";
-				mes "Just think of how the wind passionately beats against the cliffside near the Lookout Point or Lover's Lane. Tee hee~";
+				mes "En términos de fuerza, la magia con la propiedad de la tierra va encima de la magia de la propiedad del viento! Ho~~";
+				mes "Sólo piensa en cómo el viento golpea apasionadamente contra el acantilado cerca del Mirador o el carril del amante. Tee hee~";
 				next;
 				mes "[Aebecee George]";
-				mes "Magic with fire property is strong against earth property! Tee hee~";
-				mes "Just think of burning wood, sprung from the earth, in a cozy fireplace. On the bearskin, in the dark~";
+				mes "La magia con la propiedad de fuego es fuerte contra la propiedad de la tierra! Tee hee~";
+				mes "Piensa en quemar madera, salpicada de la tierra, en una acogedora chimenea. En la piel de oso, en la oscuridad~";
 				next;
 				mes "[Aebecee George]";
-				mes "...Oh my gosh! Time flies sooo fast!";
-				mes "Let's call it a day, dear, tee hee~";
+				mes "... ¡Dios mío! ¡El tiempo pasa muy rápido!";
+				mes "Vamos a llamarlo un día, querido, tee hee~";
 				next;
 				delitem 1754,50; //Crystal_Arrow
 				delitem 1756,50; //Stone_Arrow
 				delitem 1755,50; //Arrow_Of_Wind
 				mes "[Aebecee George]";
-				mes "When you come to the next class, bring ^3355FF1 Holy Water^000000~";
-				mes "I hope you have at least one Priest friend. Oh, you don't? Well, it couldn't hurt to get friendly with one.";
+				mes "Cuando vengas a la siguiente clase, trae^3355FF1 Agua Santa^000000~";
+				mes "Espero que tengas al menos un amigo Sacerdote. ¿No? Bueno, no podría doler ser amistoso con uno.";
 				set SAGE_Q2,3;
 				changequest 2061,2062;
 				close;
 			}
 			else {
-				mes "What are you doing here, precious...are you trying to fool me? Tee hee~";
-				mes "I hope you didn't sell the elemental ores I gave you? Naughty naughty~ Don't you know diamonds are a girl's best friend? Tee hee~";
+				mes "¿Qué haces aquí, preciosa... estás intentando engañarme? Tee hee~";
+				mes "Espero que no hayas vendido los ores elementales que te di? Travieso travieso ¿No sabes que los diamantes son el mejor amigo de una chica? Tee hee~";
 				next;
 				mes "[Aebecee George]";
-				mes "50 ^3355FFCrystal Arrow^000000,";
-				mes "50 ^3355FFStone Arrow^000000,";
-				mes "50 ^3355FFWind Arrow^000000.";
-				mes "Ask your Archer friend if you have one~ tee hee.";
+				mes "50^3355FFCristal Arrow^000000,";
+				mes "50^3355FFStone Arrow^000000,";
+				mes "50^3355FFWind Arrow^000000.";
+				mes "Pregúntale a tu amigo Arquero si tienes uno~ tee, ji.";
 				close;
 			}
 		}
 		else if (SAGE_Q2 == 3) {
 			if (countitem(523) > 0) {
-				mes "Oh~ how sweet! You brought some Holy Water~ thanks honey~";
-				mes "Oh righty, we should start class. Tee hee~";
+				mes "¡Qué dulce! Trajiste agua bendita gracias miel~";
+				mes "Bien, deberíamos empezar clase. Tee hee~";
 				next;
 				mes "[Aebecee George]";
-				mes "Just Like last time, I will speak and you just write down everything I say.";
-				mes "Even if you don't understand, just pretend and go with the flow, alright? Tee hee~";
+				mes "Como la última vez, hablaré y tú acaba de escribir todo lo que digo.";
+				mes "Incluso si no lo entiendes, simplemente finge y déjate llevar, ¿de acuerdo? Je, je ~";
 				next;
 				mes "[Aebecee George]";
-				mes "Water Magic is weak against wind property! Yes, that's right~";
-				mes "Just remember why you don't keep the electric fan around when you're taking a hot bubble bath. Ooh! So electric!";
+				mes "Water Magic es débil contra la propiedad del viento! Sí, así es.";
+				mes "Sólo recuerda por qué no guardas el ventilador eléctrico cuando estás tomando un baño de burbujas calientes. Ooh! ¡Tan eléctrico!";
 				next;
 				mes "[Aebecee George]";
-				mes "Magic with the wind property is weak against earth property!";
-				mes "Think of how the wind can't, shall we say, penetrate a mud facial mask~";
+				mes "La magia con la propiedad del viento es débil contra la propiedad de la tierra!";
+				mes "Piense en cómo el viento no puede, digamos, penetrar una máscara facial de barro~";
 				next;
 				mes "[Aebecee George]";
-				mes "Magic with earth property is weak against fire property! Tee hee~";
-				mes "Just think of burning wood, sprung from the earth, in a cozy fireplace. On the be--oh? I said that already? Oh poopy.";
+				mes "La magia con la propiedad de la tierra es débil contra la propiedad del fuego! Tee hee~";
+				mes "Piensa en quemar madera, salpicada de la tierra, en una acogedora chimenea. En el ser... ¿oh? ¿Ya lo dije? Oh poopy.";
 				next;
 				mes "[Aebecee George]";
-				mes "Magic with fire property is weak against water property! Yes~";
-				mes "When things get flaming hot, it's best to splash things in cold water. Don't you agree~?";
+				mes "La magia con la propiedad del fuego es débil contra la propiedad del agua! Sí.";
+				mes "Cuando las cosas se ponen calientes, es mejor salpicar las cosas en agua fría. ¿No estás de acuerdo?";
 				next;
 				mes "[Aebecee George]";
-				mes "Oh, it's the end of the class~ tee hee.";
-				mes "So? Do you think you've learned a lot? You can thank me, honey!";
+				mes "Oh, es el final de la clase ~ tee hee.";
+				mes "¿Entonces? ¿Crees que has aprendido mucho? ¡Puedes darme las gracias, cariño!";
 				next;
 				delitem 523,1; //Holy_Water
 				mes "[Aebecee George]";
-				mes "Well, that's it. You can write your thesis with what I've taught you!";
-				mes "Tee hee~ yes! Yes! I am the best teacher in the world! Oh, I am on fire! Tee hee~";
+				mes "Bueno, eso es. Tú puede escribir su tesis con lo que le he enseñado!";
+				mes "¡Sí! ¡Sí! ¡Soy el mejor profesor del mundo! ¡Estoy ardiendo! Tee hee~";
 				set SAGE_Q2,0;
 				set SAGE_Q,14;
 				changequest 2062,2051;
 				next;
 				mes "[Aebecee George]";
-				mes "Okay, please gather these items so you can write the thesis, dear~ Tee hee~";
-				mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-				mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-				mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-				mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-				mes "^3355FF1 Empty Bottle^000000 to keep that Squid Ink from splashing.";
+				mes "Bien, por favor, reúne estos elementos para que puedas escribir la tesis, querida Tee hee~";
+				mes "^3355FF 1 Feather of Birds^000000que se utilizará como pluma,";
+				mes "^3355FF 1 Esquía animal^000000que se utilizará como papel,";
+				mes "^3355FF 1 Trunk^000000que se utilizará para atar un libro,";
+				mes "^3355FF 1 Tinta de calamar^000000que se utilizará como tinta,";
+				mes "1 Empty Bottle^000000para impedir que la India del calamar.";
 				next;
 				mes "[Aebecee George]";
-				mes "So get on out there cowboy and hurry back~ Tee hee~";
+				mes "Así que sal de ahí vaquero y date prisa. Tee hee~";
 				close;
 			}
 			else {
-				mes "What are you doing here, precious...are you playing games? Tee hee.";
-				mes "Oh, poor dear. Did you already forget what I told you? Do you want me to remind you? Tee hee~";
+				mes "¿Qué haces aquí, preciosa... estás jugando? Tee hee.";
+				mes "Pobrecito. ¿Ya olvidaste lo que te dije? ¿Quieres que te lo recuerde? Tee hee...";
 				next;
 				mes "[Aebecee George]";
-				mes "^3355FF1 Holy Water^000000,";
-				mes "It couldn't hurt to get friendly with an Aco or Priest...tee hee.";
+				mes "^3355FF 1 Agua Santa^000000,";
+				mes "No podía doler ser amistoso con un Aco o Priest...tee hee.";
 				close;
 			}
 		}
 		else {
-			mes "So...do you have the time? I'm kidding, girlfriend!";
+			mes "Así que... ¿tienes tiempo? Estoy bromeando, novia!";
 			close;
 		}
 	}
@@ -2363,8 +2364,8 @@ yuno_in03,244,31,3	script	Physics Professor#sa	120,{
 			delitem 1019,1; //Wooden_Block
 			delitem 1024,1; //Chinese_Ink
 			delitem 713,1; //Empty_Bottle
-			mes "Okay~ so its now or never~ tee hee~";
-			mes "I taught you everything I know. Don't be nervous, you'll be okay~";
+			mes "Vale~ así que su ahora o nunca~ tee hee~";
+			mes "Le enseñé todo lo que sé. Estarás bien.";
 			next;
 			mes "..........";
 			next;
@@ -2372,118 +2373,118 @@ yuno_in03,244,31,3	script	Physics Professor#sa	120,{
 			next;
 			mes ".................................";
 			next;
-			mes ".....Magic spells are varied into 4 elements such as";
-			switch(select("Water, Earth, Fire and Wind.:Earth, Water, Fire and Wind.:Water, Wind, Earth and Fire.")) {
+			mes "..... Los hechizos mágicos varían en 4 elementos como";
+			switch(select("Agua, Tierra, Fuego y Viento.:Tierra, Agua, Fuego y Viento.:Agua, Viento, Tierra y Fuego.")) {
 			case 1:
-				mes "Water, Earth, Fire and Wind.";
+				mes "Agua, Tierra, Fuego y Viento.";
 				break;
 			case 2:
-				mes "Earth, Water, Fire and Wind.";
+				mes "Tierra, Agua, Fuego y Viento.";
 				break;
 			case 3:
-				mes "Water, Wind, Earth and Fire.";
+				mes "Agua, Viento, Tierra y Fuego.";
 				break;
 			}
-			mes "Each property has an opposing property,";
-			switch(select("Magic with wind property is strong against water:Magic with water property is strong against fire:Magic with fire property is strong against earth")) {
+			mes "Cada propiedad tiene una propiedad opuesta,";
+			switch(select("La magia con la propiedad del viento es fuerte contra el agua:La magia con la propiedad del agua es fuerte contra el fuego:La magia con la propiedad del fuego es fuerte contra la tierra")) {
 			case 1:
-				mes "Magic with wind property is strong against water";
+				mes "La magia con la propiedad del viento es fuerte contra el agua";
 				break;
 			case 2:
-				mes "Magic with water property is strong against fire";
+				mes "La magia con la propiedad del agua es fuerte contra el fuego";
 				break;
 			case 3:
-				mes "Magic with fire property is strong against earth";
+				mes "La magia con la propiedad del fuego es fuerte contra la tierra";
 				break;
 			}
-			mes "Magic with earth property is strong against wind.";
-			switch(select("However, that does not work on the opposite case :This theory works the same for earth property weapons:Elemental properties are varied by monster types")) {
+			mes "La magia con la tierra es fuerte contra el viento.";
+			switch(select("Sin embargo, eso no funciona en el caso opuesto:Esta teoría funciona igual para las armas de propiedad de la tierra:Las propiedades elementales varían según el tipo de monstruo.")) {
 			case 1:
-				mes "However, that does not work on the opposite case ";
+				mes "Sin embargo, eso no funciona en el caso opuesto";
 				break;
 			case 2:
-				mes "This theory works the same for earth property weapons";
+				mes "Esta teoría funciona igual para las armas de propiedad de la tierra";
 				break;
 			case 3:
-				mes "Elemental properties are varied by monster types";
+				mes "Las propiedades elementales varían según el tipo de monstruo.";
 				break;
 			}
-			switch(select("You must be aware of the limit of your ability.:You must apply different types of property by the situation or place.:Red Potion is rumored to taste like strawberries.")) {
+			switch(select("Debes estar consciente del límite de tu habilidad.:Debe aplicar diferentes tipos de propiedad por la situación o el lugar.:La Poción Roja se rumorea al gusto como las fresas.")) {
 			case 1:
-				mes "You must be aware of the limit of your ability.";
+				mes "Debes estar consciente del límite de tu habilidad.";
 				break;
 			case 2:
-				mes "You must apply different types of property by the situation or place.";
+				mes "Debe aplicar diferentes tipos de propiedad por la situación o el lugar.";
 				break;
 			case 3:
-				mes "Red Potion is rumored to taste like strawberries.";
+				mes "La Poción Roja se rumorea al gusto como las fresas.";
 				break;
 			}
 			next;
-			switch(select("The most adorable NPC is YuPi in Prontera:Red Potion is rumored to be made out of Porings:You never know the limits of magic")) {
+			switch(select("El más adorable NPC es YuPi en Prontera:Se rumorea que la Poción Roja está hecha de Porings:Nunca se conocen los límites de la magia")) {
 			case 1:
-				mes "The most adorable NPC is YuPi in Prontera";
+				mes "El más adorable NPC es YuPi en Prontera";
 				break;
 			case 2:
-				mes "Red Potion is rumored to be made out of Porings";
+				mes "Se rumorea que la Poción Roja está hecha de Porings";
 				break;
 			case 3:
-				mes "You never know the limits of magic";
+				mes "Nunca se conocen los límites de la magia";
 				break;
 			}
-			switch(select("Merchant Lady in Morocc is also as cute as YuPi.:Nobody knows why Red Potion tastes like strawberries.:It is not suggested to be too addicted to magic spells.")) {
+			switch(select("Mercader Lady enMorocctambién es tan linda como YuPi.:Nadie sabe por qué la Poción Roja sabe como fresas.:No se sugiere ser demasiado adicto a los hechizos mágicos.")) {
 			case 1:
-				mes "Merchant Lady in Morocc is also as cute as YuPi.";
+				mes "Mercader Lady enMorocctambién es tan linda como YuPi.";
 				break;
 			case 2:
-				mes "Nobody knows why Red Potion tastes like strawberries.";
+				mes "Nadie sabe por qué la Poción Roja sabe como fresas.";
 				break;
 			case 3:
-				mes "It is not suggested to be too addicted to magic spells.";
+				mes "No se sugiere ser demasiado adicto a los hechizos mágicos.";
 				break;
 			}
-			switch(select("If I had a Bunny Band,:If so, what about the taste of White Potion?:Only pertinent uses of magic, as well as rest")) {
+			switch(select("Si tuviera una banda de conejo,:Si es así, ¿qué hay del sabor de la Poción Blanca?:Sólo usos pertinentes de la magia, así como descanso")) {
 			case 1:
-				mes "If I had a Bunny Band,";
+				mes "Si tuviera una banda de conejo,";
 				break;
 			case 2:
-				mes "If so, what about the taste of White Potion?";
+				mes "Si es así, ¿qué hay del sabor de la Poción Blanca?";
 				break;
 			case 3:
-				mes "Only pertinent uses of magic, as well as rest";
+				mes "Sólo usos pertinentes de la magia, así como descanso";
 				break;
 			}
-			switch(select("I would want to give it to her as a present.:I can't even imagine the taste.:will guarantee you a safe battle.")) {
+			switch(select("Quiero dárselo como un regalo.:Ni siquiera puedo imaginar el gusto.:le garantizará una batalla segura.")) {
 			case 1:
-				mes "I would want to give it to her as a present.";
+				mes "Quiero dárselo como un regalo.";
 				break;
 			case 2:
-				mes "I can't even imagine the taste.";
+				mes "Ni siquiera puedo imaginar el gusto.";
 				break;
 			case 3:
-				mes "will guarantee you a safe battle.";
+				mes "le garantizará una batalla segura.";
 				break;
 			}
-			switch(select("Although the Bunny Band best fits the Acolyte class:I love this thrilling feeling:Forming a party with people of different classes")) {
+			switch(select("Aunque Bunny Band se adapta mejor a la clase Acólito:Me encanta este sentimiento emocionante:Formar un partido con personas de diferentes clases.")) {
 			case 1:
-				mes "Although the Bunny Band best fits the Acolyte class";
+				mes "Aunque Bunny Band se adapta mejor a la clase Acólito";
 				break;
 			case 2:
-				mes "I love this thrilling feeling";
+				mes "Me encanta este sentimiento emocionante";
 				break;
 			case 3:
-				mes "Forming a party with people of different classes";
+				mes "Formar un partido con personas de diferentes clases.";
 				break;
 			}
-			switch(select("I still wonder if the Bunny Band would be perfect for GOD-POING.:I won't be able to drink it even if my HP is less than 1.:is considered the best way to ready for battle.")) {
+			switch(select("Todavía me pregunto si la Banda de Conejo sería perfecta para el DIOS-POING.:No podré beberlo aunque mi HP sea inferior a 1.:se considera la mejor manera de prepararse para la batalla.")) {
 			case 1:
-				mes "I still wonder if the Bunny Band would be perfect for GOD-POING.";
+				mes "Todavía me pregunto si la Banda de Conejo sería perfecta para el DIOS-POING.";
 				break;
 			case 2:
-				mes "I won't be able to drink it even if my HP is less than 1.";
+				mes "No podré beberlo aunque mi HP sea inferior a 1.";
 				break;
 			case 3:
-				mes "is considered the best way to ready for battle.";
+				mes "se considera la mejor manera de prepararse para la batalla.";
 				break;
 			}
 			next;
@@ -2496,76 +2497,76 @@ yuno_in03,244,31,3	script	Physics Professor#sa	120,{
 			set SAGE_Q,15;
 			changequest 2051,2052;
 			mes "[Aebecee George]";
-			mes "Tee hee, so... are you done with your thesis? What do you think of your work? I think you did fine~";
-			mes "Don't forget, this is the first and the last time you'll write a thesis, okay? Tee hee~";
+			mes "Tee hee, así que... ¿se hace con su tesis? ¿Qué piensas de tu trabajo? Creo que hiciste bien~";
+			mes "No lo olvides, esta es la primera y la última vez que escribirás una tesis, ¿de acuerdo? Je, je ~";
 			getitem 1550,1; //Book
 			next;
 			mes "[Aebecee George]";
-			mes "Okay, now you can show the dean your thesis~";
-			mes "You're almost there~ tee hee.";
+			mes "Ok, ahora puedes mostrar el decano tu tesis~";
+			mes "Ya casi está allí ~ tee hee.";
 			close;
 		}
 		else {
-			mes "What are you still doing here, sweet cheeks? Tee hee~";
-			mes "Oh, poor dear. Did you already forget what I told you? Do you want me to remind you? Not a problem, tee hee.";
+			mes "¿Qué sigues haciendo aquí, dulces mejillas? Tee hee~";
+			mes "Pobrecito. ¿Ya olvidaste lo que te dije? ¿Quieres que te lo recuerde? No es un problema, tee hee.";
 			next;
 			mes "[Aebecee George]";
-			mes "^3355FF1 Feather of Birds^000000 which will be used as a pen,";
-			mes "^3355FF1 Animal Skin^000000 which will be used as paper,";
-			mes "^3355FF1 Trunk^000000 which will be used to bind a book,";
-			mes "^3355FF1 Squid Ink^000000 which will be used as ink,";
-			mes "^3355FF1 Empty Bottle^000000 which will be used for holding squid ink.";
+			mes "^3355FF 1 Feather of Birds^000000que se utilizará como pluma,";
+			mes "^3355FF 1 Esquía animal^000000que se utilizará como papel,";
+			mes "^3355FF 1 Trunk^000000que se utilizará para atar un libro,";
+			mes "^3355FF 1 Tinta de calamar^000000que se utilizará como tinta,";
+			mes "^3355FF 1 Botella vacía^000000que se utilizará para sostener la tinta de calamar.";
 			next;
 			mes "[Aebecee George]";
-			mes "You are supposed to prepare all of those items, aren't you?";
-			mes "Hurry baaack~! Tee hee~";
+			mes "Se supone que debes preparar todos esos elementos, ¿no?";
+			mes "¡Date prisa! Tee hee...";
 			close;
 		}
 	}
 	else if (SAGE_Q == 15) {
-		mes "What are you doing here, dearie? Don't you want to meet the dean and show him your stuff?";
-		mes "Take it from me, boys like him won't wait for you forever, tee hee~";
+		mes "¿Qué haces aquí, querida? ¿No quieres conocer al decano y mostrarle tus cosas?";
+		mes "Tómalo de mí, chicos como él no te esperarán para siempre, tee hee~";
 		next;
 		mes "[Aebecee George]";
-		mes "I know, I know...you wanna play with little ol' me. But you should become a Sage first.";
-		mes "Please hurry up, tee hee.";
+		mes "Lo sé, sé...quieres jugar con poco ol' me. Pero tú debe convertirse en un Sage primero.";
+		mes "Por favor, date prisa, tee hee.";
 		close;
 	}
 	else {
-		mes "Well well...what do we have here?";
+		mes "Bueno bien... ¿qué tenemos aquí?";
 		next;
 		mes "[Aebecee George]";
-		mes "You're not a Sage. Pity, sweet thang like yourself...";
-		mes "But seeing as you're not here for business, you must be here for...";
+		mes "No eres un Sabio. Lástima, dulce como tú...";
+		mes "Pero como no estás aquí por negocios, debes estar aquí por...";
 		next;
 		mes "[Aebecee George]";
-		mes "...PLEASURE. Wait, where are you going, hon?";
+		mes "...PLACER. Espera, ¿a dónde vas, cariño?";
 		close;
 	}
 }
 
-job_sage,50,165,4	script	Test Helper#talk	700,{
-	mes "[Test Helper]";
-	mes "Welcome to the Sage practical examination hall.";
-	mes "If you wish to take the test right now, please enter the waiting room.";
+job_sage,50,165,4	script	Ayudante prueba#talk	700,{
+	mes "[Ayudante de Prueba]";
+	mes "Bienvenidos a la sala de examen práctica Sabio.";
+	mes "Si desea tomar la prueba ahora mismo, por favor entre en la sala de espera.";
 	next;
-	mes "[Test Helper]";
-	mes "If someone is currently taking the test, please wait until that person finishes.";
-	mes "The progression of the test is announced on the entire map. An announcement will be made when the next person is ready to leave the waiting room.";
+	mes "[Ayudante de Prueba]";
+	mes "Si alguien está tomando la prueba, por favor espere hasta que esa persona termine.";
+	mes "La progresión de la prueba se anuncia en todo el mapa. Se hará un anuncio cuando la siguiente persona esté lista para salir de la sala de espera.";
 	next;
-	mes "[Test Helper]";
-	mes "The Test takes 5 ~ 10 minutes per each person.";
-	mes "If you wish to leave the arena, please log out from the game.";
+	mes "[Ayudante de Prueba]";
+	mes "La prueba toma 5 ~ 10 minutos por cada persona.";
+	mes "Si desea salir de la arena, por favor regístrese del juego.";
 	close;
 }
 
-job_sage,50,165,4	script	Waiting Room#sg	700,{
+job_sage,50,165,4	script	Sala espera#sg	700,{
 	end;
 
 OnInit:
 	//disablenpc  "Waiting Room#sg";
 	hideonnpc "Waiting Room#sg";
-	waitingroom "Waiting Room",20,"Waiting Room#sg::OnStartArena",1;
+	waitingroom "Sala de espera",20,"Sala de espera#sg:OnStartArena",1;
 	enablewaitingroomevent;
 	end;
 
@@ -2614,50 +2615,50 @@ OnReset:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_sage"," " + strcharinfo(0) + ", successfully defeat all the monsters.",bc_map;
+		mapannounce "job sage"," " + strcharinfo(0) + ", derrota con éxito a todos los monstruos.",bc_map;
 		donpcevent "Arena#2::OnEnable";
 		stopnpctimer;
 	}
 	end;
 
 OnTimer1000:
-	mapannounce "job_sage","The practical examination has started.",bc_map;
+	mapannounce "job sage","El examen práctico ha comenzado.",bc_map;
 	end;
 
 OnTimer2000:
-	mapannounce "job_sage","1st test - time limit 3 minutes.",bc_map;
+	mapannounce "job sage","1.ª prueba: límite de tiempo de 3 minutos.",bc_map;
 	end;
 
 OnTimer3000:
-	mapannounce "job_sage","Please defeat all the monsters within the time limit.",bc_map;
+	mapannounce "job sage","Por favor, derrota a todos los monstruos dentro del límite de tiempo.",bc_map;
 	end;
 
 OnTimer33000:
-	mapannounce "job_sage","2 minutes 30 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 2 minutos y 30 segundos.",bc_map;
 	end;
 
 OnTimer63000:
-	mapannounce "job_sage","2 minutes remaining.",bc_map;
+	mapannounce "job sage","Quedan 2 minutos.",bc_map;
 	end;
 
 OnTimer93000:
-	mapannounce "job_sage","1 minute 30 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 1 minuto y 30 segundos.",bc_map;
 	end;
 
 OnTimer123000:
-	mapannounce "job_sage","1 min remaining.",bc_map;
+	mapannounce "job sage","Queda 1 min.",bc_map;
 	end;
 
 OnTimer153000:
-	mapannounce "job_sage","30 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 30 segundos.",bc_map;
 	end;
 
 OnTimer173000:
-	mapannounce "job_sage","10 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 10 segundos.",bc_map;
 	end;
 
 OnTimer183000:
-	mapannounce "job_sage","Time over.",bc_map;
+	mapannounce "job sage","Tiempo terminado.",bc_map;
 	donpcevent "Arena#1::OnReset";
 	end;
 
@@ -2666,7 +2667,7 @@ OnTimer184000:
 	end;
 
 OnTimer185000:
-	mapannounce "job_sage","Next candidate, enter.",bc_map;
+	mapannounce "job sage","Siguiente candidato, ingrese.",bc_map;
 	end;
 
 OnTimer186000:
@@ -2720,7 +2721,7 @@ OnReset:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_sage"," " + strcharinfo(0) + ", successfully defeat all the monsters.",bc_map;
+		mapannounce "job sage"," " + strcharinfo(0) + ", derrota con éxito a todos los monstruos.",bc_map;
 		donpcevent "Arena#Doorkeeper::OnEnable";
 		donpcevent "Arena#3::OnEnable";
 		stopnpctimer;
@@ -2728,39 +2729,39 @@ OnMyMobDead:
 	end;
 
 OnTimer1000:
-	mapannounce "job_sage","Second test - time limit 3 minutes.",bc_map;
+	mapannounce "job sage","Segunda prueba - tiempo límite 3 minutos.",bc_map;
 	end;
 
 OnTimer2000:
-	mapannounce "job_sage","Please defeat all the monsters within the time limit.",bc_map;
+	mapannounce "job sage","Por favor, derrota a todos los monstruos dentro del límite de tiempo.",bc_map;
 	end;
 
 OnTimer33000:
-	mapannounce "job_sage","2 minutes 30 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 2 minutos y 30 segundos.",bc_map;
 	end;
 
 OnTimer63000:
-	mapannounce "job_sage","2 minutes remaining.",bc_map;
+	mapannounce "job sage","Quedan 2 minutos.",bc_map;
 	end;
 
 OnTimer93000:
-	mapannounce "job_sage","1 minute 30 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 1 minuto y 30 segundos.",bc_map;
 	end;
 
 OnTimer123000:
-	mapannounce "job_sage","1 min remaining.",bc_map;
+	mapannounce "job sage","Queda 1 min.",bc_map;
 	end;
 
 OnTimer153000:
-	mapannounce "job_sage","30 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 30 segundos.",bc_map;
 	end;
 
 OnTimer173000:
-	mapannounce "job_sage","10 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 10 segundos.",bc_map;
 	end;
 
 OnTimer183000:
-	mapannounce "job_sage","Time over.",bc_map;
+	mapannounce "job sage","Tiempo terminado.",bc_map;
 	donpcevent "Arena#2::OnReset";
 	end;
 
@@ -2769,7 +2770,7 @@ OnTimer184000:
 	end;
 
 OnTimer185000:
-	mapannounce "job_sage","Next candidate, please enter.",bc_map;
+	mapannounce "job sage","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer186000:
@@ -2805,7 +2806,7 @@ OnDisable:
 OnMyMobDead:
 	set .MyMobs,.MyMobs-1;
 	if (.MyMobs < 1) {
-		mapannounce "job_sage","Congratulations, " + strcharinfo(0) + ". You passed the test.",bc_map;
+		mapannounce "job sage","Felicidades," + strcharinfo(0) + ". Pasaste la prueba.",bc_map;
 		set SAGE_Q,8;
 		donpcevent "Test Helper#sg::OnEnable";
 		disablenpc "Arena#Doorkeeper";
@@ -2814,19 +2815,19 @@ OnMyMobDead:
 	end;
 
 OnTimer1000:
-	mapannounce "job_sage","3rd test - Time limit 1 minute.",bc_map;
+	mapannounce "job sage","3ª prueba - Límite de tiempo 1 minuto.",bc_map;
 	end;
 
 OnTimer30000:
-	mapannounce "job_sage","30 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 30 segundos.",bc_map;
 	end;
 
 OnTimer50000:
-	mapannounce "job_sage","10 seconds remaining.",bc_map;
+	mapannounce "job sage","Quedan 10 segundos.",bc_map;
 	end;
 
 OnTimer60000:
-	mapannounce "job_sage","Time over.",bc_map;
+	mapannounce "job sage","Tiempo terminado.",bc_map;
 	donpcevent "Arena#Doorkeeper::OnReset";
 	end;
 
@@ -2835,7 +2836,7 @@ OnTimer61000:
 	end;
 
 OnTimer62000:
-	mapannounce "job_sage","Next candidate, please enter.",bc_map;
+	mapannounce "job sage","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer63000:
@@ -2862,7 +2863,7 @@ OnDisable:
 	end;
 }
 
--	script	Test Helper#sg	-1,{
+-	script	Ayudante prueba#sg	-1,{
 OnInit:
 	disablenpc "Test Helper#sg";
 	end;
@@ -2872,11 +2873,11 @@ OnEnable:
 	end;
 
 OnTimer2000:
-	mapannounce "job_sage","Please go back to where you came from and finish the rest of your job change quest.",bc_map;
+	mapannounce "job sage","Por favor, vuelve a donde viniste y termina el resto de tu búsqueda de cambio de trabajo.",bc_map;
 	end;
 
 OnTimer4000:
-	mapannounce "job_sage","This is the end of practical examination. Next candidate, please get ready.",bc_map;
+	mapannounce "job sage","Este es el final del examen práctico. Siguiente candidato, por favor prepárate.",bc_map;
 	end;
 
 OnTimer5000:
@@ -2884,7 +2885,7 @@ OnTimer5000:
 	end;
 
 OnTimer7000:
-	mapannounce "job_sage","Next candidate, please enter.",bc_map;
+	mapannounce "job sage","Siguiente candidato, por favor entre.",bc_map;
 	end;
 
 OnTimer9000:

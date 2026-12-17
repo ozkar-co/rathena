@@ -1,3 +1,4 @@
+//===== Traduccion ES neutro LATAM (tuteo), Latin-1.
 //===== rAthena Script =======================================
 //= Upgrade Weapon Enchants
 //===== By: ==================================================
@@ -17,56 +18,56 @@
 
 // Main NPC :: 201105_luk_enc
 //============================================================
-itemmall,29,71,3	script	Devil Enchant Master#prq	63,{
+itemmall,29,71,3	script	Maestro Encanto Diablo#prq	63,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "You are carrying too many items, please reduce it and come back again!";
+		mes "Llevas demasiados objetos, reduce la cantidad y vuelve!";
 		close;
 	}
 	if (MaxWeight - Weight < 10000) {
-		mes "You are over the weight limit, please reduce it and come back again!";
+		mes "Superaste el límite de peso, reduce la carga y vuelve!";
 		close;
 	}
-	mes "[Devil Enchant Master]";
-	mes "Yes?";
-	mes "You are looking for me?";
+	mes "[Maestro Encanto Diablo]";
+	mes "¿Sí?";
+	mes "¿Me estás buscando?";
 	next;
-	switch(select("This is the first time seeing you!:I heard that you are the best!:Please initialize the enchant.")) {
+	switch(select("¡Es la primera vez que te veo!:¡Oí que eres el mejor!:Por favor, inicializa el encantamiento.")) {
 	case 1:
-		mes "[Devil Enchant Master]";
-		mes "Ha ha ha~ Of course, I am not the kind of person that simply deals with people.";
+		mes "[Maestro Encanto Diablo]";
+		mes "Ja ja ja ja~ Claro, no soy el tipo de persona que trata con cualquiera.";
 		next;
-		mes "[Devil Enchant Master]";
-		mes "Including you! Even if you offer me plenty of money, I will not simply enchant for you!!";
+		mes "[Maestro Encanto Diablo]";
+		mes "¡Incluyéndote a ti! ¡¡Aunque me ofrezcas mucho dinero, no te encantaré así como así!!";
 		next;
-		mes "[Devil Enchant Master]";
-		mes "Have you seen my title? Very few people have this title for a reason!";
+		mes "[Maestro Encanto Diablo]";
+		mes "¿Viste mi título? ¡Muy poca gente lo tiene por una razón!";
 		next;
-		mes "[Devil Enchant Master]";
-		mes "I will only enchant if you bring an ^0000ffEnchant Book^000000 along!";
+		mes "[Maestro Encanto Diablo]";
+		mes "¡Solo encantaré si traes un ^0000ffLibro de Encantamiento^000000!";
 		next;
-		mes "[Devil Enchant Master]";
-		mes "Else, I will not enchant for you....";
+		mes "[Maestro Encanto Diablo]";
+		mes "Si no, no te encantaré....";
 		close;
 	case 2:
 		if (!countitem(6484)) {
-			mes "[Devil Enchant Master]";
-			mes "Are you listening to me? I will only do for you if you bring the Enchant Book!";
+			mes "[Maestro Encanto Diablo]";
+			mes "¿Me estás escuchando? ¡Solo lo haré si traes el Libro de Encantamiento!";
 			close;
 		}
 		set .@select,1;
 		break;
 	case 3:
-		mes "[Devil Enchant Master]";
+		mes "[Maestro Encanto Diablo]";
 		if (Zeny < 100000) {
-			mes "Initializing will cost 100,000 zeny. It seems you do not have enough zeny...";
+			mes "Inicializar cuesta 100.000 zeny. Parece que no tienes suficiente zeny...";
 			close;
 		}
-		mes "Initializing will cost 100,000 zeny and confirming whether the weapon is enchanted!";
+		mes "¡Inicializar cuesta 100,000 zeny y confirma si el arma está encantada!";
 		next;
-		if (select("Let me think about it.:Initialize it now!") == 1) {
-			mes "[Devil Enchant Master]";
-			mes "Come back after you have confirmed!";
+		if (select("Déjame pensarlo.:¡Inicialízalo ahora!") == 1) {
+			mes "[Maestro Encanto Diablo]";
+			mes "¡Vuelve cuando lo hayas confirmado!";
 			close;
 		}
 		set .@select,2;
@@ -74,35 +75,35 @@ itemmall,29,71,3	script	Devil Enchant Master#prq	63,{
 	}
 	set .@part, EQI_HAND_R;
 
-	mes "[Devil Enchant Master]";
+	mes "[Maestro Encanto Diablo]";
 	if (!getequipisequiped(.@part)) {
-		mes "Are you trying to remove the enchanted equipment?";
+		mes "¿Estás intentando quitar el equipo encantado?";
 		close;
 	}
 	setarray .@equip_card[0], getequipcardid(.@part,0), getequipcardid(.@part,1), getequipcardid(.@part,2), getequipcardid(.@part,3);
 	// if (!getequipisequiped(.@part)) {
-	// 	mes "It is dangerous to remove equipment during enchant process!";
+	// 	mes "¡Es peligroso quitar el equipo durante el proceso de encantamiento!";
 	// 	close;
 	// }
 	set .@equip_id, getequipid(.@part);
 	.@equip_refine = getequiprefinerycnt(.@part);
 	set .@item$, "|1292|1394|1491|1585|2015|13071|13115|16019|18112|21000|";
 	if (!compare(.@item$,"|"+.@equip_id+"|")) {
-		mes "I don't want to touch your equipment now!";
+		mes "¡No quiero tocar tu equipo ahora!";
 		close;
 	}
 
 	if (.@select == 1) {
 		if (!countitem(6484)) {
-			mes "Are you listening to me? I will only do for you if you bring the Enchant Book!";
+			mes "¿Me estás escuchando? ¡Solo lo haré si traes el Libro de Encantamiento!";
 			close;
 		}
-		mes "Which type of effect do you want to enchant?";
+		mes "¿Qué tipo de efecto quieres encantar?";
 		next;
-		switch(select("Let me think about it.:Physical Series:Magical Series")) {
+		switch(select("Déjame pensarlo.:Serie física:Serie mágica")) {
 		case 1:
-			mes "[Devil Enchant Master]";
-			mes "Come back again after you change your mind!";
+			mes "[Maestro Encanto Diablo]";
+			mes "¡Vuelve cuando cambies de opinión!";
 			close;
 		case 2:
 			set .@enc_type,1;
@@ -111,25 +112,25 @@ itemmall,29,71,3	script	Devil Enchant Master#prq	63,{
 			set .@enc_type,2;
 			break;
 		}
-		mes "[Devil Enchant Master]";
+		mes "[Maestro Encanto Diablo]";
 		if (.@equip_card[3]) {
-			mes "This equipment has been enchanted! You need to initialize first before you want to enchant it again.";
+			mes "¡Este equipo ya está encantado! Necesitas inicializarlo primero antes de encantarlo de nuevo.";
 			close;
 		}
-		mes "The enchant process might fail, and ^ff0000it will reduce partial refine level^000000, but the slotted card and weapon will not be broken! Are you sure you want to continue?";
+		mes "El proceso de encantamiento puede fallar, y ^ff0000reducirá parcialmente el nivel de refine^000000, ¡pero la carta insertada y el arma no se romperán! ¿Seguro que quieres continuar?";
 		next;
-		if (select("Next time!:Start now!") == 1) {
-			mes "[Devil Enchant Master]";
-			mes "Come back again after you have decided!";
+		if (select("¡La próxima!:¡Empieza ahora!") == 1) {
+			mes "[Maestro Encanto Diablo]";
+			mes "¡Vuelve cuando hayas decidido!";
 			close;
 		}
 		if (.@equip_card[3]) {
-			mes "[Devil Enchant Master]";
-			mes "It seems there's a problem, let me take a look.";
+			mes "[Maestro Encanto Diablo]";
+			mes "Parece que hay un problema, déjame revisar.";
 			close;
 		}
 
-		if (.@enc_type == 1) { // Physical Series
+		if (.@enc_type == 1) { // Física Series
 			set .@i, rand(1,1300);
 			     if (.@i < 51)    set .@enchant,4734; //Agility5
 			else if (.@i < 76)    set .@enchant,4735; //Agility6
@@ -206,27 +207,27 @@ itemmall,29,71,3	script	Devil Enchant Master#prq	63,{
 			else if (.@i < 1124)  set .@enchant,4806; //Matk3
 			else set .@enchant,0;
 		} else {
-			mes "[Devil Enchant Master]";
-			mes "Hmm! This item is having a problem, please check it again!";
+			mes "[Maestro Encanto Diablo]";
+			mes "¡Hmm! Este objeto tiene un problema, ¡revísalo de nuevo!";
 			close;
 		}
-		mes "[Devil Enchant Master]";
+		mes "[Maestro Encanto Diablo]";
 		if (.@equip_card[3]) {
-			mes "This item has been enchanted!";
+			mes "¡Este objeto ha sido encantado!";
 			close;
 		}
 		if (!countitem(6484)) {
-			mes "Are you listening to me? I will only do for you if you bring the Enchant Book!";
+			mes "¿Me estás escuchando? ¡Solo lo haré si traes el Libro de Encantamiento!";
 			close;
 		}
 		if (.@enchant == 0) {
 			specialeffect EF_SHIELDCHARGE;
-			mes "Oh! Unbelievable!! It failed!! Please come again!";
+			mes "¡Oh! ¡¡Increíble!! ¡¡Falló!! ¡Vuelve otra vez!";
 			set .@lost_refine, rand(0,.@equip_refine);
 			set .@equip_refine, .@equip_refine - .@lost_refine;
 		} else {
 			specialeffect EF_REPAIRWEAPON;
-			mes "The slot ^9900004^000000 has been enchanted!";
+			mes "¡La ranura ^9900004^000000 ha sido encantada!";
 		}
 		delitem 6484,1; //Enchant_Book
 
@@ -242,25 +243,25 @@ itemmall,29,71,3	script	Devil Enchant Master#prq	63,{
 
 		if (.@lost_refine) {
 			next;
-			mes "[Devil Enchant Master]";
-			mes "The failure has reduced the refine by "+callfunc("F_InsertPlural",.@lost_refine,"level")+"! Don't be depressed!";
+			mes "[Maestro Encanto Diablo]";
+			mes "El barbero redujo el refinado en"+callfunc("F_InsertPlural",.@lost_refine,"level")+"! Don't be depressed!";
 		}
 		close;
 	} else if (.@select == 2) {
 		if (Zeny < 100000) {
-			mes "You need to bring some money to initialize!!";
+			mes "¡¡Necesitas traer dinero para inicializar!!";
 			close;
 		}
 		if (getiteminfo(.@equip_card[3], ITEMINFO_SUBTYPE) != CARD_ENCHANT) {
-			mes "This item is not enchanted!";
+			mes "¡Este objeto no está encantado!";
 			close;
 		}
 		if (!getequipisequiped(.@part)) {
-			mes "Are you unequipping now?";
+			mes "¿Estás desequipando ahora?";
 			close;
 		}
 		specialeffect EF_REPAIRWEAPON;
-		mes "I initialized the enchant effects.";
+		mes "Inicialicé los efectos de encantamiento.";
 		set Zeny, Zeny - 100000;
 
 		// anti-hack
@@ -275,7 +276,7 @@ itemmall,29,71,3	script	Devil Enchant Master#prq	63,{
 
 		close;
 	} else {
-		mes "It seems you have chosen the wrong job??";
+		mes "¿Parece que elegiste el trabajo equivocado??";
 		close;
 	}
 }

@@ -1,4 +1,5 @@
 //===== rAthena Script ======================================= 
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //= Poring War
 //===== By: ================================================== 
 //= Kisuka
@@ -24,24 +25,24 @@ prt_fild08,159,371,3	script	Poring War Recruiter#wop	909,{
 	mes "!!!!!";
 	mes "Whoa-! Humans, ring~!!";
 	mes "Gotta hide, hide, right~!";
-	mes "They're tempting us with Jellopy! Don't be fooled!";
+	mes "¡No se engañen!";
 	next;
 	mes "[Poring]";
 	mes "Hwak!!";
-	mes "Ring, Ring~ What's wrong with you people..?";
-	mes "Hey.. Hey, there. Hu.. Humans...";
+	mes "Ring, Ring... ¿Qué pasa con ustedes?";
+	mes "Hola, ahí, Hu.";
 	mes "Poring..";
 	next;
 	mes "[Poring]";
-	mes "I.. I've got some interesting work for ya.. Would you be interested?";
-	mes "We.. we porings need lots and lots of brave human worriers, ring~.";
+	mes "Tengo un trabajo interesante para ti. ¿Estarías interesado?";
+	mes "Nosotros... nosotros los porings necesitamos montones y muchos valientes worriers humanos, anillo.";
 	next;
-	switch(select("Alright, I'm with you!:What's that?:Ignore")) {
+	switch(select("¡Bien, estoy contigo!:¿Qué es eso?:Ignore")) {
 	case 1:
 		if (Zeny > 499) {
 			mes "[Poring]";
-			mes "Oh, and there's an entrance fee of 500 zeny, ring.";
-			mes "Have a good time, ring.";
+			mes "Y hay una tarifa de entrada de 500 zeny, anillo.";
+			mes "Que te diviertas, anillo.";
 			delitem 7773,countitem(7773);
 			set Zeny,Zeny-500;
 			close2;
@@ -49,20 +50,20 @@ prt_fild08,159,371,3	script	Poring War Recruiter#wop	909,{
 			end;
 		} else {
 			mes "[Poring]";
-			mes "Oh, and there's an entrance fee of 500 zeny, ring.";
+			mes "Y hay una tarifa de entrada de 500 zeny, anillo.";
 			mes "...........";
-			mes "Hey, that's life, ring. We need zeny too you know~!";
+			mes "Oye, eso es vida, anillo, necesitamos a Zeny también lo sabes.";
 			close;
 		}
 	case 2:
 		mes "[Poring]";
-		mes "That's.. because there's been a.. slight confliction in our.. Ring Society..";
-		mes "So we've got to.............have a battle to settle this problem..";
-		mes "You'll see when you get there!";
+		mes "Porque ha habido una pequeña conflictividad en nuestra sociedad de anillos.";
+		mes "Así que tenemos que.................. tener una batalla para resolver este problema...";
+		mes "¡Lo verás cuando llegues!";
 		close;
 	case 3:
 		mes "[Poring]";
-		mes "Huhhhh! Hu.. Humans are so cold and cruel!!!";
+		mes "Huhh! Hu. Los humanos son tan fríos y crueles!";
 		close;
 	}
 }
@@ -71,14 +72,14 @@ prt_fild08,159,371,3	script	Poring War Recruiter#wop	909,{
 //============================================================
 poring_w01,100,97,3	script	Poring Vending Machine#w	909,{
 	if (checkweight(714,3) == 0) {
-		mes "- You are carrying too much items in order to use the Vending Machine. -";
+		mes "- Llevas demasiados artículos para usar la máquina de venta.";
 		close;
 	}
-	mes "It's a vending machine. You can use Poring Coints to purchase.";
+	mes "Es una máquina expendedora, puedes usar pinturas de poring para comprar.";
 	next;
-	if(select("Purchase.:Read the descriptions of goods.") == 1) {
-		mes "You need Poring Coins to purchase items.";
-		mes "You cannot use any zeny.";
+	if(select("Purchase.:Lea las descripciones de bienes.") == 1) {
+		mes "Necesitas monedas de poring para comprar artículos.";
+		mes "No puedes usar ningún cenicero.";
 		mes "Item name - Price Poring Coin(P.Co)";
 		next;
 		switch(select("Marvelous Medal - 4 P.Co:Union of Tribe - 20 P.Co:Poring Box - 30 P.Co:Next")) {
@@ -89,7 +90,7 @@ poring_w01,100,97,3	script	Poring Vending Machine#w	909,{
 		case 3:
 			callsub S_PoringVending,12109,30;
 		case 4:
-			mes "This is a special item.";
+			mes "Este es un artículo especial.";
 			mes "Item name - Poring Coin(P.Co)";
 			next;
 			switch(select("Wild Rose - 15 P.Co:Doppelganger - 20 P.Co:Egnigem Cenia - 20 P.Co:Collection Item")) {
@@ -100,9 +101,9 @@ poring_w01,100,97,3	script	Poring Vending Machine#w	909,{
 			case 3:
 				callsub S_PoringVending,12302,20;
 			case 4:
-				mes "Figures of 1st Job Class Characters including Novice are finally on sale!";
-				mes "Figures except for Novice are all ^4d4dffCharacter bound items^000000.";
-				mes "Please be aware before you make a purchase~";
+				mes "Figuras de 1er Job Caracteres Clase incluyendo Novice están finalmente en venta!";
+				mes "Las figuras excepto para Novice son todos ^4d4dffCaracterísticas ^000000.";
+				mes "tenga en cuenta antes de hacer una compra~";
 				mes "Item name - Poring Coin(P.Co)";
 				next;
 				switch(select("Novice Figure - 50 P.Co:Swordman Figure - 100 P.Co:Thief Figure - 100 P.Co:Merchant Figure - 100 P.Co:Acolyte Figure - 100 P.Co:Mage Figure - 100 P.Co:Archer Figure - 100 P.Co:Random Draw - 50 P.Co:Cancel")) {
@@ -121,14 +122,14 @@ poring_w01,100,97,3	script	Poring Vending Machine#w	909,{
 				case 7:
 					callsub S_PoringVending,2769,100;
 				case 8:
-					mes "You have chosen Random Draw.";
-					mes "1 of 7 diffeent kinds of figures will be selected.";
+					mes "Has elegido a Random Draw.";
+					mes "1 de 7 tipos de figuras diferentes serán seleccionados.";
 					next;
 					if(select("Draw:Cancel") == 1) {
 						if (countitem(7539) >= 50) {
-							mes "Insert the Poring coin and pull the lever.";
-							mes "Click~ The item came out of the mouth of the Poring with a rumbling sound.";
-							mes "What could it be?";
+							mes "Inserte la moneda Poring y tire de la palanca.";
+							mes "Click~ El artículo salió de la boca del Poring con un sonido retumbante.";
+							mes "¿Qué podría ser?";
 							next;
 							switch(rand(1,17)) {
 							case 5: set .@Random_Figure,2766; break; // Swordman_Figure
@@ -144,7 +145,7 @@ poring_w01,100,97,3	script	Poring Vending Machine#w	909,{
 							getitem .@Random_Figure,1;
 							close;
 						} else {
-							mes "Not enough coins.";
+							mes "No hay suficientes monedas.";
 							close;
 						}
 					}
@@ -162,60 +163,60 @@ poring_w01,100,97,3	script	Poring Vending Machine#w	909,{
 	mes "Selling Item List";
 	mes "====================";
 	mes "[Marvelous Medal]";
-	mes " : A medal made of special metal only produced in Hugel.";
+	mes ": Una medalla hecha de metal especial producida en Hugel.";
 	mes " ";
 	mes "[Union of Tribe]";
-	mes " : A statue with the image of a strong union of Tribes. People believe watching this statue actually helps strengthen the relationships between Tribes.";
+	mes ": Una estatua con la imagen de una fuerte unión de Tribus. La gente cree que ver esta estatua realmente ayuda a fortalecer las relaciones entre Tribus.";
 	mes " ";
 	mes "[Poring Box]";
-	mes " : A box wrapped with Poring patterned wrapping paper. Something's inside.";
+	mes "Una caja envuelta con papel de envoltura de papel de envoltura de patrón de Poring. Algo está dentro.";
 	mes " ";
 	mes "[Wild Rose]";
-	mes " : Your friend Wild Rose will come and help you.";
+	mes ": Tu amigo Wild Rose vendrá y te ayudará.";
 	mes " ";
 	mes "[Mr. Doppel]";
-	mes " : A young nobe, Doppelganger will come and help you.";
+	mes ": Un joven nobe, Doppelganger vendrá y le ayudará.";
 	mes " ";
 	mes "[Egnigem Cenia]";
-	mes " : A beautiful girl, Egnigem Cenia from Somatology Laboratory, is going to come and help you.";
+	mes ": Una hermosa chica, Egnigem Cenia del Laboratorio de Somatología, va a venir y le ayudará.";
 	mes " ";
 	mes "[Novice Figure]";
-	mes " : A fine figure of a Novice. Can be equiped as an '^4d4dffaccessory^000000'.";
-	mes " HP + 70, extra effect of HP + 30 when equipped by a Novices.";
+	mes ": Una buena figura de un novicio. Se puedes equipar como un '^4d4dffaccessory^000000'.";
+	mes "HP + 70, efecto extra de HP + 30 cuando está equipado por un Novices.";
 	mes " ";
 	mes "[Swordman Figure]";
-	mes " : A nice figure of a Swordman. Can be equipped as an '^4d4dffaccessory^000000'.";
-	mes " VIT + 1, extra effect of DEF + 2 when equipped by Swordman classes.";
+	mes ": Una buena figura de un Espaciante. Puedes ser equipado como un '^4d4dffaccessory^000000'.";
+	mes "VIT + 1, efecto extra de DEF + 2 cuando está equipado con clases de Espaciador.";
 	mes " ";
 	mes "[Merchant Figure]";
-	mes " : A fine figure of a Merchant. Can be equipped as an '^4d4dffaccessory^000000'.";
-	mes " STR + 1, extra effect of CRI + 5 when equipped by Merchant classes.";
+	mes ": Una buena figura de un Merchant. Puedes ser equipado como un '^4d4dffaccessory^000000'.";
+	mes "STR + 1, efecto extra de CRI + 5 cuando está equipado por las clases de Merchant.";
 	mes " ";
 	mes "[Thief Figure]";
-	mes " : A fine Figure of a Thief. Can be equipped as an '^4d4dffaccessory^000000'.";
-	mes " AGI + 1, extra effectASPD + 3% when equipped by Thief classes.";
+	mes ": Una buena figura de un Thief. Puedes ser equipado como un '^4d4dffaccessory^000000'.";
+	mes "AGI + 1, efecto adicionalASPD + 3% cuando está equipado con clases de Thief.";
 	mes " ";
 	mes "[Mage Figure]";
-	mes " : A fine figure of a Mage. Can be equipped as an '^4d4dffaccessory^000000'.";
-	mes " INT + 1, an extra SP Recovery increase by 5% when equipped by Mage classes.";
+	mes ": Una buena figura de un mago. Puedes ser equipado como un '^4d4dffaccessory^000000'.";
+	mes "INT + 1, un aumento adicional de recuperación SP en 5% cuando está equipado por clases de Mage.";
 	mes " ";
 	mes "[Acolyte Figure]";
-	mes " : A fine figure of an Acolyte. Can be equipped as an '^4d4dffaccessory^000000'.";
-	mes " INT + 1, extra effct of SP + 50 when equipped by Acolyte classes.";
+	mes ": Una buena figura de un Acolyte. Puedes ser equipado como un '^4d4dffaccessory^000000'.";
+	mes "INT + 1, effct extra de SP + 50 cuando está equipado con clases de Acolyte.";
 	mes " ";
 	mes "[Archer Figure]";
-	mes " : A fine figure of an Archer. Can be equipped as an '^4d4dffaccessory^000000'.";
-	mes " DEX + 1, extra effct of ATK + 10 when equipped by Archer classes.";
+	mes ": Una buena figura de un Arquero. Puedes ser equipado como un '^4d4dffaccessory^000000'.";
+	mes "DEX + 1, effct extra de ATK + 10 cuando está equipado con clases de Archer.";
 	close;
 	end;
 
 S_PoringVending:
 	if (countitem(7539) >= getarg(1)) {
-		mes "Click~ The item came out of the mouth of the Poring with a rumbling sound.";
+		mes "Click~ El artículo salió de la boca del Poring con un sonido retumbante.";
 		delitem 7539,getarg(1); // Poring_Coin
 		getitem getarg(0),1;
 	} else {
-		mes "Not enough coins.";
+		mes "No hay suficientes monedas.";
 	}
 	close;
 }
@@ -225,71 +226,71 @@ S_PoringVending:
 poring_w01,96,97,3	script	Sweet Devi#wop	738,{
 	if (MaxWeight-Weight < 2000 || checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "- Actualmente estás cargando -";
+		mes "- demasiados artículos contigo.";
+		mes "- inténtalo de nuevo -";
+		mes "- después de perder peso.";
 		close;
 	}
 	mes "[Deviruchi]";
 	mes "Oh, Another Human Warrior!";
-	mes "How come so many humans want to join our Poring War these days?";
+	mes "¿Por qué tantos humanos quieren unirse a nuestra Guerra Poradora estos días?";
 	next;
 	mes "[Deviruchi]";
-	mes "Well, whatever, as long as I make money out of it~";
-	mes "Ok, Warriors-! Hahaha How badly have I wanted to shout it out~!!";
+	mes "Bueno, lo que sea, mientras yo haz dinero de ella...";
+	mes "¡Qué mal que quería gritar!";
 	next;
 	mes "[Deviruchi]";
-	mes "You, brave warrior, are you ready to join the holy battle of Angeling and Deviling?";
+	mes "¿Estás listo para unirte a la santa batalla de Angeling y Deviling?";
 	next;
 	mes "[Deviruchi]";
-	mes "Hehehee, I feel kinda shy now.";
-	mes "Anyway, human. Do you want to join our Poring War?";
+	mes "Hehehee, me siento un poco tímido ahora.";
+	mes "De todos modos, humano. ¿Quieres unirte a nuestra Guerra de Porte?";
 	next;
-	switch(select("Am I qualified to join?:How do I join the war?:Cancel:Let me out of here, please!")) {
+	switch(select("¿Estoy calificado para unirme?:¿Cómo me uno a la guerra?:Cancel:¡Déjame salir de aquí, por favor!")) {
 	case 1:
 		mes "[Deviruchi]";
-		mes "No racial discrimination! Anyone can join if they're willing to fight.";
-		mes "But the weird thing is that you humans who used to be our greatest enemies are now our participants.";
+		mes "Cualquiera puedes unirse si está dispuesto a luchar.";
+		mes "Pero lo raro es que ustedes humanos que solían ser nuestros mayores enemigos ahora son nuestros participantes.";
 		next;
 		mes "[Deviruchi]";
-		mes "If you really want to fight in the war or whatever.. the Team recruiter's right there.";
-		mes "Also, it's totally up to you which team you want to fight for~";
+		mes "Si realmente quieres luchar en la guerra o lo que sea... el reclutador del equipo está ahí.";
+		mes "También, es totalmente para ti el equipo por el que quieres luchar";
 		close;
 	case 2:
 		mes "[Deviruchi]";
-		mes "It's simple. You see that Team recruiting room?";
-		mes "Each team is composed of 5 people. As soon as 5 members are collected, the battle starts.";
-		mes "You win if you kill the other team's Porings.";
+		mes "Es simple. ¿Ves ese equipo de reclutamiento?";
+		mes "Cada equipo está compuesto de 5 personas. Tan pronto como se recogen 5 miembros, la batalla comienza.";
+		mes "Ganas si matas a los Porings del otro equipo.";
 		next;
 		mes "[Deviruchi]";
-		mes "This also means that the battle needs the total of 10 members.";
+		mes "Esto también significa que la batalla necesitas el total de 10 miembros.";
 		next;
 		mes "[Deviruchi]";
-		mes "When all 10 members are collected, those participants get to choose a team. Each team then should have 5 members who are in the SAME party.";
+		mes "Cuando se reúnen los 10 miembros, esos participantes podrán elegir un equipo. Cada equipo debes tener 5 miembros que están en el partido SAME.";
 		next;
 		mes "[Deviruchi]";
-		mes "So, finally, half of the members joins the Angeling Team";
-		mes "and the other half joins the Deviling Team.";
+		mes "Así que, finalmente, la mitad de los miembros se unen al equipo de ángeles";
+		mes "y la otra mitad se une al Equipo de Deviling.";
 		next;
 		mes "[Deviruchi]";
-		mes "If you're a member of the Angeling Team, your goal is to kill the Devilings at the other team's base and vice versa.";
+		mes "Si eres miembro del Equipo de Angeling, tu objetivo es matar a los Devilings en la base del otro equipo y viceversa.";
 		next;
 		mes "[Deviruchi]";
-		mes "Each team should try killing both Porings in the other team's base. After killing one Poring, you have a limited time to kill the other Poring. Otherwise, the one you killed will come back alive.";
+		mes "Cada equipo debes intentar matar a ambos Porings en la base del otro equipo. Después de matar a un Poring, tienes un tiempo limitado para matar al otro Poring. De lo contrario, el que mataste volverá vivo.";
 		next;
 		mes "[Deviruchi]";
-		mes "It's sort of like a capture the flag game but with Porings instead. Understood?";
-		mes "And you need to make sure you know who's in which party.";
+		mes "Es como una captura del juego de banderas pero con Porings en tu lugar. ¿Entendido?";
+		mes "Y tienes que asegurarte de saber quién está en la fiesta.";
 		close;
 	case 3:
 		mes "[" + strcharinfo(0) + "]";
-		mes "hmm, I see.";
+		mes "Ya veo.";
 		close;
 	case 4:
 		mes "[Deviruchi]";
-		mes "Oh, Alright. I can help.";
-		mes "I'll send you back to your savepoint.";
+		mes "De acuerdo, puedo ayudar.";
+		mes "Te enviaré de vuelta a tu punto de ahorro.";
 		close2;
 		if (WoP_SaveMap$ != "") {
 			savepoint WoP_SaveMap$,WoP_SaveMap_X,WoP_SaveMap_Y,1,1;
@@ -623,43 +624,43 @@ OnTimer65000:
 poring_w02,26,181,3	script	Mr. Doppel#wop_team_a	739,{
 	if (checkweight(714,3) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "- Actualmente estás cargando -";
+		mes "- demasiados artículos contigo.";
+		mes "- inténtalo de nuevo -";
+		mes "- después de perder peso.";
 		close;
 	}
 	set .@a_tname$,getpartyname($@wop_team_a);
 	set .@pname$,getpartyname(getcharid(1));
 	if ($@wop_team_a != 0 && $@wop_team_a == getcharid(1)) {
 		mes "[Mr. Doppel]";
-		mes "So, everyone joined the party?";
-		mes "The name of the party is... " + .@pname$ + ", right?";
-		mes "I'll transfer you to the battle staging area.";
+		mes "¿Entonces todos se unieron a la fiesta?";
+		mes "El nombre de la fiesta es..." + .@pname$ + ", right?";
+		mes "Te transferiré a la zona de estadificación de batalla.";
 		next;
-		switch(select("No! Wait!:Go to the staging area.")) {
+		switch(select("¡No, espera!:Ve a la zona de despedida.")) {
 		case 1:
 			mes "[Mr. Doppel]";
-			mes "What is it now?";
-			mes "Can't you have a little more consideration?";
-			mes "You don't have much time. Decide now!";
+			mes "¿Qué pasa ahora?";
+			mes "¿No puedes tener una consideración más?";
+			mes "No tienes mucho tiempo. ¡Decida ahora!";
 			next;
 			mes "[Mr. Doppel]";
-			mes "If you don't get there in time, you won't make it to the battle.";
+			mes "Si no llegas a tiempo, no llegarás a la batalla.";
 			close;
 		case 2:
 			if (is_party_leader() == true) {
 				mes "[Mr. Doppel]";
-				mes "So, you are the leader. Before going to the battlefield, you should check all your members.";
+				mes "Antes de ir al campo de batalla, deberías revisar a todos tus miembros.";
 				next;
-				switch(select("Very well. I'll be the last.:I am the last. Send me to the battlefield.")) {
+				switch(select("Muy bien, seré el último.:Soy el último, envíame al campo de batalla.")) {
 				case 1:
 					mes "[Mr. Doppel]";
-					mes "First, make sure all the members are in your party.";
+					mes "Primero, asegúrate de que todos los miembros estén en tu partido.";
 					close;
 				case 2:
 					mes "[Mr. Doppel]";
-					mes "Very well. Nice you have done everything on time.";
+					mes "Muy bien, bueno, lo has hecho todo a tiempo.";
 					delitem 7773,countitem(7773);
 					close2;
 					set wop_team,0;
@@ -669,8 +670,8 @@ poring_w02,26,181,3	script	Mr. Doppel#wop_team_a	739,{
 			}
 			else {
 				mes "[Mr. Doppel]";
-				mes "Right. I'm gonna send you to the battle staging area.";
-				mes "Wait for all the other party members there.";
+				mes "Bien, te enviaré a la zona de estadificación de batalla.";
+				mes "Esperen a todos los demás miembros del partido allí.";
 				delitem 7773,countitem(7773);
 				close2;
 				set wop_team,0;
@@ -683,57 +684,57 @@ poring_w02,26,181,3	script	Mr. Doppel#wop_team_a	739,{
 		if (is_party_leader() == true) {
 			if ($@wop_team_a == 0) {
 				mes "[Mr. Doppel]";
-				mes "So, you are the party leader of Angeling Team.";
-				mes "Are you sure all the members are in your party?";
-				mes "First, lets register your party name, after, we'll check the members.";
+				mes "Así que, eres el líder del equipo de Angeling.";
+				mes "¿Estás seguro de que todos los miembros están en tu fiesta?";
+				mes "Primero, registremos tu nombre de partido, después, revisaremos a los miembros.";
 				next;
 				mes "[Mr. Doppel]";
-				mes "Lets see... The name of the party is...";
+				mes "Veamos... el nombre de la fiesta es...";
 				mes " ";
 				mes "^4d4dff " + .@pname$ + " ^000000";
 				mes " ";
-				mes "Right? That is the name you wish?";
+				mes "¿Es el nombre que deseas?";
 				next;
-				switch(select("No! You're wrong.:Yes. I would like to register that name.:Cancel")) {
+				switch(select("No, estás equivocado.:Sí, me gustaría registrar ese nombre.:Cancel")) {
 				case 1:
 					mes "[Mr. Doppel]";
-					mes "Hey, I don't have all day! Make your mind and register as fast as you can.";
-					mes "Don't forget to let all the members join the party. Only the members of a registered party can join the battle.";
+					mes "No tengo todo el día, ten en cuenta y regístrate lo más rápido que puedas.";
+					mes "No olvides dejar que todos los miembros se unan al partido, sólo los miembros de un partido inscrito pueden unirse a la batalla.";
 					close;
 				case 2:
 					mes "[Mr. Doppel]";
-					mes "So, I'll register your party name as - " +.@pname$ + " -.";
-					mes "Now, Tell your ^4d4dffmembers to confirm your party^000000.";
-					mes "I'll send you to the battlefield as soon as I confirm your party.";
+					mes "Así que registraré tu nombre de fiesta como..." +.@pname$ + " -.";
+					mes "Ahora, dile a tus ^4d4dffmembers que confirmen tu fiesta ^000000.";
+					mes "Te enviaré al campo de batalla tan pronto como confirme tu fiesta.";
 					set $@wop_team_a,getcharid(1);
 					mapannounce "poring_w02","The registration of the Angeling Team has been confirmed. The party members must confirm their team with Mr. Doppel.",0,0x33FF66;
 					close;
 				case 3:
 					mes "[Mr. Doppel]";
-					mes "The clock is ticking. Make up your mind and register as soon as you can.";
+					mes "El reloj está marcando, asegúrate y regístrate tan pronto como puedas.";
 					close;
 				}
 			}
 			else {
 				mes "[Mr. Doppel]";
-				mes "So, you are the leader of the party.";
-				mes "Haven't you finished the party registration yet?";
-				mes "You must stay on the one that has been registered!";
+				mes "Así que, tú eres el líder del partido.";
+				mes "¿No has terminado el registro de la fiesta?";
+				mes "¡Debes quedarte en el que se ha registrado!";
 				next;
 				mes "[Mr. Doppel]";
-				mes "The name of the party is ";
+				mes "El nombre de la fiesta es";
 				mes " " + .@a_tname$ + " ";
-				mes "Please, confirm.";
+				mes "confirme.";
 				close;
 			}
 		}
 		else {
 			mes "[Mr. Doppel]";
-			mes "If you aren't a registered member of the party, you can't join the battle.";
+			mes "Si no eres miembro registrado del partido, no puedes unirte a la batalla.";
 			next;
 			mes "[Mr. Doppel]";
-			mes "I'll check again and, after the registeration of the party name, you'll be sent to the battlefield.";
-			mes "We must stay together as a party, since this is a team game. Otherwise, we'll have problems.";
+			mes "Lo comprobaré de nuevo y, después de la inscripción del nombre de la fiesta, te enviarán al campo de batalla.";
+			mes "Debemos permanecer juntos como fiesta, ya que esto es un juego de equipo.";
 			close;
 		}
 	}
@@ -754,43 +755,43 @@ OnDisable:
 poring_w02,170,181,3	script	Mr. Doppel#wop_team_d	739,{
 	if (checkweight(714,3) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "- Actualmente estás cargando -";
+		mes "- demasiados artículos contigo.";
+		mes "- inténtalo de nuevo -";
+		mes "- después de perder peso.";
 		close;
 	}
 	set .@d_tname$,getpartyname($@wop_team_d);
 	set .@pname$,getpartyname(getcharid(1));
 	if ($@wop_team_d != 0 && $@wop_team_d == getcharid(1)) {
 		mes "[Mr. Doppel]";
-		mes "So, everyone joined the party?";
-		mes "The name of the party is... " + .@pname$ + ", right?";
-		mes "I'll transfer you to the battle staging area.";
+		mes "¿Entonces todos se unieron a la fiesta?";
+		mes "El nombre de la fiesta es..." + .@pname$ + ", right?";
+		mes "Te transferiré a la zona de estadificación de batalla.";
 		next;
-		switch(select("No! Wait!:Go to the staging area.")) {
+		switch(select("¡No, espera!:Ve a la zona de despedida.")) {
 		case 1:
 			mes "[Mr. Doppel]";
-			mes "What is it now?";
-			mes "Can't you have a little more consideration?";
-			mes "You don't have much time. Decide now!";
+			mes "¿Qué pasa ahora?";
+			mes "¿No puedes tener una consideración más?";
+			mes "No tienes mucho tiempo. ¡Decida ahora!";
 			next;
 			mes "[Mr. Doppel]";
-			mes "If you don't get there in time, you won't make it to the battle.";
+			mes "Si no llegas a tiempo, no llegarás a la batalla.";
 			close;
 		case 2:
 			if (is_party_leader() == true) {
 				mes "[Mr. Doppel]";
-				mes "So, you are the leader. Before going to the battlefield, you should check all your members.";
+				mes "Antes de ir al campo de batalla, deberías revisar a todos tus miembros.";
 				next;
-				switch(select("Very well. I'll be the last.:I am the last. Send me to the battlefield.")) {
+				switch(select("Muy bien, seré el último.:Soy el último, envíame al campo de batalla.")) {
 				case 1:
 					mes "[Mr. Doppel]";
-					mes "First, make sure all the members are in your party.";
+					mes "Primero, asegúrate de que todos los miembros estén en tu partido.";
 					close;
 				case 2:
 					mes "[Mr. Doppel]";
-					mes "Very well. Nice you have done everything on time.";
+					mes "Muy bien, bueno, lo has hecho todo a tiempo.";
 					delitem 7773,countitem(7773);
 					close2;
 					set wop_team,0;
@@ -799,8 +800,8 @@ poring_w02,170,181,3	script	Mr. Doppel#wop_team_d	739,{
 				}
 			} else {
 				mes "[Mr. Doppel]";
-				mes "Right. I'm gonna send you to the battle staging area.";
-				mes "Wait for all the other party members there.";
+				mes "Bien, te enviaré a la zona de estadificación de batalla.";
+				mes "Esperen a todos los demás miembros del partido allí.";
 				delitem 7773,countitem(7773);
 				close2;
 				set wop_team,0;
@@ -812,55 +813,55 @@ poring_w02,170,181,3	script	Mr. Doppel#wop_team_d	739,{
 		if (is_party_leader() == true) {
 			if ($@wop_team_d == 0) {
 				mes "[Mr. Doppel]";
-				mes "So, you are the party leader of Deviling Team.";
-				mes "Are you sure all the members are in your party?";
-				mes "First, lets register your party name, after, we'll check the members.";
+				mes "Así que, eres el líder del equipo de Deviling.";
+				mes "¿Estás seguro de que todos los miembros están en tu fiesta?";
+				mes "Primero, registremos tu nombre de partido, después, revisaremos a los miembros.";
 				next;
 				mes "[Mr. Doppel]";
-				mes "Lets see... The name of the party is...";
+				mes "Veamos... el nombre de la fiesta es...";
 				mes " ";
 				mes "^4d4dff " + .@pname$ + " ^000000";
 				mes " ";
-				mes "Right? That is the name you wish?";
+				mes "¿Es el nombre que deseas?";
 				next;
-				switch(select("No! You're wrong.:Yes. I would like to register that name.:Cancel")) {
+				switch(select("No, estás equivocado.:Sí, me gustaría registrar ese nombre.:Cancel")) {
 				case 1:
 					mes "[Mr. Doppel]";
-					mes "Hey, I don't have all day! Make your mind and register as fast as you can.";
-					mes "Don't forget to let all the members join the party. Only the members of a registered party can join the battle.";
+					mes "No tengo todo el día, ten en cuenta y regístrate lo más rápido que puedas.";
+					mes "No olvides dejar que todos los miembros se unan al partido, sólo los miembros de un partido inscrito pueden unirse a la batalla.";
 					close;
 				case 2:
 					mes "[Mr. Doppel]";
-					mes "So, I'll register your party name as - " + .@pname$ + " -.";
-					mes "Now, Tell your ^4d4dffmembers to confirm your party^000000.";
-					mes "I'll send you to the battlefield as soon as I confirm your party.";
+					mes "Así que registraré tu nombre de fiesta como..." + .@pname$ + " -.";
+					mes "Ahora, dile a tus ^4d4dffmembers que confirmen tu fiesta ^000000.";
+					mes "Te enviaré al campo de batalla tan pronto como confirme tu fiesta.";
 					set $@wop_team_d,getcharid(1);
 					mapannounce "poring_w02","The registration of the Deviling Team has been confirmed. The party members must confirm their team with Mr. Doppel.",0,0x33FF66;
 					close;
 				case 3:
 					mes "[Mr. Doppel]";
-					mes "The clock is ticking. Make up your mind and register as soon as you can.";
+					mes "El reloj está marcando, asegúrate y regístrate tan pronto como puedas.";
 					close;
 				}
 			} else {
 				mes "[Mr. Doppel]";
-				mes "So, you are the leader of the party.";
-				mes "Haven't you finished the party registration yet?";
-				mes "You must stay on the one that has been registered!";
+				mes "Así que, tú eres el líder del partido.";
+				mes "¿No has terminado el registro de la fiesta?";
+				mes "¡Debes quedarte en el que se ha registrado!";
 				next;
 				mes "[Mr. Doppel]";
-				mes "The name of the party is ";
+				mes "El nombre de la fiesta es";
 				mes " " + .@d_tname$ + " ";
-				mes "Please, confirm.";
+				mes "confirme.";
 				close;
 			}
 		} else {
 			mes "[Mr. Doppel]";
-			mes "If you aren't a registered member of the party, you can't join the battle.";
+			mes "Si no eres miembro registrado del partido, no puedes unirte a la batalla.";
 			next;
 			mes "[Mr. Doppel]";
-			mes "I'll check again and, after the registeration of the party name, you'll be sent to the battlefield.";
-			mes "We must stay together as a party, since this is a team game. Otherwise, we'll have problems.";
+			mes "Lo comprobaré de nuevo y, después de la inscripción del nombre de la fiesta, te enviarán al campo de batalla.";
+			mes "Debemos permanecer juntos como fiesta, ya que esto es un juego de equipo.";
 			close;
 		}
 	}
@@ -1218,10 +1219,10 @@ OnTimer120000:
 poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 	if (MaxWeight-Weight < 2000 || checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "- Actualmente estás cargando -";
+		mes "- demasiados artículos contigo.";
+		mes "- inténtalo de nuevo -";
+		mes "- después de perder peso.";
 		close;
 	}
 	set .@a_point,$@wop_deadcount_a;
@@ -1229,13 +1230,13 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 	if (getcharid(1) == $@wop_team_a) {
 		if (.@a_point < .@d_point) {
 			mes "[Devi]";
-			mes "Good work!";
-			mes "Thanks to you, we increased our chances of victory.";
-			mes "Please, accept these Poring Coins as a sign of our appreciation.";
+			mes "¡Buen trabajo!";
+			mes "Gracias a ti, aumentamos nuestras posibilidades de victoria.";
+			mes "acepte estas monedas de poring como un signo de nuestro aprecio.";
 			next;
 			if (wop_team == 1) {
 				mes "[Devi]";
-				mes "Goodbye, my human friend.";
+				mes "Adiós, amigo humano.";
 				close2;
 				getitem 7539,3; // Poring_Coin
 				warp "prt_fild08",150,370;
@@ -1243,10 +1244,10 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 			}
 			else {
 				mes "[Devi]";
-				mes "Wait a minute, you look suspicious!!";
-				mes "Ah, I got it! You are on the side of the Devilings?!";
-				mes "You are spying on us!";
-				mes "I will never forgive you!";
+				mes "¡Espera un momento, pareces sospechoso!";
+				mes "¡Ah, lo tengo! ¡Estás del lado de los Devilings!";
+				mes "¡Nos estás espiando!";
+				mes "¡Nunca te perdonaré!";
 				close2;
 				percentheal 99,0;
 				warp "prt_fild08",150,370;
@@ -1255,13 +1256,13 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 		}
 		else if (.@a_point == .@d_point) {
 			mes "[Devi]";
-			mes "You did the best you could.";
-			mes "I' ts a shame the battle was tied...";
-			mes "Even so, thanks for coming to fight for us. Please, accept this Poring Coin.";
+			mes "Hiciste lo mejor que pudiste.";
+			mes "No es una vergüenza que la batalla estuviera atada...";
+			mes "acepte este Coin Poring.";
 			next;
 			if (wop_team == 1) {
 				mes "[Devi]";
-				mes "Goodbye, my human friend.";
+				mes "Adiós, amigo humano.";
 				close2;
 				getitem 7539,1; // Poring_Coin
 				warp "prt_fild08",150,370;
@@ -1269,11 +1270,11 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 			}
 			else {
 				mes "[Devi]";
-				mes "Wait a minute, you look suspicious!!";
-				mes "Ah, I got it! You are on the side of the Devilings?!";
-				mes "You are spying on us!";
-				mes "It must have been you that made us tie the battle!!";
-				mes "I will never forgive you!";
+				mes "¡Espera un momento, pareces sospechoso!";
+				mes "¡Ah, lo tengo! ¡Estás del lado de los Devilings!";
+				mes "¡Nos estás espiando!";
+				mes "¡Debió ser tú quien nos hizo atar la batalla!";
+				mes "¡Nunca te perdonaré!";
 				close2;
 				percentheal 99,0;
 				warp "prt_fild08",150,370;
@@ -1283,23 +1284,23 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 		else {
 			if (wop_team == 1) {
 				mes "[Devi]";
-				mes "Well, I guess we had bad luck...";
-				mes "I cant give you anything, since we lost and everything...";
+				mes "Bueno, supongo que tuvimos mala suerte...";
+				mes "No puedo darte nada, ya que perdimos y todo...";
 				next;
 				mes "[Devi]";
-				mes "Goodbye, my human friend.";
+				mes "Adiós, amigo humano.";
 				close2;
 				warp "prt_fild08",150,370;
 				end;
 			}
 			else {
 				mes "[Devi]";
-				mes "Wait a minute... There is a traitor here!";
-				mes "Ah, I got it! You are on the side of the Devilings?!";
-				mes "You are spying on us, Angelings!";
+				mes "Espera un minuto... ¡Hay un traidor aquí!";
+				mes "¡Ah, lo tengo! ¡Estás del lado de los Devilings!";
+				mes "¡Nos estás espiando, Angelings!";
 				next;
 				mes "[Devi]";
-				mes "You should be ashamed!";
+				mes "¡Deberías estar avergonzado!";
 				close2;
 				percentheal 99,0;
 				warp "prt_fild08",150,370;
@@ -1310,13 +1311,13 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 	else if (getcharid(1) == $@wop_team_d) {
 		if (.@a_point > .@d_point) {
 			mes "[Devi]";
-			mes "Good work!";
-			mes "Thanks to you, we increased our chances of victory.";
-			mes "Please, accept these Poring Coins as a sign of our appreciation.";
+			mes "¡Buen trabajo!";
+			mes "Gracias a ti, aumentamos nuestras posibilidades de victoria.";
+			mes "acepte estas monedas de poring como un signo de nuestro aprecio.";
 			next;
 			if (wop_team == 2) {
 				mes "[Devi]";
-				mes "Goodbye, my human friend.";
+				mes "Adiós, amigo humano.";
 				close2;
 				getitem 7539,3; // Poring_Coin
 				warp "prt_fild08",150,370;
@@ -1324,10 +1325,10 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 			}
 			else {
 				mes "[Devi]";
-				mes "Wait a minute, you look suspicious!!";
-				mes "Ah, I got it! You are on the side of the Angelings?!";
-				mes "You are spying on us!!";
-				mes "I will never forgive you!";
+				mes "¡Espera un momento, pareces sospechoso!";
+				mes "¡Ah, lo tengo! ¡Estás del lado de los Angelings!";
+				mes "¡Nos estás espiando!";
+				mes "¡Nunca te perdonaré!";
 				close2;
 				percentheal 99,0;
 				warp "prt_fild08",150,370;
@@ -1336,13 +1337,13 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 		}
 		else if (.@a_point == .@d_point) {
 			mes "[Devi]";
-			mes "You did the best you could.";
-			mes "It's a shame the battle was tied...";
-			mes "Even so, thanks for coming to fight for us. Please, accept this Poring Coin.";
+			mes "Hiciste lo mejor que pudiste.";
+			mes "Es una pena que la batalla estuviera atada...";
+			mes "acepte este Coin Poring.";
 			next;
 			if (wop_team == 2) {
 				mes "[Devi]";
-				mes "Goodbye, my human friend.";
+				mes "Adiós, amigo humano.";
 				close2;
 				getitem 7539,1; // Poring_Coin
 				warp "prt_fild08",150,370;
@@ -1350,11 +1351,11 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 			}
 			else {
 				mes "[Devi]";
-				mes "Wait a minute, you look suspicious!!";
-				mes "Ah, I got it! You are on the side of the Angelings?!";
-				mes "You are spying on us!";
-				mes "It must have been you that made us tie the battle!!";
-				mes "I will never forgive you!";
+				mes "¡Espera un momento, pareces sospechoso!";
+				mes "¡Ah, lo tengo! ¡Estás del lado de los Angelings!";
+				mes "¡Nos estás espiando!";
+				mes "¡Debió ser tú quien nos hizo atar la batalla!";
+				mes "¡Nunca te perdonaré!";
 				close2;
 				percentheal 99,0;
 				warp "prt_fild08",150,370;
@@ -1364,23 +1365,23 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 		else {
 			if (wop_team == 2) {
 				mes "[Devi]";
-				mes "Well, I guess we had bad luck...";
-				mes "I cant give you anything, since we lost and everything...";
+				mes "Bueno, supongo que tuvimos mala suerte...";
+				mes "No puedo darte nada, ya que perdimos y todo...";
 				next;
 				mes "[Devi]";
-				mes "I will allow you to return to your human world.";
+				mes "Te permitiré regresar a tu mundo humano.";
 				close2;
 				warp "prt_fild08",150,370;
 				end;
 			}
 			else {
 				mes "[Devi]";
-				mes "Wait a minute, you look suspicious!!";
-				mes "Ah, I got it! You are on the side of the Angelings?!";
-				mes "You are spying on us, Devilings!";
+				mes "¡Espera un momento, pareces sospechoso!";
+				mes "¡Ah, lo tengo! ¡Estás del lado de los Angelings!";
+				mes "¡Nos estás espiando, Devilings!";
 				next;
 				mes "[Devi]";
-				mes "You should be ashamed!";
+				mes "¡Deberías estar avergonzado!";
 				close2;
 				percentheal 99,0;
 				warp "prt_fild08",150,370;
@@ -1390,8 +1391,8 @@ poring_w02,99,201,3	script	Deviruchi#wop_endmaster	738,{
 	}
 	else {
 		mes "[Devi]";
-		mes "This is weird...Your party name ain't registered.";
-		mes "Im sorry, but rules are rules. I can't help you if your party ain't registered.";
+		mes "Esto es raro... tu nombre de fiesta no está registrado.";
+		mes "Lo siento, pero las reglas son reglas, no puedo ayudarte si tu fiesta no está registrada.";
 		close;
 	}
 OnInit:
@@ -1454,8 +1455,8 @@ poring_w02,99,52,0	script	Angeling Guardian#wop_da	111,{
 	cutin "wop_emb0" + $@wop_doorcount_a,1;
 	if ($@wop_doorcount_a < 4) {
 		if (wop_team == 2) {
-			mes "There is a device to equip the War Badges.";
-			mes "I can see the empty slots to equip the Badges.";
+			mes "Hay un dispositivo para equipar las placas de guerra.";
+			mes "Puedo ver las ranuras vacías para equipar las placas.";
 			next;
 			switch(select("Equip War Badge.:Cancel.")) {
 			case 1:
@@ -1474,13 +1475,13 @@ poring_w02,99,52,0	script	Angeling Guardian#wop_da	111,{
 						close2;
 					}
 					else {
-						mes "All War Badges equipped.";
-						mes "No need to equip any more.";
+						mes "Todas las placas de guerra equipadas.";
+						mes "No hay necesidad de equipar más.";
 						close2;
 					}
 				}
 				else {
-					mes "^4d4dff - War Badge missing. You can obtain a War badge by killing members of the other team. - ^000000";
+					mes "^4d4dff - Falta la Insignia de Guerra. Tú puedes obtener una insignia de guerra matando miembros del otro equipo. - ^000000";
 					close2;
 				}
 				break;
@@ -1490,13 +1491,13 @@ poring_w02,99,52,0	script	Angeling Guardian#wop_da	111,{
 			}
 		}
 		else {
-			mes "There is a device to equip a War Badge.";
-			mes "Be carefull to not allow the enemy to take and equip your War Badge here.";
+			mes "Hay un dispositivo para equipar una placa de guerra.";
+			mes "Ten cuidado de no permitir que el enemigo tome y equipa tu Badge de Guerra aquí.";
 			close2;
 		}
 	}
 	else {
-		mes "All War Badges have been equipped.";
+		mes "Todas las placas de guerra han sido equipadas.";
 		close2;
 	}
 	cutin "",255;
@@ -1551,8 +1552,8 @@ poring_w02,98,113,0	script	Deviling Guardian#wop_dd	111,{
 	cutin "wop_emb0" + $@wop_doorcount_d,1;
 	if ($@wop_doorcount_d < 4) {
 		if (wop_team == 1) {
-			mes "There is a device to equip the War Badges.";
-			mes "I can see the empty slots to equip the Badges.";
+			mes "Hay un dispositivo para equipar las placas de guerra.";
+			mes "Puedo ver las ranuras vacías para equipar las placas.";
 			next;
 			switch(select("Equip War Badge.:Cancel.")) {
 			case 1:
@@ -1571,13 +1572,13 @@ poring_w02,98,113,0	script	Deviling Guardian#wop_dd	111,{
 						close2;
 					}
 					else {
-						mes "All War Badges equipped.";
-						mes "No need to equip any more.";
+						mes "Todas las placas de guerra equipadas.";
+						mes "No hay necesidad de equipar más.";
 						close2;
 					}
 				}
 				else {
-					mes "^4d4dff - War Badge missing. You can obtain a War badge by killing members of the other team. - ^000000";
+					mes "^4d4dff - Falta la Insignia de Guerra. Tú puedes obtener una insignia de guerra matando miembros del otro equipo. - ^000000";
 					close2;
 				}
 				break;
@@ -1587,13 +1588,13 @@ poring_w02,98,113,0	script	Deviling Guardian#wop_dd	111,{
 			}
 		}
 		else {
-			mes "There is a device to equip a War Badge.";
-			mes "Be carefull to not allow the enemy to take and equip your War Badge here.";
+			mes "Hay un dispositivo para equipar una placa de guerra.";
+			mes "Ten cuidado de no permitir que el enemigo tome y equipa tu Badge de Guerra aquí.";
 			close2;
 		}
 	}
 	else {
-		mes "All War Badges have been equipped.";
+		mes "Todas las placas de guerra han sido equipadas.";
 		close2;
 	}
 	cutin "",255;
@@ -1672,11 +1673,11 @@ poring_w01,84,108,3	script	#wop_ex_1	139,3,3,{
 OnTouch:
 	mes "[Porings]";
 	mes "P~ooooooooo -!!!";
-	mes "Let's teach them a lesson, ring!";
-	mes "We are no longer betting our lives for Jellopies, ring!!!";
+	mes "¡Enséñales una lección, anillo!";
+	mes "¡Ya no estamos apostando nuestras vidas por Jellopies, anillo!";
 	next;
 	mes "[Porings]";
-	mes "Let's go! Let's fight! Let's win, win, win!!!";
+	mes "¡Vamos, vamos, vamos, ganemos, ganemos, ganemos!";
 	emotion ET_GO, getnpcid(0, "Angeling Side Poring#wa1");
 	emotion ET_GO, getnpcid(0, "Angeling Side Poring#wa2");
 	emotion ET_GO, getnpcid(0, "Angeling Side Poring#wa3");
@@ -1685,15 +1686,15 @@ OnTouch:
 	next;
 	if (wop_team == 1) {
 		mes "[Porings]";
-		mes "Ohhhhhh, there he is, the warrior that fought for us!!";
-		mes "Oh my god... Nice, ring!";
+		mes "¡Ahí está, el guerrero que luchó por nosotros!";
+		mes "Dios mío... ¡Qué bonito anillo!";
 		mes "Poring~ Poring~ Poooooo~";
 		mes "Party of Angeling~ Popopo, Poring!";
 	}
 	else if (wop_team == 2) {
 		mes "[Porings]";
-		mes "Wait, YOU! Aren't you on the side of the Devilings?!";
-		mes "Get out now! Leave!!";
+		mes "Espera, ¿no estás del lado de los Devilings?";
+		mes "¡Sal ahora!";
 		mes "Booooo~ Boo~ Boooo~";
 		emotion ET_HUK, getnpcid(0, "Angeling Side Poring#wa1");
 		emotion ET_FRET, getnpcid(0, "Angeling Side Poring#wa2");
@@ -1703,7 +1704,7 @@ OnTouch:
 	}
 	else {
 		mes "[Porings]";
-		mes "Hey, human. How about fighting for us Porings on Angeling's side??!";
+		mes "¿Qué tal pelear por nosotros por los Porings del lado de Angeling?";
 		emotion ET_HELP, getnpcid(0, "Angeling Side Poring#wa1");
 		emotion ET_GO, getnpcid(0, "Angeling Side Poring#wa2");
 		emotion ET_HELP, getnpcid(0, "Angeling Side Poring#wa3");
@@ -1715,7 +1716,7 @@ OnTouch:
 	mes "Party of Angeling~ Popopo, Poring!";
 	mes "Victory~ Victory~ Pooooooo~";
 	next;
-	mes "- Porings are cheerfully shouting for the victory. -";
+	mes "- Por los poros gritan alegremente por la victoria.";
 	close;
 }
 
@@ -1725,11 +1726,11 @@ poring_w01,119,107,3	script	#wop_ex_2	139,3,3,{
 OnTouch:
 	mes "[Marins]";
 	mes "Woooooaaaaaaaaaaa!";
-	mes "Finally, it's time for us to teach those stupid pigs a lesson!!";
-	mes "Those Porings with low-grades are all idiots!!";
+	mes "¡Por fin, es hora de que enseñemos a esos estúpidos cerdos una lección!";
+	mes "¡Esos Porings con bajo nivel son todos idiotas!";
 	next;
 	mes "[Marins]";
-	mes "Let's go! Let's fight! Fight for Triumph!!!!";
+	mes "¡Vamos, vamos, peleemos por Triumph!";
 	emotion ET_GO, getnpcid(0, "Deviling Side Marin#wd1");
 	emotion ET_GO, getnpcid(0, "Deviling Side Marin#wd2");
 	emotion ET_GO, getnpcid(0, "Deviling Side Marin#wd3");
@@ -1738,14 +1739,14 @@ OnTouch:
 	next;
 	if (wop_team == 2) {
 		mes "[Marins]";
-		mes "Ohhhh... Here is the warrior that fought for us!!";
+		mes "¡Aquí está el guerrero que luchó por nosotros!";
 		mes "Amazing!";
-		mes "This proves that humans recognize us as true monsters!!";
+		mes "Esto demuestra que los humanos nos reconocen como verdaderos monstruos!";
 	}
 	else if (wop_team == 1) {
 		mes "[Marins]";
-		mes "Wait, YOU! Aren't you on the side of the Angelings?!";
-		mes "Get out now! Leave!!";
+		mes "Espera, ¿no estás del lado de los Angelings?";
+		mes "¡Sal ahora!";
 		mes "Booooo~ Boo~ Boooo~";
 		emotion ET_HUK, getnpcid(0, "Deviling Side Marin#wd1");
 		emotion ET_FRET, getnpcid(0, "Deviling Side Marin#wd2");
@@ -1755,7 +1756,7 @@ OnTouch:
 	}
 	else {
 		mes "[Marins]";
-		mes "Hey, human. Don't you wanna fight for Deviling, the noble of darkness? What do you say?!";
+		mes "¿No quieres pelear por Deviling, el noble de la oscuridad?";
 		emotion ET_HELP, getnpcid(0, "Deviling Side Marin#wd1");
 		emotion ET_GO, getnpcid(0, "Deviling Side Marin#wd2");
 		emotion ET_HELP, getnpcid(0, "Deviling Side Marin#wd3");
@@ -1764,8 +1765,8 @@ OnTouch:
 	}
 	next;
 	mes "[Marins]";
-	mes "The world's Best Miraculous Poring! Deviling has it all! Go, Deviling, Go-!!";
+	mes "¡El mejor porte milagroso del mundo! ¡Devorar lo tienes todo!";
 	next;
-	mes "- Marins are cheerfully shouting for the victory. -";
+	mes "- Marins gritan alegremente por la victoria.";
 	close;
 }

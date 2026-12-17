@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Auction system
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= L0ne_W0lf
 //===== Current Version: =====================================
@@ -18,38 +19,38 @@
 
 // Auction House warpers
 //============================================================
-moc_ruins,78,173,6	script	Auction Hall Guide#moc	98,{
+moc_ruins,78,173,6	script	Guía de Subastas#moc	98,{
 	callfunc "F_AuctionWarper",1;
 }
 
-prontera,218,120,4	script	Auction Hall Guide#prt	117,{
+prontera,218,120,4	script	Guía de Subastas#prt	117,{
 	callfunc "F_AuctionWarper",2;
 }
 
-yuno,129,116,0	script	Auction Hall Guide#yuno	90,{
+yuno,129,116,0	script	Guía de Subastas#yuno	90,{
 	callfunc "F_AuctionWarper",3;
 }
 
-lighthalzen,205,169,6	script	Auction Hall Guide#lhz	833,{
+lighthalzen,205,169,6	script	Guía de Subastas#lhz	833,{
 	callfunc "F_AuctionWarper",4;
 }
 
 function	script	F_AuctionWarper	{
-	mes "[Auction Hall Guide]";
-	mes "Hello, would you";
-	mes "like to enter the";
-	mes "Auction Hall?";
+	mes "[Guía de Subastas]";
+	mes "Hola, ¿quieres";
+	mes "entrar a la";
+	mes "Sala de Subastas?";
 	next;
-	if (select("Yes:No") == 1) {
+	if (select("Sí:No") == 1) {
 		.@num = getarg(0);
 		if (.@num == 1 || .@num == 4) {
-			mes "[Auction Hall Guide]";
-			mes "Great! Well then,";
-			mes "I hope you have fun";
-			mes "and enjoy the auction~";
+			mes "[Guía de Subastas]";
+			mes "¡Genial! Entonces,";
+			mes "espero que te diviertas";
+			mes "y disfrutes la subasta~";
 		} else {
-			mes "[Auction Hall Guide]";
-			mes "Enjoy your auction.";
+			mes "[Guía de Subastas]";
+			mes "Disfruta la subasta.";
 		}
 		close2;
 		switch(.@num) {
@@ -63,27 +64,27 @@ function	script	F_AuctionWarper	{
 			warp "auction_02",43,24; end;
 		}
 	}
-	mes "[Auction Hall Guide]";
-	mes "Alright then,";
-	mes "see you later.";
-	mes "If you change your";
-	mes "mind, please come";
-	mes "and enjoy the auctions~";
+	mes "[Guía de Subastas]";
+	mes "Está bien,";
+	mes "nos vemos luego.";
+	mes "Si cambias de";
+	mes "opinión, ven y";
+	mes "disfruta las subastas~";
 	close;
 }
 
 // Sign posts
 //============================================================
--	script	Information Post#dum::AuctionSign	-1,{
-	mes "[Information]";
-	mes "Auction Warp Guide";
+-	script	Poste de Información#dum::AuctionSign	-1,{
+	mes "[Información]";
+	mes "Guía de Warp a Subastas";
 	close;
 }
 
-moc_ruins,76,176,6	duplicate(AuctionSign)	Information Post#moc	837
-prontera,216,120,4	duplicate(AuctionSign)	Information Post#prt	837
-yuno,131,116,0	duplicate(AuctionSign)	Information Post#yuno	837
-lighthalzen,207,169,6	duplicate(AuctionSign)	Information Post#lhz	837
+moc_ruins,76,176,6	duplicate(AuctionSign)	Poste de Info#moc	837
+prontera,216,120,4	duplicate(AuctionSign)	Poste de Info#prt	837
+yuno,131,116,0	duplicate(AuctionSign)	Poste de Info#yuno	837
+lighthalzen,207,169,6	duplicate(AuctionSign)	Poste de Info#lhz	837
 
 // Warps
 //============================================================
@@ -94,40 +95,40 @@ auction_02,43,17,0	warp	auction_enterance_lhz	1,1,lighthalzen,209,169
 
 // Auction House NPCs
 //============================================================
--	script	Auction Broker#dum::AuctionBroker	-1,{
-	mes "[Auction Broker]";
-	mes "Welcome to the Auction Hall.";
-	mes "Would you like to view the goods?";
+-	script	Corredor de Subastas#dum::AuctionBroker	-1,{
+	mes "[Corredor de Subastas]";
+	mes "Bienvenido a la Sala de Subastas.";
+	mes "¿Quieres ver los artículos?";
 	next;
-	if (select("Yes:No") == 1) {
-		mes "[Auction Broker]";
-		mes "Very well.";
-		mes "Please take";
-		mes "a look, and see";
-		mes "What's being offered~";
+	if (select("Sí:No") == 1) {
+		mes "[Corredor de Subastas]";
+		mes "Muy bien.";
+		mes "Échale un";
+		mes "vistazo a lo";
+		mes "que se ofrece~";
 		OpenAuction;
 		close;
 	}
-	mes "[Auction Broker]";
-	mes "Very well, then.";
-	mes "If you change your";
-	mes "mind, then please";
-	mes "come and check";
-	mes "out the auctions~";
+	mes "[Corredor de Subastas]";
+	mes "Muy bien, entonces.";
+	mes "Si cambias de";
+	mes "opinión, ven a";
+	mes "revisar las";
+	mes "subastas~";
 	close;
 }
 
-auction_01,182,68,6	duplicate(AuctionBroker)	Auction Broker#moc1	98
-auction_01,182,75,0	duplicate(AuctionBroker)	Auction Broker#moc2	99
-auction_01,177,75,2	duplicate(AuctionBroker)	Auction Broker#moc3	98
-auction_01,177,68,4	duplicate(AuctionBroker)	Auction Broker#moc4	99
-auction_01,21,74,4	duplicate(AuctionBroker)	Auction Broker#prt1	117
-auction_01,27,78,4	duplicate(AuctionBroker)	Auction Broker#prt2	116
-auction_01,16,78,4	duplicate(AuctionBroker)	Auction Broker#prt3	115
-auction_02,158,47,6	duplicate(AuctionBroker)	Auction Broker#yuno1	90
-auction_02,145,47,2	duplicate(AuctionBroker)	Auction Broker#yuno2	90
-auction_02,151,54,0	duplicate(AuctionBroker)	Auction Broker#yuno3	90
-auction_02,152,41,4	duplicate(AuctionBroker)	Auction Broker#yuno4	90
-auction_02,57,46,2	duplicate(AuctionBroker)	Auction Broker#lhz1	874
-auction_02,31,46,6	duplicate(AuctionBroker)	Auction Broker#lhz2	874
-auction_02,43,65,4	duplicate(AuctionBroker)	Auction Broker#lhz3	833
+auction_01,182,68,6	duplicate(AuctionBroker)	Corredor Subasta#moc1	98
+auction_01,182,75,0	duplicate(AuctionBroker)	Corredor Subasta#moc2	99
+auction_01,177,75,2	duplicate(AuctionBroker)	Corredor Subasta#moc3	98
+auction_01,177,68,4	duplicate(AuctionBroker)	Corredor Subasta#moc4	99
+auction_01,21,74,4	duplicate(AuctionBroker)	Corredor Subasta#prt1	117
+auction_01,27,78,4	duplicate(AuctionBroker)	Corredor Subasta#prt2	116
+auction_01,16,78,4	duplicate(AuctionBroker)	Corredor Subasta#prt3	115
+auction_02,158,47,6	duplicate(AuctionBroker)	Corredor Subasta#yuno1	90
+auction_02,145,47,2	duplicate(AuctionBroker)	Corredor Subasta#yuno2	90
+auction_02,151,54,0	duplicate(AuctionBroker)	Corredor Subasta#yuno3	90
+auction_02,152,41,4	duplicate(AuctionBroker)	Corredor Subasta#yuno4	90
+auction_02,57,46,2	duplicate(AuctionBroker)	Corredor Subasta#lhz1	874
+auction_02,31,46,6	duplicate(AuctionBroker)	Corredor Subasta#lhz2	874
+auction_02,43,65,4	duplicate(AuctionBroker)	Corredor Subasta#lhz3	833

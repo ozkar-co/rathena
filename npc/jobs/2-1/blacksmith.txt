@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Blacksmith Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= EREMES THE CANIVALIZER(Aegis)
 //= Translated by: yoshiki.
@@ -43,228 +44,228 @@
 //= 2.9 Updated with some extra conditions. [Euphy]
 //==============================================================
 
-ein_in01,18,28,4	script	Guildsman#BLS	731,{
+ein_in01,18,28,4	script	Miembro gremio#BLS	731,{
 	if (Upper == 1) {
 		mes "[Altiregen]";
-		mes "Hey hey. I don't have time for chit-chat, I'm a pretty busy guy. There's all these Merchants working hard to become Blacksmiths.";
+		mes "Oye, oye. No tengo tiempo para charlar, soy un tipo bastante ocupado. Están todos estos comerciantes trabajando duro para convertirse en herreros.";
 		next;
 		mes "[Altiregen]";
-		mes "Wait a minute, I think I've met you before.";
-		mes "Ummm.....";
+		mes "Espera un minuto, creo que te he conocido antes.";
+		mes "Ummm...";
 		next;
 		mes "[Altiregen]";
-		mes "Are you the one who broke my weapon and ran away? Or are you the one who tortured me so that I'd forge a weapon for you? Why can't I remember?";
+		mes "¿Eres tú quien rompió mi arma y huyó? ¿O eres tú quien me torturó para que te forjara un arma? ¿Por qué no puedo recordar?";
 		next;
 		mes "[Altiregen]";
 		mes ".......";
-		mes "I can't remember who you are for the life of me. Is this deja vu?";
+		mes "No puedo recordar quién eres para la vida de mí. ¿Es este deja vu?";
 		next;
 		mes "[Altiregen]";
-		mes "Argh!! This is really bugging me! But still, I can sense that there's something special about you. Oh well, whatever. Have a good day~";
+		mes "Argh!! ¡Esto realmente me está molestando! Pero aún así, puedo sentir que hay algo especial en ti. Ah, bueno, lo que sea. Que tengas un buen día ~";
 		close;
 	}
 	mes "[Altiregen]";
-	mes "Welcome!";
-	mes "We are Workers of Steel,";
-	mes "the Blacksmith Guild.";
+	mes "¡Bienvenido!";
+	mes "Somos Trabajadores de Acero,";
+	mes "el Blacksmith Guild.";
 	next;
 	mes "[Altiregen]";
-	mes "We pour the fervor";
-	mes "and passion of our souls into";
-	mes "our craft. Our skills of melting metal into new weapons";
-	mes "and tools is truly a form of art!";
+	mes "Vertificamos el fervor";
+	mes "y pasión de nuestras almas en";
+	mes "nuestra artesanía. Nuestras habilidades de fundición de metal en nuevas armas";
+	mes "y las herramientas son verdaderamente una forma de arte!";
 	if (BaseClass >= Job_Thief) close;	// Custom expanded class check.
 	next;
 
 	// Third class check - precedes other BaseClass dialogue.
 	if (Class >= Job_Rune_Knight && Class <= Job_Baby_Mechanic2) {
 		mes "[Altiregen]";
-		mes "You... look like a stranger. But somehow it seems that you're related to our guild. Haha~";
-		mes "Am I right?";
+		mes "Tú... pareces un extraño. Pero de alguna manera parece que estás relacionado con nuestro gremio. Haha~";
+		mes "¿Estoy en lo cierto?";
 		close;
 	}
 
 	if (BaseClass == Job_Novice) {
 		mes "[Altiregen]";
 		if (Sex == SEX_FEMALE) {
-			mes "Oh~";
-			mes "what a very";
-			mes "pretty lady!";
+			mes "Oh ~";
+			mes "lo que es muy";
+			mes "bella señora!";
 		}
-		mes "Are you interested in";
-		mes "becoming a Blacksmith?";
+		mes "¿Estás interesado en";
+		mes "convirtiéndose en un Blacksmith?";
 		next;
 		mes "[Altiregen]";
-		mes "First, you must become a Merchant before you can become a Blacksmith. Go to the city of Alberta to learn the Merchant trade.";
+		mes "Primero, debes convertirte en comerciante antes de poder convertirte en herrero. Ve a la ciudad de Alberta para aprender el comercio mercantil.";
 		close;
 	}
 	else if (BaseClass == Job_Swordman) {
 		mes "[Altiregen]";
-		mes "Oh, are you interested in having a weapon forged? I'm sorry to disappoint you, but I actually have a lot of business to attend to.";
+		mes "¿Te interesa tener un arma falsificada? Siento decepcionarte, pero en realidad tengo muchos asuntos que atender.";
 		close;
 	}
 	else if (BaseClass == Job_Archer) {
 		mes "[Altiregen]";
 		mes "Oh...";
-		mes "There's not much we can offer you here. And you can't really help out around here unless you know how to make stuff...";
+		mes "No hay mucho que podamos ofrecerle aquí. Y no puedes ayudar por aquí a menos que sepas hacer cosas...";
 		close;
 	}
 	else if (BaseClass == Job_Mage) {
 		mes "[Altiregen]";
-		mes "Oh? What's a magic user doing here? I'm surprised. Usually this kind of rough work is beneath you intellectual types.";
+		mes "¿Oh? ¿Qué hace un usuario mágico aquí? Estoy sorprendido. Por lo general este tipo de trabajo duro está debajo de ustedes tipos intelectuales.";
 		close;
 	}
 	else if (BaseClass == Job_Acolyte) {
 		mes "[Altiregen]";
-		mes "Oh! Am I correct in assuming you're a member of the Clergy? Would you please bless me before you leave!";
+		mes "¡Oh! ¿Estoy en lo correcto al asumir que eres miembro del clérigo? ¡Me bendecirías antes de irte!";
 		close;
 	}
 	else if (BaseClass == Job_Thief) {
 		mes "[Altiregen]";
-		mes "I'm sorry...";
-		mes "But there really isn't anything for you to steal here. Well, there are the Daggers we keep in the back, but...";
+		mes "Lo siento...";
+		mes "Pero aquí realmente no hay nada que puedas robar. Bueno, están las Dagas que guardamos en la espalda, pero...";
 		close;
 	}
 	else if (BaseJob == Job_Alchemist) {
 		mes "[Altiregen]";
-		mes "So how's the pharmacy business going on recently?";
-		mes "Well, my forging business does not seem to grow any longer.";
+		mes "¿Cómo va el negocio de la farmacia recientemente?";
+		mes "Bueno, mi negocio de forja no parece crecer más.";
 		close;
 	}
 	else if (BaseJob == Job_Blacksmith) {
 		mes "[Altiregen]";
-		mes "Oh! Long time no see.";
-		mes "Have you come to purchase supplies from Christopher? These days I'm stuck behind this desk. My body's itching to strike the ol' anvil.";
+		mes "¡Oh! Mucho tiempo sin ver.";
+		mes "¿Has venido a comprarle suministros a Christopher? Estos días estoy atrapado detrás de este escritorio. Mi cuerpo tiene ganas de golpear el viejo yunque.";
 		close;
 	}
 	else if (BaseJob == Job_Merchant) {
 		if (SkillPoint) {
 			mes "[Altiregen]";
-			mes "You can't change to the Blacksmith Job Class without first using all your skill points. Please come back after wisely using your skill points.";
+			mes "No puedes cambiar a la Clase de Trabajo Blacksmith sin usar primero todos tus puntos de habilidad. Por favor, vuelve después de usar sabiamente tus puntos de habilidad.";
 			close;
 		}
 		if (BSMITH_Q == 0) {
 			mes "[Altiregen]";
-			mes "Why don't you stop struggling";
-			mes "to make zeny as a Merchant and";
-			mes "join the elite Blacksmith class?";
-			mes "If you're interested, fill out this application with your name";
-			mes "and Job Level.";
+			mes "Por qué no dejas de luchar";
+			mes "para hacer zeny como un Merchant y";
+			mes "unirse a la clase de élite Herrero?";
+			mes "Si te interesa, rellena esta aplicación con tu nombre";
+			mes "y Job Level.";
 			next;
-			switch(select("Fill out Application.:What are the requirements?:Um, I need to think about it.")) {
+			switch(select("Llenar Aplicación.:¿Cuáles son los requisitos?:Necesito pensarlo.")) {
 			case 1:
 				if (SkillPoint) {
 					mes "[Altiregen]";
-					mes "You can't change to the Blacksmith Job Class without first using all your skill points. Please come back after wisely using your skill points.";
+					mes "No puedes cambiar a la Clase de Trabajo Blacksmith sin usar primero todos tus puntos de habilidad. Por favor, vuelve después de usar sabiamente tus puntos de habilidad.";
 					close;
 				}
 				else if (JobLevel > 39 && BSMITH_Q == 0) {
 					mes "[Altiregen]";
-					mes "Hmmm...";
-					mes "Looks like you";
-					mes "meet the Job Level";
-					mes "Requirement.";
+					mes "";
+					mes "Pareces tú.";
+					mes "conocer el nivel de trabajo";
+					mes "Requisito.";
 					next;
 					mes "[Altiregen]";
-					mes "You see, we don't accept just anybody into our guild. First, we only accept experienced Merchants with a true desire to become great Blacksmiths. Let's see...";
+					mes "No aceptamos a nadie en nuestro gremio. Primero, sólo aceptamos experimentar Merchant s con un verdadero deseo de convertirse en grandes Blacksmith s. Veamos...";
 					next;
-					mes "^3355FF*Shuffling of papers*^000000";
+					mes "^3355FF *Shuffling of papers* ^000000";
 					next;
 					mes "[Altiregen]";
-					mes "Hmmm...";
-					mes "One of our Blacksmiths in Einbech, ^8E6B23Geschupenschte^000000 has sent us word that he's short on help. Your first test of character will be to help him out.";
+					mes "";
+					mes "Uno de nuestros Blacksmith s enEinbech,^8E6B23Geschupenschte^000000nos ha enviado la palabra de que es corto de ayuda. Tu primera prueba de carácter será para ayudarlo.";
 					next;
 					set BSMITH_Q,1;
 					setquest 2000;
 					mes "[Altiregen]";
-					mes "Be careful";
-					mes "and good luck!";
+					mes "Ten cuidado";
+					mes "y buena suerte!";
 					close;
 				}
 				else if (JobLevel < 40) {
 					mes "[Altiregen]";
-					mes "Hmmm, it seems that you lack experience as a Merchant. We require that you are at least Job Level 40, you see.";
+					mes "Parece que te falta experiencia como Mercader. Requerimos que tú sea al menos Job Level 40, ya ves.";
 					next;
 					mes "[Altiregen]";
-					mes "I feel bad turning you away after you've come so far, but rules are rules. Sorry to disappoint you, but we'll welcome you back once you're ready.";
+					mes "Me siento mal alejándote después de que hayas llegado hasta ahora, pero las reglas son reglas. Siento decepcionarte, pero te daremos la bienvenida una vez que estés listo.";
 					close;
 				}
 			case 2:
 				mes "[Altiregen]";
-				mes "You want to know our requirements? First, you need to have Job Level 40 or higher as a Merchant. Second, you need to pass a test that will be given by the Blacksmith Guild.";
+				mes "¿Quieres saber nuestros requisitos? - ¿ Cuál? de modo que, por el que, de manera, de manera, de la manera, de la de";
 				next;
 				mes "[Altiregen]";
-				mes "The test may consist of difficult tasks, but it's definitely not impossible. You will need to deliver certain items to different areas around the world";
-				mes "to complete the test.";
+				mes "La prueba puede consistir en tareas difíciles, pero definitivamente no es imposible. Tú tendrá que entregar ciertos artículos a diferentes áreas alrededor del mundo";
+				mes "para completar la prueba.";
 				close;
 			case 3:
 				mes "[Altiregen]";
-				mes "Hmmm...";
-				mes "Well, I hope";
-				mes "to see you again.";
+				mes "";
+				mes "Bueno, espero";
+				mes "para volver a verte.";
 				close;
 			}
 		}
 		else if (BSMITH_Q > 0  && BSMITH_Q < 8) {
 			mes "[Altiregen]";
-			mes "You haven't left yet?";
-			mes "Go to Einbech and find ^8E6B23Geschupenschte^000000. Finish helping him out, and when you're done, come back to me.";
+			mes "¿Todavía no te has ido?";
+			mes "Ve a Einbech y busca ^8E6B23Geschupenschte^000000. Termina de ayudarlo y cuando termines, vuelve conmigo.";
 			close;
 		}
 		else if (BSMITH_Q > 8 && BSMITH_Q < 15) {
 			mes "[Altiregen]";
-			mes "Was the work you did for ^8E6B23Geschupenschte^000000 to your liking? He's known for being pretty exacting...";
+			mes "¿Fue el trabajo que hiciste por^8E6B23Geschupenschte^000000a tu gusto? Es conocido por ser muy exigente...";
 			close;
 		}
 		else if (BSMITH_Q == 15) {
 			mes "[Altiregen]";
-			mes "Great job!!";
-			mes "You have passed";
-			mes "the first test...";
+			mes "¡¡Gran trabajo!!";
+			mes "Has pasado";
+			mes "la primera prueba...";
 			next;
 			mes "[Altiregen]";
-			mes "Hm? You look surprised.";
-			mes "I guess you didn't know that there's more than one test. ";
-			mes "Haha, but don't worry, you are not going to travel that far.";
-			mes "Please go talk to the guildsman inside the building for more details about your next test.";
+			mes "¿Mmm? Pareces sorprendido.";
+			mes "Supongo que no sabías que hay más de una prueba.";
+			mes "Haha, pero no te preocupes, no vas a viajar tan lejos.";
+			mes "Por favor, vaya a hablar con el condecorado dentro del edificio para más detalles sobre su próxima prueba.";
 			next;
-			if (select("I want to change my job quickly! But...oh well.:Grrr! Enough is enough!") == 1) {
+			if (select("¡Quiero cambiar mi trabajo rápido! Pero...oh bien.:¡Grrr! ¡Basta ya!") == 1) {
 				set BSMITH_Q,16;
 				changequest 2013,2014;
 				mes "[Altiregen]";
-				mes "I'm sorry, but I'm sure you understand, right? We can't just casually accept anybody into";
-				mes "our guild!";
+				mes "Lo siento, pero estoy seguro de que lo entiendes, ¿verdad? No podemos aceptar casualmente a nadie en";
+				mes "nuestro gremio!";
 				next;
 				mes "[Altiregen]";
-				mes "If we don't keep our standards,";
-				mes "we won't be able to maintain the respectability of the Blacksmith Guild!";
-				mes "We can't embarass our guild in this manner! *Ahem* Anyway, you talk to the guildsman inside the building now.";
+				mes "Si no guardamos nuestros estándares,";
+				mes "¡No podremos mantener la respetabilidad del Blacksmith Guild!";
+				mes "¡No podemos avergonzar nuestro gremio de esta manera! *Ahem* De todos modos, ahora hablas con el gremio dentro del edificio.";
 				close;
 			}
 			mes "[Altiregen]";
-			mes "Are you saying you're going";
-			mes "to quit the application process? That's an insult to our guild!";
-			mes "Get out of here! With that kind of attitude, you can forget becoming a member of the Blacksmith Guild!";
+			mes "¿Estás diciendo que vas";
+			mes "para dejar el proceso de solicitud? ¡Eso es un insulto a nuestro gremio!";
+			mes "¡Fuera de aquí! ¡Con ese tipo de actitud, puedes olvidarte de convertirte en miembro del Herrero Guild!";
 			next;
 			mes "[Altiregen]";
-			mes "You have no spirit!";
-			mes "If you can't endure this, you'll never be a Blacksmith!";
+			mes "¡No tienes espíritu!";
+			mes "Si no puedes soportar esto, nunca serás un Blacksmith!";
 			close;
 		}
 		else if (BSMITH_Q == 16) {
 			mes "[Altiregen]";
-			mes "Um? Haven't you talk to the guildsman yet?";
-			mes "If you haven't, I suggest you to do so as soon as possible.";
+			mes "¿El qué? - ¿El qué?";
+			mes "Si no lo has hecho, te sugiero que lo hagas lo antes posible.";
 			close;
 		}
 		else if (BSMITH_Q == 17 && countitem(1005) > 0 && JobLevel > 39) {
 			mes "[Altiregen]";
 			if (ismounting()) {
-				mes "You are on a riding pet, so you cannot change your job.";
-				mes "Please unequip your riding pet and try again!";
+				mes "Tú está en una mascota de equitación, por lo que no puede cambiar su trabajo.";
+				mes "Por favor, inequípate a tu mascota y prueba de nuevo!";
 				close;
 			}
-			mes "Excellent, I can tell by the twinkle in your eye that you were successful. I can now bestow upon you the gift of the smithing, the art of the Blacksmith.";
+			mes "Excelente, puedo decir por el brillo en tus ojos que tuviste éxito. Ahora puedo otorgarte el don de la herrería, el arte del Herrero.";
 			if (checkquest(2015) != -1) {
 				changequest 2015,2016;
 			}
@@ -273,17 +274,17 @@ ein_in01,18,28,4	script	Guildsman#BLS	731,{
 			callfunc "Job_Change",Job_Blacksmith;
 			callfunc "F_ClearJobVar";		// clears all job variables for the current player
 			mes "[Altiregen]";
-			mes "Always remember that we are creators, and artists over metals. Be wary that you do not fall into the pitfalls of selfishness";
-			mes "and greed.";
+			mes "Recuerde siempre que somos creadores y artistas sobre los metales. Tengan cuidado de no caer en los escollos del egoísmo";
+			mes "y codicia.";
 			next;
 			delitem 1005,1; //Hammer_Of_Blacksmith
 			completequest 2016;
 			mes "[Altiregen]";
-			mes "Here is a little";
-			mes "gift to mark the";
-			mes "beginning of your";
-			mes "life as a Blacksmith.";
-			mes "Congratulations!!!";
+			mes "Aquí hay un poco";
+			mes "regalo para marcar el";
+			mes "principio de su";
+			mes "la vida como Herrero.";
+			mes "¡¡¡Felicidades!!!";
 			if (.@joblvl > 48)
 				getitem 999,30; //Steel
 			else 
@@ -293,211 +294,211 @@ ein_in01,18,28,4	script	Guildsman#BLS	731,{
 	}
 }
 
-ein_in01,201,27,3	script	Guildsman#alberta	63,{
+ein_in01,201,27,3	script	Miembro gremio#alberta	63,{
 	mes "[Geschupenschte]";
-	mes "Hello there!";
-	mes "I'm ^8E6B23Geschupenschte^000000,";
-	mes "a Blacksmith by trade.";
-	mes "Nice to meet you!";
+	mes "¡Hola!";
+	mes "Soy^8E6B23Geschupenschte^000000,";
+	mes "a Blacksmith por el comercio.";
+	mes "¡Encantado de conocerte!";
 	next;
 	if (BaseJob == Job_Merchant) {
 		mes "[Geschupenschte]";
 		mes "Oh ho ho!";
-		mes "You're a Merchant!";
-		mes "Excellent! I was";
-		mes "in need of some help!";
+		mes "¡Eres un Mercader!";
+		mes "¡Excelente! Era";
+		mes "en necesidad de alguna ayuda!";
 		next;
 		if (BSMITH_Q == 0) {
 			mes "[Geschupenschte]";
-			mes "But, of course,";
-			mes "I wouldn't bother you";
-			mes "if you're busy. Go along";
-			mes "your way if you must~";
+			mes "Pero, por supuesto,";
+			mes "No te molestaría";
+			mes "si estás ocupado. Vaya a lo largo";
+			mes "a su manera si es necesario";
 			next;
 			mes "[Geschupenschte]";
-			mes "After all...";
-			mes "I should know";
-			mes "how it's like";
-			mes "to be busy~";
+			mes "Después de todo...";
+			mes "Debo saber";
+			mes "";
+			mes "para estar ocupado~";
 			close;
 		}
 		else if ((BSMITH_Q == 1) || (BSMITH_Q == 2)) {
 			if (BSMITH_Q == 1) {
 				mes "[Geschupenschte]";
-				mes "Am I correct in assuming you are the help sent by the Blacksmith Guild? There aren't many trustyworthy people I can hire to help me, so I'm always";
-				mes "short on help.";
+				mes "¿Estoy en lo cierto al suponer que tú es la ayuda enviada por el Gremio de Herrero s? No hay muchas personas confiables que pueda contratar para que me ayuden, así que siempre estoy";
+				mes "corto de ayuda.";
 				next;
 				mes "[Geschupenschte]";
-				mes "Hmm, in any case,";
-				mes "you are the help that was sent, right? Okay, I have some work for you that must be handled";
-				mes "right away!";
+				mes "Mmmm, en cualquier caso,";
+				mes "eres la ayuda que fue enviada, ¿verdad? Ok, tengo algo de trabajo para ti que debe ser manejado";
+				mes "de inmediato.";
 				next;
 				mes "[Geschupenschte]";
-				mes "Some time ago, I had a boy working for me who had no experience and bought the wrong supplies! It was terrible...";
+				mes "Hace algún tiempo, tuve un chico trabajando para mí que no tenía experiencia y compró los suministros equivocados! Fue terrible...";
 				next;
 				mes "[Geschupenschte]";
-				mes "Anyone would hate to lose money through a foolish mistake like that. However, I have a slightly more difficult job for you.";
+				mes "Cualquiera odiaría perder dinero por un error tan tonto como ese. Sin embargo, tengo un trabajo un poco más difícil para ti.";
 				next;
 				mes "[Geschupenschte]";
-				mes "However, I want to make sure that you have some basic knowledge as a Merchant. I'd like to ask you some questions, if that's okay.";
+				mes "Sin embargo, quiero asegurarme de que tienes algún conocimiento básico como Mercader. Me gustaría hacerle algunas preguntas, si está bien.";
 				next;
-				set .@selection,select("Yes.:Um, can I have some time to prepare?");
+				set .@selection,select("Sí.:Um, ¿puedo tener algún tiempo para prepararme?");
 			}
 			else if (BSMITH_Q == 2) {
 				mes "[Geschupenschte]";
-				mes "So, have you";
-				mes "studied a little";
-				mes "more this time?";
+				mes "Entonces, ¿tienes?";
+				mes "estudió un poco";
+				mes "más esta vez?";
 				next;
 				mes "[Geschupenschte]";
-				mes "I admit that it's pretty unreasonable to expect anyone to get a perfect score the first time around, so I'll give you";
-				mes "a little break...";
+				mes "Admito que es bastante irrazonable esperar que alguien consiga una puntuación perfecta por primera vez, así que te daré";
+				mes "un pequeño descanso...";
 				next;
 				mes "[Geschupenschte]";
-				mes "You can miss";
-				mes "one problem!";
-				mes "Alright, let's start";
-				mes "with the questions~";
+				mes "Se puede perder";
+				mes "¡Un problema!";
+				mes "Muy bien, comencemos";
+				mes "con las preguntas";
 				next;
 			}
 			if (.@selection != 2) {
 				if (rand(2)) {
 					mes "[Geschupenschte]";
-					mes "1. Which one of the following regions is matched incorrectly";
-					mes "with its specialty item?";
+					mes "1. ¿Cuál de las siguientes regiones coincide incorrectamente?";
+					mes "con su tema de especialidad?";
 					next;
-					if (select("Morocc - Thief Clothes:Alberta - Two Hand Axe:Comodo - Berserk Potion:Alberta - Swordmace") == 4)
+					if (select("Morocc -ThiefRopa:Alberta - Dos Manos Hacha:Comodo - Poción de Berserk:Alberta - Swordmace") == 4)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "2. What status can";
-					mes "be inflicted with the";
-					mes "^8E6B23Hammer Fall^000000 skill?";
+					mes "2. ¿Qué estatus puede";
+					mes "sea infligido con el";
+					mes "^8E6B23 Hammer Fall^000000habilidad?";
 					next;
-					if (select("Stun:Blind:Silence:Sleep") == 1)
+					if (select("Aturdir:Ciego:Silencio:Dormir") == 1)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "3. Which one of the following skills cannot be performed";
-					mes "by a Merchant?";
+					mes "3. ¿Cuál de las siguientes habilidades no se puede realizar?";
+					mes "por un Merchant?";
 					next;
-					if (select("Vending:Discount:Overcharge:Increase AGI") == 4)
+					if (select("Vending:Descuento:Sobrecarga:Incrementar AGI") == 4)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "4. Where can you find a store";
-					mes "that sells Blue Gemstones?";
+					mes "4. ¿Dónde puedes encontrar una tienda?";
+					mes "que vende Gemstones Azules?";
 					next;
 					if (select("Alberta:Morocc:Geffen:Prontera") == 3)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "5. Where is the";
-					mes "Tool Dealer";
-					mes "located in Geffen?";
+					mes "5. ¿Dónde está el";
+					mes "Distribuidor de herramientas";
+					mes "situado enGeffen?";
 					next;
-					if (select("8 o'clock direction from the town square:11 o'clock direction from the town square:6 o'clock direction from the town square:5 o'clock direction from the town square") == 1)
+					if (select("8 de la plaza de la ciudad:11 en punto de la plaza de la ciudad:6 en punto dirección desde la plaza de la ciudad:5 en dirección desde la plaza de la ciudad") == 1)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "6. Which weapon";
-					mes "cannot be used";
-					mes "by a Merchant?";
+					mes "6. ¿Qué arma?";
+					mes "no se puede utilizar";
+					mes "por un Merchant?";
 					next;
-					if (select("Stiletto:Ring Pommel Saber:Chain:Bible") == 4)
+					if (select("Stiletto:Anillo Pommel Saber:Cadena:Biblia") == 4)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "7. Which one of the following";
-					mes "has the highest defense rate?";
+					mes "7. ¿Cuál de los siguientes";
+					mes "¿tiene la mayor tasa de defensa?";
 					next;
-					if (select("Panties:Mink Coat:Wooden Mail:Silk Robe") == 2)
+					if (select("Panties:Mink Coat:Correo de madera:") == 2)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "8. For Level 3 weapons,";
-					mes "what is the ^8E6B23Safe^000000 limit";
-					mes "for upgrading?";
+					mes "8. Para armas de nivel 3,";
+					mes "qué es el límite^8E6B23Seguro ^000000";
+					mes "";
 					next;
-					if (select("up to + 3:up to + 4:up to + 5:up to + 6") == 3)
+					if (select("hasta + 3:hasta + 4:hasta + 5:hasta + 6") == 3)
 						set .@black_q,.@black_q+10;
-					mes "9. What item";
-					mes "can be made using";
-					mes "the ^8E6B23Trunks^000000 item?";
+					mes "9. ¿Qué artículo?";
+					mes "se puede hacer utilizando";
+					mes "el artículo^8E6B23Trunks ^000000?";
 					next;
-					if (select("Sakkat:Ghost Bandana:Majestic Goat:Antler") == 1)
+					if (select("Sakkat:Ghost Bandana:Majestic Goat:Cuerno") == 1)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "10. The most important";
-					mes "part of being a Merchant is...?";
+					mes "10. Lo más importante";
+					mes "parte de ser un Merchant es...?";
 					next;
-					select("Credit:Integrity:Money:Rhetoric");
+					select("Crédito:Integridad:Dinero:Retórica");
 					set .@black_q,.@black_q+10;
 				}
 				else {
 					mes "[Geschupenschte]";
-					mes "1. Among the following cities, which one is not correctly matched with its specialty?";
+					mes "1. Entre las siguientes ciudades, ¿cuál no coincide correctamente con su especialidad?";
 					next;
-					if (select("Al De Baran - Yggdrasil Leaf:Alberta - Hammer:Comodo - Berserk Potion:Al De Baran - Hammer") == 4)
+					if (select("Al De Baran -YggdrasilHoja:Alberta - Martillo:Comodo - Poción de Berserk:Al De Baran - Martillo") == 4)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "2. How much Zeny";
-					mes "is one Jellopy worth?";
+					mes "2. ¿Cuánto Zeny?";
+					mes "es un valor Jellopy?";
 					next;
-					if (select("1 Zeny:2 Zeny:3 Zeny:4 Zeny") == 3)
+					if (select("1 zen:2 zen:3 zen:4 zen") == 3)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "3. What is required";
-					mes "for a Merchant to use";
-					mes "the ^8E6B23Vending^000000 Skill?";
+					mes "3. Qué se requiere";
+					mes "para un Merchant para usar";
+					mes "la habilidad^8E6B23Vending ^000000?";
 					next;
-					if (select("Must have a Cart.:Must have items to sell.:Must be wielding a weapon.:Must be wearing armor.") == 1)
+					if (select("Debe tener un carro.:Debe tener artículos para vender.:Debe ser lavar un arma.:Debe estar usando armadura.") == 1)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "4. Where can you";
-					mes "change your Job to";
-					mes "become a Merchant?";
+					mes "4. ¿Dónde puedes";
+					mes "cambiar tu trabajo a";
+					mes "se convierta en un Merchant?";
 					next;
 					if (select("Alberta:Morocc:Geffen:Prontera") == 1)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "5. Where is the";
-					mes "Weapons Dealer";
-					mes "located in Morocc?";
+					mes "5. ¿Dónde está el";
+					mes "Distribuidor de armas";
+					mes "situado enMorocc?";
 					next;
-					if (select("7 o'clock from the town's center:11 o'clock from the town's center:6 o'clock from the town's center:5 o'clock from the town's center") == 4)
+					if (select("7 en punto desde el centro de la ciudad:11 en punto del centro de la ciudad:6 en punto del centro de la ciudad:5 en punto desde el centro de la ciudad") == 4)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "6. What weapon";
-					mes "can a Merchant";
-					mes "not use?";
+					mes "6. ¿Qué arma?";
+					mes "puede un Mercader";
+					mes "¿No usar?";
 					next;
-					if (select("Main Gauche:Claymore:Chain:Two handed Axe") == 2)
+					if (select("Main Gauche:Claymore:Cadena:Dos manos Axe") == 2)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "7. Which one of the following";
-					mes "has the highest defense rate?";
+					mes "7. ¿Cuál de los siguientes";
+					mes "¿tiene la mayor tasa de defensa?";
 					next;
-					if (select("Panties:Mink Coat:Wooden Mail:Silk Robe") == 2)
+					if (select("Panties:Mink Coat:Correo de madera:") == 2)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "8. For Level 3 weapons,";
-					mes "what is the ^8E6B23Safe^000000 limit";
-					mes "for upgrading?";
+					mes "8. Para armas de nivel 3,";
+					mes "qué es el límite^8E6B23Seguro ^000000";
+					mes "";
 					next;
-					if (select("up to + 3:up to + 4:up to + 5:up to + 6") == 3)
+					if (select("hasta + 3:hasta + 4:hasta + 5:hasta + 6") == 3)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "9. What monster does";
-					mes "NOT drop Iron Ore?";
+					mes "9. ¿Qué monstruo hace?";
+					mes "NO gota Iron Ore?";
 					next;
-					if (select("Chon Chon:Steel Chon Chon:Zerom:Anolian") == 4)
+					if (select("Chon Chon:Cortón de acero:Cero:Anolian") == 4)
 						set .@black_q,.@black_q+10;
 					mes "[Geschupenschte]";
-					mes "10. What is most";
-					mes "important to a Merchant?";
+					mes "10. ¿Qué es más?";
+					mes "importante a un Merchant?";
 					next;
-					select("Rhetoric:Credit:Money:Experience");
+					select("Retórica:Crédito:Dinero:Experiencia");
 					set .@black_q,.@black_q+10;
 				}
 				mes "[Geschupenschte]";
-				mes "Umm. You did a good job!";
+				mes "Umm. Tú hizo un buen trabajo!";
 				next;
 				mes "[Geschupenschte]";
-				mes "Let's see...your score is..." + .@black_q + " points.";
+				mes "Veamos... su puntuación es..." + .@black_q + "agujas.";
 				if (.@black_q == 100) {
 					set BSMITH_Q,3;
 					if (checkquest(2001) != -1) {
@@ -505,15 +506,15 @@ ein_in01,201,27,3	script	Guildsman#alberta	63,{
 					} else {
 						changequest 2000,2002;
 					}
-					mes "Oh ho ho~";
-					mes "You'll have";
-					mes "no problem";
-					mes "with this score!";
+					mes "Oh ho ho...";
+					mes "Tendrás";
+					mes "no hay problema";
+					mes "con esta partitura!";
 					next;
 					mes "[Geschupenschte]";
-					mes "I will entrust you with a job!";
-					mes "Give me a little time to make the necessary arrangements.";
-					mes "When you get back, I'll be ready!";
+					mes "¡Te confiaré con un trabajo!";
+					mes "Dame un poco de tiempo para hacer los arreglos necesarios.";
+					mes "Cuando regreses, ¡estaré listo!";
 					close;
 				}
 				set BSMITH_Q,2;
@@ -524,62 +525,62 @@ ein_in01,201,27,3	script	Guildsman#alberta	63,{
 				next;
 				mes "[Geschupenschte]";
 				if (BSMITH_Q == 2) {
-					mes "How do I say this?";
-					mes "How did you fail again?!";
-					mes "If you plan to perform your duties in this manner, I can't trust you with any kind of job...";
+					mes "¿Cómo digo esto?";
+					mes "¿Cómo fracasaste otra vez?";
+					mes "Si planeas realizar tus deberes de esta manera, no puedo confiar en ti con ningún tipo de trabajo...";
 					close;
 				}
-				mes "Hmm...";
-				mes "It pains me to say this, but it seems you need to study a little more. You can never be";
-				mes "a Blacksmith with";
-				mes "this score!";
+				mes "Mmm...";
+				mes "Me duele decir esto, pero parece que necesitas estudiar un poco más. Nunca puedes ser";
+				mes "a Blacksmith con";
+				mes "";
 				close;
 			}
 			mes "[Geschupenschte]";
-			mes "Ah, of course I don't mind if you came back a little later. Being prepared prevents disasters";
-			mes "later, after all. No harm in";
-			mes "being careful~";
+			mes "Ah, por supuesto que no me importa si regresas un poco más tarde. Estar preparado previene desastres";
+			mes "después de todo. No hay daño en";
+			mes "siendo cuidadoso~";
 			close;
 		}
 		/*
 		else if (BSMITH_Q == 2) {
 			mes "[Geschupenschte]";
-			mes "So, have you";
-			mes "studied a little";
-			mes "more this time?";
+			mes "Entonces, ¿tienes?";
+			mes "estudió un poco";
+			mes "más esta vez?";
 			next;
 			mes "[Geschupenschte]";
-			mes "I admit that it's pretty unreasonable to expect anyone to get a perfect score the first time around, so I'll give you";
-			mes "a little break...";
+			mes "Admito que es bastante irrazonable esperar que alguien consiga una puntuación perfecta por primera vez, así que te daré";
+			mes "un pequeño descanso...";
 			next;
 			mes "[Geschupenschte]";
-			mes "You can miss";
-			mes "one problem!";
-			mes "Alright, let's start";
-			mes "with the questions~";
+			mes "Se puede perder";
+			mes "¡Un problema!";
+			mes "Muy bien, comencemos";
+			mes "con las preguntas";
 			next;
 			goto L_AskQuestions;
 		}
 		*/
 		else if (BSMITH_Q == 3) {
 			mes "[Geschupenschte]";
-			mes "Hmm...";
-			mes "Now, where were";
-			mes "those order request forms...";
+			mes "Mmm...";
+			mes "Ahora, donde estaban";
+			mes "los formularios de pedido...";
 			next;
-			mes "^3355FF*Shuffling of Papers*";
-			mes "*Rustling of Papers*^000000";
-			next;
-			mes "[Geschupenschte]";
-			mes "Oh! Here it is!";
-			mes "This is order that";
-			mes "has been delayed";
-			mes "the most...";
-			mes "Heh heh~";
+			mes "^3355FF *Shuffling of Papers*";
+			mes "*Susurro de papeles*^000000";
 			next;
 			mes "[Geschupenschte]";
-			mes "Well, to make";
-			mes "this you will need...";
+			mes "¡Oh! ¡Aquí está!";
+			mes "Este es el orden que";
+			mes "ha sido retrasado";
+			mes "el más...";
+			mes "Je je ~";
+			next;
+			mes "[Geschupenschte]";
+			mes "Bueno, para hacer";
+			mes "esto necesitarás...";
 			next;
 			switch(rand(1,5)) {
 			//Steel, Rotten_Bandage, Blue_Gemstone, Arc_Wand
@@ -597,18 +598,18 @@ ein_in01,201,27,3	script	Guildsman#alberta	63,{
 			mes "[Geschupenschte]";
 			mes "^8E6B23"+.@items[1]+" "+getitemname(.@items[0])+"^000000,";
 			mes "^8E6B23"+.@items[3]+" "+getitemname(.@items[2])+"^000000,";
-			mes "^8E6B23"+.@items[5]+" "+getitemname(.@items[4])+"^000000, and";
-			mes "^8E6B23"+.@items[7]+" "+getitemname(.@items[6])+"^000000, the kind";
-			mes "you can buy from";
-			mes "an NPC shop.";
+			mes "^8E6B23"+.@items[5]+" "+getitemname(.@items[4])+"^000000 , y";
+			mes "^8E6B23"+.@items[7]+" "+getitemname(.@items[6])+"^000000, el tipo";
+			mes "";
+			mes "una tienda NPC.";
 			next;
 			mes "[Geschupenschte]";
-			mes "Collecting these items will be your test. Coincidentally, it's also a bit of a good way for me to save money. I'll repeat what you'll need to bring back to me...";
+			mes "Recolectar estos artículos será tu prueba. Casualmente, también es una buena manera de ahorrar dinero. Te repetiré lo que tendrás que traerme...";
 			next;
 			mes "[Geschupenschte]";
-			mes "Okay~";
-			mes "Good luck";
-			mes "on your first job!";
+			mes "Está bien ~";
+			mes "Buena suerte";
+			mes "en tu primer trabajo!";
 			close;
 		}
 		else if (BSMITH_Q > 3 && BSMITH_Q < 9) {
@@ -620,43 +621,43 @@ ein_in01,201,27,3	script	Guildsman#alberta	63,{
 			case 8: setarray .@items[0], 998,1, 511,1, 919,2, 1122,1, 13; break;
 			}
 			mes "[Geschupenschte]";
-			mes "Ah, you're back!";
-			mes "Did you bring";
-			mes "everything that";
-			mes "I requested?";
+			mes "¡Ah, has vuelto!";
+			mes "trajiste";
+			mes "todo lo que";
+			mes "Pedí?";
 			next;
 			if (countitem(.@items[0]) >= .@items[1] && countitem(.@items[2]) >= .@items[3] && countitem(.@items[4]) >= .@items[5] && countitem(.@items[6]) >= .@items[7]) {
 				mes "[Geschupenschte]";
-				mes "Wait...";
-				mes "Didn't I tell you";
-				mes "to get 3 Steel?";
+				mes "Espera...";
+				mes "¿No te lo dije?";
+				mes "para obtener 3 Acero?";
 				next;
 				mes "[Geschupenschte]";
-				mes "Oh, I guess it was";
-				mes "two after all. Let's see...";
-				mes "Yeah, you got everything!";
-				mes "Now, just give me a second.";
+				mes "Oh, supongo que era";
+				mes "dos después de todo. Veamos...";
+				mes "¡Sí, lo tienes todo!";
+				mes "Ahora, dame un segundo.";
 				next;
 				mes "[Geschupenschte]";
-				mes "Oh, you should make sure that you are not carrying ^FF0000more than one "+getitemname(.@items[6])+"^000000, you should really only have an "+getitemname(.@items[6])+" that you bought from an NPC shop in your inventory.";
+				mes "Oh, debes asegurarte de que no estés llevando^FF0000más de un"+getitemname(.@items[6])+"^000000 , realmente sólo debe tener una"+getitemname(.@items[6])+"que compraste en una tienda NPC en tu inventario.";
 				next;
-				if (select("Oh, could you give me a second?:Oh, I brought what you asked for.") == 1) {
+				if (select("Oh, ¿podrías darme un segundo?:Traje lo que pidió.") == 1) {
 					mes "[Geschupenschte]";
-					mes "Hmmm, it would be";
-					mes "a good idea to put the";
-					mes "rest of your items";
-					mes "in Kafra Storage.";
+					mes "Hmmm, sería";
+					mes "una buena idea para poner el";
+					mes "resto de tus artículos";
+					mes "en almacenamiento Kafra.";
 					close;
 				}
 				mes "[Geschupenschte]";
-				mes "Okay.";
-				mes "Great~!!";
+				mes "Bueno.";
+				mes "¡¡Genial~!!";
 				next;
 				mes "[Geschupenschte]";
-				mes "^3355FF*Clang...!*^000000";
+				mes "^3355FF *Clang...!* ^000000";
 				next;
 				mes "[Geschupenschte]";
-				mes "^3355FF*Crash Crash!*^000000";
+				mes "^3355FF *Crash Crash!* ^000000";
 				next;
 				delitem .@items[0],.@items[1];
 				delitem .@items[2],.@items[3];
@@ -664,206 +665,206 @@ ein_in01,201,27,3	script	Guildsman#alberta	63,{
 				delitem .@items[6],.@items[7];
 				set BSMITH_Q,.@items[8];
 				mes "[Geschupenschte]";
-				mes "Wooooo~~~";
-				mes "All done...";
+				mes "Wooooo...";
+				mes "Todo hecho...";
 				switch(BSMITH_Q) {
 				case 9:
-					mes "Okay, now take this to ^8E6B23Baisulist^000000 in Geffen of Rune-Midgarts Kingdom. Simply deliver it and bring me the receipt.";
+					mes "Ok, ahora tómalo a^8E6B23Baisulist^000000enGeffendel Reino Rune-Midgarts. Simplemente líbralo y tráeme el recibo.";
 					getitem 1610,1; //Arc_Wand
 					if (checkquest(2003) != -1) {
 						changequest 2003,2008;
 					}
 					next;
 					mes "[Geschupenschte]";
-					mes "Hmm...?";
-					mes "What's that look for?";
-					mes "This is not a normal";
-					mes "Arc Wand! Look closely";
-					mes "at the handle...";
+					mes "Mmm...?";
+					mes "¿Qué buscas?";
+					mes "Esto no es una vergüenza normal";
+					mes "¡Varita de arco! Mira de cerca";
+					mes "en el mango...";
 					next;
-					mes "^3355FFThe handle reads:";
-					mes "'Super Arc Wand";
-					mes "of Geschupenschte";
-					mes "Mark 2.' It does seem";
-					mes "to have a completely";
-					mes "different feel.^000000";
+					mes "^3355FF El mango dice:";
+					mes "'Super Arco Varita";
+					mes "de Geschupenschte";
+					mes "Marcos 2. Parece";
+					mes "para tener un";
+					mes "sensación diferente. ^000000";
 					next;
 					mes "[Geschupenschte]";
-					mes "Anyway, take this";
-					mes "to ^8E6B23Baisulist^000000 in Geffen of Rune-Midgarts Kingdom,";
+					mes "De todos modos, toma esto";
+					mes "a^8E6B23Baisulist^000000enGeffende Rune-Midgarts Kingdom,";
 					break;
 				case 10:
-					mes "Okay, now take this to ^8E6B23Wickebine^000000 in Morocc of Rune-Midgarts Kingdom. Simply deliver it and bring me the receipt.";
+					mes "Bien, ahora lleva esto a^8E6B23Wickebine^000000enMoroccde Rune-Midgarts Kingdom. Entregalo y tráeme el recibo.";
 					getitem 1219,1; //Gladius
 					if (checkquest(2004) != -1) {
 						changequest 2004,2009;
 					}
 					next;
 					mes "[Geschupenschte]";
-					mes "Hmm...?";
-					mes "What's that look for?";
-					mes "This is not a normal";
-					mes "Gladius! Look closely";
-					mes "at the handle...";
+					mes "Mmm...?";
+					mes "¿Qué buscas?";
+					mes "Esto no es una vergüenza normal";
+					mes "¡Gladio! Mira de cerca";
+					mes "en el mango...";
 					next;
-					mes "^3355FFThe handle reads:";
-					mes "'Super Gladius";
-					mes "of Geschupenschte";
-					mes "Mark 2.' It does seem";
-					mes "to have a completely";
-					mes "different feel.^000000";
+					mes "^3355FF El mango dice:";
+					mes "'Súper Gladio";
+					mes "de Geschupenschte";
+					mes "Marcos 2. Parece";
+					mes "para tener un";
+					mes "sensación diferente. ^000000";
 					next;
 					mes "[Geschupenschte]";
-					mes "Anyway, take this";
-					mes "to ^8E6B23Wickebine^000000 in Morocc of Rune-Midgarts Kingdom,";
+					mes "De todos modos, toma esto";
+					mes "a^8E6B23Wickebine^000000enMoroccde Rune-Midgarts Kingdom,";
 					break;
 				case 11:
-					mes "Okay, now take this to ^8E6B23Krongast^000000 in Lighthalzen. Simply deliver it and bring me the receipt.";
+					mes "Bien, ahora lleva esto a^8E6B23Krongast^000000enLighthalzen. Entregalo y tráeme el recibo.";
 					getitem 1119,1; //Tsurugi
 					if (checkquest(2005) != -1) {
 						changequest 2005,2010;
 					}
 					next;
 					mes "[Geschupenschte]";
-					mes "Hmm...?";
-					mes "What's that look for?";
-					mes "This is not a normal";
-					mes "Tsurugi! Look closely";
-					mes "at the blade...";
+					mes "Mmm...?";
+					mes "¿Qué buscas?";
+					mes "Esto no es una vergüenza normal";
+					mes "Tsurugi! Mira de cerca.";
+					mes "en la hoja...";
 					next;
-					mes "^3355FFThe blade reads:";
-					mes "'Fine-edged";
+					mes "^3355FF La hoja dice:";
+					mes "'De bordes finos";
 					mes "Geschupenschte";
-					mes "Tsurugi Special.'";
-					mes "It does seem to feel";
-					mes "completely different";
-					mes "than normal Tsurugis...^000000";
+					mes "Especial Tsurugi.";
+					mes "Parece sentirse";
+					mes "completamente diferente";
+					mes "de los Tsurugis normales... ^000000";
 					next;
 					mes "[Geschupenschte]";
-					mes "Anyway, take this";
-					mes "to ^8E6B23Krongast^000000 in Lighthalzen";
+					mes "De todos modos, toma esto";
+					mes "a^8E6B23Krongast^000000en Lighthalzen";
 					break;
 				case 12:
-					mes "Okay, now take this to ^8E6B23Talpiz^000000 in Payon of Rune-Midgarts Kingdom. Simply deliver this and bring me the receipt.";
+					mes "Bien, ahora lleva esto a^8E6B23Talpiz^000000enPayondel Reino Rune-Midgarts. Simplemente liberen esto y tráiganme el recibo.";
 					getitem 1713,1; //Arbalest
 					if (checkquest(2006) != -1) {
 						changequest 2006,2011;
 					}
 					next;
 					mes "[Geschupenschte]";
-					mes "Hmm...?";
-					mes "What's that look for?";
-					mes "This is not a normal";
-					mes "Arbalest! Look closely";
-					mes "at the bow...";
+					mes "Mmm...?";
+					mes "¿Qué buscas?";
+					mes "Esto no es una vergüenza normal";
+					mes "¡Arbalesta! Mira de cerca";
+					mes "en el arco...";
 					next;
-					mes "^3355FFThe bow reads:";
+					mes "^3355FF El arco lee:";
 					mes "Geschupenschte";
-					mes "Arbalest Luxury Edition.";
-					mes "It does seem more luxurious";
-					mes "than regular Arbalests.^000000";
+					mes "Edición de lujo Arbalest.";
+					mes "Parece más lujoso";
+					mes "que Arbalests regulares. ^000000";
 					next;
 					mes "[Geschupenschte]";
-					mes "Anyway, take this";
-					mes "to ^8E6B23Talpiz^000000 in Payon of Rune-Midgarts Kindgom,";
+					mes "De todos modos, toma esto";
+					mes "a^8E6B23Talpiz^000000enPayonde Rune-Midgarts Kindgom,";
 					break;
 				case 13:
-					mes "Okay, now take this to ^8E6B23Bismarc^000000 in Hugel. Simply deliver this and bring back the receipt.";
+					mes "Bien, ahora llévate esto al^8E6B23Bismarc^000000enHugel. Entrega esto y devuelve el recibo.";
 					getitem 1122,1; //Ring_Pommel_Saber
 					if (checkquest(2007) != -1) {
 						changequest 2007,2012;
 					}
 					next;
 					mes "[Geschupenschte]";
-					mes "Hmm...?";
-					mes "What's that look for?";
-					mes "This is not a normal";
-					mes "Ring Pommel Saber!";
-					mes "Look closely at";
-					mes "the handle...";
+					mes "Mmm...?";
+					mes "¿Qué buscas?";
+					mes "Esto no es una vergüenza normal";
+					mes "Anillo Pommel Saber!";
+					mes "Mirar de cerca";
+					mes "el mango...";
 					next;
-					mes "^3355FFThe handle reads:";
-					mes "'Green Herbal";
-					mes "Ring Pommel Saber";
-					mes "of Geschupenschte";
-					mes "Mark 2.' It does seem";
-					mes "to have a completely";
-					mes "different feel.^000000";
-					next;
-					mes "[Geschupenschte]";
-					mes "The power of Green Herbs, which is imbued in this sword, can be very useful! You can save someone from slowly dying of poison by stabbing them quickly with this weapon!";
+					mes "^3355FF El mango dice:";
+					mes "'Hierbas verdes";
+					mes "Anillo Pommel Saber";
+					mes "de Geschupenschte";
+					mes "Marcos 2. Parece";
+					mes "para tener un";
+					mes "sensación diferente. ^000000";
 					next;
 					mes "[Geschupenschte]";
-					mes "Anyway, take this";
-					mes "to ^8E6B23Bismarc^000000 in Hugel";
+					mes "¡El poder de las hierbas verdes, que está imbuido en esta espada, puede ser muy útil! ¡Puedes salvar a alguien de morir lentamente de veneno apuñalándolos rápidamente con este arma!";
+					next;
+					mes "[Geschupenschte]";
+					mes "De todos modos, toma esto";
+					mes "a^8E6B23Bismarc^000000en Hugel";
 				}
-				mes "and don't forget";
-				mes "the receipt!";
+				mes "y no olvides";
+				mes "el recibo!";
 				close;
 			}
 			else {
 				mes "[Geschupenschte]";
-				mes "You still haven't";
-				mes "brought all the items.";
-				mes "Do you need to be reminded";
-				mes "or something? Bring me...";
+				mes "Aún no tienes";
+				mes "trajo todos los elementos.";
+				mes "¿Necesitas que te lo recuerden?";
+				mes "o algo así. Tráeme...";
 				next;
 				mes "[Geschupenschte]";
 				mes "^8E6B23"+.@items[1]+" "+getitemname(.@items[0])+"^000000,";
 				mes "^8E6B23"+.@items[3]+" "+getitemname(.@items[2])+"^000000,";
-				mes "^8E6B23"+.@items[5]+" "+getitemname(.@items[4])+"^000000, and";
-				mes "^8E6B23"+.@items[7]+" "+getitemname(.@items[6])+"^000000, the kind";
-				mes "you can buy from";
-				mes "an NPC shop.";
+				mes "^8E6B23"+.@items[5]+" "+getitemname(.@items[4])+"^000000 , y";
+				mes "^8E6B23"+.@items[7]+" "+getitemname(.@items[6])+"^000000, el tipo";
+				mes "";
+				mes "una tienda NPC.";
 				next;
 				mes "[Geschupenschte]";
-				mes "Now, be sure to have";
-				mes "everything I need when";
-				mes "you come back. Remember,";
-				mes "this is a test! You can't";
-				mes "be a Blacksmith if you";
-				mes "slack off!";
+				mes "Ahora, asegúrese de que";
+				mes "todo lo que necesito cuando";
+				mes "que vuelves. Recordad,";
+				mes "¡esto es una prueba! No puedes";
+				mes "ser un Blacksmith si tú";
+				mes "abofetear».";
 				close;
 			}
 		}
 		else if (BSMITH_Q > 8 && BSMITH_Q < 14) {
 			mes "[Geschupenschte]";
-			mes "What are you";
-			mes "still doing here?";
-			mes "Hurry and deliver";
-			mes "the package~!";
-			mes "Did you forget";
-			mes "where to go?";
+			mes "¿Qué es tú";
+			mes "todavía haciendo aquí?";
+			mes "Apúrate y entrega";
+			mes "el paquete~!";
+			mes "¿Lo olvidaste?";
+			mes "a dónde ir?";
 			next;
 			mes "[Geschupenschte]";
 			if (BSMITH_Q == 9) {
-				mes "In Geffen, at the";
-				mes "11 o'clock direction from the town center, you will find ^8E6B23Baisulist^000000. And don't forget the receipt.";
+				mes "En Geffen, en el";
+				mes "A las 11 en dirección al centro del pueblo, encontrarás la ^8E6B23Baisulist^000000. Y no olvides el recibo.";
 			}
 			else if (BSMITH_Q == 10) {
-				mes "Find the Swordmace";
-				mes "dealer ^8E6B23Wickebine^000000 in Morocc. And don't forget the receipt.";
+				mes "Encuentra la maza de espada";
+				mes "distribuidor^8E6B23Wickebine^000000enMorocc. Y no olvides el recibo.";
 			}
 			else if (BSMITH_Q == 11) {
-				mes "In Lighthalzen, 6 o'clock direction from the town center, you will find ^8E6B23Krongast^000000 near the weapon shop. And don't forget the receipt.";
+				mes "EnLighthalzen, a las 6 en dirección del centro de la ciudad, encontrará^8E6B23Krongast^000000cerca de la tienda de armas. Y no olvides el recibo.";
 			}
 			else if (BSMITH_Q == 12) {
-				mes "In Payon, at the 5 o'clock direction from the town center, you will find ^8E6B23Talpiz^000000. And don't forget the receipt.";
+				mes "EnPayon, a las 5 en la dirección del centro de la ciudad, encontrará^8E6B23Talpiz^000000. Y no olvides el recibo.";
 			}
 			else {
-				mes "In Hugel, at the 1 o'clock direction from the town center, you will find ^8E6B23Bismarc^000000 near the airship. And don't forget the receipt.";
+				mes "EnHugel, a la 1a dirección del centro de la ciudad, encontrarás^8E6B23Bismarc^000000cerca de la nave. Y no olvides el recibo.";
 			}
 			close;
 		}
 		else if (BSMITH_Q == 14) {
 			mes "[Geschupenschte]";
-			mes "Hmmm...?";
-			mes "Have you";
-			mes "completed";
-			mes "the delivery?";
-			mes "Let's see that receipt~";
+			mes "Hmmm...";
+			mes "Tiene";
+			mes "terminado";
+			mes "la entrega?";
+			mes "Veamos que la recepción~";
 			next;
-			if (select("Yes sir, here it is.:Receipt? I, uh, have it somewhere.") == 1) {
+			if (select("Sí, señor, aquí está.:¿Recibo? Lo tengo en alguna parte.") == 1) {
 				if (countitem(1073) > 0) {
 					set BSMITH_Q,15;
 					delitem 1073,1; //Merchant_Voucher_1
@@ -883,142 +884,142 @@ ein_in01,201,27,3	script	Guildsman#alberta	63,{
 						changequest 2012,2013;
 					}
 					mes "[Geschupenschte]";
-					mes "Oh ho ho~";
-					mes "Great!";
-					mes "You're truly";
-					mes "a great Merchant!";
+					mes "Oh ho ho...";
+					mes "¡Excelente!";
+					mes "Realmente eres";
+					mes "un gran Merchant!";
 					next;
 					mes "[Geschupenschte]";
-					mes "Good job!";
-					mes "Return to ^8E6B23Altiregen^000000 in Einbroch, the guy you first met when you applied for the Blacksmith job.";
+					mes "¡Buen trabajo!";
+					mes "Volver a^8E6B23Altiregen^000000enEinbroch, el tipo que conoció por primera vez cuando solicitó el trabajo de Herrero.";
 					next;
 					mes "[Geschupenschte]";
-					mes "I have faith that you";
-					mes "will be a great Blacksmith!";
+					mes "Tengo fe en ti.";
+					mes "será un gran Herrero!";
 					close;
 				}
 				set BSMITH_Q,3;
 				mes "[Geschupenschte]";
-				mes "You mean...";
-				mes "You didn't get";
-				mes "a receipt?";
-				mes "What...?";
+				mes "Se refiere...";
+				mes "Tú no consiguió";
+				mes "un recibo?";
+				mes "¿Qué...?";
 				next;
 				mes "[Geschupenschte]";
-				mes "A receipt is";
-				mes "a Merchant's best friend!";
-				mes "It's necessary to your job!";
-				mes "You'll have to start your";
-				mes "test all over again!";
+				mes "un recibo es";
+				mes "a Merchant's mejor amigo!";
+				mes "Es necesario para su trabajo!";
+				mes "Tendrás que empezar tu";
+				mes "prueba toda otra vez!";
 				close;
 			}
 			mes "[Geschupenschte]";
-			mes "Return when you";
-			mes "find the receipt~";
-			mes "You didn't forget";
-			mes "to receive a receipt.";
-			mes "Right...?";
+			mes "Regresa cuando";
+			mes "encontrar el recibo~";
+			mes "No olvidaste";
+			mes "para recibir un recibo.";
+			mes "¿Verdad?";
 			close;
 		}
 		else if (BSMITH_Q == 15) {
 			mes "[Geschupenschte]";
-			mes "Thank you";
-			mes "very much";
-			mes "your help.";
-			mes "Return to Einbroch";
-			mes "and see ^8E6B23Altiregen^000000!";
+			mes "Gracias.";
+			mes "mucho";
+			mes "tu ayuda.";
+			mes "Volver a Einbroch";
+			mes "y ver^8E6B23Altiregen^000000!";
 			close;
 		}
 		mes "[Geschupenschte]";
-		mes "Hmm...?";
-		mes "You already finished";
-		mes "your test here with me!";
-		mes "And surprisingly, I don't";
-		mes "need any more help, today.";
+		mes "Mmm...?";
+		mes "¿Ya terminaste";
+		mes "tu prueba aquí conmigo!";
+		mes "Y sorprendentemente no";
+		mes "necesitan más ayuda, hoy.";
 		close;
 	}
 	else {
 		mes "[Geschupenschte]";
-		mes "Being";
-		mes "a Blacksmith";
-		mes "is truly great!";
-		mes "Don't you think so?";
-		mes "Mwahahahahah!!";
+		mes "Ser";
+		mes "a Herrero";
+		mes "es verdaderamente grande.";
+		mes "¿No lo crees?";
+		mes "Mwahahahahahah!";
 		close;
 	}
 }
 
 geffen,46,164,1	script	Baisulist#BLS	69,{
 	if (BSMITH_Q == 9 && countitem(1610) > 0) {
-		mes "[Baisulist]";
-		mes "Oh, hello!";
-		mes "Have you come";
-		mes "to deliver my";
-		mes "Arc Wand?";
+		mes "[Baisulista]";
+		mes "Oh, hola";
+		mes "¿Has venido?";
+		mes "para entregar mi";
+		mes "¿Varita de arco?";
 		next;
-		mes "[Baisulist]";
-		mes "You sure this is what I ordered, right? I mean, if it's been used,";
-		mes "I don't want it.";
+		mes "[Baisulista]";
+		mes "Seguro que esto es lo que pedí, ¿verdad? Quiero decir, si se ha utilizado,";
+		mes "No lo quiero.";
 		next;
-		if (select("Whoops, this is one of the items I use...:I'm sure! It's brand new!") == 1) {
-			mes "[Baisulist]";
-			mes "Well...";
-			mes "I guess I can";
-			mes "wait a little longer.";
-			mes "Please hurry with";
-			mes "my delivery~";
+		if (select("Uups, éste es uno de los elementos que uso...:Estoy seguro. ¡Es nuevo!") == 1) {
+			mes "[Baisulista]";
+			mes "Bueno...";
+			mes "Supongo que puedo";
+			mes "esperar un poco más.";
+			mes "Por favor, date prisa con";
+			mes "mi entrega~";
 			close;
 		}
-		mes "[Baisulist]";
-		mes "You're";
-		mes "absolutely sure?";
+		mes "[Baisulista]";
+		mes "Estás";
+		mes "¿Seguro?";
 		set BSMITH_Q,14;
 		delitem 1610,1; //Arc_Wand
 		next;
-		mes "[Baisulist]";
-		mes "Thank you so much for traveling all the way here. That Geschupenschte, please smack him for me when you meet him for being so late on this order...";
+		mes "[Baisulista]";
+		mes "Muchas gracias por viajar hasta aquí. Que Geschupenschte, por favor hágalo por mí cuando lo encuentras por llegar tan tarde a este orden...";
 		next;
-		mes "[Baisulist]";
-		mes "Please wait";
-		mes "a second, let";
-		mes "me give you a receipt~";
+		mes "[Baisulista]";
+		mes "Por favor, espere";
+		mes "un segundo, digamos";
+		mes "me dan un recibo~";
 		next;
 		getitem 1073,1; //Merchant_Voucher_1
-		mes "[Baisulist]";
-		mes "Here it is.";
-		mes "Thank you so much!";
-		mes "Oh, and good luck~";
-		mapannounce "geffen","Hey, " +strcharinfo(0)+ ", thank you so much for the delivery~",bc_map;
+		mes "[Baisulista]";
+		mes "Aquí lo tienes.";
+		mes "¡Muchas gracias!";
+		mes "Oh, y buena suerte~";
+		mapannounce "geffen","Ey," +strcharinfo(0)+ ", muchas gracias por la entrega ~",bc_map;
 		close;
 	}
 	else if (BSMITH_Q == 14) {
-		mes "[Baisulist]";
-		mes "Thank you";
-		mes "so much for";
-		mes "the delivery~";
+		mes "[Baisulista]";
+		mes "Gracias.";
+		mes "tanto para";
+		mes "la entrega~";
 		close;
 	}
 	else {
-		mes "[Baisulist]";
+		mes "[Baisulista]";
 		mes "Oh...";
-		mes "It's been a while";
-		mes "since I've been";
-		mes "to Alberta.";
+		mes "Ha pasado un tiempo";
+		mes "ya que he estado";
+		mes "a Alberta.";
 		next;
-		mes "[Baisulist]";
-		mes "I ordered something";
-		mes "from there a while ago,";
-		mes "but I haven't received";
-		mes "my delivery...";
+		mes "[Baisulista]";
+		mes "";
+		mes "de allí hace un tiempo,";
+		mes "pero no he recibido";
+		mes "mi entrega...";
 		next;
-		mes "[Baisulist]";
-		mes "I wonder...";
-		mes "Could the Blacksmith Guild";
-		mes "be undermanned? I can't think of any other reason for them to be late...";
+		mes "[Baisulista]";
+		mes "Me pregunto...";
+		mes "¿Podría el gremio de herreros";
+		mes "be undermanned? No puedo pensar en ninguna otra razón para que lleguen tarde...";
 		next;
-		mes "[Baisulist]";
-		mes "When will I get";
-		mes "my special Arc Wand?";
+		mes "[Baisulista]";
+		mes "Cuando conseguiré";
+		mes "mi especial Arc Wand?";
 		close;
 	}
 }
@@ -1028,60 +1029,60 @@ morocc,27,112,4	script	Wickebine#BLS	725,{
 		cutin "Job_Black_hucke01",2;
 		mes "[Wickebine]";
 		mes "...!";
-		mes "It's here!";
+		mes "¡Está aquí!";
 		next;
 		mes "[Wickebine]";
-		mes "This is what I ordered, right?";
-		mes "I don't want any used or old Gladius that you might have!";
+		mes "Esto es lo que pedí, ¿verdad?";
+		mes "No quiero ningún Gladius usado o viejo que tengas!";
 		next;
-		if (select("Whoops, not that one.:I guarantee you it is new.") == 1) {
+		if (select("Ese no.:Te garantizo que es nuevo.") == 1) {
 			cutin "Job_Black_hucke03",2;
 			mes "[Wickebine]";
 			mes "Oooh...!";
-			mes "Hurry up";
-			mes "with my Gladius~";
+			mes "Date prisa.";
+			mes "con mi Gladius~";
 			next;
-			mes "- She seems to be upset. -";
+			mes "- Ella parece estar molesta. -";
 			close2;
 			cutin "Job_Black_hucke03",255;
 			end;
 		}
 		cutin "Job_Black_hucke02",2;
 		mes "[Wickebine]";
-		mes "Hah hah hah!";
-		mes "Finally! Now...";
-		mes "Let me have";
-		mes "a look!";
+		mes "¡Ja, ja, ja!";
+		mes "¡Finalmente! Ahora...";
+		mes "Déjame tener";
+		mes "¡Mira!";
 		next;
-		mes "- She looks very happy. -";
+		mes "- Se ve muy feliz. -";
 		next;
 		set BSMITH_Q,14;
 		delitem 1219,1; //Gladius
 		cutin "Job_Black_hucke01",2;
 		mes "[Wickebine]";
-		mes "Are you with the";
-		mes "Einbroch Blacksmith Guild?";
-		mes "Give this message to Geschupenschte!";
+		mes "¿Estás con el";
+		mes "¿Gremio de herreros de Einbroch?";
+		mes "¡Dale este mensaje a Geschupenschte!";
 		next;
 		cutin "Job_Black_hucke03",2;
 		mes "[Wickebine]";
-		mes "'^660000You're late!";
-		mes "Do you know how long";
-		mes "I've been waiting?!^000000'";
+		mes "'^660000¡Llegas tarde!";
+		mes "¿Sabes cuánto tiempo";
+		mes "He estado esperando!^000000'";
 		next;
 		cutin "Job_Black_hucke02",2;
 		mes "[Wickebine]";
-		mes "But, this is also";
-		mes "a masterfully crafted item.";
-		mes "Tell him I'm satisfied with the quality of the workmanship.";
+		mes "Pero esto también es";
+		mes "un elemento magistralmente elaborado.";
+		mes "Dile que estoy satisfecho con la calidad de la mano de obra.";
 		next;
 		getitem 1073,1; //Merchant_Voucher_1
 		emotion ET_THROB;
 		mes "[Wickebine]";
-		mes "Here's the receipt.";
-		mes "I think you did";
-		mes "a good job.";
-		mapannounce "morocc","Thanks for delivering, " + strcharinfo(0) + "~!",bc_map;
+		mes "Aquí está el recibo.";
+		mes "Creo que hiciste";
+		mes "un buen trabajo.";
+		mapannounce "Marruecos","Gracias por entregar," + strcharinfo(0) + "~!",bc_map;
 		close2;
 		cutin "Job_Black_hucke02",255;
 		end;
@@ -1090,7 +1091,7 @@ morocc,27,112,4	script	Wickebine#BLS	725,{
 		emotion ET_THROB;
 		cutin "Job_Black_hucke02",2;
 		mes "[Wickebine]";
-		mes "Thanks for the delivery.";
+		mes "Gracias por la entrega.";
 		close2;
 		cutin "Job_Black_hucke02",255;
 		end;
@@ -1105,19 +1106,19 @@ morocc,27,112,4	script	Wickebine#BLS	725,{
 		mes "......";
 		next;
 		mes "[Wickebine]";
-		mes "They're late.";
-		mes "They're late,";
-		mes "they're late,";
-		mes "they're late~!";
+		mes "Llegan tarde.";
+		mes "Llegan tarde,";
+		mes "llegan tarde,";
+		mes "¡están atrasados!";
 		next;
 		mes "[Wickebine]";
-		mes "How long does it take for something to ship from Geschupenschte? Usually, the Geffen Blacksmith Guild is pretty prompt...";
+		mes "¿Cuánto tarda en enviar algo de Geschupenschte? Por lo general, la Geffen Blacksmith Guild es bastante rápida...";
 		next;
 		emotion ET_THROB;
 		mes "[Wickebine]";
-		mes "Ooohh...";
-		mes "This is very";
-		mes "upsetting...";
+		mes "Ohh...";
+		mes "Esto es muy";
+		mes "molesto...";
 		close2;
 		cutin "Job_Black_hucke03",255;
 		end;
@@ -1127,58 +1128,58 @@ morocc,27,112,4	script	Wickebine#BLS	725,{
 lighthalzen,209,80,4	script	Krongast#BLS	734,{
 	if (BSMITH_Q == 11 && countitem(1119) > 0) {
 		mes "[Krongast]";
-		mes "Ohhhhhh~";
-		mes "Is it here?";
-		mes "Very nice.";
-		mes "Let me take a look.";
+		mes "Ohhhhhhhhh";
+		mes "¿Está aquí?";
+		mes "Muy bonito.";
+		mes "Déjame echar un vistazo.";
 		next;
 		mes "[Krongast]";
-		mes "So you're sure this is the item";
-		mes "I ordered, right? I wouldn't want it if it's been used.";
+		mes "Así que tú está seguro de que este es el artículo";
+		mes "Pedí, ¿verdad? No me gustaría que fuera usado.";
 		next;
-		if (select("Whoops, this one is used!:It was just made, so it's new.") == 1) {
+		if (select("¡Ay, éste es usado!:Estaba hecho, así que es nuevo.") == 1) {
 			mes "[Krongast]";
 			mes "Hmmmmm!";
-			mes "Please deliver";
-			mes "the right sword!";
-			mes "I've been waiting";
-			mes "long enough already...";
+			mes "Entrega por favor";
+			mes "la espada correcta.";
+			mes "He estado esperando";
+			mes "bastante tiempo ya...";
 			close;
 		}
 		mes "[Krongast]";
-		mes "You double checked?";
-		mes "Alright then, I'll take it!";
+		mes "¿Doble chequeado?";
+		mes "Muy bien, ¡lo aceptaré!";
 		next;
 		set BSMITH_Q,14;
 		delitem 1119,1; //Tsurugi
 		mes "[Krongast]";
 		mes "Oh ho...";
-		mes "This is good.";
-		mes "Much better than";
-		mes "what I expected.";
+		mes "Esto es bueno.";
+		mes "Mucho mejor que";
+		mes "lo que esperaba.";
 		next;
 		mes "[Krongast]";
-		mes "With this sword...";
-		mes "My special moves will be even more powerful! I may even be able to perfect my fast attacking techniques! I love it!";
+		mes "Con esta espada...";
+		mes "Mis movimientos especiales serán aún más poderosos! ¡Tal vez pueda perfeccionar mis técnicas de ataque rápido! Me encanta!";
 		next;
 		mes "[Krongast]";
-		mes "Okay then.";
-		mes "Let me give";
-		mes "you a receipt.";
+		mes "Bien entonces.";
+		mes "Permítanme dar";
+		mes "un recibo.";
 		next;
 		getitem 1073,1; //Merchant_Voucher_1
 		mes "[Krongast]";
-		mes "Here is";
-		mes "your receipt.";
-		mes "Thank you for";
-		mes "your business!";
-		mapannounce "lighthalzen",strcharinfo(0)+"... Thank you for the delivery.",bc_map;
+		mes "Aquí está";
+		mes "su recibo.";
+		mes "Gracias por";
+		mes "tu negocio!";
+		mapannounce "lighthalzen",strcharinfo(0)+"... Gracias por la entrega.",bc_map;
 		close;
 	}
 	else if (BSMITH_Q == 14) {
 		mes "[Krongast]";
-		mes "Thank you";
-		mes "for the delivery.";
+		mes "Gracias.";
+		mes "para la entrega.";
 		close;
 	}
 	else {
@@ -1190,14 +1191,14 @@ lighthalzen,209,80,4	script	Krongast#BLS	734,{
 		mes "......";
 		next;
 		mes "[Krongast]";
-		mes "When will the sword";
-		mes "I ordered finally arrive?";
-		mes "I need to try my ultimate skill, ^2F4F4FFine Edge^000000 with it.";
+		mes "Cuando la espada";
+		mes "Pedí finalmente llegar?";
+		mes "Necesito probar mi última habilidad,^2F4F4FFine Edge^000000con él.";
 		next;
 		mes "[Krongast]";
-		mes "Ahhhhhhh!";
-		mes "I need to";
-		mes "have that sword!";
+		mes "Ahhhhhh!";
+		mes "Necesito";
+		mes "tienes esa espada!";
 		close;
 	}
 }
@@ -1205,73 +1206,73 @@ lighthalzen,209,80,4	script	Krongast#BLS	734,{
 payon,214,79,4	script	Talpiz#BLS	59,{
 	if (BSMITH_Q == 12 && countitem(1713) > 0) {
 		mes "[Talpiz]";
-		mes "Oh~";
-		mes "Is it finally here?";
-		mes "The package I ordered?";
+		mes "Oh ~";
+		mes "¿Es por fin aquí?";
+		mes "El paquete que pedí?";
 		next;
 		mes "[Talpiz]";
-		mes "Um, this is what I ordered, right? I don't want an Arbalest that's been used before.";
+		mes "Esto es lo que pedí, ¿verdad? No quiero un Arbalest que haya sido usado antes.";
 		next;
-		if (select("Whoops, this is a used one.:I'm sure it's new.") == 1) {
+		if (select("Uups, esto es un usado.:Estoy seguro de que es nuevo.") == 1) {
 			mes "[Talpiz]";
-			mes "Hmmmm.";
-			mes "Please hurry";
-			mes "and bring the";
-			mes "correct item.";
-			mes "I've waited too";
-			mes "long already...";
+			mes "Mmmmm.";
+			mes "Por favor, date prisa";
+			mes "y trae el";
+			mes "artículo correcto.";
+			mes "He esperado también";
+			mes "largo ya...";
 			close;
 		}
 		mes "[Talpiz]";
-		mes "So, you're sure?";
-		mes "Let me take a look...";
+		mes "Así que, estás seguro?";
+		mes "Déjame echar un vistazo...";
 		next;
 		set BSMITH_Q,14;
 		delitem 1713,1; //Arbalest
 		mes "[Talpiz]";
-		mes "*wheet whoo*";
-		mes "Very nice!!";
+		mes "*silencio*";
+		mes "Muy bonito!";
 		next;
 		mes "[Talpiz]";
-		mes "This is truly a quality made custom item. I love how there is a case for an eye patch! I really reallly love this~";
+		mes "Este es realmente un artículo personalizado hecho de calidad. ¡Me encanta cómo hay un caso para un parche de ojos! Realmente me encanta esto~";
 		next;
 		mes "[Talpiz]";
-		mes "Thank you!";
-		mes "For something of this quality,";
-		mes "I can even sell it for a high price even after I've used it!";
+		mes "Gracias";
+		mes "Para algo de esta calidad,";
+		mes "Incluso puedo venderla por un alto precio incluso después de haberlo usado.";
 		next;
 		getitem 1073,1; //Merchant_Voucher_1
 		mes "[Talpiz]";
-		mes "Here!";
-		mes "Please take";
-		mes "your receipt.";
-		mes "I really appreciate";
-		mes "your hard work.";
-		mapannounce "payon","Thanks, " +strcharinfo(0)+ ", you really delivered. Everytime I look at this, I love it even more~",bc_map;
+		mes "¡Aquí!";
+		mes "";
+		mes "su recibo.";
+		mes "Realmente aprecio";
+		mes "tu trabajo duro.";
+		mapannounce "pago","Gracias." +strcharinfo(0)+ ", realmente cumpliste. Cada vez que veo esto, lo amo aún más ~",bc_map;
 		close;
 	}
 	else if (BSMITH_Q == 14) {
 		mes "[Talpiz]";
-		mes "Really,";
-		mes "I can't say it";
-		mes "enough. This is";
-		mes "top quality work~!";
+		mes "En serio.";
+		mes "haberlo dicho";
+		mes "suficiente. Esto es";
+		mes "trabajo de primera calidad~!";
 		close;
 	}
 	else {
 		mes "[Talpiz]";
 		mes "Eh...";
-		mes "When will my";
-		mes "order arrive?";
+		mes "¿Cuándo mi";
+		mes "El orden llega?";
 		next;
 		mes "[Talpiz]";
-		mes "A custom made Arbalest";
-		mes "with a quality case to hold your eye patches. Only one person can make something like that...";
+		mes "Un Arbalest hecho a medida";
+		mes "con un caso de calidad para mantener tus parches de ojos. Sólo una persona puede hacer algo así...";
 		next;
 		mes "[Talpiz]";
-		mes "Ahhhhhh...";
-		mes "The waiting";
-		mes "is unbearable!";
+		mes "Ahhhhh...";
+		mes "La espera";
+		mes "es insoportable!";
 		close;
 	}
 }
@@ -1279,214 +1280,214 @@ payon,214,79,4	script	Talpiz#BLS	59,{
 hugel,168,183,1	script	Bismarc#BLS	118,{
 	if (BSMITH_Q == 13 && countitem(1122) > 0) {
 		mes "[Bismarc]";
-		mes "Sweet God...";
-		mes "Have you sent";
-		mes "an angel...?";
-		mes "Is that the Ring Pommel Saber";
-		mes "I ordered? It's my only hope...";
+		mes "Dios dulce...";
+		mes "¿Has enviado";
+		mes "¿un ángel?";
+		mes "Es que el anillo Pommel Saber";
+		mes "Pedí? Es mi única esperanza...";
 		next;
 		mes "[Bismarc]";
-		mes "^666666*Huuuk*^000000 This is what I ordered, right? I needed one especially";
-		mes "made to stop this poison...";
+		mes "^666666 *Huuuk*^000000Esto es lo que pedí, ¿verdad? Necesitaba uno especialmente";
+		mes "hecho parar este veneno...";
 		next;
-		if (select("Whoops, this is my own Ring Pommel Saber.:I'm sure this is the one.") == 1) {
+		if (select("Whoops, este es mi propio Ring Pommel Saber.:Estoy seguro de que éste es el.") == 1) {
 			mes "[Bismarc]";
 			mes "N-Nooo...";
-			mes "Hurry...!";
-			mes "I need that";
-			mes "sword for its";
+			mes "¡Deprisa!";
+			mes "Necesito que";
+			mes "espada para su";
 			mes "an...ti...d-dote!";
 			next;
-			mes "^3355FFIt looks like";
-			mes "he's slowly dying...!";
-			mes "You'd better hurry.^000000";
+			mes "^3355FF Parece";
+			mes "que se está muriendo lentamente...!";
+			mes "Será mejor que te apures. ^000000";
 			close;
 		}
 		mes "[Bismarc]";
-		mes "^666666*Ghklk*^000000";
-		mes "Give it...!";
-		mes "Pleeeease!";
+		mes "^666666 *Ghklk* ^000000";
+		mes "¡Dale...!";
+		mes "¡Place!";
 		next;
 		set BSMITH_Q,14;
 		delitem 1122,1; //Ring_Pommel_Saber
-		mes "^3355FFBismarc stabs";
-		mes "himself, repeatedly,";
-		mes "with the Ring Pommel Saber";
-		mes "that has been imbued with";
-		mes "the power of Green Herbs.^000000";
+		mes "^3355FF Las apuñalas bimarcas";
+		mes "él mismo, repetidamente,";
+		mes "con el Anillo Pommel Saber";
+		mes "han sido impregnados con";
+		mes "el poder de las hierbas verdes. ^000000";
 		next;
 		mes "[Bismarc]";
-		mes "^666666*Ghyklk*^000000";
-		mes "*Gasp gasp*";
+		mes "^666666 *Ghyklk* ^000000";
+		mes "*Jadeo jadeo*";
 		next;
 		mes "[Bismarc]";
-		mes "Please...";
-		mes "Help me up.";
-		mes "The poison is";
-		mes "still coarsing";
-		mes "through my body...";
+		mes "Por favor...";
+		mes "Ayúdame a levantarme.";
+		mes "El veneno es";
+		mes "todavía coarsing";
+		mes "a través de mi cuerpo...";
 		next;
 		mes "[Bismarc]";
-		mes "OwwwWWWW!!";
-		mes "IT'S BURNING!";
+		mes "OwwwWWW!";
+		mes "¡S BURNING!";
 		next;
 		mes "[Bismarc]";
-		mes "*Gasp Gasp*";
-		mes "*Whew* Okay,";
-		mes "I can feel the";
-		mes "antidote working now.";
-		mes "Just what I needed.";
+		mes "*Jadeo jadeo*";
+		mes "*Uf* Está bien,";
+		mes "Puedo sentir el";
+		mes "antídoto trabajando ahora.";
+		mes "Justo lo que necesitaba.";
 		next;
 		getitem 1073,1; //Merchant_Voucher_1
 		mes "[Bismarc]";
-		mes "Here is";
-		mes "your receipt.";
+		mes "Aquí está";
+		mes "su recibo.";
 		mes "T-take it...!";
-		mes "It's yours!";
-		mapannounce "hugel","Thanks, " +strcharinfo(0)+ ", for the delivery. You saved my life...",bc_map;
+		mes "¡Es tuyo!";
+		mapannounce "enorme","Gracias." +strcharinfo(0)+ ", para la entrega. Me salvaste la vida...",bc_map;
 		close;
 	}
 	else if (BSMITH_Q == 14) {
 		mes "[Bismarc]";
-		mes "Thank you.";
-		mes "You saved";
-		mes "my life...";
+		mes "Gracias.";
+		mes "Te salvaste.";
+		mes "mi vida...";
 		close;
 	}
 	else {
 		mes "[Bismarc]";
-		mes "^666666*Ghyklk*^000000";
-		mes "^666666*Huk Hukk*^000000";
-		mes "When will my";
-		mes "o-order arrive...?";
+		mes "^666666 *Ghyklk* ^000000";
+		mes "^666666 *Huk Hukk* ^000000";
+		mes "¿Cuándo mi";
+		mes "o-order llegan...?";
 		next;
 		mes "[Bismarc]";
-		mes "The poison in";
-		mes "my body... the pain...";
-		mes "excruciating... L-lord...";
+		mes "El veneno en";
+		mes "mi cuerpo... el dolor...";
+		mes "atroz... Señor...";
 		next;
 		mes "[Bismarc]";
-		mes "When is the";
-		mes "antidote gonna";
-		mes "get here?!";
+		mes "Cuando es el";
+		mes "antídoto";
+		mes "¿ven aquí?";
 		close;
 	}
 }
 
-ein_in01,24,41,5	script	Blacksmith Guildsman#moc	726,{
+ein_in01,24,41,5	script	Gremio herreros#moc	726,{
 	if (BSMITH_Q == 16) {
 		emotion ET_SCRATCH;
 		mes "[Mitehmaeeuh]";
-		mes "Oh...so you're the one who wants to be a blacksmith?";
+		mes "¿Así que eres el que quiere ser herrero?";
 		mes "Nice, heh heh.";
-		mes "As you've realized from your past tests, you won't be promoted from Merchant to Blacksmtih immediately.";
+		mes "Como te habrás dado cuenta en tus pruebas anteriores, no serás ascendido de Comerciante a Blacksmtih inmediatamente.";
 		next;
 		mes "[Mitehmaeeuh]";
-		mes "How much do you truly understand about smithing? Are you ready for me to ask you some questions?";
+		mes "¿Cuánto entiendes realmente de herrería? ¿Estás listo para que te haga algunas preguntas?";
 		next;
-		if (select("Yes:No, not yet~") == 1) {
+		if (select("Sí:No, aún no.") == 1) {
 			mes "[Mitehmaeeuh]";
-			mes "Alright...";
-			mes "My test is simple.";
-			mes "I'll ask five questions.";
-			mes "If you miss too many,";
-			mes "you fail. And I won't";
-			mes "tell you what you missed.";
+			mes "Está bien...";
+			mes "Mi prueba es simple.";
+			mes "Haré cinco preguntas.";
+			mes "Si te pierdes demasiados,";
+			mes "fracasas. Y no";
+			mes "te dice lo que te perdiste.";
 			next;
 			set .@blackss_te,0;
 			mes "[Mitehmaeeuh]";
-			mes "Please listen";
-			mes "and answer carefully...";
+			mes "Por favor, escucha";
+			mes "y responde cuidadosamente...";
 			next;
 			switch(rand(1,3)) {
 			case 1:
 				mes "[Mitehmaeeuh]";
-				mes "1. What ability";
-				mes "is required to learn";
-				mes "the ^8E6B23Discount^000000 skill?";
+				mes "1. ¿Qué habilidad";
+				mes "Es necesario aprender";
+				mes "el^8E6B23Descuento^000000habilidad?";
 				next;
-				if (select("Level 3 Push Cart:Item Appraisal:Level 10 Mammonite:Level 3 Enlarge Weight") == 4)
+				if (select("Carrito de Empuje Nivel 3:Artículo Appraisal:Nivel 10 Mammonite:Nivel 3 Ampliar Peso") == 4)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "2. When you attack";
-				mes "with ^8E6B23Hammerfall^000000,";
-				mes "what status effect can";
-				mes "you inflict on enemies?";
+				mes "2. Cuando atacas";
+				mes "con^8E6B23Hammerfall^000000,";
+				mes "qué efecto de status puede";
+				mes "infliges a los enemigos?";
 				next;
-				if (select("Stun:Blindness:Chaos:Silence") == 1)
+				if (select("Aturdir:Ceguera:Caos:Silencio") == 1)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "3. How much Zeny is spent";
-				mes "when attacking with the";
-				mes "mastered Mammonite skill?";
-				mes "(Level 10 Mammonite)";
+				mes "3. ¿Cuánto Zeny se gasta?";
+				mes "cuando atacas con el";
+				mes "dominado Mammonite habilidad?";
+				mes "(Mamonita nivel 10)";
 				next;
-				if (select("900 Zeny:1000 Zeny:2000 Zeny:100,000 Zeny") == 2)
+				if (select("900 Zeny:1000 Zeny:2000 Zeny:100.000 Zeny") == 2)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "4. What is the";
-				mes "discount rate when";
-				mes "the ^8E6B23Discount^000000";
-				mes "skill is mastered?";
+				mes "4. ¿Cuál es el";
+				mes "tasa de descuento cuando";
+				mes "^8E6B23 Descuento ^000000";
+				mes "¿se domina la habilidad?";
 				next;
 				if (select("21 % :22 % :23 % :24 % ") == 4)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "5. What is the maximum";
-				mes "percentage that you can";
-				mes "overcharge items sold to";
-				mes "NPCs after mastering the";
-				mes "^8E6B23Overcharge^000000 skill?";
+				mes "5. ¿Cuál es el máximo?";
+				mes "porcentaje que tú puede";
+				mes "artículos de sobrecarga vendidos a";
+				mes "NPCs después de dominar el";
+				mes "^8E6B23 Sobrecarga^000000habilidad?";
 				next;
 				if (select("21 % :22 % :23 % :24 % ") == 3)
 					set .@blackss_te,.@blackss_te+20;
 				break;
 			case 2:
 				mes "[Mitehmaeeuh]";
-				mes "1. Which of the";
-				mes "following monsters";
-				mes "drops Steel?";
+				mes "1. ¿Cuál de los";
+				mes "siguiente monstruos";
+				mes "gotas de acero?";
 				next;
-				if (select("Zerom:Chon Chon:Skel Worker:Requiem") == 3)
+				if (select("Cero:Chon Chon:Trabajador de Skel:Requiem") == 3)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "2. Which of the following";
-				mes "stones can be made from";
-				mes "Red Bloods?";
+				mes "2. ¿Cuál de las siguientes";
+				mes "las piedras pueden ser hechas de";
+				mes "Sangre Rojo?";
 				next;
-				if (select("Flame Heart:Rough Wind:Great Nature:Mystic Frozen") == 1)
+				if (select("Corazón de Llama:Viento duro:Gran Naturaleza:Mystic Frozen") == 1)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "3. Which of the following";
-				mes "stones do you have the most";
-				mes "of in your Kafra Storage?";
+				mes "3. ¿Cuál de las siguientes";
+				mes "piedras ¿tiene el vale más";
+				mes "de su almacenamiento Kafra?";
 				next;
-				select("Wind of Verdure:Red Blood:Green Live:Crystal Blue");
+				select("Viento de Verdure:Sangre Roja:Vida verde:Cristal Azul");
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "4. In general,";
-				mes "which of the following";
-				mes "properties receives the";
-				mes "most damage from a Wind";
-				mes "attribute weapon?";
+				mes "4. En general,";
+				mes "Que de la siguiente";
+				mes "las propiedades reciben";
+				mes "la mayoría de los daños de un viento";
+				mes "arma de atributo?";
 				next;
-				if (select("Fire Property:Water Property:Earth Property:Wind Property") == 2)
+				if (select("Fire Property:Propiedad del agua:Propiedad de la Tierra:Wind Property") == 2)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "5. How many Iron Ore";
-				mes "is required to make";
-				mes "1 Steel?";
+				mes "5. ¿Cuánto mineral de hierro";
+				mes "se requiere para hacer";
+				mes "1 acero?";
 				next;
-				if (select("5 Iron Ore :4 Iron Ore:3 Iron Ore:6 Iron Ore") == 1)
+				if (select("5 Iron Ore:4 mineral de hierro:3 Iron Ore:6 Iron Ore") == 1)
 					set .@blackss_te,.@blackss_te+20;
 				break;
 			case 3:
 				mes "[Mitehmaeeuh]";
-				mes "1. What do you usually";
-				mes "do when you meet someone";
-				mes "randomly on the street?";
+				mes "1. ¿Qué sueles hacer?";
+				mes "";
+				mes "al azar en la calle.";
 				next;
-				switch(select("Ask them what they need.:Have a brief conversation.:Ignore them.:Give items and run away.")) {
+				switch(select("Pregúntales lo que necesitan.:Tenga una breve conversación.:- ¿Qué?:Dar elementos y huir.")) {
 				case 1:
 				case 2:
 					set .@blackss_te,.@blackss_te+20;
@@ -1495,150 +1496,150 @@ ein_in01,24,41,5	script	Blacksmith Guildsman#moc	726,{
 					break;
 				}
 				mes "[Mitehmaeeuh]";
-				mes "2. In what village";
-				mes "can you learn the";
-				mes "^8E6B23Crazy Uproar^000000 and";
-				mes "^8E6B23Change Cart^000000 skills?";
+				mes "2. ¿En qué pueblo?";
+				mes "";
+				mes "^8E6B23 Crazy Uproar^000000y";
+				mes "^8E6B23 Change Cart^000000habilidades?";
 				next;
 				if (select("Al De Baran:Alberta:Morocc:Izlude") == 2)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "3. From the center of Einbroch,";
-				mes "in which direction is the Blacksmith Guild?";
+				mes "3. Desde el centro de Einbroch,";
+				mes "¿En qué dirección está el Blacksmith Guild?";
 				next;
-				if (select("11 o'clock:5 o'clock:7 o'clock:12 o'clock") == 2)
+				if (select("11 en punto:5 en punto:7 en punto:12 en punto") == 2)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "4. In which town";
-				mes "can you find the";
-				mes "most Blacksmiths?";
+				mes "4. En que pueblo";
+				mes "puede encontrar el";
+				mes "la mayoría de los Blacksmith s?";
 				next;
-				if (select("Prontera:Morocc:Alberta:Einbroch") == 4)
+				if (select("Prontera:Morocc:Alberta:") == 4)
 					set .@blackss_te,.@blackss_te+20;
 				mes "[Mitehmaeeuh]";
-				mes "5. Which of the";
-				mes "following statuses";
-				mes "affect your skill";
-				mes "as a Blacksmith?";
+				mes "5. ¿Cuál de los";
+				mes "siguiente estatus";
+				mes "afectan su habilidad";
+				mes "como Blacksmith?";
 				next;
-				if (select("STR :DEX:AGI :VIT ") == 2)
+				if (select("FUE:DEX:AGI:VIT") == 2)
 					set .@blackss_te,.@blackss_te+20;
 				break;
 			}
 			mes "[Mitehmaeeuh]";
 			mes "Ah...";
-			mes "You've completed";
-			mes "the quiz. Let's see...";
+			mes "Has completado";
+			mes "el examen. Veamos...";
 			next;
 			mes "[Mitehmaeeuh]";
-			mes "You earned";
-			mes ""+ .@blackss_te +" points...";
+			mes "Te ganaste";
+			mes ""+ .@blackss_te +"agujas...";
 			if (.@blackss_te > 70) {
-				mes "Very nice!";
-				mes "Congratulations!";
-				mes "You just passed!";
+				mes "Muy bonito!";
+				mes "¡Felicidades!";
+				mes "Acabas de pasar!";
 				next;
 				mes "[Mitehmaeeuh]";
-				mes "However, don't let your early success make you overconfident. A Blacksmith's life isn't a picnic. As proof that you have passed the test, I give you this Hammer of Blacksmith.";
+				mes "Sin embargo, no dejas que tu temprano éxito te afecte. Una Blacksmith de la vida no es un picnic. Como prueba de que has pasado la prueba, te doy este martillo de Herrero.";
 				set BSMITH_Q,17;
 				getitem 1005,1; //Hammer_Of_Blacksmith
 				changequest 2014,2015;
 				next;
 				mes "[Mitehmaeeuh]";
-				mes "Take this Hammer";
-				mes "of Blacksmith and go back to the Altiregen. Okay then? I wish you the best of luck!";
+				mes "Toma este martillo";
+				mes "de Blacksmith y vuelve al Altiregen. ¿De acuerdo? ¡Te deseo lo mejor de la suerte!";
 				close;
 			}
-			mes "You failed! You better study up before coming back here.";
+			mes "¡Has fallado! Es mejor estudiar antes de volver aquí.";
 			next;
 			mes "[Mitehmaeeuh]";
-			mes "With your knowledge, or lack thereof, you'll just end up hurting yourself holding a hammer!";
+			mes "¡Con su conocimiento, o su falta, acabarás hiriéndote sosteniendo un martillo!";
 			close;
 		}
 		mes "[Mitehmaeeuh]";
-		mes "Okay then.";
-		mes "Please prepare";
-		mes "yourself and return";
-		mes "when you are ready...";
+		mes "Bien entonces.";
+		mes "Por favor, prepare";
+		mes "ti mismo y regreso";
+		mes "cuando esté listo...";
 		close;
 	}
 	else if (BSMITH_Q == 17) {
 		emotion ET_SCRATCH;
 		mes "[Mitehmaeeuh]";
-		mes "Yeap, you just passed the Blacksmith job test~";
+		mes "Yeap, acabas de pasar la prueba de trabajo Herrero~";
 		next;
 		mes "[Mitehmaeeuh]";
-		mes "Why don't you go back to Mr.Altiregen?";
+		mes "¿Por qué no vuelve al Sr. Altiregen?";
 		next;
 		mes "[Mitehmaeeuh]";
-		mes "Don't forget to bring the Hammer of Blacksmith with you!";
+		mes "¡No olvides llevar contigo el Martillo de Herrero!";
 		next;
 		mes "[Mitehmaeeuh]";
-		mes "Oh, also make sure that you have no skill point left before you change your job~";
+		mes "Oh, también asegúrese de que no tiene punto de habilidad antes de cambiar su trabajo ~";
 		close;
 	}
 	else {
 		emotion ET_SCRATCH;
 		mes "[Mitehmaeeuh]";
-		mes "I had to deal with the heat when I was in Morocc,";
-		mes "and now I have to deal with the smog in this Einbroch!";
+		mes "Tuve que lidiar con el calor cuando estaba en Morocc,";
+		mes "y ahora tengo que lidiar con el smog en esteEinbroch!";
 		next;
 		mes "[Mitehmaeeuh]";
-		mes "But, I must admit that this is the perfect place for Blacksmiths because we have an abundance of crafting material supplies as well as highly developed equipment.";
+		mes "Pero debo admitir que este es el lugar perfecto para los herreros porque tenemos una gran cantidad de suministros de materiales de artesanía, así como equipos altamente desarrollados.";
 		next;
 		mes "[Mitehmaeeuh]";
-		mes "We, Blacksmiths are trying our best to forge the best of the best weapons.";
+		mes "Nosotros,Blacksmith s estamos tratando de forjar lo mejor de las mejores armas.";
 		next;
 		mes "[Mitehmaeeuh]";
-		mes "We pledge our honor on that!";
+		mes "¡Prometemos nuestro honor en eso!";
 		close;
 	}
 }
 
-geffen_in,109,170,3	script	Blacksmith Guildsman#gef	726,{
-	mes "[Blacksmith Guildsman]";
-	mes "Good day, are you here to visit Blacksmith Guild?";
+geffen_in,109,170,3	script	Gremio herreros#gef	726,{
+	mes "[Gremio de Herrero s]";
+	mes "Buenos días, ¿estás aquí para visitar Herrero Guild?";
 	next;
-	mes "[Blacksmith Guildsman]";
-	mes "I thank you for coming this far to visit our guild. However, I regret to inform you that Blacksmith Guild has been";
-	mes "moved to ^3131FF'Einbroch' in the Schwarzwald Republic^000000.";
+	mes "[Gremio de Herrero s]";
+	mes "Gracias por venir tan lejos para visitar nuestro gremio. Sin embargo, lamento informarle de que Blacksmith Guild ha sido";
+	mes "trasladado a^3131FF'Einbroch' en la República Schwarzwald^000000.";
 	next;
-	mes "[Blacksmith Guildsman]";
-	mes "You can travel to Schwarzwald Republic by using the airship.";
-	mes "I can provide you a teleport service to Izlude, where you can use the airship.";
-	mes "Would you like to move to Izlude immediately?";
+	mes "[Gremio de Herrero s]";
+	mes "Tú puede viajar a la República de Schwarzwald utilizando la nave aérea.";
+	mes "Puedo proporcionarte un servicio de teletransporte a Izlude, donde puedes usar la aerolínea.";
+	mes "¿Te gustaría mudarte aIzludeinmediatamente?";
 	next;
-	switch(select("How to go to Einbroch:Yes!:No, thanks.")) {
+	switch(select("Cómo ir a Einbroch:¡Sí!:No, gracias.")) {
 	case 1:
-		mes "[Blacksmith Guildsman]";
-		mes "Oops, haven't you used the airship yet?";
+		mes "[Gremio de Herrero s]";
+		mes "Oops, ¿no has utilizado la nave aérea todavía?";
 		next;
-		mes "[Blacksmith Guildsman]";
-		mes "Unlike Rune-Midgarts Kingdom, Schwarzwald Republic has 'the airship' instead of teleport services to move between towns.";
+		mes "[Gremio de Herrero s]";
+		mes "A diferencia de Rune-Midgarts Kingdom, Schwarzwald Republic tiene 'la aerolínea' en lugar de servicios de teletransporte para moverse entre ciudades.";
 		next;
-		mes "[Blacksmith Guildsman]";
-		mes "In ^3131FF'Izlude'^000000, you can use ^3131FF'the international airship'^000000 which travels between ^3131FFIzlude and Juno in Schwarzwald Republic^000000.";
+		mes "[Gremio de Herrero s]";
+		mes "En^3131FF'Izlude'^000000, puede utilizar^3131FF'la aerolínea internacional'^000000que viaja entre^3131FFIzlude yJunoen Schwarzwald Republic^000000.";
 		next;
-		mes "[Blacksmith Guildsman]";
-		mes "Take the airship, and go to Juno. Then from Juno, you need to take ^3131FFthe domestic airship^000000 to go to Einbroch.";
-		mes "Remember, you are ^3131FFnot going outside of the airport^000000 upon transit from the international to the domestic airship.";
+		mes "[Gremio de Herrero s]";
+		mes "Toma la nave aérea, y vaya a Juno. Luego deJuno, tú necesita tomar^3131FFla nave aérea nacional^000000para ir aEinbroch.";
+		mes "Recuerde, tú es^3131FFque no va fuera del aeropuerto^000000en tránsito desde el internacional a la nave nacional.";
 		next;
-		mes "[Blacksmith Guildsman]";
-		mes "It might sound complicated, but you will know once you are in the airport.";
-		mes "When you arrive in Blacksmith Guild, please send my regard to my coworkers!";
+		mes "[Gremio de Herrero s]";
+		mes "Puede sonar complicado, pero sabrás una vez que estés en el aeropuerto.";
+		mes "Cuando llegues a Blacksmith Guild, por favor envía mi opinión a mis compañeros de trabajo!";
 		close;
 	case 2:
 		if (Zeny < 600) {
-			mes "[Blacksmith Guildsman]";
-			mes "Excuse me, but you do not have enough money.";
+			mes "[Gremio de Herrero s]";
+			mes "Disculpe, pero no tiene suficiente dinero.";
 			close;
 		}
 		set Zeny, Zeny-600;
 		warp "izlude",94,103;
 		end;
 	case 3:
-		mes "[Blacksmith Guildsman]";
-		mes "Please take care!";
+		mes "[Gremio de Herrero s]";
+		mes "¡Por favor, cuídate!";
 		close;
 	}
 }

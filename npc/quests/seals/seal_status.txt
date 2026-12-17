@@ -15,38 +15,38 @@
 //= 1.3 Renewal script update. [Euphy]
 //============================================================ 
 
-prontera,113,294,3	script	Sign Post#god	837,{
-	mes "======== God Seal Status ========";
+prontera,113,294,3	script	Cartel#god	837,{
+	mes "======== Estado de los Sellos Divinos ========";
 	setarray .@seal$[1], "Sleipnir","Megingjard","Brisingamen","Mjolnir";
 	for(set .@i,1; .@i<=4; set .@i,.@i+1) {
 		set .@val, getd("$God"+.@i);
 		if (.@val == 0)
-			set .@status$,"Unseen";
+			set .@status$,"Oculto";
 		else if (.@val < $@god_check1)
-			set .@status$,"Active";
+			set .@status$,"Activo";
 		else if (.@val < $@god_check2)
-			set .@status$,"Appeared";
+			set .@status$,"Aparecido";
 		else
-			set .@status$,"Released";
-		mes .@seal$[.@i]+" Seal: "+.@status$;
+			set .@status$,"Liberado";
+		mes "Sello de "+.@seal$[.@i]+": "+.@status$;
 	}
 	mes " ";
-	mes "======= Your Seal Status ========";
+	mes "======= Tu estado de sellos ========";
 	if (god_sl_1 < 51)
-		mes "^ff0000Sleipnir Seal: Not Completed^000000";
+		mes "^ff0000Sello de Sleipnir: No completado^000000";
 	else
-		mes "^00ff00Sleipnir Seal: Completed^000000";
+		mes "^00ff00Sello de Sleipnir: Completado^000000";
 	if (god_eremes < 28)
-		mes "^ff0000Megingjard Seal: Not Completed^000000";
+		mes "^ff0000Sello de Megingjard: No completado^000000";
 	else
-		mes "^00ff00Megingjard Seal: Completed^000000";
+		mes "^00ff00Sello de Megingjard: Completado^000000";
 	if (god_brising < 50)
-		mes "^ff0000Brisingamen Seal: Not Completed^000000";
+		mes "^ff0000Sello de Brisingamen: No completado^000000";
 	else
-		mes "^00ff00Brisingamen Seal: Completed^000000";
+		mes "^00ff00Sello de Brisingamen: Completado^000000";
 	if (god_mjo_0 < 11)
-		mes "^ff0000Mjolnir Seal: Not Completed^000000";
+		mes "^ff0000Sello de Mjolnir: No completado^000000";
 	else
-		mes "^00ff00Mjolnir Seal: Completed^000000";
+		mes "^00ff00Sello de Mjolnir: Completado^000000";
 	close;
 }

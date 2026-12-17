@@ -14,147 +14,147 @@
 //= 1.1 Optimized. [Euphy]
 //============================================================ 
 
-ama_in02,61,27,7	script	Alchemist#ama	749,{
+ama_in02,61,27,7	script	Alquimista#ama	749,{
 	mes "[Laspuchin Gregory]";
-	mes "KeekeekeeKeheheh.";
-	mes "This is amazing!";
-	mes "The results are extraordinary!!";
+	mes "JiijiijiiJijijiji.";
+	mes "¡Esto es increíble!";
+	mes "¡¡Los resultados son extraordinarios!!";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "Using my skills in this distant";
-	mes "land was unexpected...";
-	mes "Keheheh... The lord of palace";
-	mes "was quite accomodating.";
+	mes "Usar mis habilidades en esta tierra";
+	mes "lejana fue inesperado...";
+	mes "Jijijiji... El señor del palacio";
+	mes "fue bastante acomodaticio.";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "Oops, I better be careful...";
-	mes "If the guild finds out my";
-	mes "location, stupid Myster will";
-	mes "get mad at me. Kehehehkeh...";
+	mes "Ups, mejor tengo cuidado...";
+	mes "Si el gremio descubre mi";
+	mes "ubicación, el estúpido de Myster";
+	mes "se enojará conmigo. Jijijijiji...";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "What? Wanna say something?";
-	mes "If you are here for tourism,";
-	mes "enjoy your day off, then go back to your hometown.";
-	mes "Keekeekee... Or else,";
-	mes "I will let you taste my acid bottle...!";
+	mes "¿Qué? ¿Quieres decir algo?";
+	mes "Si estás aquí de turismo,";
+	mes "disfruta tu día libre y luego vuelve a tu pueblo.";
+	mes "Jiijiijii... O si no,";
+	mes "¡te haré probar mi acid bottle...!";
 	next;
-	if (select("Please, excuse me:Do you need help?") == 1) {
+	if (select("Disculpa, por favor:¿Necesitas ayuda?") == 1) {
 		mes "[Laspuchin Gregory]";
-		mes "Keheheh... Did you hear";
-		mes "what I said? It would be";
-		mes "better to forget...";
-		mes "Keekeekeekeekee...";
+		mes "Jijijiji... ¿Oíste";
+		mes "lo que dije? Sería";
+		mes "mejor que lo olvides...";
+		mes "Jiijiijiijiijii...";
 		close;
 	}
 	mes "[Laspuchin Gregory]";
-	mes "Help, eh?...";
-	mes "Now that I think about it...";
-	mes "I need some items right now...";
-	mes "Keeheeheekeehee...";
+	mes "¿Ayuda, eh?...";
+	mes "Ahora que lo pienso...";
+	mes "Necesito algunos objetos ahora mismo...";
+	mes "Jiiheeheejeehee...";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "Sir Laspuchin needs some";
-	mes "enchant stones for an experiment.";
-	mes "I will use it efficiently...";
-	mes "Do you have them now?";
+	mes "El señor Laspuchin necesita algunas";
+	mes "piedras de encantamiento para un experimento.";
+	mes "Las usaré de forma eficiente...";
+	mes "¿Las tienes ahora?";
 	next;
-	if (select("Nope:I got some") == 1) {
+	if (select("Nope:Traje algunas") == 1) {
 		mes "[Laspuchin Gregory]";
-		mes "Then, find 8 stones of one kind.";
-		mes "If you bring 8 of one kind of";
-		mes "enchant stones, I will change it";
-		mes "to a better one...";
+		mes "Entonces, busca 8 piedras de un mismo tipo.";
+		mes "Si traes 8 de un tipo de";
+		mes "piedras de encantamiento, las cambiaré";
+		mes "por una mejor...";
 		next;
 		mes "[Laspuchin Gregory]";
-		mes "Then, find 8 stones of one kind.";
-		mes "not the round gemstones but";
-		mes "enchant stones.";
-		mes "If you bring the wrong stones,";
-		mes "I will throw a flame bottle!";
+		mes "Entonces, busca 8 piedras de un mismo tipo.";
+		mes "no las gemstones redondas sino";
+		mes "piedras de encantamiento.";
+		mes "Si traes las piedras equivocadas,";
+		mes "¡te lanzo un flame bottle!";
 		next;
 		mes "[Laspuchin Gregory]";
-		mes "Bring me stones, slave~!!";
-		mes "And keep your promise! Kehehehkehkeh...";
+		mes "¡Tráeme piedras, esclavo~!!";
+		mes "¡Y cumple tu promesa! Jijijijijiji...";
 		close;
 	}
 	mes "[Laspuchin Gregory]";
-	mes "Uh-huh, what did you bring?";
+	mes "Ajá, ¿qué trajiste?";
 	next;
 	setarray .@Items[1],995,997,994,996;
 	set .@i, .@Items[select("Mystic Frozen:Great Nature:Flame Heart:Rough Wind")];
 	mes "[Laspuchin Gregory]";
 	if (countitem(.@i) > 7) {
-		mes "I will take 8 of them and";
-		mes "give you an enchant stone.";
-		mes "How's that sound?";
-		mes "Keheheh.....";
+		mes "Tomaré 8 de ellas y";
+		mes "te daré una piedra de encantamiento.";
+		mes "¿Qué te parece?";
+		mes "Jijijiji.....";
 		next;
 		mes "[Laspuchin Gregory]";
-		mes "HeeHee, what do you want? Choose one!";
+		mes "Jiiji, ¿qué quieres? ¡Elige una!";
 		next;
 		set .@menu$, "";
 		for(set .@j,1; .@j<5; set .@j,.@j+1) {
 			if (.@Items[.@j] != .@i) set .@menu$, .@menu$+getitemname(.@Items[.@j]);
 			set .@menu$, .@menu$+":";
 		}
-		set .@menu$, .@menu$+"Cancel the trade";
+		set .@menu$, .@menu$+"Cancelar el intercambio";
 		set .@j, select(.@menu$);
 		mes "[Laspuchin Gregory]";
 		if (.@j == 5) {
-			mes "Oh, well.";
-			mes "Don't tell anyone about my location...";
-			mes "Keheheh...after all, you did promise~";
+			mes "Oh, bueno.";
+			mes "No le cuentes a nadie mi ubicación...";
+			mes "Jijijiji... después de todo, prometiste~";
 			close;
 		}
 		else if (.@j == 4) {
 			if (countitem(.@i) > 11) {
 				delitem .@i,12;
 				getitem 996,1;
-				mes "Kehhehheh, You know something?";
-				mes "I don't have many of those";
-				mes "so I'm going to take ^0000FF12^000000 of yours, okay?";
-				mes "Of course, it is okay.";
-				mes "It is an honor to help Laspuchin!";
+				mes "Jijijiji, ¿sabes algo?";
+				mes "No tengo muchas de esas";
+				mes "así que voy a tomar^0000FF12^000000de las tuyas, ¿ok?";
+				mes "Por supuesto que está bien.";
+				mes "¡Es un honor ayudar a Laspuchin!";
 				close;
 			}
-			mes "Keheheh, You know something.";
-			mes "I don't have many of these so";
-			mes "I can't just get 8 of yours.";
-			mes "If you want to change them to Rough Wind,";
-			mes "bring me 4 more stones. 8 + 4 = 12...";
-			mes "Requires ^0000FF12^000000 stones.";
+			mes "Jijijiji, sabes algo.";
+			mes "No tengo muchas de estas así que";
+			mes "no puedo quedarme solo con 8 de las tuyas.";
+			mes "Si quieres cambiarlas a Rough Wind,";
+			mes "tráeme 4 piedras más. 8 + 4 = 12...";
+			mes "Se requieren^0000FF12^000000piedras.";
 			next;
 			mes "[Laspuchin Gregory]";
-			mes "Bring me stones, slave~!!";
-			mes "And keep your promise! Kehheheheheh...";
+			mes "¡Tráeme piedras, esclavo~!!";
+			mes "¡Y cumple tu promesa! Jijijijijiji...";
 			close;
 		}
 		else {
 			delitem .@i,8;
 			getitem .@Items[.@j],1;
-			mes "Keheheh! You've chosen a good one!";
-			mes "Use it well...";
-			mes "Bring me other stones if you have them!";
+			mes "¡Jijijiji! ¡Elegiste una buena!";
+			mes "Úsala bien...";
+			mes "¡Tráeme otras piedras si las tienes!";
 			close;
 		}
 	} else if (countitem(.@i)) {
-		mes "You can't help Laspuchin with just a couple";
-		mes "of enchant stones... I said 8!";
-		mes "Bring me just 8 stones!";
-		mes "Keheheh.....";
+		mes "No puedes ayudar a Laspuchin con solo un par";
+		mes "de piedras de encantamiento... ¡Dije 8!";
+		mes "¡Tráeme exactamente 8 piedras!";
+		mes "Jijijiji.....";
 		next;
 		mes "[Laspuchin Gregory]";
-		mes "Bring me stones, slave~!!";
-		mes "And keep your promise! Keheheheheh...";
+		mes "¡Tráeme piedras, esclavo~!!";
+		mes "¡Y cumple tu promesa! Jijijijiji...";
 		close;
 	}
-	mes "Keheheh~ Check your pockets";
-	mes "before you tell me";
-	mes "how foolish you are.....";
+	mes "Jijijiji~ Revisa tus bolsillos";
+	mes "antes de decirme";
+	mes "qué tan tonto eres.....";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "Bring me stones! You said you are going to help me!";
-	mes "Keep your promises! Kehehehkehkeh...";
+	mes "¡Tráeme piedras! ¡Dijiste que ibas a ayudarme!";
+	mes "¡Cumple tus promesas! Jijijijijiji...";
 	close;
 }

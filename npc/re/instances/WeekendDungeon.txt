@@ -10,41 +10,41 @@
 pay_arche,44,124,5	script	Marry Jae	4_F_JOB_BLACKSMITH,{
 	mes "[Marry Jae]";
 	if (BaseLevel < 60) {
-		mes "Your base level is too low, come back when you hit level 60+.";
+		mes "Tu nivel base es demasiado bajo, vuelve cuando alcances el nivel 60 o superior.";
 		close;
 	}
-	mes "^ff0000If you attempt to tame any monsters, it will not count as a kill. Please be careful.^000000";
+	mes "^ff0000Si intentas domesticar a cualquier monstruo, no contará como una muerte. Por favor, ten cuidado.^000000";
 	next;
 	.@day = gettime(DT_DAYOFWEEK);
 	if (.@day != SATURDAY && .@day != SUNDAY) {
 		mes "[Marry Jae]";
-		mes "Oh, a curious onlooker? I'm Marry Jae, the person in charge of weekends among the days of the week.";
+		mes "Oh, ¿un curioso espectador? Soy Marry Jae, la persona a cargo de los fines de semana entre los días de la semana.";
 		next;
 		mes "[Marry Jae]";
-		mes "What is the weekend dungeon? Actually, it's a specially designed space for new adventurers to train.";
+		mes "¿Qué es la mazmorra del fin de semana? En realidad, es un espacio especialmente diseñado para que los nuevos aventureros entrenen.";
 		next;
-		mes "^0000FFLooking around, it's obvious that Marry Jae is talking to you.^000000";
-		next;
-		mes "[Marry Jae]";
-		mes "For those who do not have a party on the weekends, this place is hunting and experience gaining grounds for lonely adventurers!";
+		mes "^0000FFAl mirar alrededor, es obvio que Marry Jae te está hablando.^000000";
 		next;
 		mes "[Marry Jae]";
-		mes "Besides, the experience gain here is very generous.";
-		next;
-		select( "When is the opening time?" );
-		mes "[Marry Jae]";
-		mes "The dungeon will be open during:";
-		mes "^0000FFSaturday 00:00 ~ Sunday 23:59^000000";
+		mes "Para aquellos que no tienen un grupo los fines de semana, ¡este lugar es un terreno de caza y adquisición de experiencia para aventureros solitarios!";
 		next;
 		mes "[Marry Jae]";
-		mes "I hope to see you when the weekend arrives~";
+		mes "Además, la ganancia de experiencia aquí es muy generosa.";
+		next;
+		select( "¿Cuál es el horario de apertura?" );
+		mes "[Marry Jae]";
+		mes "El mazmorra estará abierto durante:";
+		mes "^0000FFSábado 00:00 ~ Domingo 23:59^000000";
+		next;
+		mes "[Marry Jae]";
+		mes "Espero verte cuando llegue el fin de semana~";
 		close;
 	}
 	.@md_name$ = "Weekend Dungeon";
 
 	if (getcharid(1) < 1) {
 		mes "[Marry Jae]";
-		mes "You need to form a party of one member or more.";
+		mes "Necesitas formar un grupo de al menos un miembro.";
 		close;
 	}
 	switch( checkquest(12378,PLAYTIME) ) {
@@ -56,8 +56,8 @@ pay_arche,44,124,5	script	Marry Jae	4_F_JOB_BLACKSMITH,{
 		case -1:
 		case 2:
 			mes "[Marry Jae]";
-			mes "Sorry, but the entry period to the " + .@md_name$ + " has expired.";
-			mes "Take a rest while waiting for the dungeon to be available again.";
+			mes "Lo siento, pero el período de inscripción para el" + .@md_name$ + "ha expirado.";
+			mes "Descansa mientras esperas a que la mazmorra esté disponible nuevamente.";
 			close;
 		case 0:
 		case 1:
@@ -68,39 +68,39 @@ pay_arche,44,124,5	script	Marry Jae	4_F_JOB_BLACKSMITH,{
 		erasequest 12377;
 		erasequest 12378;
 		mes "[Marry Jae]";
-		mes "The cooldown has expired.";
-		mes "You may re-enter the Memorial Dungeon.";
+		mes "El tiempo de espera terminó.";
+		mes "Puedes volver a entrar a la Mazmorra Conmemorativa.";
 		close;
 	}
 
 	if (is_party_leader() == true)
-		.@menu$ = "Prepare Memorial Dungeon";
+		.@menu$ = "Preparar Mazmorra Conmemorativa";
 
 	mes "[Marry Jae]";
-	mes "I think you're just about ready.";
-	mes "Now, would you like to enter it now?";
+	mes "Creo que ya estás casi listo.";
+	mes "Ahora, ¿te gustaría introducirlo ahora?";
 	next;
-	switch( select( .@menu$, "Enter Weekend Dungeon", "Cancel" ) ) {
+	switch( select( .@menu$, "Entrar a la Mazmorra de Fin de Semana", "Cancelar" ) ) {
 	case 1:
 		instance_create(.@md_name$);
 		mes "[Marry Jae]";
-		mes "The Memorial Dungeon has been created.";
-		mes "You may now enter.";
+		mes "La Mazmorra Conmemorativa ha sido creada.";
+		mes "Ya puedes entrar.";
 		close;
 	case 2:
 		switch( instance_enter(.@md_name$) ) {
 		case IE_NOMEMBER:
 			end;
 		case IE_NOINSTANCE:
-			mes "There is no Memorial Dungeon registered.";
+			mes "No hay ninguna Mazmorra Conmemorativa registrada.";
 			close;
 		case IE_OTHER:
-			mes "An unknown error has occurred.";
+			mes "Ocurrió un error desconocido.";
 			close;
 		case IE_OK:
 			mes "[Marry Jae]";
-			mes "Off you go!";
-			mapannounce "pay_arche", "" + strcharinfo(0) + " of the party, " + getpartyname( getcharid(1) ) + ", is entering the " + .@md_name$ + ".", bc_map, 0xFF99;
+			mes "¡Adelante!";
+			mapannounce "pagar_arque", "" + strcharinfo(0) + "del grupo," + getpartyname( getcharid(1) ) + ", está entrando en el" + .@md_name$ + ".", bc_map, 0xFF99;
 			if (isbegin_quest(12377) == 0)
 				setquest 12377;
 			if (isbegin_quest(12378) == 0)
@@ -110,26 +110,26 @@ pay_arche,44,124,5	script	Marry Jae	4_F_JOB_BLACKSMITH,{
 		end;
 	case 3:
 		mes "[Marry Jae]";
-		mes "You have not prepared?";
-		mes "Can't really help it I guess.";
+		mes "¿No te has preparado?";
+		mes "Supongo que realmente no puedo evitarlo.";
 		close;
 	}
 }
 
 //Merchant
-pay_arche,44,121,5	script	Gift Supplies Clerk	4_F_02,{
+pay_arche,44,121,5	script	Empleada de Regalos	4_F_02,{
 	.@zeny = 60000;
-	mes "[Gift Supplies Clerk]";
-	mes "I offer packaging services for those who wish to present a precious gift to a cherished one.";
+	mes "[Empleada de Regalos]";
+	mes "Ofrezco servicios de embalaje para aquellos que deseen presentar un regalo precioso a un ser querido.";
 	next;
-	mes "[Gift Supplies Clerk]";
-	mes "If you have 5 units of <ITEM>" + getitemname(23143) + "<INFO>23143</INFO></ITEM> or <ITEM>" + getitemname(23142) + "<INFO>23142</INFO></ITEM>, I can pack it for just ^FF0000" + F_InsertComma(.@zeny) + "^000000 Zeny!";
-	mes "Do you want to pack it right now?";
+	mes "[Empleada de Regalos]";
+	mes "Si tienes 5 unidades de <ITEM>" + getitemname(23143) + "<INFO>23143</INFO></ITEM> o <ITEM>" + getitemname(23142) + "<INFO>23142</INFO></ITEM>, puedo empacarlo por solo ^FF0000" + F_InsertComma(.@zeny) + "^000000 ¡Zeny!";
+	mes "¿Quieres empacarlo ahora mismo?";
 	next;
-	switch( select( "Cancel", "Growth Elixir Packing", "Job Elixir Packing" ) ) {
+	switch( select( "Cancelar", "Empaque de Elixir de Crecimiento", "Empaque de Elixir de Job" ) ) {
 	case 1:
-		mes "[Gift Supplies Clerk]";
-		mes "Come back whenever you need packaging services!";
+		mes "[Empleada de Regalos]";
+		mes "¡Vuelve siempre que necesites servicios de embalaje!";
 		close;
 	case 2:
 		.@item = 23142;
@@ -140,29 +140,29 @@ pay_arche,44,121,5	script	Gift Supplies Clerk	4_F_02,{
 		.@box = 23145;
 		break;
 	}
-	mes "[Gift Supplies Clerk]";
+	mes "[Empleada de Regalos]";
 	if (countitem(.@item) < 5) {
-		mes "Please come back when you have enough materials.";
+		mes "Por favor, vuelve cuando tengas suficientes materiales.";
 		close;
 	}
 	if (Zeny < .@zeny) {
-		mes "Please come back when you have enough Zeny.";
-		mes F_InsertComma(.@zeny) + "z to be specific.";
+		mes "Por favor, vuelve cuando tengas suficiente Zeny.";
+		mes F_InsertComma(.@zeny) + "z para ser específico.";
 		close;
 	}
 	if (checkweight(23144,1) == 0) {
-		mes "You have too many kinds of objects. Clear your inventory.";
+		mes "Tienes demasiados tipos de objetos. Vacía tu inventario.";
 		close;
 	}
 	if (MaxWeight - Weight < 10000) {
-		mes "Can't continue because you have too many heavy objects. Reduce your total weight by clearing your inventory.";
+		mes "No puedes continuar porque tienes demasiados objetos pesados. Reduce tu peso total vaciando tu inventario.";
 		close;
 	}
-	mes "Confirm to spend " + F_InsertComma(.@zeny) + "z to package 5 <ITEM>" + getitemname(.@item) + "<INFO>" + .@item + "</INFO></ITEM> into <ITEM>" + getitemname(.@box) + "<INFO>" + .@box + "</INFO></ITEM>?";
+	mes "Confirmar para gastar" + F_InsertComma(.@zeny) + "z al paquete 5 <ITEM>" + getitemname(.@item) + "<INFO>" + .@item + "</INFO></ITEM> en <ITEM>" + getitemname(.@box) + "<INFO>" + .@box + "</INFO></ITEM>?";
 	next;
-	if (select( "Yes", "No" ) == 2) {
-		mes "[Gift Supplies Clerk]";
-		mes "Come back whenever you need packaging services!";
+	if (select( "Sí", "No" ) == 2) {
+		mes "[Empleada de Regalos]";
+		mes "¡Vuelve siempre que necesites servicios de embalaje!";
 		close;
 	}
 	Zeny -= .@zeny;
@@ -176,10 +176,10 @@ pay_arche,44,121,5	script	Gift Supplies Clerk	4_F_02,{
 	if (is_party_leader() == false)
 		end;
 	mes "[Marry Jae]";
-	mes "Before we start setting up the environment here, we'll give you the chance to choose an appropriate difficulty level.";
-	mes "I could make my own choice, but each person handles it differently based on their abilities.";
+	mes "Antes de que comencemos a configurar el entorno aquí, te daremos la oportunidad de elegir un nivel de dificultad apropiado.";
+	mes "Podría hacer mi propia elección, pero cada persona lo maneja de manera diferente según sus habilidades.";
 	next;
-	switch( select( "Cancel", "Lv60 ~ 79", "Lv80 ~ 99", "Lv100 ~ 119", "Lv120 ~ 139", "Lv140 ~ 159", "Lv160 ~ " ) ) {
+	switch( select( "Cancelar", "Nv60 ~ 79", "Nv80 ~ 99", "Nv100 ~ 119", "Nv120 ~ 139", "Nv140 ~ 159", "Nv160 ~" ) ) {
 	case 1:
 		end;
 	//Familiar, Skeleton, Zombie
@@ -210,12 +210,12 @@ pay_arche,44,121,5	script	Gift Supplies Clerk	4_F_02,{
 	}
 	mes "[Marry Jae]";
 	if (BaseLevel < .@min_level) {
-		mes "Your base level is too low to select this, you need to be level " + .@min_level + " + .";
+		mes "Tu nivel base es demasiado bajo para seleccionar esto, necesitas estar al nivel" + .@min_level + " + .";
 		close;
 	}
 
-	mes "Good luck finding the treasures!";
-	npctalk "Good luck~";
+	mes "¡Buena suerte encontrando los tesoros!";
+	npctalk "¡Buena suerte~";
 	donpcevent instance_npcname("map_md_pay_spawn") + "::OnStart";
 	close;
 }
@@ -391,7 +391,7 @@ OnInstanceInit:
 
 OnStart:
 	enablenpc();
-	instance_announce -1, "A treasure chest appeared somewhere in the dungeon. It'll disappear after a while, so let's find it.", bc_map, "0xff5500";
+	instance_announce -1, "Un cofre del tesoro apareció en algún lugar de la mazmorra. Desaparecerá después de un tiempo, así que vamos a encontrarlo.", bc_map, "0xff5500";
 	initnpctimer;
 	end;
 OnTimer180000:	//3min before chest disappears

@@ -2,6 +2,7 @@
 //= Amatsu Guide
 //===== By: ================================================== 
 //= L0ne_W0lf
+//= Traduccion ES: OzRo
 //===== Current Version: ===================================== 
 //= 1.2
 //===== Compatible With: ===================================== 
@@ -9,31 +10,32 @@
 //===== Description: ========================================= 
 //= [Official Conversion]
 //= Guide for the city of Amatsu.
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== Additional Comments: ================================= 
 //= 1.0 First version, Renewal guide.
 //= 1.1 Optimized. [Euphy]
 //= 1.2 Navigation system update. [Euphy]
 //============================================================ 
 
-amatsu,202,91,3	script	Amatsu Guide#amatsu	758,{
+amatsu,202,91,3	script	Guía de Amatsu#amatsu	758,{
 	mes "[Amachang]";
-	mes "Welcome to ^8B4513Amatsu^000000,";
-	mes "the town of kind towners";
-	mes "and beautiful cherry blossoms.";
+	mes "Bienvenido a ^8B4513Amatsu^000000,";
+	mes "el pueblo de habitantes amables";
+	mes "y hermosos cerezos en flor.";
 	next;
 	mes "[Amachang]";
-	mes "I'm Amachang,";
-	mes "the 13th Miss Amatsu.";
-	mes "I will guide you about town";
-	mes "as Miss Amatsu.";
-	mes "Please tell me";
-	mes "if you want to know something.";
+	mes "Soy Amachang,";
+	mes "la 13.a Miss Amatsu.";
+	mes "Te guiaré por el pueblo";
+	mes "como Miss Amatsu.";
+	mes "Dime";
+	mes "si quieres saber algo.";
 	F_Navi("[Amachang]");
 	while (1) {
 		next;
-		switch(select("[ Kafra Employee ]:[ Bar ]:[ Weapon Dealer ]:[ Tool Dealer ]:[ Amatsu Palace ]:[ Chef Assistant ]:[ Ninja Guild Building ]:[ Sea Captain ]:Remove Marks from Mini-Map:Cancel")) {
+		switch(select("[ Empleada Kafra ]:[ Bar ]:[ Vendedor de armas ]:[ Vendedor de herramientas ]:[ Palacio de Amatsu ]:[ Asistente de cocina ]:[ Edificio del Gremio Ninja ]:[ Capitán del Mar ]:Quitar marcas del mini-mapa:Cancelar")) {
 		case 1:
-			callsub L_Mark, "^0000FFKafra Employee^000000";
+			callsub L_Mark, "^0000FFEmpleada Kafra^000000";
 			viewpoint 1,102,149,0,0x0A82FF;
 			break;
 		case 2:
@@ -41,33 +43,33 @@ amatsu,202,91,3	script	Amatsu Guide#amatsu	758,{
 			viewpoint 1,215,116,1,0xAAFF00;
 			break;
 		case 3:
-			callsub L_Mark, F_Navi("Weapon Dealer","amatsu,129,117","^008080");
+			callsub L_Mark, F_Navi("Vendedor de armas","amatsu,129,117","^008080");
 			viewpoint 1,129,117,2,0x008080;
 			break;
 		case 4:
-			callsub L_Mark, F_Navi("Tool Dealer","amatsu,97,117","^FF1493");
+			callsub L_Mark, F_Navi("Vendedor de herramientas","amatsu,97,117","^FF1493");
 			viewpoint 1,97,117,3,0xFF1493;
 			break;
 		case 5:
-			callsub L_Mark, F_Navi("Amatsu Palace","amatsu,87,235","^8B4513");
+			callsub L_Mark, F_Navi("Palacio de Amatsu","amatsu,87,235","^8B4513");
 			viewpoint 1,87,235,4,0x8B4513;
 			break;
 		case 6:
-			callsub L_Mark, F_Navi("Chef Assistant","amatsu,206,150","^8A2BE2");
+			callsub L_Mark, F_Navi("Asistente de cocina","amatsu,206,150","^8A2BE2");
 			viewpoint 1,206,150,5,0x8A2BE2;
 			break;
 		case 7:
-			callsub L_Mark, F_Navi("Ninja Guild Building","amatsu,148,137","^4B0082");
+			callsub L_Mark, F_Navi("Edificio del Gremio Ninja","amatsu,148,137","^4B0082");
 			viewpoint 1,148,137,6,0x4B0082;
 			break;
 		case 8:
-			callsub L_Mark, F_Navi("Sea Captain","amatsu,195,79","^00BFFF");
+			callsub L_Mark, F_Navi("Capitán del Mar","amatsu,195,79","^00BFFF");
 			viewpoint 1,195,79,7,0x00BFFF;
 			break;
 		case 9:
 			mes "[Amachang]";
-			mes "I'll remove all marks from your mini-map.";
-			mes "Is there anything else I can do for you?";
+			mes "Voy a quitar todas las marcas de tu mini-mapa.";
+			mes "¿Hay algo más en lo que pueda ayudarte?";
 			viewpoint 2,1,1,0,0xFFFFFF;
 			viewpoint 2,1,1,1,0xFFFFFF;
 			viewpoint 2,1,1,2,0xFFFFFF;
@@ -79,15 +81,15 @@ amatsu,202,91,3	script	Amatsu Guide#amatsu	758,{
 			break;
 		case 10:
 			mes "[Amachang]";
-			mes "Enjoy your trip~!!";
+			mes "¡Disfruta tu viaje~!!";
 			close;
 		}
 	}
 	end;
 L_Mark:
 	mes "[Amachang]";
-	mes "The "+getarg(0)+" is";
-	mes "marked on your mini-map.";
-	mes "Is there anything else I can do for you?";
+	mes "La "+getarg(0)+" está";
+	mes "marcada en tu mini-mapa.";
+	mes "¿Hay algo más en lo que pueda ayudarte?";
 	return;
 }

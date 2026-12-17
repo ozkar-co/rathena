@@ -8,160 +8,160 @@
 //============================================================
 
 //= NPCs
-dali,130,107,6	script	Adventurer Leon	945,{
+dali,130,107,6	script	Aventurero Leon	945,{
 	if (BaseLevel < 99) {
-		mes "[Adventurer Leon]";
-		mes "You know... this place doesn't seem to be safe for you. Please return to me once you have achieved ^0000FFLevel 99^000000 or higher.";
+		mes "[Aventurero Leon]";
+		mes "Sabes... este lugar no parece ser seguro para ti. Por favor, regresa a mí una vez que hayas alcanzado el ^0000FFNivel 99^000000 o superior.";
 		close;
 	}
 	if (saramemory == 1) {
-		mes "[Adventurer Leon]";
-		mes "I am not sure you have fully explored the crack in space and time yet. Perhaps you should look a bit further into it.";
+		mes "[Aventurero Leon]";
+		mes "No estoy seguro de que hayas explorado completamente la grieta en el espacio y el tiempo todavía. Tal vez deberías examinarla un poco más a fondo.";
 		close;
 	}
 	if (saramemory == 2) {
-		mes "[Adventurer Leon]";
-		mes "What did you see in there?!";
+		mes "[Aventurero Leon]";
+		mes "¿Qué viste allí?!";
 		next;
-		mes "[Adventurer Leon]";
-		mes "Hrumph, Sara Irene?! She's one of the 12 Valkyries. I didn't know her story was that tragic...";
+		mes "[Aventurero Leon]";
+		mes "¡Hrumph, Sara Irene?! Es una de las 12 Valquirias. No sabía que su historia fuera tan trágica...";
 		next;
-		mes "[Adventurer Leon]";
-		mes "It seems that you caused a huge misunderstanding between her and her father.";
+		mes "[Aventurero Leon]";
+		mes "Parece que causaste un gran malentendido entre ella y su padre.";
 		next;
-		mes "[Adventurer Leon]";
-		mes "You should not blame yourself for what occurred, or all the blood that was spilled. It seems that the events that day were fated to happen no matter who was there.";
+		mes "[Aventurero Leon]";
+		mes "No deberías culparte a ti mismo por lo que ocurrió, ni por toda la sangre que se derramó. Parece que los acontecimientos de ese día estaban destinados a suceder sin importar quién estuviera allí.";
 		next;
-		mes "[Adventurer Leon]";
-		mes "Please don't tell anyone about your time travelling adventure. We can't have anyone thinking you more important than old Leon. Plus they wouldn't believe such a story anyway.";
+		mes "[Aventurero Leon]";
+		mes "Por favor, no le cuentes a nadie sobre tu aventura viajando en el tiempo. No podemos permitir que alguien piense que eres más importante que el viejo León. Además, de todas formas no creerían tal historia.";
 		next;
 		set saramemory,3;
 		erasequest 15003;
 		getexp 770000,1000000;
-		mes "[Adventurer Leon]";
-		mes "I think in about 20 hours after you last entered the rift, it will be stable enough for you to transverse it again.";
+		mes "[Aventurero Leon]";
+		mes "Creo que dentro de unas 20 horas después de que entraste por última vez en la grieta, estará lo suficientemente estable como para que la atravieses de nuevo.";
 		close;
 	}
 	if (saramemory == 3) {
 		if ((checkquest(15002,PLAYTIME) == 0) || (checkquest(15002,PLAYTIME) == 1)) {
-			mes "[Adventurer Leon]";
-			mes "I think in about 20 hours after you last entered the rift, it will be stable enough for you to transverse it again.";
+			mes "[Aventurero Leon]";
+			mes "Creo que dentro de unas 20 horas después de que entraste por última vez en la grieta, estará lo suficientemente estable como para que la atravieses de nuevo.";
 			close;
 		}
 		if (checkquest(15002,PLAYTIME) == 2) {
 			erasequest 15002;
-			mes "^0000FF[ Sara's Memories ] Cooldown has been cleared. It is now possible to use the dimensional device again.^000000";
+			mes "^0000FF[ Los recuerdos de Sara ] El tiempo de recarga ha sido reiniciado. Ahora es posible usar el dispositivo dimensional nuevamente.^000000";
 			next;
 		}
-		mes "[Adventurer Leon]";
-		mes "You wish to relive the past again?";
+		mes "[Aventurero Leon]";
+		mes "¿Deseas revivir el pasado de nuevo?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("Sí:No")) {
 		case 1:
-			mes "[Adventurer Leon]";
-			mes "Please venture through the dimensional device and report to me what you find within.";
+			mes "[Aventurero Leon]";
+			mes "Por favor, aventúrate a través del dispositivo dimensional y repórtame lo que encuentres dentro.";
 			next;
 			set saramemory,4;
 			setquest 15003;
-			mes "[Adventurer Leon]";
-			mes "Though I should warn you. It might be unstable. Make sure you enter as soon as you can.";
+			mes "[Aventurero Leon]";
+			mes "Aunque debería advertirte. Podría ser inestable. Asegúrate de entrar tan pronto como puedas.";
 			close;
 		case 2:
-			mes "[Adventurer Leon]";
-			mes "Well... I can't force you. But if you ever find the courage please talk to me again.";
+			mes "[Aventurero Leon]";
+			mes "Bueno... no puedo obligarte. Pero si alguna vez encuentras el valor, por favor vuelve a hablar conmigo.";
 			close;
 		}
 	}
 	if (saramemory == 4) {
 		if ((checkquest(15002,PLAYTIME) == 0) || (checkquest(15002,PLAYTIME) == 1)) {
-			mes "[Adventurer Leon]";
-			mes "I am not sure you have fully explored the crack in space and time yet. Perhaps you should look a bit further into it.";
+			mes "[Aventurero Leon]";
+			mes "No estoy seguro de que hayas explorado completamente la grieta en el espacio y el tiempo todavía. Tal vez deberías examinarla un poco más a fondo.";
 			close;
 		}
 		if (checkquest(15002,PLAYTIME) == 2) {
 			erasequest 15002;
-			mes "^0000FF[ Sara's Memories ] Cooldown has been cleared. It is now possible to use the dimensional device again.^000000";
+			mes "^0000FF[ Los recuerdos de Sara ] El tiempo de recarga ha sido reiniciado. Ahora es posible usar el dispositivo dimensional nuevamente.^000000";
 			next;
 		}
-		mes "[Adventurer Leon]";
-		mes "I am not sure you have fully explored the crack in space and time yet. Perhaps you should look a bit further into it.";
+		mes "[Aventurero Leon]";
+		mes "No estoy seguro de que hayas explorado completamente la grieta en el espacio y el tiempo todavía. Tal vez deberías examinarla un poco más a fondo.";
 		next;
-		switch(select("Okay:Give up")) {
+		switch(select("Está bien: Rendirse")) {
 		case 1:
-			mes "[Adventurer Leon]";
-			mes "I am glad to hear that! Maybe someday you can be as brave as old Leon the Lion!";
+			mes "[Aventurero Leon]";
+			mes "¡Me alegra escuchar eso! ¡Quizás algún día puedas ser tan valiente como el viejo León León!";
 			close;
 		case 2:
 			set saramemory,3;
 			erasequest 15003;
-			mes "[Adventurer Leon]";
-			mes "Well... I can't force you. But if you ever find the courage please talk to me again.";
+			mes "[Aventurero Leon]";
+			mes "Bueno... no puedo obligarte. Pero si alguna vez encuentras el valor, por favor vuelve a hablar conmigo.";
 			close;
 		}
 	}
 	if (saramemory == 5) {
-		mes "[Adventurer Leon]";
-		mes "What did you see in there?!";
+		mes "[Aventurero Leon]";
+		mes "¿Qué viste allí?!";
 		next;
-		mes "[Adventurer Leon]";
-		mes "Hrumph, Sara Irene?! She's one of the 12 Valkyries. I didn't know her story was that tragic...";
+		mes "[Aventurero Leon]";
+		mes "¡Hrumph, Sara Irene?! Es una de las 12 Valquirias. No sabía que su historia fuera tan trágica...";
 		next;
-		mes "[Adventurer Leon]";
-		mes "It seems that you caused a huge misunderstanding between her and her father.";
+		mes "[Aventurero Leon]";
+		mes "Parece que causaste un gran malentendido entre ella y su padre.";
 		next;
-		mes "[Adventurer Leon]";
-		mes "You should not blame yourself for what occurred, or all the blood that was spilled. It seems that the events that day were fated to happen no matter who was there.";
+		mes "[Aventurero Leon]";
+		mes "No deberías culparte a ti mismo por lo que ocurrió, ni por toda la sangre que se derramó. Parece que los acontecimientos de ese día estaban destinados a suceder sin importar quién estuviera allí.";
 		next;
-		mes "[Adventurer Leon]";
-		mes "Please don't tell anyone about your time travelling adventure. We can't have anyone thinking you more important than old Leon. Plus they wouldn't believe such a story anyway.";
+		mes "[Aventurero Leon]";
+		mes "Por favor, no le cuentes a nadie sobre tu aventura viajando en el tiempo. No podemos permitir que alguien piense que eres más importante que el viejo León. Además, de todas formas no creerían tal historia.";
 		next;
 		set saramemory,3;
 		erasequest 15003;
 		getexp 550000,550000;
-		mes "[Adventurer Leon]";
-		mes "I think in about 20 hours after you last entered the rift, it will be stable enough for you to transverse it again.";
+		mes "[Aventurero Leon]";
+		mes "Creo que dentro de unas 20 horas después de que entraste por última vez en la grieta, estará lo suficientemente estable como para que la atravieses de nuevo.";
 		close;
 	}
-	mes "[Adventurer Leon]";
-	mes "Excuse my rudeness! I am Pon de Leon, the famous adventurer!";
+	mes "[Aventurero Leon]";
+	mes "¡Disculpa mi grosería! ¡Soy Pon de León, el famoso aventurero!";
 	next;
-	mes "[Adventurer Leon]";
-	mes "My friends call me Leon the Lion! For my tough appearance and attitude. Plus I have quite the bite!";
+	mes "[Aventurero Leon]";
+	mes "¡Mis amigos me llaman León el León! Por mi apariencia y actitud dura. ¡Además, tengo una mordida bastante fuerte!";
 	next;
-	mes "[Adventurer Leon]";
-	mes "You know, this is such a strange location...";
+	mes "[Aventurero Leon]";
+	mes "Sabes, este es un lugar tan extraño...";
 	next;
-	mes "[Adventurer Leon]";
-	mes "As you explore it you start to see cracks in space and time. Each one covered by a dimensional device.";
+	mes "[Aventurero Leon]";
+	mes "A medida que lo exploras comienzas a ver grietas en el espacio y el tiempo. Cada una cubierta por un dispositivo dimensional.";
 	next;
-	mes "[Adventurer Leon]";
-	mes "For example, I think I have caught glimpses of Payon through the one closest to us. But it doesn't seem right. Almost like it is a little bit older than it should be.";
+	mes "[Aventurero Leon]";
+	mes "Por ejemplo, creo que he vislumbrado a Payon a través del más cercano a nosotros. Pero no parece correcto. Casi como si fuera un poco más viejo de lo que debería ser.";
 	next;
-	mes "[Adventurer Leon]";
-	mes "I want to explore it, but with my old age and my knees I don't seem to be quite up to the task.";
+	mes "[Aventurero Leon]";
+	mes "Quiero explorarlo, pero con mi edad y mis rodillas no parece que pueda estar a la altura de la tarea.";
 	next;
-	mes "[Adventurer Leon]";
-	mes "So, I would like to ask something of you.";
+	mes "[Aventurero Leon]";
+	mes "Entonces, me gustaría pedirte algo.";
 	next;
-	mes "[Adventurer Leon]";
-	mes "Please venture through the dimensional device and report to me what you find within.";
+	mes "[Aventurero Leon]";
+	mes "Por favor, aventúrate a través del dispositivo dimensional y repórtame lo que encuentres dentro.";
 	next;
 	set saramemory,1;
 	setquest 15003;
-	mes "[Adventurer Leon]";
-	mes "Though; I should warn you. It might be unstable. Make sure you enter as soon as you can.";
+	mes "[Aventurero Leon]";
+	mes "Aunque; debería advertirte. Podría estar inestable. Asegúrate de entrar tan pronto como puedas.";
 	close;
 }
 
 dali,139,118,4	script	Dimensional Device#sara	10007,{
 	if (BaseLevel < 99) {
-		mes "[Adventurer Leon]";
-		mes "Hey! You are too young to be playing with that! Come back when you are at least ^0000FFLevel 99^000000!";
+		mes "[Aventurero Leon]";
+		mes "¡Oye! ¡Eres demasiado joven para estar jugando con eso! ¡Vuelve cuando tengas al menos ^0000FFNivel 99^000000!";
 		close;
 	}
 	if ((saramemory < 1) || (saramemory == 2) || (saramemory == 3) || (saramemory == 5)) {
-		mes "[Adventurer Leon]";
-		mes "Before you go playing around with that; Why don't you come over here and talk to me?";
+		mes "[Aventurero Leon]";
+		mes "Antes de que empieces a jugar con eso; ¿Por qué no vienes aquí y hablas conmigo?";
 		close;
 	}
 
@@ -174,8 +174,8 @@ dali,139,118,4	script	Dimensional Device#sara	10007,{
 		set .@md_name$,"Sara's Memories";
 
 		if (!.@party_id) {
-			mes "[Adventurer Leon]";
-			mes "Before you enter you need to organize a party! Don't you know how? Type /organize PARTYNAMEHERE.";
+			mes "[Aventurero Leon]";
+			mes "¡Antes de entrar necesitas organizar un grupo! ¿No sabes cómo? Escribe /organize NOMBNOMBREDELGRUPO.";
 			close;
 		}
 
@@ -187,186 +187,186 @@ dali,139,118,4	script	Dimensional Device#sara	10007,{
 		switch(select(.@menu$)) {
 		case 1:
 			if (instance_create(.@md_name$) < 0) {
-				mes "Party Name: "+.@p_name$;
-				mes "Party Leader: "+strcharinfo(0);
-				mes "^0000ff"+.@md_name$+" ^000000- Reservation Failed!";
+				mes "Nombre del grupo:"+.@p_name$;
+				mes "Líder del grupo:"+strcharinfo(0);
+				mes "^0000ff"+.@md_name$+"^000000- ¡Reserva fallida!";
 				close;
 			}
-			mes "^FF0000The dimensional device boots up cleanly. Use the device to enter the crack in space and time.^000000";
+			mes "^FF0000El dispositivo dimensional se enciende limpiamente. Usa el dispositivo para entrar en la grieta en el espacio y el tiempo.^000000";
 			close;
 		case 2:
 			switch(instance_enter(.@md_name$)) {
 			case IE_OTHER:
-				mes "An unknown error has occurred.";
+				mes "Ocurrió un error desconocido.";
 				close;
 			case IE_NOINSTANCE:
-				mes "The memorial dungeon "+.@md_name$+" does not exist.";
-				mes "The party leader did not generate the dungeon yet.";
+				mes "La mazmorra conmemorativa"+.@md_name$+"no existe.";
+				mes "El líder del grupo aún no ha generado la mazmorra.";
 				close;
 			case IE_NOMEMBER:
-				mes "Only the registered members can enter the instance "+.@md_name$+".";
+				mes "Solo los miembros registrados pueden ingresar a la instancia"+.@md_name$+".";
 				close;
 			case IE_OK:
-				mapannounce "dali",strcharinfo(0)+", member of the party "+.@p_name$+" entered the instance "+.@md_name$+".",bc_map,"0x00ff99";
+				mapannounce "dali",strcharinfo(0)+", miembro del grupo"+.@p_name$+"entró en la instancia"+.@md_name$+".",bc_map,"0x00ff99";
 				setquest 15002;
 				end;
 			}
 		case 3:
-			mes "^FF0000The party leader did not boot up the dimensional device.^000000";
+			mes "El líder del grupo no encendió el dispositivo dimensional.";
 			close;
 		}
 	} else if (.@ins_sara_time == 0 || .@ins_sara_time == 1) {
-		mes "[Adventurer Leon]";
-		mes "I think in about 20 hours after you last entered the rift, it will be stable enough for you to transverse it again.";
+		mes "[Aventurero Leon]";
+		mes "Creo que dentro de unas 20 horas después de que entraste por última vez en la grieta, estará lo suficientemente estable como para que la atravieses de nuevo.";
 		close;
 	}
 	else {
 		erasequest 15002;
-		mes "^0000FF[ Sara's Memories ] Cooldown has been cleared. It is now possible to use the dimensional device again.^000000";
+		mes "^0000FF[ Los recuerdos de Sara ] El tiempo de recarga ha sido reiniciado. Ahora es posible usar el dispositivo dimensional nuevamente.^000000";
 		close;
 	}
 }
 
-1@sara,260,156,6	script	A Girl#01	668,{
+1@sara,260,156,6	script	Una chica#01	668,{
 	if (is_party_leader() == true) {
-		unittalk getcharid(3),"Where am I?";
+		unittalk getcharid(3),"¿Dónde estoy?";
 		mes "["+strcharinfo(0)+"]";
-		mes "Where am I?";
+		mes "¿Dónde estoy?";
 		next;
 		cutin "sara_9sara1",2;
-		npctalk "Hello! This is the village of Payon. You don't seem to be from around here...";
-		mes "[A Girl]";
-		mes "Hello! This is the village of Payon. You don't seem to be from around here...";
+		npctalk "¡Hola! Este es el pueblo de Payon. Parece que no eres de por aquí...";
+		mes "[Una Chica]";
+		mes "¡Hola! Este es el pueblo de Payon. Parece que no eres de por aquí...";
 		next;
-		unittalk getcharid(3),"Are you from here? You don't seem to quite match the locals either.";
+		unittalk getcharid(3),"¿Eres de aquí? Tampoco pareces encajar del todo con los locales.";
 		mes "["+strcharinfo(0)+"]";
-		mes "Are you from here? You don't seem to quite match the locals either.";
+		mes "¿Eres de aquí? Tampoco pareces encajar del todo con los locales.";
 		next;
-		npctalk "Yes! I was born here! My name is Sara, Sara Irene!";
-		mes "[A Girl]";
-		mes "Yes! I was born here! My name is Sara, Sara Irene!";
+		npctalk "¡Sí! ¡Nací aquí! ¡Mi nombre es Sara, Sara Irene!";
+		mes "[Una Chica]";
+		mes "¡Sí! ¡Nací aquí! ¡Mi nombre es Sara, Sara Irene!";
 		next;
-		setnpcdisplay(instance_npcname("A Girl#01"),"Sara Irene");
-		npctalk "My father is doyen of this village! I just take after my mother.";
+		setnpcdisplay(instance_npcname("Una chica#01"),"Sara Irene");
+		npctalk "¡Mi padre es el decano de este pueblo! Yo solo me parezco a mi madre.";
 		mes "[Sara Irene]";
-		mes "My father is doyen of this village! I just take after my mother.";
+		mes "¡Mi padre es el decano de este pueblo! Yo solo me parezco a mi madre.";
 		next;
-		unittalk getcharid(3),"Oh! I am sorry! Uh... Why are you standing out here all alone?";
+		unittalk getcharid(3),"¡Oh! ¡Lo siento! Eh... ¿Por qué estás afuera aquí solo?";
 		mes "["+strcharinfo(0)+"]";
-		mes "Oh! I am sorry! Uh... Why are you standing out here all alone?";
+		mes "¡Oh! ¡Lo siento! Eh... ¿Por qué estás afuera aquí solo?";
 		next;
-		npctalk "I am waiting for my father. He said that he will be here soon.";
+		npctalk "Estoy esperando a mi padre. Dijo que estará aquí pronto.";
 		mes "[Sara Irene]";
-		mes "I am waiting for my father. He said that he will be here soon.";
+		mes "Estoy esperando a mi padre. Dijo que estará aquí pronto.";
 		next;
 		donpcevent instance_npcname("Doyen Irene#01", instance_id())+"::OnEnable";
-		mapannounce instance_mapname("1@sara"), "An older man exits the house. Sara's face brightens at the sight of him.",bc_area,"0xffffff";
-		mes "^FF0000An older man exits the house. Sara's face brightens at the sight of him.^000000";
+		mapannounce instance_mapname("1@sara"), "Un hombre mayor sale de la casa. El rostro de Sara se ilumina al verlo.",bc_area,"0xffffff";
+		mes "^FF0000Un hombre mayor sale de la casa. El rostro de Sara se ilumina al verlo.^000000";
 		next;
-		npctalk "Hi Daddy!";
+		npctalk "¡Hola, papi!";
 		mes "[Sara Irene]";
-		mes "Hi Daddy!";
+		mes "¡Hola, papi!";
 		next;
 		cutin "sara_elder_irine1",2;
-		npctalk "Sweetheart you look so happy.", instance_npcname("Doyen Irene#01", instance_id());
-		mes "[Doyen Irene]";
-		mes "Sweetheart you look so happy.";
+		npctalk "Cariño, te ves tan feliz.", instance_npcname("Doyen Irene#01", instance_id());
+		mes "[Decana Irene]";
+		mes "Cariño, te ves tan feliz.";
 		next;
 		cutin "sara_9sara1",2;
-		npctalk "You said you would come back soon! I waited for you and you lied!";
+		npctalk "¡Dijiste que volverías pronto! Te esperé y mentiste!";
 		mes "[Sara Irene]";
-		mes "You said you would come back soon! I waited for you and you lied!";
+		mes "¡Dijiste que volverías pronto! Te esperé y mentiste!";
 		next;
 		cutin "sara_elder_irine1",2;
-		npctalk "Sweetheart, I am sorry I made you wait so long. The meeting with the village elders took longer than expected.", instance_npcname("Doyen Irene#01", instance_id());
-		mes "[Doyen Irene]";
-		mes "Sweetheart, I am sorry I made you wait so long. The meeting with the village elders took longer than expected.";
+		npctalk "Cariño, siento haberte hecho esperar tanto. La reunión con los ancianos del pueblo duró más de lo esperado.", instance_npcname("Doyen Irene#01", instance_id());
+		mes "[Decana Irene]";
+		mes "Cariño, siento haberte hecho esperar tanto. La reunión con los ancianos del pueblo duró más de lo esperado.";
 		next;
 		cutin "sara_9sara1",2;
-		npctalk "I hate those old fogeys.";
+		npctalk "Odio a esos vejestorios.";
 		mes "[Sara Irene]";
-		mes "I hate those old fogeys.";
+		mes "Odio a esos vejestorios.";
 		next;
 		cutin "sara_elder_irine1",2;
-		npctalk "Don't say that sweetheart... Who is this with you?", instance_npcname("Doyen Irene#01", instance_id());
-		mes "[Doyen Irene]";
-		mes "Don't say that sweetheart... Who is this with you?";
+		npctalk "No digas eso, cariño... ¿Quién está contigo?", instance_npcname("Doyen Irene#01", instance_id());
+		mes "[Decana Irene]";
+		mes "No digas eso, cariño... ¿Quién está contigo?";
 		next;
-		mapannounce instance_mapname("1@sara"), "Doyen Irene stares at you with fire in his eyes.",bc_area,"0xffffff";
-		mes "^FF0000Doyen Irene stares at you with fire in his eyes.^000000";
+		mapannounce instance_mapname("1@sara"), "Doyen Irene te mira con fuego en los ojos.",bc_area,"0xffffff";
+		mes "^FF0000Doyen Irene te mira con fuego en los ojos.^000000";
 		next;
-		mapannounce instance_mapname("1@sara"), "Sara starts humming and singing softly to herself. She picks some wild flowers nearby and presents them to the Doyen.",bc_area,"0xffffff";
-		mes "^FF0000Sara starts humming and singing softly to herself. She picks some wild flowers nearby and presents them to the Doyen.^000000";
+		mapannounce instance_mapname("1@sara"), "Sara comienza a tararear y cantar suavemente para sí misma. Recoge algunas flores silvestres cercanas y se las presenta al Decano.",bc_area,"0xffffff";
+		mes "Sara comienza a tararear y cantar suavemente para sí misma. Recoge algunas flores silvestres cercanas y se las presenta al Decano.";
 		next;
 		cutin "sara_9sara1",2;
-		npctalk "Here you go daddy!";
+		npctalk "¡Aquí tienes, papi!";
 		mes "[Sara Irene]";
-		mes "Here you go daddy!";
+		mes "¡Aquí tienes, papi!";
 		next;
 		cutin "sara_elder_irine1",2;
-		npctalk "Oh Sara, may I have them?", instance_npcname("Doyen Irene#01", instance_id());
-		mes "[Doyen Irene]";
-		mes "Oh Sara, may I have them?";
+		npctalk "Oh Sara, ¿puedo tenerlos?", instance_npcname("Doyen Irene#01", instance_id());
+		mes "[Decana Irene]";
+		mes "Oh Sara, ¿puedo tenerlos?";
 		next;
 		cutin "sara_9sara1",2;
-		npctalk "Of course silly daddy!";
+		npctalk "¡Por supuesto, papi tonto!";
 		mes "[Sara Irene]";
-		mes "Of course silly daddy!";
+		mes "¡Por supuesto, papi tonto!";
 		next;
-		mapannounce instance_mapname("1@sara"), "After being given the flowers the Doyen's mood seems to greatly improve.",bc_area,"0xffffff";
-		mes "^FF0000After being given the flowers the Doyen's mood seems to greatly improve.^000000";
+		mapannounce instance_mapname("1@sara"), "Después de recibir las flores, el estado de ánimo del Decano parece mejorar considerablemente.",bc_area,"0xffffff";
+		mes "^FF0000Después de recibir las flores, parece que el humor del Decano mejora mucho.^000000";
 		next;
 		cutin "sara_elder_irine1",2;
-		npctalk "Alright my princess, where should we go now?", instance_npcname("Doyen Irene#01", instance_id());
-		mes "[Doyen Irene]";
-		mes "Alright my princess, where should we go now?";
+		npctalk "Muy bien, mi princesa, ¿a dónde vamos ahora?", instance_npcname("Doyen Irene#01", instance_id());
+		mes "[Decana Irene]";
+		mes "Muy bien, mi princesa, ¿a dónde vamos ahora?";
 		next;
 		cutin "sara_9sara1",2;
-		npctalk "Oh daddy! Lets go to the top of that hill over there!";
+		npctalk "¡Oh, papi! ¡Vamos a la cima de esa colina allá!";
 		mes "[Sara Irene]";
-		mes "Oh daddy! Lets go to the top of that hill over there!";
+		mes "¡Oh, papi! ¡Vamos a la cima de esa colina allá!";
 		next;
 		cutin "sara_elder_irine1",2;
-		npctalk "Hah! Ok, hold onto me tight!", instance_npcname("Doyen Irene#01", instance_id());
-		mes "[Doyen Irene]";
-		mes "Hah! Ok, hold onto me tight!";
+		npctalk "¡Ja! ¡Ok, agárrate fuerte a mí!", instance_npcname("Doyen Irene#01", instance_id());
+		mes "[Decana Irene]";
+		mes "¡Ja! ¡Ok, agárrate fuerte a mí!";
 		next;
 		cutin "sara_elder_irine1",255;
-		donpcevent instance_npcname("A Girl#01", instance_id())+"::OnDisable";
+		donpcevent instance_npcname("Una chica#01", instance_id())+"::OnDisable";
 		donpcevent instance_npcname("Doyen Irene#01", instance_id())+"::OnDisable";
-		donpcevent instance_npcname("Strange Old Man#01", instance_id())+"::OnEnable";
-		donpcevent instance_npcname("Mysterious Old Man#02", instance_id())+"::OnEnable";
-		mapannounce instance_mapname("1@sara"), "As they wander off you hear strange voices from around the corner...",bc_area,"0xffffff";
-		mes "^FF0000As they wander off you hear strange voices from around the corner...^000000";
+		donpcevent instance_npcname("Strange Anciano#01", instance_id())+"::OnEnable";
+		donpcevent instance_npcname("Mysterious Anciano#02", instance_id())+"::OnEnable";
+		mapannounce instance_mapname("1@sara"), "Mientras se alejan, escuchas voces extrañas desde la esquina...",bc_area,"0xffffff";
+		mes "Mientras se alejan, escuchas voces extrañas desde la esquina...";
 		next;
-		npctalk "I can feel Sara's power growing. We cannot just stand by and let her achieve her full potential!", instance_npcname("Strange Old Man#01", instance_id());
-		mes "[Strange Old Man]";
-		mes "I can feel Sara's power growing. We cannot just stand by and let her achieve her full potential!";
+		npctalk "Puedo sentir que el poder de Sara está creciendo. ¡No podemos simplemente quedarnos de brazos cruzados y dejar que ella alcance todo su potencial!", instance_npcname("Strange Anciano#01", instance_id());
+		mes "[Hombre Viejo Extraño]";
+		mes "Puedo sentir que el poder de Sara está creciendo. ¡No podemos simplemente quedarnos de brazos cruzados y dejar que ella alcance todo su potencial!";
 		next;
-		npctalk "She was born under a bad sign and her mother isn't even one of us!", instance_npcname("Mysterious Old Man#02", instance_id());
-		mes "[Mysterious Old Man]";
-		mes "She was born under a bad sign and her mother isn't even one of us!";
+		npctalk "¡Ella nació bajo un mal signo y su madre ni siquiera es una de nosotras!", instance_npcname("Mysterious Anciano#02", instance_id());
+		mes "[Hombre Viejo Misterioso]";
+		mes "¡Ella nació bajo un mal signo y su madre ni siquiera es una de nosotras!";
 		next;
-		npctalk "Someday she will cause blood to flow in our streets.", instance_npcname("Mysterious Old Man#02", instance_id());
-		mes "[Mysterious Old Man]";
-		mes "Someday she will cause blood to flow in our streets.";
+		npctalk "Algún día ella hará que la sangre corra en nuestras calles.", instance_npcname("Mysterious Anciano#02", instance_id());
+		mes "[Hombre Viejo Misterioso]";
+		mes "Algún día ella hará que la sangre corra en nuestras calles.";
 		next;
-		npctalk "We have to do something before the Holy creatures select her. I asked 'HIM' to take care of it.", instance_npcname("Strange Old Man#01", instance_id());
-		mes "[Strange Old Man]";
-		mes "We have to do something before the Holy creatures select her. I asked 'HIM' to take care of it.";
+		npctalk "Tenemos que hacer algo antes de que las criaturas Santas la seleccionen. Le pedí 'A ÉL' que se encargara de ello.", instance_npcname("Strange Anciano#01", instance_id());
+		mes "[Hombre Viejo Extraño]";
+		mes "Tenemos que hacer algo antes de que las criaturas Santas la seleccionen. Le pedí 'A ÉL' que se encargara de ello.";
 		next;
-		npctalk "We will see... I look forward to hearing the bad news that has befallen her...", instance_npcname("Mysterious Old Man#02", instance_id());
-		mes "[Mysterious Old Man]";
-		mes "We will see... I look forward to hearing the bad news that has befallen her...";
+		npctalk "Ya veremos... Espero con ansias escuchar las malas noticias que le han ocurrido...", instance_npcname("Mysterious Anciano#02", instance_id());
+		mes "[Hombre Viejo Misterioso]";
+		mes "Ya veremos... Espero con ansias escuchar las malas noticias que le han ocurrido...";
 		next;
-		donpcevent instance_npcname("Strange Old Man#01", instance_id())+"::OnDisable";
-		donpcevent instance_npcname("Mysterious Old Man#02", instance_id())+"::OnDisable";
+		donpcevent instance_npcname("Strange Anciano#01", instance_id())+"::OnDisable";
+		donpcevent instance_npcname("Mysterious Anciano#02", instance_id())+"::OnDisable";
 		enablenpc instance_npcname("#sara_warp01");
 		donpcevent instance_npcname("Sara Irene#01", instance_id())+"::OnEnable";
 		donpcevent instance_npcname("Sara's Mother", instance_id())+"::OnEnable";
 		donpcevent instance_npcname("Doyen Irene#02", instance_id())+"::OnEnable";
-		mapannounce instance_mapname("1@sara"), "The old men wander off. It seems Sara might be in danger. We have to do something!",bc_area,"0xffffff";
-		mes "^FF0000The old men wander off. It seems Sara might be in danger. We have to do something!^000000";
+		mapannounce instance_mapname("1@sara"), "Los ancianos se alejan. Parece que Sara podría estar en peligro. ¡Tenemos que hacer algo!",bc_area,"0xffffff";
+		mes "Los hombres mayores se alejan. Parece que Sara podría estar en peligro. ¡Tenemos que hacer algo!";
 		close;
 	}
 	else {
@@ -375,10 +375,10 @@ dali,139,118,4	script	Dimensional Device#sara	10007,{
 
 OnInstanceInit:
 OnEnable:
-	enablenpc instance_npcname("A Girl#01");
+	enablenpc instance_npcname("Una chica#01");
 	end;
 OnDisable:
-	disablenpc instance_npcname("A Girl#01");
+	disablenpc instance_npcname("Una chica#01");
 	end;
 }
 
@@ -394,102 +394,102 @@ OnEnable:
 	end;
 }
 
-1@sara,260,156,4	script	Strange Old Man#01	-1,{
+1@sara,260,156,4	script	Strange Anciano#01	-1,{
 	end;
 
 OnInstanceInit:
 OnDisable:
-	disablenpc instance_npcname("Strange Old Man#01");
+	disablenpc instance_npcname("Strange Anciano#01");
 	end;
 OnEnable:
-	enablenpc instance_npcname("Strange Old Man#01");
+	enablenpc instance_npcname("Strange Anciano#01");
 	end;
 }
 
-1@sara,260,156,4	script	Mysterious Old Man#02	-1,{
+1@sara,260,156,4	script	Mysterious Anciano#02	-1,{
 	end;
 
 OnInstanceInit:
 OnDisable:
-	disablenpc instance_npcname("Mysterious Old Man#02");
+	disablenpc instance_npcname("Mysterious Anciano#02");
 	end;
 OnEnable:
-	enablenpc instance_npcname("Mysterious Old Man#02");
+	enablenpc instance_npcname("Mysterious Anciano#02");
 	end;
 }
 
 1@sara,107,325,6	script	Sara Irene#01	668,{
 	if (is_party_leader() == true) {
 		cutin "sara_9sara1",2;
-		npctalk "Oh! Hello again! I remember you, what's up?";
+		npctalk "¡Oh! ¡Hola de nuevo! Te recuerdo, ¿qué tal?";
 		mes "[Sara Irene]";
-		mes "Oh! Hello again! I remember you, what's up?";
+		mes "¡Oh! ¡Hola de nuevo! Te recuerdo, ¿qué tal?";
 		next;
-		npctalk "I am here to give flowers to my mommy!";
+		npctalk "¡Estoy aquí para darle flores a mi mami!";
 		mes "[Sara Irene]";
-		mes "I am here to give flowers to my mommy!";
+		mes "¡Estoy aquí para darle flores a mi mami!";
 		next;
-		mapannounce instance_mapname("1@sara"), "Sara leaps forward to open the door, flowers at the ready.",bc_area,"0xffffff";
-		mes "^FF0000Sara leaps forward to open the door, flowers at the ready.^000000";
+		mapannounce instance_mapname("1@sara"), "Sara da un salto hacia adelante para abrir la puerta, con las flores listas.",bc_area,"0xffffff";
+		mes "Sara salta hacia adelante para abrir la puerta, con las flores listas.";
 		next;
-		npctalk "Mom! Dad! Look what I found!";
+		npctalk "¡Mamá! ¡Papá! ¡Miren lo que encontré!";
 		mes "[Sara Irene]";
-		mes "Mom! Dad! Look what I found!";
+		mes "¡Mamá! ¡Papá! ¡Miren lo que encontré!";
 		next;
 		playBGMall "37",instance_mapname("1@sara");
 		cutin "sara_9sara1",255;
 		cutin "sara_momdie",4;
-		mapannounce instance_mapname("1@sara"), "The door opens to reveal a woman near death laying on the floor and the Doyen standing over the woman with a bloody sword.",bc_area,"0xffffff";
-		mes "^FF0000The door opens to reveal a woman near death laying on the floor and the Doyen standing over the woman with a bloody sword.^000000";
+		mapannounce instance_mapname("1@sara"), "La puerta se abre y revela a una mujer al borde de la muerte tendida en el suelo y al Doyen de pie sobre ella con una espada ensangrentada.",bc_area,"0xffffff";
+		mes "^FF0000 La puerta se abre y revela a una mujer casi mortal tendida en el suelo y al Decano de pie sobre la mujer con una espada ensangrentada. ^000000";
 		next;
 		npctalk "...";
 		mes "[Sara Irene]";
 		mes "...";
 		next;
-		npctalk "Sara...Ru-...away...", instance_npcname("Sara's Mother", instance_id());
-		mes "[Sara's Mother]";
-		mes "Sara...Ru-...away...";
+		npctalk "Sara...Hu-...escapa...", instance_npcname("Sara's Mother", instance_id());
+		mes "[La madre de Sara]";
+		mes "Sara...Hu-...escapa...";
 		next;
 		npctalk "...";
 		mes "[Sara Irene]";
 		mes "...";
 		next;
-		mapannounce instance_mapname("1@sara"), "A gem rolls from the woman's hand and comes to a rest in front of Sara. Unconsciously Sara reaches down and picks up the gem.",bc_area,"0xffffff";
-		mes "^FF0000A gem rolls from the woman's hand and comes to a rest in front of Sara. Unconsciously Sara reaches down and picks up the gem.^000000";
+		mapannounce instance_mapname("1@sara"), "Una gema rueda de la mano de la mujer y se detiene frente a Sara. Inconscientemente, Sara se inclina y recoge la gema.",bc_area,"0xffffff";
+		mes "Una gema rueda de la mano de la mujer y se detiene frente a Sara. Inconscientemente, Sara se agacha y recoge la gema.";
 		next;
-		mapannounce instance_mapname("1@sara"), "The Doyen turns around and notices Sara.",bc_area,"0xffffff";
-		mes "^FF0000The Doyen turns around and notices Sara.^000000";
+		mapannounce instance_mapname("1@sara"), "El Decano se da la vuelta y nota a Sara.",bc_area,"0xffffff";
+		mes "El Decano se da la vuelta y nota a Sara.";
 		next;
 		cutin "sara_momdie",255;
 		cutin "sara_elder_irine4",2;
-		npctalk "Ahh Sara! I was just looking for you...", instance_npcname("Doyen Irene#02", instance_id());
-		mes "[Doyen Irene]";
-		mes "Ahh Sara! I was just looking for you...";
+		npctalk "¡Ahh Sara! Justo te estaba buscando...", instance_npcname("Doyen Irene#02", instance_id());
+		mes "[Decana Irene]";
+		mes "¡Ahh Sara! Justo te estaba buscando...";
 		next;
 		cutin "sara_9sara2",2;
 		npctalk "...";
 		mes "[Sara Irene]";
 		mes "...";
 		next;
-		switch(select("Escape with Sara.")) {}
+		switch(select("Escapa con Sara.")) {}
 		cutin "sara_elder_irine3",2;
-		npctalk "Guards! GUARDS!! There is a murderer here! Catch him!", instance_npcname("Doyen Irene#02", instance_id());
-		mes "[Doyen Irene]";
-		mes "Guards! GUARDS!! There is a murderer here! Catch him!";
+		npctalk "¡Guardias! ¡¡GUARDIAS!! ¡Hay un asesino aquí! ¡Atrápenlo!", instance_npcname("Doyen Irene#02", instance_id());
+		mes "[Decana Irene]";
+		mes "¡Guardias! ¡¡GUARDIAS!! ¡Hay un asesino aquí! ¡Atrápenlo!";
 		next;
-		mapannounce instance_mapname("1@sara"), "The sound of many pairs of boots can be heard running outside!",bc_area,"0xffffff";
-		mes "^FF0000The sound of many pairs of boots can be heard running outside!^000000";
+		mapannounce instance_mapname("1@sara"), "¡Se puede escuchar el sonido de muchos pares de botas corriendo afuera!",bc_area,"0xffffff";
+		mes "¡Se puede escuchar el sonido de muchos pares de botas corriendo afuera!";
 		next;
 		cutin "sara_9sara3",2;
-		npctalk "Mommy NO!!!!!!!!!!";
+		npctalk "¡Mamá NO!!!!!!!!!!";
 		mes "[Sara Irene]";
-		mes "Mommy NO!!!!!!!!!!";
+		mes "¡Mamá NO!!!!!!!!!!";
 		next;
 		donpcevent instance_npcname("Sara Irene#01", instance_id())+"::OnDisable";
 		donpcevent instance_npcname("Sara's Mother", instance_id())+"::OnDisable";
 		donpcevent instance_npcname("Doyen Irene#02", instance_id())+"::OnDisable";
-		mapannounce instance_mapname("1@sara"), "Sara runs away and the sound of the guards is getting closer...",bc_area,"0xffffff";
-		mes "^FF0000Sara runs away and the sound of the guards is getting closer...^000000";
+		mapannounce instance_mapname("1@sara"), "Sara se escapa y el sonido de los guardias se está acercando...",bc_area,"0xffffff";
+		mes "Sara huye y el sonido de los guardias se está acercando...";
 		close2;
 		cutin "sara_9sara3",255;
 		donpcevent instance_npcname("#MobsSara01", instance_id())+"::OnEnable";
@@ -548,42 +548,42 @@ OnEnable:
 1@sara,152,233,6	script	Sara Irene#02	668,{
 	if (is_party_leader() == true) {
 		cutin "sara_9sara2",2;
-		npctalk "Mommy!";
+		npctalk "¡Mamá!";
 		mes "[Sara Irene]";
-		mes "Mommy!";
+		mes "¡Mamá!";
 		next;
 		cutin "sara_elder_irine4",2;
 		npctalk "Sara...", instance_npcname("Doyen Irene#03", instance_id());
-		mes "[Doyen Irene]";
+		mes "[Decana Irene]";
 		mes "Sara...";
 		next;
 		cutin "sara_9sara2",2;
-		npctalk "No!";
+		npctalk "¡No!";
 		mes "[Sara Irene]";
-		mes "No!";
+		mes "¡No!";
 		next;
 		cutin "sara_elder_irine4",2;
-		npctalk "I have been looking for you Sara. Please come with daddy, it is very dangerous here!", instance_npcname("Doyen Irene#03", instance_id());
-		mes "[Doyen Irene]";
-		mes "I have been looking for you Sara. Please come with daddy, it is very dangerous here!";
+		npctalk "He estado buscándote, Sara. ¡Por favor ven con papá, es muy peligroso aquí!", instance_npcname("Doyen Irene#03", instance_id());
+		mes "[Decana Irene]";
+		mes "He estado buscándote, Sara. ¡Por favor ven con papá, es muy peligroso aquí!";
 		next;
-		unittalk getcharid(3),"I won't let you take Sara!";
+		unittalk getcharid(3),"¡No dejaré que te lleves a Sara!";
 		mes "["+strcharinfo(0)+"]";
-		mes "I won't let you take Sara!";
+		mes "¡No dejaré que te lleves a Sara!";
 		next;
 		cutin "sara_elder_irine3",2;
-		npctalk "The murderer is here! Guards! We will finish him once and for all!", instance_npcname("Doyen Irene#03", instance_id());
-		mes "[Doyen Irene]";
-		mes "The murderer is here! Guards! We will finish him once and for all!";
+		npctalk "¡El asesino está aquí! ¡Guardias! ¡Acabaremos con él de una vez por todas!", instance_npcname("Doyen Irene#03", instance_id());
+		mes "[Decana Irene]";
+		mes "¡El asesino está aquí! ¡Guardias! ¡Acabaremos con él de una vez por todas!";
 		next;
-		unittalk getcharid(3),"Sara... run! Save yourself!";
+		unittalk getcharid(3),"¡Sara... corre! ¡Sálvate!";
 		mes "["+strcharinfo(0)+"]";
-		mes "Sara... run! Save yourself!";
+		mes "¡Sara... corre! ¡Sálvate!";
 		next;
 		cutin "sara_9sara2",2;
-		npctalk "...okay.";
+		npctalk "...vale.";
 		mes "[Sara Irene]";
-		mes "...okay.";
+		mes "...vale.";
 		close2;
 		cutin "sara_9sara3",255;
 		donpcevent instance_npcname("Sara Irene#02", instance_id())+"::OnDisable";
@@ -619,63 +619,63 @@ OnEnable:
 1@sara,156,236,4	script	Doyen Irene#04	684,{
 	if (is_party_leader() == true) {
 		cutin "sara_elder_irine4",2;
-		npctalk "You... were too strong for me.";
-		mes "[Doyen Irene]";
-		mes "You... were too strong for me.";
+		npctalk "Tú... eras demasiado fuerte para mí.";
+		mes "[Decana Irene]";
+		mes "Tú... eras demasiado fuerte para mí.";
 		next;
-		npctalk "Why... *hack* are you trying to kill my wife and daughter?";
-		mes "[Doyen Irene]";
-		mes "Why... *hack* are you trying to kill my wife and daughter?";
+		npctalk "¿Por qué... *tos* estás intentando matar a mi esposa e hija?";
+		mes "[Decana Irene]";
+		mes "¿Por qué... *tos* estás intentando matar a mi esposa e hija?";
 		next;
-		unittalk getcharid(3),"What are you talking about? We saw you standing over Sara's mother with your sword COVERED in blood!";
+		unittalk getcharid(3),"¿De qué estás hablando? ¡Te vimos de pie sobre la madre de Sara con tu espada CUBIERTA de sangre!";
 		mes "["+strcharinfo(0)+"]";
-		mes "What are you talking about? We saw you standing over Sara's mother with your sword COVERED in blood!";
+		mes "¿De qué estás hablando? ¡Te vimos de pie sobre la madre de Sara con tu espada CUBIERTA de sangre!";
 		next;
-		npctalk "You... think I killed Sara's mother?";
-		mes "[Doyen Irene]";
-		mes "You... think I killed Sara's mother?";
+		npctalk "¿Tú... crees que maté a la madre de Sara?";
+		mes "[Decana Irene]";
+		mes "¿Tú... crees que maté a la madre de Sara?";
 		next;
-		npctalk "She *cough* had already been stabbed by an assassin. I slew him *hack* that is why my blade was covered in blood...";
-		mes "[Doyen Irene]";
-		mes "She *cough* had already been stabbed by an assassin. I slew him *hack* that is why my blade was covered in blood...";
+		npctalk "Ella *tos* ya había sido apuñalada por un asesino. Lo maté *hack* por eso mi espada estaba cubierta de sangre...";
+		mes "[Decana Irene]";
+		mes "Ella *tos* ya había sido apuñalada por un asesino. Lo maté *hack* por eso mi espada estaba cubierta de sangre...";
 		next;
 		cutin "sara_elder_irine4",255;
 		cutin "sara_momdie",4;
-		mapannounce instance_mapname("1@sara"), "Thinking back, you seem to recall another body laying in the left corner of the room. Maybe that was the assassin the Doyen is talking about.",bc_area,"0xffffff";
-		mes "^FF0000Thinking back, you seem to recall another body laying in the left corner of the room. Maybe that was the assassin the Doyen is talking about.^000000";
+		mapannounce instance_mapname("1@sara"), "Al pensar en ello, parece que recuerdas otro cuerpo tendido en la esquina izquierda de la habitación. Quizás ese era el asesino del que habla el Doyen.",bc_area,"0xffffff";
+		mes "Pensando en ello, parece que recuerdas otro cuerpo tendido en la esquina izquierda de la habitación. Tal vez ese era el asesino del que habla el Doyen.";
 		next;
 		cutin "sara_momdie",255;
 		cutin "sara_elder_irine4",2;
-		npctalk "If... you are the not the assassin sent to kill my wife and daughter, who are you?";
-		mes "[Doyen Irene]";
-		mes "If... you are the not the assassin sent to kill my wife and daughter, who are you?";
+		npctalk "Si... no eres el asesino enviado para matar a mi esposa e hija, ¿quién eres?";
+		mes "[Decana Irene]";
+		mes "Si... no eres el asesino enviado para matar a mi esposa e hija, ¿quién eres?";
 		next;
-		unittalk getcharid(3),"I am just an adventurer who was passing through. I heard some strange men plotting their deaths and needed to intervene.";
+		unittalk getcharid(3),"Solo soy un aventurero que estaba de paso. Escuché a algunos hombres extraños conspirando sobre sus muertes y necesité intervenir.";
 		mes "["+strcharinfo(0)+"]";
-		mes "I am just an adventurer who was passing through. I heard some strange men plotting their deaths and needed to intervene.";
+		mes "Solo soy un aventurero que estaba de paso. Escuché a algunos hombres extraños conspirando sobre sus muertes y necesité intervenir.";
 		next;
-		npctalk "If... you are telling the truth... forgive me. I thought you were one of them.";
-		mes "[Doyen Irene]";
-		mes "If... you are telling the truth... forgive me. I thought you were one of them.";
+		npctalk "Si... estás diciendo la verdad... perdóname. Pensé que eras uno de ellos.";
+		mes "[Decana Irene]";
+		mes "Si... estás diciendo la verdad... perdóname. Pensé que eras uno de ellos.";
 		next;
-		npctalk "Strange men? ...I bet they were some of the village elders. Ugh...";
-		mes "[Doyen Irene]";
-		mes "Strange men? ...I bet they were some of the village elders. Ugh...";
+		npctalk "¿Hombres extraños? ...Apuesto a que eran algunos de los ancianos del pueblo. Uf...";
+		mes "[Decana Irene]";
+		mes "¿Hombres extraños? ...Apuesto a que eran algunos de los ancianos del pueblo. Uf...";
 		next;
-		npctalk "There might be more assassins so we have to find Sara as fast as we can!";
-		mes "[Doyen Irene]";
-		mes "There might be more assassins so we have to find Sara as fast as we can!";
+		npctalk "¡Podría haber más asesinos, así que tenemos que encontrar a Sara lo más rápido que podamos!";
+		mes "[Decana Irene]";
+		mes "¡Podría haber más asesinos, así que tenemos que encontrar a Sara lo más rápido que podamos!";
 		next;
-		unittalk getcharid(3),"Sara believes that you killed her mother. We need to tell her the truth!";
+		unittalk getcharid(3),"Sara cree que mataste a su madre. ¡Necesitamos decirle la verdad!";
 		mes "["+strcharinfo(0)+"]";
-		mes "Sara believes that you killed her mother. We need to tell her the truth!";
+		mes "Sara cree que mataste a su madre. ¡Necesitamos decirle la verdad!";
 		next;
-		npctalk "We must do our best to find her. Lets split up and search for her. Please help me find my daughter and explain everything to her.";
-		mes "[Doyen Irene]";
-		mes "We must do our best to find her. Lets split up and search for her. Please help me find my daughter and explain everything to her.";
+		npctalk "Debemos hacer nuestro mejor esfuerzo para encontrarla. Vamos a separarnos y buscarla. Por favor, ayúdame a encontrar a mi hija y explícale todo a ella.";
+		mes "[Decana Irene]";
+		mes "Debemos hacer nuestro mejor esfuerzo para encontrarla. Vamos a separarnos y buscarla. Por favor, ayúdame a encontrar a mi hija y explícale todo a ella.";
 		close2;
 		cutin "sara_elder_irine4",255;
-		mapannounce instance_mapname("1@sara"), "We must find Sara. You seem to remember her running in the 8 O'clock direction.",bc_map,"0xffff00";
+		mapannounce instance_mapname("1@sara"), "Debemos encontrar a Sara. Pareces recordar que ella corría en la dirección de las 8 en punto.",bc_map,"0xffff00";
 		viewpoint 1,88,188,1,0x00FF00;
 		donpcevent instance_npcname("Doyen Irene#04", instance_id())+"::OnDisable";
 		enablenpc instance_npcname("#sara_warp06");
@@ -698,24 +698,24 @@ OnEnable:
 
 1@sara,39,142,4	script	Sara Irene#03	668,{
 	if (is_party_leader() == true) {
-		mapannounce instance_mapname("1@sara"), "As you are about to call out to Sara, a sudden blow knocks you down from behind.",bc_area,"0xffffff";
-		mes "^FF0000As you are about to call out to Sara, a sudden blow knocks you down from behind.^000000";
+		mapannounce instance_mapname("1@sara"), "Justo cuando estás a punto de llamar a Sara, un golpe repentino te derriba por detrás.",bc_area,"0xffffff";
+		mes "^FF0000Justo cuando estás a punto de llamar a Sara, un golpe repentino te derriba por detrás.^000000";
 		next;
 		cutin "sara_beholder",2;
-		npctalk "The time travellers cannot interfere any longer. You cannot stop us from meeting Sara.", instance_npcname("?????#01", instance_id());
+		npctalk "Los viajeros del tiempo no pueden interferir más. No puedes impedirnos reunirnos con Sara.", instance_npcname("?????#01", instance_id());
 		mes "[?????]";
-		mes "The time travellers cannot interfere any longer. You cannot stop us from meeting Sara.";
+		mes "Los viajeros del tiempo no pueden interferir más. No puedes impedirnos reunirnos con Sara.";
 		next;
-		npctalk "You should go back to the time where you belong.", instance_npcname("?????#01", instance_id());
+		npctalk "Deberías volver al tiempo al que perteneces.", instance_npcname("?????#01", instance_id());
 		mes "[?????]";
-		mes "You should go back to the time where you belong.";
+		mes "Deberías volver al tiempo al que perteneces.";
 		next;
-		mapannounce instance_mapname("1@sara"), "As you fall to the ground, two dark figures approach Sara.",bc_area,"0xffffff";
-		mes "^FF0000As you fall to the ground, two dark figures approach Sara.^000000";
+		mapannounce instance_mapname("1@sara"), "Mientras caes al suelo, dos figuras oscuras se acercan a Sara.",bc_area,"0xffffff";
+		mes "Mientras caes al suelo, dos figuras oscuras se acercan a Sara.";
 		next;
-		npctalk "A girl full of betrayal, despair, and hate. We will guide you to your ultimate fate.", instance_npcname("?????#01", instance_id());
+		npctalk "Una chica llena de traición, desesperación y odio. Te guiaremos hacia tu destino final.", instance_npcname("?????#01", instance_id());
 		mes "[?????]";
-		mes "A girl full of betrayal, despair, and hate. We will guide you to your ultimate fate.";
+		mes "Una chica llena de traición, desesperación y odio. Te guiaremos hacia tu destino final.";
 		next;
 		cutin "sara_9sara2",2;
 		npctalk "...";
@@ -723,13 +723,13 @@ OnEnable:
 		mes "...";
 		next;
 		cutin "sara_beholder",2;
-		npctalk "Sara Irene, 'he' will make your dreams come true.", instance_npcname("?????#01", instance_id());
+		npctalk "Sara Irene, 'él' hará que tus sueños se hagan realidad.", instance_npcname("?????#01", instance_id());
 		mes "[?????]";
-		mes "Sara Irene, 'he' will make your dreams come true.";
+		mes "Sara Irene, 'él' hará que tus sueños se hagan realidad.";
 		next;
 		cutin "sara_beholder",255;
-		mapannounce instance_mapname("1@sara"), "One of the cloaked strangers covers Sara with their cloak and all three figures disappear.",bc_area,"0xffffff";
-		mes "^FF0000One of the cloaked strangers covers Sara with their cloak and all three figures disappear.^000000";
+		mapannounce instance_mapname("1@sara"), "Uno de los extraños con capa cubre a Sara con su capa y las tres figuras desaparecen.",bc_area,"0xffffff";
+		mes "Uno de los extraños con capa cubre a Sara con su capa y las tres figuras desaparecen.";
 		close2;
 		viewpoint 1,16,143,1,0x00FF00;
 		donpcevent instance_npcname("Sara Irene#03", instance_id())+"::OnDisable";
@@ -766,7 +766,7 @@ OnEnable:
 	end;
 
 OnTouch:
-	npctalk "Why daddy?";
+	npctalk "¿Por qué, papi?";
 	sleep2 1000;
 	initnpctimer;
 	donpcevent instance_npcname("Sara Irene#talk01", instance_id())+"::OnDisable";
@@ -790,7 +790,7 @@ OnEnable:
 	end;
 
 OnTouch:
-	npctalk "Not mommy!";
+	npctalk "¡No, mamá!";
 	sleep2 1000;
 	initnpctimer;
 	donpcevent instance_npcname("Sara Irene#talk02", instance_id())+"::OnDisable";
@@ -814,7 +814,7 @@ OnEnable:
 	end;
 
 OnTouch:
-	npctalk "Why... why?";
+	npctalk "¿Por qué... por qué?";
 	sleep2 1000;
 	initnpctimer;
 	donpcevent instance_npcname("Sara Irene#talk03", instance_id())+"::OnDisable";
@@ -886,7 +886,7 @@ OnEnable:
 	end;
 
 OnTouch:
-	npctalk "...Mommy";
+	npctalk "...Mamá";
 	sleep2 1000;
 	initnpctimer;
 	donpcevent instance_npcname("Sara Irene#talk06", instance_id())+"::OnDisable";
@@ -910,7 +910,7 @@ OnEnable:
 	end;
 
 OnTouch:
-	npctalk "Why does it hurt so much?";
+	npctalk "¿Por qué duele tanto?";
 	sleep2 1000;
 	initnpctimer;
 	donpcevent instance_npcname("Sara Irene#talk07", instance_id())+"::OnDisable";
@@ -1030,7 +1030,7 @@ OnEnable:
 	end;
 
 OnTouch:
-	npctalk "Daddy!";
+	npctalk "¡Papá!";
 	sleep2 1000;
 	initnpctimer;
 	donpcevent instance_npcname("Sara Irene#talk12", instance_id())+"::OnDisable";
@@ -1054,7 +1054,7 @@ OnEnable:
 	end;
 
 OnTouch:
-	npctalk "Daddy why?!";
+	npctalk "¡Papá, ¿por qué?!";
 	sleep2 1000;
 	initnpctimer;
 	donpcevent instance_npcname("Sara Irene#talk13", instance_id())+"::OnDisable";
@@ -1155,11 +1155,11 @@ OnEnable:
 	end;
 
 OnTimer1000:
-	mapannounce instance_mapname("1@sara"), "The guards must be defeated to gain access to the next area.",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@sara"), "Los guardias deben ser derrotados para acceder a la siguiente área.",bc_map,"0xffff00";
 	end;
 
 OnTimer5000:
-	mapannounce instance_mapname("1@sara"), "Several groups of guards have formed to fight you!",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@sara"), "¡Varios grupos de guardias se han formado para luchar contra ti!",bc_map,"0xffff00";
 	stopnpctimer;
 	end;
 
@@ -1167,7 +1167,7 @@ OnMyMobDead:
 	set 'Sara_Mobs,'Sara_Mobs-1;
 	if ('Sara_Mobs < 1) {
 		set 'Sara_Mobs,0;
-		mapannounce instance_mapname("1@sara"), "Sara ran away again! You think she went in the 2 O'clock direction!",bc_map,"0xffff00";
+		mapannounce instance_mapname("1@sara"), "¡Sara se escapó de nuevo! ¡Tú crees que fue en dirección a las 2 en punto!",bc_map,"0xffff00";
 		if (playerattached() > 0)
 			viewpoint 1,208,250,1,0x00FF00;
 		enablenpc instance_npcname("#sara_warp02");
@@ -1215,7 +1215,7 @@ OnMyMobDead:
 	set 'Sara_Mobs,'Sara_Mobs-1;
 	if ('Sara_Mobs < 1) {
 		set 'Sara_Mobs,0;
-		mapannounce instance_mapname("1@sara"), "Sara ran away yet again! You think she went in the 5 O'clock direction!",bc_map,"0xffff00";
+		mapannounce instance_mapname("1@sara"), "¡Sara se escapó otra vez! ¡Tú crees que ella fue en la dirección de las 5 en punto!",bc_map,"0xffff00";
 		if (playerattached() > 0)
 			viewpoint 1,226,190,1,0x00FF00;
 		enablenpc instance_npcname("#sara_warp03");
@@ -1295,7 +1295,7 @@ OnMyMobDead:
 	set 'Sara_Mobs,'Sara_Mobs-1;
 	if ('Sara_Mobs < 1) {
 		set 'Sara_Mobs,0;
-		mapannounce instance_mapname("1@sara"), "Sara ran away yet again! *sigh* You think she went in the 12 O'clock direction!",bc_map,"0xffff00";
+		mapannounce instance_mapname("1@sara"), "¡Sara se escapó otra vez! *suspiro* ¡Crees que fue en dirección a las 12 en punto!",bc_map,"0xffff00";
 		if (playerattached() > 0)
 			viewpoint 1,166,67,1,0x00FF00;
 		enablenpc instance_npcname("#sara_warp04");
@@ -1374,7 +1374,7 @@ OnMyMobDead:
 	set 'Sara_Mobs,'Sara_Mobs-1;
 	if ('Sara_Mobs < 1) {
 		set 'Sara_Mobs,0;
-		mapannounce instance_mapname("1@sara"), "Sara continues to run away! You think she went in the 12 O'clock direction!",bc_map,"0xffff00";
+		mapannounce instance_mapname("1@sara"), "¡Sara sigue escapándose! ¡Piensas que fue en dirección a las 12 en punto!",bc_map,"0xffff00";
 		if (playerattached() > 0)
 			viewpoint 1,155,180,1,0x00FF00;
 		enablenpc instance_npcname("#sara_warp05");
@@ -1409,21 +1409,21 @@ OnEnable:
 	.@event$ = instance_npcname("#BossSara01")+"::OnMyMobDead";
 	killmonster .@map$, .@event$;
 	monster .@map$,150,232,"Payon Soldier",2544,1, .@event$;
-	unittalk $@mobid[0],"I am getting too old for this sh-";
+	unittalk $@mobid[0],"Estoy haciéndome demasiado viejo para esta m-";
 	monster .@map$,150,227,"Payon Soldier",2544,1, .@event$;
-	unittalk $@mobid[0],"For Payon !!";
+	unittalk $@mobid[0],"¡Por Payon!!";
 	monster .@map$,150,222,"Payon Soldier",2544,1, .@event$;
-	unittalk $@mobid[0],"For Payon !!";
+	unittalk $@mobid[0],"¡Por Payon!!";
 	monster .@map$,150,217,"Payon Soldier",2544,1, .@event$;
-	unittalk $@mobid[0],"For Payon !!";
+	unittalk $@mobid[0],"¡Por Payon!!";
 	monster .@map$,161,232,"Payon Soldier",2544,1, .@event$;
-	unittalk $@mobid[0],"For Payon !!";
+	unittalk $@mobid[0],"¡Por Payon!!";
 	monster .@map$,161,227,"Payon Soldier",2544,1, .@event$;
-	unittalk $@mobid[0],"For Payon !!";
+	unittalk $@mobid[0],"¡Por Payon!!";
 	monster .@map$,161,222,"Payon Soldier",2544,1, .@event$;
-	unittalk $@mobid[0],"For Payon !!";
+	unittalk $@mobid[0],"¡Por Payon!!";
 	monster .@map$,161,217,"Payon Soldier",2544,1, .@event$;
-	unittalk $@mobid[0],"For Payon !!";
+	unittalk $@mobid[0],"¡Por Payon!!";
 	areamobuseskill .@map$,155,225,10,2544,"NPC_EMOTION",1,0,0,ET_GO,0;
 	areamobuseskill .@map$,159,236,1,2543,"NPC_EMOTION",1,0,0,ET_SWEAT,0;
 	set 'Sara_Mobs,8;
@@ -1433,7 +1433,7 @@ OnMyMobDead:
 	set 'Sara_Mobs,'Sara_Mobs-1;
 	if ('Sara_Mobs < 1) {
 		set 'Sara_Mobs,0;
-	mapannounce instance_mapname("1@sara"), "Doyen Irene draws this blade!",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@sara"), "¡Doyen Irene dibuja esta espada!",bc_map,"0xffff00";
 		donpcevent instance_npcname("#BossSara02", instance_id())+"::OnEnable";
 	}
 	end;
@@ -1450,11 +1450,11 @@ OnEnable:
 	.@event$ = instance_npcname("#BossSara02")+"::OnMyMobDead";
 	killmonster .@map$, .@event$;
 	monster .@map$,155,226,"Doyen Irene",2542,1, .@event$;
-	unittalk $@mobid[0],"I will have revenge for Sara's mom !!";
+	unittalk $@mobid[0],"¡Me vengaré de la mamá de Sara!";
 	end;
 
 OnMyMobDead:
-	mapannounce instance_mapname("1@sara"), "Doyen Irene has fallen.",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@sara"), "Doyen Irene ha caído.",bc_map,"0xffff00";
 	donpcevent instance_npcname("Doyen Irene#04", instance_id())+"::OnEnable";
 	end;
 }

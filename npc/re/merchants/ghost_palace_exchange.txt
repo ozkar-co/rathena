@@ -1,40 +1,42 @@
 //===== rAthena Script =======================================
-//= Ghost Palace Exchange NPC.
-//===== Description: =========================================
+//= Ghost Palace Cambio NPC.
+//= Traduccion ES neutro LATAM (tuteo)
+//= Description: =========================================
 //= Walkthrough Conversion.
-//===== Changelogs: ==========================================
+//= Changelogs: ==========================================
 //= 1.0 First Version. [Capuche]
+//= 1.1 ES LATAM (tuteo), Latin-1.
 //============================================================
 
-dali02,51,130,4	script	Dimension Traveler	4_F_SHABBY,{
+dali02,51,130,4	script	Viajero Dimensional	4_F_SHABBY,{
 	if (checkweight(28100,1) == 0) {// Thanos Axe
-		mes "- You cannot proceed because you have too many items with you. -";
+		mes "- No puedes continuar porque llevas demasiados objetos. -";
 		close;
 	}
 	.@item_name_req$ = getitemname(6672);// Gray_Shard
-	mes "[Dimension Traveler]";
-	mes "Adventurer friend, " + mesitemlink( 6672 ) + " is what I need. How about exchanging it with something I have?";
+	mes "[Viajero Dimensional]";
+	mes "Amigo aventurero, " + mesitemlink( 6672 ) + " es lo que necesito. ¿Qué te parece cambiarlo por algo que tengo?";
 	next;
-	.@type = select( "Show me your weapon.", "Show me your armor.", "Anything special?", "I do not need." ) - 1;
-	mes "[Dimension Traveler]";
+	.@type = select( "Muéstrame tus armas.", "Muéstrame tus armaduras.", "¿Algo especial?", "No lo necesito." ) - 1;
+	mes "[Viajero Dimensional]";
 	switch(.@type) {
 	case 0:
-		mes "Oh! Are you interested in weapons? We have all the weapons we can get from the Ghost Palace. Why don't you choose one?";
+		mes "¡Oh! ¿Te interesan las armas? Tenemos todas las armas que se pueden conseguir en el Palacio Fantasma. ¿Por qué no eliges una?";
 		break;
 	case 1:
-		mes "Armor? We have all the armors we can get from the Ghost Palace. Why don't you choose one?";
+		mes "¿Armadura? Tenemos todas las armaduras que se pueden conseguir en el Palacio Fantasma. ¿Por qué no eliges una?";
 		break;
 	case 2:
-		mes "Huhh! It seems like many of them already heard that I have the best stuff. Feel free to check out my collections.";
+		mes "¡Jaja! Parece que muchos ya oyeron que tengo lo mejor. Siéntete libre de revisar mi colección.";
 		break;
 	case 3:
-		mes "Goodbye friend~ Come again!";
+		mes "Adiós, amigo~ ¡Vuelve pronto!";
 		close;
 	}
 	next;
-	mes "[Dimension Traveler]";
-	mes "Ah! The number that is written beside " + mesitemlink( 6672 ) + " will be needed.";
-	mes "Please keep that in mind.";
+	mes "[Viajero Dimensional]";
+	mes "¡Ah! El número escrito junto a " + mesitemlink( 6672 ) + " es lo que necesitarás.";
+	mes "Tenlo en mente.";
 
 	switch(.@type) {
 	case 0:
@@ -57,7 +59,7 @@ dali02,51,130,4	script	Dimension Traveler	4_F_SHABBY,{
 	case 1:
 		setarray .@items[0],
 			2187,  100,		// Shield Of Gray
-			15090, 100, 	// Armor Of Gray
+			15090, 100, 	// Armadura Of Gray
 			15091, 100,		// Gray Robe
 			20721, 100,		// Cloak Of Gray
 			22033, 100,		// Boots Of Gray
@@ -68,7 +70,7 @@ dali02,51,130,4	script	Dimension Traveler	4_F_SHABBY,{
 			27184, 10000,		// Knight Sakray Card
 			23676, 50, 			// Gray Charcoal Melee (Melee)
 			23677, 50,			// Gray Charcoal Magic (Magic)
-			23678, 50;			// Gray Charcoal Range (Range)
+			23678, 50;			// Gray Charcoal Rango (Rango)
 		break;
 	}
 	.@size = getarraysize(.@items);
@@ -78,41 +80,41 @@ dali02,51,130,4	script	Dimension Traveler	4_F_SHABBY,{
 	while(true) {
 		next;
 		.@s = (select(.@menu$) - 1) * 2;
-		mes "[Dimension Traveler]";
+		mes "[Viajero Dimensional]";
 		if (.@type != 1)	// armor type doesn't display item info
-			mes "Do you mean " + mesitemlink( .@items[.@s] ) + "?";
-		mes "" + .@items[.@s+1] + " ^006400" + .@item_name_req$ + "^000000 are required in exchange.";
+			mes "¿Te refieres a " + mesitemlink( .@items[.@s] ) + "?";
+		mes "Se necesitan " + .@items[.@s+1] + " ^006400" + .@item_name_req$ + "^000000 a cambio.";
 		next;
-		switch( select( "Let's exchange.", "Let me see other stuff.", "I will come back later." ) ) {
+		switch( select( "Hagamos el cambio.", "Déjame ver otras cosas.", "Vuelvo más tarde." ) ) {
 		case 1:
 			break;
 		case 2:
-			mes "[Dimension Traveler]";
+			mes "[Viajero Dimensional]";
 			switch(.@type) {
 			case 0:
-				mes "I have more than enough weapons.";
+				mes "Tengo armas de sobra.";
 				break;
 			case 1:
-				mes "We have many armors for you. Why don't you pick one?";
+				mes "Tenemos muchas armaduras para ti. ¿Por qué no eliges una?";
 				break;
 			case 2:
-				mes "If you bring me " + .@item_name_req$ + ", I will trade it with anything you want.";
+				mes "Si me traes " + .@item_name_req$ + ", te lo cambio por lo que quieras.";
 				break;
 			}
 			continue;
 		case 3:
-			mes "[Dimension Traveler]";
-			mes "Take care friend~ See you next time!";
+			mes "[Viajero Dimensional]";
+			mes "Cuídate, amigo~ ¡Nos vemos la próxima!";
 			close;
 		}
 		if (countitem(6672) < .@items[.@s+1]) {
-			mes "[Dimension Traveler]";
-			mes "You put me in a difficult situation, friend.";
-			mes "I am in need of " + .@item_name_req$ + ". I will exchange it for ^006400" + .@items[.@s+1] + " " + .@item_name_req$ + "^000000.";
+			mes "[Viajero Dimensional]";
+			mes "Me pones en una situación difícil, amigo.";
+			mes "Necesito " + .@item_name_req$ + ". Te lo cambio por ^006400" + .@items[.@s+1] + " " + .@item_name_req$ + "^000000.";
 			close;
 		}
-		mes "[Dimension Traveler]";
-		mes "Thank you. Come back if you need anything else.";
+		mes "[Viajero Dimensional]";
+		mes "Gracias. Vuelve si necesitas algo más.";
 		delitem 6672, .@items[.@s+1];
 		getitem .@items[.@s], 1;
 		close;

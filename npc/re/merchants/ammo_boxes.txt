@@ -1,3 +1,4 @@
+//===== Traduccion ES neutro LATAM (tuteo), Latin-1.
 //===== rAthena Script =======================================
 //= Magazine Dealers
 //===== Description: =========================================
@@ -15,14 +16,14 @@
 //= 2.2 Updated to new bullets. [Aleos]
 //============================================================
 
-que_ng,187,149,3	script	Magazine Dealer Kenny::mdk	4_M_01,{
+que_ng,187,149,3	script	Kenny Municiones::mdk	4_M_01,{
 	mes "[Kenny]";
-	mes "Bullet bags will help you carry bullets much more easily.";
-	mes "Come take a look~";
+	mes "Las bolsas de balas te ayudarán a cargar munición con más facilidad.";
+	mes "Ven a echar un vistazo~";
 	next;
-	switch(select("Various Bullet Cases:Sphere Exchange:Old Sphere Exchange:Slug Exchange:Cancel")) {
+	switch(select("Varias Cajas de Balas:Cambio de Esferas:Cambio de Esferas Viejas:Cambio de Slug:Cancelarar")) {
 	case 1:
-		switch(select("Bullet Case:Bloody Bullet Case:Silver Bullet Case:Ammo AP Bullet Case:Ammo Blazing Bullet Case:Ammo Freezing Bullet Case:Ammo Lightning Bullet Case:Ammo Magic Stone Bullet Case:Ammo Purifying Bullet Case:Flare Bullet Case:Lightning Bullet Case:Ice Bullet Case:Poison Bullet Case:Blind Bullet Case:Cancel")) {
+		switch(select("Caja de Balas:Caja de Balas Sangrientas:Caja de Balas de Plata:Caja Munición AP:Caja Munición Ardiente:Caja Munición Congelante:Caja Munición Relámpago:Caja Munición Piedra Mágica:Caja Munición Purificadora:Caja Balas Bengala:Caja Balas Relámpago:Caja Balas de Hielo:Caja Balas de Veneno:Caja Balas de Ceguera:Cancelarar")) {
 			case 1: callsub S_Casing,13200,12149;
 			case 2: callsub S_Casing,13222,22737;
 			case 3: callsub S_Casing,13221,22738;
@@ -40,30 +41,30 @@ que_ng,187,149,3	script	Magazine Dealer Kenny::mdk	4_M_01,{
 			case 15: callsub S_Close;
 		}
 	case 2:
-		switch(select("Fire Bullet:Wind Bullet:Freezing Bullet:Poison Bullet:Blind Bullet:Cancel")) {
-		case 1: callsub S_Sphere_Exchange,13223,13228;
-		case 2: callsub S_Sphere_Exchange,13224,13229;
-		case 3: callsub S_Sphere_Exchange,13227,13230;
-		case 4: callsub S_Sphere_Exchange,13225,13231;
-		case 5: callsub S_Sphere_Exchange,13226,13232;
+		switch(select("Bala de Fuego:Bala de Viento:Bala Congelante:Bala de Veneno:Bala de Ceguera:Cancelarar")) {
+		case 1: callsub S_Sphere_Cambio,13223,13228;
+		case 2: callsub S_Sphere_Cambio,13224,13229;
+		case 3: callsub S_Sphere_Cambio,13227,13230;
+		case 4: callsub S_Sphere_Cambio,13225,13231;
+		case 5: callsub S_Sphere_Cambio,13226,13232;
 		case 6: callsub S_Close;
 		}
 	case 3:
-		switch(select("Fire Sphere:Wind Sphere:Freezing Sphere:Poison Sphere:Blind Sphere:Cancel")) {
-		case 1: callsub S_Old_Sphere_Exchange,13203,13228;
-		case 2: callsub S_Old_Sphere_Exchange,13204,13229;
-		case 3: callsub S_Old_Sphere_Exchange,13207,13230;
-		case 4: callsub S_Old_Sphere_Exchange,13205,13231;
-		case 5: callsub S_Old_Sphere_Exchange,13206,13232;
+		switch(select("Esfera de Fuego:Esfera de Viento:Esfera Congelante:Esfera de Veneno:Esfera de Ceguera:Cancelarar")) {
+		case 1: callsub S_Old_Sphere_Cambio,13203,13228;
+		case 2: callsub S_Old_Sphere_Cambio,13204,13229;
+		case 3: callsub S_Old_Sphere_Cambio,13207,13230;
+		case 4: callsub S_Old_Sphere_Cambio,13205,13231;
+		case 5: callsub S_Old_Sphere_Cambio,13206,13232;
 		case 6: callsub S_Close;
 		}
 	case 4:
-		switch(select("Slug Ammunition L:Slug Ammunition M:Slug Ammunition H:Slug Ammunition SH:Slug Ammunition XH:Cancel")) {
-		case 1: callsub S_Slug_Exchange,13210,24;
-		case 2: callsub S_Slug_Exchange,13211,12;
-		case 3: callsub S_Slug_Exchange,13212,8;
-		case 4: callsub S_Slug_Exchange,13213,6;
-		case 5: callsub S_Slug_Exchange,13214,5;
+		switch(select("Munición Slug L:Munición Slug M:Munición Slug H:Munición Slug SH:Munición Slug XH:Cancelarar")) {
+		case 1: callsub S_Slug_Cambio,13210,24;
+		case 2: callsub S_Slug_Cambio,13211,12;
+		case 3: callsub S_Slug_Cambio,13212,8;
+		case 4: callsub S_Slug_Cambio,13213,6;
+		case 5: callsub S_Slug_Cambio,13214,5;
 		case 6: callsub S_Close;
 		}
 	case 5:
@@ -80,36 +81,36 @@ S_Casing:
 
 	if (.@bullet_count < 500 || getequipid(EQI_AMMO) != -1 || BaseClass != Job_Gunslinger) {
 		mes "[Kenny]";
-		mes "Hey~ You need the exact amount of items to exchange. Go get some more.";
-		mes "You must have 500 or more of ^FF0000" + .@bullet_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
+		mes "Oye~ Necesitas la cantidad exacta de objetos para el cambio. Ve a conseguir más.";
+		mes "Debes tener 500 o más de ^FF0000" + .@bullet_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
 		close;
 	}
 
 	mes "[Kenny]";
-	mes "You've chosen ^FF0000" + .@pack_str$ + "^000000.";
-	mes "You need 500 ^3131FF" + .@bullet_str$ + "^000000 to make 1 ^3131FF" + .@bullet_str$ + "^000000 item, and it will cost ^3131FF500^000000 zeny.";
-	mes "How many do you want to exchange?";
+	mes "Elegiste ^FF0000" + .@pack_str$ + "^000000.";
+	mes "Necesitas 500 ^3131FF" + .@bullet_str$ + "^000000 to make 1 ^3131FF" + .@bullet_str$ + "^000000 item, and it will cost ^3131FF500^000000 zeny.";
+	mes "¿Cuántos quieres cambiar?";
 	next;
-	switch(select("Exchange all:Make only 1:Cancel")) {
+	switch(select("Cambiar todo:Hacer solo 1:Cancelarar")) {
 		case 1:
 			mes "[Kenny]";
-			mes "Bullet count: ^3131FF" + .@bullet_count;
-			mes "Combination of bullet bags: ^3131FF" + .@pack_count;
-			mes "Zeny required: ^3131FF" + .@pack_count * 500;
+			mes "Cantidad de balas: ^3131FF" + .@bullet_count;
+			mes "Combinación de bolsas de balas: ^3131FF" + .@pack_count;
+			mes "Zeny requerido: ^3131FF" + .@pack_count * 500;
 			next;
-			mes "Do you want to exchange?";
+			mes "¿Quieres hacer el cambio?";
 			next;
-			switch(select("Exchange:Cancel")) {
+			switch(select("Cambiar:Cancelarar")) {
 				case 1:
 					if (Zeny < .@pack_count * 500) {
 						mes "[Kenny]";
-						mes "Hey~ You need the exact amount of Zeny to exchange. Go get some more.";
-						mes "You must have ^FF0000" + .@pack_count * 500 + "^000000, ok?";
+						mes "Oye~ Necesitas la cantidad exacta de Zeny para el cambio. Ve a conseguir más.";
+						mes "Debes tener ^FF0000" + .@pack_count * 500 + "^000000, ok?";
 						close;
 					}
 					mes "[Kenny]";
-					mes "All done.";
-					mes "The bag is useless when the weight of inventory gets over 70%. Please be careful.";
+					mes "Listo.";
+					mes "La bolsa no sirve cuando el peso del inventario supera el 70%. Ten cuidado.";
 					Zeny -= .@pack_count * 500;
 					delitem .@bullet_id, .@pack_count * 500;
 					getitem .@pack_id, .@pack_count;
@@ -120,13 +121,13 @@ S_Casing:
 		case 2:
 			if (Zeny < 500) {
 				mes "[Kenny]";
-				mes "Hey~ You need the exact amount of Zeny to exchange. Go get some more.";
-				mes "You must have ^FF0000500^000000, ok?";
+				mes "Oye~ Necesitas la cantidad exacta de Zeny para el cambio. Ve a conseguir más.";
+				mes "Debes tener ^FF0000500^000000, ¿ok?";
 				close;
 			}
 			mes "[Kenny]";
-			mes "All done.";
-			mes "The bag is useless when the weight of inventory gets over 70%. Please be careful.";
+			mes "Listo.";
+			mes "La bolsa no sirve cuando el peso del inventario supera el 70%. Ten cuidado.";
 			Zeny -= 500;
 			delitem .@bullet_id, 500;
 			getitem .@pack_id, 1;
@@ -135,7 +136,7 @@ S_Casing:
 			callsub S_Close;
 	}
 
-S_Sphere_Exchange:
+S_Sphere_Cambio:
 	.@old_id = getarg(0);
 	.@new_id = getarg(1);
 	.@old_str$ = getitemname(.@old_id);
@@ -145,28 +146,28 @@ S_Sphere_Exchange:
 
 	if (.@old_count < 10 || getequipid(EQI_AMMO) != -1 || BaseClass != Job_Gunslinger) {
 		mes "[Kenny]";
-		mes "Hey~ You need the exact amount of items to exchange. Go get some more.";
-		mes "You must have 10 or more of ^FF0000" + .@old_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
+		mes "Oye~ Necesitas la cantidad exacta de objetos para el cambio. Ve a conseguir más.";
+		mes "Debes tener 10 o más de ^FF0000" + .@old_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
 		close;
 	}
 
 	mes "[Kenny]";
-	mes "You've chosen ^FF0000" + .@old_str$ + "^000000.";
-	mes "You need 10 ^3131FF" + .@old_str$ + "^000000 to make 1 ^3131FF" + .@new_str$ + "^000000 item.";
-	mes "How many do you want to exchange?";
+	mes "Elegiste ^FF0000" + .@old_str$ + "^000000.";
+	mes "Necesitas 10 ^3131FF" + .@old_str$ + "^000000 to make 1 ^3131FF" + .@new_str$ + "^000000 item.";
+	mes "¿Cuántos quieres cambiar?";
 	next;
-	switch(select("Exchange all:Make only 1:Cancel")) {
+	switch(select("Cambiar todo:Hacer solo 1:Cancelarar")) {
 		case 1:
 			mes "[Kenny]";
 			mes .@old_str$ + " count: ^3131FF" + .@old_count;
 			mes .@new_str$ + " count: ^3131FF" + .@new_count;
 			next;
-			mes "Do you want to exchange?";
+			mes "¿Quieres hacer el cambio?";
 			next;
-			switch(select("Exchange:Cancel")) {
+			switch(select("Cambiar:Cancelarar")) {
 				case 1:
 					mes "[Kenny]";
-					mes "All done.";
+					mes "Listo.";
 					delitem .@old_id, .@new_count * 10;
 					getitem .@new_id, .@new_count;
 					close;
@@ -175,7 +176,7 @@ S_Sphere_Exchange:
 			}
 		case 2:
 			mes "[Kenny]";
-			mes "All done.";
+			mes "Listo.";
 			delitem .@old_id, 10;
 			getitem .@new_id, 1;
 			close;
@@ -183,7 +184,7 @@ S_Sphere_Exchange:
 			callsub S_Close;
 	}
 
-S_Old_Sphere_Exchange:
+S_Old_Sphere_Cambio:
 	.@old_id = getarg(0);
 	.@new_id = getarg(1);
 	.@old_str$ = getitemname(.@old_id);
@@ -192,28 +193,28 @@ S_Old_Sphere_Exchange:
 
 	if (.@old_count < 1 || getequipid(EQI_AMMO) != -1 || BaseClass != Job_Gunslinger) {
 		mes "[Kenny]";
-		mes "Hey~ You need the exact amount of items to exchange. Go get some more.";
-		mes "You must have 1 or more of ^FF0000" + .@old_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
+		mes "Oye~ Necesitas la cantidad exacta de objetos para el cambio. Ve a conseguir más.";
+		mes "Debes tener 1 o más de ^FF0000" + .@old_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
 		close;
 	}
 
 	mes "[Kenny]";
-	mes "You've chosen ^FF0000" + .@old_str$ + "^000000.";
-	mes "You need 1 ^3131FF" + .@old_str$ + "^000000 to make 1 ^3131FF" + .@new_str$ + "^000000 item.";
-	mes "How many do you want to exchange?";
+	mes "Elegiste ^FF0000" + .@old_str$ + "^000000.";
+	mes "Necesitas 1 ^3131FF" + .@old_str$ + "^000000 to make 1 ^3131FF" + .@new_str$ + "^000000 item.";
+	mes "¿Cuántos quieres cambiar?";
 	next;
-	switch(select("Exchange all:Make only 1:Cancel")) {
+	switch(select("Cambiar todo:Hacer solo 1:Cancelarar")) {
 		case 1:
 			mes "[Kenny]";
 			mes .@old_str$ + " count: ^3131FF" + .@old_count;
 			mes .@new_str$ + " count: ^3131FF" + .@old_count;
 			next;
-			mes "Do you want to exchange?";
+			mes "¿Quieres hacer el cambio?";
 			next;
-			switch(select("Exchange:Cancel")) {
+			switch(select("Cambiar:Cancelarar")) {
 				case 1:
 					mes "[Kenny]";
-					mes "All done.";
+					mes "Listo.";
 					delitem .@old_id, .@old_count;
 					getitem .@new_id, .@old_count;
 					close;
@@ -222,7 +223,7 @@ S_Old_Sphere_Exchange:
 			}
 		case 2:
 			mes "[Kenny]";
-			mes "All done.";
+			mes "Listo.";
 			delitem .@old_id, 1;
 			getitem .@new_id, 1;
 			close;
@@ -230,7 +231,7 @@ S_Old_Sphere_Exchange:
 			callsub S_Close;
 	}
 
-S_Slug_Exchange:
+S_Slug_Cambio:
 	.@slug_id = getarg(0);
 	.@req_count = getarg(1);
 	.@slug_str$ = getitemname(.@slug_id);
@@ -240,28 +241,28 @@ S_Slug_Exchange:
 
 	if (.@count < .@req_count || getequipid(EQI_AMMO) != -1 || BaseClass != Job_Gunslinger) {
 		mes "[Kenny]";
-		mes "Hey~ You need the exact amount of items to exchange. Go get some more.";
+		mes "Oye~ Necesitas la cantidad exacta de objetos para el cambio. Ve a conseguir más.";
 		mes "You must have " + .@req_count + " or more of ^FF0000" + .@slug_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
 		close;
 	}
 
 	mes "[Kenny]";
-	mes "You've chosen ^FF0000" + .@slug_str$ + "^000000.";
-	mes "You need " + .@req_count + " ^3131FF" + .@slug_str$ + "^000000 to make 1 ^3131FF" + .@new_slug_str$ + "^000000 item.";
-	mes "How many do you want to exchange?";
+	mes "Elegiste ^FF0000" + .@slug_str$ + "^000000.";
+	mes "Necesitas" + .@req_count + " ^3131FF" + .@slug_str$ + "^000000 to make 1 ^3131FF" + .@new_slug_str$ + "^000000 item.";
+	mes "¿Cuántos quieres cambiar?";
 	next;
-	switch(select("Exchange all:Make only 1:Cancel")) {
+	switch(select("Cambiar todo:Hacer solo 1:Cancelarar")) {
 		case 1:
 			mes "[Kenny]";
 			mes .@slug_str$ + " count: ^3131FF" + .@count;
 			mes .@new_slug_str$ + " count: ^3131FF" + .@new_count;
 			next;
-			mes "Do you want to exchange?";
+			mes "¿Quieres hacer el cambio?";
 			next;
-			switch(select("Exchange:Cancel")) {
+			switch(select("Cambiar:Cancelarar")) {
 				case 1:
 					mes "[Kenny]";
-					mes "All done.";
+					mes "Listo.";
 					delitem .@slug_id, .@new_count * .@req_count;
 					getitem 25187, .@new_count;
 					close;
@@ -270,7 +271,7 @@ S_Slug_Exchange:
 			}
 		case 2:
 			mes "[Kenny]";
-			mes "All done.";
+			mes "Listo.";
 			delitem .@slug_id, .@req_count;
 			getitem 25187, 1;
 			close;
@@ -281,10 +282,10 @@ S_Slug_Exchange:
 S_Close:
 	mes "[Kenny]";
 	mes "Okay.";
-	mes "If you need anything";
-	mes "please come back.";
+	mes "Si necesitas algo";
+	mes "vuelve cuando quieras.";
 	close;
 }
 
-alberta,118,157,3	duplicate(mdk)	Magazine Dealer Kenny#al	4_M_01
-izlude_in,74,104,5	duplicate(mdk)	Magazine Dealer Kenny#iz	4_M_01
+alberta,118,157,3	duplicate(mdk)	Kenny Municiones#al	4_M_01
+izlude_in,74,104,5	duplicate(mdk)	Kenny Municiones#iz	4_M_01

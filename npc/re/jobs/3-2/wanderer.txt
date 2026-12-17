@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Wanderer Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= Muad_Dib, Meyraw
 //===== Current Version: ===================================== 
@@ -18,140 +19,140 @@
 //= 1.5 Added VIP features. [Euphy]
 //============================================================
 
-xmas,162,209,5	script	Aspiring Wanderer, Soy	714,{
+xmas,162,209,5	script	Aspirante Wanderer Soy	714,{
 	if (job_wan == 0) {
 		mes "[Soy]";
-		mes "Mimi, what should I do?";
-		mes "My heart is beating so fast. Ahhh~";
+		mes "Mimí, ¿qué debo hacer?";
+		mes "Mi corazón late muy rápido. Ahhh~";
 		next;
 		mes "[Mimi]";
-		mes "Why is you face so flushed? Ha ha ha.";
+		mes "¿Por qué tienes la cara tan sonrojada? Ja, ja, ja.";
 		next;
 		mes "[Soy]";
-		mes "Don't make fun of me Mimi~";
-		mes "I have dreamed of being at Dancer Kim's stage for a very long time!";
+		mes "No te burles de mí Mimi~";
+		mes "¡He soñado con estar en el escenario de Dancer Kim durante mucho tiempo!";
 		emotion ET_SHY, getnpcid(0, "Aspiring Wanderer, Soy");
 		next;
 		mes "[Soy]";
-		mes "I might lose my senses if I really see her dancing like a beautiful angel sent from above.";
+		mes "Podría perder el sentido si realmente la veo bailando como un hermoso ángel enviado desde arriba.";
 		next;
 		mes "[Mimi]";
-		mes "Calm down, Soy.";
-		mes "You are going to faint even before the performance starts. Ha ha.";
+		mes "Cálmate, Soy.";
+		mes "Te desmayarás incluso antes de que comience la actuación. Ja ja.";
 		next;
 		mes "[Mimi]";
-		mes "But I understand you.";
-		mes "Many people are looking forward to meeting the best Wanderer in the world.";
+		mes "Pero te entiendo.";
+		mes "Mucha gente está deseando conocer al mejor Wanderer del mundo.";
 		if (BaseJob != Job_Dancer || BaseLevel < 99) close;
 		next;
-		select("Dancer Kim?:Wanderer?");
+		select("Dancer ¿Kim?:Wanderer?");
 		emotion ET_HUK, getnpcid(0, "Aspiring Wanderer, Soy");
 		mes "[Soy]";
-		mes "What? You don't know the famous Wanderer, Dancer Kim?";
-		mes "Oh my, oh my!!!";
-		mes "You seem to know the art of dancing but how come you don't know her?";
-		mes "Oh, no!";
+		mes "¿Qué? ¿No conoces al famoso Wanderer, Dancer Kim?";
+		mes "";
+		mes "Parece que conoces el arte de bailar pero ¿por qué no la conoces?";
+		mes "¡Oh, no!";
 		next;
 		mes "[Mimi]";
-		mes "A Wanderer is a free-spirited person who wanders about the world with the wind and the stars.";
-		mes "Rhythm and Music accompany them wherever they go.";
+		mes "Un Wanderer es una persona de espíritu libre que deambula por el mundo con el viento y las estrellas.";
+		mes "";
 		next;
 		mes "[Mimi]";
-		mes "Dancer Kim is the most famous Wanderer who tours the world with the Maestro Guitar Dong as the team <Nollio>.";
+		mes "Dancer Kim es el Wanderer más famoso que recorre el mundo con el Maestro Guitar Dong como equipo <Nollio>.";
 		next;
 		mes "[Mimi]";
-		mes "Soy and myself are Aspiring Wanderers, and there will be a performance of <Nollio> in this town soon, so we are eagerly looking forward to see it.";
+		mes "Soy y yo somos aspirantes Wanderers, y pronto habrá una presentación de <Nollio> en esta ciudad, así que estamos ansiosos por verla.";
 		next;
 		mes "[Soy]";
-		mes "If you are a true Dancer, you must be struck with her Dance!";
-		mes "Will I ever meet a Maestro like Guitar Song someday, Mimi?";
+		mes "Si eres un verdadero Dancer, ¡debes sorprenderte con su baile!";
+		mes "¿Conoceré algún día a un maestro como Guitar Song, Mimi?";
 		next;
 		emotion ET_SMILE, getnpcid(0, "Aspiring Wanderer, Soy");
 		mes "[Mimi]";
-		mes "Just hang in there, Soy. Ha ha.";
+		mes "Sólo aguanta, Soy. Ja ja.";
 		next;
-		switch(select("Where is the performance?:End the conversation.")) {
+		switch(select("¿Dónde está la actuación?:Termina la conversación.")) {
 		case 1:
 			mes "[Soy]";
-			mes "Right in front of the Christmas tree!";
-			mes "White snow, beautiful melody, and my captivating dance.";
-			mes "Don't you think it would be a great performance?";
+			mes "¡Justo delante del árbol de Navidad!";
+			mes "Blanca nieve, hermosa melodía y mi baile cautivador.";
+			mes "¿No crees que sería una gran actuación?";
 			set job_wan,1;
 			close;
 		case 2:
 			mes "[Mimi]";
-			mes "If you are interested in becoming a Wanderer, just come back to me anytime. Although I'm not perfect, I will try my best to help you.";
+			mes "Si estás interesado en convertirte en Wanderer, vuelve a consultarme en cualquier momento. Aunque no soy perfecto, haré todo lo posible para ayudarte.";
 			close;
 		}
 	} else if (job_wan == 1) {
 		if (strnpcinfo(0) == "Aspiring Wanderer, Soy") {
 			mes "[Soy]";
-			mes "The performance will be held in front of the Christmas tree here in Lutie.";
-			mes "I can't wait! Ah~ I'm losing my senses, Mimi.";
+			mes "La actuación se llevará a cabo frente al árbol de Navidad aquí en Lutie.";
+			mes "";
 		} else {
 			mes "[Mimi]";
-			mes "A Wanderer's dancing charm is higher than that of a dancer or gypsy, everyone will lose their souls when they see their performance.";
+			mes "El encanto de baile de un Wanderer es mayor que el de un bailarín o un gitano, todos perderán el alma al ver su actuación.";
 			next;
 			mes "[Mimi]";
-			mes "I want to become a Wanderer, but I'm still a dancer.";
-			mes "But I think^3131FF it's better to learn Gypsy's unique skills first, and then become a Wanderer^000000. Soy can't wait to become a Wanderer.";
+			mes "Quiero convertirme en Wanderer, pero sigo siendo bailarina.";
+			mes "Pero creo que ^3131FF es mejor aprender primero las habilidades únicas de Gypsy y luego convertirse en Wanderer^000000. Soy no puede esperar a convertirse en Wanderer.";
 		}
 		close;
 	} else if (job_wan == 10) {
 		mes "[Soy]";
-		mes "<Nollio> is the best!!";
+		mes "<Nollio> es el mejor!!";
 		close;
 	} else {
 		if (strnpcinfo(0) == "Aspiring Wanderer, Soy") {
 			mes "[Soy]";
-			mes "I want to become an famous Wanderer too, Mimi.";
+			mes "Yo también quiero convertirme en una Wanderer famosa, Mimi.";
 		} else {
 			mes "[Mimi]";
-			mes "Not sure if I'm greedy, but I need to learn all Dancer and Gypsy skills before I can become a Wanderer.";
+			mes "No estoy seguro si soy codicioso, pero necesito aprender todas las habilidades Dancer y Gypsy antes de poder convertirme en Wanderer.";
 		}
 		close;
 	}
 }
-xmas,163,209,3	duplicate(Aspiring Wanderer, Soy)	Aspiring Wanderer, Mimi	714
+xmas,163,209,3	duplicate(Aspirante Wanderer Soy)	Aspirante Wanderer, Mimi	714
 
-xmas,132,143,5	script	Performance Manager#wnd	713,{
-	mes "[Performance Manager]";
+xmas,132,143,5	script	Encargado de la presentación#wnd	713,{
+	mes "[Gerente de desempeño]";
 	if (job_wan == 0) {
-		mes "Oh, what should I do?";
+		mes "Ah, ¿qué debo hacer?";
 		close;
 	} else if (job_wan == 1) {
-		mes "Oh, what should I do?";
-		mes "Why did they do this?";
+		mes "Ah, ¿qué debo hacer?";
+		mes "¿Por qué hicieron esto?";
 		next;
 		emotion ET_SHY, getnpcid(0, "Aspiring Wanderer, Soy");
-		mes "[Performance Manager]";
-		mes "Hey, you there!";
-		mes "Please listen to my story.";
-		mes "Actually, I shouldn't tell anyone.";
-		mes "But I'm so overwhelmed that I might go crazy. Ahhhh~~!";
+		mes "[Gerente de desempeño]";
+		mes "¡Oye, estás ahí!";
+		mes "Por favor escucha mi historia.";
+		mes "En realidad, no debería decírselo a nadie.";
+		mes "Pero estoy tan abrumado que podría volverme loco. Ahhh~~!";
 		next;
 		while (1) {
 			set .@loop,0;
-			switch(select("Sorry, I don't care.:What's the matter?:Why are you telling me this?")) {
+			switch(select("Lo siento, no me importa.:¿Qué pasa?:¿Por qué me cuentas esto?")) {
 			case 1:
-				mes "[Performance Manager]";
-				mes "That's a bit harsh don't you think?";
+				mes "[Gerente de desempeño]";
+				mes "Eso es un poco duro ¿no crees?";
 				close;
 			case 2:
-				mes "[Performance Manager]";
-				mes "The performance is supposed to be soon!";
+				mes "[Gerente de desempeño]";
+				mes "¡Se supone que la actuación será pronto!";
 				next;
-				mes "[Performance Manager]";
-				mes "Those people don't feel any responsibility..";
-				mes "We're all expecting them and I've promoted them a lot.";
+				mes "[Gerente de desempeño]";
+				mes "";
+				mes "Todos los esperábamos y los he promocionado mucho.";
 				next;
 				set .@loop,1;
 				break;
 			case 3:
 				emotion ET_ANGER;
-				mes "[Performance Manager]";
-				mes "I told you that I'm overwhelmed!";
-				mes "You don't understand me!";
+				mes "[Gerente de desempeño]";
+				mes "¡Te dije que estoy abrumado!";
+				mes "¡No me entiendes!";
 				next;
 				break;
 			}
@@ -159,111 +160,111 @@ xmas,132,143,5	script	Performance Manager#wnd	713,{
 		}
 		while (1) {
 			set .@loop,0;
-			switch(select("Is there a problem?:Who do you mean?:It has nothing to do with me.")) {
+			switch(select("¿Hay algún problema?:¿A quién te refieres?:No tiene nada que ver conmigo.")) {
 			case 1:
-				mes "[Performance Manager]";
-				mes "How could they do that?";
-				mes "People will throw snowballs!";
-				mes "Maybe they will even throw a big snowman, no!";
+				mes "[Gerente de desempeño]";
+				mes "¿Cómo pudieron hacer eso?";
+				mes "¡La gente tirará bolas de nieve!";
+				mes "Quizás incluso lancen un gran muñeco de nieve, ¡no!";
 				next;
 				emotion ET_KEK;
-				mes "[Performance Manager]";
-				mes "People might grab me by the collar!!";
-				mes "Swing swing, dangling dangling!!";
-				mes "This is awful.";
+				mes "[Gerente de desempeño]";
+				mes "¡¡La gente podría agarrarme por el cuello!!";
+				mes "¡¡Columpio, columpio, colgando, colgando!!";
+				mes "Esto es horrible.";
 				next;
 				set .@loop,1;
 				break;
 			case 2:
-				mes "[Performance Manager]";
-				mes "Who?!";
-				mes "It's <Nollio>!";
-				mes "You call that a question?";
-				mes "They are the worst people in the world.";
+				mes "[Gerente de desempeño]";
+				mes "¡¿OMS?!";
+				mes "¡Es <Nollio>!";
+				mes "¿Llamas a eso una pregunta?";
+				mes "Son las peores personas del mundo.";
 				next;
 				break;
 			case 3:
-				mes "[Performance Manager]";
-				mes "What a heartless thing to say!";
+				mes "[Gerente de desempeño]";
+				mes "¡Qué cosa tan cruel para decir!";
 				close;
 			}
 			if (.@loop) break;
 		}
 		while (1) {
 			set .@loop,0;
-			switch(select("Are you afraid of people?:The performers caused trouble?:Ignore him.")) {
+			switch(select("¿Tienes miedo de la gente?:¿Los artistas causaron problemas?:Ignóralo.")) {
 			case 1:
-				mes "[Performance Manager]";
-				mes "Wouldn't you be afraid of all the eyes of people if you were me?";
-				mes "I am in charge of this performance! A lot of people are looking forward to see it and there are many sponsors who are supporting us! I'm so stressed.";
+				mes "[Gerente de desempeño]";
+				mes "¿No tendrías miedo de todas las miradas de la gente si fueras yo?";
+				mes "";
 				next;
 				break;
 			case 2:
-				mes "[Performance Manager]";
-				mes "Yes!";
-				mes "<Nollio> has cancelled their performance!";
+				mes "[Gerente de desempeño]";
+				mes "¡Sí!";
+				mes "¡<Nollio> ha cancelado su actuación!";
 				next;
-				mes "[Performance Manager]";
-				mes "And they didn't give me any reason whatsoever!";
+				mes "[Gerente de desempeño]";
+				mes "¡Y no me dieron ningún motivo!";
 				next;
-				mes "[Performance Manager]";
-				mes "Besides the money I spent for promoting and setting up the stage..";
-				mes "How can I handle all the angry people?";
+				mes "[Gerente de desempeño]";
+				mes "Además del dinero que gasté en promocionar y montar el escenario...";
+				mes "¿Cómo puedo manejar a toda la gente enojada?";
 				next;
 				set .@loop,1;
 				break;
 			case 3:
-				mes "[Performance Manager]";
-				mes "Hey, where are you going!";
+				mes "[Gerente de desempeño]";
+				mes "¡Oye, adónde vas!";
 				close;
 			}
 			if (.@loop) break;
 		}
 		mes "[" + strcharinfo(0) + "]";
-		mes "I see that you are worried that the performance is going down the drain.";
-		mes "You wanted to make a successful performance to meet the fan's expectations.";
+		mes "Veo que te preocupa que el rendimiento se esté yendo por el desagüe.";
+		mes "Querías realizar una actuación exitosa que cumpliera con las expectativas de los fans.";
 		next;
-		mes "[Performance Manager]";
-		mes "I really don't know how I should manage this.";
-		mes "Why did they suddenly cancel the performance?";
-		mes "Do you know?";
+		mes "[Gerente de desempeño]";
+		mes "Realmente no sé cómo debería manejar esto.";
+		mes "";
+		mes "¿Sabes?";
 		next;
-		mes "[Performance Manager]";
-		mes "Why is <Nollio> taking this kind of attitude towards me?";
-		mes "Did I make any mistakes? After making a contract with them, I did everything they demanded of me!";
+		mes "[Gerente de desempeño]";
+		mes "¿Por qué <Nollio> está adoptando este tipo de actitud hacia mí?";
+		mes "¿Cometí algún error? Después de firmar un contrato con ellos, ¡hice todo lo que me exigieron!";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "It's because...";
+		mes "Es porque...";
 		input .@inputstr$;
 		mes "^3131FF" + .@inputstr$ + "^000000";
 		mes "......";
 		next;
 		emotion ET_ANGER;
-		mes "[Performance Manager]";
-		mes "What the hell are you talking about?";
-		mes "Are you teasing me because I'm emotionally unstable?";
+		mes "[Gerente de desempeño]";
+		mes "¿De qué diablos estás hablando?";
+		mes "¿Me estás tomando el pelo porque soy emocionalmente inestable?";
 		next;
-		mes "[Performance Manager]";
-		mes "Oh, I'm so worried that I'm having heart palpitations and I'm starting to feel dizzy!";
+		mes "[Gerente de desempeño]";
+		mes "¡Oh, estoy tan preocupada que tengo palpitaciones en el corazón y estoy empezando a sentirme mareado!";
 		next;
-		mes "[Performance Manager]";
-		mes "Hey! Can you please go out and find the Maestro Guitar Song?";
+		mes "[Gerente de desempeño]";
+		mes "¡Ey! ¿Puedes salir y encontrar la canción de guitarra Maestro?";
 		next;
-		switch(select("Ah, okay.:Why should I do that?:I won't!")) {
+		switch(select("Ah, está bien.:¿Por qué debería hacer eso?:")) {
 		case 1:
 			break;
 		case 2:
 			emotion ET_FRET;
-			mes "[Performance Manager]";
-			mes "You're asking me why!?";
-			mes "Ahh, no.....";
-			mes "It's because you seem like a similar artist.";
-			mes "You also wanted to watch the performance, didn't you?";
+			mes "[Gerente de desempeño]";
+			mes "¿¡Me estás preguntando por qué!?";
+			mes "Ah, no.....";
+			mes "Es porque pareces un artista similar.";
+			mes "Tú también querías ver la actuación, ¿no?";
 			next;
 			break;
 		case 3:
-			mes "[Performance Manager]";
-			mes "You are so cold-hearted....";
+			mes "[Gerente de desempeño]";
+			mes "Eres tan insensible....";
 			close;
 		}
 		if (VIP_SCRIPT) {
@@ -272,148 +273,148 @@ xmas,132,143,5	script	Performance Manager#wnd	713,{
 			setquest 2218;
 			next;
 		}
-		mes "[Performance Manager]";
-		mes "I would grab them by their collars if I could!";
-		mes "I would tell them Why are you spoiling the performance? but for now, dealing with the angry sponsors is hard enough... Oh, no!";
+		mes "[Gerente de desempeño]";
+		mes "";
+		mes "Yo les diría ¿Por qué estás arruinando la actuación? pero por ahora, lidiar con los patrocinadores enojados ya es bastante difícil... ¡Oh, no!";
 		next;
-		mes "[Performance Manager]";
-		mes "I don't know where Guitar Song is, but it is clear that he likes to visit the Comodo Casino!";
-		mes "Hu, Hurry up!! Oh, I really feel dizzy! Guitar Song!!!";
+		mes "[Gerente de desempeño]";
+		mes "¡No sé dónde está Guitar Song, pero está claro que le gusta visitar el Casino Comodo!";
+		mes "Hu, ¡¡date prisa!! ¡Oh, realmente me siento mareado! Canción de guitarra!!!";
 		set job_wan,2;
 		setquest 2218;
 		close;
 	} else if (job_wan == 2) {
-		mes "I am not sure if Guitar Song is in Comodo, you should go there and find him!";
+		mes "No estoy seguro de si Guitar Song está en Comodo, ¡deberías ir allí y encontrarlo!";
 		close;
 	} else if (job_wan == 9) {
-		mes "They came back!!";
+		mes "¡¡Volvieron!!";
 		close;
 	} else if (job_wan == 10) {
-		mes "Thanks to you, the performance was successful.";
-		mes "You are so competent!";
-		mes "In return, I will prepare the stage for you someday.";
+		mes "Gracias a ti, la actuación fue un éxito.";
+		mes "¡Eres tan competente!";
+		mes "A cambio, algún día te prepararé el escenario.";
 		close;
 	}
-	mes "Ahhh, so distracting!";
+	mes "¡Ahhh, qué distracción!";
 	close;
 }
 
-comodo,140,86,5	script	Cheerless Maestro	479,{
+comodo,140,86,5	script	Maestro sombrío	479,{
 	if (job_wan < 2) {
-		mes "[Cheerless Maestro]";
-		mes "You can dance ~";
-		mes "You can do your work ~";
-		mes "You are the dancing Queen ~";
-		mes "I am the tambourine King ~";
+		mes "[Maestro triste]";
+		mes "Puedes bailar ~";
+		mes "Puedes hacer tu trabajo ~";
+		mes "Eres la reina del baile ~";
+		mes "Yo soy el Rey pandereta ~";
 		next;
-		mes "[Cheerless Maestro]";
-		mes "Whew...";
+		mes "[Maestro triste]";
+		mes "Uf...";
 		close;
 	} else if (job_wan == 2) {
-		mes "[Cheerless Maestro]";
-		mes "You can dance ~";
-		mes "You can do your work ~";
-		mes "You are the dancing Queen ~";
-		mes "I am the tambourine King ~";
+		mes "[Maestro triste]";
+		mes "Puedes bailar ~";
+		mes "Puedes hacer tu trabajo ~";
+		mes "Eres la reina del baile ~";
+		mes "Yo soy el Rey pandereta ~";
 		next;
-		mes "- You found a Maestro -";
-		mes "- singing a weird song. -";
+		mes "- Encontraste un Maestro -";
+		mes "- cantando una canción rara. -";
 		next;
-		if(select("That's a weird song.:Ignore it.") == 2) {
-			mes "- What a weird person, I better stay away. -";
+		if(select("Esa es una canción rara.:Ignóralo.") == 2) {
+			mes "- Que persona más rara, mejor me alejo. -";
 			close;
 		}
 		emotion ET_HUK;
-		mes "[Cheerless Maestro]";
-		mes "What?!";
-		mes "Are you ignoring my immortal masterpiece <Tambourine King>? You are the first person who's ever slapped me in the face.";
+		mes "[Maestro triste]";
+		mes "¡¿Qué?!";
+		mes "¿Estás ignorando mi obra maestra inmortal <Tambourine King>? Eres la primera persona que me abofeteó.";
 		next;
-		select("I didn't slap you.");
+		select("No te abofeteé.");
 		emotion ET_SURPRISE;
-		mes "[Cheerless Maestro]";
-		mes "Oh! Lady, looking at your appearance you must be a dancer, right?";
+		mes "[Maestro triste]";
+		mes "¡Oh! Señora, viendo su apariencia debe ser bailarina, ¿verdad?";
 		next;
-		mes "[Cheerless Maestro]";
-		mes "Do you have a Bard or Minstrel traveling together with you?";
-		mes "If you don't, how about making a traveling troupe with me?";
+		mes "[Maestro triste]";
+		mes "¿Tienes un Bard o Minstrel viajando contigo?";
+		mes "Si no lo haces, ¿qué tal si haces un grupo de viaje conmigo?";
 		next;
-		mes "[Cheerless Maestro]";
-		mes "The name of the team is <Guitar Song's Agony>.";
-		mes "This name expresses the excruciating pain it takes to create art works.";
+		mes "[Maestro triste]";
+		mes "El nombre del equipo es <Guitar Song's Agony>.";
+		mes "Este nombre expresa el dolor insoportable que se necesita para crear obras de arte.";
 		next;
-		mes "[Cheerless Maestro]";
-		mes "It has an edgy kind of name So I think that it will be a very popular group.";
+		mes "[Maestro triste]";
+		mes "Tiene un nombre atrevido, así que creo que será un grupo muy popular.";
 		next;
-		select("Are you Guitar Song?");
+		select("¿Eres canción de guitarra?");
 		emotion ET_SHY;
 		mes "[Guitar Song]";
-		mes "Huh... I'm a bit disappointed that you finally recognize me now.";
-		mes "Yes, I am the handsome Guitar Song in the famous group <Nollio>.";
-		mes "Ha ha ha!";
+		mes "Eh... Estoy un poco decepcionado de que finalmente me reconozcas ahora.";
+		mes "Sí, soy el guapo Guitar Song del famoso grupo <Nollio>.";
+		mes "¡Ja, ja, ja!";
 		next;
 		mes "[Guitar Song]";
-		mes "So how about it? Isn't that a tempting offer to you?";
-		mes "I'm a really famous Maestro at the peak of my popularity. People are dying to work with me, but you are indifferent to me lady.";
+		mes "Entonces, ¿qué tal? ¿No te parece una oferta tentadora?";
+		mes "Soy un Maestro realmente famoso en la cima de mi popularidad. La gente se muere por trabajar conmigo, pero tú me es indiferente, señora.";
 		next;
-		select("Where is Dancer Kim?:Why'd you cancel the performance?");
+		select("¿Dónde está Dancer Kim?:¿Por qué cancelaste la actuación?");
 		mes "[Guitar Song]";
-		mes "Why are you asking me that question so suddenly?";
-		mes "Come on, let's just talk about a pleasant matter.";
-		mes "Dancer Kim and the performance have nothing to do with me.";
+		mes "¿Por qué me haces esa pregunta tan de repente?";
+		mes "Vamos, hablemos de un asunto agradable.";
+		mes "Dancer Kim y la actuación no tienen nada que ver conmigo.";
 		next;
-		select("What do you mean?");
+		select("¿Qué quieres decir?");
 		mes "[Guitar Song]";
-		mes "Hey, I told you to stop talking about this matter....";
-		mes "I don't want to think about it. It just hurts my feelings.";
+		mes "Oye, te dije que dejaras de hablar de este asunto....";
+		mes "No quiero pensar en eso. Simplemente hiere mis sentimientos.";
 		next;
-		mes "- Guitar Song is adamantly refusing to talk. What should I do to hear the story about <Nollio>? -";
+		mes "- Guitar Song se niega rotundamente a hablar. ¿Qué debo hacer para escuchar la historia sobre <Nollio>? -";
 		set job_wan,3;
 		close;
 	} else if (job_wan == 3) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "(Would it be possible for me to make him tell me what happened with Nollio?)";
+		mes "(¿Me sería posible hacer que me cuente qué pasó con Nollio?)";
 		next;
-		switch(select("Use Dazzler:Use Lullaby:Use Lucky Luck")) {
+		switch(select("Usar deslumbrante:Usar canción de cuna:Usa la suerte")) {
 		case 1:
 			if (getskilllv("DC_UGLYDANCE") == 5 || rand(100) >= 80) {
-				mes "- You get closer to Song's ear. -";
+				mes "- Te acercas al oído de Song. -";
 				next;
 				mes "[" + strcharinfo(0) + "]";
-				mes "Okay-";
+				mes "Bueno-";
 				next;
 				mes "[" + strcharinfo(0) + "]";
-				mes "Oi-!!!!!";
+				mes "Oye-!!!!!";
 				specialeffect EF_STUNATTACK;
 				next;
 				mes "[Guitar Song]";
-				mes "Wh...what!! What are you doing?!?";
-				mes "You almost damaged my eardrum.";
+				mes "¡¡Q...qué!! ¿¡¿Qué estás haciendo?!?";
+				mes "Casi me dañas el tímpano.";
 				emotion ET_FRET;
 				next;
 				mes "[" + strcharinfo(0) + "]";
-				mes "Hey, cheer up!!!";
+				mes "¡¡¡Oye, anímate!!!";
 				next;
 				mes "[Guitar Song]";
-				mes "What are you talking about?";
+				mes "¿De qué estás hablando?";
 				next;
 				mes "[" + strcharinfo(0) + "]";
-				mes "You should know, people are addicted to your music?";
-				mes "So many people are supporting you with anticipation.";
-				mes "Would you break your promise and let people down? Not giving people any reason?";
+				mes "¿Deberías saber que la gente es adicta a tu música?";
+				mes "Mucha gente te está apoyando con anticipación.";
+				mes "¿Romperías tu promesa y decepcionarías a la gente? ¿No darle a la gente ninguna razón?";
 				next;
 			} else {
 				mes "[" + strcharinfo(0) + "]";
-				mes "Okay-";
+				mes "Bueno-";
 				next;
 				mes "[" + strcharinfo(0) + "]";
-				mes "Aaaaahhh!!!!!";
+				mes "Aaaaahh!!!!!";
 				next;
 				mes "[Guitar Song]";
-				mes "What... what are you doing?!! What's wrong with you!";
-				mes "Security!!!";
+				mes "¡¿Qué... qué estás haciendo?!! ¡Qué sucede contigo!";
+				mes "¡¡¡Seguridad!!!";
 				next;
 				mes "[Black-suit Guards]";
-				mes "Please stop this.";
+				mes "Por favor, detén esto.";
 				close2;
 				warp "comodo",117,98;
 				end;
@@ -421,360 +422,360 @@ comodo,140,86,5	script	Cheerless Maestro	479,{
 			break;
 		case 2:
 			if (getskilllv("BD_LULLABY") == 0) {
-				mes "- You cannot use this skill without learning it. -";
+				mes "- No puedes utilizar esta habilidad sin aprenderla. -";
 				close;
 			}
 			mes "[" + strcharinfo(0) + "]";
-			mes "Looks like I will not get answer even if I force him.";
+			mes "Parece que no obtendré respuesta incluso si lo fuerzo.";
 			close;
 		case 3:
 			if (getskilllv("DC_FORTUNEKISS") == 0) {
-				mes "- You cannot use this skill without learning it. -";
+				mes "- No puedes utilizar esta habilidad sin aprenderla. -";
 				close;
 			}
 			emotion ET_QUESTION, playerattached();
 			mes "[" + strcharinfo(0) + "]";
-			mes "Ah, ah my Guitar Song~";
+			mes "Ah, ah mi canción de guitarra ~";
 			next;
 			mes "[Guitar Song]";
-			mes "What? I've got goose bumps.";
+			mes "¿Qué? Se me pone la piel de gallina.";
 			next;
 			emotion ET_QUESTION, playerattached();
 			mes "[" + strcharinfo(0) + "]";
-			mes "I've been watching <Nollio> for years.";
+			mes "He estado observando a <Nollio> durante años.";
 			next;
 			mes "[Guitar Song]";
-			mes "I know that we are that popular! Ha ha ha!";
+			mes "¡Sé que somos así de populares! ¡Ja, ja, ja!";
 			next;
 			emotion ET_QUESTION, playerattached();
 			mes "[" + strcharinfo(0) + "]";
-			mes "I've seen other Maestro's performances but there was no one better than Guitar Song.";
+			mes "He visto actuaciones de otros Maestros pero no había nadie mejor que Guitar Song.";
 			next;
 			mes "[Guitar Song]";
-			mes "He he he! Yes, I know I am super great!";
+			mes "¡Je, je, je! ¡Sí, lo sé, soy súper genial!";
 			next;
 			emotion ET_BEST, playerattached();
 			mes "[" + strcharinfo(0) + "]";
-			mes "Oh... When I hear Guitar Song's performance for the first time I has a crush on you immediately.";
+			mes "Oh... Cuando escucho la interpretación de Guitar Song por primera vez, inmediatamente me enamoro de ti.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "It felt like hearing mommy's lullaby~ It was so beautiful and moving... You are the best artist of our time.";
+			mes "Fue como escuchar la canción de cuna de mamá~ Fue tan hermoso y conmovedor... Eres el mejor artista de nuestro tiempo.";
 			next;
 			specialeffect EF_STEAL;
 			mes "[Guitar Song]";
-			mes "Ha ha ha. I know that well, but it feels good to hear a compliment from you!";
+			mes "Ja, ja, ja. Lo sé bien, ¡pero se siente bien escuchar un cumplido tuyo!";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "So I was looking forward to seeing your performance in Lutie this time.";
-			mes "But after I heard the performance got cancelled, I felt so sad.";
+			mes "Así que estaba deseando ver tu actuación en Lutie esta vez.";
+			mes "Pero después de escuchar que cancelaron la presentación, me sentí muy triste.";
 			next;
 			emotion ET_CRY, playerattached();
 			mes "[" + strcharinfo(0) + "]";
-			mes "Now I can't hear Guitar Song's melody~~";
-			mes "I wanted to dance to your music like a beautiful butterfly.";
-			mes "Is there no way for my dream to be true now? Sob sob...";
+			mes "";
+			mes "Quería bailar con tu música como una hermosa mariposa.";
+			mes "¿No hay manera de que mi sueño se haga realidad ahora? Sollozo sollozo...";
 			next;
 			mes "[Guitar Song]";
-			mes "Huh huh! No, that is not...";
+			mes "¡Eh, eh! No, eso no es...";
 			next;
 			emotion ET_CRY, playerattached();
 			mes "[" + strcharinfo(0) + "]";
-			mes "I am really happy to meet you in person, but I hope to see your performance in the beautiful snowy town, Lutie.. Sob sob...";
+			mes "Estoy muy feliz de conocerte en persona, pero espero ver tu actuación en la hermosa ciudad nevada, Lutie... Sollozo, sollozo...";
 			next;
 			emotion ET_CRY, playerattached();
 			mes "[" + strcharinfo(0) + "]";
-			mes "Why in the world don't you show us the performance, Guitar Song?";
-			mes "Don't you like me? Sob sob..";
+			mes "¿Por qué no nos muestras la interpretación, Guitar Song?";
+			mes "¿No te gusto? sollozo sollozo..";
 			next;
 			emotion ET_HUK;
 			mes "[Guitar Song]";
-			mes "No, it's not that kind of reason!";
+			mes "¡No, no es ese tipo de razón!";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Then please tell me, I really love your music... but now I feel so blue...";
+			mes "Entonces por favor dime, realmente amo tu música... pero ahora me siento tan triste...";
 			emotion ET_QUESTION;
 			next;
 			break;
 		}
 		mes "[Guitar Song]";
-		mes "Oh, no! You know...";
-		mes "I want to have a performance, too!";
-		mes "But I cannot do it all by myself!";
+		mes "¡Oh, no! Sabes...";
+		mes "¡Yo también quiero tener una actuación!";
+		mes "¡Pero no puedo hacerlo todo yo solo!";
 		next;
 		emotion ET_ANGER;
 		mes "[Guitar Song]";
-		mes "It's all because of Dancer Kim!";
-		mes "One day, she suddenly got mad and told me that she would quit <Nollio>!";
-		mes "I was also tired of here unpredictable feelings, too!";
+		mes "¡Todo es gracias a Dancer Kim!";
+		mes "¡Un día, de repente se enojó y me dijo que dejaría <Nollio>!";
+		mes "¡Yo también estaba cansado de estos sentimientos impredecibles!";
 		next;
 		mes "[Guitar Song]";
-		mes "Pshaw.";
+		mes "Bah.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Why did she get mad so suddenly?";
+		mes "¿Por qué se enojó tan de repente?";
 		next;
 		emotion ET_SWEAT;
 		mes "[Guitar Song]";
-		mes "I don't know! She must be holding a grudge for something.";
-		mes "That's what she's like.";
-		mes "She suddenly disappeared and sent me a letter telling me that the team would be disbanded.";
+		mes "¡No sé! Debe estar guardando rencor por algo.";
+		mes "Así es ella.";
+		mes "De repente desapareció y me envió una carta diciéndome que el equipo se disolvería.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Where is Dancer Kim now?";
+		mes "¿Dónde está Dancer Kim ahora?";
 		next;
 		mes "[Guitar Song]";
-		mes "Well, the letter was sent from Hugel.";
-		mes "I guess she might be back at her hometown.";
-		mes "That's where I met her for the first time.";
+		mes "Bueno, la carta fue enviada desde Hugel.";
+		mes "Supongo que podría estar de regreso en su ciudad natal.";
+		mes "Ahí fue donde la conocí por primera vez.";
 		next;
 		emotion ET_THINK;
 		mes "[Guitar Song]";
-		mes "Although she loses her temper easily, her dance is so wonderful....";
-		mes "I don't know what I am doing wrong.";
+		mes "Aunque pierde los estribos con facilidad, su baile es tan maravilloso...";
+		mes "No sé qué estoy haciendo mal.";
 		set job_wan,4;
 		changequest 2218,2219;
 		next;
 		mes "[Guitar Song]";
-		mes "She smiled so happily that she likes the new song so much..";
-		mes "Who can dance to my music so wonderfully as she did?";
-		mes "Now my music and my life is history... (muttering).";
+		mes "Ella sonrió tan feliz que le gusta tanto la nueva canción.";
+		mes "¿Quién puede bailar mi música tan maravillosamente como ella?";
+		mes "Ahora mi música y mi vida son historia... (murmurando).";
 		close;
 	} else if (job_wan > 3 && job_wan < 8) {
 		mes "[Guitar Song]";
-		mes "Dancer Kim is probably addicted to the monster races in Hugel again!";
-		mes "Back in the day when she was addicted to the monster races, who do you think got her out of it?";
+		mes "Dancer ¡Kim probablemente sea adicta a las carreras de monstruos en Hugel otra vez!";
+		mes "En la época en que era adicta a las carreras de monstruos, ¿quién crees que la sacó de ahí?";
 		close;
 	} else if (job_wan == 8) {
 		emotion ET_SURPRISE;
-		mes "- You tell him what happened in Hugel and ask him to go back to Lutie. -";
+		mes "- Le cuentas lo que pasó en Hugel y le pides que regrese con Lutie. -";
 		next;
 		mes "[Guitar Song]";
-		mes "Oh oh~";
-		mes "You are silly Dancer Kim~";
-		mes "Without me, who else can take care of such a lady like you~";
+		mes "Oh oh ~";
+		mes "Eres tonto Dancer Kim~";
+		mes "Sin mí, ¿quién más puede cuidar de una dama como tú?";
 		next;
 		mes "[Guitar Song]";
-		mes "I'll go there right away and scold her.";
+		mes "Iré allí de inmediato y la regañaré.";
 		set job_wan,9;
 		close;
 	} else if (job_wan == 9) {
 		mes "[Guitar Song]";
-		mes "Okay, I will go to the Christmas tree in Lutie where the performance is supposed to be held.";
+		mes "Está bien, iré al árbol de Navidad en Lutie donde se supone que se realizará la actuación.";
 		close;
 	}
-	mes "[Cheerless Maestro]";
-	mes "Where is my partner...";
+	mes "[Maestro triste]";
+	mes "¿Dónde está mi pareja...?";
 	close;
 }
 
-hu_in01,305,251,5	script	Vacant Looking Lady#wnd	879,{
+hu_in01,305,251,5	script	Dama de mirada vacía#wnd	879,{
 	if (job_wan < 4) {
-		mes "[Vacant Looking Lady]";
-		mes "(blank...)";
+		mes "[Dama de aspecto vacante]";
+		mes "(blanco...)";
 		close;
 	} else if (job_wan == 4) {
-		mes "[Vacant Looking Lady]";
-		mes "Sob... sob...";
+		mes "[Dama de aspecto vacante]";
+		mes "Sollozo... sollozo...";
 		next;
-		select("Why are you crying?");
+		select("¿Por qué lloras?");
 		emotion ET_CRY;
-		mes "[Vacant Looking Lady]";
-		mes "I gave up my dream...";
-		mes "*Sob *Sob.";
+		mes "[Dama de aspecto vacante]";
+		mes "Renuncié a mi sueño...";
+		mes "*Sollozo *Sollozo.";
 		next;
-		select("What do you mean?");
-		mes "[Vacant Looking Lady]";
-		mes "I said goodbye to my partner who had been working with me for a long time.";
+		select("¿Qué quieres decir?");
+		mes "[Dama de aspecto vacante]";
+		mes "Me despedí de mi pareja que llevaba mucho tiempo trabajando conmigo.";
 		next;
-		select("Why did you say goodbye?");
+		select("¿Por qué dijiste adiós?");
 		emotion ET_CRY;
-		mes "[Vacant Looking Lady]";
-		mes "it's because... sob... sob!";
+		mes "[Dama de aspecto vacante]";
+		mes "es porque... solloza... solloza!";
 		next;
-		select("You can tell me everything.");
-		mes "[Vacant Looking Lady]";
-		mes "When Wanderers and Maestro's get together, their abilities become stronger.";
+		select("Puedes contarme todo.");
+		mes "[Dama de aspecto vacante]";
+		mes "Cuando Wanderers y Maestro se juntan, sus habilidades se vuelven más fuertes.";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "So when they travel, they often get together and perform duets.";
-		mes "They have a good time dancing and playing music.";
+		mes "[Dama de aspecto vacante]";
+		mes "Por eso, cuando viajan, suelen reunirse y realizar duetos.";
+		mes "Se lo pasan bien bailando y tocando música.";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "A few days ago, with my partner Guitar Song. I showed a beautiful dance to his music to many people as we usually do.";
+		mes "[Dama de aspecto vacante]";
+		mes "Hace unos días, con mi compañero Guitar Song. Mostré un hermoso baile con su música a mucha gente como solemos hacer.";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "I was really proud of being a Wanderer after I drew all of that enthusiastic applause.";
-		mes "Guitar Song also praised me.";
-		mes "I was so happy that day.";
+		mes "[Dama de aspecto vacante]";
+		mes "Me sentí muy orgulloso de ser Wanderer después de recibir todos esos aplausos entusiastas.";
+		mes "Guitar Song también me elogió.";
+		mes "Estaba tan feliz ese día.";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "But...";
+		mes "[Dama de aspecto vacante]";
+		mes "Pero...";
 		next;
-		select("What happened next?");
-		mes "[Vacant Looking Lady]";
-		mes "The following morning, I woke up and washed my fave and was looking for something to eat in my room..";
+		select("¿Qué pasó después?");
+		mes "[Dama de aspecto vacante]";
+		mes "A la mañana siguiente, me desperté, lavé mi favorito y estaba buscando algo para comer en mi habitación.";
 		next;
 		emotion ET_HUK;
-		mes "[Vacant Looking Lady]";
-		mes "Then Guitar Song suddenly opened the door of my room for some reason and said ^3131FFHey! What the hell are.. you doing here?^000000 and then he threw me out of my room!";
+		mes "[Dama de aspecto vacante]";
+		mes "Entonces Guitar Song de repente abrió la puerta de mi habitación por alguna razón y dijo ^3131FF¡Oye! ¿Qué diablos estás haciendo aquí? ^000000 ¡y luego me echó de mi habitación!";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "We've been together for a long time but how can he do such a thing to me?";
-		mes "At first, I thought he was kidding around with me! But when he kicked me out of my room...";
+		mes "[Dama de aspecto vacante]";
+		mes "Llevamos mucho tiempo juntos pero ¿cómo puede hacerme algo así?";
+		mes "¡Al principio pensé que estaba bromeando conmigo! Pero cuando me echó de mi habitación...";
 		next;
 		emotion ET_CRY;
-		mes "[Vacant Looking Lady]";
-		mes "Why didn't he recognize my face?";
-		mes "Do you think he doesn't want to see my face without makeup?";
-		mes "Boo hoo hoo!";
+		mes "[Dama de aspecto vacante]";
+		mes "¿Por qué no reconoció mi cara?";
+		mes "¿Crees que no quiere ver mi cara sin maquillaje?";
+		mes "¡Boo, hoo, hoo!";
 		next;
-		select("So you disbanded the team?");
+		select("¿Entonces disolviste el equipo?");
 		emotion ET_CRY;
-		mes "[Vacant Looking Lady]";
-		mes "Are you also ignoring my wounded self-respect as a woman?";
+		mes "[Dama de aspecto vacante]";
+		mes "¿También estás ignorando mi herido respeto por mí misma como mujer?";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "No! He is really a caring man!";
-		mes "But I don't think you disbanded your precious team just because of that.";
+		mes "¡No! ¡Él es realmente un hombre cariñoso!";
+		mes "Pero no creo que hayas disuelto tu precioso equipo sólo por eso.";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "You're right.";
-		mes "It's not just because of that.";
-		mes "The real reason why I disbanded the team is...";
+		mes "[Dama de aspecto vacante]";
+		mes "Tienes razón.";
+		mes "No es sólo por eso.";
+		mes "";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "After that day, I went to my hometown, Hugel and I just stayed indoors.";
-		mes "It was then when Shide comforted me with sweet cakes.";
+		mes "[Dama de aspecto vacante]";
+		mes "Después de ese día, fui a mi ciudad natal, Hugel y me quedé en casa.";
+		mes "Fue entonces cuando Shide me consoló con pasteles dulces.";
 		next;
 		emotion ET_SHY;
-		mes "[Vacant Looking Lady]";
-		mes "Shide's cake is so wonderful!";
-		mes "It is the most famous cake in Hugel with soft sponge cake and fresh fruits and sweet chocolate cream!";
+		mes "[Dama de aspecto vacante]";
+		mes "¡El pastel de Shide es maravilloso!";
+		mes "¡Es el pastel más famoso de Hugel con suave bizcocho y frutas frescas y dulce crema de chocolate!";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "It felt like all the angels of happiness came to comfort me when I tasted that sweet cake.";
+		mes "[Dama de aspecto vacante]";
+		mes "Sentí como si todos los ángeles de la felicidad vinieran a consolarme cuando probé ese dulce pastel.";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "So I ate it every morning and every night.";
+		mes "[Dama de aspecto vacante]";
+		mes "Así que lo comí todas las mañanas y todas las noches.";
 		next;
-		select("Oh, you wouldn't...");
+		select("Oh, no lo harías...");
 		emotion ET_CRY;
-		mes "[Vacant Looking Lady]";
-		mes "The angel of happiness took back my sadness and gave me a lot of belly fat!";
-		mes "Boo hoo hoo hoo!!";
+		mes "[Dama de aspecto vacante]";
+		mes "¡El ángel de la felicidad recuperó mi tristeza y me dio mucha grasa abdominal!";
+		mes "¡¡Boo, hoo, hoo!!";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "Now I can't wear my dancing clothes!";
-		mes "I am not a dancer who dances like a beautiful butterfly anymore!";
+		mes "[Dama de aspecto vacante]";
+		mes "¡Ahora no puedo usar mi ropa de baile!";
+		mes "¡Ya no soy una bailarina que baila como una hermosa mariposa!";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "What is worse, it became hard to bend my waist forward!";
-		mes "Boo hoo hoo!";
+		mes "[Dama de aspecto vacante]";
+		mes "¡Lo que es peor, se hizo difícil doblar mi cintura hacia adelante!";
+		mes "¡Boo, hoo, hoo!";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "The performance day is approaching, but the angel of happiness brought me a big obstacle.";
-		mes "Now I've fallen into despair again!";
-		mes "I can't let Guitar Song and my fans see me like this!";
+		mes "[Dama de aspecto vacante]";
+		mes "Se acerca el día de la actuación, pero el ángel de la felicidad me trajo un gran obstáculo.";
+		mes "¡Ahora he vuelto a caer en la desesperación!";
+		mes "¡No puedo permitir que Guitar Song y mis fans me vean así!";
 		next;
-		mes "[Vacant Looking Lady]";
-		mes "<Nollio> is over! Boo hoo hoo!";
+		mes "[Dama de aspecto vacante]";
+		mes "¡<Nollio> ha terminado! ¡Boo, hoo, hoo!";
 		set job_wan,5;
 		close;
 	} else if (job_wan == 5) {
 		emotion ET_CRY;
-		mes "[Vacant Looking Lady]";
-		mes "Not long ago, I was like a beautiful dove, but now I am just a fat chicken.";
-		mes "Sob sob...!";
-		mes "I think the life of Wanderer Dancer Kim is over now.";
-		mes "Boo hoo hoo hoo!";
+		mes "[Dama de aspecto vacante]";
+		mes "No hace mucho yo era como una hermosa paloma, pero ahora solo soy una gallina gorda.";
+		mes "";
+		mes "Creo que la vida de Wanderer Dancer Kim ya terminó.";
+		mes "¡Boo, hoo, hoo!";
 		next;
-		if(select("Hey, don't give up.:I feel sorry for you.") == 2) {
+		if(select("Oye, no te rindas.:Lo siento por ti.") == 2) {
 			mes "[Dancer Kim]";
-			mes "My life cannot get out of abyss now......";
+			mes "Mi vida no puede salir del abismo ahora...";
 			close;
 		}
 		mes "[Dancer Kim]";
-		mes "But I already told Guitar Song that it's all over.";
-		mes "Even if it's not over, I cannot do anything right now.";
+		mes "Pero ya le dije a Guitar Song que todo se acabó.";
+		mes "Incluso si no ha terminado, no puedo hacer nada ahora.";
 		next;
-		select("If you give up, it will be over.");
+		select("");
 		mes "[Dancer Kim]";
-		mes "But in this situation...";
-		mes "Do I really have a way to change it?";
+		mes "Pero en esta situación...";
+		mes "¿Realmente tengo una manera de cambiarlo?";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Exercise is the best way!";
-		mes "If you work hard, your bossy will be lighter than before!";
+		mes "¡El ejercicio es la mejor manera!";
+		mes "¡Si trabajas duro, tu mandona será más ligera que antes!";
 		next;
 		mes "[Dancer Kim]";
-		mes "But I get tired and give up easily.";
-		mes "I think I am going to give up.";
+		mes "Pero me canso y me rindo fácilmente.";
+		mes "Creo que me voy a rendir.";
 		next;
-		if(select("Well, there's no other way.:Let's work together.") == 1) {
+		if(select("Bueno, no hay otra manera.:Trabajemos juntos.") == 1) {
 			mes "[Dancer Kim]";
-			mes "No dreams and no hope...";
+			mes "Sin sueños y sin esperanza...";
 			close;
 		}
 		emotion ET_HUK;
 		mes "[Dancer Kim]";
-		mes "Will you exercise together with me?";
-		mes "Really?";
+		mes "¿Harás ejercicio conmigo?";
+		mes "¿En realidad?";
 		next;
 		mes "[Dancer Kim]";
-		mes "I'm sure that I would try harder if I had someone to workout with.";
+		mes "Estoy seguro de que me esforzaría más si tuviera alguien con quien hacer ejercicio.";
 		next;
 		mes "[Dancer Kim]";
-		mes "I feel better now!";
-		mes "I think I'm gaining strength again!";
-		mes "Let's work together!";
+		mes "¡Me siento mejor ahora!";
+		mes "¡Creo que estoy ganando fuerza otra vez!";
+		mes "¡Trabajemos juntos!";
 		next;
-		select("What should we do first?");
+		select("¿Qué debemos hacer primero?");
 		mes "[Dancer Kim]";
-		mes "I have a good idea!";
+		mes "¡Tengo una buena idea!";
 		next;
 		mes "[Dancer Kim]";
-		mes "Meet me at Abyss Lake.";
-		mes "I'll see you there.";
-		mes "Just go one field South and one field West from here in Hugel.";
-		mes "I'll meet you there.";
+		mes "Encuéntrame en el lago Abyss.";
+		mes "Te veré allí.";
+		mes "Simplemente vaya un campo al sur y un campo al oeste desde aquí en Hugel.";
+		mes "Te veré allí.";
 		set job_wan,6;
 		changequest 2219,2220;
 		close;
 	} else if (job_wan == 6 || job_wan == 7) {
 		mes "[Dancer Kim]";
-		mes "I'll meet you at Abyss Lake.";
+		mes "Te veré en Abyss Lake.";
 		close;
 	} else if (job_wan == 8) {
 		mes "[Dancer Kim]";
-		mes "Please tell Guitar Song to go to Lutie";
-		mes "I'll go there after I've packed my luggage!";
+		mes "Por favor, dile a Guitar Song que vaya con Lutie.";
+		mes "¡Iré allí después de haber empacado mi equipaje!";
 		close;
 	}
-	mes "[Vacant Looking Lady]";
-	mes "Where is my partner......";
+	mes "[Dama de aspecto vacante]";
+	mes "¿Dónde está mi pareja?...";
 	close;
 }
 
-hu_fild05,342,130,5	script	Dancer Kim#fild	879,{
+hu_fild05,342,130,5	script	Bailarina Kim#fild	879,{
 	if (job_wan == 6) {
 		mes "[Dancer Kim]";
-		mes "Exercising together is good but if we compete for it, I think we'll get a better effect!";
+		mes "Hacer ejercicio juntos es bueno, pero si competimos por ello, ¡creo que obtendremos un mejor efecto!";
 		next;
 		mes "[Dancer Kim]";
-		mes "From now on, let's compete to see who defeats the Yellow Novus first!";
+		mes "¡De ahora en adelante, compitamos para ver quién derrota primero al Novus Amarillo!";
 		next;
 		mes "[Dancer Kim]";
-		mes "You need to defeat 50 Yellow Novus!";
-		mes "Are you ready?";
+		mes "¡Necesitas derrotar a 50 Novus Amarillos!";
+		mes "¿Estás listo?";
 		next;
-		if(select("No.:Yes.") == 1) {
+		if(select("No.:Sí.") == 1) {
 			mes "[Dancer Kim]";
-			mes "Hurry up before I lose interest!";
+			mes "¡Date prisa antes de que pierda el interés!";
 			close;
 		}
 		mes "[Dancer Kim]";
-		mes "Good! Then ready, set~~";
-		mes "Go!";
+		mes "¡Bien! Entonces listo, listo ~~";
+		mes "¡Ir!";
 		set job_wan,7;
 		changequest 2220,2221;
 		close;
@@ -782,71 +783,71 @@ hu_fild05,342,130,5	script	Dancer Kim#fild	879,{
 		if (checkquest(2221,PLAYTIME) == 0 || checkquest(2221,PLAYTIME) == 1) {
 			if (checkquest(2221,HUNTING) == 2) {
 				mes "[Dancer Kim]";
-				mes "Whew!";
-				mes "Looks like I've lost!";
+				mes "¡Uf!";
+				mes "¡Parece que he perdido!";
 				next;
 				mes "[Dancer Kim]";
-				mes "This feeling reminds me of the past where I've crossed the borders of many continents.";
+				mes "Este sentimiento me recuerda el pasado en el que crucé las fronteras de muchos continentes.";
 				next;
 				mes "[Dancer Kim]";
-				mes "Ah! Look at this!";
-				mes "I'm getting slimmer, can you see it?";
+				mes "¡Ah! ¡Mira esto!";
+				mes "Estoy cada vez más delgada, ¿puedes verlo?";
 				next;
 				mes "[Dancer Kim]";
-				mes "I feel that my body is full of power.";
-				mes "I suddenly want to see my good partner Guitar Song.";
-				mes "I want to start dancing again.";
+				mes "Siento que mi cuerpo está lleno de poder.";
+				mes "De repente quiero ver a mi buen compañero Guitar Song.";
+				mes "Quiero empezar a bailar de nuevo.";
 				next;
-				select("How about dancing in Lutie?");
+				select("¿Qué tal bailar en Lutié?");
 				emotion ET_SURPRISE;
 				mes "[Dancer Kim]";
-				mes "Ah! Christmas Village! Yes! Yes!";
-				mes "My dream to dance in Lutie will finally come true.";
+				mes "¡Ah! ¡Pueblo navideño! ¡Sí! ¡Sí!";
+				mes "Mi sueño de bailar en Lutie finalmente se hará realidad.";
 				next;
 				mes "[Dancer Kim]";
-				mes "I want to dance and jump all day to bring people happiness!";
-				mes "So I will go to Lutie.";
+				mes "¡Quiero bailar y saltar todo el día para hacer feliz a la gente!";
+				mes "Entonces iré a ver a Lutie.";
 				next;
 				mes "[Dancer Kim]";
-				mes "Ah, do me a favor, please.";
-				mes "Can you bring Guitar Song to Lutie?";
-				mes "Say that his partner is waiting for him.";
+				mes "Ah, hazme un favor, por favor.";
+				mes "¿Puedes llevarle Guitar Song a Lutie?";
+				mes "Di que su pareja lo está esperando.";
 				next;
-				select("No problem!");
+				select("¡Ningún problema!");
 				mes "[Dancer Kim]";
-				mes "You're a good person. I'm really happy that I met you.";
-				mes "Thank god for sending such a stubborn person to me!";
+				mes "Eres una buena persona. Estoy muy feliz de haberte conocido.";
+				mes "¡Gracias a Dios por enviarme una persona tan testaruda!";
 				set job_wan,8;
 				changequest 2221,2222;
 				close;
 			} else {
 				mes "[Dancer Kim]";
-				mes "Does it look easy to you?";
-				mes "But I'm sure I have a better chance to win.";
+				mes "¿Te parece fácil?";
+				mes "Pero estoy seguro de que tengo más posibilidades de ganar.";
 				close;
 			}
 		} else if (checkquest(2221,PLAYTIME) == 2) {
 			mes "[Dancer Kim]";
-			mes "Oh, you came back to me.";
-			mes "I'm so tired. I don't give up halfway. It's a good exercise for me. I will have to give up Nollio to another Wanderer, it's all over....";
+			mes "Oh, volviste a mí.";
+			mes "Estoy tan cansado. No me rindo a mitad de camino. Es un buen ejercicio para mí. Tendré que entregarle a Nollio a otro Wanderer, se acabó todo....";
 			next;
-			mes "- Dancer Kim dropped down by grief and fatigue -";
+			mes "- Dancer Kim cayó por el dolor y el cansancio -";
 			set job_wan,6;
 			changequest 2221,2220;
 			close;
 		} else {
 			mes "[Dancer Kim]";
-			mes "Huh...?";
+			mes "Eh...?";
 			set job_wan,6;
 			close;
 		}
 	} else if (job_wan == 8) {
 		mes "[Dancer Kim]";
-		mes "Please tell Song, I will be waiting for him at the Christmas tree.";
+		mes "Por favor, dígale a Song que lo estaré esperando en el árbol de Navidad.";
 		close;
 	}
 	mes "[Dancer Kim]";
-	mes "Hunting Novus is the best exercise, I think.";
+	mes "Creo que cazar Novus es el mejor ejercicio.";
 	close;
 }
 
@@ -855,13 +856,13 @@ OnTouch:
 	if (job_wan == 7) {
 		switch(rand(3)) {
 		case 0:
-			mapannounce "hu_fild05","Dancer Kim: Hey, how did you get so fast? I've only got few myself...",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+			mapannounce "hu_fild05","Dancer Kim: Oye, ¿cómo llegaste tan rápido? Yo solo tengo pocos...",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
 			break;
 		case 1:
-			mapannounce "hu_fild05","Dancer Kim: Errrgghh! Hey Novus! I'm gonna get you~",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+			mapannounce "hu_fild05","Dancer Kim: ¡Errrgghh! Hola Novus! Voy a atraparte ~",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
 			break;
 		case 2:
-			mapannounce "hu_fild05","Dancer Kim: Oh, are you tired already? Is this my victory? Ho ho ho.",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+			mapannounce "hu_fild05","Dancer Kim: Oh, ¿ya estás cansada? ¿Es esta mi victoria? Ho ho ho.",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
 			break;
 		}
 	}
@@ -893,35 +894,35 @@ OnTouch:
 	end;
 }
 
-xmas,147,135,5	script	Dancer Kim#xmas	485,{
+xmas,147,135,5	script	Bailarina Kim#xmas	485,{
 	if (job_wan == 9) {
 		if (BaseJob != Job_Dancer && BaseLevel < 99 && JobLevel < 50) {
-			mes "- You can't continue the quest because the condition for the quest is not appropriate. -";
+			mes "- No puedes continuar la misión porque las condiciones para la misma no son apropiadas. -";
 			close;
 		}
 		if (SkillPoint) {
-			mes "- You can't continue the quest because you have remaining skill points. -";
+			mes "- No puedes continuar la misión porque te quedan puntos de habilidad. -";
 			close;
 		}
 		if (checkweight(1201,2) == 0) {
-			mes "- You need to empty your inventory if you want to continue the quest. -";
+			mes "- Debes vaciar tu inventario si quieres continuar la misión. -";
 			close;
 		}
 		if (ismounting()) {
 			mes "[Dancer Kim]";
-			mes "Please get off of that creature you're riding on.";
-			mes "Then talk to me again.";
+			mes "Por favor, bájate de esa criatura en la que estás montado.";
+			mes "Entonces hablame de nuevo.";
 			close;
 		}
-		mes "- <Nollio> is performing. -";
+		mes "- <Nollio> está actuando. -";
 		next;
 		emotion ET_DELIGHT, getnpcid(0, "Guitar Song#xmas");
 		emotion ET_DELIGHT;
 		mes "[Guitar Song]";
-		mes "One! Two! Three!";
-		mes "Blue fish dancing~";
-		mes "Fan! Fan! Fan! I am your fan~";
-		mes "With a strong mind and strong will, I complete fishing~";
+		mes "¡Uno! ¡Dos! ¡Tres!";
+		mes "Pez azul bailando ~";
+		mes "¡Admirador! ¡Admirador! ¡Admirador! Soy tu fan ~";
+		mes "Con una mente fuerte y una voluntad fuerte, completo la pesca~";
 		next;
 		emotion ET_DELIGHT, getnpcid(0, "Spectator#xmas1");
 		emotion ET_DELIGHT, getnpcid(0, "Spectator#xmas2");
@@ -931,10 +932,10 @@ xmas,147,135,5	script	Dancer Kim#xmas	485,{
 		emotion ET_DELIGHT, getnpcid(0, "Mimi#xmas");
 		mes "[Spectators]";
 		mes "AAAAhhhhhhhhh - - !!!";
-		mes "So cool! Nollio is the best!!!";
+		mes "¡Qué genial! Nollio es el mejor!!!";
 		next;
 		mes "[Guitar Song]";
-		mes "Hello, ladies and gentlemen!";
+		mes "¡Hola señoras y señores!";
 		next;
 		emotion ET_THROB, getnpcid(0, "Spectator#xmas1");
 		emotion ET_THROB, getnpcid(0, "Spectator#xmas2");
@@ -943,10 +944,10 @@ xmas,147,135,5	script	Dancer Kim#xmas	485,{
 		emotion ET_THROB, getnpcid(0, "Soy#xmas");
 		emotion ET_THROB, getnpcid(0, "Mimi#xmas");
 		mes "[Spectators]";
-		mes "Hello!!!!!";
+		mes "¡¡¡¡¡Hola!!!!!";
 		next;
 		mes "[Guitar Song]";
-		mes "We are the romantic Wanderer team <Nollio> who stroll along the world following love and wind!";
+		mes "¡Somos el equipo romántico Wanderer <Nollio> que caminamos por el mundo siguiendo el amor y el viento!";
 		next;
 		emotion ET_THROB, getnpcid(0, "Spectator#xmas1");
 		emotion ET_THROB, getnpcid(0, "Spectator#xmas2");
@@ -955,40 +956,40 @@ xmas,147,135,5	script	Dancer Kim#xmas	485,{
 		emotion ET_THROB, getnpcid(0, "Soy#xmas");
 		emotion ET_THROB, getnpcid(0, "Mimi#xmas");
 		mes "[Spectators]";
-		mes "Wowwwww~!";
+		mes "¡Wowwww~!";
 		next;
 		emotion ET_BEST;
 		mes "[Dancer Kim]";
-		mes "It's so fascinating that I can dance in a snowy, beautiful village,";
-		mes "I'm so glad that I came here, Lutie.";
+		mes "Es tan fascinante poder bailar en un hermoso pueblo nevado,";
+		mes "Me alegro mucho de haber venido aquí, Lutie.";
 		next;
 		mes "[Spectators]";
-		mes "Yayyyy~";
+		mes "Yayyy~";
 		next;
 		mes "[Dancer Kim]";
-		mes "In fact, this wonderfull performance would have been cancelled because of my carelessness.";
+		mes "De hecho, esta maravillosa actuación habría sido cancelada por mi descuido.";
 		next;
 		mes "[Guitar Song]";
-		mes "I unintentionally made her upset.";
-		mes "Let me take this opportunity to say to her that I'm sorry.";
+		mes "Sin querer la hice enojar.";
+		mes "Déjame aprovechar esta oportunidad para decirle que lo siento.";
 		next;
 		mes "[Dancer Kim]";
-		mes "It's okay.";
-		mes "I'm sorry for behaving as I did.";
+		mes "Está bien.";
+		mes "Lamento comportarme como lo hice.";
 		next;
 		mes "[Dancer Kim]";
-		mes "In fact there is a friend who cheered me up and helped me get through the hardships I faced when I was depressed in my hometown.";
+		mes "De hecho, hay un amigo que me animó y me ayudó a superar las dificultades que enfrenté cuando estaba deprimido en mi ciudad natal.";
 		next;
 		mes "[Dancer Kim]";
-		mes "You may love my friend's dance more than mine in the future.";
-		mes "She has a great talent.";
+		mes "Es posible que en el futuro te guste más el baile de mi amigo que el mío.";
+		mes "Ella tiene un gran talento.";
 		next;
 		mes "[Dancer Kim]";
-		mes "Introducing!";
+		mes "¡Presentamos!";
 		next;
 		mes "[Dancer Kim]";
-		mapannounce "xmas","Dancer Kim: Introducing the rising Wanderer! " + strcharinfo(0) + "!",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
-		mes "This rising Wanderer star, " + strcharinfo(0) + "!";
+		mapannounce "Navidad","Dancer Kim: ¡Presentamos al Wanderer en ascenso!" + strcharinfo(0) + "!",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+		mes "Esta estrella en ascenso Wanderer," + strcharinfo(0) + "!";
 		jobchange roclass(eaclass()|EAJL_THIRD);
 		set job_wan,10;
 		getitem 2795,1; //Green_Apple_Ring
@@ -996,23 +997,23 @@ xmas,147,135,5	script	Dancer Kim#xmas	485,{
 		completequest 2222;
 		next;
 		mes "[Dancer Kim]";
-		mes "Ha ha ha, are you surprised?";
-		mes "Don't look so puzzled?";
-		mes "You led me here, you deserve it.";
+		mes "Ja, ja, ja, ¿te sorprende?";
+		mes "¿No pareces tan desconcertado?";
+		mes "Me trajiste hasta aquí, te lo mereces.";
 		next;
 		mes "[Dancer Kim]";
-		mes "Oh! You are like a beautiful swan!";
-		mes "The goddess must be jealous to see your beauty.";
+		mes "¡Oh! ¡Eres como un hermoso cisne!";
+		mes "La diosa debe estar celosa al ver tu belleza.";
 		next;
 		mes "[Dancer Kim]";
-		mes "" + strcharinfo(0) + "! I hope to see your beautiful exploits in the future.";
-		mes "Also, I hope you to meet your precious Maestro.";
-		mes "Let's perform together later, shall we? Ha ha.";
+		mes "" + strcharinfo(0) + "! Espero ver tus hermosas hazañas en el futuro.";
+		mes "Además, espero que conozcas a tu precioso Maestro.";
+		mes "Actuaremos juntos más tarde, ¿de acuerdo? Ja ja.";
 		next;
 		mes "[Guitar Song]";
-		mes "Thanks to you, I didn't lose my precious partner.";
-		mes "Thank you a lot.";
-		mes "Soon I will make a song for you, so wait for it.";
+		mes "Gracias a ti no perdí a mi preciosa pareja.";
+		mes "Muchas gracias.";
+		mes "Pronto haré una canción para ti, así que espérala.";
 		close2;
 		disablenpc "Dancer Kim#xmas";
 		disablenpc "Guitar Song#xmas";
@@ -1035,7 +1036,7 @@ OnInit:
 	disablenpc();
 	end;
 }
-xmas,149,135,3	duplicate(#wander_xmas)	Guitar Song#xmas	479
+xmas,149,135,3	duplicate(#wander_xmas)	Canción de guitarra#xmas	479
 xmas,142,130,7	duplicate(#wander_xmas)	Spectator#xmas1	711
 xmas,145,127,7	duplicate(#wander_xmas)	Spectator#xmas2	712
 xmas,148,127,7	duplicate(#wander_xmas)	Soy#xmas	714

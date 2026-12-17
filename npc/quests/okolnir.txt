@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Falicious Okolnir (Valfreja & Nidhoggr)
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= Joseph
 //===== Current Version: ===================================== 
@@ -26,68 +27,68 @@ function	script	F_Okolnir	{
 	set .@GID, GetCastleData(strnpcinfo(4),1);
 	if (getcharid(2) == .@GID) {
 		if (getd("$siz_"+.@sub$+"_on") == 0) {
-			mes "[Guide]";
-			mes "This castle has a hidden secret.";
-			mes "That is the ^4d4dff'Okolnir'^000000.";
+			mes "[Guía]";
+			mes "Este castillo guarda un secreto oculto.";
+			mes "Ese es el ^4d4dff'Okolnir'^000000.";
 			next;
-			switch(select("About Okolnir.:Go to Okolnir.:Cancel.")) {
+			switch(select("Sobre Okolnir.:Ir a Okolnir.:Cancelar.")) {
 			case 1:
-				mes "[Guide]";
-				mes "Okolnir is a kind of virtual realm...";
-				mes "I don't know how Okolnir exists, but I guess only Valkyrie knows.";
+				mes "[Guía]";
+				mes "Okolnir es una especie de reino virtual...";
+				mes "No sé cómo existe Okolnir, pero supongo que solo Valkyrie lo sabe.";
 				next;
-				mes "[Guide]";
-				mes "As you know this is a place to test the adventurers made by Valkyrie...";
-				mes "...you know the qualifications to enter Okolnir.";
+				mes "[Guía]";
+				mes "Como sabes, este es un lugar para poner a prueba a los aventureros, hecho por Valkyrie...";
+				mes "...conoces los requisitos para entrar a Okolnir.";
 				next;
-				select("Qualifications?");
-				mes "[Guide]";
-				mes "Yes, Valkyrie definitely prefers strong adventurers.";
-				mes "Only the qualified can enter Okolnir and Valhalla.";
+				select("¿Requisitos?");
+				mes "[Guía]";
+				mes "Sí, Valkyrie definitivamente prefiere a los aventureros fuertes.";
+				mes "Solo los calificados pueden entrar a Okolnir y a Valhalla.";
 				next;
-				mes "[Guide]";
-				mes "It only opens when everyone comes together to work it out.";
-				mes "The key is in the castle.";
+				mes "[Guía]";
+				mes "Solo se abre cuando todos se unen para lograrlo.";
+				mes "La clave está en el castillo.";
 				next;
-				mes "[Guide]";
-				mes "If a castle's ^4d4dffeconomy is over 65 and defense also over 30^000000, this will be acceptable to access Okolnir.";
+				mes "[Guía]";
+				mes "Si la ^4d4dffeconomía de un castillo supera 65 y la defensa también supera 30^000000, se podrá acceder a Okolnir.";
 				next;
-				mes "[Guide]";
-				mes "And, if you pass all of the tests given by Valkyrie in Okolnir!";
-				mes "You will also receive a mysterious gift.";
+				mes "[Guía]";
+				mes "¡Y si pasas todas las pruebas que da Valkyrie en Okolnir!";
+				mes "También recibirás un regalo misterioso.";
 				next;
-				mes "[Guide]";
-				mes "Would you like to try to enter here?";
+				mes "[Guía]";
+				mes "¿Te gustaría intentar entrar aquí?";
 				close;
 			case 2:
 				set .@Defence,GetCastleData(strnpcinfo(4),3);
 				set .@Economy,GetCastleData(strnpcinfo(4),2);
 				if ((.@Economy > 64) && (.@Defence > 29)) {
-					mes "[Guide]";
-					mes "Great! Economy and Defense are OK.";
-					mes "You can enter Okolnir now....";
-					mes "Do you want to go there?";
+					mes "[Guía]";
+					mes "¡Genial! Economía y Defensa están bien.";
+					mes "Ya puedes entrar a Okolnir....";
+					mes "¿Quieres ir allá?";
 					next;
-					switch(select("Sure let's go there.:No.")) {
+					switch(select("Claro, vamos.:No.")) {
 					case 1:
 						if (countitem(7839)) delitem 7839,countitem(7839); //Crystal_Key
-						mes "[Guide]";
+						mes "[Guía]";
 						mes "Ok......";
-						mes "Please follow me...";
+						mes "Por favor, sígueme...";
 						close2;
 						warp "que_q"+.@sub$,346,32;
 						end;
 					case 2:
-						mes "[Guide]";
-						mes "You can try this anytime in the future...";
-						mes "If you are ready to protect this castle.";
+						mes "[Guía]";
+						mes "Puedes intentarlo en cualquier momento...";
+						mes "Si estás listo para proteger este castillo.";
 						close;
 					}
 				}
 				else {
-					mes "[Guide]";
-					mes "You are not qualified yet.";
-					mes "Please develop your castle more...";
+					mes "[Guía]";
+					mes "Aún no estás calificado.";
+					mes "Por favor, desarrolla más tu castillo...";
 					close;
 				}
 			case 3:
@@ -95,46 +96,46 @@ function	script	F_Okolnir	{
 			}
 		}
 		else if (getd("$siz_"+.@sub$+"_on") == 1) {
-			mes "[Guide]";
+			mes "[Guía]";
 			mes "... OK...";
-			mes "Good luck.";
+			mes "Buena suerte.";
 			next;
-			switch(select("Enter now.:No.")) {
+			switch(select("Entrar ahora.:No.")) {
 			case 1:
 				if (countitem(7839) > 0) {
 					delitem 7839,countitem(7839); //Crystal_Key
 				}
-				mes "[Guide]";
-				mes "Hope you get everything you want...";
+				mes "[Guía]";
+				mes "Espero que consigas todo lo que quieres...";
 				close2;
 				warp "que_q"+.@sub$,346,32;
 				end;
 			case 2:
-				mes "[Guide]";
-				mes "Really?";
-				mes "Sorry to hear that.";
+				mes "[Guía]";
+				mes "¿De verdad?";
+				mes "Lamento oír eso.";
 				close;
 			}
 		}
 		else if (getd("$siz_"+.@sub$+"_on") == 2) {
-			mes "[Guide]";
-			mes "Building Okolnir needs quite a long time.";
-			mes "....even though it's only virtual...";
+			mes "[Guía]";
+			mes "Construir Okolnir toma bastante tiempo.";
+			mes "....aunque solo sea virtual...";
 			next;
-			mes "[Guide]";
-			mes "It takes about 12 - 13 hours to create the virtual realm.";
+			mes "[Guía]";
+			mes "Toma unas 12 - 13 horas crear el reino virtual.";
 			close;
 		}
 		else {
-			mes "[Guide]";
-			mes "You'll have to wait.";
+			mes "[Guía]";
+			mes "Tendrás que esperar.";
 			close;
 		}
 	}
 	else {
-		mes "[Guide]";
-		mes "... I've never seen you before.";
-		mes "You are strangers here. You'd better get out of here right now.";
+		mes "[Guía]";
+		mes "... Nunca te había visto antes.";
+		mes "Son extraños aquí. Será mejor que se vayan ahora mismo.";
 		close;
 	}
 	end;
@@ -171,10 +172,10 @@ que_qsch05,345,23,0	warp	Gate02#gq_sch05	1,1,schg_cas05,369,306
 	if (getcharid(2) == .@GID) {
 		cutin "wish_maiden31",1;
 		if (is_guild_leader() == true) {
-			mes "[Wish Maiden]";
-			mes "I am... Wish maiden.";
-			mes "Mourning in this virtual realm, Okolnir.";
-			mes "On behalf of the humanbeings who defeated God here.";
+			mes "[Doncella de los Deseos]";
+			mes "Soy... la Doncella de los Deseos.";
+			mes "Lamentándome en este reino virtual, Okolnir.";
+			mes "En nombre de los humanos que derrotaron a Dios aquí.";
 			next;
 			if (compare(.@sub$,"aru")) {
 				setarray .@n, 7835,1,7836,1,7837,1,7838,1,2513,1,7291,10,7293,10,7063,100,985,20;
@@ -187,152 +188,152 @@ que_qsch05,345,23,0	warp	Gate02#gq_sch05	1,1,schg_cas05,369,306
 			}
 			if (.@check >= 9) {
 				cutin "wish_maiden11",1;
-				mes "[Wish Maiden]";
-				mes "Are you ready to endure the trials to get the Goddess' glory?";
+				mes "[Doncella de los Deseos]";
+				mes "¿Estás listo para soportar las pruebas y obtener la gloria de la Diosa?";
 				next;
-				switch(select("Yes, I am:Sorry, I'll try later")) {
+				switch(select("Sí, lo estoy:Lo siento, lo intentaré luego")) {
 				case 1:
 					cutin "wish_maiden12",1;
-					mes "[Wish Maiden]";
-					mes "I will test whether or not you deserve the Goddess shine...";
-					mes "Isn't it simple?";
+					mes "[Doncella de los Deseos]";
+					mes "Probaré si mereces o no el brillo de la Diosa...";
+					mes "¿No es simple?";
 					next;
-					mes "[Wish Maiden]";
-					mes "Okolnir is a virtual place.";
-					mes "There is no room for error there.";
-					mes "^ff0000You only have one hour.^000000";
+					mes "[Doncella de los Deseos]";
+					mes "Okolnir es un lugar virtual.";
+					mes "Allí no hay margen de error.";
+					mes "^ff0000Solo tienen una hora.^000000";
 					next;
 					cutin "wish_maiden31",1;
-					mes "[Wish Maiden]";
-					mes "If you have not finished in that time, Okolnir will be destroyed, and I will go to rest.";
-					mes "You will have to wait again...";
+					mes "[Doncella de los Deseos]";
+					mes "Si no terminan en ese tiempo, Okolnir será destruido y yo iré a descansar.";
+					mes "Tendrán que esperar de nuevo...";
 					next;
-					mes "[Wish Maiden]";
-					mes "Are you ready to go through?";
-					mes "^4d4dffYou need to have 16 to 20 members present^000000.";
+					mes "[Doncella de los Deseos]";
+					mes "¿Están listos para atravesarlo?";
+					mes "^4d4dffNecesitan tener de 16 a 20 miembros presentes^000000.";
 					next;
 					cutin "wish_maiden11",1;
-					mes "[Wish Maiden]";
-					mes "I will open the gate of Okolnir if your members are ready.";
+					mes "[Doncella de los Deseos]";
+					mes "Abriré la puerta de Okolnir si sus miembros están listos.";
 					next;
-					switch(select("We are ready.:We need more time.")) {
+					switch(select("Estamos listos.:Necesitamos más tiempo.")) {
 					case 1:
 						set .@saram,getmapusers("que_q"+.@sub$);
 						if (((.@saram > 15) && (.@saram < 21))) {
 							cutin "wish_maiden12",1;
-							mes "[Wish Maiden]";
-							mes "Now I will open the gate of Okolnir where I am.";
-							mes "I will wait for you on the top of Okolnir...";
+							mes "[Doncella de los Deseos]";
+							mes "Ahora abriré la puerta de Okolnir donde estoy.";
+							mes "Los esperaré en la cima de Okolnir...";
 							next;
-							mes "[Wish Maiden]";
-							mes "I hope that you can complete all of the trials before the virtual Okolnir is destroyed...";
-							mes "Good luck.";
-							mapannounce "que_q"+.@sub$,"Wish Maiden: The gate of Okolnir is open! Don't forget you only have one hour.",bc_map,"0x00ff00";
+							mes "[Doncella de los Deseos]";
+							mes "Espero que puedan completar todas las pruebas antes de que el Okolnir virtual sea destruido...";
+							mes "Buena suerte.";
+							mapannounce "que_q"+.@sub$,"Doncella de los Deseos: ¡La puerta de Okolnir está abierta! No olviden que solo tienen una hora.",bc_map,"0x00ff00";
 							close2;
 							setd "$@gqse_"+.@sub$+"_pcc",.@saram;
 							setd "$siz_"+.@sub$+"_on",1;
 							donpcevent "#okolnir_"+.@sub$+"::OnEnable";
 							disablenpc "Wish Maiden#gq_"+.@sub$;
 							cutin "wish_maiden11",255;
-							announce "["+ strcharinfo(0) +"], of the guild ["+ GetGuildName(.@GID) +"] has opened the gates to the realm of Okolnir.",bc_all,"0x70dbdb";
+							announce "["+ strcharinfo(0) +"], del gremio ["+ GetGuildName(.@GID) +"] ha abierto las puertas al reino de Okolnir.",bc_all,"0x70dbdb";
 							end;
 						}
 						else {
 							cutin "wish_maiden13",1;
-							mes "[Wish Maiden]";
-							mes "You need to have 16 to 20 members present to open the gate of Okolnir.";
-							mes "Come back when you are ready.";
+							mes "[Doncella de los Deseos]";
+							mes "Necesitan tener de 16 a 20 miembros presentes para abrir la puerta de Okolnir.";
+							mes "Vuelvan cuando estén listos.";
 							close2;
 						}
 						break;
 					case 2:
 						cutin "wish_maiden13",1;
-						mes "[Wish Maiden]";
-						mes "Don't hesitate to try.";
-						mes "You should catch the chance when it comes to you.";
-						mes "Just gather your fellow members.";
+						mes "[Doncella de los Deseos]";
+						mes "No duden en intentarlo.";
+						mes "Deben aprovechar la oportunidad cuando se presente.";
+						mes "Solo reúnan a sus compañeros.";
 						close2;
 					}
 					break;
 				case 2:
 					cutin "wish_maiden32",1;
-					mes "[Wish Maiden]";
-					mes "... Are you afraid of";
-					mes "the trials facing you?";
+					mes "[Doncella de los Deseos]";
+					mes "... ¿Tienen miedo de";
+					mes "las pruebas que enfrentan?";
 					mes "....";
 					next;
 					cutin "wish_maiden13",1;
-					mes "[Wish Maiden]";
-					mes "Do you think that you can defeat the Goddess shine easily?";
-					mes "I feel disappointed by all of you.";
-					mes "Just go away...";
+					mes "[Doncella de los Deseos]";
+					mes "¿Creen que pueden derrotar fácilmente el brillo de la Diosa?";
+					mes "Me siento decepcionada de todos ustedes.";
+					mes "Solo váyanse...";
 					close2;
 				}
 			}
 			else {
 				cutin "wish_maiden11",1;
-				mes "[Wish Maiden]";
-				mes "Do you wish to enter?";
-				mes "Only those prepared may enter here.";
-				mes "You must bring several items to enter Okolnir.";
+				mes "[Doncella de los Deseos]";
+				mes "¿Desean entrar?";
+				mes "Solo quienes estén preparados pueden entrar aquí.";
+				mes "Deben traer varios objetos para entrar a Okolnir.";
 				next;
-				mes "[Wish Maiden]";
+				mes "[Doncella de los Deseos]";
 				if (compare(.@sub$,"aru")) {
-					mes "Dusk Glow";
-					mes "Dawn Essence";
-					mes "Cold Moonlight";
-					mes "Hazy Starlight.";
+					mes "Resplandor del Crepúsculo";
+					mes "Esencia del Amanecer";
+					mes "Luz de Luna Fría";
+					mes "Luz Estelar Neblinosa.";
 					next;
-					mes "[Wish Maiden]";
-					mes "Please bring those four things, 10 Agate, 10 Rose Quartz, and 20 Elunium,";
-					mes "a Heavenly Maiden's Robe, as well as 100 Soft feathers.";
+					mes "[Doncella de los Deseos]";
+					mes "Por favor traigan esas cuatro cosas, 10 Ágata, 10 Cuarzo Rosa y 20 Elunium,";
+					mes "una Túnica de Doncella Celestial, y también 100 Plumas Suaves.";
 				} else {
-					mes "Goddess Tear";
-					mes "Valkyrie's Token";
-					mes "Brynhild Armor Piece";
-					mes "Hero Remains";
-					mes "Valkyrie Armor";
-					mes "Andvari's Ring.";
+					mes "Lágrima de la Diosa";
+					mes "Insignia de Valkyrie";
+					mes "Pieza de Armadura de Brynhild";
+					mes "Restos de Héroe";
+					mes "Armadura de Valkyrie";
+					mes "Anillo de Andvari.";
 					next;
-					mes "[Wish Maiden]";
-					mes "You must bring those six things, 10 Gold, and 20 Elunium.";
-					mes "Many Valhala's Flowers are also required as an offering.";				
+					mes "[Doncella de los Deseos]";
+					mes "Deben traer esas seis cosas, 10 Oro y 20 Elunium.";
+					mes "También se requieren muchas Flores de Valhalla como ofrenda.";				
 				}
 				next;
-				mes "[Wish Maiden]";
-				mes "Once all of those are prepared, the gate will open.";
+				mes "[Doncella de los Deseos]";
+				mes "Cuando todo eso esté preparado, la puerta se abrirá.";
 				next;
-				mes "[Wish Maiden]";
+				mes "[Doncella de los Deseos]";
 				mes ".... ";
-				mes "...........The Goddess shines brightly down on you, you should be stronger to deserve it...";
+				mes "...........La Diosa brilla intensamente sobre ustedes; deben ser más fuertes para merecerlo...";
 				next;
-				mes "[Wish Maiden]";
-				mes "Remember...";
-				mes "You need to collect many soft feathers.";
-				mes "I hope that your dreams come true.";
+				mes "[Doncella de los Deseos]";
+				mes "Recuerden...";
+				mes "Necesitan reunir muchas plumas suaves.";
+				mes "Espero que sus sueños se hagan realidad.";
 				next;
-				mes "[Wish Maiden]";
-				mes "I will answer all your requests if you bring these to me.";
+				mes "[Doncella de los Deseos]";
+				mes "Responderé a todas sus peticiones si me traen esto.";
 				close2;
 			}
 		}
 		else {
 			cutin "wish_maiden31",1;
-			mes "[Wish Maiden]";
-			mes "I am... Wish maiden.";
-			mes "Mourning in this virtual realm, Okolnir.";
-			mes "On behalf of the humanbeings who defeated God here.";
+			mes "[Doncella de los Deseos]";
+			mes "Soy... la Doncella de los Deseos.";
+			mes "Lamentándome en este reino virtual, Okolnir.";
+			mes "En nombre de los humanos que derrotaron a Dios aquí.";
 			next;
-			mes "[Wish Maiden]";
-			mes "Bring me the one who brought you to this place.";
-			mes ".. Deliver him to my will.";
+			mes "[Doncella de los Deseos]";
+			mes "Tráiganme a quien los trajo a este lugar.";
+			mes ".. Entréquenlo a mi voluntad.";
 			close2;
 		}
 	}
 	else {
 		cutin "wish_maiden13",1;
-		mes "[Wish Maiden]";
-		mes "...You are not qualified.";
+		mes "[Doncella de los Deseos]";
+		mes "...No están calificados.";
 		close2;
 		percentheal -100,0;
 		cutin "wish_maiden11",255;
@@ -401,7 +402,7 @@ OnTouch_:
 		end;
 	}
 	else {
-		mes "There are too many people, you can't enter.";
+		mes "Hay demasiada gente, no puedes entrar.";
 		close;
 	}
 	
@@ -465,12 +466,12 @@ OnEnable:
 
 OnTimer1000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: How does it feel to see shadows of the past. This is only the beginning.",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: Cómo se siente ver las sombras del pasado. Esto es solo el comienzo.",bc_map,"0x00ff00";
 	end;
 
 OnTimer6000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: The things you seeing are not real, don't be caught in the Mystic garden.",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: Lo que ven no es real; no se dejen atrapar en el Jardín Místico.",bc_map,"0x00ff00";
 	setarray .@mobname$, "Seyren Windsor","Kathryne Keyron","Cecil Damon","Margaretha Sorin","Eremes Guile","Howard Alt-Eisen";
 	setarray .@num, 72,271,1640,63,282,1645,59,294,1644,46,300,1643,51,285,1641,51,262,1642;
 	set .@c, 0;
@@ -491,7 +492,7 @@ OnReset:
 OnMyMobDead:
 	set .@sub$,callfunc("F_Okolnir");
 	if (mobcount("que_q"+.@sub$,"#gq_miromob2_"+.@sub$+"::OnMyMobDead") == 0) {
-		mapannounce "que_qaru05","The Mystic garden exit is now open.",bc_map,"0x00ff00";
+		mapannounce "que_qaru05","La salida del Jardín Místico ya está abierta.",bc_map,"0x00ff00";
 		setcell "que_q"+.@sub$,58,302,63,302,cell_walkable,1;
 		setcell "que_q"+.@sub$,58,302,63,302,cell_shootable,1;
 		donpcevent "#Maze_Manager_"+.@sub$+"::OnDisable";
@@ -575,52 +576,52 @@ OnStop:
 
 OnTimer1000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden : Do your best, Okolnir will disappear in one hour!",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: ¡Den lo mejor de sí, Okolnir desaparecerá en una hora!",bc_map,"0x00ff00";
 	end;
 
 OnTimer1800000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 30 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"Okolnir desaparecerá en 30 minutos.",bc_map,"0xff0000";
 	end;
 
 OnTimer2400000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 20 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"Okolnir desaparecerá en 20 minutos.",bc_map,"0xff0000";
 	end;
 
 OnTimer3000000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 10 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"Okolnir desaparecerá en 10 minutos.",bc_map,"0xff0000";
 	end;
 
 OnTimer3300000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 5 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"Okolnir desaparecerá en 5 minutos.",bc_map,"0xff0000";
 	end;
 
 OnTimer3360000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 4 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"Okolnir desaparecerá en 4 minutos.",bc_map,"0xff0000";
 	end;
 
 OnTimer3420000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 3 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"Okolnir desaparecerá en 3 minutos.",bc_map,"0xff0000";
 	end;
 
 OnTimer3480000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 2 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"Okolnir desaparecerá en 2 minutos.",bc_map,"0xff0000";
 	end;
 
 OnTimer3540000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir will disappear in 1 minutes.",bc_map,"0xff0000";
+	mapannounce "que_q"+.@sub$,"Okolnir desaparecerá en 1 minuto.",bc_map,"0xff0000";
 	end;
 
 OnTimer3600000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Okolnir has begun to disappear.",bc_map,"0x4d4dff";
+	mapannounce "que_q"+.@sub$,"Okolnir ha comenzado a desaparecer.",bc_map,"0x4d4dff";
 	disablenpc "Wish Maiden#gq_"+.@sub$;
 	donpcevent "#gq_miromob2_"+.@sub$+"::OnReset";
 	disablenpc "Piamette#"+.@sub$;
@@ -663,12 +664,12 @@ OnTimer3600000:
 
 OnTimer3605000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: ... You will fall into a deep sleep within Okolnir... ",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: ... Caerán en un profundo sueño dentro de Okolnir... ",bc_map,"0x00ff00";
 	end;
 
 OnTimer3608000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: ..Have courage ... and await your chance again... ",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: ..Tengan valor ... y esperen su oportunidad de nuevo... ",bc_map,"0x00ff00";
 	end;
 
 OnTimer3610000:
@@ -855,13 +856,13 @@ que_qsch01,2,3,0	duplicate(#miro_yf_main)	#miro_yf_sch01	844
 OnTouch_:
 	set .@sub$,callfunc("F_Okolnir");
 	if (countitem(7839)) {
-		mes "The Warp Gate responds to the Crystal Key.";
+		mes "La Puerta de Teletransporte responde a la Llave de Cristal.";
 		delitem 7839,1; //Crystal_Key
 		close2;
 		warp "que_q"+.@sub$,114,158;
 		end;
 	}
-	mes "You need the Crystal Key to activate the Warp Gate.";
+	mes "Necesitas la Llave de Cristal para activar la Puerta de Teletransporte.";
 	close;
 }
 que_qsch01,132,172,0	duplicate(windpath01_main)	windpath01_sch01	45,1,1
@@ -910,22 +911,22 @@ OnTouch_:
 
 OnTimer2000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette mumblings : ..There were six birds, Teo. But one is....",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"Piamette murmura: ..Había seis pájaros, Teo. Pero uno es....",bc_map,"0xdb7093";
 	end;
 
 OnTimer6000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette mumblings : ...Shh.. Teo. The birds have returned..Are they birds that ran away before...? Or breakers who disguises themselves as good adventurers?",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"Piamette murmura: ...Shh.. Teo. Los pájaros han regresado..¿Son pájaros que huyeron antes...? ¿O destructores que se disfrazan de buenos aventureros?",bc_map,"0xdb7093";
 	end;
 
 OnTimer10000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette mumblings : Ha! They are caged in.",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"Piamette murmura: ¡Ja! Están enjaulados.",bc_map,"0xdb7093";
 	end;
 
 OnTimer14000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : Teo, Catch the birds! Put the cage away from here!",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Piamette: ¡Teo, atrapa a los pájaros! ¡Lleva la jaula lejos de aquí!",bc_map,"0x00ff00";
 	donpcevent "#gdtimer01_"+.@sub$+"::OnEnable";
 	stopnpctimer;
 	end;
@@ -1002,7 +1003,7 @@ OnTimer70000:
 OnTimer75000:
 	set .@sub$,callfunc("F_Okolnir");
 	if (getd("$@gqse_"+.@sub$+"_gd") < 6) {
-		mapannounce "que_q"+.@sub$+"","Piamette : Silly birds! Silly Teo! Why can't you put away the cage at once?!",bc_map,"0x00ff00";
+		mapannounce "que_q"+.@sub$+"","Piamette: ¡Pájaros tontos! ¡Teo tonto! ¡¿Por qué no puedes guardar la jaula de una vez?!",bc_map,"0x00ff00";
 		for (set .@i, 1; .@i <= 6; set .@i, .@i + 1)
 			enablenpc "#"+.@sub$+"_cage0"+.@i;
 		setd "$@gqse_"+.@sub$+"_gd",0;
@@ -1037,17 +1038,17 @@ OnStop:
 
 OnTimer4000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : All of them are caught!",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"Piamette: ¡Todos están atrapados!",bc_map,"0xdb7093";
 	end;
 
 OnTimer8000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : Let's call out the keeper of the key not to let the birds go far away.",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"Piamette: Llamemos al guardián de la llave para que los pájaros no se alejen.",bc_map,"0xdb7093";
 	end;
 
 OnTimer12000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : The keeper of the key is protecting my cage.",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"Piamette: El guardián de la llave está protegiendo mi jaula.",bc_map,"0xdb7093";
 	setarray .@xy, 108,151,109,135,115,116,158,106,163,133,150,154;
 	for (set .@i, 0; .@i < getarraysize(.@xy); set .@i, .@i + 2)
 		monster "que_q"+.@sub$,.@xy[.@i],.@xy[.@i+1],"Key Stone",1905,1,"#gdtimer02_"+.@sub$+"::OnMyMobDead";
@@ -1055,7 +1056,7 @@ OnTimer12000:
 
 OnTimer112000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : Whooping fun times are back! Now, Go! I'll get back to!!",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"Piamette: ¡La diversión ha vuelto! ¡Ahora, vayan! ¡Yo volveré!!",bc_map,"0xdb7093";
 	killmonster "que_q"+.@sub$,"#gdtimer02_"+.@sub$+"::OnMyMobDead";
 	for (set .@i, 1; .@i <= 6; set .@i, .@i + 1)
 		enablenpc "#"+.@sub$+"_cage0"+.@i;
@@ -1100,12 +1101,12 @@ OnReset:
 
 OnTimer1000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : All the keeper of keys are dead now? Who freed my birds? Teo, who did it?",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"Piamette: ¿Todos los guardianes de las llaves están muertos? ¿Quién liberó a mis pájaros? Teo, ¿quién lo hizo?",bc_map,"0xdb7093";
 	end;
 
 OnTimer5000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette : I'm pissed off now!",bc_map,"0xdb7093";
+	mapannounce "que_q"+.@sub$,"Piamette: ¡Ahora estoy furiosa!",bc_map,"0xdb7093";
 	disablenpc "Piamette#"+.@sub$;
 	monster "que_q"+.@sub$,131,135,"Angry Piamette",1930,1,"#piamette_"+.@sub$+"::OnMyMobDead";
 	stopnpctimer;
@@ -1113,7 +1114,7 @@ OnTimer5000:
 
 OnMyMobDead:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Piamette has been released, so the warp gate toward the South is working now.",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Piamette ha sido liberada, así que la puerta de teletransporte hacia el Sur ya funciona.",bc_map,"0x00ff00";
 	enablenpc "windpath03_"+.@sub$;
 	enablenpc "windpath04_"+.@sub$;
 	donpcevent "#nm_switch_"+.@sub$+"::OnEnable";
@@ -1243,17 +1244,17 @@ OnDisable:
 
 OnTimer1000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: Did you have a good time with Piamette?",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: ¿Se divirtieron con Piamette?",bc_map,"0x00ff00";
 	end;
 
 OnTimer4000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: But it's the end. There will be summoned monsters coming soon...",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: Pero esto es el final. Pronto vendrán monstruos invocados...",bc_map,"0x00ff00";
 	end;
 
 OnTimer9000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden: So come here to me safely...",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: Así que vengan hacia mí con cuidado...",bc_map,"0x00ff00";
 	end;
 
 OnTimer10000:
@@ -1298,7 +1299,7 @@ OnDisable:
 OnTimer5000:
 	set .@sub$,callfunc("F_Okolnir");
 	setarray .@xy, 226,288,227,289,228,290,229,291,230,292,231,293,232,294,233,295,234,296,235,297,228,286,229,287,230,288,231,289,232,290,233,291,234,292,235,293,236,294,237,295,230,284,231,285,232,286,233,287,234,288,235,289,236,290,237,291,238,292,239,293;
-	mapannounce "que_q"+.@sub$,"The Western magic formation is working to summon Guard of Shadow.",bc_map,"0x4d4dff";
+	mapannounce "que_q"+.@sub$,"La formación mágica occidental está invocando al Guardia de Sombra.",bc_map,"0x4d4dff";
 	for (set .@i, 0; .@i < getarraysize(.@xy); set .@i, .@i + 2)
 		monster "que_q"+.@sub$,.@xy[.@i],.@xy[.@i+1],"Guard of Shadow",1752,1,"#nmsom"+.@sub$+"_jin01::OnMyMobDead";
 	end;
@@ -1363,7 +1364,7 @@ OnDisable:
 
 OnTimer5000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"The Eastern magic formation is working to summon Bloody Hunter.",bc_map,"0x4d4dff";
+	mapannounce "que_q"+.@sub$,"La formación mágica oriental está invocando al Cazador Sangriento.",bc_map,"0x4d4dff";
 	setarray .@xy, 263,292,264,291,265,290,266,289,267,288,268,287,269,286,270,285,271,284,272,283,265,294,266,293,267,292,268,291,269,290,270,289,271,288,272,287,273,286,274,285,267,296,268,295,269,294,270,283,271,282,272,281,273,280,274,279,275,276,276,275;
 	for (set .@i, 0; .@i < getarraysize(.@xy); set .@i, .@i + 2)
 		monster "que_q"+.@sub$,.@xy[.@i],.@xy[.@i+1],"Bloody Hunter",1753,1,"#nmsom"+.@sub$+"_jin02::OnMyMobDead";
@@ -1429,7 +1430,7 @@ OnDisable:
 
 OnTimer5000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"The Northern magic formation is working to summon Keeper of the Temple.",bc_map,"0x4d4dff";
+	mapannounce "que_q"+.@sub$,"La formación mágica norte está invocando al Guardián del Templo.",bc_map,"0x4d4dff";
 	setarray .@xy, 247,329,249,329,251,329,253,329,255,329,243,339,245,337,247,335,247,333,254,333,256,335,258,337,260,339;
 	for (set .@i, 0; .@i < getarraysize(.@xy); set .@i, .@i + 2)
 		monster "que_q"+.@sub$,.@xy[.@i],.@xy[.@i+1],"Keeper Of The Temple",1933,1,"#nmsom"+.@sub$+"_jin03::OnMyMobDead";
@@ -1505,7 +1506,7 @@ OnTouch_:
 		case 4: setarray .@n, 224,302,225,303,226,304; break;
 	}
 	for (set .@i, 0; .@i < getarraysize(.@n); set .@i, .@i + 2)
-		monster "que_q"+.@sub$,.@n[.@i],.@n[.@i+1],"Guard of Shadow",1752,1,"Guard of Shadow#"+.@sub$+"_0"+.@in+"::OnMyMobDead";
+		monster "que_q"+.@sub$,.@n[.@i],.@n[.@i+1],"Guardia de Sombra",1752,1,"Guard of Shadow#"+.@sub$+"_0"+.@in+"::OnMyMobDead";
 	end;
 	
 OnDisable:
@@ -1543,7 +1544,7 @@ OnTouch_:
 		case 4: setarray .@n, 278,301,279,300,280,299;
 	}
 	for (set .@i, 0; .@i < getarraysize(.@n); set .@i, .@i + 2)
-		monster "que_q"+.@sub$,.@n[.@i],.@n[.@i+1],"Bloody Hunter",1753,1,"Bloody Hunter#"+.@sub$+"_ac0"+.@in+"::OnMyMobDead";
+		monster "que_q"+.@sub$,.@n[.@i],.@n[.@i+1],"Cazador Sangriento",1753,1,"Bloody Hunter#"+.@sub$+"_ac0"+.@in+"::OnMyMobDead";
 	end;
 	
 OnDisable:
@@ -1617,12 +1618,12 @@ OnFight:
 
 OnTimer1000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden : You guys reached here.. Are your guardians dead...?",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: Llegaron hasta aquí.. ¿Están muertos sus guardianes...?",bc_map,"0x00ff00";
 	end;
 
 OnTimer4000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden : I sincerely welcome all your best efforts!",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: ¡Recibo con sinceridad todos sus mejores esfuerzos!",bc_map,"0x00ff00";
 	end;
 
 OnTimer5000:
@@ -1630,7 +1631,7 @@ OnTimer5000:
 	specialeffect EF_ICECRASH;
 	hideonnpc "Wish Maiden#"+.@sub$+"_boss";
 	specialeffect EF_SPHERE;
-	monster "que_q"+.@sub$,252,340,"Wish Maiden",1931,1,"Wish Maiden#"+.@sub$+"_boss::OnMyMobDead";
+	monster "que_q"+.@sub$,252,340,"Doncella de los Deseos",1931,1,"Wish Maiden#"+.@sub$+"_boss::OnMyMobDead";
 	stopnpctimer;
 	end;
 
@@ -1639,7 +1640,7 @@ OnMyMobDead:
 	if (!mobcount("que_q"+.@sub$,"Wish Maiden#"+.@sub$+"_boss::OnMyMobDead")) {
 		donpcevent "#okolnir_"+.@sub$+"::OnStop";
 		donpcevent "Wish Maiden#"+.@sub$+"_gift::OnEnable";
-		mapannounce "que_q"+.@sub$,"Wish Maiden : ..Good, you deserve the Goddess' shine.",bc_map,"0x00ff00";
+		mapannounce "que_q"+.@sub$,"Doncella de los Deseos: ..Bien, merecen el brillo de la Diosa.",bc_map,"0x00ff00";
 	}
 	end;
 	
@@ -1669,29 +1670,29 @@ que_qsch01,251,255,3	duplicate(Wish Maiden#main_boss)	Wish Maiden#sch01_boss	193
 			}
 			if (.@check >= 9) {
 				cutin "wish_maiden12",1;
-				mes "[Wish Maiden]";
-				mes "As I declared, I will give the Goddess' shine to you.";
-				mes "You have the requirements to carry it...";
+				mes "[Doncella de los Deseos]";
+				mes "Como declaré, les daré el brillo de la Diosa.";
+				mes "Tienen los requisitos para portarlo...";
 				next;
-				mes "[Wish Maiden]";
-				mes "You will be granted the power of the great Valkyrie...";
+				mes "[Doncella de los Deseos]";
+				mes "Se les otorgará el poder de la gran Valkyrie...";
 				next;
-				mes "[Wish Maiden]";
-				mes "I will give you some things for fun.";
-				mes "All of you enjoy them together...";
+				mes "[Doncella de los Deseos]";
+				mes "Les daré algunas cosas por diversión.";
+				mes "Disfrútenlas todos juntos...";
 				next;
-				mes "[Wish Maiden]";
-				mes "Go to Rachel and Juno to meet the Ravies sisters.";
+				mes "[Doncella de los Deseos]";
+				mes "Vayan a Rachel y a Juno a encontrarse con las hermanas Ravies.";
 				next;
 				cutin "wish_maiden32",1;
-				mes "[Wish Maiden]";
-				mes "I will open the gate for you to come back here.";
-				mes "...Okolnir won't last forever...";
+				mes "[Doncella de los Deseos]";
+				mes "Abriré la puerta para que regresen aquí.";
+				mes "...Okolnir no durará para siempre...";
 				for (set .@i, 0; .@i < getarraysize(.@n); set .@i, .@i + 2)
 					delitem .@n[.@i],.@n[.@i+1];
 				getitem .@rwd,1;
 				getitem 7840,1; //Valkyrie_Gift
-				announce "["+ strcharinfo(0) +"], of guild ["+ GetGuildName(.@GID) +"] has brought a "+getitemname(.@rwd)+" into this world.",bc_all,"0x70dbdb";
+				announce "["+ strcharinfo(0) +"], del gremio ["+ GetGuildName(.@GID) +"] ha traído un "+getitemname(.@rwd)+" a este mundo.",bc_all,"0x70dbdb";
 				close2;
 				cutin "wish_maiden11",255;
 				disablenpc "Wish Maiden#"+.@sub$+"_gift";
@@ -1700,28 +1701,28 @@ que_qsch01,251,255,3	duplicate(Wish Maiden#main_boss)	Wish Maiden#sch01_boss	193
 			}
 			else {
 				cutin "wish_maiden13",1;
-				mes "[Wish Maiden]";
-				mes "As I declared, you are worthy of holding the "+getitemname(.@rwd)+".";
-				mes "However, you do not have the requirements on you...";
+				mes "[Doncella de los Deseos]";
+				mes "Como declaré, son dignos de portar el "+getitemname(.@rwd)+".";
+				mes "Sin embargo, no traen los requisitos encima...";
 				next;
-				mes "[Wish Maiden]";
-				mes "...Did you forget something?";
+				mes "[Doncella de los Deseos]";
+				mes "...¿Olvidaron algo?";
 				close2;
 			}
 		}
 		else {
 			cutin "wish_maiden12",1;
-			mes "[Wish Maiden]";
-			mes "All of you worked together as a team...";
-			mes "Humans are strong when they are united, but are easily swayed by lust.";
+			mes "[Doncella de los Deseos]";
+			mes "Todos trabajaron juntos como equipo...";
+			mes "Los humanos son fuertes cuando están unidos, pero se dejan llevar fácilmente por la ambición.";
 			next;
-			mes "[Wish Maiden]";
-			mes "Humans are imperfect, so their chief god is there for them when they need help.";
+			mes "[Doncella de los Deseos]";
+			mes "Los humanos son imperfectos, por eso su dios principal está ahí cuando necesitan ayuda.";
 			mes "....";
 			next;
-			mes "[Wish Maiden]";
-			mes "Always be real.";
-			mes "Do not regret your actions...";
+			mes "[Doncella de los Deseos]";
+			mes "Sean siempre auténticos.";
+			mes "No se arrepientan de sus actos...";
 			close2;
 		}
 	}
@@ -1742,7 +1743,7 @@ OnDisable:
 
 OnTimer280000:
 	set .@sub$,callfunc("F_Okolnir");
-	mapannounce "que_q"+.@sub$,"Wish Maiden : ... Okolnir will soon disappear... I will send you back to where you originally came from.",bc_map,"0x00ff00";
+	mapannounce "que_q"+.@sub$,"Doncella de los Deseos: ... Okolnir pronto desaparecerá... Los enviaré de vuelta a donde vinieron originalmente.",bc_map,"0x00ff00";
 	end;
 
 OnTimer290000:

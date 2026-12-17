@@ -18,126 +18,126 @@ slabw01,233,92,3	duplicate(dummy_cloaked_npc)	Scared researcher#ep162	4_M_ALCHE_
 // Werner Laboratory central room (solo instance)
 slabw01,236,91,3	script	Rookie#ep162_04	4_M_ROOKIE,{
 	if (terra_gloria_main == 20) {
-		mes "[Rookie]";
-		mes "Take a look at this.";
-		mes "According to the design drawing, this part is connected to the central room... But I only see a suspicious gate.";
+		mes "[Principiante]";
+		mes "Echa un vistazo a esto.";
+		mes "Según el plano de diseño, esta parte está conectada con la sala central... Pero solo veo una puerta sospechosa.";
 		next;
-		mes "[Rookie]";
-		mes "No wonder it looked like they had something to back them up.";
-		mes "Shall we use an explosive and blow it up?";
+		mes "[Principiante]";
+		mes "No es de extrañar que pareciera que tenían algo que los respaldara.";
+		mes "¿Usamos un explosivo y lo hacemos explotar?";
 		next;
 		cloakoffnpc( "Skia#ep162_06", getcharid(0) );
 		cloakoffnpc( "Scared researcher#ep162", getcharid(0) );
-		npctalk "Wait!", "Skia#ep162_06", bc_self;
+		npctalk "¡Espera!", "Skia#ep162_06", bc_self;
 		mes "[Skia]";
-		mes "Not in such a crude way!";
-		mes "Well, I made a great decision when I came here.";
-		mes "Tell him to open this.";
+		mes "¡No de una manera tan cruda!";
+		mes "Bueno, tomé una gran decisión cuando vine aquí.";
+		mes "Dile que abra esto.";
 		next;
-		npctalk "Wow! This lady is quite smart!", "", bc_self;
-		npctalk "Why ... why are you doing this to me?!", "Scared researcher#ep162", bc_self;
+		npctalk "¡Guau! ¡Esta señora es bastante inteligente!", "", bc_self;
+		npctalk "¿Por qué... por qué me estás haciendo esto?!", "Investigador asustado#ep162", bc_self;
 		mes "[Skia]";
-		mes "I asked him whether he knows the paths here, and his answer was yes. So I brought him here.";
-		mes "He will activate the gate to the central room.";
+		mes "Le pregunté si conocía los caminos aquí, y su respuesta fue sí. Así que lo traje aquí.";
+		mes "Él activará la puerta hacia la sala central.";
 		next;
-		npctalk "This ... is the way to do it.", "Scared researcher#ep162", bc_self;
-		mes "[Rookie]";
-		mes "Hmm, I see. That's the way to operate it.";
-		mes "Great, now I got it.";
-		mes "And we don't need him anymore.";
+		npctalk "Esto ... es la manera de hacerlo.", "Investigador asustado#ep162", bc_self;
+		mes "[Principiante]";
+		mes "Hmm, ya veo. Esa es la manera de operarlo.";
+		mes "Genial, ahora lo entendí.";
+		mes "Y ya no lo necesitamos.";
 		next;
-		npctalk "Wh... what?! Please don't kill me!", "Scared researcher#ep162", bc_self;
+		npctalk "¿Q-qué?! ¡Por favor no me mates!", "Investigador asustado#ep162", bc_self;
 		mes "[Skia]";
-		mes "Really? Then I will bring this researcher to the squadron outside.";
-		mes "About the central room, " + strcharinfo(0) + " I am counting on you!";
+		mes "¿De verdad? Entonces llevaré a este investigador al escuadrón afuera.";
+		mes "Acerca de la sala central," + strcharinfo(0) + "¡Cuento contigo!";
 		next;
 		cloakonnpc( "Skia#ep162_06", getcharid(0) );
 		cloakonnpc( "Scared researcher#ep162", getcharid(0) );
-		mes "[Rookie]";
-		mes "Haha, they let us open the gate of the central room!";
-		mes "Please speak to me again once you are ready to go in here.";
+		mes "[Principiante]";
+		mes "¡Jaja, nos dejaron abrir la puerta de la sala central!";
+		mes "Por favor, háblame de nuevo una vez que estés listo para entrar aquí.";
 		next;
-		mes "[Rookie]";
-		mes "After activating the gate, we have to guard it from outside.";
-		mes "So I cannot go in there with you.";
+		mes "[Principiante]";
+		mes "Después de activar la puerta, tenemos que protegerla desde afuera.";
+		mes "Entonces no puedo entrar allí contigo.";
 		terra_gloria_main = 21;
 		close;
 	}
 	if (terra_gloria_main == 21) {
 		if (is_party_leader() == false) {
-			mes "^4d4dffThis event is proceeded to the Memorial.";
-			mes "Please try again after organizing a party.^000000";
+			mes "Este evento procede al Memorial.";
+			mes "Por favor, inténtalo de nuevo después de organizar un grupo.";
 			close;
 		}
-		mes "[Rookie]";
-		mes "Are you ready?";
-		mes "If you are entering now, I will activate the gate.";
+		mes "[Principiante]";
+		mes "¿Estás listo?";
+		mes "Si estás entrando ahora, activaré la puerta.";
 		next;
-		if (select( "Enter now.", "Do not enter." ) == 2) {
-			mes "[Rookie]";
-			mes "We both know that we don't have time for this, don't we?";
+		if (select( "Entra ahora.", "No entrar." ) == 2) {
+			mes "[Principiante]";
+			mes "Ambos sabemos que no tenemos tiempo para esto, ¿verdad?";
 			close;
 		}
-		mes "[Rookie]";
-		mes "Wow! This is it! I always learn things quickly!";
-		mes "Well, please go in now!";
+		mes "[Principiante]";
+		mes "¡Guau! ¡Esto es! ¡Siempre aprendo cosas rápidamente!";
+		mes "¡Bueno, por favor entra ahora!";
 		cloakoffnpc( "Central_room#evt_gate01", getcharid(0) );
 		instance_create("Werner Laboratory central room#1");	// officially there is only one 'Werner Laboratory central room' instance
 		close;
 	}
 	if (terra_gloria_main == 22) {
-		mes "[Rookie]";
-		mes "Have you reclaimed the stuff?";
+		mes "[Principiante]";
+		mes "¿Has recuperado las cosas?";
 		close;
 	}
 	switch( checkquest(7742,HUNTING) ) {
 	case -1:
-		mes "[Rookie]";
-		mes "We have found a strange phenomenon in the central room. We are not investigating it.";
-		mes "Perhaps there was a strong experimental subject left inside.";
+		mes "[Principiante]";
+		mes "Hemos encontrado un fenómeno extraño en la habitación central. No lo estamos investigando.";
+		mes "Quizás quedó dentro un sujeto experimental fuerte.";
 		next;
-		mes "[Rookie]";
-		mes "What kind of facility is this?";
+		mes "[Principiante]";
+		mes "¿Qué tipo de instalación es esta?";
 		mes "Ssss.";
-		mes "Once it is identified appropriately, I might ask you for a settlement ...";
-		mes "I will have to guard the gate of the central room again.";
+		mes "Una vez que se identifique adecuadamente, podría pedirte un acuerdo ...";
+		mes "Tendré que vigilar la puerta de la sala central otra vez.";
 		close;
 	case 0:
 	case 1:
 		if (getcharid(1) < 1) {
-			mes "^4d4dffThis event is proceeded to the Memorial.";
-			mes "Please try again after organizing a party.^000000";
+			mes "Este evento procede al Memorial.";
+			mes "Por favor, inténtalo de nuevo después de organizar un grupo.";
 			close;
 		}
 		if (is_party_leader() == false) {
-			mes "[Rookie]";
-			mes "If there is a gate that has already been activated, you can see it.";
+			mes "[Principiante]";
+			mes "Si hay una puerta que ya ha sido activada, puedes verla.";
 			next;
-			mes "[Rookie]";
-			mes "Otherwise, please ask your party leader for entrance.";
+			mes "[Principiante]";
+			mes "De lo contrario, por favor pide a tu líder de grupo la entrada.";
 			close;
 		}
-		mes "[Rookie]";
-		mes "Are you ready?";
-		mes "If you are entering now, I will activate the gate.";
+		mes "[Principiante]";
+		mes "¿Estás listo?";
+		mes "Si estás entrando ahora, activaré la puerta.";
 		next;
-		if (select( "Enter now.", "Do not enter." ) == 2) {
-			mes "[Rookie]";
-			mes "We both know that we don't have time for this, don't we?";
+		if (select( "Entra ahora.", "No entrar." ) == 2) {
+			mes "[Principiante]";
+			mes "Ambos sabemos que no tenemos tiempo para esto, ¿verdad?";
 			close;
 		}
-		mes "[Rookie]";
-		mes "Wow! This is it! I always learn things quickly!";
-		mes "Well, please go in now!";
+		mes "[Principiante]";
+		mes "¡Guau! ¡Esto es! ¡Siempre aprendo cosas rápidamente!";
+		mes "¡Bueno, por favor entra ahora!";
 		cloakoffnpc( "Central_room#evt_gate01", getcharid(0) );
 		instance_create("Werner Laboratory central room#2");
 		close;
 	case 2:
-		mes "[Rookie]";
-		mes "We are not sure how many more experimental subjects are there that were made and abandoned by that Eisen Werner guy.";
+		mes "[Principiante]";
+		mes "No estamos seguros de cuántos sujetos experimentales más hay que fueron creados y abandonados por ese tipo Eisen Werner.";
 		next;
-		mes "[Rookie]";
-		mes "But let's call it a day.";
+		mes "[Principiante]";
+		mes "Pero vamos a dar por terminado el día.";
 		close;
 	}
 	end;
@@ -151,14 +151,14 @@ slabw01,246,88,3	script	Central_room#evt_gate01	PORTAL,{
 	if (terra_gloria_main != 21 && terra_gloria_main < 23)
 		end;
 	if (getcharid(1) < 1 || (terra_gloria_main == 21 && is_party_leader() == false)) {
-		mes "^4d4dffMD Only the party leader can enter [Central room] now.^000000";
+		mes "Solo el líder del grupo puede entrar ahora en [Sala central].";
 		close;
 	}
-	mes "You can move to the central room.";
+	mes "Puedes moverte a la habitación central.";
 	next;
-	if (select( "Go in.", "Do not go in." ) == 2) {
-		mes "[Rookie]";
-		mes "Oh ... I have to turn it on every time. It's so inconvenient!";
+	if (select( "Entra.", "No entres." ) == 2) {
+		mes "[Principiante]";
+		mes "Oh ... Tengo que encenderlo cada vez. ¡Es tan incómodo!";
 		close;
 	}
 	if (terra_gloria_main == 21)
@@ -169,15 +169,15 @@ slabw01,246,88,3	script	Central_room#evt_gate01	PORTAL,{
 	case IE_NOMEMBER:
 		end;
 	case IE_NOINSTANCE:
-		mes "[Rookie]";
-		mes "The gate is malfunctioning now. It's dangerous like this ...";
-		mes "Please wait for a while.";
+		mes "[Principiante]";
+		mes "La puerta está fallando ahora. Es peligroso así...";
+		mes "Por favor, espera un momento.";
 		close;
 	case IE_OTHER:
-		mes "An unknown error has occurred.";
+		mes "Ocurrió un error desconocido.";
 		close;
 	case IE_OK:
-		mapannounce "slabw01", "" + strcharinfo(0) + " of the party, " + getpartyname( getcharid(1) ) + ", is entering the " + .@md_name$ + ".", bc_map, 0xFF99;
+		mapannounce "slabw01", "" + strcharinfo(0) + "del grupo," + getpartyname( getcharid(1) ) + ", está entrando en el" + .@md_name$ + ".", bc_map, 0xFF99;
 		// warp "1@slw",187,24;
 		end;
 	}
@@ -203,10 +203,10 @@ OnTouch:
 	if (instance_live_info(ILI_NAME) == "Werner Laboratory central room#1")	// terra_gloria_main == 21
 		enablenpc instance_npcname("Eisen Werner#werner01");
 	else {
-		enablenpc instance_npcname("Guard#gard01");
-		enablenpc instance_npcname("Guard#gard02");
-		enablenpc instance_npcname("Guard#gard03");
-		enablenpc instance_npcname("Guard#gard04");
+		enablenpc instance_npcname("Guardia#gard01");
+		enablenpc instance_npcname("Guardia#gard02");
+		enablenpc instance_npcname("Guardia#gard03");
+		enablenpc instance_npcname("Guardia#gard04");
 	}
 	end;
 
@@ -232,13 +232,13 @@ OnInstanceInit:
 	disablenpc instance_npcname("Security device#switch11");
 	disablenpc instance_npcname("Security device#switch12");
 
-	disablenpc instance_npcname("Guard#gard01");
-	disablenpc instance_npcname("Guard#gard02");
-	disablenpc instance_npcname("Guard#gard03");
-	disablenpc instance_npcname("Guard#gard04");
-	disablenpc instance_npcname("Guard#gard05");
-	disablenpc instance_npcname("Guard#gard06");
-	disablenpc instance_npcname("Guard#gard07");
+	disablenpc instance_npcname("Guardia#gard01");
+	disablenpc instance_npcname("Guardia#gard02");
+	disablenpc instance_npcname("Guardia#gard03");
+	disablenpc instance_npcname("Guardia#gard04");
+	disablenpc instance_npcname("Guardia#gard05");
+	disablenpc instance_npcname("Guardia#gard06");
+	disablenpc instance_npcname("Guardia#gard07");
 
 	disablenpc instance_npcname("Seyren Windsor#seiren");
 	disablenpc instance_npcname("Pet child#boss_master");
@@ -264,7 +264,7 @@ OnInstanceInit:
 		"^4d4dffGirl^000000's ^ff0000dream^000000", "MT-Wxx0ax2-1";
 	.@num = (atoi(strnpcinfo(2)) - 1) * 2;
 	mes "[" + .@sample$[.@num] + "]";
-	mes "Experiment_number: " + .@sample$[.@num+1] + "";
+	mes "Número_de_experimento:" + .@sample$[.@num+1] + "";
 	close;
 }
 1@slw,201,145,3	duplicate(Displayed sample#01)	Displayed sample#02	CLEAR_NPC
@@ -285,58 +285,58 @@ OnInstanceInit:
 		end;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "Here comes the main character.";
-	mes "Honestly, I'm impressed. I never expected you would come all the way here.";
+	mes "Aquí viene el personaje principal.";
+	mes "Honestamente, estoy impresionado. Nunca esperé que vinieras hasta aquí.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Well, whatever.";
-	mes "Welcome.";
-	mes "Welcome to Eisen Werner's world.";
+	mes "Bueno, lo que sea.";
+	mes "Bienvenido.";
+	mes "Bienvenido al mundo de Eisen Werner.";
 	next;
 	cutin "ep16_eisen02.bmp",1;
 	mes "[Eisen Werner]";
-	mes "I never imagined that it would be done all of a sudden like this.";
-	mes "Whatever. Who cares?";
+	mes "Nunca imaginé que se haría de repente así.";
+	mes "Lo que sea. ¿A quién le importa?";
 	next;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "I've given up saving this laboratory anyway.";
-	mes "Would you like to take a look?";
+	mes "De todos modos, he dejado de intentar salvar este laboratorio.";
+	mes "¿Te gustaría echar un vistazo?";
 	next;
 	mes "[Eisen Werner]";
-	mes "There were many things, including cracks in dimensions, etc.";
-	mes "In some worlds, the flow of time is twisted.";
+	mes "Había muchas cosas, incluidos grietas en dimensiones, etc.";
+	mes "En algunos mundos, el flujo del tiempo está torcido.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Is it a parallel world?";
-	mes "Or has someone been to a certain point in the past?";
+	mes "¿Es un mundo paralelo?";
+	mes "¿O alguien ha estado en un cierto punto en el pasado?";
 	next;
 	mes "[Eisen Werner]";
-	mes "What does time mean? Have you ever thought about it?";
-	mes "Its flow is relative.";
+	mes "¿Qué significa el tiempo? ¿Alguna vez has pensado en ello?";
+	mes "Su flujo es relativo.";
 	next;
 	mes "[Eisen Werner]";
-	mes "That guy has stopped now.";
-	mes "If time goes biologically, it means someone gets older.";
+	mes "Ese chico se ha detenido ahora.";
+	mes "Si el tiempo pasa biológicamente, significa que alguien envejece.";
 	next;
 	mes "[Eisen Werner]";
-	mes "That was stopped by force.";
-	mes "In that case, we use an expression such as this.";
+	mes "Eso fue detenido por la fuerza.";
+	mes "En ese caso, usamos una expresión como esta.";
 	next;
 	cutin "ep16_eisen02.bmp",1;
 	mes "[Eisen Werner]";
-	mes "The time has stopped.";
+	mes "El tiempo se ha detenido.";
 	next;
 	mes "[Eisen Werner]";
 	mes "....";
 	next;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "Would you like to take a look inside?";
-	mes "Take your time and look through the corridor.";
+	mes "¿Te gustaría echar un vistazo adentro?";
+	mes "Tómate tu tiempo y mira a lo largo del pasillo.";
 	next;
 	mes "[Eisen Werner]";
-	mes "I will guide you.";
+	mes "Te guiaré.";
 	close2;
 	cutin "",255;
 	if (is_party_leader() == true) {
@@ -351,40 +351,40 @@ OnInstanceInit:
 		end;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "Did you enjoy my work?";
-	mes "I sent the silly guys back to start over.";
+	mes "¿Disfrutaste mi trabajo?";
+	mes "Envié a los chicos tontos de vuelta para empezar de nuevo.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Well, it wasn't easy at all.";
+	mes "Bueno, no fue nada fácil.";
 	mes "......";
 	next;
 	cutin "ep16_eisen02.bmp",1;
 	mes "[Eisen Werner]";
-	mes "If only that kid had gone back, he would not have ended that way...";
+	mes "Si tan solo ese niño hubiera regresado, no habría terminado así...";
 	next;
 	mes "[Eisen Werner]";
-	mes "I mean, if only he stopped...";
+	mes "Quiero decir, si tan solo él dejara...";
 	next;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "The chairman... I mean, that person is obsessed with the past.";
-	mes "Thanks to the chairman, I can do my research as I want.";
+	mes "El presidente... quiero decir, esa persona está obsesionada con el pasado.";
+	mes "Gracias al presidente, puedo hacer mi investigación como quiero.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Aren't you curious about it?";
-	mes "Why is he so obsessed with the past?";
+	mes "¿No tienes curiosidad por eso?";
+	mes "¿Por qué está tan obsesionado con el pasado?";
 	next;
 	mes "[Eisen Werner]";
-	mes "By the way, you have to operate the instruments on the right and left if you want to go beyond this.... Can you do it?";
+	mes "Por cierto, tienes que manejar los instrumentos de la derecha y la izquierda si quieres ir más allá de esto... ¿Puedes hacerlo?";
 	next;
 	mes "[Eisen Werner]";
-	mes "Since it's a simple device, I guess you can.";
-	mes "Change ^ff0000red^000000 to ^4d4dffblue^000000.";
-	mes "And change ^4d4dffblue^000000 to ^ff0000red^000000. That's it.";
+	mes "Dado que es un dispositivo sencillo, supongo que puedes.";
+	mes "Cambiar ^ff0000rojo^000000 a ^4d4dffazul^000000.";
+	mes "Y cambia ^4d4dffazul^000000 a ^ff0000rojo^000000. Eso es todo.";
 	next;
 	mes "[Eisen Werner]";
-	mes "If you looked at my work properly, you'll understand what I am saying.";
-	mes "Then I'll see you in the next zone.";
+	mes "Si miraras mi trabajo adecuadamente, entenderías lo que estoy diciendo.";
+	mes "Entonces te veré en la siguiente zona.";
 	close2;
 	cutin "",255;
 	if (is_party_leader() == true) {
@@ -402,38 +402,38 @@ OnInstanceInit:
 	.@type = (.@number < 10) ? 0 : 1;
 	.@npc_num = (.@number < 10) ? .@number : (.@number-10);
 	if ('device_state[.@type] & .@npc_num) {
-		mes "It is already activated.";
+		mes "Ya está activado.";
 		close;
 	}
 	callsub S_Code, .@string$, .@answer;
-	mes "There are security codes written down.";
+	mes "Hay códigos de seguridad escritos.";
 	mes "[" + .@string$ + "]";
-	mes "What will you input?";
+	mes "¿Qué vas a ingresar?";
 	next;
 	if (select( "^ff0000" + .@string$ + "^000000", "^4d4dff" + .@string$ + "^000000" ) != .@answer) {
 		'device_state[.@type] = 0;
-		mes "The device has been initialized.";
+		mes "El dispositivo ha sido inicializado.";
 		close;
 	}
 	if (is_party_leader() == false)
 		end;
 	'device_state[.@type] = 'device_state[.@type] | .@npc_num;
 	if ('device_state[.@type] != 3) {
-		mes "Operated the security device.";
-		mes "Seems like there is one more security device.";
+		mes "Operó el dispositivo de seguridad.";
+		mes "Parece que hay un dispositivo de seguridad más.";
 		close;
 	}
-	mes "Operated the security device.";
-	mes "The gate is now activated.";
+	mes "Operó el dispositivo de seguridad.";
+	mes "La puerta ahora está activada.";
 	switch( .@type ) {
 	case 0:
 		enablenpc instance_npcname("#slwwarp01");
 		if (instance_live_info(ILI_NAME) == "Werner Laboratory central room#1")	// terra_gloria_main == 21
 			enablenpc instance_npcname("Eisen Werner#werner03");
 		else {
-			enablenpc instance_npcname("Guard#gard05");
-			enablenpc instance_npcname("Guard#gard06");
-			enablenpc instance_npcname("Guard#gard07");
+			enablenpc instance_npcname("Guardia#gard05");
+			enablenpc instance_npcname("Guardia#gard06");
+			enablenpc instance_npcname("Guardia#gard07");
 		}
 		break;
 	case 1:
@@ -471,44 +471,44 @@ S_Code:
 
 
 // * Events - Daily
-1@slw,188,58,3	script	Guard#gard01	3622,4,4,{
+1@slw,188,58,3	script	Guardia#gard01	3622,4,4,{
 	end;
 OnTouch:
 	.@num = atoi( replacestr( strnpcinfo(2), "gard0", "" ) );
 	getmapxy .@map$,.@x,.@y, BL_NPC;
 	switch( .@num ) {
 	case 1:	// 2 spawn area
-		npctalk ".. Dang, how did you get in here?";
+		npctalk ".. Vaya, ¿cómo entraste aquí?";
 		areamonster .@map$, 186,92,190,94, "Special Guard", 3622,3;	// EP16_2_MM_S_GUARDS
 		.@mob_count = 3;
 		break;
 	case 2:	// 3 spawn area
-		npctalk ".. Dang, how did you get in here?";
+		npctalk ".. Vaya, ¿cómo entraste aquí?";
 		areamonster .@map$, 186,142,190,143, "Special Guard", 3622,3;	// EP16_2_MM_S_GUARDS
 		areamonster .@map$, 186,160,190,162, "Special Guard", 3622,3;
 		.@mob_count = 3;
 		break;
 	case 5:
-		npctalk ".. Dang, how did you get in here?";
+		npctalk ".. Vaya, ¿cómo entraste aquí?";
 		.@mob_count = 3;
 		break;
 	case 3:
-		npctalk ".. Dang, how did you get in here?";
+		npctalk ".. Vaya, ¿cómo entraste aquí?";
 		.@mob_count = 1;
 		.@label$ = instance_npcname("#security_device_lab") + "::OnLeft1";
 		break;
 	case 4:
-		npctalk ".. Dang, how did you get in here?";
+		npctalk ".. Vaya, ¿cómo entraste aquí?";
 		.@mob_count = 3;
 		.@label$ = instance_npcname("#security_device_lab") + "::OnRight1";
 		break;
 	case 6:
-		npctalk "Who's there?";
+		npctalk "¿Quién está ahí?";
 		.@mob_count = 3;
 		.@label$ = instance_npcname("#security_device_lab") + "::OnLeft2";
 		break;
 	case 7:
-		npctalk "Let me finish you!";
+		npctalk "¡Déjame terminar contigo!";
 		.@mob_count = 3;
 		.@label$ = instance_npcname("#security_device_lab") + "::OnRight2";
 		break;
@@ -517,36 +517,36 @@ OnTouch:
 	areamonster .@map$, (.@x-2), (.@y-2), (.@x+2), (.@y+2), "Special Guard", 3622, .@mob_count, .@label$;	// EP16_2_MM_S_GUARDS
 	end;
 }
-1@slw,189,117,3	duplicate(Guard#gard01)	Guard#gard02	3622,4,4
-1@slw,171,167,3	duplicate(Guard#gard01)	Guard#gard03	3622,4,4
-1@slw,206,167,3	duplicate(Guard#gard01)	Guard#gard04	3622,4,4
-1@slw,70,38,5	duplicate(Guard#gard01)	Guard#gard05	3622,4,4
-1@slw,33,52,3	duplicate(Guard#gard01)	Guard#gard06	3622,4,4
-1@slw,111,52,3	duplicate(Guard#gard01)	Guard#gard07	3622,4,4
+1@slw,189,117,3	duplicate(Guardia#gard01)	Guardia#gard02	3622,4,4
+1@slw,171,167,3	duplicate(Guardia#gard01)	Guardia#gard03	3622,4,4
+1@slw,206,167,3	duplicate(Guardia#gard01)	Guardia#gard04	3622,4,4
+1@slw,70,38,5	duplicate(Guardia#gard01)	Guardia#gard05	3622,4,4
+1@slw,33,52,3	duplicate(Guardia#gard01)	Guardia#gard06	3622,4,4
+1@slw,111,52,3	duplicate(Guardia#gard01)	Guardia#gard07	3622,4,4
 
 1@slw,1,1,3	script	#security_device_lab	HIDDEN_WARP_NPC,{
 	end;
 OnLeft1:
 	if (mobcount( 'map_slw$, instance_npcname("#security_device_lab") + "::OnLeft1" ) < 1) {
-		mapannounce 'map_slw$, "Security device L-01 has been activated.", bc_map,0xFF99;
+		mapannounce 'map_slw$, "El dispositivo de seguridad L-01 ha sido activado.", bc_map,0xFF99;
 		enablenpc instance_npcname("Security device#switch01");
 	}
 	end;
 OnRight1:
 	if (mobcount( 'map_slw$, instance_npcname("#security_device_lab") + "::OnRight1" ) < 1) {
-		mapannounce 'map_slw$, "Security device R-01 has been activated.", bc_map,0xFF99;
+		mapannounce 'map_slw$, "El dispositivo de seguridad R-01 ha sido activado.", bc_map,0xFF99;
 		enablenpc instance_npcname("Security device#switch02");
 	}
 	end;
 OnLeft2:
 	if (mobcount( 'map_slw$, instance_npcname("#security_device_lab") + "::OnLeft2" ) < 1) {
-		mapannounce 'map_slw$, "Security device L-02 has been activated.", bc_map,0xFF99;
+		mapannounce 'map_slw$, "El dispositivo de seguridad L-02 ha sido activado.", bc_map,0xFF99;
 		enablenpc instance_npcname("Security device#switch11");
 	}
 	end;
 OnRight2:
 	if (mobcount( 'map_slw$, instance_npcname("#security_device_lab") + "::OnRight2" ) < 1) {
-		mapannounce 'map_slw$, "Security device R-02 has been activated.", bc_map,0xFF99;
+		mapannounce 'map_slw$, "El dispositivo de seguridad R-02 ha sido activado.", bc_map,0xFF99;
 		enablenpc instance_npcname("Security device#switch12");
 	}
 	end;
@@ -560,49 +560,49 @@ OnRight2:
 		end;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "Easier than you thought?";
-	mes "The next security devices are similar, so I won't have to explain again.";
+	mes "¿Más fácil de lo que pensabas?";
+	mes "Los próximos dispositivos de seguridad son similares, así que no tendré que explicar de nuevo.";
 	next;
 	mes "[Eisen Werner]";
-	mes "After looking around here, what do you think?";
-	mes "Isn't it amazing?";
-	mes "Have you been to ^4d4dffVerus^000000?";
+	mes "Después de mirar por aquí, ¿qué opinas?";
+	mes "¿No es increíble?";
+	mes "¿Has estado en Verus?";
 	next;
 	mes "[Eisen Werner]";
-	mes "That is the laboratory I built by referring to it.";
-	mes "It was my type.";
+	mes "Ese es el laboratorio que construí refiriéndome a él.";
+	mes "Era mi tipo.";
 	mes "......";
 	next;
 	mes "[Eisen Werner]";
-	mes "The technology was completely different from what we'd had until then.";
-	mes "We've used everything available.";
+	mes "La tecnología era completamente diferente de lo que habíamos tenido hasta entonces.";
+	mes "Hemos usado todo lo disponible.";
 	next;
 	mes "[Eisen Werner]";
-	mes "What do you say?";
-	mes "Does it look good?";
+	mes "¿Qué dices?";
+	mes "¿Se ve bien?";
 	next;
-	select("Do you wonder why I'm saying these things?");
+	select("¿Te preguntas por qué estoy diciendo estas cosas?");
 	mes "[Eisen Werner]";
-	mes "Hmm, that's because you're going to die here anyway.";
-	mes "So I would like to promote my achievements.";
+	mes "Hmm, eso es porque vas a morir aquí de todos modos.";
+	mes "Así que me gustaría promover mis logros.";
 	next;
-	select("Die here? Me?");
+	select("¿Morir aquí? ¿Yo?");
 	mes "[Eisen Werner]";
-	mes "Certainly. You'll die here.";
-	mes "Do you think I am just stupid enough to be left here alone?";
+	mes "Ciertamente. Morirás aquí.";
+	mes "¿Crees que soy lo suficientemente estúpido como para quedarme aquí solo?";
 	next;
 	mes "[Eisen Werner]";
-	mes "I know you've come here for the affair of Rune-Midgarts kingdom.";
-	mes "So I've prepared something.";
+	mes "Sé que has venido aquí por el asunto del reino de Rune-Midgarts.";
+	mes "Así que he preparado algo.";
 	next;
 	cutin "ep16_eisen02.bmp",1;
 	mes "[Eisen Werner]";
-	mes "With a huge sensation.";
-	mes "You shall die. Right here.";
+	mes "Con una gran sensación.";
+	mes "Vas a morir. Aquí mismo.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Therefore, just be my guest.";
-	mes "Let's move to the next zone.";
+	mes "Por lo tanto, simplemente sé mi invitado.";
+	mes "Pasemos a la siguiente zona.";
 	close2;
 	cutin "",255;
 	if (is_party_leader() == true) {
@@ -621,33 +621,33 @@ OnRight2:
 		end;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "Beyond this wall, there will be something you have come to obtain.";
+	mes "Más allá de este muro, habrá algo que has venido a obtener.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Right. That thing you carved into a gem and used as a decoration on the crown.";
-	mes "Do you even know what it is?";
+	mes "Correcto. Esa cosa que tallaste en una gema y usaste como decoración en la corona.";
+	mes "¿Acaso sabes lo que es?";
 	next;
 	mes "[Eisen Werner]";
-	mes "Although it is a scrap, it's the heart fragment of Ymir.";
-	mes "It cannot be compared to an imitation.";
+	mes "Aunque es un pedazo, es el fragmento del corazón de Ymir.";
+	mes "No se puede comparar con una imitación.";
 	next;
 	mes "[Eisen Werner]";
-	mes "... The fools in the kingdom cannot even utilize the power they already have.";
-	mes "What a pity.";
-	mes "So I decided to use it...";
+	mes "... Los tontos del reino ni siquiera pueden utilizar el poder que ya tienen.";
+	mes "Qué pena.";
+	mes "Así que decidí usarlo...";
 	next;
 	mes "[Eisen Werner]";
-	mes "You want to reclaim it? It's all up to your capability.";
-	mes "I haven't been waiting with empty hands.";
+	mes "¿Quieres recuperarlo? Todo depende de tu capacidad.";
+	mes "No he estado esperando con las manos vacías.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Let me tell you once again. Don't be surprised.";
-	mes "No, I'd be glad if you were surprised.";
-	mes "Huhuhuhuhu....";
+	mes "Déjame decirte una vez más. No te sorprendas.";
+	mes "No, me alegraría si te sorprendieras.";
+	mes "Jajajajaja....";
 	next;
 	cutin "ep16_eisen03.bmp",1;
 	mes "[Eisen Werner]";
-	mes "Now, take a look at the gift I've prepared.";
+	mes "Ahora, echa un vistazo al regalo que he preparado.";
 	close2;
 	cutin "",255;
 	if (is_party_leader() == true) {
@@ -674,7 +674,7 @@ OnTouch:
 	}
 	switch( 'event_final ) {
 	case 1:
-		mes "Replaying the story.";
+		mes "Volviendo a reproducir la historia.";
 		close2;
 		warp 'map_slw$,55,153;
 		end;
@@ -682,11 +682,11 @@ OnTouch:
 		warp 'map_slw$,55,153;
 		end;
 	}
-	mes "You have two choices in the next zone.";
-	mes "If you want to replay the story of Seyren Windsor, please select ^4d4dffProceed with the story^000000. If you want to see the masterpiece of Eisen Werner, please select ^4d4dffProceed with the battle^000000.";
+	mes "Tienes dos opciones en la siguiente zona.";
+	mes "Si quieres volver a jugar la historia de Seyren Windsor, por favor selecciona ^4d4dffContinuar con la historia^000000. Si quieres ver la obra maestra de Eisen Werner, por favor selecciona ^4d4dffContinuar con la batalla^000000.";
 	next;
-	if (select( "Proceed with the story.", "Proceed with the battle." ) == 1) {
-		mes "You've selected the story.";
+	if (select( "Continúa con la historia.", "Procede con la batalla." ) == 1) {
+		mes "Has seleccionado la historia.";
 		close2;
 		if ('event_final == 0) {
 			'event_final = 1;
@@ -695,7 +695,7 @@ OnTouch:
 		warp 'map_slw$,55,153;
 		end;
 	}
-	mes "You've selected the battle.";
+	mes "Has seleccionado la batalla.";
 	close2;
 	if ('event_final == 0) {
 		'event_final = 2;
@@ -713,51 +713,51 @@ OnTouch:
 
 1@slw,53,171,5	script	Eisen Werner#werner05	4_M_EISEN,{
 	if (is_party_leader() == false) {
-		mes "^4d4dffOnly the party leader can proceed with this event.^000000";
+		mes "Solo el líder del grupo puede continuar con este evento.";
 		close;
 	}
 	if (checkweight(501,1) == 0) {
-		mes "- Cannot progress with quest because you have too many items in your possession. -";
+		mes "- No se puede avanzar en la misión porque tienes demasiados objetos en tu posesión. -";
 		close;
 	}
 	.@seyren$ = instance_npcname("Seyren Windsor#seiren");
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "This place is the core of the laboratory, and contains everything of my research.";
-	npctalk "This place is the core of the laboratory, and contains everything of my research.";
+	mes "Este lugar es el núcleo del laboratorio y contiene todo de mi investigación.";
+	npctalk "Este lugar es el núcleo del laboratorio y contiene todo de mi investigación.";
 	next;
 	mes "[Eisen Werner]";
-	mes "It is the heart fragment of Ymir that holds the fundamental power to constitute the world. It also holds the origin of life.";
-	npctalk "It is the heart fragment of Ymir that holds the fundamental power to constitute the world. It also holds the origin of life.";
+	mes "Es el fragmento del corazón de Ymir el que posee el poder fundamental para constituir el mundo. También contiene el origen de la vida.";
+	npctalk "Es el fragmento del corazón de Ymir el que posee el poder fundamental para constituir el mundo. También contiene el origen de la vida.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Look at this carefully.";
-	mes "What you've come to reclaim is doing something marvelous!";
-	npctalk "Look at this carefully. What you've come to reclaim is doing something marvelous!";
+	mes "Mira esto cuidadosamente.";
+	mes "¡Lo que has venido a reclamar está haciendo algo maravilloso!";
+	npctalk "Mira esto cuidadosamente. ¡Lo que has venido a reclamar está haciendo algo maravilloso!";
 	next;
 	mes "[Eisen Werner]";
-	mes "The energy extracted from this flows into the magic circle on the ground... Ha ha ha. Of course, this magic circle has been reinterpreted magically.";
-	npctalk "The energy extracted from this flows into the magic circle on the ground... Ha ha ha. Of course, this magic circle has been reinterpreted magically.";
+	mes "La energía extraída de esto fluye hacia el círculo mágico en el suelo... Ja ja ja. Por supuesto, este círculo mágico ha sido reinterpretado mágicamente.";
+	npctalk "La energía extraída de esto fluye hacia el círculo mágico en el suelo... Ja ja ja. Por supuesto, este círculo mágico ha sido reinterpretado mágicamente.";
 	next;
 	mes "[Eisen Werner]";
-	mes "In any case, the energy goes into the experimental subject... Using that power, I've adjusted their time.";
+	mes "En cualquier caso, la energía va hacia el sujeto experimental... Usando ese poder, he ajustado su tiempo.";
 	next;
 	cutin "ep16_eisen03.bmp",1;
 	mes "[Eisen Werner]";
-	mes "... Certainly, some of them get killed due to chapped cells. Ha ha!";
+	mes "... Ciertamente, algunos de ellos mueren debido a células agrietadas. ¡Ja ja!";
 	next;
-	select("Is that all you want to say?");
-	unittalk getcharid(3), "" + strcharinfo(0) + " : Is that all you want to say?";
+	select("¿Eso es todo lo que quieres decir?");
+	unittalk getcharid(3), "" + strcharinfo(0) + "¿Eso es todo lo que quieres decir?";
 	cutin "ep16_eisen02.bmp",1;
 	mes "[Eisen Werner]";
-	mes "No! Never!";
-	mes "Have you already forgotten what I told you earlier?";
-	mes "I told you I'd prepared a gift.";
+	mes "¡No! ¡Nunca!";
+	mes "¿Ya has olvidado lo que te dije antes?";
+	mes "Te dije que había preparado un regalo.";
 	next;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "Something...";
-	mes "that will surprise you.";
+	mes "Algo...";
+	mes "eso te sorprenderá.";
 	close2;
 	setpcblock PCBLOCK_NPC, true;
 	cutin "",255;
@@ -766,45 +766,45 @@ OnTouch:
 	npctalk "......", .@seyren$;
 	sleep2 1000;
 	setpcblock PCBLOCK_NPC, false;
-	unittalk getcharid(3), "" + strcharinfo(0) + " : ... Seyren?!";
+	unittalk getcharid(3), "" + strcharinfo(0) + ": ... ¿Seyren?!";
 	mes "[Eisen Werner]";
-	mes "How do you like the gift I've prepared?!";
-	mes "Are you satisfied?";
+	mes "¿Cómo te gusta el regalo que he preparado?!";
+	mes "¿Estás satisfecho?";
 	cutin "ep16_eisen01.bmp",1;
 	next;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "This fellow was among the delegation of that silly royal family.";
-	mes "Thanks to the experiment of some brave guy, I have obtained this great stuff.";
+	mes "Este tipo estaba entre la delegación de esa tonta familia real.";
+	mes "Gracias al experimento de un tipo valiente, he obtenido esta gran cosa.";
 	next;
-	select("Are you talking about the In Vivo Experiment?");
-	unittalk getcharid(3), "" + strcharinfo(0) + " : Are you talking about the In Vivo Experiment?";
+	select("¿Estás hablando del experimento in vivo?");
+	unittalk getcharid(3), "" + strcharinfo(0) + ": ¿Estás hablando del experimento in vivo?";
 	cutin "ep16_eisen02.bmp",1;
 	mes "[Eisen Werner]";
-	mes "Yeah, exactly.";
-	mes "Well, there are plenty guys who do In Vivo Experiments apart from that fellow, but he was the first one brave enough to enhance a living creature.";
+	mes "Sí, exactamente.";
+	mes "Bueno, hay muchos tipos que hacen experimentos in vivo aparte de ese sujeto, pero él fue el primero lo suficientemente valiente como para mejorar a una criatura viviente.";
 	next;
 	cutin "ep16_eisen01.bmp",1;
 	mes "[Eisen Werner]";
-	mes "using the imitated heart fragment of Ymir";
-	mes "It was a great turning point for the In Vivo Experiments.";
+	mes "usando el fragmento de corazón imitado de Ymir";
+	mes "Fue un gran punto de inflexión para los Experimentos In Vivo.";
 	next;
 	mes "[Eisen Werner]";
-	mes "I was trying to apply it to many kinds of stuff.";
+	mes "Estaba tratando de aplicarlo a muchos tipos de cosas.";
 	next;
 	mes "[Eisen Werner]";
-	mes "By the way....";
-	mes "You should say hello to it. Right?";
+	mes "Por cierto....";
+	mes "Deberías saludarlo. ¿Verdad?";
 	next;
 	mes "[Eisen Werner]";
-	mes "Ah~. That's right.";
-	mes "You don't need to say hello, because both of you are going to die!";
+	mes "Ah~. Eso es correcto.";
+	mes "¡No necesitas decir hola, porque ambos van a morir!";
 	cutin "ep16_eisen03.bmp",1;
 	next;
 	cutin "ep16_eisen02.bmp",1;
 	mes "[Eisen Werner]";
-	mes "Seyren, escort these guests to hell.";
-	mes "Do you understand what I am saying?";
+	mes "Seyren, escolta a estos invitados al infierno.";
+	mes "¿Entiendes lo que estoy diciendo?";
 	next;
 	cutin "ep16_seiren02.bmp",2;
 	mes "[Seyren]";
@@ -813,83 +813,83 @@ OnTouch:
 	next;
 	cutin "ep16_evt_ws.bmp",4;
 	mes "[Eisen Werner]";
-	mes "Hmm?";
-	mes "What is this, Seyren? Is it a negative phase now?";
+	mes "¿Hm?";
+	mes "¿Qué es esto, Seyren? ¿Es una fase negativa ahora?";
 	next;
 	mes "[Seyren]";
-	mes "I feel like I've woken up from a long sleep.";
-	mes "Maybe it was for this day.";
-	npctalk "I feel like I've woken up from a long sleep. Maybe it was for this day.", .@seyren$;
+	mes "Siento como si me hubiera despertado de un largo sueño.";
+	mes "Tal vez fue para este día.";
+	npctalk "Siento como si me hubiera despertado de un largo sueño. Tal vez fue para este día.", .@seyren$;
 	next;
 	mes "[Eisen Werner]";
-	mes "Do not forget your duty, Seyren.";
-	mes "You are a weapon. You are nothing more than a puppet with the outfit of a knight called Seyren Windsor.";
+	mes "No olvides tu deber, Seyren.";
+	mes "Eres un arma. No eres más que una marioneta con el atuendo de un caballero llamado Seyren Windsor.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Do you need me to explain step by step?";
-	mes "After transplanting the dummy of Ymir's Heart, the body could not endure the power and eventually collapsed.";
+	mes "¿Necesitas que te explique paso a paso?";
+	mes "Después de trasplantar el muñeco del Corazón de Ymir, el cuerpo no pudo soportar el poder y eventualmente colapsó.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Then its spirit duplicated the main body and kept dividing over and over.";
-	mes "During that process, its memory, consciousness, soul, mind and ego were all scattered like sand. They became meaningless.";
+	mes "Entonces su espíritu duplicó el cuerpo principal y siguió dividiéndose una y otra vez.";
+	mes "Durante ese proceso, su memoria, conciencia, alma, mente y ego se dispersaron como arena. Se volvieron insignificantes.";
 	next;
 	mes "[Eisen Werner]";
-	mes "When we transplanted the dummy of Ymir's Heart into someone with a strong mind and body, we expected that person would become a stronger biological weapon.";
+	mes "Cuando trasplantamos el muñeco del Corazón de Ymir a alguien con una mente y un cuerpo fuertes, esperábamos que esa persona se convirtiera en un arma biológica más poderosa.";
 	next;
 	mes "[Eisen Werner]";
-	mes "We never expected that it would duplicate itself and divide endlessly. As a result, that experiment was regarded as a failure.";
+	mes "Nunca esperábamos que se duplicara a sí mismo y se dividiera infinitamente. Como resultado, ese experimento fue considerado un fracaso.";
 	next;
 	mes "[Eisen Werner]";
-	mes "To make things worse, it was an uncontrollable creature that was filled only with fury.";
+	mes "Para empeorar las cosas, era una criatura incontrolable que estaba llena solo de furia.";
 	next;
 	mes "[Seyren]";
-	mes "I am here.";
-	npctalk "I am here.", .@seyren$;
+	mes "Estoy aquí.";
+	npctalk "Estoy aquí.", .@seyren$;
 	next;
 	mes "[Eisen Werner]";
-	mes "You know what? They are still dividing now.";
-	mes "Just imitating the main body, they are even growing inside it.";
+	mes "¿Sabes qué? Todavía se están dividiendo ahora.";
+	mes "Simplemente imitando el cuerpo principal, incluso están creciendo dentro de él.";
 	next;
 	mes "[Eisen Werner]";
-	mes "Since they are imperfect beings now, they want to become perfect.";
-	mes "They are imperfect beings now, so they want to become perfect, rather than just imitating the main body and living as a virtual image.";
+	mes "Dado que ahora son seres imperfectos, quieren volverse perfectos.";
+	mes "Ahora son seres imperfectos, por lo que quieren volverse perfectos, en lugar de solo imitar al cuerpo principal y vivir como una imagen virtual.";
 	next;
 	mes "[Eisen Werner]";
-	mes "They wish to exist as a singular entity.";
+	mes "Desean existir como una entidad singular.";
 	next;
 	mes "[Eisen Werner]";
-	mes "And the only successful experiment is you. We call you Seyren now.";
+	mes "Y el único experimento exitoso eres tú. Te llamamos Seyren ahora.";
 	next;
 	cutin "ep16_seiren02.bmp",2;
 	mes "[Seyren]";
-	mes "...... Is it the end of your will?";
-	npctalk "...... Is it the end of your will?", .@seyren$;
+	mes "...... ¿Es el fin de tu voluntad?";
+	npctalk "...... ¿Es el fin de tu voluntad?", .@seyren$;
 	next;
 	cutin "ep16_eisen03.bmp",0;
 	mes "[Eisen Werner]";
-	mes "Hey, baby? You can't do this to me.";
-	mes "You must obey me!";
+	mes "Oye, cariño. No puedes hacerme esto.";
+	mes "¡Debes obedecerme!";
 	next;
 	cutin "ep16_eisen02.bmp",0;
 	mes "[Eisen Werner]";
-	mes "Don't you remember how much I struggled to bring you here out of that hell?";
-	mes "Do not be swayed by the consciousness of someone who's already dead.";
+	mes "¿No recuerdas cuánto luché para traerte aquí desde ese infierno?";
+	mes "No te dejes llevar por la conciencia de alguien que ya está muerto.";
 	next;
 	cutin "ep16_seiren02.bmp",2;
 	mes "[Seyren]";
 	mes "... Eisen Werner.";
-	mes "Let me ask you again. Is it the end of your will?";
-	npctalk "... Eisen Werner. Let me ask you again. Is it the end of your will?", .@seyren$;
+	mes "Déjame preguntarte de nuevo. ¿Es el fin de tu voluntad?";
+	npctalk "... Eisen Werner. Déjame preguntarte de nuevo. ¿Es el fin de tu voluntad?", .@seyren$;
 	next;
 	cutin "ep16_eisen01.bmp",0;
 	mes "[Eisen Werner]";
-	mes "Damn!";
-	mes "I never expected this!";
-	mes "Isn't this world a funny place? Ha ha ha ha ha";
+	mes "¡Maldita sea!";
+	mes "¡Nunca esperé esto!";
+	mes "¿No es este mundo un lugar divertido? Ja ja ja ja ja";
 	next;
 	mes "[Eisen Werner]";
-	mes "Never think that I'm finished here.";
-	mes "I don't need a loser either.";
+	mes "Nunca pienses que he terminado aquí.";
+	mes "Yo tampoco necesito a un perdedor.";
 	close2;
 	setpcblock PCBLOCK_NPC, true;
 	cutin "",255;
@@ -903,8 +903,8 @@ OnTouch:
 	setpcblock PCBLOCK_NPC, false;
 	npctalk "Oh....", .@seyren$;
 	mes "[Seyren]";
-	mes "... Eisen. You have abandoned everything like this.";
-	npctalk "... Eisen. You have abandoned everything like this.", .@seyren$;
+	mes "... Eisen. Has abandonado todo así.";
+	npctalk "... Eisen. Has abandonado todo así.", .@seyren$;
 	specialeffect2 EF_DEVIL3;
 	cutin "ep16_seiren01.bmp",2;
 	next;
@@ -914,59 +914,59 @@ OnTouch:
 	cutin "ep16_seiren02.bmp",2;
 	next;
 	mes "[Seyren]";
-	mes "The solidity is weakening again.";
-	mes "Now, I have a much more urgent message for you rather than for Eisen.";
-	npctalk "The solidity is weakening again. Now, I have a much more urgent message for you rather than for Eisen.", .@seyren$;
+	mes "La solidez se está debilitando de nuevo.";
+	mes "Ahora, tengo un mensaje mucho más urgente para ti que para Eisen.";
+	npctalk "La solidez se está debilitando de nuevo. Ahora, tengo un mensaje mucho más urgente para ti que para Eisen.", .@seyren$;
 	next;
 	mes "[Seyren]";
-	mes "I've been waiting for you for a long time.";
-	mes "As Eisen said, it's no longer important whether I'm Seyren or not.";
-	npctalk "I've been waiting for you for a long time. As Eisen said, it's no longer important whether I'm Seyren or not.", .@seyren$;
+	mes "He estado esperándote durante mucho tiempo.";
+	mes "Como dijo Eisen, ya no importa si soy Seyren o no.";
+	npctalk "He estado esperándote durante mucho tiempo. Como dijo Eisen, ya no importa si soy Seyren o no.", .@seyren$;
 	next;
 	mes "[Seyren]";
-	mes "Since I had the ability to think, I didn't know who I was nor why I existed.";
+	mes "Desde que tuve la capacidad de pensar, no sabía quién era ni por qué existía.";
 	next;
 	specialeffect2 EF_DEVIL4;
 	mes "[Seyren]";
-	mes "The continuous division created countless copies of myself.";
+	mes "La división continua creó innumerables copias de mí mismo.";
 	next;
 	mes "[Seyren]";
-	mes "The power entwined with the dummy of Ymir's Heart, which responded to my will and that of my companions. They wanted to unite, but kept dividing themselves over and over.";
+	mes "El poder entrelazado con el muñeco del Corazón de Ymir, que respondía a mi voluntad y a la de mis compañeros. Querían unirse, pero seguían dividiéndose una y otra vez.";
 	next;
 	specialeffect2 EF_DEVIL5;
 	cutin "ep16_seiren01.bmp",2;
 	mes "[Seyren]";
-	mes "How many copies of myself have been created so far?";
+	mes "¿Cuántas copias de mí mismo se han creado hasta ahora?";
 	next;
 	cutin "ep16_seiren02.bmp",2;
 	mes "[Seyren]";
-	mes "I lost the ego after continuous division, but was regenerated as the previous shape. I don't think it was a coincidence.";
+	mes "Perdí el ego después de una división continua, pero fui regenerado como la forma anterior. No creo que haya sido una coincidencia.";
 	next;
 	mes "[Seyren]";
-	mes "I thought there must have been a reason.";
+	mes "Pensé que debía haber una razón.";
 	next;
 	mes "[Seyren]";
-	mes "And I realized it after looking at ^4d4dffTerra Gloria^000000.";
-	mes "The reason why the god gave me this opportunity.";
+	mes "Y me di cuenta de ello después de mirar ^4d4dffTerra Gloria^000000.";
+	mes "La razón por la que el dios me dio esta oportunidad.";
 	next;
 	specialeffect2 EF_DEVIL6;
 	cutin "ep16_seiren01.bmp",2;
 	mes "[Seyren]";
-	mes "Have you come to reclaim this?";
-	mes "... The land is gone and only the star remains.";
+	mes "¿Has venido a reclamar esto?";
+	mes "... La tierra se ha ido y solo queda la estrella.";
 	next;
 	specialeffect2 EF_DEVIL7;
 	cutin "ep16_seiren02.bmp",2;
 	mes "[Seyren]";
-	mes "Eisen is right. ^4d4dffSeyren Windsor is no longer in this world.^000000";
-	mes "All I have now is the strong will to transfer something on and on.";
+	mes "Eisen tiene razón. ^4d4dffSeyren Windsor ya no está en este mundo.^000000";
+	mes "Todo lo que tengo ahora es la fuerte voluntad de transferir algo una y otra vez.";
 	next;
 	specialeffect2 EF_SCREEN_QUAKE;
 	specialeffect2 EF_DEVIL8;
 	cutin "ep16_seiren01.bmp",2;
 	mes "[Seyren]";
-	mes "Maybe that bit of will made me exist.";
-	mes "But it's over now.";
+	mes "Tal vez ese poco de voluntad me hizo existir.";
+	mes "Pero ya se acabó.";
 	cutin "ep16_seiren02.bmp",2;
 	next;
 	specialeffect2 EF_DEVIL9;
@@ -975,28 +975,28 @@ OnTouch:
 	mes ".....";
 	next;
 	mes "[Seyren]";
-	mes "I really don't have more time.";
-	mes "After this moment, ^4d4dffI will be divided and scattered.^000000 again.";
+	mes "Realmente no tengo más tiempo.";
+	mes "Después de este momento, ^4d4dffseré dividido y esparcido^000000 de nuevo.";
 	next;
 	mes "[Seyren]";
-	mes "While I still have my will now, I have one message to give you.";
+	mes "Mientras todavía tenga mi voluntad ahora, tengo un mensaje para darte.";
 	next;
 	if (instance_live_info(ILI_NAME) == "Werner Laboratory central room#1") {
 		mes "[Seyren]";
-		mes "Please, go ahead.";
-		mes "Seyren Windsor, the knight of Prontera failed in the task.";
+		mes "Por favor, adelante.";
+		mes "Seyren Windsor, el caballero de Prontera, fracasó en la tarea.";
 		next;
 		mes "[Seyren]";
-		mes "^4d4dffMe and all my companions died long ago.";
-		mes "Please don't waste your affections on the bodies that are already dead.^000000";
+		mes "Yo y todos mis compañeros morimos hace mucho tiempo.";
+		mes "Por favor, no desperdicies tus afectos en los cuerpos que ya están muertos.";
 		next;
 		mes "[Seyren]";
-		mes "They are just like ghosts covered with peels.";
-		mes "I was lucky to show my last will in front of you.";
+		mes "Son como fantasmas cubiertos de cáscaras.";
+		mes "Tuve suerte de mostrar mi última voluntad frente a ti.";
 		next;
 		mes "[Seyren]";
-		mes "They are ^4d4dffrelics^000000 of me and my companions.";
-		mes "Please give them to our families.";
+		mes "Son ^4d4dffreliquias^000000 de mí y de mis compañeros.";
+		mes "Por favor, dáselos a nuestras familias.";
 		if (is_party_leader() == true) {
 			getitem 25179,1;	// Blessing_Star
 			getitem 23087,1;	// Small_Leather_Bag
@@ -1021,8 +1021,8 @@ OnTouch:
 	}
 	// daily
 	mes "[Seyren]";
-	mes "It was great to see you at the end.";
-	mes "Thank you... Bye.";
+	mes "Fue genial verte al final.";
+	mes "Gracias... Adiós.";
 	close2;
 	setpcblock PCBLOCK_NPC, true;
 	cutin "",255;
@@ -1037,7 +1037,7 @@ OnTouch:
 	setpcblock PCBLOCK_NPC, false;
 	if (is_party_leader() == true)
 		'event_final = 0;
-	mapannounce 'map_slw$, "The setting of the central room has been initialized.", bc_map,0xFF99;
+	mapannounce 'map_slw$, "La configuración de la sala central ha sido inicializada.", bc_map,0xFF99;
 	warpparty 'map_slw$,54,134,getcharid(1),'map_slw$,2,2;
 	disablenpc .@seyren$;
 	end;
@@ -1053,23 +1053,23 @@ OnTouch:
 		end;
 	setpcblock PCBLOCK_NPC, true;
 	.@npc_name$ = instance_npcname("Pet child#boss_master");
-	npctalk "How dare you come in! You're so brave!", .@npc_name$;
+	npctalk "¡Cómo te atreves a entrar! ¡Eres tan valiente!", .@npc_name$;
 	sleep2 3000;
-	npctalk "You must be honored to fight me!", .@npc_name$;
+	npctalk "¡Debes sentirte honrado de luchar contra mí!", .@npc_name$;
 	sleep2 3000;
 	npctalk ".......", .@npc_name$;
 	sleep2 3000;
-	npctalk ".. Damn Werner. Why did you mix me with a wolf?", .@npc_name$;
+	npctalk ".. Maldito Werner. ¿Por qué me mezclaste con un lobo?", .@npc_name$;
 	sleep2 3000;
-	npctalk "A... anyway, you are dead meat.", .@npc_name$;
+	npctalk "A... de todos modos, estás muerto.", .@npc_name$;
 	sleep2 3000;
 	setpcblock PCBLOCK_NPC, false;
 	disablenpc instance_npcname("#boss_master_dummy");
-	npctalk "Beeee prepared!!!", .@npc_name$;
+	npctalk "¡¡¡Prepárate!!!", .@npc_name$;
 	specialeffect EF_DANCE_BLADE_ATK, AREA, instance_npcname("Pet child#boss_master");
 	specialeffect EF_ALL_FULL_THROTTLE, AREA, instance_npcname("Pet child#boss_master");
 	donpcevent instance_npcname("#boss_master_lab") + "::OnStart";
-	mapannounce 'map_slw$, "The Magic field has been activated.", bc_map,0xFF99;
+	mapannounce 'map_slw$, "El campo mágico ha sido activado.", bc_map,0xFF99;
 	cloakonnpc instance_npcname("Pet child#boss_master");
 	end;
 }
@@ -1083,7 +1083,7 @@ OnStart:
 	end;
 OnMobDead:
 	if (mobcount( 'map_slw$, instance_npcname("#boss_master_lab") + "::OnMobDead" ) < 1) {
-		mapannounce 'map_slw$, "The Magic field has been eliminated. An entrance has been created.", bc_map,0xFF99;
+		mapannounce 'map_slw$, "El campo mágico ha sido eliminado. Se ha creado una entrada.", bc_map,0xFF99;
 		enablenpc instance_npcname("Emergency exit#exit_war");
 		disablenpc instance_npcname("#boss_master_lab");
 	}

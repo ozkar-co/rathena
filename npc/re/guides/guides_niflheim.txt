@@ -15,56 +15,56 @@
 //= 1.2 Navigation system update. [Euphy]
 //============================================================ 
 
-niflheim,201,187,3	script	Niflheim Guide#01nif	849,{
-	mes "[Niflheim Guide]";
-	mes "Welcome to.. ^8B4513Niflheim^000000...";
-	mes "the Realm of the Dead...";
-	mes "Do you need help navigating the realm...?";
+niflheim,201,187,3	script	Guía#01nif	849,{
+	mes "[Guía de Niflheim]";
+	mes "Bienvenido a.. ^8B4513Niflheim^000000...";
+	mes "el Reino de los Muertos...";
+	mes "¿Necesitas ayuda para orientarte en el reino...?";
 	if (F_Navi() == 0) {
 		next;
-		mes "[Niflheim Guide]";
-		mes "When you click on the.. ^B9062F[location name]^000000... you'll receive the most advanced ^B9062FNavigation^000000 services...!";
+		mes "[Guía de Niflheim]";
+		mes "Cuando hagas clic en el.. ^B9062F[nombre del lugar]^000000... recibirás los servicios de ^B9062FNavegación^000000 más avanzados...!";
 	}
 	while (1) {
 		next;
-		switch(select("[ Tool Shop ]:[ Pub ]:[ Weapon Shop ]:[ Witch's Castle ]:Remove Marks from Mini-Map:Cancel")) {
+		switch(select("[ Tienda de herramientas ]:[ Taberna ]:[ Tienda de armas ]:[ Castillo de la bruja ]:Quitar marcas del mini-mapa:Cancelar")) {
 		case 1:
-			callsub L_Mark, F_Navi("Tool Shop","niflheim,218,196","^0000FF");
+			callsub L_Mark, F_Navi("Tienda de herramientas","niflheim,218,196","^0000FF");
 			viewpoint 1,218,196,0,0x0A82FF;
 			break;
 		case 2:
-			callsub L_Mark, F_Navi("Pub","niflheim,189,208","^006400");
+			callsub L_Mark, F_Navi("Taberna","niflheim,189,208","^006400");
 			viewpoint 1,189,208,1,0xAAFF00;
 			break;
 		case 3:
-			callsub L_Mark, F_Navi("Weapon Shop","niflheim,218,170","^800080");
+			callsub L_Mark, F_Navi("Tienda de armas","niflheim,218,170","^800080");
 			viewpoint 1,218,170,2,0xDA70D6;
 			break;
 		case 4:
-			callsub L_Mark, F_Navi("Witch's Castle","niflheim,255,195","^FF1493");
+			callsub L_Mark, F_Navi("Castillo de la bruja","niflheim,255,195","^FF1493");
 			viewpoint 1,255,195,3,0xFF1493;
 			break;
 		case 5:
-			mes "[Niflheim Guide]";
-			mes "Sure, I'll remove all marks from your mini-map...";
-			mes "Is there anything else I can do for you...?";
+			mes "[Guía de Niflheim]";
+			mes "Claro, quitaré todas las marcas de tu mini-mapa...";
+			mes "¿Hay algo más en lo que pueda ayudarte...?";
 			viewpoint 2,1,1,0,0xFFFFFF;
 			viewpoint 2,1,1,1,0xFFFFFF;
 			viewpoint 2,1,1,2,0xFFFFFF;
 			viewpoint 2,1,1,3,0xFFFFFF;
 			break;
 		case 6:
-			mes "[Niflheim Guide]";
-			mes "......Bye~!..";
+			mes "[Guía de Niflheim]";
+			mes "......Adiós~!..";
 			close;
 		}
 	}
 	end;
 L_Mark:
-	mes "[Niflheim Guide]";
-	mes "Let me mark the location of the";
+	mes "[Guía de Niflheim]";
+	mes "Voy a marcar la ubicación de";
 	mes getarg(0)+"^000000...";
-	mes "on your mini-map.";
-	mes "Would you like to check any other locations?";
+	mes "en tu mini-mapa.";
+	mes "¿Quieres revisar otro lugar?";
 	return;
 }

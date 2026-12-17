@@ -50,100 +50,100 @@
 
 //======================== Prontera ===================================
 // West Side Inn -------------------
-prt_in,244,135,2	script	Inn Employee#Sammy	53,{
+prt_in,244,135,2	script	Empleada posada#Sammy	53,{
 
-	callfunc "F_InnMaid","[Employee Sammy]","Nenkaras","prt_in",238,130;
+	callfunc "F_InnMaid","[Empleada Sammy]","Nenkaras","prt_in",238,130;
 	warp "prt_in",247,104; end;
 }
 // East Side Inn ------------------
-prt_in,61,141,2	script	Inn Employee#Ahlma	53,{
+prt_in,61,141,2	script	Empleada posada#Ahlma	53,{
 
-	callfunc "F_InnMaid","[Employee Ahlma]","Nenkaras","prt_in",64,136;
+	callfunc "F_InnMaid","[Empleada Ahlma]","Nenkaras","prt_in",64,136;
 	warp "prt_in",60,166; end;
 }
 
 //======================== Alberta ====================================
-alberta_in,32,142,3	script	Inn Employee#Jennie	53,{
+alberta_in,32,142,3	script	Empleada posada#Jennie	53,{
 
-	callfunc "F_InnMaid","[Employee Jennie]","'Fisherman Inn'!","alberta_in",26,142;
+	callfunc "F_InnMaid","[Empleada Jennie]","'Fisherman Inn'!","alberta_in",26,142;
 	warp "alberta_in",18,188; end;
 }
 
 //====================== Geffen ======================================
-geffen_in,70,64,5	script	Inn Employee#Cena	53,{
+geffen_in,70,64,5	script	Empleada posada#Cena	53,{
 
-	callfunc "F_InnMaid","[Employee Cena]","'Ifrit,' the only Inn in the city of Geffen.","geffen_in",70,59;
+	callfunc "F_InnMaid","[Empleada Cena]","'Ifrit,' the only Inn in the city of Geffen.","geffen_in",70,59;
 	warp "geffen_in",31,31; end;
 }
 
 //======================= Payon ======================================
-payon_in01,132,62,5	script	Inn Employee#Ahee	53,{
+payon_in01,132,62,5	script	Empleada posada#Ahee	53,{
 
-	callfunc "F_InnMaid","[Employee Ahee]","Payon Inn","payon_in01",136,61;
+	callfunc "F_InnMaid","[Empleado Ahee]","Payon Inn","payon_in01",136,61;
 	warp "payon_in01",132,11; end;
 }
 
 //======================== Morocc ====================================
 // North East --------------------------
 /*
-morocc_in,147,141,3	script	Inn Employee#Hasna	53,{
+morocc_in,147,141,3	script	Empleada posada#Hasna	53,{
 
-	callfunc "F_InnMaid","[Employee Hasna]","Morocc Inn","morocc_in",142,140;
+	callfunc "F_InnMaid","[Empleada Hasna]","Morocc Inn","morocc_in",142,140;
 	warp "morocc_in",173,135; end;
 }
 // South --------------------------------
-morocc_in,80,100,5	script	Inn Employee#Manar	53,{
+morocc_in,80,100,5	script	Empleada posada#Manar	53,{
 
-	callfunc "F_InnMaid","[Employee Manar]","Morocc Inn","morocc_in",78,95;
+	callfunc "F_InnMaid","[Empleado Manar]","Morocc Inn","morocc_in",78,95;
 	warp "morocc_in",79,123; end;
 }
 */
 
 //====================== Aldebaran ===================================
-aldeba_in,92,58,5	script	Inn Maid#Rilim	53,{
+aldeba_in,92,58,5	script	Empleada posada#Rilim	53,{
 
-	callfunc "F_InnMaid","[Rilim]","Al De Baran Inn","aldeba_in",92,50;
+	callfunc "F_InnMaid","[Rilim]","Posada de Al De Baran","aldeba_in",92,50;
 	warp "aldeba_in",92,112; end;
 }
 
 //======================== Rachel ====================================
-ra_in01,376,69,4	script	Inn Keeper#Annie	931,{
+ra_in01,376,69,4	script	Dueña posada#Annie	931,{
 
-	callfunc "F_InnMaid","[Annie]","Rachel Inn","ra_in01",375,58;
+	callfunc "F_InnMaid","[Annie]","Posada de Rachel","ra_in01",375,58;
 	warp "ra_in01",384,128; end;
 }
 
 //====================== Lighthalzen =================================
-lhz_in02,230,284,4	script	Hotel Employee#01	86,{
-	mes "[Hotel Employee]";
-	mes "Welcome to";
-	mes "the Royal Dragon,";
-	mes "where you can find the";
-	mes "finest accomodations";
-	mes "and the best service.";
+lhz_in02,230,284,4	script	Empleado hotel#01	86,{
+	mes "[Empleado hotel]";
+	mes "Bienvenido a";
+	mes "el Royal Dragon,";
+	mes "donde puedes encontrar las";
+	mes "mejores habitaciones";
+	mes "y el mejor servicio.";
 	next;
-	switch(select("Save Point:Rest - 5,000 zeny:Cancel")) {
+	switch(select("Punto de guardado:Descanso - 5,000 zeny:Cancelar")) {
 	case 1:
 		savepoint "lhz_in02",209,275,1,1;
-		mes "[Hotel Employee]";
-		mes "Thank you, your";
-		mes "Respawn Point has";
-		mes "been saved here in";
-		mes "the Royal Dragon.";
+		mes "[Empleado hotel]";
+		mes "Gracias, tu";
+		mes "Punto de Reaparición ha";
+		mes "sido guardado aquí en";
+		mes "el Royal Dragon.";
 		close;
 	case 2:
 		if(Zeny < 5000) {
-			mes "[Hotel Employee]";
-			mes "I'm sorry, but";
-			mes "you need 5,000 zeny";
-			mes "in order to check in.";
+			mes "[Empleado hotel]";
+			mes "Lo siento, pero";
+			mes "necesitas 5,000 zeny";
+			mes "para registrarte.";
 			close;
 		}
 		set Zeny,Zeny - 5000;
-		mes "[Hotel Employee]";
-		mes "Thank you~";
-		mes "I hope you enjoy";
-		mes "your stay in the";
+		mes "[Empleado hotel]";
+		mes "Gracias~";
+		mes "Espero que disfrutes";
+		mes "tu estadía en el";
 		mes "Royal Dragon.";
 		close2;
 		warp "lhz_in02",219,150;
@@ -151,84 +151,84 @@ lhz_in02,230,284,4	script	Hotel Employee#01	86,{
 		npcskill "AL_BLESSING",10,99,99;
 		end;
 	case 3:
-		mes "[Hotel Employee]";
-		mes "Thank you and";
-		mes "have a nice day.";
+		mes "[Empleado hotel]";
+		mes "Gracias y";
+		mes "que tengas un buen día.";
 		close;
 	}
 }
 
 //======================== Hugel ====================================
-hu_in01,246,107,3	script	Inn Maid#Receptionist	53,{
+hu_in01,246,107,3	script	Empleada posada#Receptionist	53,{
 
-	callfunc "F_InnMaid","[Receptionist]","Hugel Inn","hu_in01",263,95;
+	callfunc "F_InnMaid","[Recepcionista]","Hugel Inn","hu_in01",263,95;
 	warp "hu_in01",267,5; end;
 }
 
 //======================== Veins ====================================
-ve_in,157,219,5	script	Inn Master#Receptionist	709,{
-	mes "[Inn Master]";
-	mes "Good day~";
-	mes "Welcome to the";
-	mes "most comfortable";
-	mes "inn here in Veins~";
+ve_in,157,219,5	script	Dueño posada#Receptionist	709,{
+	mes "[Dueño posada]";
+	mes "Buen día~";
+	mes "Bienvenido a la";
+	mes "posada más cómoda";
+	mes "aquí en Veins~";
 	next;
-	switch(select("Save:Take a Rest -> 5000 zeny:Quit")) {
+	switch(select("Guardar:Descansar -> 5000 zeny:Salir")) {
 	case 1:
-		mes "[Inn Master]";
-		mes "Your Respawn Point";
-		mes "has been saved in Veins.";
-		mes "Enjoy your stay in town~";
+		mes "[Dueño posada]";
+		mes "Tu Punto de Reaparición";
+		mes "ha sido guardado en Veins.";
+		mes "Disfruta tu estadía en la ciudad~";
 		savepoint "ve_in",157,209,1,1;
 		close;
 	case 2:
-		mes "[Inn Master]";
+		mes "[Dueño posada]";
 		if(Zeny < 5000){
-			mes "I'm sorry, but I don't";
-			mes "think you have enough";
-			mes "money to check in. The";
-			mes "service charge is 5,000 zeny.";
+			mes "Lo siento, pero no";
+			mes "creo que tienes suficiente";
+			mes "dinero para registrarte. La";
+			mes "tarifa de servicio es 5,000 zeny.";
 			close;
 		}
-		mes "Enjoy your stay~";
+		mes "Disfruta tu estadía~";
 		close2;
 		set Zeny,Zeny - 5000;
 		percentheal 100,100;
 		warp "ve_in",184,228;
 		end;
 	case 3:
-		mes "[Inn Master]";
-		mes "Please come again.";
+		mes "[Dueño posada]";
+		mes "Por favor vuelve pronto.";
 		close;
 	}
 }
 
 //======================== Brasilis =================================
-bra_in01,27,24,3	script	Hotel Keeper#bra1	478,{
-	mes "[Hotel Keeper]";
-	mes "Welcome to the beautiful Brasilis Hotel.";
+bra_in01,27,24,3	script	Dueño hotel#bra1	478,{
+	mes "[Dueño hotel]";
+	mes "Bienvenido al hermoso Hotel Brasilis.";
 	next;
-	switch(select("Save:Rest -5000 zeny:Cancel")) {
+	switch(select("Guardar:Descanso -5000 zeny:Cancelar")) {
 	case 1:
-		mes "[Hotel Keeper]";
-		mes "Do you want to save here at the Brasilis Hotel?";
+		mes "[Dueño hotel]";
+		mes "¿Quieres guardar aquí en el Hotel Brasilis?";
 		next;
-		switch(select("No thank you.:Absolutely.")) {
+		switch(select("No, gracias.:Absolutamente.")) {
 		case 1:
-			mes "[Hotel Keeper]";
-			mes "Ok then, enjoy your stay.";
+			mes "[Dueño hotel]";
+			mes "De acuerdo entonces, disfruta tu estadía.";
 			close;
 		case 2:
-			mes "[Hotel Keeper]";
-			mes "Your respawn has been saved here at the hotel. I hope that you enjoy your stay here in Brasilis.";
+			mes "[Dueño hotel]";
+			mes "Tu reaparición ha sido guardada aquí en el hotel. Espero que disfrutes tu estadía aquí en Brasilis.";
 			savepoint "bra_in01",144,69,1,1;
 			close;
 		}
 		end;
 	case 2:
 		if (Zeny > 4999) {
-			mes "[Hotel Keeper]";
-			mes "I will show you a great room.";
+			mes "[Dueño hotel]";
+			mes "Te mostraré una gran habitación.";
 			close2;
 			if (Zeny < 5000)
 				end;
@@ -237,56 +237,56 @@ bra_in01,27,24,3	script	Hotel Keeper#bra1	478,{
 			warp "bra_in01",144,69;
 			end;
 		}
-		mes "[Hotel Keeper]";
-		mes "I'm sorry, but the service charge is 5,000 zeny per night.";
+		mes "[Dueño hotel]";
+		mes "Lo siento, pero la tarifa de servicio es 5,000 zeny por noche.";
 	case 3:
 		close;
 	}
 }
 
 //======================== Einbroch =================================
-ein_in01,206,224,3	script	Hotel Employee#ein	855,{
-	mes "[Hotel Employee]";
-	mes "Good day, welcome to the";
-	mes "Einbroch Hotel. The staff is";
-	mes "always striving to accommodate";
-	mes "our guests with the highest";
-	mes "standards in cleanliness,";
-	mes "service and convenience~";
+ein_in01,206,224,3	script	Empleado hotel#ein	855,{
+	mes "[Empleado hotel]";
+	mes "Buen día, bienvenido al";
+	mes "Hotel Einbroch. El personal";
+	mes "siempre se esfuerza por atender";
+	mes "a nuestros huéspedes con los más";
+	mes "altos estándares de limpieza,";
+	mes "servicio y comodidad~";
 	next;
 	if (kain_ticket == 5) {
-		mes "[Hotel Employee]";
-		mes "Are you looking";
-		mes "for Mr. Defru Ark?";
-		mes "Oh right, he did mention";
-		mes "waiting for some package";
-		mes "from the Airport. Now let";
-		mes "me pull up that information...";
+		mes "[Empleado hotel]";
+		mes "¿Estás buscando";
+		mes "al Sr. Defru Ark?";
+		mes "Ah cierto, mencionó";
+		mes "estar esperando un paquete";
+		mes "del Aeropuerto. Ahora déjame";
+		mes "buscar esa información...";
 		next;
-		mes "[Hotel Employee]";
-		mes "Ah, here we are.";
-		mes "Mr. Defru Ark is";
-		mes "staying in Room 201.";
+		mes "[Empleado hotel]";
+		mes "Ah, aquí está.";
+		mes "El Sr. Defru Ark se";
+		mes "aloja en la Habitación 201.";
 		next;
 	}
 	else {
-		switch(select("Save:Take Rest - 5,000 zeny:Cancel")) {
+		switch(select("Guardar:Descansar - 5,000 zeny:Cancelar")) {
 		case 1:
-			mes "[Hotel Employee]";
-			mes "Your Respawn Point";
-			mes "has been saved here";
-			mes "in the Einbroch Hotel.";
-			mes "Thank you, and please";
-			mes "come again.";
+			mes "[Empleado hotel]";
+			mes "Tu Punto de Reaparición";
+			mes "ha sido guardado aquí";
+			mes "en el Hotel Einbroch.";
+			mes "Gracias, y por favor";
+			mes "vuelve pronto.";
 			close2;
 			savepoint "ein_in01",200,224,1,1;
 			end;
 		case 2:
 			if (Zeny > 4999) {
-				mes "[Hotel Employee]";
-				mes "Thank you.";
-				mes "Please enjoy";
-				mes "your rest~";
+				mes "[Empleado hotel]";
+				mes "Gracias.";
+				mes "Por favor disfruta";
+				mes "tu descanso~";
 				close2;
 				set Zeny, Zeny-5000;
 				percentheal 100,100;
@@ -294,23 +294,23 @@ ein_in01,206,224,3	script	Hotel Employee#ein	855,{
 				end;
 			}
 			else {
-				mes "[Hotel Employee]";
-				mes "I'm sorry, but the";
-				mes "accommodation fee is";
-				mes "5,000 zeny. Next time,";
-				mes "please make sure that you";
-				mes "bring enough zeny, okay?";
+				mes "[Empleado hotel]";
+				mes "Lo siento, pero la";
+				mes "tarifa de alojamiento es";
+				mes "5,000 zeny. La próxima vez,";
+				mes "por favor asegúrate de";
+				mes "traer suficiente zeny, ¿ok?";
 				close;
 			}
 		case 3:
-			mes "[Hotel Employee]";
-			mes "Thank you and";
-			mes "please come again~";
+			mes "[Empleado hotel]";
+			mes "Gracias y";
+			mes "vuelve pronto~";
 			close;
 		}
 	}
-	mes "[Hotel Employee]";
-	mes "Have a good day.";
+	mes "[Empleado hotel]";
+	mes "Que tengas un buen día.";
 	close;
 }
 
@@ -319,28 +319,28 @@ function	script	F_InnMaid	{
 	.@npc_name$ = getarg(0);
 
 	mes .@npc_name$;
-	mes "Welcome to";
+	mes "Bienvenido a";
 	mes getarg(1) + ".";
-	mes "How may I help you?";
+	mes "¿En qué puedo ayudarte?";
 	next;
-	switch(select("Save:Take a Rest -> 5000 zeny:Cancel")) {
+	switch(select("Guardar:Descansar -> 5000 zeny:Cancelar")) {
 	case 1:
 		mes .@npc_name$;
-		mes "Your respawn point";
-		mes "has been saved.";
-		mes "Thank you,";
-		mes "please come again.";
+		mes "Tu punto de reaparición";
+		mes "ha sido guardado.";
+		mes "Gracias,";
+		mes "por favor vuelve pronto.";
 		savepoint getarg(2),getarg(3),getarg(4),1,1;
 		close;
 	case 2:
 		mes .@npc_name$;
 		if(Zeny < 5000){
-			mes "I'm sorry, but the service charge is 5,000 zeny. Please make sure that you have enough money to check in next time, okay?";
+			mes "Lo siento, pero la tarifa de servicio es 5,000 zeny. Por favor asegúrate de tener suficiente dinero para registrarte la próxima vez, ¿de acuerdo?";
 			close;
 		}
-		mes "Thank you.";
-		mes "I hope you";
-		mes "enjoy your rest~";
+		mes "Gracias.";
+		mes "Espero que";
+		mes "disfrutes tu descanso~";
 		close2;
 		set Zeny,Zeny - 5000;
 		percentheal 100,100;

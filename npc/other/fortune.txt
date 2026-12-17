@@ -1,4 +1,5 @@
 //===== rAthena Script =======================================
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //= Fortune Teller
 //===== By: ==================================================
 //= L0ne_W0lf
@@ -16,2002 +17,2002 @@
 
 payon_in03,117,128,5	script	Fortune Teller	4_M_BIBI,{
 	mes "[Lhimetorra]";
-	mes "You're an adventurer of this world... " +strcharinfo(0)+ ", right? So, what can an old person like me do for you?";
+	mes "Eres un aventurero de este mundo..." +strcharinfo(0)+ ", right? So, what can an old person like me do for you?";
 	next;
-	if (select("I would like a tarot card reading.:What's a tarot card reading?") == 2) {
+	if (select("Me gustaría una lectura de tarot.:¿Qué es una lectura de la tarjeta de tarot?") == 2) {
 		mes "[Lhimetorra]";
-		mes " Monster card reading uses the cards of familiar monsters around us to get advice about our future, love, and many other things. ";
-		mes " A fortuneteller like me takes a question from a person and asks the card. The card answers and I tell the person. ";
+		mes "La lectura de cartas Monster utiliza las cartas de monstruos familiares a nuestro alrededor para obtener consejos sobre nuestro futuro, amor y muchas otras cosas.";
+		mes "Un adivino como yo toma una pregunta de una persona y hace la tarjeta. La tarjeta responde y le digo a la persona.";
 		next;
 		mes "[Lhimetorra]";
-		mes " You should not get more than one card reading a day, and don't get one often since the card can get angry or confused. ";
-		mes " Also, it can have a bad influence on your life, too! ";
+		mes "No debes obtener más de una carta leyendo al día, y no obtener una a menudo ya que la tarjeta puedes enojarse o confundirse.";
+		mes "¡También puedes tener una mala influencia en tu vida!";
 		next;
 		mes "[Lhimetorra]";
-		mes " And... one more thing. ";
-		mes " A card reading is only a reading... No matter how extraordinary the result may be, don't get too caught up with it. Bear that in mind. ";
+		mes "Y... una cosa más.";
+		mes "Una lectura de tarjetas es sólo una lectura... No importa lo extraordinario que sea el resultado, no te pongas demasiado al tanto de él.";
 		close;
 	}
 	mes "[Lhimetorra]";
-	mes "Is that so...?";
-	mes "Well, if you want a monster card reading, you must first show me your faith. Otherwise, the monster spirits will grow angry and place a curse on you.";
+	mes "¿Es eso así?";
+	mes "Si quieres una lectura de cartas de monstruo, primero debes mostrarme tu fe. De lo contrario, los espíritus de monstruo se enojarán y te pondrán una maldición.";
 	next;
 	mes "[Lhimetorra]";
-	mes "So, would you like a monster card reading? ";
+	mes "¿Te gustaría leer una carta de monstruos?";
 	next;
-	if (select("Yes.:I would like to think it over once more.") == 2) {
+	if (select("Sí.:Me gustaría pensarlo una vez más.") == 2) {
 		mes "[Lhimetorra]";
-		mes " Ok then. Young adventurer, may luck be with you... ";
+		mes "Muy bien, joven aventurero, puedes que la suerte esté contigo...";
 		close;
 	}
 	mes "[Lhimetorra]";
-	mes "Then...";
-	mes "Please pay your fee with all of your sincerity.";
+	mes "Entonces...";
+	mes "Por favor, pague tu cuota con toda tu sinceridad.";
 	next;
 	input .@input;
 	if (.@input == 0) {
 		mes "[Lhimetorra]";
 		mes "Ah...?!";
-		mes "You have angered the monster spirits!";
+		mes "¡Has enojado a los espíritus monstruosos!";
 		close;
 	}
 	else if (.@input > zeny) {
 		mes "[Lhimetorra]";
-		mes "There's no need to overdo it. Just give with all your heart... *Tsk tsk*";
+		mes "No hay necesidad de exagerar.";
 		close;
 	}
 	else {
 		mes "[Lhimetorra]";
-		mes "I accept your heart and your devotion with my gratitude. Thoughts are more important than the amount when paying a fortune teller.";
+		mes "Acepto tu corazón y tu devoción con mi gratitud. Los pensamientos son más importantes que la cantidad que paga un adivinador de la fortuna.";
 		Zeny = Zeny-.@input;
 	}
 	next;
 	mes "[Lhimetorra]";
-	mes "Then, I will begin to tell the fortune of your wish. Concentrate on yourself...";
+	mes "Entonces empezaré a contar la fortuna de tu deseo.";
 	next;
 	mes "[Lhimetorra]";
 	mes "...";
-	mes "Clear your mind... ";
+	mes "Despejen tu mente...";
 	next;
 	mes "[Lhimetorra]";
 	mes "...";
-	mes "Once you have emptied your mind, think of the thing you most wish to know.";
+	mes "Una vez que hayas vaciado tu mente, piensa en lo que más deseas saber.";
 	next;
 	switch(select(" (I would like to know my love fortune.) "," (How rich will I be?) "," (I need advice about my future.) "," (Can I get a warning of any dangers awaiting?) ")) {
 	case 1:
 		mes "[Lhimetorra]";
-		mes " I see it... I see a sign of love... ";
+		mes "Lo veo... veo una señal de amor...";
 		next;
 		.@card_1_love = rand(1,74);
-		if (.@card_1_love < 5) cutin "°¡ÀÌ¾Æ½ºÄ«µå",4;		// Giearth Card
-		else if (.@card_1_love < 10) cutin "´õ½ºÆ¼³×½ºÄ«µå",4;// Dustiness Card
-		else if (.@card_1_love < 18) cutin "µå¶óÅ¥¶óÄ«µå",4;	// Dracula Card
-		else if (.@card_1_love < 26) cutin "¸¶¸®³ªÄ«µå",4;	// Marina Card
-		else if (.@card_1_love < 30) cutin "¸ÞµÎ»çÄ«µå",4;	// Medusa Card
-		else if (.@card_1_love < 35) cutin "¹ÙÆ÷¸ÞÆ®Ä«µå",4;	// Baphomet Card
-		else if (.@card_1_love < 39) cutin "»÷µå¸ÇÄ«µå",4;	// Sandman Card
-		else if (.@card_1_love < 43) cutin "¼ÒÈñÄ«µå",4;		// Sohee Card
-		else if (.@card_1_love < 51) cutin "½ºÄÌ¿öÄ¿Ä«µå",4;	// Skel Worker Card
-		else if (.@card_1_love < 55) cutin "¾Æ´©ºñ½ºÄ«µå",4;	// Anubis Card
-		else if (.@card_1_love < 59) cutin "¿ÀÅ©·ÎµåÄ«µå",4;	// Orc Lord Card
-		else if (.@card_1_love < 63) cutin "ÀèÄ«µå",4;		// Jakk Card
-		else if (.@card_1_love < 67) cutin "Á¶Ä¿Ä«µå",4;		// Joker Card
-		else if (.@card_1_love < 71) cutin "È£µåÄ«µå",4;		// Hode Card
-		else cutin "È²¼ÒÄ«µå",4;// Minorous Card
+		if (.@card_1_love < 5) cutin "?????????",4;		// Giearth Card
+		else if (.@card_1_love < 10) cutin "???????????",4;// Dustiness Card
+		else if (.@card_1_love < 18) cutin "?????????",4;	// Dracula Card
+		else if (.@card_1_love < 26) cutin "?????????",4;	// Marina Card
+		else if (.@card_1_love < 30) cutin "???????",4;	// Medusa Card
+		else if (.@card_1_love < 35) cutin "??????????",4;	// Baphomet Card
+		else if (.@card_1_love < 39) cutin "????????",4;	// Sandman Card
+		else if (.@card_1_love < 43) cutin "???????",4;		// Sohee Card
+		else if (.@card_1_love < 51) cutin "?????????",4;	// Skel Worker Card
+		else if (.@card_1_love < 55) cutin "????????",4;	// Anubis Card
+		else if (.@card_1_love < 59) cutin "?????????",4;	// Orc Lord Card
+		else if (.@card_1_love < 63) cutin "?????",4;		// Jakk Card
+		else if (.@card_1_love < 67) cutin "??????",4;		// Joker Card
+		else if (.@card_1_love < 71) cutin "??????",4;		// Hode Card
+		else cutin "??????",4;// Minorous Card
 		
 		mes "[Lhimetorra]";
 		switch(.@card_1_love) {
 		case 1:
-			mes " You are afraid to show yourself working, to your loved one.. ";
-			mes " But that is not love. Do not be afraid to show different sides of yourself to your loved one.. ";
+			mes "Tienes miedo de mostrarte trabajar, a tu ser querido ..";
+			mes "Pero eso no es amor. No tengas miedo de mostrar diferentes lados de ti mismo a tu ser querido ..";
 			next;
 			mes "[Lhimetorra]";
-			mes " So do not worry and move on. ";
+			mes "Así que no te preocupes y continúa.";
 			break;
 		case 2:
-			mes " Maybe you are using love as an excuse to work? The card is saying to try observing love from a different perspective. ";
+			mes "¿Quizás estás usando el amor como excusa para trabajar? La tarjeta está diciendo que trates de observar el amor desde una perspectiva diferente.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Shoveling requires skills as well. ";
+			mes "El choque requiere habilidades también.";
 			break;
 		case 3:
-			mes " How about taking a break from love and giving yourself time to relax.. I agree with what the card is saying. ";
+			mes "¿Qué tal si te tomas un descanso del amor y te das tiempo para relajarte?. Estoy de acuerdo con lo que la tarjeta está diciendo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Love is not meant to be so hard. ";
+			mes "El amor no está destinado a ser tan duro.";
 			break;
 		case 4:
 			mes " A shovel..? ";
 			next;
 			mes "[Lhimetorra]";
-			mes " Strange that this would come up about love.. bizarre.. You aren't using this shovel to take revenge on someone, are you?? ";
-			mes " Don't get malicious thoughts. Keep a kind heart. ";
+			mes "Es extraño que esto se le ocurra por amor.. extraño.. No estás usando esta pala para vengarte de alguien, ¿verdad?";
+			mes "No pienses malicioso, mantén un corazón amable.";
 			next;
 			mes "[Lhimetorra]";
-			mes " How about taking a break from love and giving yourself time to relax.. I agree with this card. ";
+			mes "¿Qué tal si te tomas un descanso del amor y te das tiempo para relajarte?. Estoy de acuerdo con esta tarjeta.";
 			break;
 		case 5:// Dustiness Card
-			mes " Its pure eyes look at a loved one but cannot recognize them, the wings flutter towards the loved one, but it helplessly stays in one place, ";
-			mes " it calls its loved one, but they cannot hear.. ";
+			mes "Tus ojos puros miran a un ser querido pero no pueden reconocerlos, las alas se dirigen hacia el ser querido, pero permanece indefenso en un lugar,";
+			mes "llama a tu ser querido, pero no pueden oír ..";
 			next;
 			mes "[Lhimetorra]";
-			mes " What a sad fortune.. ";
-			mes " Indeed, it is sad love... it might be hard to overcome. ";
+			mes "Qué triste fortuna.";
+			mes "De hecho, es un amor triste... puedes ser difícil superarlo.";
 			break;
 		case 6:
-			mes " The passion of love like a raging wave... You can't even hide it. ";
-			mes " With such passionate love, isn't there only one way..? ";
+			mes "La pasión del amor como una onda de rabia... ni siquiera puedes ocultarlo.";
+			mes "Con un amor tan apasionado, ¿no hay una sola manera?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Passionate love is nearby. It is a good sign. ";
+			mes "El amor pasionado está cerca. Es una buena señal.";
 			break;
 		case 7:
-			mes " The teeth of dustiness are very strong. This means.. use your teeth for victory?! ";
+			mes "Los dientes de polvo son muy fuertes. Esto significa.. usar los dientes para la victoria?!";
 			break;
 		case 8:
-			mes " The card is telling me, 'Fly to your loved one as you were a butterfly and shoot at it as you were a star.' ";
-			mes "..even though it doesn't sound like something a moth would say. ";
+			mes "La tarjeta me dice: 'Fly a tu ser querido como una mariposa y dispararle como una estrella.'";
+			mes ".. aunque no suena como algo que una polilla diría.";
 			next;
 			mes "[Lhimetorra]";
-			mes " The passion of love like a raging wave.. You can't even hide it. ";
+			mes "La pasión del amor como una onda de rabia... ni siquiera puedes ocultarlo.";
 			break;
 		case 9:
-			mes " Perhaps the person you believe to be a butterfly is actually a moth. This fortune is awaiting a prudent judgement. ";
+			mes "Quizás la persona que crees que es una mariposa es en realidad una polilla. Esta fortuna está esperando un juicio prudente.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Love is indeed a subject to be dealt with prudence. Keep that in mind young one. ";
+			mes "El amor es un tema que se debes tratar con prudencia. Ten en cuenta que es joven.";
 			break;
 		case 10: // Dracula Card
-			mes " The one you love will give you a kiss of death. ";
-			mes " The irresistable kiss.. It is up to you to decide whether to avoid it or not. ";
+			mes "El que amas te dará un beso de muerte.";
+			mes "El beso irresistable... depende de ti decidir si evitarlo o no.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Charisma... is the sweetest poison. ";
+			mes "Charisma... es el veneno más dulce.";
 			break;
 		case 11:
-			mes " You are looking at a wonderful person, but their eyes are fixed in darkness. ";
-			mes " How about trying to grab their attention? ";
+			mes "Estás mirando a una persona maravillosa, pero tus ojos están fijos en la oscuridad.";
+			mes "¿Qué tal intentar captar tu atención?";
 			next;
 			mes "[Lhimetorra]";
-			mes " so, you need to try something other than charisma. ";
+			mes "Así que, necesitas probar algo más que carisma.";
 			break;
 		case 12:
-			mes " Your love needs fresh blood. Healthy exercises and eating habits are necessary! ";
-			mes " You must change your living pattern first. ";
+			mes "Tu amor necesitas sangre fresca. Ejercicios saludables y hábitos alimenticios son necesarios!";
+			mes "Debes cambiar tu patrón de vida primero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Health is the best. ";
+			mes "La salud es la mejor.";
 			break;
 		case 13:
-			mes " Don't you think you are infatuated by outer appearance and gambling with love? You might have to be more careful about it this time. ";
+			mes "¿No crees que estás infatuado por el aspecto exterior y el juego con amor? Tal vez tengas que tener más cuidado con él esta vez.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Beauty is only skin deep. ";
+			mes "La belleza es sólo piel profunda.";
 			break;
 		case 14:
-			mes " Become a pirate of love! It is a simple, yet strong fortune! ";
+			mes "¡Conviértete en un pirata de amor! ¡Es una fortuna simple, pero fuerte!";
 			break;
 		case 15:
-			mes " No matter how romantic and beautiful love is, it is not rightful, it is undesirable.. ";
-			mes " is what this card means. ";
+			mes "No importa lo romántico y hermoso amor es, no es justo, es indeseable..";
+			mes "es lo que significa esta tarjeta.";
 			next;
 			mes "[Lhimetorra]";
-			mes " I hope you are not disappointed by the moral of this fortune. ";
+			mes "Espero que no te decepciones por la moral de esta fortuna.";
 			break;
 		case 16:
-			mes " In the rough sea called the world, only pirates, the outlaws of love, are the law. ";
-			mes " This card supports strong love. ";
+			mes "En el mar áspero llamado el mundo, sólo los piratas, los proscritos del amor, son la ley.";
+			mes "Esta tarjeta soporta el amor fuerte.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You must overcome it - no matter how strong the wave is. ";
+			mes "Debes superarlo - no importa lo fuerte que sea la ola.";
 			break;
 		case 17:
-			mes " It is a warning not to get involved in false love like pirated editions! ";
-			mes " You may have to reconsider your love right now. ";
+			mes "¡Es una advertencia de no involucrarse en el amor falso como ediciones piratas!";
+			mes "Puedes que tengas que reconsiderar tu amor ahora mismo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Illegal copying is not love! ";
+			mes "¡La copia ilegal no es amor!";
 			break;
 		case 18:// Marina Card
-			mes " This is praising the type of love that is always there, yet barely has a form as it does not exist. ";
-			mes " Are you involved this type of love? ";
+			mes "Esto es elogiar el tipo de amor que siempre está allí, pero apenas tienes una forma como no existe.";
+			mes "¿Estás involucrado en este tipo de amor?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Love's form is obscure. ";
+			mes "La forma del amor es oscura.";
 			break;
 		case 19:
-			mes " You must be careful. Love is quietly approaching and spreading poison. Be careful of the poison of love. ";
+			mes "Debes tener cuidado. El amor se acerca y propaga veneno. Ten cuidado con el veneno del amor.";
 			next;
 			mes "[Lhimetorra]";
-			mes " There is no cure for this poison! ";
+			mes "¡No hay cura para este veneno!";
 			break;
 		case 20:
-			mes " Aren't you already caught in love that you cannot run away from? Look around you. ";
-			mes " You might be captured inside invisible walls. ";
+			mes "¿No te has enamorado de que no puedes huir?";
+			mes "Podrías ser capturado dentro de paredes invisibles.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You have been blinded by love and became a prisoner! Shouldn't you escape? ";
+			mes "¡Te has quedado ciego por el amor y te has convertido en prisionero!";
 			break;
 		case 21:
-			mes " This fortune is saying that love is.. approaching wobbly and softly~ and then bam~ embracing it. ";
-			mes " Very romantic. Hehe. ";
+			mes "Esta fortuna está diciendo que el amor es... acercarse suavemente y suavemente... y luego abrazarlo.";
+			mes "Muy romántico.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Romance is the best part of love~ ";
+			mes "Romance es la mejor parte del amor";
 			break;
 		case 22:
-			mes " This card is warning you to not treat your loved one like a puppet. ";
-			mes " You're not doing this, are you? ";
+			mes "Esta tarjeta le está advirtiendo a no tratar a tu ser querido como un títere.";
+			mes "No estás haciendo esto, ¿verdad?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Love is not supposed to be about controlling and restraining~ mm~ ";
+			mes "El amor no se supone que sea sobre controlar y contener";
 			break;
 		case 23:
-			mes " Dolls understand a human's heart more than a human. Try treating your loved one as they were a doll. ";
+			mes "Las muñecas entienden el corazón de un humano más que un humano. Trate de tratar a tu ser querido como una muñeca.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Your loved one can't be worse than a doll, can they? ";
+			mes "Tu ser querido no puedes ser peor que una muñeca, ¿verdad?";
 			break;
 		case 24:
-			mes " you are afraid to look into a doll's eyes, that is because there is a dark shadow covering your love. ";
-			mes " Rid yourselves of that shadow. Then the doll will smile as well. ";
+			mes "Tienes miedo de mirar a los ojos de una muñeca, es porque hay una sombra oscura que cubre tu amor.";
+			mes "Arrojense de esa sombra, y la muñeca sonreirá también.";
 			next;
 			mes "[Lhimetorra]";
-			mes " That is what love is. ";
+			mes "Eso es lo que es el amor.";
 			break;
 		case 25:
-			mes " Dolls become accustomed to the owner the more they are handled. Give your doll more attention. ";
-			mes " The doll is craving attention. A lot of attention. ";
+			mes "Las muñecas se acostumbran al propietario cuanto más se manejan. Dale más atención a tu muñeca.";
+			mes "La muñeca está ansioso por tener atención.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Delicate treatment and attention is the best in love. ";
+			mes "El tratamiento delicado y la atención son los mejores enamorados.";
 			break;
 		case 26:// Medusa Card
-			mes " Do you fear the snake hair of a Medusa? However, love cannot be achieved with fear. ";
-			mes " You must move forward! ";
+			mes "¿Temes el pelo de serpiente de un Medusa? Sin embargo, el amor no puedes ser alcanzado con miedo.";
+			mes "¡Debes avanzar!";
 			next;
 			mes "[Lhimetorra]";
-			mes " Love must be pushed forward! ";
+			mes "¡El amor debes ser empujado hacia adelante!";
 			break;
 		case 27:
-			mes " Warriors that hastily attacked the Medusa all failed, but the one hero that used a mirror succeeded. ";
-			mes " You cannot succeed in love with brute force. You must use wisdom. ";
+			mes "Los guerreros que atacaron apresuradamente a Medusa todos fracasaron, pero el único héroe que usó un espejo logró.";
+			mes "No puedes tener éxito en el amor con fuerza bruta.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Do you understand what I mean young one? ";
+			mes "¿Entiendes lo que quiero decir joven?";
 			break;
 		case 28:
-			mes " Must you love the one that has hair of snakes? Reconsider this love and think about it earnestly. ";
+			mes "¿Debes amar al que tienes pelo de serpientes? Reconsiderar este amor y pensar en ello con seriedad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " What do you think? Isn't this a great opportunity to ponder about the relationship. ";
+			mes "¿Qué crees? No es una gran oportunidad para reflexionar sobre la relación.";
 			break;
 		case 29:
-			mes " It is a hint saying that a strong hairstyle is the key to turning over the situation. Change your hairstyle! ";
+			mes "Es una pista diciendo que un peinado fuerte es la clave para cambiar la situación. ¡Cambia tu peinado!";
 			next;
 			mes "[Lhimetorra]";
-			mes " Fashion is in the hands of those who are ahead! ";
+			mes "¡La moda está en manos de los que están por delante!";
 			break;
 		case 30:// Baphomet Card
-			mes " Love must have two things: great strength and the will to live. Have you thought about whether or not you can overcome this with your current self? ";
+			mes "El amor debes tener dos cosas: gran fuerza y la voluntad de vivir. ¿Has pensado en si puedes superar esto o no con tu yo actual?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Know love and know thyself! ";
+			mes "¡Conoce el amor y conoce a ti mismo!";
 			break;
 		case 31:
-			mes " A scythe may seem burdensome but a strong Baphomet can freely use it. ";
-			mes " It is the same concept. you are ready, any type of love is possible. There is no such thing as impossible. ";
+			mes "Un esquisto puedes parecer oneroso pero un fuerte Baphomet puedes utilizarlo libremente.";
+			mes "Es el mismo concepto. estás listo, cualquier tipo de amor es posible. No hay tal cosa como imposible.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Love requires preparation as well! ";
+			mes "El amor requiere preparación también!";
 			break;
 		case 32:
-			mes " Love must have two things: great strength and the will to live. Have you thought about whether or not you can overcome this with your current self? ";
+			mes "El amor debes tener dos cosas: gran fuerza y la voluntad de vivir. ¿Has pensado en si puedes superar esto o no con tu yo actual?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Know love and know thyself! ";
+			mes "¡Conoce el amor y conoce a ti mismo!";
 			break;
 		case 33:
-			mes " There are those who are born, destined to run into this wall, an obstacle. Your love seems to have reached that wall.. It must be hard. ";
+			mes "Hay quienes nacen, destinados a correr en esta pared, un obstáculo. Tu amor parece haber alcanzado esa pared. Debes ser difícil.";
 			next;
 			mes "[Lhimetorra]";
-			mes " What a pity. ";
+			mes "Qué pena.";
 			break;
 		case 34:
-			mes " This Baphomet looks as it is having a hard time. The person must be exhausted even it may not seem so. ";
+			mes "Este Baphomet parece que está pasando un mal momento. La persona debes estar agotada incluso puedes que no parezca así.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Approach then with affection. ";
+			mes "Acércate entonces con afecto.";
 			break;
 		case 35:// Sandman Card
-			mes " Can't you hear the cry of the card? It is suffering. Love is like that.. ";
+			mes "¿No oyes el grito de la tarjeta?";
 			next;
 			mes "[Lhimetorra]";
-			mes " So don't be upset about it! ";
+			mes "¡Así que no te molestes!";
 			break;
 		case 36:
-			mes " Your love right now is so bored that it is yawning. How about trying something fresh and new? ";
+			mes "Tu amor ahora mismo está tan aburrido que está bosteciendo. ¿Qué tal probar algo nuevo y fresco?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Try changing your dating style. ";
+			mes "Intenta cambiar tu estilo de citas.";
 			break;
 		case 37:
-			mes " Deep sleep brings happiness and dreams. I think what you need right now is sleep. ";
+			mes "El sueño profundo trae felicidad y sueños. Creo que lo que necesitas ahora es dormir.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Get some sleep. ";
+			mes "Duerme un poco.";
 			break;
 		case 38:
-			mes " I feel some sort of emptiness.. Maybe there is a gap in your love? ";
+			mes "Siento algún tipo de vacío.. Tal vez hay una brecha en tu amor?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Take a close look. ";
+			mes "Echa un vistazo.";
 			break;
 		case 39:// Sohee Card
-			mes " Even a traditional beauty can seem cold to others. Try looking at your loved one from a different point of view. ";
+			mes "Incluso una belleza tradicional puedes parecer fría para los demás. Trate de mirar a tu ser querido desde un punto de vista diferente.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Look at love from a different perspective. You never know when you'll be able to discover something. ";
+			mes "Mira el amor desde una perspectiva diferente. Nunca sabes cuándo podrás descubrir algo.";
 			break;
 		case 40:
-			mes " They may seem dreary and ominous but their attire is spotless. They show devotion to the other. ";
-			mes " Even though you are not satisfied with your love right now, take a look at their attire. ";
+			mes "Pueden parecer aburridos y ominosos pero tu atuendo es intachable. Muestran devoción al otro.";
+			mes "Aunque no estés satisfecho con tu amor ahora mismo, mira tu vestido.";
 			next;
 			mes "[Lhimetorra]";
-			mes " it is carefully worn, their heart for you can be seen in it as well.. ";
+			mes "es cuidadosamente usado, tu corazón para tú también se puedes ver en él ..";
 			break;
 		case 41:
-			mes " There is a person you must not deal with thoughtlessly nearby. Don't say or do anything carelessly. You must be careful when dealing with this person. ";
+			mes "Hay una persona que no debes tratar con despistadamente cerca. No diga o haz nada descuidadamente. Tú debes tener cuidado al tratar con esta persona.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Bear that in mind. ";
+			mes "Ten eso en mente.";
 			break;
 		case 42:
-			mes " Even the wind blows and the trail of her clothes flutter, her posture never changes. Loving a person with that type of heart will bring goodwill and happiness. ";
+			mes "Incluso el viento sopla y el rastro de tu ropa se desborda, tu postura nunca cambia. Amar a una persona con ese tipo de corazón traerá buena voluntad y felicidad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Keep a righteous heart and mind. ";
+			mes "Tener un corazón y una mente justos.";
 			break;
 		case 43:// Skel Worker Card
-			mes " That lightens and attacks with a pickaxe! You must aggressively move forward. What do you think? Your fortune is a good one. ";
+			mes "¡Eso enciende y ataca con un pico! Debes avanzar agresivamente. ¿Qué piensas? Tu fortuna es buena.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Is your heart ready young one? ";
+			mes "¿Está tu corazón listo joven?";
 			break;
 		case 44:
-			mes " The card only shows gaunt bones, but notice how it has all the necessary tools?";
-			mes " Even though your love right now may seem as there is nothing to it, it has everything you need. ";
+			mes "La tarjeta sólo muestra huesos de gaunt, pero note cómo tienes todas las herramientas necesarias?";
+			mes "Aunque tu amor ahora mismo pueda parecer que no hay nada que necesites, tienes todo lo que necesitas.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't get too greedy about things. ";
+			mes "No te pongas demasiado avaricioso con las cosas.";
 			break;
 		case 45:
-			mes " It has a lantern on its back and even in its hand.. it believes one light is insufficient. ";
-			mes " you are only shining one type of light to your loved one, shining another might help. ";
+			mes "Tienes una linterna en la espalda e incluso en la mano.. cree que una luz es insuficiente.";
+			mes "sólo estás brillando un tipo de luz a tu ser querido, brillando otro podría ayudar.";
 			next;
 			mes "[Lhimetorra]";
-			mes " They might be feeling that one is not enough. ";
+			mes "Podrían estar sintiendo que uno no es suficiente.";
 			break;
 		case 46:
-			mes " You know the smile of Mona Lisa.. Perhaps the person you are looking at has the same expression? ";
+			mes "Sabes la sonrisa de Mona Lisa.. Tal vez la persona que estás mirando tienes la misma expresión?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't try to gaze straight them. Make an effort to approach them. ";
+			mes "No trates de mirarlos rectos, haz un esfuerzo para acercarte a ellos.";
 			break;
 		case 47:
-			mes " A knight on a horse is a fantasy in every person's heart. Make it so that this fantasy becomes real. ";
+			mes "Un caballero en un caballo es una fantasía en el corazón de cada persona. Hazlo para que esta fantasía se haz realidad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Then there will surely be progress. ";
+			mes "Entonces seguramente habrá progreso.";
 			break;
 		case 48:
-			mes " Is that soldier waiting to attack? I can feel great tension between the horse and knight. ";
-			mes " Don't run forward carelessly. Raise your sword and wait for your chance. ";
+			mes "¿Es ese soldado que espera atacar? Puedo sentir una gran tensión entre el caballo y el caballero.";
+			mes "No te des prisa, levanta tu espada y espera tu oportunidad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " This means now is a time to wait. How about it, would you like to wait a while? ";
+			mes "Esto significa que ahora es un momento para esperar. ¿Qué te parece, te gustaría esperar un rato?";
 			break;
 		case 49:
-			mes " He is falling asleep awaiting a battle. Is it because he is laid back, or simply pathetic? Depends on the situation I suppose. ";
-			mes " But you've got to give him credit for his boldness. ";
+			mes "Se está quedando dormido esperando una batalla. ¿Es porque está retenido, o simplemente patético? Depende de la situación que supongo.";
+			mes "Pero tienes que darle crédito por tu audacia.";
 			next;
 			mes "[Lhimetorra]";
-			mes " How about becoming a brave warrior in the battle of love? ";
+			mes "¿Qué tal convertirse en un guerrero valiente en la batalla del amor?";
 			break;
 		case 50:
-			mes " Very favorable. It's to a point that I can feel strong energy from the card. I will give some of this energy to you. ";
+			mes "Es a un punto que puedo sentir energía fuerte de la tarjeta. Te daré algo de esta energía.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Devote that energy to love..! ";
+			mes "¡Devota esa energía para amar!";
 			break;
 		case 51:// Anubis Card
-			mes " What does the god of death have to say about love? It is something ominous for sure. ";
+			mes "¿Qué tienes que decir el dios de la muerte sobre el amor? Es algo ominoso seguro.";
 			next;
 			mes "[Lhimetorra]";
-			mes " I think it is trying to give a warning. Be careful. ";
+			mes "Creo que está tratando de dar una advertencia.";
 			break;
 		case 52:
-			mes " Hmm. How about giving a cute puppy as a gift? One with a round nose. Then they will surely be happy. ";
+			mes "¿Qué tal si le das un lindo cachorro como regalo?";
 			next;
 			mes "[Lhimetorra]";
-			mes " But can't help it they don't like puppies. ";
+			mes "Pero no puedes evitar que no les gusten los cachorros.";
 			break;
 		case 53:
-			mes " I can tell what it was doing from the way it is crying while holding an axe with blood. It is deeply wounded by love. ";
+			mes "Puedo decir lo que estaba haciendo desde la forma en que está llorando mientras sostiene un hacha con sangre. Está profundamente herido por el amor.";
 			next;
 			mes "[Lhimetorra]";
-			mes " that wound isn't cured soon, it will become as Anubis wanted. ";
+			mes "Esa herida no se cura pronto, se convertirá en lo que Anubis quiere.";
 			break;
 		case 54:
-			mes " The pattern of the clothes symbolizes a warning. It is saying to be careful of love. ";
+			mes "El patrón de la ropa simboliza una advertencia. Está diciendo que ten cuidado con el amor.";
 			next;
 			mes "[Lhimetorra]";
-			mes "Be cautious. ";
+			mes "Sé cauteloso.";
 			break;
 		case 55:// Orc Lord Card
-			mes " He is a warning you not to drool over someone else. ";
+			mes "Él es una advertencia que no te despojes de otra persona.";
 			next;
 			mes "[Lhimetorra]";
-			mes " That's bad! You will be punished! ";
+			mes "¡Te castigarán!";
 			break;
 		case 56:
-			mes " Who is he so fiercly gazing at with those grand muscles? He is looking at someone else for sure. ";
+			mes "¿Quién es tan fiercly mirando con esos grandes músculos?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't get sidetracked and look elsewhere! You will be cursed! ";
+			mes "¡No te desvíes y mira a otro lado!";
 			break;
 		case 57:
-			mes " Strengthen your body and observe the target. That is the step to success. ";
+			mes "Fortalecer tu cuerpo y observar el objetivo. Ese es el paso al éxito.";
 			next;
 			mes "[Lhimetorra]";
-			mes " you want love as well, why don't you take the card's advice and prepare yourself first? ";
+			mes "¿Quieres amor también, por qué no tomas el consejo de la tarjeta y te preparas primero?";
 			break;
 		case 58:
-			mes " His navel is very pretty. You have to meet someone with that type of navel to be happy. ";
+			mes "Tu ombligo es muy bonito. Tienes que conocer a alguien con ese tipo de ombligo para ser feliz.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Ok? Keep that in mind~ ";
+			mes "¿Está bien?";
 			break;
 		case 59:// Jakk Card
-			mes " You'll get hurt you mess around. This card is giving you a piece of advice. ";
+			mes "Te lastimarán, esta tarjeta te está dando un consejo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You did something wrong to your loved one, didn't you? Make an effort to make up for it~! ";
+			mes "Hiciste algo malo con tu ser querido, ¿no? ¡Haz un esfuerzo para compensarlo!";
 			break;
 		case 60:
-			mes " From the way he is massaging its back because of a shoulder cramp, maybe your love is seeking someone to massage them. Love starts from little thoughts.";
+			mes "De la forma en que está masajeando tu espalda debido a un calambre del hombro, tal vez tu amor está buscando a alguien para masajearlos. El amor comienza de pensamientos pequeños.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Next time you meet them, give them a massage. Start with the little things. ";
+			mes "Te lo pido.";
 			break;
 		case 61:
-			mes " His expression is in awe. When encountering an absurd incident, his face and expression becomes peculiarly distorted. ";
-			mes " I think the one you are looking towards has that type of expression. ";
+			mes "Tu expresión es asombrosa. Al encontrar un incidente absurdo, tu rostro y expresión se torna peculiarmente distorsionada.";
+			mes "Creo que el que estás mirando tienes ese tipo de expresión.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Did you do something absurd to that person? Are you sure? Think about it~ ";
+			mes "¿Ha hecho algo absurdo para esa persona?";
 			break;
 		case 62:
-			mes " the lover does something wrong he pokes them with a needle. How scary.. ";
+			mes "el amante hace algo malo, los golpea con una aguja.";
 			break;
 		case 63:// Joker Card
-			mes " A person's heart is like this card. you flip it over nobody can tell what is behind it. Try turning the person's card over. ";
+			mes "El corazón de una persona es como esta tarjeta. Lo volteas sobre nadie puedes decir lo que hay detrás de ella.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You must approach their true heart. Understand? ";
+			mes "Debes acercarte a tu verdadero corazón. ¿Entiendes?";
 			break;
 		case 64:
-			mes " Jokers are sly, but that is just because it is their habit. ";
-			mes " The reason the person may seem capricious or cunning is partially because they are born like that. ";
+			mes "Los jokers son sly, pero eso es sólo porque es tu hábito.";
+			mes "La razón por la que la persona puedes parecer caprichosa o astucia es parcialmente porque nacen así.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Will you be able to approach them regardless? To do so, you must prepare you heart.. mm.. ";
+			mes "¿Podrás acercarte a ellos sin importar? Para hacerlo, debes prepararte corazón.. mm.";
 			break;
 		case 65:
-			mes " The joker can't use any of his strength because he is tied to a card. Perhaps the person is caught in something and can't show their true merit? ";
+			mes "El bromista no puedes usar ninguna de tus fuerzas porque está atado a una tarjeta. ¿Quizá la persona está atrapada en algo y no puedes mostrar tu verdadero mérito?";
 			next;
 			mes "[Lhimetorra]";
-			mes " you love them, free them from the chains tying them down.. That is consideration.. and love ";
+			mes "los amas, los liberas de las cadenas que los atacan.. Eso es consideración y amor.";
 			break;
 		case 66:
-			mes " Don't get fooled by tricks. They are a person, too. They know how to lie once in a while. Search for the trick calmly and carefully. ";
+			mes "No te engañes con trucos, son una persona, también saben mentir de vez en cuando. Buscar el truco con calma y cuidado.";
 			next;
 			mes "[Lhimetorra]";
-			mes " And then search for a different route. That is the wise decision. ";
+			mes "Y luego buscar una ruta diferente. Esa es la decisión sabia.";
 			break;
 		case 67:// Hode Card
-			mes " It is saying that daring action is necessary, such as that of the Hode that strikes up from the sand. ";
+			mes "Se dice que es necesario actuar con osadía, como la del Hode que huye de la arena.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Maybe you are discouraged a little too much right now. Be brave and daring young one. ";
+			mes "Tal vez te desalientas demasiado ahora mismo.";
 			break;
 		case 68:
-			mes " Seeing that the Hode spits out sand to those who bother them, you must have done something to bother the person somehow. ";
+			mes "Al ver que el Hode escupe arena a aquellos que les molestan, debiste haber hecho algo para molestar a la persona de alguna manera.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Maybe you are being troublesome? Make an effort to relax a little more. ";
+			mes "¿Quizás estás siendo problemático? Haz un esfuerzo para relajarte un poco más.";
 			break;
 		case 69:
-			mes " The Hode has a very strong will to live. It is to survive in the forest. It is suggesting dating with that kind of will.";
+			mes "El Hode tienes una voluntad muy fuerte de vivir. Es sobrevivir en el bosque. Está sugiriendo que data con ese tipo de voluntad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Hmm, try love with more spirit. You will get good results. ";
+			mes "Intenta con más espíritu, obtendrás buenos resultados.";
 			break;
 		case 70:
-			mes " Ah.. there is a noble person up north. North it is. This direction will never change. ";
+			mes "Hay una persona noble al norte, al norte, y esta dirección nunca cambiará.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Trust me and go for it. ";
+			mes "Confía en mí y ve por ello.";
 			break;
 		case 71:// Minorous Card
-			mes " A walking bull is rare. The person you are looking towards is that rare. Don't let go of them. You may never see them again.. ";
+			mes "Un toro andante es raro, la persona a la que estás mirando es rara, no dejes ir de ellos, puedes que nunca los veamos de nuevo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " The card is saying this. ";
+			mes "La tarjeta está diciendo esto.";
 			break;
 		case 72:
-			mes " Can you see the strong muscles that even arrows cannot pierce? The person is like that, too. ";
+			mes "¿Puedes ver los músculos fuertes que incluso las flechas no pueden perforar? La persona es así también.";
 			next;
 			mes "[Lhimetorra]";
-			mes " To attack with love.. you will need a stronger attack.. Mmm.. ";
+			mes "Para atacar con amor... necesitarás un ataque más fuerte.";
 			break;
 		case 73:
-			mes " The scariest thing is not the hammer nor horn. It is the massive legs that support its heavy weight. Nobody can survive a hit by those legs. The person is also probably hiding the most dangerous part. ";
+			mes "Lo más aterrador no es el martillo ni el cuerno. Son las piernas masivas que soportan tu peso pesado. Nadie puedes sobrevivir un golpe por esas piernas. La persona también probablemente está ocultando la parte más peligrosa.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You must love but be careful at the same time. You never know when you will be hit by the hind legs. ";
+			mes "Debes amar pero ten cuidado al mismo tiempo. Nunca sabes cuándo te golpearán las piernas traseras.";
 			break;
 		case 74:
-			mes " No matter how fearful the bull may be, it has a nose ring, it has already been tamed by humans. No matter how astonishing that person may be, taming is your responsibility. ";
+			mes "No importa lo temeroso que sea el toro, tienes un anillo de nariz, ya ha sido domesticado por humanos. No importa lo asombroso que sea esa persona, el doming es tu responsabilidad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Approach them with more sincerity and consideration. ";
+			mes "Acérquelos con más sinceridad y consideración.";
 			break;
 		}
 		next;
 		mes "[Lhimetorra]";
-		mes " You seeked advice about love. ";
-		mes " Even if you may not pleased with it, consider it calmly and make an effort to find true happiness. ";
+		mes "Buscaste consejos sobre el amor.";
+		mes "Incluso si no te complace, consideralo tranquilamente y haz un esfuerzo para encontrar la verdadera felicidad.";
 		cutin "",255;
 		next;
 		mes "[Lhimetorra]";
-		mes " Then... ";
+		mes "Entonces...";
 		close;
 	//=================================================================Assets? ===
 	case 2:
 		mes "[Lhimetorra]";
-		mes " Ooh... something about your fortune is starting to show... ";
+		mes "Algo sobre tu fortuna está empezando a mostrar...";
 		next;
 		.@card_1_money = rand(1,73);
-		if (.@card_1_money < 5) cutin "°¡ÀÌ¾Æ½ºÄ«µå",4;			// Giearth Card
-		else if (.@card_1_money < 10) cutin "´õ½ºÆ¼³×½ºÄ«µå",4;	// Dustiness Card
-		else if (.@card_1_money < 13) cutin "µå¶óÅ¥¶óÄ«µå",4;		// Dracula Card
-		else if (.@card_1_money < 16) cutin "µå·¹ÀÌÅ©Ä«µå",4;		// Drake Card
-		else if (.@card_1_money < 20) cutin "¸¶¸®³ªÄ«µå",4;		// Marina Card
-		else if (.@card_1_money < 24) cutin "¸¶¸®¿À³×Æ®Ä«µå",4;	// Marionette Card
-		else if (.@card_1_money < 29) cutin "¸ÞµÎ»çÄ«µå",4;		// Medusa Card
-		else if (.@card_1_money < 33) cutin "¹ÙÆ÷¸ÞÆ®Ä«µå",4;		// Baphomet Card
-		else if (.@card_1_money < 37) cutin "»÷µå¸ÇÄ«µå",4;		// Sandman Card
-		else if (.@card_1_money < 41) cutin "¼ÒÈñÄ«µå",4;		// Sohee Card
-		else if (.@card_1_money < 45) cutin "½ºÄÌ¿öÄ¿Ä«µå",4;		// Skel Worker Card
-		else if (.@card_1_money < 50) cutin "½ºÄÌ³ªÀÌÆ®Ä«µå",4;	// Khalitzburg Card
-		else if (.@card_1_money < 54) cutin "¾Æ´©ºñ½ºÄ«µå",4;		// Anubis Card
-		else if (.@card_1_money < 58) cutin "¿ÀÅ©·ÎµåÄ«µå",4;		// Orc Lord Card
-		else if (.@card_1_money < 62) cutin "ÀèÄ«µå",4;			// Jakk Card
-		else if (.@card_1_money < 66) cutin "Á¶Ä¿Ä«µå",4;		// Joker Card
-		else if (.@card_1_money < 70) cutin "È£µåÄ«µå",4;		// Hode Card
-		else cutin "È²¼ÒÄ«µå",4; // Minorous Card
+		if (.@card_1_money < 5) cutin "?????????",4;			// Giearth Card
+		else if (.@card_1_money < 10) cutin "???????????",4;	// Dustiness Card
+		else if (.@card_1_money < 13) cutin "?????????",4;		// Dracula Card
+		else if (.@card_1_money < 16) cutin "????????",4;		// Drake Card
+		else if (.@card_1_money < 20) cutin "?????????",4;		// Marina Card
+		else if (.@card_1_money < 24) cutin "????????????",4;	// Marionette Card
+		else if (.@card_1_money < 29) cutin "???????",4;		// Medusa Card
+		else if (.@card_1_money < 33) cutin "??????????",4;		// Baphomet Card
+		else if (.@card_1_money < 37) cutin "????????",4;		// Sandman Card
+		else if (.@card_1_money < 41) cutin "???????",4;		// Sohee Card
+		else if (.@card_1_money < 45) cutin "?????????",4;		// Skel Worker Card
+		else if (.@card_1_money < 50) cutin "???????????",4;	// Khalitzburg Card
+		else if (.@card_1_money < 54) cutin "????????",4;		// Anubis Card
+		else if (.@card_1_money < 58) cutin "?????????",4;		// Orc Lord Card
+		else if (.@card_1_money < 62) cutin "?????",4;			// Jakk Card
+		else if (.@card_1_money < 66) cutin "??????",4;		// Joker Card
+		else if (.@card_1_money < 70) cutin "??????",4;		// Hode Card
+		else cutin "??????",4; // Minorous Card
 		
 		mes "[Lhimetorra]";
 		switch(.@card_1_money) {
 		case 1:
-			mes " You must work hard to become wealthy. Don't think of other things.. Focus on and put effort into achieving your goals. ";
+			mes "Debes trabajar duro para llegar a ser rico. No pienses en otras cosas.. Enfócate y haz esfuerzo en alcanzar tus objetivos.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Then good luck and try your best. ";
+			mes "Entonces buena suerte y probar lo mejor que puedas.";
 			break;
 		case 2:
-			mes " Something very rare may come your way. A gold mine has been the dream of many since ancient times. You have a gold mine right in front of you. ";
+			mes "Algo muy raro puedes venir a tu manera. Una mina de oro ha sido el sueño de muchos desde la antigüedad. Tú tienes una mina de oro justo delante de tú.";
 			next;
 			mes "[Lhimetorra]";
-			mes " All in all, a big fortune is right in front of your eyes. I'll be looking forward to it. ";
+			mes "En absoluto, una gran fortuna está justo frente a tus ojos.";
 			break;
 		case 3:
-			mes " In the stomach pocket, there must be a secret treasure. There may be something in your pocket as well. ";
+			mes "En el bolsillo del estómago, debes haber un tesoro secreto. También puedes haber algo en el bolsillo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Are you hiding things from other people? You should get rid of them. They may bring bad luck. ";
+			mes "¿Está ocultando cosas de otras personas?";
 			break;
 		case 4:
-			mes " The card says that you should not be too greedy, for that may cause you to dig your own grave. ";
+			mes "La tarjeta dice que no deberías ser demasiado codicioso, porque eso puedes causarte que cavaras tu propia tumba.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You may not feel good about it, but you should accept the card's advice..! ";
+			mes "Tú no se siente bien con eso, pero debes aceptar el consejo de la tarjeta ..!";
 			break;
 		case 5:// Dustiness Card
-			mes " Did you know that a moth's wings has infinite amounts of powder on it? A moth symbolizes wealth in the sense that it can gather wealth just as the powder on its wings. ";
+			mes "¿Sabías que las alas de una polilla tienen cantidades infinitas de polvo en ella? Una polilla simboliza la riqueza en el sentido de que puedes reunir riqueza como el polvo en tus alas.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Young one, you will gather much wealth. ";
+			mes "Joven, vas a reunir mucha riqueza.";
 			break;
 		case 6:
-			mes " You must work hard to become wealthy. Don't think of other things. Simply focusing on your goals putting effort into it will help. ";
+			mes "Debes trabajar duro para llegar a ser rico. No pienses en otras cosas. Simplemente enfocarte en tus metas poniendo esfuerzo en ella ayudará.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Good luck and try your best. ";
+			mes "Buena suerte y prueba lo mejor que puedas.";
 			break;
 		case 7:
-			mes " There is a common saying that when a moth flaps its wings, wealth will fly away as well. It's not a very good sign. ";
+			mes "Hay un dicho común que cuando una polilla aplaude tus alas, la riqueza volará también. No es una muy buena señal.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Be careful not to lose your assets. Take good care of your wallet. ";
+			mes "Ten cuidado de no perder tus activos. Cuida bien tu cartera.";
 			break;
 		case 8:
-			mes " Dustiness teeth are very strong. This means.. ";
+			mes "Los dientes de la duscera son muy fuertes.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Your tooth will become a gold tooth?! ";
+			mes "¡Tu diente se convertirá en un diente de oro!";
 			break;
 		case 9:
-			mes " When a dustiness flies around, a big expense comes up. You may need to spend some money soon. ";
+			mes "Cuando una locura vuela, surge un gran gasto.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You might want to set up a budget to prepare for this expense. ";
+			mes "Quizás quieras establecer un presupuesto para prepararte para este gasto.";
 			break;
 		case 10:// Dracula Card
-			mes " Dracula brings in money. Maybe it is the moral influence from when it was a count. It is expensive to be a vampire, but I've never seen a poor one before. ";
+			mes "Dracula trae dinero. Tal vez es la influencia moral de cuando era un conteo. Es caro ser un vampiro, pero nunca he visto a un pobre antes.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You don't need to worry about money. ";
+			mes "No necesitas preocuparte por el dinero.";
 			break;
 		case 11:
-			mes " To Dracula, money is not important. Blood is more valuable. To you, money must not be that important. You don't need to be concerned about money. ";
+			mes "Para Drácula, el dinero no es importante. La sangre es más valiosa. Para ti, el dinero no debes ser tan importante. No necesitas preocuparte por el dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " How about it? Try being a little more casual about money. ";
+			mes "Intenta ser un poco más casual sobre el dinero.";
 			break;
 		case 12:
-			mes " Dracula mocks human's money. To him it is worthless. ";
+			mes "Dracula se burla del dinero del hombre, para él es inútil.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You should not be so concerned about money and assets, too. ";
+			mes "No deberías estar tan preocupado por el dinero y los bienes, también.";
 			break;
 		case 13:// Drake Card
-			mes " No matter what, stealing is wrong! Even a Drake blesses you in the name of pirates! Stealing is forbidden! ";
+			mes "¡No importa qué, robar es malo! Incluso un Drake te bendice en nombre de los piratas!";
 			next;
 			mes "[Lhimetorra]";
 			mes " Noooooooo stealing! ";
 			break;
 		case 14:
-			mes " You will gather good fortune in a secretive and peculiar way.. Although, there seems to be shadows over some parts of your life. ";
+			mes "Tú reunirá buena fortuna de una manera secreta y peculiar. Aunque, parece que hay sombras sobre algunas partes de tu vida.";
 			next;
 			mes "[Lhimetorra]";
-			mes " It's an uneasy fortune. Are you ready? ";
+			mes "Es una fortuna incómoda. ¿Estás lista?";
 			break;
 		case 15:
-			mes " The reason pirates indulge in others assets in the vast rough ocean, is because it is the only way to let the people of the land know of their existence. ";
+			mes "La razón por la que los piratas se entregan a otros activos en el vasto océano áspero, es porque es la única manera de que la gente de la tierra sepa tu existencia.";
 			next;
 			mes "[Lhimetorra]";
-			mes " But those who live on land do not need to do so. Don't look over other people's belongings. It is the advice of a pirate. ";
+			mes "Pero los que viven en tierra no necesitan hacerlo. No miren las pertenencias de otros, es el consejo de un pirata.";
 			break;
 		case 16:// Marina Card
-			mes " Marina prefers clean funds. It hates suspicious money. Your possessions should be clean as well. ";
+			mes "Marina prefiere fondos limpios, odia el dinero sospechoso, tus posesiones también deberían estar limpias.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Why? The Marina might get rid of it all. ";
+			mes "La Marina podría deshacerse de todo.";
 			break;
 		case 17:
-			mes " The Marina gathers money quietly, little by little, and freely roaming at the same time. That's the real way to make money. The Marina is suggesting this method to you. ";
+			mes "La Marina reúne dinero en silencio, poco a poco, y vagando libremente al mismo tiempo. Esa es la manera real de hacer dinero. La Marina está sugiriendo este método para tú.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You should take a shot at it. You've got nothing to lose. ";
+			mes "Deberías intentarlo, no tienes nada que perder.";
 			break;
 		case 18:
-			mes " The Marina is not interested in money. The card suggests that you will resemble these traits as well. You will enjoy life apart from money. ";
+			mes "La Marina no está interesada en el dinero. La tarjeta sugiere que tú se asemejará a estos rasgos también. Tú disfrutará la vida aparte del dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " That's the fortune from a Marina card. ";
+			mes "Esa es la fortuna de una tarjeta Marina.";
 			break;
 		case 19:
-			mes " You will gather money swiftly and quietly, then boom~ blow it all at once. ";
+			mes "Reunirán dinero rápido y silenciosamente, y luego lo volarán todo de inmediato.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Very witty, hoho. ";
+			mes "Muy ingenioso, hoho.";
 			break;
 		case 20:// Marionette Card
-			mes " The Marionette treasures art over wealth. Bear that in mind. Honor over assets. ";
+			mes "El Marionette tesoro el arte sobre la riqueza. Oídolo en mente. Honor sobre los bienes.";
 			next;
 			mes "[Lhimetorra]";
-			mes " What an important lesson.. Mmm... ";
+			mes "Qué lección importante.";
 			break;
 		case 21:
-			mes " The Marionette likes shiny money. Not dull money, but the shiny kind. ";
+			mes "El Marionette te gusta dinero brillante, no dinero aburrido, pero el tipo brillante.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Anyways, search for that type of money. ";
+			mes "De todos modos, busca ese tipo de dinero.";
 			break;
 		case 22:
-			mes " The Marionette requires lots of money. Its expenditures are enormous. You must have many expenditures ahead of you. ";
+			mes "El Marionette requiere mucho dinero, tus gastos son enormes, y tú debes tener muchos gastos por delante de tú.";
 			next;
 			mes "[Lhimetorra]";
-			mes " A gloomy fortune. How about being cautious? ";
+			mes "Una fortuna sombría. ¿Qué tal ser cauteloso?";
 			break;
 		case 23:
-			mes " The Marionette uses a lot of money. There is someone around you that is like that, too. ";
+			mes "El Marionette usa mucho dinero, hay alguien que te rodea que también es así.";
 			next;
 			mes "[Lhimetorra]";
-			mes " There is a person like that for sure. You should watch out. ";
+			mes "Hay una persona así, seguro, deberías cuidarte.";
 			break;
 		case 24:// Medusa Card
-			mes " The hair of the Medusa symbolizes the amount of wealth. Seems as something good will happen to you, young one. ";
+			mes "El pelo de la Medusa simboliza la cantidad de riqueza. Parece que algo bueno te sucederá, joven.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You can look forward to it. ";
+			mes "Puedes esperarlo.";
 			break;
 		case 25:
-			mes " The hair of the Medusa are all snakes. Snakes symbolize greed and slyness. When gathering things, it seems as a cunning force will join you. It's not exactly a bright sign.. ";
+			mes "El pelo de la Medusa son todas serpientes. Los serpientes simbolizan la codicia y la slyness. Al reunir las cosas, parece como una fuerza astucia se unirá a tú. No es exactamente un signo brillante..";
 			next;
 			mes "[Lhimetorra]";
-			mes " But you surely will get money. Hmm.. ";
+			mes "Pero seguramente recibirás dinero.";
 			break;
 		case 26:
-			mes " The Medusa is strongly recommending saving. This card is telling you to save. It says to put many savings accounts in your hair and make yourself resemble its head shape. ";
+			mes "La Medusa está recomendando mucho el ahorro. Esta tarjeta le está diciendo que guarde. Dice que ponga muchas cuentas de ahorro en tu cabello y se asemeje a tu forma de cabeza.";
 			next;
 			mes "[Lhimetorra]";
-			mes " That is what it believes to be wealth. Oooh! ";
+			mes "Eso es lo que cree que es la riqueza.";
 			break;
 		case 28:
-			mes " The Medusa does not enjoy playing with money. you are attempting to use money other than the way it should be used, you should stop. Why? ";
+			mes "La Medusa no disfruta jugando con dinero. estás intentando usar dinero aparte de la forma en que debes ser utilizada, deberías parar. ¿Por qué?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Because there can be a curse of the Medusa. ";
+			mes "Porque puedes haber una maldición de la Medusa.";
 			break;
 		case 29:// Baphomet Card
-			mes " The great strength of the Baphomet brings in fortune. It seems as you will be able to gather much wealth with the aid of the Baphomet's force! ";
+			mes "La gran fuerza del Baphomet trae fortuna. Parece que podrás reunir mucha riqueza con la ayuda de la fuerza del Baphomet!";
 			next;
 			mes "[Lhimetorra]";
-			mes " It's a good sign! Congratulations! ";
+			mes "¡Felicitaciones!";
 			break;
 		case 30:
-			mes " The scythe of the Baphomet means a strong tool to gather wealth. you have a strong tool like his, it should be easy to gather wealth. ";
+			mes "El esquisto del Baphomet significa una herramienta fuerte para reunir riqueza. tú tienes una herramienta fuerte como la suya, debes ser fácil de reunir riqueza.";
 			next;
 			mes "[Lhimetorra]";
-			mes " What the Baphomet is trying to say is, find a mean that can help you like his tool. ";
+			mes "Lo que el Baphomet está tratando de decir es, encontrar un medio que pueda ayudarte como tu herramienta.";
 			break;
 		case 31:
-			mes " How about getting involved in raising cattle? It seems like you can gather much wealth through it. ";
+			mes "¿Qué tal involucrarse en criar ganado? Parece que puedes reunir mucha riqueza a través de ella.";
 			break;
 		case 32:
-			mes " The Baphomet would like a tribute. He is saying that you do, he will return great benefits. ";
+			mes "El Baphomet quiere un tributo, dice que tú lo haces, él devolverá grandes beneficios.";
 			next;
 			mes "[Lhimetorra]";
-			mes " So try offering a part of your assets to the Baphomet. ";
+			mes "Así que intenta ofrecer una parte de tus activos al Baphomet.";
 			break;
 		case 33:// Sandman Card
-			mes " The Sandman cries with sadness when money comes up. It is sad because money does not possess love or affection. ";
+			mes "El Sandman llora con tristeza cuando el dinero aparece. Es triste porque el dinero no posee amor ni afecto.";
 			next;
 			mes "[Lhimetorra]";
-			mes " I wonder the meaning of money will slowly disappear from your life as well. ";
+			mes "Me pregunto que el significado del dinero desaparecerá lentamente de tu vida también.";
 			break;
 		case 34:
-			mes " The Sandman is screaming because it saw too much money. It saw the money in the hands of your future. I wonder what all that money is? ";
+			mes "El Sandman grita porque vio demasiado dinero. Vio el dinero en manos de tu futuro. Me pregunto qué es todo ese dinero?";
 			next;
 			mes "[Lhimetorra]";
-			mes " I wonder.. Aren't you curious? ";
+			mes "Me pregunto... ¿No tienes curiosidad?";
 			break;
 		case 35:
-			mes " The Sandman's body is empty inside. Your wallet seems to be emtpy, too. You should save up some money. ";
+			mes "El cuerpo del Sandman está vacío dentro, tu billetera parece ser también una imitación, deberías ahorrar dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " The Sandman likes to save, too. Even a monster likes to save, but when a human doesn't... ";
+			mes "A un monstruo te gusta salvar, pero cuando un humano no...";
 			break;
 		case 36:
-			mes " Money is like sand. Even you save it, once the wind blows, it disappears. This card shows the emptiness of money. ";
+			mes "El dinero es como arena. Incluso lo ahorras, una vez que el viento sopla, desaparece. Esta tarjeta muestra el vacío del dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Indeed, money is futile. ";
+			mes "En efecto, el dinero es inútil.";
 			break;
 		case 37:// Sohee Card
-			mes " Sohee is wearing a fine article. To wear something like that, you would need plenty of money. Do you know what the secret is? Sohee saved very much when she was once alive. ";
+			mes "Sohee lleva un buen artículo. Para llevar algo así, tú necesitaría mucho dinero. ¿Sabes cuál es el secreto? Sohee salvó mucho cuando estaba viva.";
 			next;
 			mes "[Lhimetorra]";
-			mes " So you should start saving, too. ";
+			mes "Así que deberías empezar a ahorrar, también.";
 			break;
 		case 38:
-			mes " Sohee hates misers. She believes she has become like that because of a miser. Don't be stingy in front of Sohee! ";
+			mes "Sohee odia a los malhechores, cree que se ha vuelto así por culpa de un mal. ¡No te asustes delante de Sohee!";
 			next;
 			mes "[Lhimetorra]";
-			mes " That type of stinginess will spite other people. Use money when it is necessary. ";
+			mes "Ese tipo de picaduras renunciará a otras personas. Usar dinero cuando sea necesario.";
 			break;
 		case 39:
-			mes " Sohee dislikes the wealthy. They try to gather money, but never use it for others. you don't want to be cursed by Sohee, you need to learn how to be generous with money. ";
+			mes "Sohee no te gusta a los ricos. Ellos tratan de reunir dinero, pero nunca lo usan para otros. no quieres ser maldecido por Sohee, necesitas aprender a ser generoso con dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " So you have malicious desires, forget them. An ill heart easily gathers misfortune. ";
+			mes "Así que tienes deseos maliciosos, olvídate de ellos. Un corazón enfermo se reúne fácilmente infortunio.";
 			break;
 		case 40:
-			mes " Sohee likes foreign money. They are cute and pretty. you have foreign currency, Sohee will love you. ";
+			mes "Sohee te gusta el dinero extranjero, son lindos y bonitos, tienes divisas, Sohee te amará.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Keep an eye out for foreign currency. It will bring you luck. ";
+			mes "Vigila la moneda extranjera y te traerá suerte.";
 			break;
 		case 41:// Skel Worker Card
-			mes " Those who work hard will gather great fortune. The Skeleton says diligent work will help greatly in gathering wealth. ";
+			mes "Los que trabajan duro reunirán gran fortuna. El esqueleto dice que el trabajo diligente ayudará mucho en la recolección de riqueza.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Hmm~ a ghost is saying strange things. ";
+			mes "Un fantasma está diciendo cosas extrañas.";
 			break;
 		case 42:
-			mes " Its youth is gone after a lifetime of chasing after gold. It became a monster with only bones left. No matter how much you like money and your work, look after your life as well. ";
+			mes "Tu juventud se ha ido después de una vida de perseguir el oro. Se convirtió en un monstruo con sólo huesos que quedan. No importa cuánto te guste el dinero y tu trabajo, cuida tu vida también.";
 			next;
 			mes "[Lhimetorra]";
-			mes " There is much more to life than wealth. ";
+			mes "Hay mucho más en la vida que en la riqueza.";
 			break;
 		case 43:
-			mes " To become rich, you must work hard as you became a skeleton. The Skeleton is saying to work hard until you become a skeleton. ";
+			mes "Para ser rico, debes trabajar duro mientras te convertiste en esqueleto. El esqueleto está diciendo que trabajes duro hasta que te conviertas en esqueleto.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Then not only the Skeleton, but many people will repay you greatly. ";
+			mes "Entonces no sólo el esqueleto, sino que mucha gente te pagará mucho.";
 			break;
 		case 44:
-			mes " The Skeleton says that you can make money by going north. Go north. ";
+			mes "El esqueleto dice que puedes ganar dinero yendo al norte.";
 			next;
 			mes "[Lhimetorra]";
-			mes " There must be great fortune in that direction. ";
+			mes "Debes haber una gran fortuna en esa dirección.";
 			break;
 		case 45:// Khalitzburg Card
-			mes " A knight is a job that requires a lot of money. A hint of a big expense. You might want to tighten your belt. ";
+			mes "Un caballero es un trabajo que requiere mucho dinero, un indicio de un gran gasto, tal vez quieras apretar tu cinturón.";
 			next;
 			mes "[Lhimetorra]";
-			mes " That is, you don't want go to bankrupt. ";
+			mes "Es decir, no quieres ir a la quiebra.";
 			break;
 		case 46:
-			mes " Knights do not fight for money. they did, they would be a mercenary. A knight reaches for something higher. What the knight wants to tell you is the way to live. ";
+			mes "Los caballeros no luchan por dinero, lo hicieron, serían un mercenario. Un caballero alcanza algo más alto. Lo que el caballero quiere decirle es la manera de vivir.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Set a goal higher than money and wealth. Do you understand, young one? ";
+			mes "Establece un objetivo más alto que el dinero y la riqueza. ¿Entiendes, joven?";
 			break;
 		case 47:
-			mes " A knight values honor more than fortune. They consider discussing wealth itself dirty not worthy. How would you be able to ask such a knight a fortune about wealth? ";
+			mes "Un caballero valora más honor que la fortuna. Consideran discutir la riqueza en sí misma sucio no digno. ¿Cómo podrías preguntar a un caballero una fortuna sobre la riqueza?";
 			next;
 			mes "[Lhimetorra]";
-			mes " The knight says that a new road of life will open once you look away from fortune. ";
+			mes "El caballero dice que un nuevo camino de vida se abrirá una vez que te veas lejos de la fortuna.";
 			break;
 		case 48:
-			mes " You need to think of an ideal more noble than money. The fortune the knight suggests is this: Knights never speak of ways to make money. ";
+			mes "Necesitas pensar en un ideal más noble que el dinero. La fortuna que el caballero sugiere es esto: Los Caballeros nunca hablan de maneras de hacer dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Compared to life, they believe money is foolish. The knight would like to understand these ideas of life. ";
+			mes "Comparados con la vida, creen que el dinero es tonto. El caballero quiere entender estas ideas de la vida.";
 			break;
 		case 49:
-			mes " Working hard is the only way to gather wealth; don't get sidetracked and put effort into working will help your fortune. ";
+			mes "Trabajar duro es la única manera de reunir riqueza; no te desvíes y pongas esfuerzo en trabajar ayudará a tu fortuna.";
 			next;
 			mes "[Lhimetorra]";
-			mes " So do your best. ";
+			mes "Así que haz lo mejor que puedas.";
 			break;
 		case 50:// Anubis Card
-			mes " What does the god of death have to say about wealth? It is surely a bad omen. It is trying to warn something. ";
+			mes "¿Qué tienes que decir el dios de la muerte sobre la riqueza? Es seguramente un mal presagio. Está tratando de advertir algo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Be careful. It is the word of the god of death. ";
+			mes "Cuidado, es la palabra del dios de la muerte.";
 			break;
 		case 51:
-			mes " The Anubis is very interested in the sacrifices offered. The offerings he likes are youth and effort. ";
+			mes "Los Anubis están muy interesados en los sacrificios ofrecidos. Las ofrendas que le gustan son la juventud y el esfuerzo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " you offer these two things, the Anubis says he will bring you wealth. ";
+			mes "Ustedes ofrecen estas dos cosas, los Anubis dice que les traerá riqueza.";
 			break;
 		case 52:
-			mes " The Anubis is giving a warning of the west. There is a being there that can break away your wealth. ";
+			mes "Los Anubis están dando una advertencia del oeste. Hay un ser allí que puedes romper tu riqueza.";
 			next;
 			mes "[Lhimetorra]";
-			mes " you want to protect your assets, beware of the west. ";
+			mes "quieres proteger tus activos, ten cuidado con el oeste.";
 			break;
 		case 53:
-			mes " The Anubis hates those who try to gather money for his death. He believes it's a waste of money. Don't make the mistake of gathering money for death. ";
+			mes "Los Anubis odian a los que tratan de reunir dinero para tu muerte. Cree que es una pérdida de dinero. No cometas el error de reunir dinero para la muerte.";
 			next;
 			mes "[Lhimetorra]";
-			mes " This is the true advice of a Anubis. ";
+			mes "Este es el verdadero consejo de un Anubis.";
 			break;
 		case 54:// Orc Lord Card
-			mes " The Orc Lord possesses much wealth. It's because of greed. Greed is essential in collecting money. The desire and greediness to make money is not something to be ashamed about. Be diligent and go make money. ";
+			mes "El Señor Orc posee mucha riqueza. Es por la codicia. La codicia es esencial para recoger dinero. El deseo y la codicia de hacer dinero no es algo que avergonzarse. Sé diligente y ve a hacer dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " But, too much greed is forbidden. ";
+			mes "Pero está prohibida la codicia.";
 			break;
 		case 55:
-			mes " The Orc Lord starts drooling about anything involving money. He targets anybody with money. ";
+			mes "El Señor Orc comienza a babear sobre cualquier cosa que implica dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Therefore, don't speak of money to the Orc Lord. ";
+			mes "Por lo tanto, no hables de dinero al Señor Orc.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Same goes for humans. Be wary of those who are avaricious like the Orc Lord. ";
+			mes "Lo mismo ocurre con los humanos. Ten cuidado con los que son avariciosos como el Señor Orc.";
 			break;
 		case 56:
-			mes " There should be great wealth awaiting in the direction the Orc Lord's horn is pointing. The card is directing towards.. ";
+			mes "Debes haber una gran riqueza esperando en la dirección que el cuerno del Señor Orc señala. La tarjeta está dirigiendo hacia..";
 			next;
 			mes "[Lhimetorra]";
-			mes " The northwest? Would you like to try your luck in that direction? ";
+			mes "¿Te gustaría probar tu suerte en esa dirección?";
 			break;
 		case 57:
-			mes " The Orc Lord likes gold. Of all the treasures, gold is the best. Closely watch gold. ";
+			mes "El Señor Orc te gusta el oro. De todos los tesoros, el oro es el mejor.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Gold is rather peculiar compared to other assets. ";
+			mes "El oro es bastante peculiar en comparación con otros activos.";
 			break;
 		case 58: // Jakk Card
-			mes " Jack makes money through jokes. Others' happiness is the key to his wealth. ";
+			mes "Jack hace dinero a través de chistes, la felicidad de los demás es la clave de tu riqueza.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Why don't you learn how to make others happy? It should be of great help. ";
+			mes "¿Por qué no aprendes a hacer feliz a los demás?";
 			break;
 		case 59:
-			mes " Jack likes fun money. He detests sad and burdensome money. ";
-			mes " He always says this. Light-hearted and easy money isn't dangerous even it piles up. ";
+			mes "A Jack te gusta el dinero divertido, él detesta el dinero triste y pesado.";
+			mes "Siempre dice esto, el dinero fácil y con buen corazón no es peligroso ni siquiera se acumula.";
 			next;
 			mes "[Lhimetorra]";
-			mes " As Jack's advice says, stay closer to light money. It is safer and better. ";
+			mes "Como dice el consejo de Jack, mantente cerca del dinero ligero.";
 			break;
 		case 60:
-			mes " Jack thinks of money as a foolish item. But somehow he makes that kind of money. ";
-			mes " That's why those who are controlled by fools consider the other a fool, too. ";
+			mes "Jack piensa en el dinero como un tema tonto pero de alguna manera gana ese dinero.";
+			mes "Por eso los que son controlados por tontos también consideran al otro un tonto.";
 			next;
 			mes "[Lhimetorra]";
-			mes " you don't want to be considered a fool by Jack, don't be controlled by money. ";
-			mes " Or else, Jack will attack. ";
+			mes "No quieres ser considerado tonto por Jack, no seas controlado por el dinero.";
+			mes "O si no, Jack atacará.";
 			break;
 		case 61:
-			mes " Jack is asking for money. Don't be stingy about paying those who bring entertainment and fun. ";
+			mes "Jack pide dinero, no te asustes con pagar a los que traen entretenimiento y diversión.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Then, Jack will reward you in return. ";
+			mes "Entonces, Jack te recompensará a cambio.";
 			break;
 		case 62:// Joker Card
-			mes " Do you know what a joker's specialty is? It is tricking others and making money. Be wary of the joker. ";
+			mes "¿Sabes cuál es la especialidad de un bromista? Es engañar a otros y hacer dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Jokers do not exist in one form. They will aim for your money in several different ways. ";
+			mes "Los jokers no existen en una forma. Ellos apuntarán a tu dinero de varias maneras diferentes.";
 			break;
 		case 63:
-			mes " The Joker says you let him borrow money, he will repay you with more. You're going to refuse, right? But the Joker's temptation does not end after one try. ";
-			mes " He will linger around you as a neighbor, or a rare item and ask for money. ";
+			mes "El Guasón dice que le dejas pedir dinero, te pagará con más, te vas a negar, ¿verdad? Pero la tentación del Guasón no termina después de que uno lo intente.";
+			mes "Se quejará a tu alrededor como vecino, o como un raro artículo y pedirá dinero.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Act wisely! You'll be in trouble you are tricked easily! ";
+			mes "¡Actuad sabiamente! ¡Estarás en problemas, te engañan fácilmente!";
 			break;
 		case 64:
-			mes " Even a joker asks for change, never give any to him. He will ask for change, then end up ask for a big sum of money. ";
-			mes " Jokers are like that. They have the ability to turn a small mistake into a big calamity. ";
+			mes "Incluso un bromista pide cambio, nunca le dará nada. Él pedirá cambio, y luego terminará pidiendo una gran suma de dinero.";
+			mes "Los jokers son así, tienen la capacidad de convertir un pequeño error en una gran calamidad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " That's why you should be more careful about it. ";
+			mes "Por eso deberías tener más cuidado.";
 			break;
 		case 65:
-			mes " There is only one reason a Joker requests money.. to take yours. ";
-			mes " His goal is not to become rich. A real foul playful one. ";
+			mes "Sólo hay una razón por la que un Joker pide dinero para tomar el suyo.";
+			mes "Tu objetivo no es enriquecerse, un verdadero juguetón.";
 			next;
 			mes "[Lhimetorra]";
-			mes " But losing money isn't a joke now, is it? You should be careful. ";
+			mes "Pero perder dinero no es una broma, ¿verdad?";
 			break;
 		case 66:// Hode Card
-			mes " Hodes do not know about money. They just gobble everything up. But that might be the shortcut to gaining great wealth. ";
+			mes "Los dedos no saben sobre el dinero, sólo lo hacen todo pero ese podría ser el atajo para ganar gran riqueza.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't focus too much on money. Just work at it. It's saying that it is the best method. ";
+			mes "No te concentres demasiado en dinero, sólo trabaja en ello, está diciendo que es el mejor método.";
 			break;
 		case 67:
-			mes " Hodes do not know anything about money. But they do not forgive those who have an eye on their things. ";
-			mes " Not being greedy and taking care of your share is the wisest way to manage your wealth. ";
+			mes "Los esposos no saben nada sobre dinero, pero no perdonan a los que tienen un ojo en tus cosas.";
+			mes "No ser codicioso y cuidar de tu parte es la manera más sabia de gestionar tu riqueza.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Indeed, the Hode is right. Do you understand as well? ";
+			mes "En efecto, el Hode tienes razón. ¿Entiendes también?";
 			break;
 		case 68:
-			mes " The Hode knows nothing about money. But a very rare item drops from a Hode's body. ";
-			mes " It has a treasure in it without knowing. ";
+			mes "El Hode no sabe nada sobre dinero, pero un artículo muy raro cae del cuerpo de un Hode.";
+			mes "Tienes un tesoro en él sin saberlo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Take a careful look around you. Treasures are hidden all over. ";
+			mes "Echa un vistazo a tu alrededor, los tesoros están escondidos por todas partes.";
 			break;
 		case 69:
-			mes " Hodes are strong even though they live in the desert. Just because the environment is poor, doesn't mean that you can't gather wealth. ";
+			mes "Los manadas son fuertes aunque viven en el desierto. Sólo porque el medio ambiente es pobre, no significa que no se pueda reunir riqueza.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't blame the environment. That excuse is only for whiners. ";
+			mes "No culpes al medio ambiente, esa excusa es sólo para los que se quejan.";
 			break;
 		case 70:// Minorous Card
-			mes " Do you know the saying that says those who work like bulls become rich? Working hard is the best way. ";
+			mes "¿Sabes lo que dice que los que trabajan como toros se hacen ricos? Trabajar duro es la mejor manera.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Just like a bull. ";
+			mes "Como un toro.";
 			break;
 		case 71:
-			mes " Bulls only know how to work, but the bull itself has a lot to offer. Meat, leather, horn.. ";
+			mes "Los toros sólo saben cómo trabajar, pero el toro en sí tienes mucho que ofrecer. Carne, cuero, cuerno..";
 			next;
 			mes "[Lhimetorra]";
-			mes " You, too, should look after yourself and not just work. You have many hidden values. ";
+			mes "Tú también deberías cuidarte y no sólo trabajar. Tienes muchos valores ocultos.";
 			break;
 		case 72:
-			mes " Bulls continue to work even on gloomy days. Then they can gather a lot of things. ";
+			mes "Los toros siguen trabajando incluso en días sombríos y luego pueden reunir muchas cosas.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't be picky about the days you work. You will be able to make more money. ";
+			mes "No seas exigente con los días que trabajas, podrás ganar más dinero.";
 			break;
 		case 73:
-			mes " Bulls do not like working for money. They are disgruntled when others consider labor as money. ";
-			mes " Shouldn't you reconsider working against your will just for money? ";
+			mes "A los toros no les gusta trabajar por dinero, están descontentos cuando otros consideran el trabajo como dinero.";
+			mes "¿No deberías reconsiderar trabajar contra tu voluntad solo por dinero?";
 			next;
 			mes "[Lhimetorra]";
-			mes " It is a serious problem. It is your life, so ponder about it young one. ";
+			mes "Es un problema serio, es tu vida, así que reflexiona sobre ella joven.";
 			break;
 		}
 		next;
 		mes "[Lhimetorra]";
-		mes " Most people are curious about money. ";
-		mes " It is a very humanly and common curiosity. Cards are very stingy about fortunes regarding wealth. ";
+		mes "La mayoría de la gente tienes curiosidad por el dinero.";
+		mes "Es una curiosidad muy humana y común. Las cartas son muy picantes sobre las fortunas en cuanto a la riqueza.";
 		next;
 		cutin "",255;
 		mes "[Lhimetorra]";
-		mes " Therefore, getting a fortune like this is considered being lucky. Use this fortune to prosper. ";
+		mes "Por lo tanto, conseguir una fortuna como esta es considerada como una suerte.";
 		close;
 	//=================================================================Future ===
 	case 3:
 		mes "[Lhimetorra]";
-		mes " Future... the card that sees the future is beginning to speak...... Prepare yourself... ";
+		mes "Futuro... la tarjeta que ve el futuro está empezando a hablar...... prepárate...";
 		next;
 		.@card_1_future = rand(1,67);
-		if (.@card_1_future < 5) cutin "°¡ÀÌ¾Æ½ºÄ«µå",4;			// Giearth Card
-		else if (.@card_1_future < 10) cutin "´õ½ºÆ¼³×½ºÄ«µå",4;	// Dustiness Card
-		else if (.@card_1_future < 13) cutin "µå¶óÅ¥¶óÄ«µå",4;	// Dracula Card
-		else if (.@card_1_future < 16) cutin "µå·¹ÀÌÅ©Ä«µå",4;	// Drake Card
-		else if (.@card_1_future < 19) cutin "¸¶¸®³ªÄ«µå",4;		// Marina Card
-		else if (.@card_1_future < 23) cutin "¸¶¸®¿À³×Æ®Ä«µå",4;	// Marionette Card
-		else if (.@card_1_future < 27) cutin "¸ÞµÎ»çÄ«µå",4;		// Medusa Card
-		else if (.@card_1_future < 31) cutin "¹ÙÆ÷¸ÞÆ®Ä«µå",4;	// Baphomet Card
-		else if (.@card_1_future < 35) cutin "»÷µå¸ÇÄ«µå",4;		// Sandman Card
-		else if (.@card_1_future == 35) cutin "¼ÒÈñÄ«µå",4;		// Sohee Card
-		else if (.@card_1_future < 40) cutin "½ºÄÌ¿öÄ¿Ä«µå",4;	// Skel Worker Card
-		else if (.@card_1_future < 44) cutin "½ºÄÌ³ªÀÌÆ®Ä«µå",4;	// Khalitzburg Card
-		else if (.@card_1_future < 48) cutin "¾Æ´©ºñ½ºÄ«µå",4;	// Anubis Card
-		else if (.@card_1_future < 52) cutin "¿ÀÅ©·ÎµåÄ«µå",4;	// Orc Lord Card
-		else if (.@card_1_future < 57) cutin "ÀèÄ«µå",4;			// Jakk Card
-		else if (.@card_1_future < 61) cutin "Á¶Ä¿Ä«µå",4;		// Joker Card
-		else if (.@card_1_future < 63 || .@card_1_future == 67) cutin "È£µåÄ«µå",4;	// Hode Card
-		else cutin "È²¼ÒÄ«µå",4; // Minorous Card
+		if (.@card_1_future < 5) cutin "?????????",4;			// Giearth Card
+		else if (.@card_1_future < 10) cutin "???????????",4;	// Dustiness Card
+		else if (.@card_1_future < 13) cutin "?????????",4;	// Dracula Card
+		else if (.@card_1_future < 16) cutin "????????",4;	// Drake Card
+		else if (.@card_1_future < 19) cutin "?????????",4;		// Marina Card
+		else if (.@card_1_future < 23) cutin "????????????",4;	// Marionette Card
+		else if (.@card_1_future < 27) cutin "???????",4;		// Medusa Card
+		else if (.@card_1_future < 31) cutin "??????????",4;	// Baphomet Card
+		else if (.@card_1_future < 35) cutin "????????",4;		// Sandman Card
+		else if (.@card_1_future == 35) cutin "???????",4;		// Sohee Card
+		else if (.@card_1_future < 40) cutin "?????????",4;	// Skel Worker Card
+		else if (.@card_1_future < 44) cutin "???????????",4;	// Khalitzburg Card
+		else if (.@card_1_future < 48) cutin "????????",4;	// Anubis Card
+		else if (.@card_1_future < 52) cutin "?????????",4;	// Orc Lord Card
+		else if (.@card_1_future < 57) cutin "?????",4;			// Jakk Card
+		else if (.@card_1_future < 61) cutin "??????",4;		// Joker Card
+		else if (.@card_1_future < 63 || .@card_1_future == 67) cutin "??????",4;	// Hode Card
+		else cutin "??????",4; // Minorous Card
 
 		mes "[Lhimetorra]";
 		switch(.@card_1_future) {
 		case 1:
-			mes " Youth is not eternal. At one point when you wake up, you realize you are already a middle-aged worker. ";
-			mes " Even reminiscing about the past over a cup of coffee can't bring back time. ";
+			mes "La juventud no es eterna. En un momento en que te despiertas, te das cuenta de que ya eres un trabajador de mediana edad.";
+			mes "Incluso rememorando el pasado por una taza de café no puedes traer tiempo atrás.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Treasure the present.. is what the card is saying. ";
+			mes "Tesoro el presente.. es lo que la tarjeta está diciendo.";
 			break;
 		case 2:
-			mes " This fortune is foreshadowing that you will become a strong and healthy worker in the future. ";
-			mes " Not a normal worker, but one that has great strength and might.. ";
+			mes "Esta fortuna es preconiza que te convertirás en un trabajador fuerte y saludable en el futuro.";
+			mes "No es un trabajador normal, pero uno que tienes gran fuerza y poder ..";
 			next;
 			mes "[Lhimetorra]";
-			mes " You should prepare for your future. ";
+			mes "Deberías prepararte para tu futuro.";
 			break;
 		case 3:
-			mes " Smoking in a mine is an imprudent, life-threatening thing to do. You are wasting your precious life with that kind of behavior. ";
+			mes "Fumar en una mina es una cosa imprudente y amenazante de vida que hacer. Estás perdiendo tu vida preciosa con ese tipo de comportamiento.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Act with a little more wisdom for your future. ";
+			mes "Actúa con un poco más de sabiduría para tu futuro.";
 			break;
 		case 4:
-			mes " You may be shoveling in the future. In a dark dark place, shoveling that requires great strength. You must be careful young one. ";
+			mes "En un oscuro lugar oscuro, la pala que requiere gran fuerza, debes tener cuidado joven.";
 			next;
 			mes "[Lhimetorra]";
-			mes " This type of fortune is never wrong. ";
+			mes "Este tipo de fortuna nunca está mal.";
 			break;
 		case 5:// Dustiness Card
-			mes " The moth is used when it is a caterpillar and ignored after it becomes a moth, by humans. ";
-			mes " Which is better? ";
+			mes "La polilla se utiliza cuando es una oruga e ignorada después de que se convierte en una polilla, por los humanos.";
+			mes "¿Cuál es mejor?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Check to see if there is an aspect of your life that is like the moth. ";
+			mes "Mira para ver si hay un aspecto de tu vida que es como la polilla.";
 			break;
 		case 6:
-			mes " The moth flies around without worrying about the future. It is telling you to fly freely rather than getting anxious about the future.. ";
+			mes "La polilla vuela sin preocuparse por el futuro. Le está diciendo que vuele libremente en lugar de preocuparse por el futuro..";
 			next;
 			mes "[Lhimetorra]";
-			mes " This is the fortune from this card. ";
+			mes "Esta es la fortuna de esta tarjeta.";
 			break;
 		case 7:
-			mes " Dustiness' teeth are very strong. This means... ";
+			mes "Los dientes de Dustiness son muy fuertes.";
 			next;
 			mes "[Lhimetorra]";
-			mes " To live the future with strong teeth?! ";
+			mes "¿Vivir el futuro con dientes fuertes?";
 			break;
 		case 8:
-			mes " The moth says that this is not a time to think about wealth and prosperity. It says that someone important has appeared near you. ";
+			mes "La polilla dice que no es un momento para pensar en la riqueza y la prosperidad. Dice que alguien importante ha aparecido cerca de ti.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Any ideas who that may be? ";
+			mes "¿Alguna idea de quién puedes ser?";
 			break;
 		case 9:
-			mes " Dustiness symbolizes a hazy future. It is similar to your mind right now. It says it is obvious. ";
-			mes " It says that there is no set path in the future. Isn't a relief in a way? ";
+			mes "La dustinesa simboliza un futuro novato. Es similar a tu mente ahora mismo. Dice que es obvio.";
+			mes "Dice que no hay un camino establecido en el futuro. ¿No es un alivio de una manera?";
 			next;
 			mes "[Lhimetorra]";
-			mes " It is not good nor bad, so there is always room for new possibilities. ";
+			mes "No es bueno ni malo, así que siempre hay espacio para nuevas posibilidades.";
 			break;
 		case 10:// Dracula Card
-			mes " Sometime in your future, a future like Dracula awaits you. ";
+			mes "En algún momento en tu futuro, un futuro como Drácula te espera.";
 			next;
 			mes "[Lhimetorra]";
-			mes " If you hope for that type of future, it is no problem, but you should be careful nonetheless. ";
+			mes "Si esperas ese tipo de futuro, no es problema, pero debes tener cuidado, sin embargo.";
 			break;
 		case 11:
-			mes " If the condition is just right, vampires can live forever. But, when that perfect condition is disrupted, they meet a tragic end. ";
+			mes "Si la condición es justa, los vampiros pueden vivir para siempre. Pero, cuando esa condición perfecta se interrumpe, se encuentran con un final trágico.";
 			next;
 			mes "[Lhimetorra]";
-			mes " This means that if you go after fame and eternal life, tragedy awaits you in the end. They are not the important things in life. ";
+			mes "Esto significa que si vas tras la fama y la vida eterna, la tragedia te espera al final. No son las cosas importantes en la vida.";
 			break;
 		case 12:
-			mes " The Dracula says to be true to the present. Indeed, thinking and being true to the present is much more important than trying to figure out your future. ";
+			mes "El Drácula dice ser fiel al presente. De hecho, pensar y ser fiel al presente es mucho más importante que tratar de descubrir tu futuro.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Unfortunately, I agree with it young one. ";
+			mes "Desafortunadamente, estoy de acuerdo con eso joven.";
 			break;
 		case 13:// Drake Card
-			mes " Pirates do not have a future. That doesn't mean you do not have one. But.. you simply need to make more prudent decisions. ";
+			mes "Los piratas no tienen un futuro, eso no significa que no tengas uno, pero... simplemente necesitas tomar decisiones más prudentes.";
 			next;
 			mes "[Lhimetorra]";
-			mes " How about changing your lifestyle? That's what this means. ";
+			mes "¿Qué tal cambiar tu estilo de vida?";
 			break;
 		case 14:
-			mes " In this world, being a pirate out in the rough seas is very dangerous. But, they do not regret their decisions. ";
+			mes "En este mundo, ser un pirata fuera de mares es muy peligroso, pero no lamentan tus decisiones.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Because they find their meaning of life in the process. Young one, how about searching for the meaning of your life? ";
+			mes "Porque encuentran tu significado de vida en el proceso. Joven, ¿qué tal buscar el significado de tu vida?";
 			break;
 		case 15:
-			mes " Pirates are remembered as pirates even after they pass away. A person's name is beyond the matter of life and death. ";
+			mes "Los piratas son recordados como piratas incluso después de que ellos pasen. El nombre de una persona está más allá de la cuestión de la vida y la muerte.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You should live with that aspect in mind.";
+			mes "Deberías vivir con ese aspecto en mente.";
 			break;
 		case 16:// Marina Card
-			mes " The Marina does not think of its future.. But I can tell you one thing. Survival. The Marina only thinks about survival and life. ";
+			mes "La Marina no piensa en tu futuro... pero puedo decirte una cosa. Sobrevivencia. La Marina sólo piensa en la supervivencia y la vida.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You.. no, all of us should learn and do the same. ";
+			mes "Tú... no, todos debemos aprender y hacer lo mismo.";
 			break;
 		case 17:
-			mes " The Marina doesn't think of its future.. but I can tell you one thing. Freedom. The Marina swims freely. ";
+			mes "La Marina no piensa en tu futuro pero puedo decirte una cosa.";
 			next;
 			mes "[Lhimetorra]";
-			mes " How about living like that, too? ";
+			mes "¿Qué tal vivir así también?";
 			break;
 		case 18:
-			mes " Leave your future to the Marina. The Marina treasures its precious ocean. The sea will be of great significance in your future, too. ";
+			mes "Deja tu futuro a la Marina. La Marina teme tu precioso océano. El mar será de gran importancia en tu futuro, también.";
 			next;
 			mes "[Lhimetorra]";
-			mes " A fisherman? Oceanographer? Pirate? Although I do not know which job it is... ";
+			mes "¿Un pescador? ¿Oceógrafo? Pirata? Aunque no sé cuál es el trabajo...";
 			break;
 		case 19:// Marionette Card
-			mes " A Marionette is a Marionette forever. Its past and future never changes. Its present is its future. Don't you think it is rather sad? ";
+			mes "Un Marionette es un Marionette para siempre. Tu pasado y futuro nunca cambia. Tu presente es tu futuro. ¿No crees que es bastante triste?";
 			next;
 			mes "[Lhimetorra]";
-			mes " But that could also be a good thing. This is the meaning of a Marionette. ";
+			mes "Pero eso también podría ser algo bueno. Este es el significado de un Marionette.";
 			break;
 		case 20:
-			mes " A Marionette is restrained but it has hope that it will be freed one day. ";
+			mes "Un Marionette está restringido pero tienes esperanza de que sea liberado un día.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Very nice. This fortune signifies 'hope'. ";
+			mes "Esta fortuna significa "esperanza".";
 			break;
 		case 21:
-			mes " The eyes of a Marionette symbolize 'challenge.' Challenge will mean a lot in your future. ";
+			mes "Los ojos de un Marionette simbolizan el desafío 'desafío' significará mucho en tu futuro.";
 			next;
 			mes "[Lhimetorra]";
-			mes " ...to the point where that challenge will change your life. ";
+			mes "...en el punto en que ese desafío cambiará tu vida.";
 			break;
 		case 22:
-			mes " The Marionette believes the present is more important than the future. Basically, asking about the future is pointless. ";
+			mes "El Marionette cree que el presente es más importante que el futuro. Básicamente, preguntar sobre el futuro es inútil.";
 			next;
 			mes "[Lhimetorra]";
-			mes " The Marionette devotes everything into the present. It suggests that type of attitude to you, too. ";
+			mes "El Marionette dedica todo al presente. Sugiere ese tipo de actitud a ti también.";
 			break;
 		case 23:// Medusa Card
-			mes " The Medusa symbolizes the absolute one who accepts everyone's challenge. Your future will be in a position that is challenged by many. ";
+			mes "La Medusa simboliza al absoluto que acepta el desafío de todos. Tu futuro estará en una posición que es desafiada por muchos.";
 			next;
 			mes "[Lhimetorra]";
-			mes " It could be good and bad. It is also a very tiring position. ";
+			mes "Podría ser bueno y malo. También es una posición muy agotadora.";
 			break;
 		case 24:
-			mes " The Medusa symbolizes the absolute one who accepts everyone's challenge. Your future must be filled with challenges! ";
+			mes "La Medusa simboliza al absoluto que acepta el desafío de todos. ¡Tu futuro debes estar lleno de desafíos!";
 			next;
 			mes "[Lhimetorra]";
-			mes " Always challenge others! It is alright to fail, since challenge itself will become life. ";
+			mes "¡Siempre desafiar a los demás! Está bien fracasar, ya que el desafío en sí mismo se convertirá en vida.";
 			break;
 		case 25:
-			mes " The Medusa says that there will be great chaos in the future. Chaos... I'm not sure what type of chaos it means, but it is definitely something that has never happened before. ";
+			mes "La Medusa dice que habrá un gran caos en el futuro. Caos... no estoy seguro de qué tipo de caos significa, pero definitivamente es algo que nunca ha pasado antes.";
 			next;
 			mes "[Lhimetorra]";
-			mes " There is something that you must fight.. and win, in your future. ";
+			mes "Hay algo que debes luchar y ganar en tu futuro.";
 			break;
 		case 26:
-			mes " The hair of the Medusa are sticking up. It is nervous about the big change that is going to happen. A change that even makes the scary Medusa worried. ";
+			mes "El pelo de la Medusa se está pegando. Está nervioso por el gran cambio que va a suceder. Un cambio que incluso hace que la medusa aterradora se preocupe.";
 			next;
 			mes "[Lhimetorra]";
-			mes " How about preparing yourself as well? ";
+			mes "¿Qué tal prepararte también?";
 			break;
 		case 27:// Baphomet Card
-			mes " The Baphomet doesn't care about a human's future. They simply observe quietly. Hmm... It seems like it has nothing to say about your future as well... ";
+			mes "El Baphomet no se preocupa por el futuro de un humano, sino que simplemente observan silenciosamente. Parece que no tienes nada que decir sobre tu futuro también...";
 			next;
 			mes "[Lhimetorra]";
 			mes " It has an unconcerned expression. ";
 			break;
 		case 28:
-			mes " The scythe the Baphomet is holding signifies the strong will to conquer the future. ";
-			mes " What you need is not someone else's help or wisdom, but strong willpower. ";
+			mes "El escudo que sostiene el Baphomet significa la fuerte voluntad de conquistar el futuro.";
+			mes "Lo que necesitas no es la ayuda o la sabiduría de otra persona, sino la fuerza de voluntad fuerte.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Once you have that type of willpower, the road to the future will be very broad and promising. ";
+			mes "Una vez que tenga ese tipo de fuerza de voluntad, el camino hacia el futuro será muy amplio y prometedor.";
 			break;
 		case 29:
-			mes " The Baphomet says that humans have no future. It says that their greed and selfishness shows no hope. ";
-			mes " The future will only open to those that go beyond human's greed. ";
+			mes "El Baphomet dice que los humanos no tienen futuro. Dice que tu codicia y egoísmo no muestran esperanza.";
+			mes "El futuro sólo se abrirá a aquellos que van más allá de la codicia humana.";
 			next;
 			mes "[Lhimetorra]";
-			mes " The card expects something like that from you. ";
+			mes "La tarjeta espera algo así de ti.";
 			break;
 		case 30:
-			mes " The Baphomet is facing the future. No matter how much effort you put in, without an eye that looks towards the future, it is pointless. ";
-			mes " The Baphomet is telling you to look towards the future. ";
+			mes "El Baphomet se enfrenta al futuro. No importa cuánto esfuerzo hayas puesto, sin un ojo que mira hacia el futuro, es inútil.";
+			mes "El Baphomet te está diciendo que busques el futuro.";
 			next;
 			mes "[Lhimetorra]";
-			mes " To know your position right now and where to aim in the future. ";
+			mes "Conocer tu posición ahora mismo y dónde apuntar en el futuro.";
 			break;
 		case 31:// Sandman Card
-			mes " A sand's future is simply sand. Not a rock, nor mud. Some things just don't change young one. ";
+			mes "El futuro de una arena es simplemente arena, no una roca, ni barro, algunas cosas no cambian la joven.";
 			next;
 			mes "[Lhimetorra]";
-			mes " What the Sandman card is trying to say is to treasure your present self. ";
+			mes "Lo que la tarjeta Sandman está tratando de decir es tesoro de tu ser actual.";
 			break;
 		case 32:
-			mes " A sand dune changes its shape even after a day. The Sandman card is speaking of a future with many changes. ";
+			mes "Una duna de arena cambia tu forma incluso después de un día. La tarjeta Sandman está hablando de un futuro con muchos cambios.";
 			next;
 			mes "[Lhimetorra]";
-			mes " It says not to be too caught up with the present, because the future is always changing. ";
+			mes "Dice que no se apresure demasiado con el presente, porque el futuro siempre está cambiando.";
 			break;
 		case 33:
-			mes " You will have a son in the future. Hmm? What'd you say? No plans for a baby? ";
+			mes "Tendrás un hijo en el futuro. ¿Qué dijiste?";
 			next;
 			mes "[Lhimetorra]";
-			mes " That's why it is the future. Unexpected things happen every once in a while in the future. Lala~ ";
+			mes "Por eso es el futuro. Las cosas inesperadas pasan cada vez en un tiempo en el futuro.";
 			break;
 		case 34:
-			mes " There are rare and precious treasures in the sand. The Sandman says that in the vast sand of the world, a treasure, will be discovered. That treasure is you young one.";
+			mes "Hay tesoros raros y preciosos en la arena. El Sandman dice que en la vasta arena del mundo, un tesoro, será descubierto. Ese tesoro es tú joven.";
 			next;
 			mes "[Lhimetorra]";
 			mes " Hmm... Expecting a lot. Hehe~ ";
 			break;
 		case 35:// Sohee Card
-			mes " Do you know what a Sohee thinks the most pitiful thing is? The future. It is because she was not able to live her future. ";
-			mes " That is why you cannot bring up the subject of future in front of Sohee. I'm very sorry I cannot help. ";
+			mes "¿Sabes lo que un Sohee piensa que lo más piadoso es? El futuro. Es porque ella no fue capaz de vivir tu futuro.";
+			mes "Por eso no puedes plantear el tema del futuro delante de Sohee. Siento mucho no poder ayudar.";
 			next;
 			mes "[Lhimetorra]";
-			mes " But isn't it better than a curse. Just think of it as that and forget about it. ";
+			mes "Pero no es mejor que una maldición, sólo piensa en ello y olvídate de ello.";
 			break;
 		case 36:// Skel Worker Card
-			mes " Even in darkness you will shine for your goal. ";
-			mes " The Skeleton is encouraging you to not lose your light even in a life in dark and damp places. ";
+			mes "Incluso en la oscuridad brillarás por tu objetivo.";
+			mes "El esqueleto te anima a no perder tu luz incluso en una vida en lugares oscuros y húmedos.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You must feel good, getting a word of encouragement from the Skeleton. Lala~ ";
+			mes "Debes sentirte bien, recibiendo una palabra de aliento del esqueleto.";
 			break;
 		case 37:
-			mes " The story I heard from the skeleton goes like this. I am the king of the future. What in the world is that supposed to mean? ";
+			mes "La historia que escuché del esqueleto va así. Soy el rey del futuro. ¿Qué se supone que significa eso en el mundo?";
 			next;
 			mes "[Lhimetorra]";
-			mes " I don't know. Maybe it is saying that a scrawny person will do something great in the future? ";
+			mes "No lo sé. ¿Quizás esté diciendo que una persona desgarradora hará algo genial en el futuro?";
 			break;
 		case 38:
-			mes " If you want to do something great in the future, you must express your thankfulness to the Skeleton. ";
-			mes " Then the Skeleton will help you. How do you express your thankfulness? ";
+			mes "Si quieres hacer algo grande en el futuro, debes expresar tu agradecimiento al esqueleto.";
+			mes "Entonces el Esqueleto te ayudará. ¿Cómo expresas tu agradecimiento?";
 			next;
 			mes "[Lhimetorra]";
-			mes " If you see someone that resembles the Skeleton, help them. ";
-			mes " Then the Skeleton will think that you helped itself and be happy. What a silly monster. Haha. ";
+			mes "Si ves a alguien que se parece al esqueleto, ayúdelos.";
+			mes "Entonces el esqueleto pensará que te ayudaste y te alegras.";
 			break;
 		case 39:
-			mes " The Skeleton has the ability to dig where it feels the future, rather than looking into it. ";
-			mes " It is digging in the east right now. How about it, won't you try going there? ";
+			mes "El esqueleto tienes la capacidad de cavar donde siente el futuro, en lugar de mirarlo.";
+			mes "Está cavando en el este ahora mismo. ¿Qué tal, no intentas ir allí?";
 			next;
 			mes "[Lhimetorra]";
-			mes " Who knows, the key to the future may be lying in the east. ";
+			mes "Quien sabe, la llave del futuro puedes estar en el este.";
 			break;
 		case 40:// Khalitzburg Card
-			mes " A knight's future leads to death. An honorable death on the battlefield. ";
-			mes " One cannot live as a knight without being proud of that type of future. ";
+			mes "El futuro de un caballero lleva a la muerte, una muerte honorable en el campo de batalla.";
+			mes "Uno no puedes vivir como un caballero sin estar orgulloso de ese tipo de futuro.";
 			next;
 			mes "[Lhimetorra]";
-			mes " The knight wants you to be proud of yourself. ";
-			mes " It says what you need is pride. Not honor, wealth, or love.. but pride. ";
+			mes "El caballero quiere que estés orgulloso de ti mismo.";
+			mes "Dice que lo que necesitas es orgullo, no honor, riqueza o amor, sino orgullo.";
 			break;
 		case 41:
-			mes " A knight commenting about a person's future is very rare. ";
-			mes " It says nothing for you in particular. Nothing ominous. ";
+			mes "Un caballero que comenta sobre el futuro de una persona es muy raro.";
+			mes "No dice nada para ti en particular, nada ominoso.";
 			next;
 			mes "[Lhimetorra]";
-			mes " It is a very good thing. Means a bright and clear future. Hohoho~ ";
+			mes "Es una cosa muy buena. Significa un futuro brillante y claro.";
 			break;
 		case 42:
-			mes " A knight commenting about a person's future is very rare. ";
-			mes " It says it will say one thing for you. Dark clouds can be seen beyond the clear skies. ";
+			mes "Un caballero que comenta sobre el futuro de una persona es muy raro.";
+			mes "Dice que dirá una cosa para ti. Las nubes oscuras pueden ser vistas más allá de los cielos claros.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You must find out for yourself what those clouds mean. Anyways, you must be careful. ";
+			mes "Debes averiguar por ti mismo lo que significan esas nubes.";
 			break;
 		case 43:
-			mes " It is necessary to reflect upon the past and present in order to look into the future. This card says to look carefully into your past. ";
+			mes "Es necesario reflexionar sobre el pasado y el presente para ver el futuro. Esta tarjeta dice que mire cuidadosamente en tu pasado.";
 			next;
 			mes "[Lhimetorra]";
-			mes " ..with the attitude of reflecting upon yourself. What do you think? Don't you think you lived too much looking into the future? ";
+			mes "¿No crees que has vivido demasiado mirando hacia el futuro?";
 			break;
 		case 44:
-			mes " What does the god of death want to say about the future? It is definitely an ominous sign. ";
+			mes "¿Qué quiere decir el dios de la muerte sobre el futuro? Es definitivamente una señal ominosa.";
 			next;
 			mes "[Lhimetorra]";
-			mes " It is trying to warn something about the future. Be careful. ";
+			mes "Está tratando de advertir algo sobre el futuro.";
 			break;
 		case 45:
-			mes " The Anubis likes comedy despite people's expectations. It looks forward to comedy. Comedy must be important in the future. ";
+			mes "A los Anubis les gusta la comedia a pesar de las expectativas de la gente. Espera con ansias la comedia. La comedia debes ser importante en el futuro.";
 			next;
 			mes "[Lhimetorra]";
-			mes " In your case, it would be wise to grow your sense of humor. ";
+			mes "En tu caso, sería prudente crecer tu sentido del humor.";
 			break;
 		case 46:
-			mes " The Anubis is the god of death, but it expresses more interest in the future than death. ";
+			mes "Los Anubis es el dios de la muerte, pero expresa más interés en el futuro que la muerte.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Even the Anubis doesn't think about death, so why should you be thinking about it? Expect a good future young one. ";
+			mes "Incluso los Anubis no piensan en la muerte, así que ¿por qué deberías estar pensando en ello? Espera un futuro joven.";
 			break;
 		case 47:
-			mes " The Anubis says it has no interest in you. It is a good sign. ";
+			mes "Los Anubis dicen que no tienes interés en ti. Es una buena señal.";
 			next;
 			mes "[Lhimetorra]";
-			mes " What can be better than being ignored by the god of death? ";
+			mes "¿Qué puedes ser mejor que ser ignorado por el dios de la muerte?";
 			break;
 		case 48:// Orc Lord Card
-			mes " The Orc Lord says that dairy farming will develop in the future. Why don't you invest in it as well? ";
+			mes "El Señor Orc dice que la agricultura lechera se desarrollará en el futuro. ¿Por qué no inviertes en ella también?";
 			next;
 			mes "[Lhimetorra]";
-			mes " A business looking into the future? ";
+			mes "¿Un negocio que mira hacia el futuro?";
 			break;
 		case 49:
-			mes " The Orc Lord says you need great strength in the future. Strength that is three, four times greater than now. ";
+			mes "El Señor Orc dice que necesitas una gran fuerza en el futuro. Fuerza que es tres, cuatro veces mayor que ahora.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Make yourself stronger in any form. In the future, you will need it. ";
+			mes "Siéntete más fuerte en cualquier forma. En el futuro, lo necesitarás.";
 			break;
 		case 50:
-			mes " The Orc Lord says that love for your companions will become great strength in the future. ";
-			mes " Your strength is not enough. ";
+			mes "El Señor Orc dice que el amor por tus compañeros se convertirá en una gran fuerza en el futuro.";
+			mes "Tu fuerza no es suficiente.";
 			next;
 			mes "[Lhimetorra]";
-			mes " To become a Lord, you will need colleagues. You should take the Orc Lord's advice! ";
+			mes "Para convertirse en un Señor, necesitarás colegas. ¡Debes tomar el consejo del Señor Orc!";
 			break;
 		case 51:
-			mes " The Orc Lord is expressing opposition in being too curious about the future. ";
-			mes " Pay a little more attention to the present. ";
+			mes "El Señor Orc expresa oposición al ser demasiado curioso sobre el futuro.";
+			mes "Preste un poco más de atención al presente.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Respect his opinion young one. You have nothing to lose. ";
+			mes "Respeta tu opinión joven, no tienes nada que perder.";
 			break;
 		case 52:// Jakk Card
-			mes " Jack says something interesting will happen in the future. According to him, the future will be more fun than the present. ";
+			mes "Jack dice que algo interesante sucederá en el futuro. Según él, el futuro será más divertido que el presente.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Are you looking forward to it? ";
+			mes "¿Estás deseando hacerlo?";
 			break;
 		case 53:
-			mes " Jack says, in order to prepare for the future, a delightful preparation is necessary. ";
-			mes " Delightful preparation? I don't understand.. I suppose I am too old. Maybe young ones get it.. ";
+			mes "Jack dice, para prepararse para el futuro, es necesario una preparación deliciosa.";
+			mes "No entiendo, supongo que soy demasiado viejo, quizá los jóvenes lo consigan.";
 			next;
 			mes "[Lhimetorra]";
-			mes " What do you think? Any assumptions? ";
+			mes "¿Qué te parece?";
 			break;
 		case 54:
-			mes " Jack is jealous because a splendid person is headed your way in the future. ";
-			mes " I wonder what type of person it is to make that Jack jealous! ";
+			mes "Jack está celoso porque una persona espléndida se dirige a tu camino en el futuro.";
+			mes "Me pregunto qué tipo de persona es hacer que Jack celoso!";
 			next;
 			mes "[Lhimetorra]";
-			mes " One thing for sure is that you will be very happy! Congratulations young one! ";
+			mes "Una cosa seguro es que serás muy feliz! Felicitaciones joven!";
 			break;
 		case 56:
-			mes " Jack says you may be frustrated in the future. ";
-			mes " He says to overcome the frustration, it is necessary to think of happy thoughts. ";
+			mes "Jack dice que puedes estar frustrado en el futuro.";
+			mes "Dice que para superar la frustración, es necesario pensar en pensamientos felices.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Meaning your future will become a battle between happiness and frustration.. ";
+			mes "Significa que tu futuro se convertirá en una batalla entre la felicidad y la frustración.";
 			break;
 		case 57:// Joker Card
-			mes " The Joker is trying to trick you. This card has all different types of ominous fortunes. ";
-			mes " He wants to enjoy watching you tremble with anxiety. ";
+			mes "El Guasón está tratando de engañarte. Esta tarjeta tienes todos los tipos diferentes de fortunas ominosas.";
+			mes "Quiere disfrutar viéndote temblar con ansiedad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Sadness, failure, darkness, loneliness.. you may feel all of these emotions, but they are not fatal. Don't worry. ";
+			mes "La tristeza, el fracaso, la oscuridad, la soledad... pueden sentir todas estas emociones, pero no son fatales.";
 			break;
 		case 58:
-			mes " Jokers don't just appear and go away. They come back in the future. ";
-			mes " They will seduce you numerous times. ";
+			mes "Los jokers no aparecen y desaparecen, regresan en el futuro.";
+			mes "Te seducirán muchas veces.";
 			next;
 			mes "[Lhimetorra]";
-			mes " So train yourself not to be tempted. ";
-			mes " Or else you will face frustration or commit a blunder. ";
+			mes "Así que entrenate a no ser tentado.";
+			mes "O si no, enfrentarás frustración o cometerás un error.";
 			break;
 		case 59:
-			mes " Do you see the thing that looks like a leaf flying around the Joker? That is the spade mark. ";
+			mes "¿Ves lo que parece una hoja volando alrededor del Guasón?";
 			mes " Spades means death. Jokers leave those kinds of marks on purpose. ";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't get disturbed by the mark of death. It's merely a Joker's joke. ";
+			mes "No te molestes por la marca de la muerte, es sólo una broma de Joker.";
 			break;
 		case 60:
-			mes " Joker offers a nice insurance and says to prepare for the future, but most of it is a waste of time. ";
+			mes "Joker ofrece un buen seguro y dice prepararse para el futuro, pero la mayoría de ellos es una pérdida de tiempo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't prepare for the future carelessly. A loose measure is worse than a prepared adventure. ";
+			mes "No te prepares para el futuro sin preocupaciones. Una medida suelta es peor que una aventura preparada.";
 			break;
 		case 61:// Hode Card
-			mes " Hodes do not know about tomorrow. But though they are quiet, they endanger other living things. ";
-			mes " Effort into oneself puts great power into the mere existence of one. ";
+			mes "Los Hodes no saben de mañana, pero aunque estén tranquilos, ponen en peligro otros seres vivientes.";
+			mes "El esfuerzo en uno mismo pone gran poder en la mera existencia de uno.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't forget that you must think about yorsrelf the most. ";
+			mes "No olvides que debes pensar más en Yorsrelf.";
 			break;
 		case 62:
-			mes " Hodes do not know about tomorrow, but they still know about death. ";
-			mes " Even though you may be honest and simple, in a time of a crisis, you must be alert. ";
+			mes "Los Hodes no saben de mañana, pero todavía saben de la muerte.";
+			mes "Aunque seas honesto y sencillo, en un momento de crisis, debes estar alerta.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Or else you will really be a simple and honest fool. That may be troublesome. ";
+			mes "O si no, serás un tonto sencillo y honesto, eso puedes ser problemático.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Hodes do not ponder about life, but their will to live is very strong.";
-			mes " You can gain a lot simply through the will to hold on to life. ";
+			mes "Los esposos no meditan sobre la vida, pero tu voluntad de vivir es muy fuerte.";
+			mes "Puedes ganar mucho simplemente a través de la voluntad de mantener la vida.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Be thankful that you are alive. Thankfullness itself should help greatly. ";
+			mes "Agradece que estés vivo. La gratitud en sí misma debes ayudar mucho.";
 			break;
 		case 63:
-			mes " Hodes are afraid of crises. You should try not to be afraid of crises either. ";
+			mes "Los dedos temen a las crisis, y tú también deberías tratar de no tener miedo a las crisis.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't think of them too much. A crisis is simply a crisis. ";
+			mes "No pienses en ellos demasiado, una crisis es simplemente una crisis.";
 			break;
 		case 64:// Minorous Card
-			mes " Before, bulls used to be thought of as foolishly honest workers, but these days bulls are great strong fighters. ";
+			mes "Antes, los toros solían ser pensados como obreros tontomente honestos, pero estos días los toros son grandes luchadores fuertes.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Finding different sides of oneself is the way to improve. Study about yourself. ";
+			mes "Encontrar diferentes lados de uno mismo es la manera de mejorar. Estudie sobre tú mismo.";
 			break;
 		case 65:
-			mes " Do bulls leave leather when they pass away? Or was it the tiger? ";
-			mes " Anyways, he is jealous of the humans that leave their name in history. ";
+			mes "¿Los toros dejan cuero cuando se desmayan?";
+			mes "De todas formas, está celoso de los humanos que dejan tu nombre en la historia.";
 			next;
 			mes "[Lhimetorra]";
-			mes " If you don't leave your name, he may bear hatred against you for wasting your life. ";
-			mes " So, to not be cursed, make an effort to leave your name in history. ";
+			mes "Si no te dejas tu nombre, puedes soportar odio contra ti por perder tu vida.";
+			mes "Así que, para no ser maldecido, haz un esfuerzo para dejar tu nombre en la historia.";
 			break;
 		case 66:
-			mes " It might seem funny that a bull will look into the future, but the bull is looking into your future right now. ";
-			mes " He says your future is mixed with storms and fall weather. ";
+			mes "Puedes parecer gracioso que un toro mire en el futuro, pero el toro está mirando en tu futuro ahora mismo.";
+			mes "Dice que tu futuro está mezclado con tormentas y clima de caída.";
 			next;
 			mes "[Lhimetorra]";
-			mes " It may be difficult if you are caught up with one situation. In good times, prepare for the bad, and in bad times look forward to good luck. ";
+			mes "Puedes ser difícil si tú está atrapado con una situación. En buenos tiempos, prepararse para el mal, y en los malos tiempos esperan la buena suerte.";
 			break;
 		case 67:// Hode Card
-			mes " The bull thinks of the happiness awaiting in the future, but it doesn't like reduced efficiency because of that happiness. ";
+			mes "El toro piensa en la felicidad que espera en el futuro, pero no te gusta la eficiencia reducida debido a esa felicidad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Even though happiness may be on its way, don't let it affect your work right now. ";
-			mes " This is the bull's thought and your fortune. ";
+			mes "Aunque la felicidad esté en camino, no dejes que afecte tu trabajo ahora mismo.";
+			mes "Este es el pensamiento del toro y tu fortuna.";
 			break;
 		}
 		next;
 		mes "[Lhimetorra]";
-		mes " Speaking of the future is as dangerous act. ";
-		mes " Humans may face disaster if speaking of the future carelessly. That's why we ask cards about the future. ";
+		mes "Hablar del futuro es un acto peligroso.";
+		mes "Los humanos pueden enfrentarse a un desastre si hablan del futuro sin preocupaciones. Por eso pedimos tarjetas sobre el futuro.";
 		next;
 		cutin "",255;
 		mes "[Lhimetorra]";
-		mes " Your fortune is a rather good one. There are some in this world who get more horrible fortunes. ";
-		mes " Use this fortune as a support in your life. Ok? ";
+		mes "Tu fortuna es bastante buena, hay algunos en este mundo que tienen fortunas más horribles.";
+		mes "Usa esta fortuna como apoyo en tu vida. ¿Vale?";
 		close;
 	//================================================================= Warning ===
 	case 4:
 		mes "[Lhimetorra]";
-		mes " Someone that knows of the dangers you do not, will warn you in the form of cards... so listen carefully-! ";
+		mes "Alguien que sepa los peligros que no lo haces, te avisará en forma de cartas... ¡así que escucha con cuidado!";
 		next;
 		.@card_1_warning = rand(1,70);
-		if (.@card_1_warning < 5) cutin "°¡ÀÌ¾Æ½ºÄ«µå",4;			// Giearth Card
-		else if (.@card_1_warning < 9) cutin "´õ½ºÆ¼³×½ºÄ«µå",4;	// Dustiness Card
-		else if (.@card_1_warning < 13) cutin "µå¶óÅ¥¶óÄ«µå",4;	// Dracula Card
-		else if (.@card_1_warning < 16) cutin "µå·¹ÀÌÅ©Ä«µå",4;	// Drake Card
-		else if (.@card_1_warning < 20) cutin "¸¶¸®³ªÄ«µå",4;		// Marina Card
-		else if (.@card_1_warning < 24) cutin "¸¶¸®¿À³×Æ®Ä«µå",4;	// Marionette Card
-		else if (.@card_1_warning < 28) cutin "¸ÞµÎ»çÄ«µå",4;		// Medusa Card
-		else if (.@card_1_warning < 32) cutin "¹ÙÆ÷¸ÞÆ®Ä«µå",4;	// Baphomet Card
-		else if (.@card_1_warning < 36) cutin "»÷µå¸ÇÄ«µå",4;		// Sandman Card
-		else if (.@card_1_warning < 40) cutin "¼ÒÈñÄ«µå",4;		// Sohee Card
-		else if (.@card_1_warning < 44) cutin "½ºÄÌ¿öÄ¿Ä«µå",4;	// Skel Worker Card
-		else if (.@card_1_warning < 48) cutin "½ºÄÌ³ªÀÌÆ®Ä«µå",4;	// Khalitzburg Card
-		else if (.@card_1_warning < 52) cutin "¾Æ´©ºñ½ºÄ«µå",4;	// Anubis Card
-		else if (.@card_1_warning < 56) cutin "¿ÀÅ©·ÎµåÄ«µå",4;	// Orc Lord Card
-		else if (.@card_1_warning < 59) cutin "ÀèÄ«µå",4;		// Jakk Card
-		else if (.@card_1_warning < 63) cutin "Á¶Ä¿Ä«µå",4;		// Joker Card
-		else if (.@card_1_warning < 68) cutin "È£µåÄ«µå",4;		// Hode Card
-		else cutin "È²¼ÒÄ«µå",4; // Minorous Card
+		if (.@card_1_warning < 5) cutin "?????????",4;			// Giearth Card
+		else if (.@card_1_warning < 9) cutin "???????????",4;	// Dustiness Card
+		else if (.@card_1_warning < 13) cutin "?????????",4;	// Dracula Card
+		else if (.@card_1_warning < 16) cutin "????????",4;	// Drake Card
+		else if (.@card_1_warning < 20) cutin "?????????",4;		// Marina Card
+		else if (.@card_1_warning < 24) cutin "????????????",4;	// Marionette Card
+		else if (.@card_1_warning < 28) cutin "???????",4;		// Medusa Card
+		else if (.@card_1_warning < 32) cutin "??????????",4;	// Baphomet Card
+		else if (.@card_1_warning < 36) cutin "????????",4;		// Sandman Card
+		else if (.@card_1_warning < 40) cutin "???????",4;		// Sohee Card
+		else if (.@card_1_warning < 44) cutin "?????????",4;	// Skel Worker Card
+		else if (.@card_1_warning < 48) cutin "???????????",4;	// Khalitzburg Card
+		else if (.@card_1_warning < 52) cutin "????????",4;	// Anubis Card
+		else if (.@card_1_warning < 56) cutin "?????????",4;	// Orc Lord Card
+		else if (.@card_1_warning < 59) cutin "?????",4;		// Jakk Card
+		else if (.@card_1_warning < 63) cutin "??????",4;		// Joker Card
+		else if (.@card_1_warning < 68) cutin "??????",4;		// Hode Card
+		else cutin "??????",4; // Minorous Card
 
 		mes "[Lhimetorra]";
 		switch(.@card_1_warning) {
 		case 1:
-			mes " Do you see the forbidden mark on its shoulder? It is telling you to not do something. ";
+			mes "¿Ves la marca prohibida en el hombro?";
 			next;
 			mes "[Lhimetorra]";
-			mes " If you are thinking of something right now, stop your movement. Or else disaster may be headed your way. ";
+			mes "Si estás pensando en algo ahora mismo, detén tu movimiento o el desastre puedes estar en tu camino.";
 			break;
 		case 2:
-			mes " Someone is after you. The person is very strong like the picture. They might be holding grudges against you. ";
+			mes "Alguien te persigue, la persona es muy fuerte como la foto, y puedes que tengan rencor contra ti.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Look around you. Of course, look for anyone you might have spited.. ";
+			mes "Mira a tu alrededor, por supuesto, busca a cualquiera que hayas podido rehusar.";
 			break;
 		case 3:
-			mes " It is saying to be careful not to burn your mustache with a cigarette. When you do something, something is always at risk.. It is probably warning about that. ";
+			mes "Está diciendo que ten cuidado de no quemar tu bigote con un cigarrillo. Cuando tú hace algo, algo siempre está en riesgo.. Es probablemente advertencia sobre eso.";
 			break;
 		case 4:
-			mes " 'Be careful of shoveling'.. You might get hit by a shovel. Should you be careful around a construction site? ";
+			mes "Cuidado con la pala... Podrías ser golpeado por una pala. ¿Deberías tener cuidado en un sitio de construcción?";
 			break;
 		case 5:// Dustiness Card
-			mes " The sound of a moth's wings fluttering means chaos. A chaotic event may occur around you. ";
+			mes "El sonido de las alas de una polilla que se desbordan significa caos.";
 			next;
 			mes "[Lhimetorra]";
-			mes " The moth is warning you of this. You should be careful. ";
+			mes "La polilla te está advirtiendo de esto.";
 			break;
 		case 6:
-			mes " Be aware of the wings. Wings symbolize flight, adventure, and fickleness of a player. ";
+			mes "Ten en cuenta las alas. Alas simbolizan el vuelo, la aventura y la inconsciencia de un jugador.";
 			next;
 			mes "[Lhimetorra]";
-			mes " If a word strikes you, be wary of that. Maybe.. a player? ";
+			mes "Si una palabra te golpea, ten cuidado con eso. ¿Quizás un jugador?";
 			break;
 		case 7:
-			mes " The teeth of Dustiness are very strong. This means.. Someone may attempt to bite you with their teeth?! ";
+			mes "Los dientes de Dustiness son muy fuertes. Esto significa.. Alguien puedes intentar morderte con tus dientes?!";
 			break;
 		case 8:
-			mes " The moth's warning: 'Dangerous!'. A very simple, yet obvious warning. ";
+			mes "La advertencia de la polilla: "¡Dangerous!". Una advertencia muy simple, pero obvia.";
 			break;
 		case 9:// Dracula Card
-			mes " Dracula says, 'Be careful in the streets at night.' ";
+			mes "Drácula dice: 'Ten cuidado en las calles de noche.'";
 			break;
 		case 10:
-			mes " Dracula says, 'Don't be too picky.' ";
+			mes "Drácula dice: 'No seas demasiado exigente.'";
 			break;
 		case 11:
-			mes " Dracula says, 'Brush your teeth 3 times a day.' Make sure you brush your teeth! ";
+			mes "Drácula dice: "Cepilla tus dientes 3 veces al día." ¡Asegúrate de cepillarte los dientes!";
 			break;
 		case 12:
-			mes " Dracula says, 'Study the important points first.' Cramming will not work! ";
+			mes "Dracula dice: 'Estudia primero los puntos importantes.' ¡El arañazo no funcionará!";
 			break;
 		case 13:// Drake Card
-			mes " If you see the flag of a pirate, either run or do as they say. Pirates do not give more than one warning. ";
+			mes "Si ves la bandera de un pirata, o corres o haces lo que dicen. Los piratas no dan más de una advertencia.";
 			next;
 			mes "[Lhimetorra]";
-			mes " It is the same in life. ";
+			mes "Es lo mismo en la vida.";
 			break;
 		case 14:
-			mes " Pirates give warnings about many things. But right now, this card is speaking of betrayal. ";
+			mes "Los piratas dan advertencias sobre muchas cosas, pero ahora mismo, esta carta está hablando de traición.";
 			next;
 			mes "[Lhimetorra]";
-			mes " To pirates, betrayal means tragic death. Be careful of betrayals. ";
+			mes "Para los piratas, la traición significa muerte trágica.";
 			break;
 		case 15:
-			mes " The pirate is warning you of your beauty. Don't show off your beauty too much. Pirates are very jealous of appearance, as well. ";
+			mes "El pirata te está advirtiendo de tu belleza. No muestres demasiado tu belleza. Los piratas también están muy celosos de la apariencia.";
 			break;
 		case 16:// Marina Card
-			mes " The Marina is warning of a hot stinging poison. Be cautious of poison. ";
+			mes "La Marina está advirtiendo sobre un veneno caliente.";
 			break;
 		case 17:
-			mes " The Marina is warning about a lazy lifestyle. It says such a lifestyle will lead to something like itself. ";
+			mes "La Marina está advirtiendo sobre un estilo de vida perezoso. Dice que tal estilo de vida conducirá a algo como él mismo.";
 			break;
 		case 18:
-			mes " The Marina doesn't really think about anything else.. But it will say one thing. Food. The Marina loves food. ";
+			mes "La Marina no piensa en nada más pero dirá una cosa.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Eating is happiness. Same goes for humans as well. Value food and enjoy eating. ";
+			mes "Comer es felicidad. Lo mismo ocurre con los humanos también. Alimento de valor y disfrutar de comer.";
 			break;
 		case 19:
-			mes " The Marina is warning about a big belly. It's not happy because it resembles itself.. How about losing some weight? ";
+			mes "La Marina está advirtiendo sobre un gran vientre. No es feliz porque se parece a sí misma. ¿Qué tal perder algo de peso?";
 			break;
 		case 20:// Marionette Card
-			mes " The Marionette says that you must not rely on violence and to use a different method. ";
-			mes " I'm not quite sure, but it may become an important word of advice to you..? ";
+			mes "El Marionette dice que no debes confiar en la violencia y utilizar un método diferente.";
+			mes "No estoy seguro, pero puedes convertirse en una importante palabra de consejo para tú ..?";
 			break;
 		case 21:
-			mes " The Marionette is warning about ominous activities. If you did something recently, you should settle it soon. ";
+			mes "El Marionette está advirtiendo sobre actividades ominosas. Si tú hizo algo recientemente, tú debes resolverlo pronto.";
 			next;
 			mes "[Lhimetorra]";
-			mes " A bad result may come your way. ";
+			mes "Un mal resultado puedes venir a tu manera.";
 			break;
 		case 22:
-			mes " The Marionette's eyes are warning about your falsehood. Lies, deceit, fake calculations and actions.. The Marionette is warning about all of them. ";
+			mes "Los ojos de Marionette están advirtiendo sobre tu falsedad. Mentiras, engaños, cálculos falsos y acciones. El Marionette está advirtiendo sobre todos ellos.";
 			next;
 			mes "[Lhimetorra]";
-			mes " This is all for you young one. Therefore, follow this fortune and rid yourself of falsehood. ";
+			mes "Esto es todo para ustedes jóvenes. Por lo tanto, sigan esta fortuna y se deshagan de la falsedad.";
 			break;
 		case 23:
-			mes " The Marionette is emphasizing a proper diet. Don't rely too much on meat. ";
+			mes "El Marionette está enfatizando una dieta adecuada. No confíes demasiado en la carne.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Take the Marionette's advice. She never says anything wrong. Hoho... ";
+			mes "No dice nada malo.";
 			break;
 		case 24:// Medusa Card
-			mes " The Medusa punishes those who challenge it without warning. Unexpected punishment. ";
+			mes "La Medusa castiga a quienes lo retan sin advertencia.";
 			next;
 			mes "[Lhimetorra]";
-			mes " That is a Medusa. You should be careful. The warning ended a long time ago. ";
+			mes "Es un Medusa, deberías tener cuidado, la advertencia terminó hace mucho tiempo.";
 			break;
 		case 25:
-			mes " The Medusa is warning you to be nice to others, or else it will turn you into stone.";
+			mes "El Medusa te está advirtiendo para ser amable con los demás, o de lo contrario te convertirá en piedra.";
 			next;
 			mes "[Lhimetorra]";
-			mes " What a rightful Medusa. Hmm... ";
+			mes "Qué medusa tan justa.";
 			break;
 		case 26:
-			mes " The Medusa is warning you to return anything you borrow on time. ";
-			mes " Saying it will not forgive those who use other's things like a black hole.. borrowing and never returning ";
+			mes "El Medusa te está advirtiendo para devolver todo lo que te prestes a tiempo.";
+			mes "Decir que no perdonará a los que usan las cosas de otros como un agujero negro.. prestado y nunca regresará.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Are you sure you returned everything you have borrowed? Better take care of everything before you get punished. ";
+			mes "¿Estás seguro de que has devuelto todo lo que has prestado? Mejor cuide de todo antes de que te castiguen.";
 			break;
 		case 27:
-			mes " The Medusa is warning about a person near you. Of their existence.. and the relationship, ";
+			mes "La Medusa está advirtiendo sobre una persona cerca de ti. De tu existencia.. y la relación,";
 			next;
 			mes "[Lhimetorra]";
-			mes " The Medusa's warning is very stern. Take a close look around you. ";
+			mes "La advertencia de Medusa es muy severa, echa un vistazo a tu alrededor.";
 			break;
 		case 28:// Baphomet Card
-			mes " The Baphomet says to beware when intervening with others' issues. ";
+			mes "El Baphomet dice que hay que tener cuidado cuando interviene con los problemas de otros.";
 			next;
 			mes "[Lhimetorra]";
-			mes " He is very angry about intruding in others' spaces. Accept the Baphomet's warning. ";
+			mes "Está muy enfadado por intrusionarse en los espacios de otros. Acepta la advertencia del Baphomet.";
 			break;
 		case 29:
-			mes " The Baphomet is warning about arrogance. Even a strong and wise warrior must show respect to a Baphomet, ";
-			mes " Arrogance takes away that respect. The Baphomet hates that type of arrogance. ";
+			mes "El Baphomet está advirtiendo sobre la arrogancia. Incluso un guerrero fuerte y sabio debes mostrar respeto a un Baphomet,";
+			mes "La arrogancia quita ese respeto. El Baphomet odia ese tipo de arrogancia.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Maybe it means he sees that type of arrogance in you? Since the Baphomet is warning you.. ";
+			mes "¿Quizás significa que ve ese tipo de arrogancia en ti? Desde que el Baphomet te está advirtiendo..";
 			break;
 		case 30:
-			mes " The Baphomet is warning about the laziness that stops one from sharpening the scythe. ";
-			mes " That laziness will cause you to lose your life in an instant. ";
+			mes "El Baphomet está advirtiendo sobre la pereza que impide que uno afile el esquisto.";
+			mes "Esa pereza te hará perder tu vida en un instante.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Laziness is more dangerous than the monster in front of you. Don't forget about this warning. ";
+			mes "La pereza es más peligrosa que el monstruo delante de ti.";
 			break;
 		case 31:
-			mes " The Baphomet says it has nothing to say. I wonder why? Isn't it a very good sign?!! ";
+			mes "El Baphomet dice que no tienes nada que decir. Me pregunto por qué? ¿No es una buena señal?!";
 			break;
 		case 32:// Sandman Card
-			mes " Sand is an instant cure of athlete's foot. He says to beware of athlete's foot and that he hates those rubbing their infected feet into his body. ";
+			mes "Sand es una cura instantánea del pie de atleta. Dice que se cuida del pie de atleta y que odia a los que frotan tus pies infectados en tu cuerpo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " A Sandman's warning is very stern. Wash your feet regularly, young one. ";
+			mes "La advertencia de un Sandman es muy severa. Lávate los pies regularmente, joven.";
 			break;
 		case 33:
 			mes " A chicken puts sand in its mouth to aid its insufficient digestion system. ";
-			mes " The Sandman says to watch out before you become like a chicken. ";
+			mes "El Sandman dice que te cuides antes de que te conviertas en un pollo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " And don't eat too much spicy and salty food, alcohol, etc. What a thoughtful Sandman. ";
+			mes "Y no comas demasiado comida picante y salada, alcohol, etc. Qué sandman tan reflexivo.";
 			break;
 		case 34:
-			mes " The Sandman says over-sleepers will be punished by society! ";
+			mes "¡El Sandman dice que los sobre-soladores serán castigados por la sociedad!";
 			next;
 			mes "[Lhimetorra]";
-			mes " Oooh, a stern warning about the future! Young one, bear this in mind. ";
+			mes "¡Una advertencia severa sobre el futuro! Joven, ten esto en cuenta.";
 			break;
 		case 35:
-			mes " One warning from the Sandman, respect your parents. ";
+			mes "Una advertencia del Sandman, respeta a tus padres.";
 			next;
 			mes "[Lhimetorra]";
-			mes " If you don't, you will end up like him. Listen to the Sandman. ";
+			mes "Si no lo haces, acabarás como él.";
 			break;
 		case 36:// Sohee Card
-			mes " Sohee dislikes stinky feet. Don't forget to wash your feet. ";
+			mes "No olvides lavarte los pies.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Bah, don't laugh about it! This is a solemn warning. ";
+			mes "Bah, no te rías de eso, es una advertencia solemne.";
 			break;
 		case 37:
-			mes " Sohee stands on the tip of her toes. It is because her toes are very strong. ";
-			mes " No matter what a person does, physical strength is the most important. Exercise and get stronger. ";
+			mes "Sohee se para sobre la punta de tus dedos de los pies. Es porque tus dedos de los pies son muy fuertes.";
+			mes "No importa lo que una persona hace, la fuerza física es la más importante. Ejercicio y conseguir";
 			next;
 			mes "[Lhimetorra]";
-			mes " If you sit around all day, even the things that were going to work won't. Got it? Exercise, exercise! ";
+			mes "Si te sientas todo el día, ni siquiera las cosas que iban a trabajar. ¿Lo entiendes?";
 			break;
 		case 38:
-			mes " Look at Sohee's hairstyle. Isn't it splendid. ";
-			mes " Sohee likes to take care of her appearance. If you don't, Sohee will get mad at you. ";
+			mes "Mira el peinado de Sohee, no es espléndido.";
+			mes "Si no lo haces, Sohee se enojará contigo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Making yourself look presentable is just as important as keeping a good heart. ";
-			mes " Take care of your appearance. And get that pepper out from between your teeth! ";
+			mes "Hacerse parecer presentable es tan importante como mantener un buen corazón.";
+			mes "Cuida tu apariencia y saca ese pimienta de entre tus dientes!";
 			break;
 		case 39:
-			mes " Once, Sohee didn't get her change back when she asked a baby ghost to run an errand. ";
-			mes " No can do! Always return the change. ";
+			mes "Una vez, Sohee no consiguió que cambiara cuando le pidió a un fantasma para hacer un recados.";
+			mes "¡No puedes hacer! Siempre devuelve el cambio.";
 			next;
 			mes "[Lhimetorra]";
-			mes " No matter how little the amount, you must not just keep it. Sohee greatly dislikes it. ";
+			mes "No importa cuán poco sea la cantidad, no debes simplemente mantenerla.";
 			break;
 		case 40:// Skel Worker Card
-			mes " Even though it is a skeleton with only bones, it has all the safety gear needed. ";
+			mes "Aunque es un esqueleto con sólo huesos, tienes todo el equipo de seguridad necesario.";
 			next;
 			mes "[Lhimetorra]";
-			mes " What the skeleton wants to say is, be aware of 'safety'. Being ignorant about safety is dangerous. ";
+			mes "Lo que el esqueleto quiere decir es, estar consciente de la "seguridad". Ser ignorante sobre la seguridad es peligroso.";
 			break;
 		case 41:
-			mes " The skeleton card has a gray tone. If you read the grey, you can see the darkness. ";
-			mes " It seems like darkness is on its way. Be careful, this darkness isn't ordinary. ";
+			mes "La tarjeta esqueleto tienes un tono gris. Si lees el gris, puedes ver la oscuridad.";
+			mes "Parece que la oscuridad está en camino. Ten cuidado, esta oscuridad no es ordinaria.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Hmm.. would you like an amulet? ";
+			mes "¿Te gustaría un amuleto?";
 			break;
 		case 42:
-			mes " The skeleton is warning you about an irregular eating pattern. ";
-			mes " It says it became like that because of a bad eating habit. ";
+			mes "El esqueleto te está advirtiendo sobre un patrón de comer irregular.";
+			mes "Dice que se convirtió en así debido a un mal hábito de comer.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Eat the right food at the right time. That's the only way your body will survive. You can't afford to become like a skeleton. ";
+			mes "Come la comida adecuada en el momento adecuado, es la única forma en que tu cuerpo sobrevivirá, no puedes permitirte convertirte en un esqueleto.";
 			break;
 		case 43:
-			mes " The skeleton's pickaxe is very strong. Even though its body seems weak, with the right tools, it can do great things. ";
+			mes "El esqueleto es muy fuerte, aunque tu cuerpo parece débil, con las herramientas adecuadas, puedes hacer grandes cosas.";
 			next;
 			mes "[Lhimetorra]";
-			mes " So don't blame your body right now and go search for the right tools. Then you will have a good result. ";
+			mes "Así que no culpes a tu cuerpo ahora mismo y busques las herramientas adecuadas. Entonces tendrás un buen resultado.";
 			break;
 		case 44:// Khalitzburg Card
-			mes " The knight is warning you of reckless driving. Do you ride a Pecopeco by any chance? ";
-			mes " Anyhow, you should avoid reckless driving.. If a knight is saying that, it is a big problem. ";
+			mes "El caballero te está advirtiendo de conducción imprudente. ¿Montarás un Pecopeco por casualidad?";
+			mes "De todos modos, debes evitar conducir imprudentemente. Si un caballero dice que, es un gran problema.";
 			break;
 		case 45:
-			mes " The knight is warning you of cruelty. It could be yours or that of someone around you. ";
+			mes "El caballero te está advirtiendo de crueldad, podría ser tuyo o de alguien que te rodea.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Anyhow, cruelty will harm you for sure. Be cautious of it. ";
+			mes "De todos modos, la crueldad te hará daño seguro.";
 			break;
 		case 46:
-			mes " The misfortune shown in the knight card is hastiness. That is also what takes away a knight's life, too. ";
+			mes "La desgracia que se muestra en la tarjeta de caballero es la precipitación. Eso también es lo que quita la vida de un caballero, también.";
 			next;
 			mes "[Lhimetorra]";
-			mes " This knight is warning you from the bottom of his heart, ";
-			mes " so that you don't repeat his mistake. Be ware of hastiness. ";
+			mes "Este caballero te está advirtiendo desde el fondo de tu corazón,";
+			mes "Para que no repitas tu error, ten cuidado con la prisa.";
 			break;
 		case 47:
-			mes " This knight is warning you of loneliness. He doesn't have a person to help his horse, ";
-			mes " nor a lover awaiting him, so loneliness hits him in the heart. ";
+			mes "Este caballero te está advirtiendo de soledad, no tienes una persona que ayude a tu caballo,";
+			mes "ni un amante que lo espera, así que la soledad le golpea en el corazón.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Loneliness is not simply sadness. It is a formless devil eating your life. Stay away from loneliness. ";
+			mes "La soledad no es simplemente la tristeza. Es un diablo indefenso comer tu vida. Mantente alejado de la soledad.";
 			break;
 		case 48:// Anubis Card
-			mes " The warning of the god of death is death itself. ";
+			mes "La advertencia del dios de la muerte es la muerte misma.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Be cautious of death.. death that can be your turn, or maybe someone else. ";
+			mes "Sé cauteloso de la muerte... la muerte puedes ser tu turno, o quizás alguien más.";
 			break;
 		case 49:
-			mes " The Anubis says to be careful of darkness. In darkness, death lingers in the dark. ";
+			mes "Los Anubis dicen tener cuidado de las tinieblas. En la oscuridad, la muerte se aflige en la oscuridad.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Take the Anubis's advice and avoid the dark. That is the wisest choice. ";
+			mes "Toma el consejo de los Anubis y evita la oscuridad. Esa es la elección más sabia.";
 			break;
 		case 50:
-			mes " The Anubis doesn't like foul language. You don't have a foul mouth, do you? ";
-			mes " Watch your mouth. The Anubis is after those that say foul language.";
+			mes "A los Anubis no les gusta el lenguaje sucio.";
+			mes "Los Anubis buscan aquellos que dicen lenguaje inmundo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Humans have a problem with their mouths. Mmm~ Agh. Me, too?! ";
+			mes "Los humanos tienen un problema con tus bocas.";
 			break;
 		case 51:
-			mes " The Anubis is warning you of hatred. Hatred only brings upon death. ";
-			mes " The Anubis must not like being busy these days. ";
+			mes "Los Anubis te están advirtiendo de odio. El odio sólo trae la muerte.";
+			mes "A los Anubis no les gusta estar ocupados estos días.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Seeing that he is warning about hatred. Don't you think it's a good idea to avoid his eyes at a time like this? ";
+			mes "Ver que está advirtiendo sobre el odio. ¿No crees que es una buena idea evitar tus ojos en un momento como este?";
 			break;
 		case 52:// Orc Lord Card
-			mes " The Orc Lord is warning you of self-righteousness. It is the most dangerous noxious bug that will feed on you. ";
+			mes "El Señor Orc te está advirtiendo de la rectitud de uno mismo. Es el más peligroso bicho noxioso que se alimentará de ti.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Learn how to accept others' opinions. How about starting from accepting the Orc Lord's? ";
+			mes "Aprende a aceptar las opiniones de otros. ¿Qué tal empezar a aceptar las del Señor Orc?";
 			break;
 		case 53:
-			mes " The Orc Lord is warning you about freedom. Isn't freedom a good thing? ";
-			mes " Not always! Too much freedom can lead to self-indulgence! ";
+			mes "El Señor Orc te está advirtiendo sobre la libertad. ¿No es algo bueno la libertad?";
+			mes "¡No siempre! ¡Demasiada libertad puedes llevar a la auto-indulgencia!";
 			next;
 			mes "[Lhimetorra]";
-			mes " He knows about the danger of freedom as a lord. ";
+			mes "Sabe del peligro de la libertad como un señor.";
 			break;
 		case 54:
-			mes " The Orc Lord warning you of the opposite sex. Yes. They are poisonous. Keep your distance. ";
+			mes "El Señor Orc le advierte del sexo opuesto. Sí, son venenosos. Mantenga tu distancia.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Especially a young one like you... You are too close to one. Cough. ";
+			mes "Especialmente un joven como tú... estás demasiado cerca de una.";
 			break;
 		case 55:
-			mes " The Orc Lord is warning about destruction. He knows destruction very well because he is a master of destruction. ";
+			mes "El Señor Orc advierte sobre la destrucción. Él conoce muy bien la destrucción porque es un maestro de destrucción.";
 			next;
 			mes "[Lhimetorra]";
-			mes " That's why he knows about the danger and misfortune destruction brings. Don't destroy thoughtlessly. You will end up destroying yourself as well. ";
+			mes "Por eso sabe que el peligro y la destrucción de la desgracia traen, no destruyas de manera insensata, acabarás destruyendote a ti mismo también.";
 			break;
 		case 56:// Jakk Card
-			mes " Jack is warning you of lame jokes. When he finds one saying them, he tends to hit them with his stick. ";
+			mes "Jack te está advirtiendo de bromas cojos, cuando encuentra a uno diciéndolos, tiende a golpearlos con tu palo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " If you don't want to be hit, stop your lame jokes! ";
+			mes "Si no quieres ser golpeado, ¡detén tus chistes cojos!";
 			break;
 		case 57:
-			mes " Jack is warning you about others' anger and that anger takes away happiness and kills a joke. ";
+			mes "Jack te está advirtiendo sobre la ira de los demás y esa ira quita la felicidad y mata una broma.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Anger only exhausts you. Keep your distance from anger and befriend jokes. Jack's word. ";
+			mes "La ira sólo te agota, mantén tu distancia de la ira y los chistes de ser amigo.";
 			break;
 		case 58:
-			mes " It seems like Jack is worried about excessive jokes. ";
-			mes " Jokes are fun, but too much will turn you into a ghost like him. ";
+			mes "Parece que Jack está preocupado por chistes excesivos.";
+			mes "Los chistes son divertidos, pero demasiado te convertirá en un fantasma como él.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Be careful. When Jack speaks like this, he playfulness is gone. ";
+			mes "Cuando Jack habla así, se ha ido el juguetón.";
 			break;
 		case 59:// Joker Card
 			mes " Jokers enjoy giving opposite warnings. He says to enjoy sleeping in.";
 			next;
 			mes "[Lhimetorra]";
-			mes " I think you should wake up early. ";
+			mes "Creo que deberías despertarte temprano.";
 			break;
 		case 60:
 			mes " Jokers enjoy giving opposite warnings. He says to enjoy a midnight snack. ";
 			next;
 			mes "[Lhimetorra]";
-			mes " Don't eat anything at night. Your stomach will hurt. ";
+			mes "No comas nada por la noche, tu estómago te dolerá.";
 			break;
 		case 61:
 			mes " Jokers enjoy giving opposite warnings. ";
-			mes " He says if someone has something you want, make it yours. ";
+			mes "Dice que si alguien tienes algo que quieras, hazlo tuyo.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Need I say more? That's a dangerous thought!! ";
+			mes "¡Es un pensamiento peligroso!";
 			break;
 		case 62:
 			mes " Joker enjoys giving opposite warnings. ";
-			mes " What he is telling you is to not fear death. ";
+			mes "Lo que te está diciendo es no temer la muerte.";
 			next;
 			mes "[Lhimetorra]";
-			mes " If a Joker is saying this, be careful. There is no cure for thoughtless fools. ";
+			mes "Si un Joker dice esto, ten cuidado. No hay cura para los tontos sin pensamientos.";
 			break;
 		case 63:// Hode Card
-			mes " The Hode can forgive others, but not those who hurt it. ";
-			mes " You should also only not forgive those who hurt you. ";
+			mes "El Hode puedes perdonar a otros, pero no a los que lo hacen.";
+			mes "No deberías perdonar a los que te hacen daño.";
 			next;
 			mes "[Lhimetorra]";
-			mes " A small territory will ensure great happiness. ";
+			mes "Un pequeño territorio asegurará una gran felicidad.";
 			break;
 		case 64:
-			mes " The Hode is warning you of voracious eating that made it sluggish. ";
-			mes " Eating is good, but the wild is a dangerous place. Leave your stomach partially empty. ";
+			mes "El Hode te está advirtiendo de comer voraz que lo hizo perezoso.";
+			mes "Comer es bueno, pero el salvaje es un lugar peligroso. Dejar el estómago parcialmente vacío.";
 			next;
 			mes "[Lhimetorra]";
-			mes " So you can quickly respond to crises. ";
+			mes "Así que puedes responder rápidamente a las crisis.";
 			break;
 		case 65:
-			mes " The Hode is warning you of voracious eating that made it sluggish. ";
-			mes " Eating is good, but the wild is a dangerous place. Leave your stomach partially empty.";
+			mes "El Hode te está advirtiendo de comer voraz que lo hizo perezoso.";
+			mes "Comer es bueno, pero el salvaje es un lugar peligroso. Dejar el estómago parcialmente vacío.";
 			next;
 			mes "[Lhimetorra]";
-			mes " So you can quickly respond to crises. ";
+			mes "Así que puedes responder rápidamente a las crisis.";
 			break;
 		case 66:
-			mes " If you are to the point of being warned by a Hode.. you must be one considerable person. ";
+			mes "Si tú está al punto de ser advertido por un Hode.. tú debes ser una persona considerable.";
 			next;
 			mes "[Lhimetorra]";
-			mes " It says to do better.. I have no idea what it means. ";
+			mes "Dice que lo haz mejor... no tengo idea de lo que significa.";
 			break;
 		case 67:
-			mes " The Bull warns of corruption. A lazy hedonist that is not diligent. ";
-			mes " He believes that is like a cancer cell that can't be removed. ";
+			mes "El Toro advierte de corrupción, un hedonista perezoso que no es diligente.";
+			mes "Cree que es como una célula cancerosa que no puedes ser removida.";
 			next;
 			mes "[Lhimetorra]";
-			mes " Be careful to not have that kind of cell stuck on you. ";
+			mes "Ten cuidado de no tener esa clase de celda pegada en ti.";
 			break;
 		case 68:// Minorous Card
-			mes " The bull is warning about ignorance about a crisis. ";
-			mes " Not knowing that a crisis is a crisis is the most dangerous of all. ";
+			mes "El toro está advirtiendo sobre la ignorancia acerca de una crisis.";
+			mes "No saber que una crisis es una crisis es la más peligrosa de todos.";
 			next;
 			mes "[Lhimetorra]";
-			mes " You will need to learn how to read danger. Accept the bull's advice. ";
+			mes "Tú tendrá que aprender a leer el peligro. Aceptar el consejo del toro.";
 			break;
 		case 69:
-			mes " The bull is warning of something that will make life sad. ";
-			mes " Sadness is a natural feeling, but don't let that put you down. ";
+			mes "El toro está advirtiendo algo que hará la vida triste.";
+			mes "La tristeza es un sentimiento natural, pero no dejes que eso te derriba.";
 			next;
 			mes "[Lhimetorra]";
-			mes " A bull is an honest worker that cries even while it works. It knows that it must not be lazy about what it needs to do, even when expressing sadness. ";
-			mes " It seems like he wants to tell you this. ";
+			mes "Un toro es un trabajador honesto que llora incluso mientras funciona. Sabe que no debes ser perezoso sobre lo que necesitas hacer, incluso cuando la expresión de la tristeza.";
+			mes "Parece que quiere decirte esto.";
 			break;
 		case 70:
-			mes " The bull is warning about meat from watered cows. ";
-			mes " Saying that, that type of behavior will surely bring upon monsters' curses. ";
+			mes "El toro está advirtiendo sobre la carne de vacas acuáticas.";
+			mes "Dicho eso, ese tipo de comportamiento seguramente traerá las maldiciones de los monstruos.";
 			next;
 			mes "[Lhimetorra]";
-			mes " I don't know why he would warn you about it.. Do you raise cattle by any chance? ";
+			mes "No sé por qué te avisaría de ello. ¿Le levantas ganado por casualidad?";
 			break;
 		}
 		next;
 		mes "[Lhimetorra]";
-		mes " A warning is always a useful fortune. You can never lose anything. ";
+		mes "Una advertencia siempre es una fortuna útil.";
 		next;
 		cutin "",255;
 		mes "[Lhimetorra]";
-		mes " I hope you will be able to avoid misfortune with this warning. Then... ";
+		mes "Espero que puedas evitar la desgracia con esta advertencia.";
 		close;
 	}
 }
 
 payon_in03,75,129,5	script	Poring Fortune Teller	4_M_BIBI,{
 	mes "[Chocarle]";
-	mes " Welcome, welcome~!! " +strcharinfo(0)+ "~!";
-	mes " What brings you here today!? ";
+	mes "¡Bienvenido, bienvenido!" +strcharinfo(0)+ "~!";
+	mes "¿Qué te trae aquí hoy?";
 	next;
-	if (select(" I would like a Poring card reading. : What is a Poring card reading? ") == 2) {
+	if (select("Me gustaría una lectura de tarjetas de Poring.:¿Qué es una lectura de tarjetas de Poring?") == 2) {
 		mes "[Chocarle]";
-		mes " Poring card readings focus on cards with cute Porings..! ";
-		mes " Poke~poke~ they tell you your fortune! It is not traditional, but the liveliness is the best! ";
+		mes "Las lecturas de tarjetas de poring se centran en las tarjetas con lindos Porings.!";
+		mes "Poke~poke~ te dicen tu fortuna! No es tradicional, pero la vivacidad es la mejor!";
 		next;
 		mes "[Chocarle]";
-		mes " The fortunes are simple and refreshing. It is perfect when you would like your fortune told with a light heart and not be burdensome! ";
+		mes "Las fortunas son sencillas y refrescante. Es perfecto cuando te gustaría que tu fortuna se lo dijera con un corazón ligero y no sea oneroso!";
 		close;
 	}
 	mes "[Chocarle]";
-	mes " Ah~ is that so! ";
-	mes " Solving the wonders of the future with these cute and adorable Poring cards! ";
-	mes " It is 1000z for each fortune! Shall we begin? ";
+	mes "¡Ah~ es así!";
+	mes "¡Resolver las maravillas del futuro con estas lindas y adorables tarjetas de Poring!";
+	mes "¡Son 1000z por cada fortuna!";
 	next;
-	if (select(" Yes. : I would like to think about it once more. ") == 2) {
+	if (select("Sí.:Me gustaría pensarlo una vez más.") == 2) {
 		mes "[Chocarle]";
-		mes " Ok then! Come again next time! We'll do a good job! Bye-bye~! ";
+		mes "¡Vamos otra vez, haremos un buen trabajo!";
 		close;
 	}
 	if (Zeny < 1000) {
 		mes "[Chocarle]";
-		mes "You don't even have 1000 zeny!";
-		mes "Nope, I can read cards for you!";
+		mes "¡Ni siquiera tienes 1000 zeny!";
+		mes "No, puedo leerte las cartas.";
 		mes "Nope!";
 		close;
 	}
 	Zeny = Zeny -1000;
 	mes "[Chocarle]";
-	mes " Thank you~! Then we shall look into your fortune! ";
-	mes " First, clear your mind! Just like washing when you wash dishes! ";
+	mes "¡Entonces vamos a mirar tu fortuna!";
+	mes "Primero, despeja tu mente, como lavarte cuando lavas platos.";
 	next;
 	mes "[Chocarle]";
-	mes " Then~ gently think of your wish! ";
+	mes "Entonces... ¡piensa suavemente en tu deseo!";
 	next;
-	switch(select(" (I'm curious about love!) : (I would like to do well in school!) : (Will my friendship be intact?) : (I want to know about my future self!) : (Will I make a lot of money?) ")) {
+	switch(select("(¡Tengo curiosidad por el amor!):(Me gustaría hacer bien en la escuela!):(¿Estará intacta mi amistad?):(Quiero saber sobre mi futuro yo!):(¿Haré mucho dinero?)")) {
 	case 1:
 		mes "[Chocarle]";
-		mes " Ohh! Cute love fortune! Heh! Lets look at the cards! ";
+		mes "¡Ama la fortuna! ¡Miren las cartas!";
 		next;
 		.@card_2_love = rand(1,33);
 		callsub L_displaycutin, .@card_2_love;
@@ -2019,117 +2020,117 @@ payon_in03,75,129,5	script	Poring Fortune Teller	4_M_BIBI,{
 		mes "[Chocarle]";
 		switch(.@card_2_love) {
 		case 1:
-			mes " Oh! Your lover is about to leave your side! Hold on tight! ";
+			mes "¡Tu amante está a punto de dejar tu lado!";
 			break;
 		case 2:
-			mes " Agh! You're about to give your soul to your loved one! Take it down a notch! ";
+			mes "¡Estás a punto de dar tu alma a tu ser querido!";
 			break;
 		case 3:
-			mes " No! Your heart is about to leave your love! Catch it! ";
+			mes "¡No, tu corazón está a punto de dejar tu amor!";
 			break;
 		case 4:// Drops Card
-			mes " Love is like juice in the forest! It is refreshing! Take care of your loved one! ";
+			mes "¡El amor es como el jugo en el bosque! ¡Es refrescante! ¡Cuida a tu ser querido!";
 			break;
 		case 5:
-			mes " Uh! You didn't share your juice with your loved one! What a shame! Take care of your loved one! ";
+			mes "¡No compartiste tu jugo con tu ser querido! ¡Qué vergüenza!";
 			break;
 		case 6:
-			mes " Why not share with your loved one? Don't be too greedy and try to keep it all! ";
+			mes "¿Por qué no compartir con tu ser querido? ¡No seas demasiado codicioso y trata de mantenerlo todo!";
 			break;
 		case 7:// Mantis Card
-			mes " Your love is going to have a crisis! Protect your love! ";
+			mes "¡Tu amor va a tener una crisis! ¡Protege tu amor!";
 			break;
 		case 8:
-			mes " Hee! Go after your love like a mole! Puhahaha! ";
+			mes "¡Adelante de tu amor como un topo!";
 			break;
 		case 9:
-			mes " Oh no! Your love is in danger! Run away from the menace! ";
+			mes "¡Tu amor está en peligro!";
 			break;
 		case 10:// Munak Card
-			mes " Oh no! You lost your loved one. And, nobody similar around you. Cheer up! ";
+			mes "Perdiste a tu ser querido y nadie similar a tu alrededor. ¡Apúrate!";
 			break;
 		case 11:
-			mes " Ah! A sexy rival has appeared! Don't get sidetracked! ";
+			mes "¡Un rival sexy ha aparecido!";
 			break;
 		case 12:
-			mes " You are desperately searching for love! If you go beyond this desert, you can find love! ";
+			mes "¡Estás buscando desesperadamente el amor! Si vas más allá de este desierto, puedes encontrar el amor!";
 			break;
 		case 13:// Santa Poring Card
-			mes " Prepare an event of love! They will be flying with happiness! ";
+			mes "¡Prepara un evento de amor! ¡Van volando con felicidad!";
 			break;
 		case 14:
-			mes " Love is sweet! Be careful not to get cavities! ";
+			mes "¡El amor es dulce! ¡Ten cuidado de no tener cavidades!";
 			break;
 		case 15:
-			mes " Prepare a present for your love! They might get a heart attack because they will be overwhelmed with happiness! ";
+			mes "¡Prepara un regalo para tu amor! ¡Pueden tener un ataque al corazón porque estarán abrumados con la felicidad!";
 			break;
 		case 16:// Soldier Skeleton Card
-			mes " Don't be shy in front of your loved one! Love transcends everything! ";
+			mes "¡No seas tímido delante de tu ser querido! ¡El amor lo trasciende todo!";
 			break;
 		case 17:
-			mes " Embrace every aspect of your loved one! That is true love! ";
+			mes "Abraza cada aspecto de tu ser querido!";
 			break;
 		case 18:
-			mes " Love will blossom with a totally different person! Wow, so cool! ";
+			mes "¡El amor florecerá con una persona totalmente diferente! ¡Vaya, tan genial!";
 			break;
 		case 19:// Skeleton Card
-			mes " No matter what other people say, run towards your loved one! One-track love! ";
+			mes "¿Te gusta?";
 			break;
 		case 20:
-			mes " Go to your loved one with a present! They will be very happy! ";
+			mes "¡Ve a tu ser querido con un regalo! ¡Serán muy felices!";
 			break;
 		case 21:
-			mes " Love requires health and strength! Exercise to become stronger! Power and love! ";
+			mes "El amor requiere salud y fuerza! Ejercicio para ser más fuerte! Poder y amor!";
 			break;
 		case 22:// Eddga Card
-			mes " Even if you wish to approach your loved one, your body is discomforted! Take a break and rest! ";
+			mes "Incluso si quieres acercarse a tu ser querido, tu cuerpo está incomodizado! Tome un descanso y descansar!";
 			break;
 		case 23:
-			mes " Love is bending yourself for someone! Service! Sacrifice! ";
+			mes "¡El amor se está doblando por alguien! ¡Servicio!";
 			break;
 		case 24:
-			mes " You will be meeting your lover's parents! Prepare well! ";
+			mes "¡Te reunirás con los padres de tu amante!";
 			break;
 		case 25:// Angeling Card
-			mes " Your relationship must be very happy as it seems you two are flying amongst the clouds! Very jealous! ";
+			mes "¡Tu relación debes ser muy feliz ya que parece que ustedes dos están volando entre las nubes! ¡Muy celoso!";
 			break;
 		case 26:
-			mes " Make an opportunity to be alone with each other! It will bring much happiness! ";
+			mes "¡Haz una oportunidad para estar solos entre sí! ¡Traerá mucha felicidad!";
 			break;
 		case 27:
-			mes " Uh oh! Someone is peeping at your love! Go scold them! ";
+			mes "Alguien está espiando por tu amor. ¡Ve a regodearlos!";
 			break;
 		case 28:// Poring Card
-			mes " Love blossoms from the foundation! Be true to the basics! ";
+			mes "¡Amor florece desde la fundación! ¡Sea fiel a lo básico!";
 			break;
 		case 29:
-			mes " When your loved one is hurt, be by them! They will be very happy! ";
+			mes "Cuando tu ser querido esté herido, ¡sé por ellos! ¡Serán muy felices!";
 			break;
 		case 30:
-			mes " One day, when you wake up, your loved one will leave a present! Be happy! ";
+			mes "¡Un día, cuando despiertes, tu ser querido dejará un regalo! ¡Sé feliz!";
 			break;
 		case 31:// Poporing Card
-			mes " Give lots~~ of presents to your loved one! Then you will experience many~ many good things! ";
+			mes "¡Dad muchos regalos a vuestro ser querido! ¡Entonces experimentaréis muchas cosas buenas!";
 			break;
 		case 32:
-			mes " Lean against a wall and await your love! *Boom* Love will appear! ";
+			mes "¡Apóyase contra una pared y espera tu amor! *El amor* se mostrará!";
 			break;
 		case 33:
-			mes " You must be lonely! It's ok, cheer up! ";
+			mes "¡Debes estar solo!";
 			break;
 		}
 		next;
 		mes "[Chocarle]";
-		mes " A fortune of love was told! What do you think! Do you like it? ";
-		mes " Even if you did not get the fortune you wished for, don't be do upset and simply go for your love! ";
+		mes "¡Se le dijo una fortuna de amor!";
+		mes "¡Aunque no tuvieras la fortuna que deseabas, no te enfades y simplemente te vayas por tu amor!";
 		cutin "",255;
 		next;
 		mes "[Chocarle]";
-		mes " Then, see you next time~~~~~ ";
+		mes "Entonces, nos vemos la próxima vez";
 		close;
 	case 2:// Study
 		mes "[Chocarle]";
-		mes " Issues about studying is a serious matter! Lets take a look! Yap! ";
+		mes "¡Las cuestiones sobre estudiar son un asunto serio!";
 		next;
 		.@card_2_study = rand(1,33);
 		callsub L_displaycutin, .@card_2_study;
@@ -2137,117 +2138,117 @@ payon_in03,75,129,5	script	Poring Fortune Teller	4_M_BIBI,{
 		mes "[Chocarle]";
 		switch(.@card_2_study) {
 		case 1:
-			mes " Agh! Don't die from studying! Take breaks while you're at it! You need some rest! ";
+			mes "¡No mueras de estudiar, tomar descansos mientras estás en él!";
 			break;
 		case 2:
-			mes " Oh, no! You're missing the main points! Figure out the essentials! ";
+			mes "¡No te estás perdiendo los puntos principales!";
 			break;
 		case 3:
-			mes " Mmph! You're dying not to study! At times like this, a break is the best! ";
+			mes "¡Te estás muriendo por no estudiar!";
 			break;
 		case 4:// Drops Card
-			mes " Studying is just like hunting a monster in the desert. Resting for a little is the best. Understand? ";
+			mes "Estudiar es como cazar un monstruo en el desierto. Descansar un poco es lo mejor. ¿Entiendes?";
 			break;
 		case 5:
-			mes " A nice cup of cold juice under the hot sun! Studying should be done like that, too! ";
+			mes "¡Una taza de jugo de frío bajo el sol caliente! ¡Estudiar también debes hacerse así!";
 			break;
 		case 6:
-			mes " Even though it is the desert, you seem to have a relaxed smile! Maybe you need to relax like this when studying as well! ";
+			mes "Aunque es el desierto, parece que tienes una sonrisa relajada. Tal vez necesitas relajarte así cuando estudias también!";
 			break;
 		case 7:// Mantis Card
-			mes " Your grades are in danger! You must study harder! ";
+			mes "¡Tus notas están en peligro!";
 			break;
 		case 8:
-			mes " There may be a big crisis! Don't get too stressed just because you can't study! ";
+			mes "¡Puedes haber una crisis grande! ¡No te estreses demasiado sólo porque no puedes estudiar!";
 			break;
 		case 9:
-			mes " It is saying studying in the dark night can be dangerous! Careful when studying at night! ";
+			mes "¡Está diciendo que estudiar en la noche oscura puedes ser peligroso! ¡Cuidado cuando estudias por la noche!";
 			break;
 		case 10:// Munak Card
-			mes " Studying came to a strange place! It needs to find its original path! You can do it! ";
+			mes "Estudiar vino a un lugar extraño! Necesitas encontrar tu camino original! Tú puedes hacerlo!";
 			break;
 		case 11:
-			mes " You're gazing at a smart friend with the eyes of a Poring! Heehee! Doing good! ";
+			mes "¡Estás mirando a un amigo inteligente con los ojos de un Poring!";
 			break;
 		case 12:
-			mes " Eh? You're too smart! You're at a much higher level than your friends! Take a break! ";
+			mes "Eres demasiado listo, estás en un nivel mucho más alto que tus amigos. ¡Toma un descanso!";
 			break;
 		case 13:// Santa Poring Card
-			mes " You will be rewarded for your accomplishments! It was worth the effort! ";
+			mes "¡Seréis recompensados por vuestros logros! ¡Merecía el esfuerzo!";
 			break;
 		case 14:
-			mes " Forget about studying for a moment and enjoy the party! It should be refreshing~! ";
+			mes "¡Olvídate de estudiar por un momento y disfrutar de la fiesta!";
 			break;
 		case 15:
-			mes " Study something that will make people happy! Future set! ";
+			mes "¡Estudiar algo que hará feliz a la gente! ¡Futuro listo!";
 			break;
 		case 16:// Soldier Skeleton Card
-			mes " If you're not sure of something, ask a friend! It's not something to be ashamed about! You can do it! ";
+			mes "Si no estás seguro de algo, pregúntale a un amigo, no es algo que avergonzarte, puedes hacerlo.";
 			break;
 		case 17:
-			mes " Don't think that your head is empty! Because, you are smart! You can do it! ";
+			mes "¡No pienses que tu cabeza está vacía! ¡Porque eres inteligente!";
 			break;
 		case 18:
-			mes " There's a phenomenon you don't understand! Do a little more research! You'll be able to figure it out soon! ";
+			mes "¡Hay un fenómeno que no entiendes! ¡Haz un poco más de investigación!";
 			break;
 		case 19:// Skeleton Card
-			mes " Don't get lazy about studying wherever you go! Seek the road of truth and go down it to find the answer! ";
+			mes "¡No te pongas perezoso al estudiar donde vayas! Busca el camino de la verdad y ve por él para encontrar la respuesta!";
 			break;
 		case 20:
-			mes " You need strength to study! Get stronger! Running is a start! ";
+			mes "¡Necesitas fuerza para estudiar! ¡Más fuerte! ¡Correr es un comienzo!";
 			break;
 		case 21:
-			mes " You will become an admirable person because of all the effort put into studying! You must feel very worth while! ";
+			mes "¡Se convertirá en una persona admirable debido a todo el esfuerzo puesto en estudiar! ¡Debes sentirte muy valioso mientras!";
 			break;
 		case 22:// Eddga Card
-			mes " Try studying the history of our country! From when the tiger started smoking! ";
+			mes "¡Intente estudiar la historia de nuestro país! ¡Desde cuando el tigre empezó a fumar!";
 			break;
 		case 23:
-			mes " You must be having a hard time studying because of all the pressure! Go out and get some fresh air! ";
+			mes "¡Debes estar pasando un mal rato estudiando por toda la presión! ¡Sal y toma un poco de aire fresco!";
 			break;
 		case 24:
-			mes " Your head seems to be heavy because of studying! You need a diversion! Put studying aside for a moment! ";
+			mes "¡Tu cabeza parece ser pesada por estudiar! ¡Necesitas una diversión! ¡Deja de estudiar a un lado por un momento!";
 			break;
 		case 25:// Angeling Card
-			mes " Try studying aerospace or meteorology! Don't you think it would be fun? ";
+			mes "¡Intente estudiar aeroespacial o meteorología! ¿No crees que sería divertido?";
 			break;
 		case 26:
-			mes " How about studying theology? You even get to study about angels! ";
+			mes "¿Qué tal estudiar teología?";
 			break;
 		case 27:
-			mes " Study little by little and make yourself feel lighter! You can't study if you're overloaded with words! ";
+			mes "Estudia poco a poco y hazte sentir más ligero! No puedes estudiar si estás sobrecargado con palabras!";
 			break;
 		case 28:// Poring Card
-			mes " When studying, you should have a snack! It may seem trivial, but it is rather important! ";
+			mes "Cuando estudias, deberías tomar un bocadillo. Puedes parecer trivial, pero es bastante importante!";
 			break;
 		case 29:
-			mes " Even when you are sick, don't forget about studying! Where there is effort, there is bound to be good results! ";
+			mes "¡Incluso cuando estés enfermo, no olvides estudiar! ¡Donde hay esfuerzo, hay que tener buenos resultados!";
 			break;
 		case 30:
-			mes " Newton discovered gravity through a falling apple! Be wary of even the little things in your surroundings! ";
+			mes "¡Newton descubrió la gravedad a través de una manzana caída! ¡Ten cuidado de las pequeñas cosas en tu entorno!";
 			break;
 		case 31:// Poporing Card
-			mes " Green is good for studying! Color your walls green or get a green drink! The lucky color! Green! ";
+			mes "¡El verde es bueno para estudiar! Colorear tus paredes verde o tomar una bebida verde! ¡El color de la suerte!";
 			break;
 		case 32:
-			mes " There is a jewel in your mind! You need to bring all the wisdom to life! Don't study bad things! ";
+			mes "¡Hay una joya en tu mente! ¡Necesitas traer toda la sabiduría a la vida! ¡No estudies cosas malas!";
 			break;
 		case 33:
-			mes " You will receive good results from studying! You can focus on your current studies! ";
+			mes "Tú recibirá buenos resultados de estudiar! Tú puedes centrarse en tus estudios actuales!";
 			break;
 		}
 		next;
 		mes "[Chocarle]";
-		mes " You've been told your study fortune! Was it a good one? ";
-		mes " But in studying, effort is more important than any type of fortune! ";
+		mes "Te han dicho que tu fortuna de estudio fue buena.";
+		mes "Pero en el estudio, el esfuerzo es más importante que cualquier tipo de fortuna!";
 		next;
 		cutin "",255;
 		mes "[Chocarle]";
-		mes " Try your best. Then, see you again! Byyyyyyyyyyyyyyyyeeeee~~byyyyeeee~ ";
+		mes "- ¡No!";
 		close;
 	case 3:// Friends
 		mes "[Chocarle]";
-		mes " Relationships among friends is more difficult than people think! Let's use the cards to try and solve this complicated puzzle of friendship! ";
+		mes "Las relaciones entre amigos es más difícil de lo que la gente piensa! Vamos a usar las cartas para tratar de resolver este complicado rompecabezas de la amistad!";
 		next;
 		.@card_2_buddy = rand(1,33);
 		callsub L_displaycutin, .@card_2_buddy;
@@ -2255,117 +2256,117 @@ payon_in03,75,129,5	script	Poring Fortune Teller	4_M_BIBI,{
 		mes "[Chocarle]";
 		switch(.@card_2_buddy) {
 		case 1:
-			mes " Ah! Your friend has gone crazy! They need the heal of friendship! ";
+			mes "¡Tu amigo se ha vuelto loco, necesitan el san de la amistad!";
 			break;
 		case 2:
-			mes " Mmm! You both have gone crazy. You must overcome it through conversations! ";
+			mes "Ambos se han vuelto locos. ¡Debes superarlo a través de conversaciones!";
 			break;
 		case 3:
-			mes " Agh! You are suffering because of your friend! Try opening your heart and be more lenient! ";
+			mes "¡Estás sufriendo por tu amigo! ¡Intente abrir tu corazón y ser más indulgente!";
 			break;
 		case 4:// Drops Card
-			mes " You even split a pea between friends! Don't be so cruel. Reflect upon yourself and apologize! ";
+			mes "¡Ni siquiera te dividiste un guisante entre amigos! ¡No seas tan cruel!";
 			break;
 		case 5:
-			mes " Oh no! Your friend is ignoring you! Offer a bottle of juice to your friend! Your friendship may come back? ";
+			mes "¡Tu amigo te está ignorando! Ofrézcale una botella de jugo a tu amigo.";
 			break;
 		case 6:
-			mes " Eh!? What kind of friendship is this?! Hurry up and make up! ";
+			mes "¿Qué clase de amistad es esta?";
 			break;
 		case 7:// Mantis Card
-			mes "Oh no?! This person is not your friend, but an enemy! You must be careful! ";
+			mes "¡No! Esta persona no es tu amiga, sino un enemigo, debes tener cuidado.";
 			break;
 		case 8:
-			mes " Your friend is in danger! You must help your friend! ";
+			mes "¡Tu amigo está en peligro!";
 			break;
 		case 9:
-			mes " Your friendship is on the verge of falling apart! Cast a shield around your friendship! ";
+			mes "¡Tu amistad está al borde de desmoronarse! ¡Pongan un escudo alrededor de tu amistad!";
 			break;
 		case 10:// Munak Card
-			mes " One person is left out amongst your friends! Be more friendly! ";
+			mes "¡Una persona se deja fuera entre tus amigos! ¡Sé más amistosa!";
 			break;
 		case 11:
-			mes " Your friend hit you! Don't cry even if it may hurt! Hurry and make up! ";
+			mes "¡Tu amigo te golpeó! ¡No llores aunque pueda doler! ¡Apúrate y inventa!";
 			break;
 		case 12:
-			mes " You must be alone! It must be hard to make friends! Try putting on a brighter face! ";
+			mes "¡Debes estar solo! ¡Debes ser difícil hacer amigos!";
 			break;
 		case 13:// Santa Poring Card
-			mes " Give your friends a present! Your friendship will become deeper! ";
+			mes "¡Dale a tus amigos un regalo! ¡Tu amistad se hará más profunda!";
 			break;
 		case 14:
-			mes " Prepare a hat to cover your friend's large head! They will be moved by your care! ";
+			mes "¡Prepara un sombrero para cubrir la cabeza grande de tu amigo! ¡Serán movidos por tu cuidado!";
 			break;
 		case 15:
-			mes " A friend is waiting for you! Be nice to your friend! ";
+			mes "¡Un amigo te está esperando!";
 			break;
 		case 16:// Soldier Skeleton Card
-			mes " Being close friends despite differences is true friendship! Shelter each other's differences! ";
+			mes "Ser amigos cercanos a pesar de las diferencias es verdadera amistad!";
 			break;
 		case 17:
-			mes " Your misunderstandings will be removed if you take the time to talk! Go have a conversation with your friend! ";
+			mes "¡Tus malentendidos serán eliminados si tomas el tiempo para hablar! ¡Ve a tener una conversación con tu amigo!";
 			break;
 		case 18:
-			mes " When a friend is sick, visit them! They will be happy! For sure! ";
+			mes "Cuando un amigo está enfermo, visite a ellos! Ellos estarán felices!";
 			break;
 		case 19:// Skeleton Card
-			mes " Go out and have some fun with your friend! Your friendship will surely get stronger! ";
+			mes "¡Sal y diviértete con tu amigo! ¡Tu amistad seguramente se fortalecerá!";
 			break;
 		case 20:
-			mes " Give your friend a present! They'll go bragging around town?! ";
+			mes "¡Dale a tu amigo un regalo!";
 			break;
 		case 21:
-			mes " Share your bone with your friend! Sacrifices in friendship are beautiful! ";
+			mes "¡Compartir tu hueso con tu amigo! ¡Los sacrificios en la amistad son hermosos!";
 			break;
 		case 22:// Eddga Card
-			mes " Do anything for your friend! With all your heart and soul! Your friend will be delighted! ";
+			mes "¡Haz algo por tu amigo! ¡Con todo tu corazón y tu alma! ¡Tu amigo estará encantado!";
 			break;
 		case 23:
-			mes " No smoking, even with a friend! Stop smoking for your health! ";
+			mes "¡No fumes, ni siquiera con un amigo! ¡Deja de fumar para tu salud!";
 			break;
 		case 24:
-			mes " You and your friend will encounter hardships! Combine your powers and overcome it! ";
+			mes "¡Tú y tu amigo se encontrarán con dificultades! ¡Combinar tus poderes y superarlo!";
 			break;
 		case 25:// Angeling Card
-			mes " Go on a trip with your friend! Friendship can get stronger in new environments! ";
+			mes "¡Viaja con tu amigo! ¡La amistad puedes ser más fuerte en nuevos ambientes!";
 			break;
 		case 26:
-			mes " Give your friend a ride in a plane! They'll probably fly with joy!? ";
+			mes "¡Dale a tu amigo un paseo en un avión!";
 			break;
 		case 27:
-			mes " Don't forget your friend in heaven! Friendship is eternal! ";
+			mes "¡No olvides a tu amigo en el cielo!";
 			break;
 		case 28:// Poring Card
-			mes " Help your friend's scar. Your friend would greatly appreciate it! ";
+			mes "Ayuda la cicatriz de tu amigo. ¡Tu amigo lo apreciaría mucho!";
 			break;
 		case 29:
-			mes " You even split a slice of an apple among friends! Share more things with your friend! Something good will happen! ";
+			mes "¡Incluso dividiste una rodaja de manzana entre amigos! ¡Compartir más cosas con tu amigo! ¡Algo bueno sucederá!";
 			break;
 		case 30:
-			mes " When your friend is sleeping, think of them! Then there will be progress in your friendship! What do you think~ it means~?! ";
+			mes "Cuando tu amigo esté durmiendo, piensa en ellos! Entonces habrá progreso en tu amistad! ¿Qué crees que significa?";
 			break;
 		case 31:// Poporing Card
-			mes " Don't measure friendship with money! If you do, be careful for there will be a crack in your friendship! ";
+			mes "¡No midas la amistad con el dinero! Si lo haces, ten cuidado porque habrá una grieta en tu amistad!";
 			break;
 		case 32:
-			mes " It seems as if your friend will give you many presents! Look forward to it! ";
+			mes "¡Parece que tu amigo te dará muchos regalos! ¡Aguarda con ansias!";
 			break;
 		case 33:
-			mes " You must be lonely without a friend! A good friend will come along soon! ";
+			mes "¡Debes estar solo sin un amigo! ¡Un buen amigo vendrá pronto!";
 			break;
 		}
 		next;
 		mes "[Chocarle]";
-		mes " Poring fortunetelling works very well when it is about friendship! ";
-		mes " It is the heart of the poring card that earnestly hopes for good friendships! ";
+		mes "¡La fortuna porte funciona muy bien cuando se trata de la amistad!";
+		mes "Es el corazón de la tarjeta de porte que espera fervientemente para buenas amistades!";
 		next;
 		cutin "",255;
 		mes "[Chocarle]";
-		mes " Did you like it? Next time invite your friend! Then byebye!! ";
+		mes "¿Te gustó? ¡La próxima vez invita a tu amigo!";
 		close;
 	case 4:// Future
 		mes "[Chocarle]";
-		mes " If you say fortunetelling! Of course it is about the future! Let's try to figure this out! ";
+		mes "¡Si dices adivinanza, por supuesto que es sobre el futuro, intentemos resolver esto!";
 		next;
 		.@card_2_future = rand(1,33);
 		callsub L_displaycutin, .@card_2_future;
@@ -2373,118 +2374,118 @@ payon_in03,75,129,5	script	Poring Fortune Teller	4_M_BIBI,{
 		mes "[Chocarle]";
 		switch(.@card_2_future) {
 		case 1:
-			mes " Oh no! You are not confident about the future! Trust yourself a little more! Hope! ";
+			mes "¡No confías en el futuro! ¡Confíe un poco más!";
 			break;
 		case 2:
-			mes " Oh! Do you keep on thinking about your death in the future! First, forget about death and live your life! ";
+			mes "¡Sigues pensando en tu muerte en el futuro! ¡Primero, olvida la muerte y vive tu vida!";
 			break;
 		case 3:
-			mes " Cut! You are filled with uncertainty about the future! Let's get rid of this! Wee! It's gone! ";
+			mes "¡Corten! ¡Están llenos de incertidumbre sobre el futuro! ¡Vamos a deshacernos de esto!";
 			break;
 		case 4:// Drops Card
-			mes " Life may seem like a hot and dry desert, but in the future, delicious juice and rest awaits you! ";
+			mes "La vida puedes parecer un desierto caliente y seco, pero en el futuro, delicioso jugo y descanso le espera!";
 				break;
 		case 5:
-			mes " Even in a hot and dry desert, isn't the future happier since you can encounter sweet juice? Put forth your strength! ";
+			mes "Incluso en un desierto caliente y seco, ¿no es el futuro más feliz ya que puedes encontrar el jugo dulce? ¡Ponga tu fuerza!";
 			break;
 		case 6:
-			mes " Don't your troubles disappear watching a poring smile? Your future must be filled with good things! ";
+			mes "¿No desaparecen tus problemas viendo una sonrisa porno? ¡Tu futuro debes estar lleno de cosas buenas!";
 			break;
 		case 7:// Mantis Card
-			mes " There is danger waiting ahead! You should avoid it for now! Take care of yourself! ";
+			mes "¡Hay peligro esperando por delante! ¡Debes evitarlo por ahora! ¡Cuídate!";
 			break;
 		case 8:
-			mes " You must be fearing your future!? Don't worry too much! Think of happy thoughts! ";
+			mes "¡Debes estar temiendo tu futuro! ¡No te preocupes demasiado! Piensa en pensamientos felices.";
 			break;
 		case 9:
-			mes " You may endanger someone in the future! Don't become a bad person~! ";
+			mes "¡Puedes poner en peligro a alguien en el futuro!";
 			break;
 		case 10:// Munak Card
-			mes " You may have to stand alone in the future! Prepare yourself right now! ";
+			mes "¡Quizás tengas que estar solo en el futuro! ¡Prepárate ahora mismo!";
 			break;
 		case 11:
-			mes " Many hardships await you in the future! But you can overcome them! ";
+			mes "¡Muchas dificultades te esperan en el futuro! ¡Pero puedes superarlas!";
 			break;
 		case 12:
-			mes " You might not even be able to buy summer clothes in the future! Don't waste your money! ";
+			mes "¡No puedes comprar ropa de verano en el futuro!";
 			break;
 		case 13:// Santa Poring Card
-			mes " Something exciting may happen! What can it be? Fun! Fun! ";
+			mes "Algo excitante puedes suceder!";
 			break;
 		case 14:
-			mes " Something good might happen on this nice day! You can look forward to it! Yay! ";
+			mes "¡Algo bueno puedes suceder en este buen día!";
 			break;
 		case 15:
-			mes " A splendid event will be held! Go get ready! Look forward to it! ";
+			mes "¡Un evento espléndido se celebrará! ¡Prepárate! ¡Espérate!";
 			break;
 		case 16:// Soldier Skeleton Card
-			mes " You will meet someone new! It will be very interesting! ";
+			mes "¡Te encontrarás con alguien nuevo!";
 			break;
 		case 17:
-			mes " If you go little by little, something good will happen! Sit and take a look around you! ";
+			mes "Si vas poco a poco, algo bueno sucederá! Siéntate y echa un vistazo a tu alrededor!";
 			break;
 		case 18:
-			mes " You get a headache from thinking about the future? Empty your mind! You will feel refreshed! ";
+			mes "¿Te duele la cabeza pensando en el futuro? ¡Vacía tu mente! ¡Te sentirás refrescado!";
 			break;
 		case 19:// Skeleton Card
-			mes " You will become a respectable person in the future! Good job! ";
+			mes "¡Te convertirás en una persona respetable en el futuro! ¡Buen trabajo!";
 			break;
 		case 20:
-			mes " I can see you working hard in the future! What a lively future! ";
+			mes "¡Puedo verte trabajando duro en el futuro! ¡Qué futuro tan animado!";
 			break;
 		case 21:
-			mes " You have a very busy future! Take care of your health! ";
+			mes "¡Tienes un futuro muy ocupado! ¡Cuida tu salud!";
 			break;
 		case 22:// Eddga Card
-			mes " Pick a job where you can work with other people! It will be very rewarding, right? ";
+			mes "Escoge un trabajo donde puedas trabajar con otras personas.";
 			break;
 		case 23:
-			mes " Try doing some volunteer work! It is worthwhile and you will feel good about it, too! ";
+			mes "¡Intente hacer un trabajo voluntario! ¡Vale la pena y también te sentirás bien!";
 			break;
 		case 24:
-			mes " You may become a commander! Mmm~! Kind of scary! ";
+			mes "¡Pueden convertirse en un comandante! ¡Qué miedo!";
 			break;
 		case 25:// Angeling Card
-			mes " Choose a job that involves flying! You show potential! ";
+			mes "¡Elija un trabajo que implica volar! ¡Tú muestra potencial!";
 			break;
 		case 26:
-			mes " Scrumptious ice cream that could even be eaten in heaven! Challenge yourself and get involved in a job making things of that sort! ";
+			mes "¡Crema de hielo que podría incluso ser comido en el cielo! ¡Retirate y participa en un trabajo haciendo cosas de ese tipo!";
 			break;
 		case 27:
-			mes " In the future, things that cannot be done right now will be accomplished! You can look forward to it! ";
+			mes "En el futuro, las cosas que no pueden hacerse ahora mismo serán cumplidas! Puedes esperar a que!";
 			break;
 		case 28:// Poring Card
-			mes " Little things in life will bring you happiness and joy in the future! Even more than now! ";
+			mes "¡Las pequeñas cosas en la vida te traerán felicidad y alegría en el futuro! ¡Más que ahora!";
 			break;
 		case 29:
-			mes " Do what you have to do. Live life to the fullest, even though the world may end tomorrow! ";
+			mes "Haz lo que tengas que hacer. ¡Viva la vida al máximo, aunque el mundo pueda terminar mañana!";
 			break;
 		case 30:
-			mes " You will deal with fruits in the future! How about preparing yourself? ";
+			mes "¡Tratarás con los frutos en el futuro! ¿Qué tal prepararte?";
 			break;
 		case 31:// Poporing Card
-			mes " Your future self will encounter a high wall! Although, I'm not sure what type of building it may be! ";
+			mes "¡Tu futuro yo encontrará una pared alta! Aunque, no estoy seguro de qué tipo de edificio puedes ser!";
 			break;
 		case 32:
-			mes " Green symbolizes peace! Your future seems as if it will be very peaceful! It's a good thing, right? ";
+			mes "¡El verde simboliza la paz! Tu futuro parece como si fuera muy pacífico! Es algo bueno, ¿verdad?";
 			break;
 		case 33:
-			mes " Romance lays ahead in your future! Relax yourself and prepare yourself! ";
+			mes "Romance se pone por delante en tu futuro! Relájate y prepárate!";
 			break;
 		}
 		next;
 		mes "[Chocarle]";
-		mes " What do you think? Has your anxiety been relieved after hearing your fortune? ";
-		mes " This is only a small part of your future! You must discover the rest! ";
+		mes "¿Se ha aliviado tu ansiedad después de escuchar tu fortuna?";
+		mes "¡Esto es sólo una pequeña parte de tu futuro! ¡Debes descubrir el resto!";
 		next;
 		cutin "",255;
 		mes "[Chocarle]";
-		mes " Am I cheesy? I'm just like that! Then, bye~~~~ye~~~ye~~~~!! ";
+		mes "¡Soy tan cursi!";
 		close;
 	case 5:// Fortune
 		mes "[Chocarle]";
-		mes " Mmm! The long awaited time has come! Asking a question about money to the cute Poring! ";
-		mes " Ok! Let's try it! ";
+		mes "¡Ha llegado el tiempo esperado! ¡Preguntando sobre el dinero para el lindo Poring!";
+		mes "¡Vamos a intentarlo!";
 		next;
 		.@card_2_fortune = rand(1,33);
 		callsub L_displaycutin, .@card_2_fortune;
@@ -2492,129 +2493,129 @@ payon_in03,75,129,5	script	Poring Fortune Teller	4_M_BIBI,{
 		mes "[Chocarle]";
 		switch(.@card_2_fortune) {
 		case 1:
-			mes " Uh oh! You're about to be robbed! You must save a little first! ";
+			mes "¡Tienes que salvarte un poco primero!";
 			break;
 		case 2:
-			mes " Kek! Your mind goes blank when you think about money! Think of other thoughts! Forget about money for a while! ";
+			mes "Kek, tu mente se en blanco cuando piensas en dinero, piensa en otros pensamientos, ¡olvídate del dinero por un tiempo!";
 			break;
 		case 3:
-			mes " Bah! This isn't a time to think about money. Calm down and put your mind at ease! ";
+			mes "¡No es un momento para pensar en dinero, cálmate y tranquilízate!";
 			break;
 		case 4:// Drops Card
-			mes " If you look carefully, it is not drinking juice, but underground water through a straw in the ground! Money is hidden where nobody expects! Good luck searching! ";
+			mes "Si miras con cuidado, no es jugo de bebida, pero agua subterránea a través de una paja en el suelo! El dinero está escondido donde nadie espera! Buena suerte búsqueda!";
 			break;
 		case 5:
-			mes " As you can quench your thirst in the dry desert, you can gather money even in this difficult world! ";
+			mes "Como puedes apagar tu sed en el desierto seco, puedes reunir dinero incluso en este mundo difícil!";
 			break;
 		case 6:
-			mes " Just like the juice inside the needles of a cactus, you can still gather wealth though you may be in anguish. You can do it! ";
+			mes "Al igual que el jugo dentro de las agujas de un cactus, todavía puedes reunir riqueza aunque puedas estar en angustia. ¡Puedes hacerlo!";
 			break;
 		case 7:// Mantis Card
-			mes "Agh! Someone is after your possessions! Be careful! ";
+			mes "¡Alguien está detrás de tus posesiones!";
 			break;
 		case 8:
-			mes " Uh oh! Someone is after your money! Take good care of it! ";
+			mes "Alguien está detrás de tu dinero, cuídate.";
 			break;
 		case 9:
-			mes " It says you might be tempted to do something bad to gather money! Don't forget about a kind heart! ";
+			mes "Dice que podrías estar tentado de hacer algo malo para reunir dinero! No te olvides de un corazón amable!";
 			break;
 		case 10:// Munak Card
-			mes " You have hidden money in your clothes! Hidden rich one! Be careful not to be caught! ";
+			mes "¡Tienes dinero escondido en tu ropa! ¡Oculto rico! ¡Ten cuidado de no ser atrapado!";
 			break;
 		case 11:
-			mes " In the future, it seems like you will be kicking money around with your feet like those Porings! Congratulations! ";
+			mes "En el futuro, parece que vas a estar pateando dinero con tus pies como esos Porings!";
 			break;
 		case 12:
-			mes " You must be exhausted! Making money is not the easiest thing to do! But it will be that much more valuable! ";
+			mes "¡Debes estar agotado! Hacer dinero no es lo más fácil de hacer! ¡Pero será mucho más valioso!";
 			break;
 		case 13:// Santa Poring Card
-			mes " Your tendency to spend money is growing! Be careful! Don't be left empty-handed! ";
+			mes "¡Tu tendencia a gastar dinero está creciendo! ¡Ten cuidado!";
 			break;
 		case 14:
-			mes " Use your money to buy something fun! Then good luck will be headed your way! ";
+			mes "¡Usa tu dinero para comprar algo divertido! ¡Entonces la buena suerte se dirigirá a tu manera!";
 			break;
 		case 15:
-			mes " Use your money on something exciting! It looks as if good luck will be headed your way! ";
+			mes "¡Usa tu dinero en algo emocionante! ¡Parece como si la buena suerte se dirigira a tu camino!";
 			break;
 		case 16:// Soldier Skeleton Card
-			mes " It seems like you will have two lucky offerings! Don't miss these two opportunities! ";
+			mes "Parece que tendrás dos ofertas de suerte. ¡No te pierdas estas dos oportunidades!";
 			break;
 		case 17:
-			mes " Doesn't it seem like there should be money in the small wallet? You will have some small income! Save money wisely! ";
+			mes "¿No parece que debería haber dinero en la cartera pequeña? ¡Tendrás algunos ingresos pequeños! ¡Ahorra dinero sabiamente!";
 			break;
 		case 18:
-			mes " So~ empty. Upsetting, but don't worry too much about money! Something better ought to happen! ";
+			mes "Así que vacío, en pie, pero no te preocupes demasiado por el dinero.";
 			break;
 		case 19:// Skeleton Card
-			mes " Someone will return something you lost! What a relief! ";
+			mes "¡Alguien devolverá algo que perdiste!";
 			break;
 		case 20:
-			mes " No need to worry about osteoporosis! Wasn't it a good thing to eat so much calcium? Oops! This isn't about money?! ";
+			mes "No hay necesidad de preocuparse por la osteoporosis! ¿No era algo bueno comer tanto calcio?";
 			break;
 		case 21:
-			mes " Seeing that you work so hard, seems like you will make lots of money! Congratz~! ";
+			mes "¡Ver que trabajas tan duro, parece que ganarás mucho dinero!";
 			break;
 		case 22:// Eddga Card
-			mes " Even if you save money, it disappears like smoke. Don't get too caught up with it! ";
+			mes "Aunque ahorras dinero, desaparece como humo. ¡No te metas demasiado con eso!";
 			break;
 		case 23:
-			mes " It's hard to make money, isn't it? But don't forget the good deeds in life! ";
+			mes "Es difícil ganar dinero, ¿no? ¡Pero no olvides las buenas obras de la vida!";
 			break;
 		case 24:
-			mes " Going around to collect money might lead you to a scary person! Be very careful! ";
+			mes "Ir a recoger dinero podría llevarte a una persona aterradora! Ten mucho cuidado!";
 			break;
 		case 25:// Angeling Card
-			mes " Forget about money and fly~fly! You will feel very refreshed! ";
+			mes "¡Olvídate del dinero y volará! ¡Te sentirás muy refrescado!";
 			break;
 		case 26:
-			mes " Money is like clouds! Instead of money, think about a happy life! ";
+			mes "¡El dinero es como nubes! ¡En vez de dinero, piensa en una vida feliz!";
 			break;
 		case 27:
-			mes " Even if it may seem pointless, if you persist, you will be able to make lots of money! You can do it! ";
+			mes "Incluso si puedes parecer inútil, si persiste, tú será capaz de hacer mucho dinero! Tú puedes hacerlo!";
 			break;
 		case 28:// Poring Card
-			mes " Don't neglect the trivial things on the floor! If you keep an open heart like that, you will be able to collect money! ";
+			mes "¡No descuides las cosas triviales en el suelo! Si mantienes un corazón abierto así, podrás cobrar dinero!";
 			break;
 		case 29:
-			mes " If you work with something that is related to mushrooms or apples, a good fortune awaits you! What kind of work would that be? ";
+			mes "Si trabajas con algo relacionado con hongos o manzanas, ¡te espera una buena fortuna! ¿Qué clase de trabajo sería ese?";
 			break;
 		case 30:
-			mes " How can you think of money looking at such a peaceful card! That's not nice! Sniff..sniffles! Anyhow, it seems like you will gather much fortune! ";
+			mes "¡Cómo puedes pensar en el dinero mirando una tarjeta tan pacífica! ¡Eso no es bueno! Sniff..sniffles! De todos modos, parece que vas a reunir mucha fortuna!";
 			break;
 		case 31:// Poporing Card
-			mes " You have many fine stones! You will prosper if you are involved in this industry! ";
+			mes "¡Tienes muchas piedras preciosas! ¡Prosperarás si estás involucrado en esta industria!";
 			break;
 		case 32:
-			mes " It is an indication that you will prosper! No need to worry now! ";
+			mes "¡Es una indicación de que prosperarás! ¡No hay necesidad de preocuparte ahora!";
 			break;
 		case 33:
-			mes " You will collect many treasures! But the problem is protecting all of it! ";
+			mes "¡Recogerás muchos tesoros! ¡Pero el problema es protegerlo todo!";
 			break;
 		}
 		next;
 		mes "[Chocarle]";
-		mes " There is something you need to keep in mind after being told a fortune about wealth! ";
-		mes " Money does not automatically come to one without effort! No matter how good the fortune, you must work diligently! ";
+		mes "Hay algo que necesitas tener en cuenta después de que te digan una fortuna sobre la riqueza!";
+		mes "¡El dinero no llega automáticamente a uno sin esfuerzo! No importa cuán buena sea la fortuna, debes trabajar diligentemente!";
 		next;
 		cutin "",255;
 		mes "[Chocarle]";
-		mes " Bear that in mind! Then, until we meet again.. *poof*! ";
+		mes "¡Tengamos en cuenta eso!";
 		close;
 	}
 
 L_displaycutin:
 	.@arg = getarg(0);
-	if (.@arg < 4) cutin "°í½ºÆ®¸µÄ«µå",4;		// Ghostring Card
-	else if (.@arg < 7) cutin "µå·ÓÇÁ½ºÄ«µå",4;	// Drops Card
-	else if (.@arg < 10) cutin "¸ÇÆ¼½ºÄ«µå",4;	// Mantis Card
-	else if (.@arg < 13) cutin "¹«³«Ä«µå",4;		// Munak Card
-	else if (.@arg < 16) cutin "»êÅ¸Æ÷¸µÄ«µå",4;	// Santa Poring Card
-	else if (.@arg < 19) cutin "¼ÖÁ®½ºÄÌÅæÄ«µå",4;// Soldier Skeleton Card
-	else if (.@arg < 22) cutin "½ºÄÌ·¹ÅæÄ«µå",4;	// Skeleton Card
-	else if (.@arg < 25) cutin "¿¡µå°¡Ä«µå",4;	// Eddga Card
-	else if (.@arg < 28) cutin "¿£Á©¸µÄ«µå",4;	// Angeling Card
-	else if (.@arg < 31) cutin "Æ÷¸µÄ«µå",4;		// Poring Card
-	else cutin "Æ÷Æ÷¸µÄ«µå",4;// Poporing Card
+	if (.@arg < 4) cutin "??????????",4;		// Ghostring Card
+	else if (.@arg < 7) cutin "??????????",4;	// Drops Card
+	else if (.@arg < 10) cutin "????????",4;	// Mantis Card
+	else if (.@arg < 13) cutin "???????",4;		// Munak Card
+	else if (.@arg < 16) cutin "??????????",4;	// Santa Poring Card
+	else if (.@arg < 19) cutin "?????????????",4;// Soldier Skeleton Card
+	else if (.@arg < 22) cutin "??????????",4;	// Skeleton Card
+	else if (.@arg < 25) cutin "???????",4;	// Eddga Card
+	else if (.@arg < 28) cutin "?????????",4;	// Angeling Card
+	else if (.@arg < 31) cutin "???????",4;		// Poring Card
+	else cutin "?????????",4;// Poporing Card
 	return;
 }
 	
@@ -2625,14 +2626,14 @@ payon_in03,118,119,1	script	Ascetic	4W_F_01,2,2,{
 	next;
 	mes "[Kissy-Kissy]";
 	mes "I decided to become a fortune teller";
-	mes "when I was young and came to the city";
-	mes "and devoted myself to training.";
-	mes "I was in agony because of my slow progress.";
+	mes "cuando era joven y llegué a la ciudad";
+	mes "y me dedicé a entrenar.";
+	mes "Estaba en agonía por mi lento progreso.";
 	next;
 	mes "[Kissy-Kissy]";
-	mes "I came because I heard many ";
-	mes "fortunetellers gather here in Payon,";
-	mes "but nobody will tell me anything~";
+	mes "Vine porque escuché muchos";
+	mes "Los adivinos se reúnen aquí en Payon,";
+	mes "pero nadie me dirá nada";
 	mes "Waaah~ so sad~";
 	next;
 	mes "[Kissy-Kissy]";
