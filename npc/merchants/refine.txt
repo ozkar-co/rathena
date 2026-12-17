@@ -26,13 +26,14 @@ geffen_in,110,172,0	script	Christopher#1	63,{
 	mes "Bienvenido al Taller de Christopher. Puedes conseguir todo para forjar aquí. Qué negocio";
 	mes "¿Me traes?";
 	next;
-	switch(select("Comprar Anvil:Comprar herramienta:Comprar metal:Purificar menas:Cancelar")") {
+	switch(select("Comprar Anvil:Comprar herramienta:Comprar metal:Purificar menas:Cancelar")) {
 	case 1:
 		mes "[Christopher Guillenrow]";
 		mes "Un mejor Anvil te da una oportunidad para hacer mejores armas, ¿sabes? Pero te costarán más zeny. Sácalo del pecho de una vez y compra lo que mejor se adapte a tus propósitos.";
 		next;
-		switch(select("Anvil - 30.000 zeny:Oridecon Anvil - 120.000 zeny:Golden Anvil - 300.000 zeny:Mejor Anvil que los otros.:Cancelar.") {
-Caso 1:si") {
+		switch(select("Anvil - 30.000 zeny:Oridecon Anvil - 120.000 zeny:Golden Anvil - 300.000 zeny:Mejor Anvil que los otros.:Cancelar.")) {
+		case 1:
+			if (Zeny < 30000) {
 				mes "[Christopher Guillenrow]";
 				mes "No creo que pueda dejarte tener esto con los zeny que tienes. No puedo perderme dinero por tu culpa.";
 				close;
@@ -80,7 +81,7 @@ Caso 1:si") {
 		mes "[Christopher Guillenrow]";
 		mes "Un herrero respetable utiliza herramientas finas. Puedes convertirte en uno de esos conmigo, Stuff. Elige lo que quieras.";
 		next;
-		switch(select("Mini-Furnace - 150 zeny:Hierro martillo - 1000 zeny:Martillo de oro - 3000 zeny:Martillo Oridecon - 5000 zeny:Cancelar.")") {
+		switch(select("Mini-Furnace - 150 zeny:Hierro martillo - 1000 zeny:Martillo de oro - 3000 zeny:Martillo Oridecon - 5000 zeny:Cancelar.")) {
 		case 1:
 			mes "[Christopher Guillenrow]";
 			mes "¡Es una herramienta muy necesaria para refinar metales! ¿Cuántos deseas comprar? Si quieres renunciar, escriba el número '0.'";
@@ -159,7 +160,7 @@ Caso 1:si") {
 		mes "[Christopher Guillenrow]";
 		mes "Preparando cada Metal, y sólo los de alta calidad. ¿Cuál necesita?";
 		next;
-		switch(select("Phracon - 200z.:Emveretarcon - 1000z.:Cancelar.")") {
+		switch(select("Phracon - 200z.:Emveretarcon - 1000z.:Cancelar.")) {
 		case 1:
 			mes "[Christopher Guillenrow]";
 			mes "¿Cuántos deseas comprar? Si no quieres nada, escriba el número como '0.'";
@@ -245,8 +246,9 @@ Caso 1:si") {
 		mes "[Christopher Guillenrow]";
 		mes "Puedo purificar a Oridecon y a Elunium. - ¿Qué? Bueno... ¿Cuál quieres hacer?";
 		next;
-		switch(select("Hacer Oridecon:Hacer Elunium:Cancelar.") {
-Caso 1:si (cuarto(756)") {
+		switch(select("Hacer Oridecon:Hacer Elunium:Cancelar.")) {
+		case 1:
+			if (countitem(756) < 5) {
 				mes "[Christopher Guillenrow]";
 				mes "Te lo dije, necesito 5 o'los rudos Oridecons fer un Oridecon.";
 				close;
@@ -299,14 +301,15 @@ ein_in01,38,29,0	script	Paul Spanner	63,{
 	mes "En mi tienda encontrarás todo lo que necesitas para forjar.";
 	mes "Dime lo que necesitas.";
 	next;
-	switch(select("Comprar Anvil.:Comprar artículos de forja.:Compra Metal.:Ores de Proceso.:Deja.")") {
+	switch(select("Comprar Anvil.:Comprar artículos de forja.:Compra Metal.:Ores de Proceso.:Deja.")) {
 	case 1:
 		mes "[Paul Spanner]";
 		mes "Anvil es el elemento más necesario para los herreros.";
 		mes "Ya que usarás un Anvil más de una vez, será mejor que compres uno agradable.";
 		next;
-		switch(select("Anvil - 30.000z.:Oridecon Anvil - 120.000z.:Golden Anvil - 300.000z.:Necesito un mal mejor.:Cancelar.") {
-Caso 1:si") {
+		switch(select("Anvil - 30.000z.:Oridecon Anvil - 120.000z.:Golden Anvil - 300.000z.:Necesito un mal mejor.:Cancelar.")) {
+		case 1:
+			if (Zeny < 30000) {
 				mes "[Paul Spanner]";
 				mes "¡Con tanto dinero, ni siquiera puedes comprar un mal de juguete!";
 				close;
@@ -356,7 +359,7 @@ Caso 1:si") {
 		mes "Necesitas varios materiales para procesar ores y forjar armas.";
 		mes "Tengo todo lo que necesitas. Echa un vistazo.";
 		next;
-		switch(select("Mini horno - 150z.:Hierro Hammer - 1000z.:Golden Hammer - 3000z.:Oridecon Hammer - 5.000z.:Cancelar.")") {
+		switch(select("Mini horno - 150z.:Hierro Hammer - 1000z.:Golden Hammer - 3000z.:Oridecon Hammer - 5.000z.:Cancelar.")) {
 		case 1:
 			.@item = 612;
 			.@item_cost = 150;
@@ -425,7 +428,7 @@ Caso 1:si") {
 		mes "Tengo metal de alta calidad.";
 		mes "Entonces, ¿qué metal te gustaría comprar?";
 		next;
-		switch(select("Phracon - 200z.:Emveretarcon - 1,000z.:Deja.")") {
+		switch(select("Phracon - 200z.:Emveretarcon - 1,000z.:Deja.")) {
 		case 1:
 			.@item = 1010;
 			.@item_price = 200;
@@ -479,8 +482,9 @@ Caso 1:si") {
 		mes "Puedo procesar Oridecon y Elunium para ti.";
 		mes "Necesitas 5 ores para procesarlos en un Oridecon o Elunium.";
 		mes "Entonces, ¿cuál quieres procesar?";
-		switch(select("Oridecon:Elunium:Quit.") {
-Caso 1:si (cuarto(756)") {
+		switch(select("Oridecon:Elunium:Quit.")) {
+		case 1:
+			if (countitem(756) < 5) {
 				mes "[Paul Spanner]";
 				mes "Necesitas 5 ores para procesarlos en un Oridecon puro.";
 				close;
@@ -648,7 +652,7 @@ function	script	refinemain	{
 		mes "No creo que pueda refinar ningún objeto que tengas...";
 		close;
 	}
-	.@part = .@indices[select(".@menu$")];
+	.@part = .@indices[select(.@menu$)];
 
 	if(!getequipisequiped(.@part)) { //custom check
 		mes "["+ .@npc_name$ +"]";
@@ -758,7 +762,7 @@ function	script	refinemain	{
 		mes "una tarifa de servicio" + .@price + " Zeny.";
 		mes "¿De verdad quieres continuar?";
 		next;
-		if(select("Sí.:No") == 2"){
+		if(select("Sí.:No") == 2){
 			mes "["+ .@npc_name$ +"]";
 			mes "Sí...";
 			mes "No hay necesidad de";
@@ -787,7 +791,7 @@ function	script	refinemain	{
 			mes "^FF0000perder esta arma^000000 para siempre.";
 			mes "¿Aún quieres refinar?";
 			next;
-			if(select("Sí.:No") == 2"){
+			if(select("Sí.:No") == 2){
 				mes "["+ .@npc_name$ +"]";
 				mes "Estoy totalmente de acuerdo...";
 				mes "Podría ser un gran refinador, pero a veces incluso cometo errores.";
@@ -1011,7 +1015,7 @@ function	script	phramain	{
 	mes "Armas y^007777Emveretarcon^000000";
 	mes "para armas de nivel 2.";
 	next;
-	switch(select("Phracon - 200 Zeny:Emveretarcon - 1000 Zeny:Preguntar sobre otros metales")") {
+	switch(select("Phracon - 200 Zeny:Emveretarcon - 1000 Zeny:Preguntar sobre otros metales")) {
 	case 1:
 		.@material = 1010;
 		.@price = 200;
@@ -1125,8 +1129,9 @@ function	script	orimain	{
 	mes "5 Piedras Rough para hacer";
 	mes "1 puro para ti.";
 	next;
-	switch(select("Hacer Oridecon:Hacer Elunium:Preguntar sobre Piedras encantadas") {
-Caso 1:(tema(756)") {
+	switch(select("Hacer Oridecon:Hacer Elunium:Preguntar sobre Piedras encantadas")) {
+	case 1:
+		if (countitem(756) > 4) {
 			delitem 756,5; //Oridecon_Stone
 			getitem 984,1; // Oridecon
 			mes "["+ .@npc_name$ +"]";
@@ -1259,7 +1264,7 @@ function	script	repairmain	{
 	mes "Puedes contar conmigo.";
 	mes "para reparaciones de artículos!";
 	next;
-	switch(select("En realidad, tengo algunos artículos...:Ninguno en este momento.")") {
+	switch(select("En realidad, tengo algunos artículos...:Ninguno en este momento.")) {
 	case 1:
 		.@checkitem = 1;
 		while (1) {
@@ -1289,8 +1294,9 @@ function	script	repairmain	{
 		mes "["+ .@npc_name$ +"]";
 		mes "Cada reparación cuesta " + .@repairprice + " Zeny. Reparar todos tus objetos dañados costaría " + .@totalcost + " Zeny. ¿Quieres repararlos?";
 		next;
-		switch(select("Sí.:No") {
-Caso 1:si (Zeny)") {
+		switch(select("Sí.:No")) {
+		case 1:
+			if (Zeny < .@totalcost) {
 				mes "["+ .@npc_name$ +"]";
 				mes "Whoa whoa...";
 				mes "¡Revisa tu billetera antes de recibir la factura de reparación! No puedo reparar nada porque no tienes suficiente Zeny.";
