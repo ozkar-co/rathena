@@ -65,13 +65,13 @@ prt_fild03,203,41,3	script	Macaco	YOYO,{
 	set .@verb$, .@verbs$[.@verb_idx];
 	
 	mes .npc_name$;
-	mes "* mira " + .@verb$ + " tu " + .@item_name$ + " *";
+	mes "* mira ' + .@verb$ + ' tu ' + .@item_name$ + ' *";
 	mes "uuh uuh... ooh ooh!";
 	next;
 	
 	// Usuario decide si ofrecerla
 	mes .npc_name$;
-	mes "El macaco quiere tu " + .@item_name$ + ".";
+	mes "El macaco quiere tu ' + .@item_name$ + '.";
 	mes "¿Qué haces?";
 	set .@player_choice, select("Ofrecerle tu " + .@item_name$, "Cambiar de idea");
 	
@@ -84,7 +84,7 @@ prt_fild03,203,41,3	script	Macaco	YOYO,{
 	// El usuario ofrece la fruta
 	next;
 	mes .npc_name$;
-	mes "Le muestras tu " + .@item_name$ + " al macaco";
+	mes "Le muestras tu ' + .@item_name$ + ' al macaco";
 	next;
 	
 	// Seleccionar cantidad aleatoria (1-20)
@@ -99,7 +99,7 @@ prt_fild03,203,41,3	script	Macaco	YOYO,{
 	set .@plural$, (.@amount_offered == 1) ? "" : "s";
 	
 	mes .npc_name$;
-	mes "* arranca ferozmente " + .@amount_offered + " " + .@item_name$ + .@plural$ + " de tu mano *";
+	mes "* arranca ferozmente ' + .@amount_offered + ' ' + .@item_name$ + .@plural$ + ' de tu mano *";
 	
 	delitem .@item_name$, .@amount_offered;
 	next;
@@ -142,7 +142,7 @@ prt_fild03,203,41,3	script	Macaco	YOYO,{
 	set .@reward_plural$, (.@reward_amount == 1) ? "" : "s";
 	
 	mes .npc_name$;
-	mes "* mastica felizmente y te ofrece " + .@reward_amount + " " + .@reward_item$ + .@reward_plural$ + " *";
+	mes "* mastica felizmente y te ofrece ' + .@reward_amount + ' ' + .@reward_item$ + .@reward_plural$ + ' *";
 	mes "ooh ooh... uh uh";
 	
 	getitem .@reward_item$, .@reward_amount;

@@ -16,7 +16,7 @@
 //= 1.1 Kagerou/Oboro support (Class -> BaseClass) [Euphy]
 //============================================================
 
-hu_fild01,140,163,5	script	Guardián de la torre	852,3,3,{
+hu_fild01,140,163,5	script	Guardián de la torre::Tower Keeper	852,3,3,{
 	mes "[Gatei]";
 	mes "Saludos, aventurero.";
 	mes "Soy Gatei Knumm, guardián.";
@@ -162,7 +162,7 @@ OnTouch_:
 	close;
 }
 
-tha_t01,149,78,4	script	Guía	90,{
+tha_t01,149,78,4	script	Guía::Guide	90,{
 	if (thana_tower == 0) {
 		mes "[Ditze]";
 		mes "Bienvenido a la Torre Thanatos.";
@@ -411,7 +411,7 @@ L_Contract:
 	}
 }
 
-tha_t01,140,78,4	script	Guía#reward	831,{
+tha_t01,140,78,4	script	Guía#reward::Guide#reward	831,{
 	mes "[Liei]";
 	if (thana_tower == 0) {
 		mes "Buen día, soy";
@@ -464,7 +464,7 @@ tha_t01,140,78,4	script	Guía#reward	831,{
 	mes "[Liei]";
 	if (!countitem(.@Items[.@i])) {
 		mes "Lo siento, pero tú no eres";
-		mes "carrying any "+callfunc("F_GetPlural",getitemname(.@Items[.@i]))+".";
+		mes "carrying any "+callfunc('F_GetPlural',getitemname(.@Items[.@i]))+".";
 		mes "Por favor, revise su inventario";
 		mes "una vez más, y luego ven";
 		mes "a mí para redimir tus artículos";
@@ -514,7 +514,7 @@ tha_t01,140,78,4	script	Guía#reward	831,{
 	}
 }
 
-tha_t02,231,161,5	script	Guía de entrada	874,{
+tha_t02,231,161,5	script	Guía de entrada::Entrance Guide	874,{
 	mes "[Nacarado]";
 	if (thana_tower == 0) {
 		mes "Estás frente a la entrada del Tercer Piso. Solo contratado";
@@ -891,7 +891,7 @@ OnTimer30000:
 	end;
 }
 
-tha_t03,67,70,0	script	Dispositivo rúnico#tt1	111,4,4,{
+tha_t03,67,70,0	script	Dispositivo rúnico#tt1::Rune Device#tt1	111,4,4,{
 	if ((countitem(7421) == 0) && (countitem(7426) == 0)) {
 		mes "^3355FFUn campo misterioso de";
 		mes "la energía parece rodear";
@@ -1009,7 +1009,7 @@ L_Key:
 	}
 }
 
-tha_t04,195,195,0	script	Dispositivo rúnico#tt2	111,3,3,{
+tha_t04,195,195,0	script	Dispositivo rúnico#tt2::Rune Device#tt2	111,3,3,{
 	if ((countitem(7422) == 0) && (countitem(7427) == 0)) {
 		mes "^3355FFEncuentras una pantalla";
 		mes "con tres pequeños paneles y";
@@ -1060,7 +1060,7 @@ tha_t04,195,195,0	script	Dispositivo rúnico#tt2	111,3,3,{
 			set .@retry, .@retry + 1;
 			mes "[Pantalla]";
 			mes "Has ingresado...";
-			mes "^0000ff" + .@input100 + "^000000, ^0000ff" + .@input10 + "^000000, ^0000ff" + (.@input % 10) + "^000000";
+			mes "^0000ff' + .@input100 + '^000000, ^0000ff' + .@input10 + '^000000, ^0000ff' + (.@input % 10) + '^000000";
 			mes " ";
 			mes "Calculando Resultados...";
 			mes "Por favor, espera un momento...";
@@ -1134,16 +1134,16 @@ tha_t04,195,195,0	script	Dispositivo rúnico#tt2	111,3,3,{
 				mes "[Pantalla]";
 				mes "Número correcto";
 				mes "en el lugar correcto";
-				mes "in sequence total: ^FF0000" + .@strike + "^000000";
+				mes "in sequence total: ^FF0000' + .@strike + '^000000";
 				mes " ";
-				mes "Correct number total: ^FF0000" + .@ball + "^000000";
+				mes "Correct number total: ^FF0000' + .@ball + '^000000";
 				next;
 				if (.@retry > 4) {
 					mes "[Pantalla]";
 					mes "Número correcto";
 					mes "autorización";
 					mes "la secuencia fue...";
-					mes "^ff0000" + .@yagu100 + "^000000, ^ff0000" + .@yagu10 + "^000000, ^ff0000" + .@yagu1 + "^000000";
+					mes "^ff0000' + .@yagu100 + '^000000, ^ff0000' + .@yagu10 + '^000000, ^ff0000' + .@yagu1 + '^000000";
 					mes "Número de autorización";
 					mes "cambiará al reintentar.";
 					close;
@@ -1160,7 +1160,7 @@ OnTouch_:
 	end;
 }
 
-tha_t05,62,179,0	script	Estatua brillante#tt3	111,3,3,{
+tha_t05,62,179,0	script	Estatua brillante#tt3::Brilliant Statue#tt3	111,3,3,{
 	if ((countitem(7423) == 0) && (countitem(7428) == 0)) {
 		mes "Puedo sentir algo de poder mágico de esta hermosa estatua de piedra.";
 		mes "Hay una pequeña grieta entre las alas.";
@@ -1245,7 +1245,7 @@ OnTouch_:
 	end;
 }
 
-tha_t06,226,230,0	script	Estatua brillante#tt4	111,3,3,{
+tha_t06,226,230,0	script	Estatua brillante#tt4::Brilliant Statue#tt4	111,3,3,{
 	if ((countitem(7424) == 0) && (countitem(7429) == 0)) {
 		mes "Puedo sentir algo de poder mágico de esta brillante estatua.";
 		mes "Este debe ser uno de los sellos.";
@@ -1517,7 +1517,7 @@ OnTouch_:
 	end;
 }
 
-tha_t06,204,181,0	script	Espada espléndida#tt5	111,3,3,{
+tha_t06,204,181,0	script	Espada espléndida#tt5::Splendid Sword#tt5	111,3,3,{
 	if ((countitem(7425) == 0) && (countitem(7430) == 0)) {
 		mes "Una espada vieja y desgastada cuelga sobre la espléndida mesa.";
 		mes "Emite un aura sombría.";
@@ -1658,7 +1658,7 @@ OnTimer2400000:
 	end;
 }
 
-tha_t08,90,153,0	script	Cristal brillante#tt_r1	844,{
+tha_t08,90,153,0	script	Cristal brillante#tt_r1::Shining Crystal#tt_r1	844,{
 	if (countitem(7421) > 0) {
 		mes "La bola de cristal está emitiendo un poder misterioso.";
 		next;
@@ -1688,11 +1688,11 @@ OnEnable:
 	enablenpc();
 	end;
 }
-tha_t08,90,62,0	duplicate(Shining Crystal#tt_r1)	Cristal brillante#tt_r2	844
-tha_t08,49,59,0	duplicate(Shining Crystal#tt_r1)	Cristal brillante#tt_r3	844
-tha_t08,49,144,0	duplicate(Shining Crystal#tt_r1)	Cristal brillante#tt_r4	844
+tha_t08,90,62,0	duplicate(Shining Crystal#tt_r1)	Cristal brillante#tt_r2::Shining Crystal#tt_r2	844
+tha_t08,49,59,0	duplicate(Shining Crystal#tt_r1)	Cristal brillante#tt_r3::Shining Crystal#tt_r3	844
+tha_t08,49,144,0	duplicate(Shining Crystal#tt_r1)	Cristal brillante#tt_r4::Shining Crystal#tt_r4	844
 
-tha_t08,49,153,0	script	Cristal brillante#tt_y1	844,{
+tha_t08,49,153,0	script	Cristal brillante#tt_y1::Shining Crystal#tt_y1	844,{
 	if (countitem(7422) > 0) {
 		mes "La bola de cristal está emitiendo un poder misterioso.";
 		next;
@@ -1722,11 +1722,11 @@ OnEnable:
 	enablenpc();
 	end;
 }
-tha_t08,90,150,0	duplicate(Shining Crystal#tt_y1)	Cristal brillante#tt_y2	844
-tha_t08,90,59,0	duplicate(Shining Crystal#tt_y1)	Cristal brillante#tt_y3	844
-tha_t08,49,56,0	duplicate(Shining Crystal#tt_y1)	Cristal brillante#tt_y4	844
+tha_t08,90,150,0	duplicate(Shining Crystal#tt_y1)	Cristal brillante#tt_y2::Shining Crystal#tt_y2	844
+tha_t08,90,59,0	duplicate(Shining Crystal#tt_y1)	Cristal brillante#tt_y3::Shining Crystal#tt_y3	844
+tha_t08,49,56,0	duplicate(Shining Crystal#tt_y1)	Cristal brillante#tt_y4::Shining Crystal#tt_y4	844
 
-tha_t08,49,65,0	script	Cristal brillante#tt_b1	844,{
+tha_t08,49,65,0	script	Cristal brillante#tt_b1::Shining Crystal#tt_b1	844,{
 	if (countitem(7423) > 0) {
 		mes "La bola de cristal está emitiendo un poder misterioso.";
 		next;
@@ -1756,11 +1756,11 @@ OnEnable:
 	enablenpc();
 	end;
 }
-tha_t08,49,150,0	duplicate(Shining Crystal#tt_b1)	Cristal brillante#tt_b2	844
-tha_t08,90,147,0	duplicate(Shining Crystal#tt_b1)	Cristal brillante#tt_b3	844
-tha_t08,90,56,0	duplicate(Shining Crystal#tt_b1)	Cristal brillante#tt_b4	844
+tha_t08,49,150,0	duplicate(Shining Crystal#tt_b1)	Cristal brillante#tt_b2::Shining Crystal#tt_b2	844
+tha_t08,90,147,0	duplicate(Shining Crystal#tt_b1)	Cristal brillante#tt_b3::Shining Crystal#tt_b3	844
+tha_t08,90,56,0	duplicate(Shining Crystal#tt_b1)	Cristal brillante#tt_b4::Shining Crystal#tt_b4	844
 
-tha_t08,90,65,0	script	Cristal brillante#tt_g1	844,{
+tha_t08,90,65,0	script	Cristal brillante#tt_g1::Shining Crystal#tt_g1	844,{
 	if (countitem(7424) > 0) {
 		mes "La bola de cristal está emitiendo un poder misterioso.";
 		next;
@@ -1790,11 +1790,11 @@ OnEnable:
 	enablenpc();
 	end;
 }
-tha_t08,49,62,0	duplicate(Shining Crystal#tt_g1)	Cristal brillante#tt_g2	844
-tha_t08,49,147,0	duplicate(Shining Crystal#tt_g1)	Cristal brillante#tt_g3	844
-tha_t08,90,144,0	duplicate(Shining Crystal#tt_g1)	Cristal brillante#tt_g4	844
+tha_t08,49,62,0	duplicate(Shining Crystal#tt_g1)	Cristal brillante#tt_g2::Shining Crystal#tt_g2	844
+tha_t08,49,147,0	duplicate(Shining Crystal#tt_g1)	Cristal brillante#tt_g3::Shining Crystal#tt_g3	844
+tha_t08,90,144,0	duplicate(Shining Crystal#tt_g1)	Cristal brillante#tt_g4::Shining Crystal#tt_g4	844
 
-tha_t12,161,57,0	script	Estatua religiosa oro#tt	111,{
+tha_t12,161,57,0	script	Estatua religiosa oro#tt::Gold Religious Statue#tt	111,{
 	if ($@thana_summon == 0) {
 		if (countitem(7427) > 0) {
 			mes "Es una estatua que emite una luz dorada.";
@@ -1824,7 +1824,7 @@ tha_t12,161,57,0	script	Estatua religiosa oro#tt	111,{
 	close;
 }
 
-tha_t12,154,17,0	script	Estatua sabio verde#tt	111,{
+tha_t12,154,17,0	script	Estatua sabio verde#tt::Green Wiseman Statue#tt	111,{
 	if ($@thana_summon == 1) {
 		if (countitem(7429) > 0) {
 			mes "Una estatua emite luz verde.";
@@ -1854,7 +1854,7 @@ tha_t12,154,17,0	script	Estatua sabio verde#tt	111,{
 	close;
 }
 
-tha_t12,103,17,0	script	Estatua Ángel Azul#tt	111,{
+tha_t12,103,17,0	script	Estatua Ángel Azul#tt::Blue Angel Statue#tt	111,{
 	if ($@thana_summon == 2) {
 		if (countitem(7428) > 0) {
 			mes "Una estatua de ángel está cubierta por una luz azul.";
@@ -1884,7 +1884,7 @@ tha_t12,103,17,0	script	Estatua Ángel Azul#tt	111,{
 	close;
 }
 
-tha_t12,96,57,0	script	Estatua Cab. Sangriento#tt	111,{
+tha_t12,96,57,0	script	Estatua Cab. Sangriento#tt::Bloody Knight Statue#tt	111,{
 	if ($@thana_summon == 3) {
 		if (countitem(7426) > 0) {
 			mes "Una estatua brilla como sangre.";
@@ -1914,7 +1914,7 @@ tha_t12,96,57,0	script	Estatua Cab. Sangriento#tt	111,{
 	close;
 }
 
-tha_t12,129,86,0	script	Estatua Diablo Oscuro#tt	111,{
+tha_t12,129,86,0	script	Estatua Diablo Oscuro#tt::Dark Devil Statue#tt	111,{
 	if ($@thana_summon == 4) {
 		if (countitem(7430) > 0) {
 			mes "Una estatua del diablo emite una luz oscura.";
@@ -2082,7 +2082,7 @@ OnTimer3000:
 	end;
 }
 
-thana_boss,217,167,3	script	Sello de memoria#tt1	1711,3,3,{
+thana_boss,217,167,3	script	Sello de memoria#tt1::Memory Seal#tt1	1711,3,3,{
 	end;
 OnEnable:
 	hideoffnpc strnpcinfo(0);
@@ -2161,9 +2161,9 @@ OnMyMobDead:
 		mapwarp "thana_boss","thana_boss",141,228;
 	end;
 }
-thana_boss,202,75,3	duplicate(Memory Seal#tt1)	Sello de memoria#tt2	1712,3,3
-thana_boss,80,76,7	duplicate(Memory Seal#tt1)	Sello de memoria#tt3	1709,3,3
-thana_boss,62,171,5	duplicate(Memory Seal#tt1)	Sello de memoria#tt4	1710,3,3
+thana_boss,202,75,3	duplicate(Memory Seal#tt1)	Sello de memoria#tt2::Memory Seal#tt2	1712,3,3
+thana_boss,80,76,7	duplicate(Memory Seal#tt1)	Sello de memoria#tt3::Memory Seal#tt3	1709,3,3
+thana_boss,62,171,5	duplicate(Memory Seal#tt1)	Sello de memoria#tt4::Memory Seal#tt4	1710,3,3
 
 thana_boss,141,228,0	script	#thanatos_seal	139,3,3,{
 	end;
@@ -2204,7 +2204,7 @@ OnTimer16000:
 	end;
 }
 
-thana_boss,141,235,3	script	Sello de memoria#tt5	1708,{
+thana_boss,141,235,3	script	Sello de memoria#tt5::Memory Seal#tt5	1708,{
 	end;
 OnInit:
 	disablenpc "Memory Seal#tt5";
@@ -2290,7 +2290,7 @@ OnTimer7200000:
 
 tha_scene01,30,30,0	warp	scene	1,1,tha_scene01,131,220
 tha_t04,81,36,0	warp	to 5th Floor	1,1,tha_t05,62,8
-tha_t06,119,120,0	script	al 7.º piso	45,1,1,{
+tha_t06,119,120,0	script	al 7.º piso::to 7th Floor	45,1,1,{
 	end;
 OnTouch:
 	if ((eaclass()&(EAJL_2|EAJL_UPPER)) || (eaclass()&EAJL_THIRD) || ((Class == Job_Super_Novice || Class == Job_Taekwon || Class == Job_Star_Gladiator || Class == Job_Soul_Linker || BaseClass == Job_Ninja || Class == Job_Gunslinger || Class == Job_Summoner) && BaseLevel > 94)) {

@@ -755,7 +755,7 @@ function	script	refinemain	{
 		mes "["+ .@npc_name$ +"]";
 		mes "Para refinar esto necesito";
 		mes "uno^003366"+getitemname(.@material)+"^000000and";
-		mes "una tarifa de servicio" + .@price + " Zeny.";
+		mes "una tarifa de servicio' + .@price + ' Zeny.";
 		mes "¿De verdad quieres continuar?";
 		next;
 		if(select("Sí.:No") == 2"){
@@ -890,7 +890,7 @@ function	script	refinemain	{
 		if(.@refinecheck > .@safe) {
 			.@refinecheck = .@refinecheck - .@safe;
 			mes "["+ .@npc_name$ +"]";
-			mes "Esto intentará refinar el equipo" + .@refinecheck + " times past the safe limit. Your equipment may be destroyed... is that ok?";
+			mes "Esto intentará refinar el equipo' + .@refinecheck + ' times past the safe limit. Your equipment may be destroyed... is that ok?";
 			next;
 			if(select("Sí...","No...") == 2){
 				mes "["+ .@npc_name$ +"]";
@@ -907,7 +907,7 @@ function	script	refinemain	{
 	}
 	.@fullprice = .@price * .@refinecnt;
 	mes "["+ .@npc_name$ +"]";
-	mes "Eso te costará." + .@refinecnt + " " + getitemname(.@material) + " and " + .@fullprice + " Zeny. Is that ok?";
+	mes "Eso te costará.' + .@refinecnt + ' ' + getitemname(.@material) + ' and ' + .@fullprice + ' Zeny. Is that ok?";
 	next;
 	if(select("Sí.","No...") == 2){
 		mes "["+ .@npc_name$ +"]";
@@ -1177,72 +1177,72 @@ Caso 1:(tema(756)") {
 
 // Equipment Repairmen
 //============================================================
-alberta_in,31,65,4	script	Reparador#alb	86,{
+alberta_in,31,65,4	script	Reparador#alb::Repairman#alb	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-moc_ruins,107,94,4	script	Reparador#moc	99,{
+moc_ruins,107,94,4	script	Reparador#moc::Repairman#moc	99,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-payon,143,165,4	script	Reparador#pay	88,{
+payon,143,165,4	script	Reparador#pay::Repairman#pay	88,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-prt_in,63,54,2	script	Reparador#prt	86,{
+prt_in,63,54,2	script	Reparador#prt::Repairman#prt	86,{
 	callfunc "repairmain","Grendal";
 	end;
 }
 
-yuno_in01,175,28,3	script	Reparador#juno	86,{
+yuno_in01,175,28,3	script	Reparador#juno::Repairman#juno	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-geffen_in,34,166,3	script	Reparador#gef	99,{
+geffen_in,34,166,3	script	Reparador#gef::Repairman#gef	99,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-aldeba_in,38,60,3	script	Reparador#alde	86,{
+aldeba_in,38,60,3	script	Reparador#alde::Repairman#alde	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-lhz_in02,284,14,3	script	Reparador#lhz	86,{
+lhz_in02,284,14,3	script	Reparador#lhz::Repairman#lhz	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-prt_gld,139,117,4	script	Reparador#prt_gld	86,{
+prt_gld,139,117,4	script	Reparador#prt_gld::Repairman#prt_gld	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-gef_fild13,263,117,4	script	Reparador#gef_fild	86,{
+gef_fild13,263,117,4	script	Reparador#gef_fild::Repairman#gef_fild	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-pay_gld,295,183,4	script	Reparador#pay_gld	86,{
+pay_gld,295,183,4	script	Reparador#pay_gld::Repairman#pay_gld	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-alde_gld,220,152,4	script	Reparador#alde_gld	86,{
+alde_gld,220,152,4	script	Reparador#alde_gld::Repairman#alde_gld	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-aru_gld,189,336,4	script	Reparador#aru_gld	86,{
+aru_gld,189,336,4	script	Reparador#aru_gld::Repairman#aru_gld	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
 
-sch_gld,340,80,7	script	Reparador#sch_gld	86,{
+sch_gld,340,80,7	script	Reparador#sch_gld::Repairman#sch_gld	86,{
 	callfunc "repairmain","Reparador";
 	end;
 }
@@ -1282,12 +1282,12 @@ function	script	repairmain	{
 		mes "Hmm...";
 		mes "Veamos...";
 		mes "De todos tus artículos,";
-		mes "" + .@checkitem + " are damaged.";
+		mes "' + .@checkitem + ' are damaged.";
 		mes "¿Te gustaría reparar?";
 		next;
 		.@totalcost = .@repairprice*.@checkitem;
 		mes "["+ .@npc_name$ +"]";
-		mes "Cada reparación cuesta " + .@repairprice + " Zeny. Reparar todos tus objetos dañados costaría " + .@totalcost + " Zeny. ¿Quieres repararlos?";
+		mes "Cada reparación cuesta ' + .@repairprice + ' Zeny. Reparar todos tus objetos dañados costaría ' + .@totalcost + ' Zeny. ¿Quieres repararlos?";
 		next;
 		switch(select("Sí.:No") {
 Caso 1:si (Zeny)") {

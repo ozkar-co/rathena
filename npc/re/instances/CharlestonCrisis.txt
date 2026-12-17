@@ -156,9 +156,9 @@ verus04,81,112,5	script	Machine#mcd	PORTAL,{
 	switch( select( .@menu$, "Entra en la fábrica de Charleston.", "Cancelar." ) ) {
 	case 1:
 		if (instance_create(.@md_name$) < 0) {
-			mes "Grupo:" + .@p_name$ + "";
-			mes "Líder:" + .@p_leader$ + "";
-			mes "^0000ff" + .@md_name$ + "^000000- Error desconocido";
+			mes "Grupo:' + .@p_name$ + '";
+			mes "Líder:' + .@p_leader$ + '";
+			mes "^0000ff' + .@md_name$ + '^000000- Error desconocido";
 			close;
 		}
 		mes "Preparándose para teletransportarse...";
@@ -546,9 +546,9 @@ OnTimer300:
 		viewpoint 1,172,196,9,0xFF00FF;
 		viewpoint 1,126,84,10,0xFF00FF;
 		if ('ep15_1_mcd01 == 4) {
-			enablenpc instance_npcname("Generador Respaldo#1");
-			enablenpc instance_npcname("Generador Respaldo#2");
-			enablenpc instance_npcname("Generador Respaldo#3");
+			enablenpc instance_npcname("Backup Generator#1");
+			enablenpc instance_npcname("Backup Generator#2");
+			enablenpc instance_npcname("Backup Generator#3");
 			monster 'map_name$, 86,231, "Security Robot", 3127,1;	// KICK_STEP
 			monster 'map_name$,172,196, "Security Robot", 3127,1;
 			monster 'map_name$,126, 84, "Security Robot", 3127,1;
@@ -1552,7 +1552,7 @@ OnTimer300:
 		mes "[Dr. Ve]";
 		mes "Será mejor que reinicie Charleston 2 y borre los datos. Esta vez estuvo realmente cerca.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Esta vez?";
 		next;
 		mes "[Dr. Ve]";
@@ -1564,7 +1564,7 @@ OnTimer300:
 		mes "[Dr. Ve]";
 		mes "Si Charleston 1 se reinicia correctamente, puede reorganizar su sistema operativo, reparar el daño que se le ha hecho y reactivar a otro Charleston 2.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Otro Charleston 2?";
 		next;
 		mes "[Dr. Ve]";
@@ -1754,7 +1754,7 @@ OnTimer300:
 	end;
 }
 
-1@mcd,86,231,5	script	Generador Respaldo#1	CLEAR_NPC,2,2,{
+1@mcd,86,231,5	script	Generador Respaldo#1::Backup Generator#1	CLEAR_NPC,2,2,{
 	end;
 OnTouch_:
 	if ('ep15_1_mcd01 == 7) {
@@ -1778,8 +1778,8 @@ OnTouch_:
 	}
 	end;
 }
-1@mcd,172,198,5	duplicate(Generador Respaldo#1)	Generador Respaldo#2	CLEAR_NPC,2,2
-1@mcd,126,84,5	duplicate(Generador Respaldo#1)	Generador Respaldo#3	CLEAR_NPC,2,2
+1@mcd,172,198,5	duplicate(Backup Generator#1)	Generador Respaldo#2::Backup Generator#2	CLEAR_NPC,2,2
+1@mcd,126,84,5	duplicate(Backup Generator#1)	Generador Respaldo#3::Backup Generator#3	CLEAR_NPC,2,2
 
 1@mcd,11,11,5	script	GeneratorBroadcast#1	CLEAR_NPC,{
 	end;
@@ -2058,10 +2058,10 @@ OnTouch_:
 	close;
 }
 
-1@mcd,10,10,5	script	Asist. Charleston#1	CLEAR_NPC,{
+1@mcd,10,10,5	script	Asist. Charleston#1::Charleston Assistant#1	CLEAR_NPC,{
 	if (callfunc("F_GM_NPC",1854,0,0,9999) < 1)
 		end;
-	mes "El valor actual es" + 'ep15_1_mcd01 + ",";
+	mes "El valor actual es' + 'ep15_1_mcd01 + ',";
 	mes "La dificultad es 0,";
 	mes "¿Quieres tomar un tren directo?";
 	next;
@@ -2164,9 +2164,9 @@ OnInstanceInit:
 	disablenpc instance_npcname("end#1");
 	disablenpc instance_npcname("Dr. Ve#4");
 	disablenpc instance_npcname("Charleston 2#8");
-	disablenpc instance_npcname("Generador Respaldo#1");
-	disablenpc instance_npcname("Generador Respaldo#2");
-	disablenpc instance_npcname("Generador Respaldo#3");
+	disablenpc instance_npcname("Backup Generator#1");
+	disablenpc instance_npcname("Backup Generator#2");
+	disablenpc instance_npcname("Backup Generator#3");
 	disablenpc instance_npcname("1gate#1");
 	disablenpc instance_npcname("2gate#1");
 	disablenpc instance_npcname("3gate#1");
@@ -2175,7 +2175,7 @@ OnInstanceInit:
 	disablenpc instance_npcname("9gate#1");
 
 	// workaround for permanent monsters
-	.@event$ = instance_npcname("Asist. Charleston#1") + "::OnMyMobDead";
+	.@event$ = instance_npcname("Charleston Assistant#1") + "::OnMyMobDead";
 	monster 'map_name$,0,0,"--ja--", 3125,100, .@event$;	// STEP
 	monster 'map_name$,0,0,"--ja--", 3128,20, .@event$;		// KICK_AND_KICK
 	end;
@@ -2186,6 +2186,6 @@ OnMyMobDead:
 	.@time = 120000 + rand(60000);
 	.@mob_id = killedrid;
 	sleep .@time;
-	monster 'map_name$,0,0,"--ja--", .@mob_id,1, instance_npcname("Asist. Charleston#1") + "::OnMyMobDead";
+	monster 'map_name$,0,0,"--ja--", .@mob_id,1, instance_npcname("Charleston Assistant#1") + "::OnMyMobDead";
 	end;
 }

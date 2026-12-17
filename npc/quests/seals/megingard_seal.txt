@@ -540,7 +540,7 @@
 	end;
 }
 
--	script	Cruzado#God_	-1,{
+-	script	Cruzado#God_::Crusader#God_	-1,{
 	if ($God1 >= $@god_check1 && $God2 < $@god_check2) {
 		if (god_eremes > 22 && god_eremes < 25) {
 			mes "[Max Von Shedough]";
@@ -619,7 +619,7 @@
 	}
 }
 
-prt_in,172,109,0	script	Un Archivo#megin1	111,{
+prt_in,172,109,0	script	Un Archivo#megin1::A File#megin1	111,{
 	if (god_eremes == 12) {
 		mes "Encontraste";
 		mes "^660000Los Registros del 3er Pelotón^3355FF!^000000";
@@ -638,7 +638,7 @@ prt_in,172,109,0	script	Un Archivo#megin1	111,{
 	}
 	else if (god_eremes < 7) {
 		mes "[Bibliotecario Jekan]";
-		mes "Lo lamento"+((Sex == SEX_MALE)?"señor":"ma'am")+",";
+		mes "Lo lamento"+((Sex == SEX_MALE)?'señor':'ma'am')+",";
 		mes "pero se requiere autorización especial para navegar por esa sección. De lo contrario, está fuera de límites.";
 		close;
 	}
@@ -651,7 +651,7 @@ prt_in,172,109,0	script	Un Archivo#megin1	111,{
 	}
 }
 
-prt_in,170,109,0	script	Un Archivo#megin2	111,{
+prt_in,170,109,0	script	Un Archivo#megin2::A File#megin2	111,{
 	if (god_eremes == 12) {
 		mes "¡Encontraste ^0000FFThe 3rd Platoon Records^000000!";
 		close;
@@ -683,7 +683,7 @@ prt_in,170,109,0	script	Un Archivo#megin2	111,{
 	}
 }
 
-prt_in,168,109,0	script	Un Archivo#megin3	111,{
+prt_in,168,109,0	script	Un Archivo#megin3::A File#megin3	111,{
 	if (god_eremes == 12) {
 		mes "Encontraste";
 		mes "^0000FFLos registros del 3er pelotón^000000!";
@@ -716,7 +716,7 @@ prt_in,168,109,0	script	Un Archivo#megin3	111,{
 	}
 }
 
-prt_in,169,109,0	script	Un Archivo#megin4	111,{
+prt_in,169,109,0	script	Un Archivo#megin4::A File#megin4	111,{
 	if (god_eremes == 12) {
 		mes "¡Encontraste ^0000FFThe 3rd Platoon Records^000000!";
 		close;
@@ -748,7 +748,7 @@ prt_in,169,109,0	script	Un Archivo#megin4	111,{
 	}
 }
 
-prt_in,166,109,0	script	Un Archivo#megin5	111,{
+prt_in,166,109,0	script	Un Archivo#megin5::A File#megin5	111,{
 	if (god_eremes == 12) {
 		mes "Encontraste";
 		mes "^0000FFLos registros del 3er pelotón^000000!";
@@ -781,7 +781,7 @@ prt_in,166,109,0	script	Un Archivo#megin5	111,{
 	}
 }
 
-prt_in,172,106,0	script	Bibliotecario#megin	833,{
+prt_in,172,106,0	script	Bibliotecario#megin::Librarian#megin	833,{
 	if ($God1 >= $@god_check1 && $God2 < $@god_check2) {
 		if (god_eremes > 2 && god_eremes < 7) {
 			mes "[Bibliotecario Jekan]";
@@ -939,11 +939,11 @@ prt_in,172,106,0	script	Bibliotecario#megin	833,{
 					mes "[Bibliotecario Jekan]";
 					mes "Mmm. Realmente no tengo permitido revelar ninguna información relacionada con ese archivo. Lo siento por eso.";
 					next;
-					mes "[" + strcharinfo(0) + "]";
+					mes "[' + strcharinfo(0) + ']";
 					mes "pero no es";
 					mes "el archivo sobre...";
 					input @str$;
-					mes "^0000FF" + @str$ + "?";
+					mes "^0000FF' + @str$ + '?";
 					next;
 					if (@str$ == "the 1st squad's final mission") {
 						mes "[Bibliotecario Jekan]";
@@ -993,11 +993,11 @@ prt_in,172,106,0	script	Bibliotecario#megin	833,{
 				mes "[Bibliotecario Jekan]";
 				mes "Hmm... Se supone que no debo revelar nada relacionado con el archivo.";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿No es el archivo...?";
 				input @str$;
-				mes "[" + strcharinfo(0) + "]";
-				mes "^0000FF" + @str$ + "?";
+				mes "[' + strcharinfo(0) + ']";
+				mes "^0000FF' + @str$ + '?";
 				next;
 				mes "[Bibliotecario Jekan]";
 				mes "Tal vez...";
@@ -1539,7 +1539,7 @@ prt_in,172,106,0	script	Bibliotecario#megin	833,{
 	close;
 }
 
-geffen_in,109,161,3	script	Cruzado#God1	751,{
+geffen_in,109,161,3	script	Cruzado#God1::Crusader#God1	751,{
 	if ($God1 >= $@god_check1 && $God2 < $@god_check2) {
 		if (god_eremes > 17 && god_megin_1 < 2) {
 			mes "[Zan.Huadoku]";
@@ -1793,7 +1793,7 @@ geffen_in,109,161,3	script	Cruzado#God1	751,{
 	}
 }
 
-morocc_in,146,179,0	script	Empleado#megin1	66,{
+morocc_in,146,179,0	script	Empleado#megin1::Employee#megin1	66,{
 	if ($God1 >= $@god_check1 && $God2 < $@god_check2) {
 		if (god_eremes > 17 && god_megin_2 < 1) {
 			mes "El empleado de la posada";
@@ -1807,8 +1807,8 @@ morocc_in,146,179,0	script	Empleado#megin1	66,{
 			next;
 			input @str$;
 			if (@str$ == "Cuaque Donon" || @str$ == "Cuaque" || @str$ == "Donon") {
-				mes "[" + strcharinfo(0) + "]";
-				mes "¿Conoces a una persona llamada" + @str$ + " ...?";
+				mes "[' + strcharinfo(0) + ']";
+				mes "¿Conoces a una persona llamada' + @str$ + ' ...?";
 				if (god_eremes == 18) {
 					mes "[Empleado de la Posada]";
 					mes "no creo";
@@ -1998,7 +1998,7 @@ morocc_in,146,179,0	script	Empleado#megin1	66,{
 	}
 }
 
-in_rogue,243,61,0	script	Hombre Sospechoso#megin	748,{
+in_rogue,243,61,0	script	Hombre Sospechoso#megin::Suspicious Man#megin	748,{
 	if ($God1 >= $@god_check1 && $God2 < $@god_check2) {
 		if (god_eremes == 18) {
 			mes "[Cuaque Donon]";
@@ -2267,7 +2267,7 @@ in_rogue,243,61,0	script	Hombre Sospechoso#megin	748,{
 	}
 }
 
-alberta,196,146,0	script	Cruzado#megin2	751,{
+alberta,196,146,0	script	Cruzado#megin2::Crusader#megin2	751,{
 	if ($God1 >= $@god_check1 && $God2 < $@god_check2) {
 		if (god_eremes == 18) {
 			mes "[Jack O]";
@@ -2458,7 +2458,7 @@ alberta,196,146,0	script	Cruzado#megin2	751,{
 	}
 }
 
-aldebaran,66,213,0	script	Dama#megin	69,{
+aldebaran,66,213,0	script	Dama#megin::Lady#megin	69,{
 	if (checkweight(1301,3) == 0) {
 		mes "- ¡Llevas demasiados artículos!";
 		close;
@@ -2707,7 +2707,7 @@ aldebaran,66,213,0	script	Dama#megin	69,{
 	}
 }
 
-cmd_in02,190,94,3	script	Hombre#megin	828,{
+cmd_in02,190,94,3	script	Hombre#megin::Man#megin	828,{
 	if ($God1 >= $@god_check1 && $God2 < $@god_check2) {
 		if (god_eremes == 18) {
 			mes "[Misterio Real]";
@@ -2911,7 +2911,7 @@ cmd_in02,190,94,3	script	Hombre#megin	828,{
 	}
 }
 
-jawaii_in,44,110,0	script	Oficial Seguridad#megin	734,{
+jawaii_in,44,110,0	script	Oficial Seguridad#megin::Security Officer#megin	734,{
 	if ($God1 >= $@god_check1 && $God2 < $@god_check2) {
 		if (god_eremes == 18) {
 			mes "[La Nineball]";

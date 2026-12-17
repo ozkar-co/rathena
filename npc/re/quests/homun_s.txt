@@ -579,7 +579,7 @@ que_house_s,24,47,3	script	Viorel#homun_s	542,{
 		mes "el camino que conduce a ello.";
 		next;
 		mes "[Viorel]";
-		mes "^0000FF" + strcharinfo(0) + "^000000,";
+		mes "^0000FF' + strcharinfo(0) + '^000000,";
 		mes "No te he conocido";
 		mes "durante mucho tiempo,";
 		mes "pero tengo la sensación de que";
@@ -642,7 +642,7 @@ que_house_s,80,42,3	script	Jeyna#homun_s	558,{
 		mes "¿Por qué no echas un vistazo a esa pizarra?";
 		mes "El ^006400Sistema de Mutación de Homúnculos^000000 tiene ^0000FF5 tipos diferentes^000000 de nuevas mutaciones.";
 		next;
-		emotion ET_SURPRISE, getnpcid(0, "Tablero mágico#homun_s");
+		emotion ET_SURPRISE, getnpcid(0, "Magic Board#homun_s");
 		mes "[Jeyna]";
 		mes "Tu ^FF4800Homúnculo^000000 puede mutar en cualquiera de las 5 formas diferentes.";
 		next;
@@ -658,7 +658,7 @@ que_house_s,80,42,3	script	Jeyna#homun_s	558,{
 		mes "habilidades como Caprice serán";
 		mes "^006400retenido y utilizable incluso después de la Mutación^000000.";
 		next;
-		emotion ET_SURPRISE, getnpcid(0, "Tablero mágico#homun_s");
+		emotion ET_SURPRISE, getnpcid(0, "Magic Board#homun_s");
 		mes "[Jeyna]";
 		mes "Mira el Tablero Mágico detrás de mí y decide por ti mismo.";
 		close2;
@@ -670,7 +670,7 @@ que_house_s,80,42,3	script	Jeyna#homun_s	558,{
 		mes "[Jeyna]";
 		mes "Mira el tablero detrás de mí, a la derecha.";
 		close2;
-		emotion ET_SURPRISE, getnpcid(0, "Tablero mágico#homun_s");
+		emotion ET_SURPRISE, getnpcid(0, "Magic Board#homun_s");
 		end;
 	} else if (checkquest(4158) > -1) {
 		playbgm "28.mp3"; // You're in Ruins
@@ -831,7 +831,7 @@ L_CheckHomunculus:
 
 // Magic Board
 //============================================================
-que_house_s,83,47,3	script	Tablero mágico#homun_s	857,{
+que_house_s,83,47,3	script	Tablero mágico#homun_s::Magic Board#homun_s	857,{
 	playbgm "26.mp3"; // Everlasting Wanderers
 	callfunc "F_HomMutateInfo","[Magic Board Posts]";
 	mes "[Publicaciones del Tablero Mágico]";
@@ -997,7 +997,7 @@ function	script	F_HomMutateInfo	{
 
 // Books
 //============================================================
-que_house_s,13,52,3	script	Libro abierto#01homun_s	111,{
+que_house_s,13,52,3	script	Libro abierto#01homun_s::Open Book#01homun_s	111,{
 	switch(rand(1,7)) {
 	case 1:
 		mes "[Notas de la estantería]";
@@ -1127,7 +1127,7 @@ que_house_s,13,52,3	script	Libro abierto#01homun_s	111,{
 	}
 }
 
-que_house_s,16,52,3	script	Libro abierto#02homun_s	111,{
+que_house_s,16,52,3	script	Libro abierto#02homun_s::Open Book#02homun_s	111,{
 	switch(rand(1,8)) {
 	case 1:
 		mes "[Notas de la estantería]";

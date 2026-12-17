@@ -30,7 +30,7 @@
 //= 2.8 Removed the need for use of 'goto.' [L0ne_W0lf]
 //============================================================ 
 
-yuno_in02,38,61,5	script	Decano academia#sa	743,{
+yuno_in02,38,61,5	script	Decano academia#sa::Dean of the Academy#sa	743,{
 	cutin "job_sage_kayron",2;
 	mes "[Kayron Grik]";
 	if (Upper == 1) {
@@ -196,7 +196,7 @@ yuno_in02,38,61,5	script	Decano academia#sa	743,{
 	end;
 }
 
-yuno_in03,154,35,4	script	Personal academia#a	742,{
+yuno_in03,154,35,4	script	Personal academia#a::Staff of the Academy#a	742,{
 	mes "[Metheus Sylphe]";
 	if (Upper == 1) {
 		mes "Bienvenido a la";
@@ -322,7 +322,7 @@ yuno_in03,154,35,4	script	Personal academia#a	742,{
 				next;
 				select(strcharinfo(0));
 				mes "[Metheus Sylphe]";
-				mes "Tu nombre es ..." + strcharinfo(0) + ". Es un nombre muy bonito.";
+				mes "Tu nombre es ...' + strcharinfo(0) + '. Es un nombre muy bonito.";
 				next;
 				if (JobLevel == 50) {
 					mes "[Metheus Sylphe]";
@@ -403,7 +403,7 @@ yuno_in03,154,35,4	script	Personal academia#a	742,{
 					next;
 					select(strcharinfo(0));
 					mes "[Metheus Sylphe]";
-					mes "Tu nombre es ..." + strcharinfo(0) + ". Es un nombre muy bonito.";
+					mes "Tu nombre es ...' + strcharinfo(0) + '. Es un nombre muy bonito.";
 					next;
 					mes "[Metheus Sylphe]";
 					mes "Sí, , todo está listo.";
@@ -637,7 +637,7 @@ yuno_in03,154,35,4	script	Personal academia#a	742,{
 	}
 }
 
-yuno_in03,105,177,5	script	Prof. examen escrito#s	754,{
+yuno_in03,105,177,5	script	Prof. examen escrito#s::Written Test Professor#s	754,{
 	mes "[Claytos Verdo]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
@@ -700,7 +700,7 @@ yuno_in03,105,177,5	script	Prof. examen escrito#s	754,{
 		mes "Ya has solicitado esta prueba, ¿no es así?";
 		next;
 		mes "[Claytos Verdo]";
-		mes "Veamos, tu nombre es" + strcharinfo(0) + "...";
+		mes "Veamos, tu nombre es' + strcharinfo(0) + '...";
 		mes "¡Bien, empecemos! «";
 		next;
 		mes "[Claytos Verdo]";
@@ -974,7 +974,7 @@ L_AskQuestions:
 		mes "Mmmm...mmm...";
 		next;
 		mes "[Claytos Verdo]";
-		mes "Tienes" + .@sage_t + "agujas.";
+		mes "Tienes' + .@sage_t + 'agujas.";
 		if (.@sage_t == 100) {
 			if (SAGE_Q == 4)
 				mes "¡Excelente! ¡Pareces completamente calificado para convertirte en un Sabio!";
@@ -1057,7 +1057,7 @@ L_AskQuestions:
 }
 
 //Practical Examination Professer
-yuno_in03,169,180,3	script	Examen práctico	755,{
+yuno_in03,169,180,3	script	Examen práctico::Practical Examination P	755,{
 	mes "[Hermes Tris]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
@@ -1258,7 +1258,7 @@ yuno_in03,169,180,3	script	Examen práctico	755,{
 	}
 }
 
-yuno_in03,62,176,2	script	Prof. historia#sa	109,{
+yuno_in03,62,176,2	script	Prof. historia#sa::History Professor#sa	109,{
 	mes "[Saphien Layless]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
@@ -1299,7 +1299,7 @@ yuno_in03,62,176,2	script	Prof. historia#sa	109,{
 	}
 	if (SAGE_Q == 9) {
 		if (SAGE_Q2 == 0) {
-			mes "Bienvenido," + strcharinfo(0) + ". Me alegro de conocerte.";
+			mes "Bienvenido,' + strcharinfo(0) + '. Me alegro de conocerte.";
 			mes "Mi nombre es Saphien Layless, estaré a cargo de tu clase por un tiempo.";
 			next;
 			mes "[Saphien Layless]";
@@ -1315,7 +1315,7 @@ yuno_in03,62,176,2	script	Prof. historia#sa	109,{
 				switch(select("Es un nombre de un tema de salud.:Es la fuente del mundo.:Suckah, mentí.")) {
 				case 1:
 					mes "[Saphien Layless]";
-					mes "Incorrecto." + strcharinfo(0) + ", obtuviste - 10 puntos.";
+					mes "Incorrecto.' + strcharinfo(0) + ', obtuviste - 10 puntos.";
 					mes "Ese es sólo uno de los regalos de Yggdrasil.";
 					next;
 					mes "[Saphien Layless]";
@@ -1329,7 +1329,7 @@ yuno_in03,62,176,2	script	Prof. historia#sa	109,{
 				case 3:
 					mes "[Saphien Layless]";
 					mes "Genial Schott... Si no lo sabes, dímelo.";
-					mes "Por cierto," + strcharinfo(0) + ", acabas de conseguir - 10 puntos por mentir y equivocarte.";
+					mes "Por cierto,' + strcharinfo(0) + ', acabas de conseguir - 10 puntos por mentir y equivocarte.";
 					break;
 				}
 				next;
@@ -1384,7 +1384,7 @@ yuno_in03,62,176,2	script	Prof. historia#sa	109,{
 				next;
 				mes "[Saphien Layless]";
 				mes "Tú puede comprar este artículo de la ciudad deAl De Baran! No mostraste ningún esfuerzo.";
-				mes "Así que, debo darte - 10 puntos," + strcharinfo(0) + ".";
+				mes "Así que, debo darte - 10 puntos,' + strcharinfo(0) + '.";
 				next;
 				mes "[Saphien Layless]";
 				mes "Bien, ahora estoy empezando la clase.";
@@ -1574,7 +1574,7 @@ yuno_in03,62,176,2	script	Prof. historia#sa	109,{
 			next;
 			if (.@w_point > 0) {
 				mes "[Saphien Layless]";
-				mes "..." + strcharinfo(0) + ", ¿has perdido la cabeza?";
+				mes "...' + strcharinfo(0) + ', ¿has perdido la cabeza?";
 				mes "¡Tu trabajo es demasiado pobre para ser considerado como una tesis!";
 				next;
 				mes "[Saphien Layless]";
@@ -1640,7 +1640,7 @@ yuno_in03,62,176,2	script	Prof. historia#sa	109,{
 			next;
 			if (.@w_point > 0) {
 				mes "[Saphien Layless]";
-				mes "..." + strcharinfo(0) + ", ¿has perdido la cabeza?";
+				mes "...' + strcharinfo(0) + ', ¿has perdido la cabeza?";
 				mes "¡Tu trabajo es demasiado pobre para ser considerado como una tesis!";
 				next;
 				mes "[Saphien Layless]";
@@ -1699,7 +1699,7 @@ yuno_in03,62,176,2	script	Prof. historia#sa	109,{
 	}
 }
 
-yuno_in03,32,102,1	script	Prof. biología#sa	755,{
+yuno_in03,32,102,1	script	Prof. biología#sa::Biology Professor#sa	755,{
 	mes "[Lucius Celsus]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
@@ -2126,7 +2126,7 @@ yuno_in03,32,102,1	script	Prof. biología#sa	755,{
 	}
 }
 
-yuno_in03,244,31,3	script	Prof. física#sa	120,{
+yuno_in03,244,31,3	script	Prof. física#sa::Physics Professor#sa	120,{
 	mes "[Aebecee George]";
 	if (BaseJob != Job_Mage) {
 		if (BaseJob == Job_Sage) {
@@ -2545,7 +2545,7 @@ yuno_in03,244,31,3	script	Prof. física#sa	120,{
 	}
 }
 
-job_sage,50,165,4	script	Ayudante prueba#talk	700,{
+job_sage,50,165,4	script	Ayudante prueba#talk::Test Helper#talk	700,{
 	mes "[Ayudante de Prueba]";
 	mes "Bienvenidos a la sala de examen práctica Sabio.";
 	mes "Si desea tomar la prueba ahora mismo, por favor entre en la sala de espera.";
@@ -2564,8 +2564,8 @@ job_sage,50,165,4	script	Sala espera#sg	700,{
 	end;
 
 OnInit:
-	//disablenpc  "Waiting Room#sg";
-	hideonnpc "Waiting Room#sg";
+	//disablenpc  "Sala espera#sg";
+	hideonnpc "Sala espera#sg";
 	waitingroom "Sala de espera",20,"Sala de espera#sg:OnStartArena",1;
 	enablewaitingroomevent;
 	end;
@@ -2672,7 +2672,7 @@ OnTimer185000:
 
 OnTimer186000:
 	disablenpc "Arena#1";
-	donpcevent "Waiting Room#sg::OnEnable";
+	donpcevent "Sala espera#sg::OnEnable";
 	stopnpctimer;
 	end;
 }
@@ -2775,7 +2775,7 @@ OnTimer185000:
 
 OnTimer186000:
 	disablenpc "Arena#2";
-	donpcevent "Waiting Room#sg::OnEnable";
+	donpcevent "Sala espera#sg::OnEnable";
 	stopnpctimer;
 	end;
 }
@@ -2808,7 +2808,7 @@ OnMyMobDead:
 	if (.MyMobs < 1) {
 		mapannounce "job sage","Felicidades," + strcharinfo(0) + ". Pasaste la prueba.",bc_map;
 		set SAGE_Q,8;
-		donpcevent "Test Helper#sg::OnEnable";
+		donpcevent "Ayudante prueba#sg::OnEnable";
 		disablenpc "Arena#Doorkeeper";
 		stopnpctimer;
 	}
@@ -2841,7 +2841,7 @@ OnTimer62000:
 
 OnTimer63000:
 	disablenpc "Arena#Doorkeeper";
-	donpcevent "Waiting Room#sg::OnEnable";
+	donpcevent "Sala espera#sg::OnEnable";
 	stopnpctimer;
 	end;
 }
@@ -2865,7 +2865,7 @@ OnDisable:
 
 -	script	Ayudante prueba#sg	-1,{
 OnInit:
-	disablenpc "Test Helper#sg";
+	disablenpc "Ayudante prueba#sg";
 	end;
 
 OnEnable:
@@ -2889,8 +2889,8 @@ OnTimer7000:
 	end;
 
 OnTimer9000:
-	disablenpc "Test Helper#sg";
-	donpcevent "Waiting Room#sg::OnEnable";
+	disablenpc "Ayudante prueba#sg";
+	donpcevent "Sala espera#sg::OnEnable";
 	stopnpctimer;
 	end;
 }

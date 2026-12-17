@@ -161,7 +161,7 @@ lighthalzen,254,83,5	duplicate(Dolangmal)	Dolangmal#8	553
 mora,57,150,4	duplicate(Dolangmal)	Dolangmal#9	553
 
 -	script	::Odgnalam	-1,{
-	mes "Este gato está durmiendo en el calor"+((strnpcinfo(2) == "albe")?"Alberta":"Izlude")+" sun.";
+	mes "Este gato está durmiendo en el calor"+((strnpcinfo(2) == 'albe')?'Alberta':'Izlude')+" sun.";
 	next;
 	if(select("Let him sleep:Talk to him") == 1) close;
 	mes "[Odgnalam]";
@@ -287,7 +287,7 @@ malangdo,219,86,4	script	Kong#malang	545,{
 
 // Generic Malangdo NPCs :: malang_tre
 //============================================================
-malangdo,147,117,3	script	Dueño de posada#malang	554,{
+malangdo,147,117,3	script	Dueño de posada#malang::Innkeeper#malang	554,{
 	mes "Ves un gato perezoso de pie sobre una silla.";
 	mes "Adivinas que este es el posadero.";
 	next;
@@ -333,7 +333,7 @@ malangdo,147,117,3	script	Dueño de posada#malang	554,{
 	close;
 }
 
-malangdo,151,120,3	script	Menestrel#mal	479,{
+malangdo,151,120,3	script	Menestrel#mal::Minstrel#mal	479,{
 	mes "[Trovador]";
 	mes "Vaya, ese gato perezoso me da ganas de tomar una siesta todo el día.";
 	next;
@@ -342,7 +342,7 @@ malangdo,151,120,3	script	Menestrel#mal	479,{
 	close;
 }
 
-malangdo,149,120,5	script	Errante#mal	485,5,1,{
+malangdo,149,120,5	script	Errante#mal::Wanderer#mal	485,5,1,{
 	mes "[Errante]";
 	mes "Los gatos que viven aquí son muy enérgicos.";
 	mes "¿Es raro que me den ganas de bailar todo el día?";
@@ -364,13 +364,13 @@ OnTouch:
 		break;
 	case 4: 
 		emotion ET_DELIGHT;
-		emotion ET_DELIGHT, getnpcid(0, "Menestrel#mal");
+		emotion ET_DELIGHT, getnpcid(0, "Minstrel#mal");
 		break;
 	}
 	end;
 }
 
-malangdo,216,168,3	script	Entrenador gato#mal1	558,0,8,{
+malangdo,216,168,3	script	Entrenador gato#mal1::Cat Trainer#mal1	558,0,8,{
 	emotion ET_COOL;
 	mes "[Entrenador de gatos]";
 	mes "Ooo~ sus suaves colas hinchadas y su suave pelaje~";
@@ -402,7 +402,7 @@ OnTouch:
 	end;
 }
 
-malangdo,164,203,3	script	Entrenador gato#mal2	853,{
+malangdo,164,203,3	script	Entrenador gato#mal2::Cat Trainer#mal2	853,{
 	emotion ET_COOL;
 	mes "[Entrenador de gatos]";
 	mes "Ooo~ sus suaves colas hinchadas y su suave pelaje~";

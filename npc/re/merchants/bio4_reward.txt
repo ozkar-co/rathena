@@ -9,7 +9,7 @@
 
 // Weird Old Man (Rewards)
 //============================================================
-lighthalzen,342,291,4	script	Anciano extraño#Bio4Reward	4_M_EINOLD,{
+lighthalzen,342,291,4	script	Anciano extraño#Bio4Reward::Weird old man#Bio4Reward	4_M_EINOLD,{
 	if ((MaxWeight - Weight) < 2800 || !checkweight(1201, 1)) {
 		mes "^FF0000 Revisa tu inventario. Tienes demasiados artículos para llevar a cabo la búsqueda. ^000000";
 		close;
@@ -386,7 +386,7 @@ L_Reward:
 
 // Hechicero (Rewards)
 //============================================================
-lhz_cube,233,24,4	script	Hechicero#Bio4Reward	4_M_UMDANCEKID,{
+lhz_cube,233,24,4	script	Hechicero#Bio4Reward::Sorcerer#Bio4Reward	4_M_UMDANCEKID,{
 	if ((MaxWeight - Weight) < 1200 || !checkweight(1201, 1)) {
 		mes "^FF0000 Revisa tu inventario. Tienes demasiados artículos para llevar a cabo la búsqueda. ^000000";
 		close;
@@ -979,14 +979,14 @@ lhz_cube,233,24,4	script	Hechicero#Bio4Reward	4_M_UMDANCEKID,{
 			specialeffect2 EF_SUI_EXPLOSION;
 			emotion ET_OTL;
 			mes "[Pudding]";
-			mes "El equipo no pudo aceptar el poder de"+((.@socket_type==3)?"'^952420Thirst for Blood^000000'":"'^F2766EWill of Warrior^000000'")+" and it got destroyed.";
+			mes "El equipo no pudo aceptar el poder de"+((.@socket_type==3)?''^952420Thirst for Blood^000000'':''^F2766EWill of Warrior^000000'')+" and it got destroyed.";
 			close;
 		} else {
 			specialeffect2 EF_FIREHIT;
 			getitem2 .@equip_item, 1, 1, .@refine_count, 0, .@equip_card[0], .@equip_card[1], .@equip_card[2], .@equip_card[3];
 			emotion ET_DELIGHT;
 			mes "[Pudding]";
-			mes "Afortunadamente, el poder de"+((.@socket_type==3)?"'^952420Thirst for Blood^000000'":"'^F2766EWill of Warrior^000000'")+" has been dwelt well into your equipment...";
+			mes "Afortunadamente, el poder de"+((.@socket_type==3)?''^952420Thirst for Blood^000000'':''^F2766EWill of Warrior^000000'')+" has been dwelt well into your equipment...";
 			close;
 		}
 	}

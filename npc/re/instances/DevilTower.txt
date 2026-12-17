@@ -513,7 +513,7 @@ OnTimer26000:
 	close;
 }
 
-1@tnm1,39,114,3	script	Soldado Herido#1_1	4_TOWER_01,3,3,{
+1@tnm1,39,114,3	script	Soldado Herido#1_1::Injured Soldier#1_1	4_TOWER_01,3,3,{
 	if ('devil_tower != 1)
 		end;
 	if (countitem(7641) < 1) {
@@ -544,8 +544,8 @@ OnTimer26000:
 			npctalk "Sanadora Fama: ¿Asesinos?!", instance_npcname("Healer Fama#feima");
 			enablenpc instance_npcname("Lucile#tnm01");
 			enablenpc instance_npcname("Magic Swordman#tnm01");
-			enablenpc instance_npcname("Asesino Huey#tnm01");
-			enablenpc instance_npcname("Asesino Louie#tnm01");
+			enablenpc instance_npcname("Assassin Huey#tnm01");
+			enablenpc instance_npcname("Assassin Louie#tnm01");
 		}
 	}
 	close;
@@ -569,56 +569,56 @@ OnTouch:
 	end;
 }
 
-1@tnm1,30,120,3	duplicate(Soldado Herido#1_1)	Soldado Herido#2_1	4_TOWER_03,3,3
-1@tnm1,25,117,5	duplicate(Soldado Herido#1_1)	Soldado Herido#3_1	4_TOWER_06,3,3
-1@tnm1,19,118,4	duplicate(Soldado Herido#1_1)	Soldado Herido#4_1	4_TOWER_08,3,3
-1@tnm1,18,110,4	duplicate(Soldado Herido#1_1)	Soldado Herido#5_1	4_TOWER_11,3,3
-1@tnm1,24,104,7	duplicate(Soldado Herido#1_1)	Soldado Herido#6_1	4_TOWER_13,3,3
-1@tnm1,31,110,3	duplicate(Soldado Herido#1_1)	Soldado Herido#7_1	4_TOWER_03,3,3
+1@tnm1,30,120,3	duplicate(Injured Soldier#1_1)	Soldado Herido#2_1::Injured Soldier#2_1	4_TOWER_03,3,3
+1@tnm1,25,117,5	duplicate(Injured Soldier#1_1)	Soldado Herido#3_1::Injured Soldier#3_1	4_TOWER_06,3,3
+1@tnm1,19,118,4	duplicate(Injured Soldier#1_1)	Soldado Herido#4_1::Injured Soldier#4_1	4_TOWER_08,3,3
+1@tnm1,18,110,4	duplicate(Injured Soldier#1_1)	Soldado Herido#5_1::Injured Soldier#5_1	4_TOWER_11,3,3
+1@tnm1,24,104,7	duplicate(Injured Soldier#1_1)	Soldado Herido#6_1::Injured Soldier#6_1	4_TOWER_13,3,3
+1@tnm1,31,110,3	duplicate(Injured Soldier#1_1)	Soldado Herido#7_1::Injured Soldier#7_1	4_TOWER_03,3,3
 
-1@tnm1,39,114,3	script	Soldado Herido#1	4_TOWER_02,{
+1@tnm1,39,114,3	script	Soldado Herido#1::Injured Soldier#1	4_TOWER_02,{
 	mes "[Soldados heridos]";
 	mes "uf.. parece que ahora está bien.";
 	mes "Gracias.";
 	close;
 }
 
-1@tnm1,30,120,3	script	Soldado Herido#2	4_TOWER_04,{
+1@tnm1,30,120,3	script	Soldado Herido#2::Injured Soldier#2	4_TOWER_04,{
 	mes "[Soldados heridos]";
 	mes "Gimiendo... Déjame morir.";
 	mes "No, duele demasiado.";
 	close;
 }
 
-1@tnm1,25,117,5	script	Soldado Herido#3	4_TOWER_07,{
+1@tnm1,25,117,5	script	Soldado Herido#3::Injured Soldier#3	4_TOWER_07,{
 	mes "[Soldados heridos]";
 	mes "Su conciencia todavía parece estar borrosa.";
 	mes "Déjalo descansar un poco.";
 	close;
 }
 
-1@tnm1,19,118,4	script	Soldado Herido#4	4_TOWER_09,{
+1@tnm1,19,118,4	script	Soldado Herido#4::Injured Soldier#4	4_TOWER_09,{
 	mes "[Soldados heridos]";
 	mes "Pensé que iba a morir.";
 	mes "¡Pero estoy vivo!";
 	close;
 }
 
-1@tnm1,18,110,4	script	Soldado Herido#5	4_TOWER_12,{
+1@tnm1,18,110,4	script	Soldado Herido#5::Injured Soldier#5	4_TOWER_12,{
 	mes "[Soldados heridos]";
 	mes "No puedo morir aquí. Tengo que pedirle matrimonio a mi amada cuando llegue a casa.";
 	mes "¿Estaremos felices con seguridad?";
 	close;
 }
 
-1@tnm1,24,104,7	script	Soldado Herido#6	4_TOWER_14,{
+1@tnm1,24,104,7	script	Soldado Herido#6::Injured Soldier#6	4_TOWER_14,{
 	mes "[Soldados heridos]";
 	mes "Me siento mucho mejor, pero todavía no puedo moverme.";
 	mes "Aún tengo la suerte de estar vivo.";
 	close;
 }
 
-1@tnm1,31,110,3	script	Soldado Herido#7	4_TOWER_04,{
+1@tnm1,31,110,3	script	Soldado Herido#7::Injured Soldier#7	4_TOWER_04,{
 	mes "[Soldados heridos]";
 	mes "Gracias.. Gracias..";
 	close;
@@ -688,15 +688,15 @@ OnTouch:
 		sleep2 2500;
 		npctalk "Lucile: Está bien, te pediré que seas mi respaldo. Jajaja, ¿verdad Dewey?", .@lucile$;
 		sleep2 500;
-		enablenpc instance_npcname("Asesino Dewey#tnm01");
+		enablenpc instance_npcname("Assassin Dewey#tnm01");
 		enablenpc instance_npcname("#tnm1stepmob");
-		npctalk "Dewey: Está bien, lo haré.", instance_npcname("Asesino Dewey#tnm01");
+		npctalk "Dewey: Está bien, lo haré.", instance_npcname("Assassin Dewey#tnm01");
 		'devil_tower = 4;
 		sleep2 500;
 		cutin "",255;
 		disablenpc .@lucile$;
-		disablenpc instance_npcname("Asesino Huey#tnm01");
-		disablenpc instance_npcname("Asesino Louie#tnm01");
+		disablenpc instance_npcname("Assassin Huey#tnm01");
+		disablenpc instance_npcname("Assassin Louie#tnm01");
 		sleep2 2000;
 		npctalk "Oficial Heim: Son tan impredecibles. ¿Sabes lo que está pasando, verdad? Respáldalos...", .@heim$;
 		sleep2 2500;
@@ -707,10 +707,10 @@ OnTouch:
 }
 
 1@tnm1,52,104,2	duplicate(Officer Heim#heim0)	Magic Swordman#tnm01	4_M_ROKI
-1@tnm1,42,104,4	duplicate(Officer Heim#heim0)	Asesino Huey#tnm01	4_TOWER_15
-1@tnm1,44,101,5	duplicate(Officer Heim#heim0)	Asesino Louie#tnm01	4_M_ACROSS
+1@tnm1,42,104,4	duplicate(Officer Heim#heim0)	Asesino Huey#tnm01::Assassin Huey#tnm01	4_TOWER_15
+1@tnm1,44,101,5	duplicate(Officer Heim#heim0)	Asesino Louie#tnm01::Assassin Louie#tnm01	4_M_ACROSS
 
-1@tnm1,70,108,3	script	Asesino Dewey#tnm01	4_M_ACROSS,{
+1@tnm1,70,108,3	script	Asesino Dewey#tnm01::Assassin Dewey#tnm01	4_M_ACROSS,{
 	if ('devil_tower < 4)
 		end;
 	if (isbegin_quest(7569) == 0)
@@ -742,7 +742,7 @@ OnTouch:
 	if ('devil_tower != 4)
 		end;
 	disablenpc instance_npcname("#tnm1stepmob");
-	enablenpc instance_npcname("Asesino Louie#tnm02");
+	enablenpc instance_npcname("Assassin Louie#tnm02");
 	enablenpc instance_npcname("Lucile#tnm02");
 	initnpctimer;
 	monster 'map_tnm1$,99,24,"Evil Shadow",2939,1, instance_npcname("#tnm1stepmob") + "::OnMobDead";	// MM_EVIL_SHADOW1
@@ -799,7 +799,7 @@ OnMobDead:
 	end;
 }
 
-1@tnm1,158,24,3	script	Asesino Louie#tnm02	4_M_ACROSS,{
+1@tnm1,158,24,3	script	Asesino Louie#tnm02::Assassin Louie#tnm02	4_M_ACROSS,{
 	if ('devil_tower < 4)
 		end;
 	if (checkquest(7570,HUNTING) != 2) {
@@ -1358,7 +1358,7 @@ OnTimer7000:
 	disablenpc instance_npcname("Lucile#tnm03");
 	enablenpc instance_npcname("Lucile#tnm04");
 	enablenpc instance_npcname("#tnm3event01");
-	enablenpc instance_npcname("Chica joven#tnm01");
+	enablenpc instance_npcname("Young Girl#tnm01");
 	'devil_tower = 9;
 
 	'demon$ = 'thanatos$ = "";
@@ -1418,7 +1418,7 @@ OnTouch:
 		end;
 	setpcblock PCBLOCK_NPC, true;
 	disablenpc instance_npcname("#tnm3event01");
-	enablenpc instance_npcname("Chica joven#tnm01");
+	enablenpc instance_npcname("Young Girl#tnm01");
 	sleep2 4000;
 	mapannounce 'map_tnm3$, "Chica joven: ¡Odin, sálvame! ¡Un demonio! ¡Ayúdame!", bc_map,0xFF00;
 	'mob_count = 12;
@@ -1426,39 +1426,39 @@ OnTouch:
 	setpcblock PCBLOCK_NPC, false;
 	end;
 OnTimer1000:
-	monster 'map_tnm3$,33,171,"Evil Shadow",2939,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW1
+	monster 'map_tnm3$,33,171,"Evil Shadow",2939,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW1
 	end;
 OnTimer2000:
-	monster 'map_tnm3$,39,172,"Evil Shadow",2939,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW1
+	monster 'map_tnm3$,39,172,"Evil Shadow",2939,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW1
 	end;
 OnTimer3000:
-	monster 'map_tnm3$,34,177,"Evil Shadow",2940,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW2
+	monster 'map_tnm3$,34,177,"Evil Shadow",2940,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW2
 	end;
 OnTimer4000:
-	monster 'map_tnm3$,36,176,"Evil Shadow",2940,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW2
+	monster 'map_tnm3$,36,176,"Evil Shadow",2940,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW2
 	end;
 OnTimer5000:
-	monster 'map_tnm3$,37,175,"Evil Shadow",2940,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW2
+	monster 'map_tnm3$,37,175,"Evil Shadow",2940,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW2
 	end;
 OnTimer6000:
-	monster 'map_tnm3$,37,173,"Evil Shadow",2941,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
-	monster 'map_tnm3$,36,172,"Evil Shadow",2941,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
+	monster 'map_tnm3$,37,173,"Evil Shadow",2941,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
+	monster 'map_tnm3$,36,172,"Evil Shadow",2941,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
 	end;
 OnTimer7000:
-	monster 'map_tnm3$,29,178,"Evil Shadow",2941,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
-	monster 'map_tnm3$,35,172,"Evil Shadow",2941,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
+	monster 'map_tnm3$,29,178,"Evil Shadow",2941,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
+	monster 'map_tnm3$,35,172,"Evil Shadow",2941,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
 	end;
 OnTimer8000:
-	monster 'map_tnm3$,34,173,"Evil Shadow",2941,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
-	monster 'map_tnm3$,35,172,"Evil Shadow",2939,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW1
+	monster 'map_tnm3$,34,173,"Evil Shadow",2941,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
+	monster 'map_tnm3$,35,172,"Evil Shadow",2939,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW1
 	end;
 OnTimer9000:
-	monster 'map_tnm3$,34,173,"Evil Shadow",2941,1, instance_npcname("Chica joven#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
+	monster 'map_tnm3$,34,173,"Evil Shadow",2941,1, instance_npcname("Young Girl#tnm01") + "::OnMobDead";// MM_EVIL_SHADOW3
 	stopnpctimer;
 	end;
 }
 
-1@tnm3,43,175,3	script	Chica joven#tnm01	4_F_DST_CHILD,{
+1@tnm3,43,175,3	script	Chica joven#tnm01::Young Girl#tnm01	4_F_DST_CHILD,{
 	if ('devil_tower < 9)
 		end;
 	if ('devil_tower == 9) {
@@ -1530,13 +1530,13 @@ OnTouch:
 	if ('devil_tower != 11)
 		end;
 	disablenpc instance_npcname("#tnm3event02ect");
-	enablenpc instance_npcname("Chica joven#tnm02");
-	npctalk "Chica joven: ¡Mira! ¡Más demonios, pronto abrumarán el castillo!", instance_npcname("Chica joven#tnm02");
+	enablenpc instance_npcname("Young Girl#tnm02");
+	npctalk "Chica joven: ¡Mira! ¡Más demonios, pronto abrumarán el castillo!", instance_npcname("Young Girl#tnm02");
 	'mob_count = 18;
 	initnpctimer;
 	end;
 OnTimer1000:
-	.@label$ = instance_npcname("Chica joven#tnm02") + "::OnMobDead";
+	.@label$ = instance_npcname("Young Girl#tnm02") + "::OnMobDead";
 	monster 'map_tnm3$,97,174,"Evil Shadow",2939,1, .@label$;
 	monster 'map_tnm3$,98,175,"Evil Shadow",2939,1, .@label$;
 	monster 'map_tnm3$,100,166,"Evil Shadow",2939,1, .@label$;
@@ -1544,7 +1544,7 @@ OnTimer1000:
 	monster 'map_tnm3$,104,172,"Evil Shadow",2940,1, .@label$;
 	end;
 OnTimer3000:
-	.@label$ = instance_npcname("Chica joven#tnm02") + "::OnMobDead";
+	.@label$ = instance_npcname("Young Girl#tnm02") + "::OnMobDead";
 	monster 'map_tnm3$,109,169,"Evil Shadow",2941,1, .@label$;
 	monster 'map_tnm3$,111,173,"Evil Shadow",2941,1, .@label$;
 	monster 'map_tnm3$,113,167,"Evil Shadow",2941,1, .@label$;
@@ -1552,7 +1552,7 @@ OnTimer3000:
 	monster 'map_tnm3$,116,170,"Evil Shadow",2941,1, .@label$;
 	end;
 OnTimer5000:
-	.@label$ = instance_npcname("Chica joven#tnm02") + "::OnMobDead";
+	.@label$ = instance_npcname("Young Girl#tnm02") + "::OnMobDead";
 	monster 'map_tnm3$,107,175,"Evil Shadow",2940,1, .@label$;
 	monster 'map_tnm3$,106,174,"Evil Shadow",2940,1, .@label$;
 	monster 'map_tnm3$,106,169,"Evil Shadow",2939,1, .@label$;
@@ -1560,7 +1560,7 @@ OnTimer5000:
 	end;
 OnTimer7000:
 	stopnpctimer;
-	.@label$ = instance_npcname("Chica joven#tnm02") + "::OnMobDead";
+	.@label$ = instance_npcname("Young Girl#tnm02") + "::OnMobDead";
 	monster 'map_tnm3$,121,171,"Evil Shadow",2941,1, .@label$;
 	monster 'map_tnm3$,119,173,"Evil Shadow",2941,1, .@label$;
 	monster 'map_tnm3$,127,166,"Evil Shadow",2941,1, .@label$;
@@ -1568,22 +1568,22 @@ OnTimer7000:
 	end;
 }
 
-1@tnm3,89,179,4	script	Chica joven#tnm02	4_F_DST_CHILD,{
+1@tnm3,89,179,4	script	Chica joven#tnm02::Young Girl#tnm02	4_F_DST_CHILD,{
 	end;
 OnMobDead:
 	'mob_count--;
 	if ('mob_count == 0) {
 		mapannounce 'map_tnm3$, "Chica joven: ¡El camino subterráneo está por este pasillo!", bc_map,0xFF00;
-		disablenpc instance_npcname("Chica joven#tnm02");
-		enablenpc instance_npcname("Chica joven#tnm03");
-		npctalk "Chica joven: ¡El camino subterráneo está por este pasillo!", instance_npcname("Chica joven#tnm03");
+		disablenpc instance_npcname("Young Girl#tnm02");
+		enablenpc instance_npcname("Young Girl#tnm03");
+		npctalk "Chica joven: ¡El camino subterráneo está por este pasillo!", instance_npcname("Young Girl#tnm03");
 		enablenpc instance_npcname("#tnm3gate02");
 		enablenpc instance_npcname("Evil Shadow#tnm3mob01");
 	}
 	end;
 }
 
-1@tnm3,128,164,3	script	Chica joven#tnm03	4_F_DST_CHILD,{
+1@tnm3,128,164,3	script	Chica joven#tnm03::Young Girl#tnm03	4_F_DST_CHILD,{
 	mes "[Niña joven]";
 	mes "Desde aquí.. no lo sé bien...";
 	mes "Veo tantas escaleras...";
@@ -1731,7 +1731,7 @@ OnMobDead:
 	close;
 }
 
-1@tnm3,94,51,4	duplicate(Officer Heim#heim0)	Chica joven#tnm04	4_F_DST_CHILD
+1@tnm3,94,51,4	duplicate(Officer Heim#heim0)	Chica joven#tnm04::Young Girl#tnm04	4_F_DST_CHILD
 
 1@tnm2,1,1,0	script	#morocc_lord_talk	HIDDEN_WARP_NPC,{
 	end;
@@ -1780,15 +1780,15 @@ OnTimer33000:
 	npctalk "Loki: ¡Destructor mental-!!!", 'loki$;
 	end;
 OnTimer34000:
-	enablenpc instance_npcname("Chica joven#tnm04");
-	npctalk "Chica joven: ¡No..!! ¡No lastimes a mi papá!!!", instance_npcname("Chica joven#tnm04");
-	specialeffect EF_HIT3,AREA, instance_npcname("Chica joven#tnm04");
+	enablenpc instance_npcname("Young Girl#tnm04");
+	npctalk "Chica joven: ¡No..!! ¡No lastimes a mi papá!!!", instance_npcname("Young Girl#tnm04");
+	specialeffect EF_HIT3,AREA, instance_npcname("Young Girl#tnm04");
 	end;
 OnTimer34500:
-	specialeffect EF_HIT2,AREA, instance_npcname("Chica joven#tnm04");
+	specialeffect EF_HIT2,AREA, instance_npcname("Young Girl#tnm04");
 	end;
 OnTimer35500:
-	specialeffect EF_ICECRASH,AREA, instance_npcname("Chica joven#tnm04");
+	specialeffect EF_ICECRASH,AREA, instance_npcname("Young Girl#tnm04");
 	end;
 OnTimer36500:
 	npctalk "!!!", 'loki$;
@@ -1797,10 +1797,10 @@ OnTimer38500:
 	npctalk "Caballero Señor de Morocc: Oh no... Deberían haber enviado a alguien mejor que tú, Sr. Asesino, para esta misión.", 'Morocc$;
 	end;
 OnTimer41500:
-	npctalk "Niña: Algo está mal....", instance_npcname("Chica joven#tnm04");
+	npctalk "Niña: Algo está mal....", instance_npcname("Young Girl#tnm04");
 	end;
 OnTimer44500:
-	npctalk "Niña: Mi papá nunca actuaría de esta manera.. Uf..", instance_npcname("Chica joven#tnm04");
+	npctalk "Niña: Mi papá nunca actuaría de esta manera.. Uf..", instance_npcname("Young Girl#tnm04");
 	end;
 OnTimer47500:
 	npctalk "Señor Caballero Marroquí: Humano... Hacer algo tan estúpido... un sacrificio.", 'Morocc$;
@@ -1824,7 +1824,7 @@ OnTimer55500:
 	disablenpc instance_npcname("#morocc_lord_talk");
 	disablenpc instance_npcname("Morocc Lord Knight#mocl");
 	disablenpc instance_npcname("Loki#tnmloki01");
-	disablenpc instance_npcname("Chica joven#tnm04");
+	disablenpc instance_npcname("Young Girl#tnm04");
 	end;
 }
 
@@ -2138,13 +2138,13 @@ OnInstanceInit:
 		disablenpc instance_npcname( "Soldado Herido#" + .@i );
 	disablenpc instance_npcname("Lucile#tnm01");
 	disablenpc instance_npcname("Magic Swordman#tnm01");
-	disablenpc instance_npcname("Asesino Huey#tnm01");
-	disablenpc instance_npcname("Asesino Louie#tnm01");
-	disablenpc instance_npcname("Asesino Dewey#tnm01");
+	disablenpc instance_npcname("Assassin Huey#tnm01");
+	disablenpc instance_npcname("Assassin Louie#tnm01");
+	disablenpc instance_npcname("Assassin Dewey#tnm01");
 
 	// Stairs tnm1
 	disablenpc instance_npcname("#tnm1stepmob");
-	disablenpc instance_npcname("Asesino Louie#tnm02");
+	disablenpc instance_npcname("Assassin Louie#tnm02");
 
 	// Stairs 2 tnm1
 	disablenpc instance_npcname("Lucile#tnm02");
@@ -2178,13 +2178,13 @@ OnInstanceInit:
 
 	// tnm3 Stairs 1
 	disablenpc instance_npcname("#tnm3event01");
-	disablenpc instance_npcname("Chica joven#tnm01");
+	disablenpc instance_npcname("Young Girl#tnm01");
 	disablenpc instance_npcname("#tnm3gate01");
 
 	// tnm3 Stairs 2
 	disablenpc instance_npcname("#tnm3event02ect");
-	disablenpc instance_npcname("Chica joven#tnm02");
-	disablenpc instance_npcname("Chica joven#tnm03");
+	disablenpc instance_npcname("Young Girl#tnm02");
+	disablenpc instance_npcname("Young Girl#tnm03");
 	disablenpc instance_npcname("#tnm3gate02");
 
 	// tnm3 Stairs 3
@@ -2200,7 +2200,7 @@ OnInstanceInit:
 	disablenpc instance_npcname("Morocc Lord Knight#mocl");
 	disablenpc instance_npcname("#morocc_lord_talk");
 	disablenpc instance_npcname("Loki#tnmloki01");
-	disablenpc instance_npcname("Chica joven#tnm04");
+	disablenpc instance_npcname("Young Girl#tnm04");
 	disablenpc instance_npcname("Loki#tnmloki02");
 	disablenpc instance_npcname("#boss_skills_timer");
 	'x_boss = 'y_boss = 'boss_id = 0;

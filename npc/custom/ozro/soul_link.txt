@@ -9,10 +9,10 @@
 yuno,145,185,4	script	Kessinger	4_M_ROTERT,{
 
 	mes .name$;
-	mes "Hola " + strcharinfo(0) + ",";
+	mes "Hola ' + strcharinfo(0) + ',";
 	mes "¿quieres que te vincule con un espíritu ancestral?";
-	mes "El ritual cuesta " + .price + " zeny.";
-	mes "Dura unos " + (.duration / 60000) + " minutos.";
+	mes "El ritual cuesta ' + .price + ' zeny.";
+	mes "Dura unos ' + (.duration / 60000) + ' minutos.";
 	next;
 
 	.@menu = select("Sí, vincúlame", "¿Qué espíritu me espera?", "No, gracias");
@@ -51,7 +51,7 @@ yuno,145,185,4	script	Kessinger	4_M_ROTERT,{
 	if (!.@Spirit) {
 		mes .name$;
 		mes "No encuentro un espíritu para tu camino.";
-		mes "BaseJob: " + BaseJob + " (" + jobname(BaseJob) + ")";
+		mes "BaseJob: ' + BaseJob + ' (' + jobname(BaseJob) + ')";
 		close;
 	}
 
@@ -62,7 +62,7 @@ yuno,145,185,4	script	Kessinger	4_M_ROTERT,{
 
 	if (Zeny < .price) {
 		mes .name$;
-		mes "Necesitas " + .price + " zeny para el ritual.";
+		mes "Necesitas ' + .price + ' zeny para el ritual.";
 		close;
 	}
 

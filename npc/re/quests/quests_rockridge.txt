@@ -785,14 +785,14 @@ har_in01,20,30,5	script	Wyatt Warp#har_in01	4_M_YATTWARP,{
 		mes "[Deformación Wyatt]";
 		mes "Nosotros, los Vigilantes, usamos ambas insignias, pero proporcionan efectos diferentes.";
 		mes "I have " + mesitemlink( 28495, false, "Insignia de vigilante (L)" );
-		mes "y " + mesitemlink( 28496, false, "Insignia Vigilante (R)" ) + ".";
+		mes "y ' + mesitemlink( 28496, false, 'Insignia Vigilante (R)' ) + '.";
 		mes "Elige uno que te guste.";
 		next;
 		setarray .@item_name$[0], "Vigilante Badge (L)", "Vigilante Badge (R)";
 		setarray .@item_id[0], 28495, 28496;
 		.@s = select( "Insignia de vigilante (L)", "Insignia Vigilante (R)" ) - 1;
 		mes "[Deformación Wyatt]";
-		mes "Quieres" + mesitemlink( .@item_id[.@s], false, .@item_name$[.@s] ) + "?";
+		mes "Quieres' + mesitemlink( .@item_id[.@s], false, .@item_name$[.@s] ) + '?";
 		mes "¡Excelente elección!";
 		mes "¿Estás seguro de que quieres esto?";
 		next;
@@ -1074,20 +1074,20 @@ har_in01,89,26,5	script	Johnny James#har_in01	4_M_JOHNNYJAMES,{
 		mes "¿Voy a morir aquí?";
 		next;
 		unittalk getcharid(3), "" + .@player_name$ + " : En realidad, sí lo tienes.", bc_self;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Albert quiere que le paguemos por los minerales.";
 		mes "Pero no tenemos que pagarle si nos dices dónde están.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Además, también queremos recuperar la mina. No nos sentimos nada cómodos haciendo un trato con él.";
 		mes "Johnny, si nos ayudas, podríamos recuperar los minerales sin gastar dinero.";
 		npctalk "Tienes razón, Sr. Futuro Alcalde. ¡Eres un genio!", "Ivoka Skudi#har02", bc_self;
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Y si nos ayudas, cuidaremos de Albert por ti. De todos modos, se interpone en nuestro camino para recuperar la mina.";
 		mes "¿Qué dices?";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Para que lo sepas, esta oferta no estará sobre la mesa por mucho tiempo.";
 		mes "Espero que tomes la decisión correcta.";
 		next;
@@ -1228,9 +1228,9 @@ OnInit:
 rockrdg1,160,306,3	duplicate(dummy_cloaked_npc)	Johnny James#revt04	4_M_JOHNNYJAMES
 rockrdg1,168,306,3	duplicate(dummy_cloaked_npc)	Albert Ford#revt08	4_M_ALBERTFORD
 rockrdg1,156,302,7	duplicate(dummy_cloaked_npc)	Ivoka Skudi#revt02	4_M_EVOKASCUDI
-rockrdg1,156,306,5	duplicate(dummy_cloaked_npc)	Pistolero Cactus#revt05	4_M_EVOKASCUDI
-rockrdg1,161,302,1	duplicate(dummy_cloaked_npc)	Pistolero Cactus#revt06	4_M_EVOKASCUDI
-rockrdg1,164,306,3	duplicate(dummy_cloaked_npc)	Pistolero Cactus#revt07	4_M_EVOKASCUDI
+rockrdg1,156,306,5	duplicate(dummy_cloaked_npc)	Pistolero Cactus#revt05::Cactus Gunslinger#revt05	4_M_EVOKASCUDI
+rockrdg1,161,302,1	duplicate(dummy_cloaked_npc)	Pistolero Cactus#revt06::Cactus Gunslinger#revt06	4_M_EVOKASCUDI
+rockrdg1,164,306,3	duplicate(dummy_cloaked_npc)	Pistolero Cactus#revt07::Cactus Gunslinger#revt07	4_M_EVOKASCUDI
 
 rockrdg1,156,312,3	script	Unmoving Freight Train#	4_ENERGY_RED,{
 	if (rock_main_quest == 5) {
@@ -1287,17 +1287,17 @@ rockrdg1,156,312,3	script	Unmoving Freight Train#	4_ENERGY_RED,{
 		npctalk "¡Alto!", "Ivoka Skudi#revt02", bc_self;
 		sleep2 1000;
 		specialeffect 453, AREA, "Johnny James#revt04";
-		npctalk "¡Alto!", "Pistolero Cactus#revt05", bc_self;
-		npctalk "Estás atrapado,", "Pistolero Cactus#revt06", bc_self;
-		npctalk "¡Búfalos!", "Pistolero Cactus#revt07", bc_self;
+		npctalk "¡Alto!", "Cactus Gunslinger#revt05", bc_self;
+		npctalk "Estás atrapado,", "Cactus Gunslinger#revt06", bc_self;
+		npctalk "¡Búfalos!", "Cactus Gunslinger#revt07", bc_self;
 		npctalk "¿Q-qué demonios está pasando?", "Johnny James#revt04", bc_self;
 		sleep2 2000;
 		npctalk "¡Jefe! ¡Jefe!", "Albert Ford#revt08", bc_self;
 		sleep2 2000;
 		specialeffect 563, AREA, "Johnny James#revt04";
-		npctalk "¡Búfalos!", "Pistolero Cactus#revt05", bc_self;
-		npctalk "¡Búfalos!", "Pistolero Cactus#revt06", bc_self;
-		npctalk "¡Búfalos!", "Pistolero Cactus#revt07", bc_self;
+		npctalk "¡Búfalos!", "Cactus Gunslinger#revt05", bc_self;
+		npctalk "¡Búfalos!", "Cactus Gunslinger#revt06", bc_self;
+		npctalk "¡Búfalos!", "Cactus Gunslinger#revt07", bc_self;
 		sleep2 2000;
 		npctalk "*Risita*", "Wyatt Warp#revt03", bc_self;
 		npctalk "¡Todo salió justo como planeamos!", "Ivoka Skudi#revt02", bc_self;
@@ -1318,17 +1318,17 @@ rockrdg1,156,312,3	script	Unmoving Freight Train#	4_ENERGY_RED,{
 		sleep2 3000;
 		npctalk "Ivoka y nuestros amigos Cactus, ¡buen trabajo! Ya pueden llevárselo.", "Wyatt Warp#revt03", bc_self;
 		sleep2 1000;
-		npctalk "¡Vamos!", "Pistolero Cactus#revt05", bc_self;
-		npctalk "¡Ya te tenemos!", "Pistolero Cactus#revt06", bc_self;
-		npctalk "¡Deja de resistirte!", "Pistolero Cactus#revt07", bc_self;
+		npctalk "¡Vamos!", "Cactus Gunslinger#revt05", bc_self;
+		npctalk "¡Ya te tenemos!", "Cactus Gunslinger#revt06", bc_self;
+		npctalk "¡Deja de resistirte!", "Cactus Gunslinger#revt07", bc_self;
 		sleep2 1000;
 		npctalk "¡¿Hmpf, no quieres recuperar tus menas?!", "Johnny James#revt04", bc_self;
 		sleep2 1000;
-		npctalk "¿A quién le importan las menas?", "Pistolero Cactus#revt05", bc_self;
+		npctalk "¿A quién le importan las menas?", "Cactus Gunslinger#revt05", bc_self;
 		sleep2 1000;
-		npctalk "¡Nuestro trabajo es llevártelo!", "Pistolero Cactus#revt06", bc_self;
+		npctalk "¡Nuestro trabajo es llevártelo!", "Cactus Gunslinger#revt06", bc_self;
 		sleep2 1000;
-		npctalk "¡Cállate antes de que te ponga un aro en la nariz!", "Pistolero Cactus#revt07", bc_self;
+		npctalk "¡Cállate antes de que te ponga un aro en la nariz!", "Cactus Gunslinger#revt07", bc_self;
 		sleep2 1000;
 		npctalk "¡Chicos, vamos!", "Ivoka Skudi#revt02", bc_self;
 		sleep2 2000;
@@ -1767,7 +1767,7 @@ OnInit:
 	end;
 }
 
-rockmi2,97,120,5	script	Ascensor Roto#rrevt10	4_ENERGY_WHITE,{
+rockmi2,97,120,5	script	Ascensor Roto#rrevt10::Broken Elevator#rrevt10	4_ENERGY_WHITE,{
 	if (checkweight(1301,3) == 0) {
 		mes "- Llevas demasiados objetos para continuar con esta misión. -";
 		close;
@@ -1813,7 +1813,7 @@ OnMyMobDead:
 }
 
 
-rockrdg2,279,313,3	script	Roca Cóncava#revt09	4_ENERGY_RED,{
+rockrdg2,279,313,3	script	Roca Cóncava#revt09::Concaved Rock#revt09	4_ENERGY_RED,{
 	if (rock_main_quest == 13) {
 		mes "Ésta debe ser la roca de señalización de la que me habló Johnny James.";
 		next;
@@ -1893,26 +1893,26 @@ rockrdg2,295,309,3	script	Albert Ford#rockrdg2	4_M_ALBERTFORD,{
 		next;
 		switch( select( "Tienes razón. No estoy aquí para negociar.", "Vine a decirte que Johnny está a punto de traicionarte." ) ) {
 		case 1:
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Te estoy diciendo la verdad.";
 			mes "He venido a decirles lo que ha decidido el cuartel general.";
 			mes "Hemos ahorrado muchos minerales, los suficientes para no perder la pequeña cantidad que nos has robado.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "No los necesitamos y tú está atrapado con ellos.";
 			next;
 			npctalk "¿Qué hay del Jefe?", "", bc_self;
 			unittalk .@account_id, "" + .@player_name$ + " : ¿Te refieres a Johnny James?", bc_self;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Tampoco nos sirve para nada.";
 			mes "Pero el Sheriff siempre lo ha querido.";
 			mes "Pronto será juzgado ante un tribunal de justicia.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Además Johnny se ha rendido.";
 			mes "¿Cree que lo has traicionado desde entonces? ¿Sabes? Corriste sin él.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Incluso nos ofreció decirnos dónde están los minerales a cambio de su libertad.";
 			mes "Pero, por supuesto, no necesitamos su información.";
 			mes "Quiero que sepas lo cobarde que es tu jefe.";
@@ -1930,42 +1930,42 @@ rockrdg2,295,309,3	script	Albert Ford#rockrdg2	4_M_ALBERTFORD,{
 			mes "¡Mentiste en la última reunión diciendo que serías el nuevo alcalde!";
 			unittalk .@account_id, "" + .@player_name$ + " : Ah, eso.", bc_self;
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Bueno, todavía soy del cuartel general.";
 			mes "Estoy a cargo de este caso.";
 			mes "Cuando resuelva este caso, reemplazaré a Costello como alcalde.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Costello quiere irse.";
 			mes "Está aquí sólo porque el cuartel general lo mantiene aquí.";
 			mes "No me compares con él.";
 			next;
 			npctalk "¿Qué quieres decir con que el Jefe está a punto de traicionarnos?", "", bc_self;
 			unittalk .@account_id, "" + .@player_name$ + " : ¿Te refieres a Johnny James?", bc_self;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "El cuartel general ha decidido";
 			mes "que tenemos suficientes minerales sin los que has robado.";
 			mes "So...";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Tampoco nos sirve para nada.";
 			mes "Pero el Sheriff siempre lo ha querido.";
 			mes "Pronto será juzgado ante un tribunal de justicia.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Además Johnny se ha rendido.";
 			mes "¿Cree que lo has traicionado desde entonces? ¿Sabes? Corriste sin él.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Incluso nos ofreció decirnos dónde están los minerales a cambio de su libertad.";
 			mes "Debido a que hizo oficial esta oferta, no podemos ignorarla.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Quiero que sepas lo cobarde que es tu jefe.";
 			break;
 		}
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Si queremos recuperar los minerales, siempre podemos hablar con Johnny.";
 		mes "en lugar de tratar contigo.";
 		next;
@@ -1998,36 +1998,36 @@ rockrdg2,295,309,3	script	Albert Ford#rockrdg2	4_M_ALBERTFORD,{
 		mes "¡Dijiste que no los necesitas!";
 		next;
 		select("No, pero son necesarios para castigar a Johnny.");
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "I mean,";
 		mes "la empresa quiere exprimir la mina por todo lo que vale,";
 		mes "y Johnny lo sabe. Está intentando utilizar los minerales como su tarjeta para salir libre de la cárcel.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Pero el Sheriff Warp no quiere eso.";
 		mes "Quiere que ahorquen a Johnny para que todo el mundo lo vea.";
 		mes "No quiere dejar ir a un criminal a cambio de un montón de minerales.";
 		next;
 		select("Muéstrale el mineral.");
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "He traído esto por si no me crees.";
 		mes "Hermoso, ¿no?";
 		mes "Hemos descubierto una nueva veta. Su ubicación es secreta.";
 		next;
 		npctalk "No... Esto significa que nos quedamos aquí por nada.", "", bc_self;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Por lo que a nosotros nos importa, podrías quedarte con este pozo muerto.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Muy bien, déjame reformular eso.";
 		mes "Podrías renunciar a Johnny y liderar tu pandilla tú mismo.";
 		mes "Una vez que ese cobarde de Costello se vaya al continente, seré el nuevo alcalde.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Si eres el líder de tu pandilla, estoy dispuesto a hacer negocios contigo.";
 		mes "Piensa en tu futuro.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Quieres compartir las ganancias de esta mina con nosotros.";
 		mes "Johnny te traicionó primero.";
 		mes "¿Qué hay que pensar?";
@@ -2118,23 +2118,23 @@ rockrdg2,295,309,3	script	Albert Ford#rockrdg2	4_M_ALBERTFORD,{
 		mes "¿Johnny está libre?";
 		next;
 		select("¿Eh? No.");
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Por qué pensarías eso?";
 		mes "Nos dijo dónde estaban los minerales, sí, pero aún no hemos cumplido nuestra parte del trato.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Renunció a la ubicación porque pensó que estabas muerta.";
 		mes "Si él sale y se da cuenta de que todavía estás vivo, estarás en problemas, ¿no?";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "No te preocupes. Johnny no puede evadir la ley.";
 		mes "El sheriff Warp está decidido a colgarlo.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Ah, y no creo que me convierta en el próximo alcalde.";
 		mes "Vine a decirte esto.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Si te hablé de compartir las ganancias de la mina, no lo recuerdo.";
 		mes "Probablemente lo dije mientras avanzaba la conversación.";
 		next;
@@ -2174,11 +2174,11 @@ rockrdg2,295,309,3	script	Albert Ford#rockrdg2	4_M_ALBERTFORD,{
 			next;
 			select("Tu amenaza no va a funcionar.");
 			unittalk .@account_id, "" + .@player_name$ + " : Se han vuelto bastante famosos entre los aventureros.", bc_self;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Ven al pueblo si quieres.";
 			mes "Estarás muerto antes de poner un pie en Rock Ridge.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Albert, ya no nos sirves, pero te dejaré en paz. Por ahora.";
 			mes "Buena suerte viviendo hasta una edad avanzada.";
 			next;
@@ -2242,24 +2242,24 @@ rockrdg1,341,133,3	script	Mrs. Cacturon#rrrem01	4_M_CACTUSLADY,{
 			mes "¿Errar? ¿Por qué no? Pensé que hoy habías ido al mercado de Rock Ridge.";
 			mes "El abuelo dijo que traerías jugo con sabor a agave. He estado esperando todo el día. ¡Guau!";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "(Vaya, hay mucho ruido aquí. ¿Está pasando algo?)";
 			next;
 			mes "[Señora. Cacturón]";
 			mes "Porque Lecter... Deja de llorar. ¡Los niños de Smart Cactus no lloran tan fácilmente!";
 			next;
 			if (select( "Hola. ¿Hay algún problema?", "Ignorarlo." ) == 2) {
-				mes "[" + .@player_name$ + "]";
+				mes "[' + .@player_name$ + ']";
 				mes "(Será mejor que no me involucre. Estoy cansado de ocuparme del desorden de otras personas).";
 				close;
 			}
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Disculpe, ¿pasa algo?";
 			next;
 			mes "[Señora. Cacturón]";
 			mes "Sólo estamos lidiando con un pequeño problema familiar aquí. ¿Quién eres? Puedo decir que no eres de por aquí.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Soy un aventurero. Me preguntaba si necesitabas ayuda.";
 			next;
 			mes "[Señora. Cacturón]";
@@ -2276,7 +2276,7 @@ rockrdg1,341,133,3	script	Mrs. Cacturon#rrrem01	4_M_CACTUSLADY,{
 			mes "[Señora. Cacturón]";
 			mes "Luché con uñas y dientes para proteger mis compras. Logré guardar la mayoría de mis cosas, excepto la mezcla de bebida de agave que le encanta a mi hijo.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "¿Mezcla de bebida de agave?";
 			emotion ET_QUESTION, playerattached();
 			next;
@@ -2295,14 +2295,14 @@ rockrdg1,341,133,3	script	Mrs. Cacturon#rrrem01	4_M_CACTUSLADY,{
 			mes "La ^0000CDmezcla para bebida de agave^000000 viene en un set de 7 packs. Perdí todo el conjunto y dudo que puedas encontrarlo intacto. Sería feliz si pudieras encontrar sólo ^0000CD5 paquetes^000000.";
 			next;
 			if (select( "Claro, puedo hacer eso.", "Me encantaría ayudar, pero..." ) == 2) {
-				mes "[" + .@player_name$ + "]";
+				mes "[' + .@player_name$ + ']";
 				mes "Lo lamento. Me encantaría ayudar, pero ya tengo suficiente en mi plato.";
 				next;
 				mes "[Señora. Cacturón]";
 				mes "Entiendo. Todo el mundo tiene bastante que hacer últimamente.";
 				close;
 			}
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Claro, puedo hacer eso. Quieres que ^0000CDbusque 5 mezclas de jugo de agave y cace 30 coyotes^000000, ¿verdad?";
 			next;
 			mes "[Señora. Cacturón]";
@@ -2342,7 +2342,7 @@ rockrdg1,341,133,3	script	Mrs. Cacturon#rrrem01	4_M_CACTUSLADY,{
 			mes "[Señora. Cacturón]";
 			mes "Lecter, primero deberías agradecerle al aventurero.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Creo que está demasiado ocupado revolviendo el jugo para oírte. Está bien. No hice esto para que me agradecieran. Realmente debe amarlo.";
 			next;
 			mes "[Pequeño lector]";
@@ -2353,7 +2353,7 @@ rockrdg1,341,133,3	script	Mrs. Cacturon#rrrem01	4_M_CACTUSLADY,{
 			mes "Suspiro...";
 			emotion ET_SCRATCH;
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Él está feliz. ¿Por qué estás suspirando?";
 			next;
 			mes "[Señora. Cacturón]";
@@ -2502,7 +2502,7 @@ rockrdg1,339,134,3	script	Little Lecter#rrrem02	4_M_CACTUSCHILD,{
 	end;
 }
 
-rockrdg1,182,124,3	script	Montículo Sospech.#rremef05	4_ENERGY_RED,15,15,{
+rockrdg1,182,124,3	script	Montículo Sospech.#rremef05::Suspicious Sand Mound#rremef05	4_ENERGY_RED,15,15,{
 	if (checkweight(1301,3) == 0) {
 		mes "- Una bolsa de tela hecha jirones está medio enterrada en el montículo de arena, pero llevo demasiado para examinarla. Será mejor que primero aligere mi bolso. -";
 		close;
@@ -2523,12 +2523,12 @@ rockrdg1,182,124,3	script	Montículo Sospech.#rremef05	4_ENERGY_RED,15,15,{
 	if (countitem("Juice_Package") > 4) {
 		next;
 		.@name$ = strcharinfo(0);
-		mes "[" + .@name$ + "]";
+		mes "[' + .@name$ + ']";
 		mes "Ni siquiera la señora Cacturon cree que pueda recuperar los siete paquetes.";
 		mes "Esto debería ser suficiente. Será mejor que termine; al pueblo e informarle.";
 		if (checkquest(16078,HUNTING) < 2) {
 			next;
-			mes "[" + .@name$ + "]";
+			mes "[' + .@name$ + ']";
 			mes "Ah, ¿verdad? También necesito cazar 30 coyotes.";
 		}
 	}
@@ -2543,10 +2543,10 @@ OnInit:
 	cloakonnpc();
 	end;
 }
-rockrdg1,182,124,3	duplicate(Suspicious Sand Mound#rremef05)	Montículo Sospech.#rrem01	4_SOIL
+rockrdg1,182,124,3	duplicate(Suspicious Sand Mound#rremef05)	Montículo Sospech.#rrem01::Suspicious Sand Mound#rrem01	4_SOIL
 
 
-rockrdg1,286,247,3	script	Montículo Sospech.#rremef06	4_ENERGY_RED,15,15,{
+rockrdg1,286,247,3	script	Montículo Sospech.#rremef06::Suspicious Sand Mound#rremef06	4_ENERGY_RED,15,15,{
 	if (checkweight(1301,3) == 0) {
 		mes "- Hay algo raro en este montículo de arena, pero llevo demasiado para examinarlo. Será mejor que primero aligere mi bolso. -";
 		close;
@@ -2571,12 +2571,12 @@ rockrdg1,286,247,3	script	Montículo Sospech.#rremef06	4_ENERGY_RED,15,15,{
 		if (countitem("Juice_Package") > 4) {
 			next;
 			.@name$ = strcharinfo(0);
-			mes "[" + .@name$ + "]";
+			mes "[' + .@name$ + ']";
 			mes "Ni siquiera la señora Cacturon cree que pueda recuperar los siete paquetes.";
 			mes "Esto debería ser suficiente. Será mejor que termine; al pueblo e informarle.";
 			if (checkquest(16078,HUNTING) < 2) {
 				next;
-				mes "[" + .@name$ + "]";
+				mes "[' + .@name$ + ']";
 				mes "Ah, ¿verdad? También necesito cazar 30 coyotes.";
 			}
 		}
@@ -2620,27 +2620,27 @@ OnInit:
 	cloakonnpc();
 	end;
 }
-rockrdg1,202,246,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef07	4_ENERGY_RED,15,15
-rockrdg1,149,103,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef08	4_ENERGY_RED,15,15
-rockrdg1,96,141,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef09	4_ENERGY_RED,15,15
-rockrdg1,122,243,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef10	4_ENERGY_RED,15,15
-rockrdg1,330,240,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef11	4_ENERGY_RED,15,15
-rockrdg1,242,287,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef12	4_ENERGY_RED,15,15
-rockrdg1,89,216,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef13	4_ENERGY_RED,15,15
-rockrdg1,77,259,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef14	4_ENERGY_RED,15,15
+rockrdg1,202,246,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef07::Suspicious Sand Mound#rremef07	4_ENERGY_RED,15,15
+rockrdg1,149,103,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef08::Suspicious Sand Mound#rremef08	4_ENERGY_RED,15,15
+rockrdg1,96,141,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef09::Suspicious Sand Mound#rremef09	4_ENERGY_RED,15,15
+rockrdg1,122,243,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef10::Suspicious Sand Mound#rremef10	4_ENERGY_RED,15,15
+rockrdg1,330,240,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef11::Suspicious Sand Mound#rremef11	4_ENERGY_RED,15,15
+rockrdg1,242,287,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef12::Suspicious Sand Mound#rremef12	4_ENERGY_RED,15,15
+rockrdg1,89,216,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef13::Suspicious Sand Mound#rremef13	4_ENERGY_RED,15,15
+rockrdg1,77,259,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rremef14::Suspicious Sand Mound#rremef14	4_ENERGY_RED,15,15
 
-rockrdg1,286,247,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem02	4_SOIL
+rockrdg1,286,247,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem02::Suspicious Sand Mound#rrem02	4_SOIL
 rockrdg1,202,246,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem03	4_SOIL
 rockrdg1,149,103,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem04	4_SOIL
 rockrdg1,96,141,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem05	4_SOIL
 rockrdg1,122,243,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem06	4_SOIL
-rockrdg1,330,240,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem07	4_SOIL
-rockrdg1,242,287,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem08	4_SOIL
-rockrdg1,89,216,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem09	4_SOIL
-rockrdg1,77,259,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem10	4_SOIL
+rockrdg1,330,240,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem07::Suspicious Sand Mound#rrem07	4_SOIL
+rockrdg1,242,287,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem08::Suspicious Sand Mound#rrem08	4_SOIL
+rockrdg1,89,216,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem09::Suspicious Sand Mound#rrem09	4_SOIL
+rockrdg1,77,259,3	duplicate(Suspicious Sand Mound#rremef06)	Montículo Sospech.#rrem10::Suspicious Sand Mound#rrem10	4_SOIL
 // rockrdg1,77,259,3	duplicate(Suspicious Sand Mound#rremef06)	Suspicious Sand Mound#rremef14	4_SOIL	// duplicate name
 
-rockrdg1,146,164,1	script	Cactuten Páramo#rremef01	4_ENERGY_RED,15,15,{
+rockrdg1,146,164,1	script	Cactuten Páramo#rremef01::Wasteland Cactuten#rremef01	4_ENERGY_RED,15,15,{
 	if (checkweight(1301,3) == 0) {
 		mes "[Cactuten del páramo]";
 		mes "Parece que todos los extraños son codiciosos y tú no eres una excepción.";
@@ -2655,20 +2655,20 @@ rockrdg1,146,164,1	script	Cactuten Páramo#rremef01	4_ENERGY_RED,15,15,{
 		mes "¿Por qué no has visto antes un cactus en este páramo? Estoy ocupado. Sigue tu camino.";
 		next;
 		select("Pregúntele si ha visto un paquete de mezcla de jugos.");
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Has visto algunos paquetes de mezclas de jugos por aquí?";
 		next;
 		mes "[Cactuten del páramo]";
 		mes "¿Paquete de mezcla de jugos? Si te refieres al paquete que encontré atrapado entre las rocas, entonces sí, lo tengo.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Es de la señora Cacturon. Déjame devolvérselo.";
 		next;
 		mes "[Cactuten del páramo]";
 		mes "No. ¿Por qué te daría algo que Cacturon ha perdido?";
 		next;
 		if (select( "Amenazarlo.", "Convencerlo." ) == 1) {
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Estoy aquí en su nombre. Si sigues siendo terco,";
 			mes "Entonces tendré que usar la fuerza.";
 			next;
@@ -2679,16 +2679,16 @@ rockrdg1,146,164,1	script	Cactuten Páramo#rremef01	4_ENERGY_RED,15,15,{
 			mes "- Tengo el paquete de mezclas de jugos, pero me siento mal por haberlo amenazado para conseguirlos. -";
 		}
 		else {
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "He estado buscando algunos paquetes de mezclas de jugos porque sé que alguien los perdió.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Y éste de ellos, y no te pertenece.";
 			next;
 			mes "[Cactuten del páramo]";
 			mes "Tienes razón. No me pertenece.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Entonces, ¿por qué no me dejas devolvérselo a su dueño? El hijo de la señora Cacturon está molesto porque no puede tomar su jugo favorito. Sólo quiero que sea feliz.";
 			next;
 			mes "[Cactuten del páramo]";
@@ -2697,7 +2697,7 @@ rockrdg1,146,164,1	script	Cactuten Páramo#rremef01	4_ENERGY_RED,15,15,{
 			mes "[Cactuten del páramo]";
 			mes "Está bien, te lo daré. Pero si descubro que me mentiste, haré que pagues por traicionar la confianza de un Cactus.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Juro que no estoy mintiendo.";
 			next;
 			mes "- Tengo el paquete de mezcla de jugos. -";
@@ -2708,12 +2708,12 @@ rockrdg1,146,164,1	script	Cactuten Páramo#rremef01	4_ENERGY_RED,15,15,{
 		cloakonnpcself( "Wasteland Cactuten#rremef01" );
 		if (countitem(25246) > 4) {
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Ni siquiera la señora Cacturon cree que pueda recuperar los siete paquetes.";
 			mes "Esto debería ser suficiente. Será mejor que regrese al pueblo y le informe.";
 			if (checkquest(16078,HUNTING) < 2) {
 				next;
-				mes "[" + .@player_name$ + "]";
+				mes "[' + .@player_name$ + ']";
 				mes "Ah, ¿verdad? También necesito cazar 30 coyotes.";
 			}
 		}
@@ -2736,7 +2736,7 @@ OnInit:
 }
 rockrdg1,146,164,1	duplicate(Wasteland Cactuten#rremef01)	Cactuten Páramo#rrem03	4_M_CACTUSMAN2
 
-rockrdg1,195,183,3	script	Coyote Curioso#rremef03	4_ENERGY_RED,15,15,{
+rockrdg1,195,183,3	script	Coyote Curioso#rremef03::Curious Coyote#rremef03	4_ENERGY_RED,15,15,{
 	end;
 OnTouch:
 	if (isbegin_quest(16078) != 1 || countitem("Juice_Package") > 4 || isbegin_quest(16085) > 1)
@@ -2763,8 +2763,8 @@ OnTouch:
 		mes "- Quizás debería gritarle y ahuyentarlo. ¿Qué debería gritar? -";
 		input .@string$;
 		next;
-		mes "[" + .@player_name$ + "]";
-		mes "*Aclararse la garganta*" + .@string$ + "!";
+		mes "[' + .@player_name$ + ']";
+		mes "*Aclararse la garganta*' + .@string$ + '!";
 		next;
 		mes "[Coyote curioso]";
 		mes "¡GUAU!";
@@ -2776,12 +2776,12 @@ OnTouch:
 		cloakonnpcself( "Curious Coyote#rremef03" );
 		if (countitem(25246) > 4) {
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Ni siquiera la señora Cacturon cree que pueda recuperar los siete paquetes.";
 			mes "Esto debería ser suficiente. Será mejor que regrese al pueblo y le informe.";
 			if (checkquest(16078,HUNTING) < 2) {
 				next;
-				mes "[" + .@player_name$ + "]";
+				mes "[' + .@player_name$ + ']";
 				mes "Ah, ¿verdad? También necesito cazar 30 coyotes.";
 			}
 		}
@@ -2789,7 +2789,7 @@ OnTouch:
 	}
 }
 
-rockrdg1,305,200,3	script	Chica Cactus#rremef02	4_ENERGY_RED,15,15,{
+rockrdg1,305,200,3	script	Chica Cactus#rremef02::Cactus Girl#rremef02	4_ENERGY_RED,15,15,{
 	if (checkweight(1301,3) == 0) {
 		mes "[Chica cactus]";
 		mes "Extraño...";
@@ -2808,14 +2808,14 @@ rockrdg1,305,200,3	script	Chica Cactus#rremef02	4_ENERGY_RED,15,15,{
 		emotion ET_ANGER;
 		next;
 		select("¿Has visto algunos paquetes de mezclas de jugos?");
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Has visto algunos paquetes de mezclas de jugos por aquí?";
 		next;
 		mes "[Chica cactus]";
 		mes "¿Paquete de mezcla de jugos?";
 		mes "...¿Estás buscando esto? Lo encontré enterrado en la arena.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Eso es todo. La señora Cacturon ha perdido el control. Déjame devolvérselo.";
 		next;
 		mes "[Chica cactus]";
@@ -2823,7 +2823,7 @@ rockrdg1,305,200,3	script	Chica Cactus#rremef02	4_ENERGY_RED,15,15,{
 		mes "...Veo.";
 		mes "Dijiste que la señora Cacturon se había vuelto loca. ¿Quién eres?";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Soy un aventurero y estoy aquí en su nombre.";
 		mes "Si no me crees, puedes ir al pueblo y hablar con ella.";
 		next;
@@ -2832,14 +2832,14 @@ rockrdg1,305,200,3	script	Chica Cactus#rremef02	4_ENERGY_RED,15,15,{
 		mes "Toma.";
 		emotion ET_HNG;
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Me lo vas a dar?";
 		next;
 		mes "[Chica cactus]";
 		mes "Dijiste que te envió la señora Cacturon y confío en ella. ¿Por qué quieres que te haga pasar un mal rato?";
 		emotion ET_QUESTION;
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "No. Gracias por dármelo.";
 		next;
 		mes "- Recibí el paquete de mezcla de jugos de la chica Cactus. -";
@@ -2849,12 +2849,12 @@ rockrdg1,305,200,3	script	Chica Cactus#rremef02	4_ENERGY_RED,15,15,{
 		cloakonnpcself( "Cactus Girl#rremef02" );
 		if (countitem(25246) > 4) {
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Ni siquiera la señora Cacturon cree que pueda recuperar los siete paquetes.";
 			mes "Esto debería ser suficiente. Será mejor que regrese al pueblo y le informe.";
 			if (checkquest(16078,HUNTING) < 2) {
 				next;
-				mes "[" + .@player_name$ + "]";
+				mes "[' + .@player_name$ + ']";
 				mes "Ah, ¿verdad? También necesito cazar 30 coyotes.";
 			}
 		}
@@ -2879,7 +2879,7 @@ OnInit:
 }
 rockrdg1,305,200,3	duplicate(Cactus Girl#rremef02)	Chica Cactus#rrem04	4_F_CACTUSCHILD2
 
-rockrdg1,266,219,3	script	Coyote Absorto#rremef04	4_ENERGY_RED,15,15,{
+rockrdg1,266,219,3	script	Coyote Absorto#rremef04::Absorbed Coyote#rremef04	4_ENERGY_RED,15,15,{
 	end;
 OnTouch:
 	if (isbegin_quest(16078) != 1 || countitem("Juice_Package") > 4 || isbegin_quest(16088) > 1)
@@ -2906,8 +2906,8 @@ OnTouch:
 		mes "- Quizás debería gritarle y ahuyentarlo. ¿Qué debería gritar? -";
 		input .@string$;
 		next;
-		mes "[" + .@player_name$ + "]";
-		mes "*Inhala profundamente*" + .@string$ + "!";
+		mes "[' + .@player_name$ + ']";
+		mes "*Inhala profundamente*' + .@string$ + '!";
 		next;
 		mes "[Coyote absorbido]";
 		mes "¡GUAU!";
@@ -2919,12 +2919,12 @@ OnTouch:
 		cloakonnpcself( "Absorbed Coyote#rremef04" );
 		if (countitem(25246) > 4) {
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Ni siquiera la señora Cacturon cree que pueda recuperar los siete paquetes.";
 			mes "Esto debería ser suficiente. Será mejor que regrese al pueblo y le informe.";
 			if (checkquest(16078,HUNTING) < 2) {
 				next;
-				mes "[" + .@player_name$ + "]";
+				mes "[' + .@player_name$ + ']";
 				mes "Ah, ¿verdad? También necesito cazar 30 coyotes.";
 			}
 		}
@@ -2934,7 +2934,7 @@ OnTouch:
 
 
 // Collecting Ore Fragments
-rockrdg1,262,90,7	script	Caballo Agachado#rr	4_M_CACTUSMAN1,{
+rockrdg1,262,90,7	script	Caballo Agachado#rr::Crouched Horse#rr	4_M_CACTUSMAN1,{
 	mes "[Caballo agachado]";
 	mes "Hola.";
 	mes "Que el sol y la tierra";
@@ -2972,7 +2972,7 @@ rockrdg1,262,90,7	script	Caballo Agachado#rr	4_M_CACTUSMAN1,{
 			mes "¿Podrías ayudar también a mi pueblo?";
 			mes "No es difícil.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "- ¿Qué puedo hacer por ti?";
 			next;
 			mes "[Caballo agachado]";
@@ -3002,7 +3002,7 @@ rockrdg1,262,90,7	script	Caballo Agachado#rr	4_M_CACTUSMAN1,{
 			mes "tomar más cosas";
 			mes "de lo que necesitas.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "- Porque somos codiciosos,";
 			mes "- y me avergüenzo de ello.";
 			next;
@@ -3014,7 +3014,7 @@ rockrdg1,262,90,7	script	Caballo Agachado#rr	4_M_CACTUSMAN1,{
 			mes "no queda nada";
 			mes "para nosotros.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "- ¿Qué necesitas?";
 			mes "- ¿Cómo puedo ayudar?";
 			next;
@@ -3062,7 +3062,7 @@ rockrdg1,262,90,7	script	Caballo Agachado#rr	4_M_CACTUSMAN1,{
 			mes "y los Bandidos Búfalo.";
 			close;
 		}
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "- Sí, lo hice.";
 		next;
 		mes "[Caballo agachado]";
@@ -3131,7 +3131,7 @@ rockrdg1,262,90,7	script	Caballo Agachado#rr	4_M_CACTUSMAN1,{
 }
 
 // Collect / hunt quests
-harboro1,231,254,3	script	Mercader Exótico	1_M_MERCHANT,{
+harboro1,231,254,3	script	Mercader Exótico::Exotic Merchant	1_M_MERCHANT,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
 		mes "Llevo demasiados tipos de artículos. Primero debería aligerar mi bolso.";
@@ -3230,7 +3230,7 @@ harboro1,231,254,3	script	Mercader Exótico	1_M_MERCHANT,{
 	close;
 }
 
-harboro1,357,163,3	script	Repartidor Comida	4_COOK,{
+harboro1,357,163,3	script	Repartidor Comida::Food Distributer	4_COOK,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
 		mes "Llevo demasiados tipos de artículos. Primero debería aligerar mi bolso.";
@@ -3284,7 +3284,7 @@ harboro1,357,163,3	script	Repartidor Comida	4_COOK,{
 		next;
 		mes "[Trabajador hambriento]";
 		mes "^990000Espera, ¿acabas de decir que no tienes ingredientes? ¿Se te acabaron?^000000";
-		npctalk "Obrero Hambriento: Espera, ¿dijiste que no tienes ingredientes? ¿Se les acabó la comida?", "Obrero Hambriento#12";
+		npctalk "Obrero Hambriento: Espera, ¿dijiste que no tienes ingredientes? ¿Se les acabó la comida?", "Hungry Laborer#12";
 		next;
 		mes "[Distribuidor de alimentos]";
 		mes "^990000¡No, no dije eso! Sólo que hoy está tardando un poco más en cocinarse. ¡Deja de entrar en pánico!^000000";
@@ -3348,7 +3348,7 @@ harboro1,357,163,3	script	Repartidor Comida	4_COOK,{
 		mes "Las croquetas de boniato están en el menú de hoy y no puedo hacerlas porque no recibí el envío regular del continente.";
 		next;
 		mes "[Distribuidor de alimentos]";
-		mes "Tráeme 160" + mesitemlink( 516, false, "Batatas" ) + " de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
+		mes "Tráeme 160' + mesitemlink( 516, false, 'Batatas' ) + ' de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
 		close;
 	case 12384:
 		setquest 12384;// Meat Delivery
@@ -3359,7 +3359,7 @@ harboro1,357,163,3	script	Repartidor Comida	4_COOK,{
 		mes "¿Qué? ¿Siempre podría darles de comer verduras, dices? Claro, pero lo único que quieren es carne.";
 		next;
 		mes "[Distribuidor de alimentos]";
-		mes "Tráeme 50" + mesitemlink( 517, false, "Carnes" ) + " de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
+		mes "Tráeme 50' + mesitemlink( 517, false, 'Carnes' ) + ' de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
 		close;
 	case 12385:
 		setquest 12385;// Carrot Delivery
@@ -3370,7 +3370,7 @@ harboro1,357,163,3	script	Repartidor Comida	4_COOK,{
 		mes "Son tan delgados como dedos, y una vez casi los meto en un guiso en lugar de ellos.";
 		next;
 		mes "[Distribuidor de alimentos]";
-		mes "Tráeme 160" + mesitemlink( 515, false, "Zanahorias" ) + " de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
+		mes "Tráeme 160' + mesitemlink( 515, false, 'Zanahorias' ) + ' de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
 		close;
 	case 12386:
 		setquest 12386;// Banana Delivery
@@ -3378,7 +3378,7 @@ harboro1,357,163,3	script	Repartidor Comida	4_COOK,{
 		mes "No debería haber puesto ese pan de plátano en el menú. ¿Quién sabía que no llegarían a tiempo?";
 		next;
 		mes "[Distribuidor de alimentos]";
-		mes "Tráeme 160" + mesitemlink( 513, false, "Bananas" ) + " de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
+		mes "Tráeme 160' + mesitemlink( 513, false, 'Bananas' ) + ' de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
 		close;
 	case 12387:
 		setquest 12387;// Pumpkin Delivery
@@ -3386,7 +3386,7 @@ harboro1,357,163,3	script	Repartidor Comida	4_COOK,{
 		mes "Tengo que cocinar un guiso de calabaza, pero no tengo calabazas. Esto es el equivalente a hacer tostadas sin pan.";
 		next;
 		mes "[Distribuidor de alimentos]";
-		mes "Tráeme 160" + mesitemlink( 535, false, "Calabazas" ) + " de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
+		mes "Tráeme 160' + mesitemlink( 535, false, 'Calabazas' ) + ' de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
 		close;
 	case 12388:
 		setquest 12388;// Mushroom Delivery
@@ -3394,7 +3394,7 @@ harboro1,357,163,3	script	Repartidor Comida	4_COOK,{
 		mes "Lo único que puedo cocinar con los ingredientes que tengo es sopa de champiñones, pero no tengo el ingrediente principal: los champiñones.";
 		next;
 		mes "[Distribuidor de alimentos]";
-		mes "Tráeme 60" + mesitemlink( 581, false, "Hongos" ) + " de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
+		mes "Tráeme 60' + mesitemlink( 581, false, 'Hongos' ) + ' de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
 		close;
 	}
 	end;
@@ -3404,7 +3404,7 @@ S_Food:
 	.@amount = getarg(2);
 	if (countitem(.@item_id) < .@amount) {
 		mes "[Distribuidor de alimentos]";
-		mes "tráeme" + .@amount + " " + mesitemlink( .@item_id, false ) + " de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
+		mes "tráeme' + .@amount + ' ' + mesitemlink( .@item_id, false ) + ' de Midgard. Puedes comprarlas a mercaderes en ciudades grandes.";
 		close;
 	}
 	delitem .@item_id, .@amount;
@@ -3418,28 +3418,28 @@ S_Food:
 }
 
 // note: official npcs have 5x5 trigger area but there is no event
-harboro1,352,196,5	duplicate(dummy_npc)	Obrero Hambriento#2	4W_M_02
-harboro1,352,193,5	duplicate(dummy_npc)	Obrero Hambriento#3	4_M_EINMAN
-harboro1,352,190,5	duplicate(dummy_npc)	Obrero Hambriento#4	4W_SAILOR
-harboro1,352,184,5	duplicate(dummy_npc)	Obrero Hambriento#6	4W_M_03
-harboro1,352,181,5	duplicate(dummy_npc)	Obrero Hambriento#7	4_F_EINOLD
-harboro1,352,175,5	duplicate(dummy_npc)	Obrero Hambriento#9	4W_M_03
-harboro1,352,172,5	duplicate(dummy_npc)	Obrero Hambriento#10	4W_M_02
-harboro1,353,166,5	duplicate(dummy_npc)	Obrero Hambriento#12	4W_M_03
+harboro1,352,196,5	duplicate(dummy_npc)	Obrero Hambriento#2::Hungry Laborer#2	4W_M_02
+harboro1,352,193,5	duplicate(dummy_npc)	Obrero Hambriento#3::Hungry Laborer#3	4_M_EINMAN
+harboro1,352,190,5	duplicate(dummy_npc)	Obrero Hambriento#4::Hungry Laborer#4	4W_SAILOR
+harboro1,352,184,5	duplicate(dummy_npc)	Obrero Hambriento#6::Hungry Laborer#6	4W_M_03
+harboro1,352,181,5	duplicate(dummy_npc)	Obrero Hambriento#7::Hungry Laborer#7	4_F_EINOLD
+harboro1,352,175,5	duplicate(dummy_npc)	Obrero Hambriento#9::Hungry Laborer#9	4W_M_03
+harboro1,352,172,5	duplicate(dummy_npc)	Obrero Hambriento#10::Hungry Laborer#10	4W_M_02
+harboro1,353,166,5	duplicate(dummy_npc)	Obrero Hambriento#12::Hungry Laborer#12	4W_M_03
 
 // note: official npcs have 2x2 trigger area but there is no event
-harboro1,354,149,7	duplicate(dummy_npc)	Buscaempleo Entus.#1	4_M_JOB_KNIGHT1
-harboro1,345,149,7	duplicate(dummy_npc)	Buscaempleo Entus.#2	4_M_JOB_KNIGHT2
-harboro1,350,149,7	duplicate(dummy_npc)	Buscaempleo Entus.#3	4_M_MONK
-harboro1,348,148,7	duplicate(dummy_npc)	Buscaempleo Entus.#4	4_M_MONK
-harboro1,346,157,6	duplicate(dummy_npc)	Buscaempleo Entus.#5	4_M_JOB_HUNTER
-harboro1,349,157,6	duplicate(dummy_npc)	Buscaempleo Entus.#6	4_M_JOB_KNIGHT2
-harboro1,353,156,6	duplicate(dummy_npc)	Buscaempleo Entus.#7	4_M_SAGE_C
-harboro1,347,155,6	duplicate(dummy_npc)	Buscaempleo Entus.#8	4_M_JOB_KNIGHT1
-harboro1,351,154,7	duplicate(dummy_npc)	Buscaempleo Entus.#9	4_M_JOB_WIZARD
-harboro1,354,153,7	duplicate(dummy_npc)	Buscaempleo Entus.#10	4_M_JOB_HUNTER
-harboro1,347,151,7	duplicate(dummy_npc)	Buscaempleo Entus.#11	4_M_JOB_HUNTER
-harboro1,352,150,7	duplicate(dummy_npc)	Buscaempleo Entus.#12	4_M_JOB_WIZARD
+harboro1,354,149,7	duplicate(dummy_npc)	Buscaempleo Entus.#1::Enthusiastic Job Seeker#1	4_M_JOB_KNIGHT1
+harboro1,345,149,7	duplicate(dummy_npc)	Buscaempleo Entus.#2::Enthusiastic Job Seeker#2	4_M_JOB_KNIGHT2
+harboro1,350,149,7	duplicate(dummy_npc)	Buscaempleo Entus.#3::Enthusiastic Job Seeker#3	4_M_MONK
+harboro1,348,148,7	duplicate(dummy_npc)	Buscaempleo Entus.#4::Enthusiastic Job Seeker#4	4_M_MONK
+harboro1,346,157,6	duplicate(dummy_npc)	Buscaempleo Entus.#5::Enthusiastic Job Seeker#5	4_M_JOB_HUNTER
+harboro1,349,157,6	duplicate(dummy_npc)	Buscaempleo Entus.#6::Enthusiastic Job Seeker#6	4_M_JOB_KNIGHT2
+harboro1,353,156,6	duplicate(dummy_npc)	Buscaempleo Entus.#7::Enthusiastic Job Seeker#7	4_M_SAGE_C
+harboro1,347,155,6	duplicate(dummy_npc)	Buscaempleo Entus.#8::Enthusiastic Job Seeker#8	4_M_JOB_KNIGHT1
+harboro1,351,154,7	duplicate(dummy_npc)	Buscaempleo Entus.#9::Enthusiastic Job Seeker#9	4_M_JOB_WIZARD
+harboro1,354,153,7	duplicate(dummy_npc)	Buscaempleo Entus.#10::Enthusiastic Job Seeker#10	4_M_JOB_HUNTER
+harboro1,347,151,7	duplicate(dummy_npc)	Buscaempleo Entus.#11::Enthusiastic Job Seeker#11	4_M_JOB_HUNTER
+harboro1,352,150,7	duplicate(dummy_npc)	Buscaempleo Entus.#12::Enthusiastic Job Seeker#12	4_M_JOB_WIZARD
 
 harboro1,352,154,0	script	#r_q1	HIDDEN_WARP_NPC,5,5,{
 	end;
@@ -3448,33 +3448,33 @@ OnTouch:
 		end;
 	.@r = rand(1,6);
 	if (.@r == 1)
-		npctalk "Buscaempleo Entusiasta: Estoy listo para trabajar ya. ¿Por qué no me contratas?", "Buscaempleo Entus.#1";
+		npctalk "Buscaempleo Entusiasta: Estoy listo para trabajar ya. ¿Por qué no me contratas?", "Enthusiastic Job Seeker#1";
 	else if (.@r == 2)
-		npctalk "Buscaempleo Entusiasta: No vine aquí para echarme una siesta. ¡Dame trabajo!", "Buscaempleo Entus.#3";
+		npctalk "Buscaempleo Entusiasta: No vine aquí para echarme una siesta. ¡Dame trabajo!", "Enthusiastic Job Seeker#3";
 	else if (.@r == 3)
-		npctalk "Oye, estás en mi espacio. Aléjate, ¿quieres?", "Buscaempleo Entus.#5";
+		npctalk "Oye, estás en mi espacio. Aléjate, ¿quieres?", "Enthusiastic Job Seeker#5";
 	else if (.@r == 4)
-		npctalk "Buscaempleo Entusiasta: ¿Acabas de llegar, recién desembarcado? Deja de pasearte, me estás poniendo de los nervios.", "Buscaempleo Entus.#7";
+		npctalk "Buscaempleo Entusiasta: ¿Acabas de llegar, recién desembarcado? Deja de pasearte, me estás poniendo de los nervios.", "Enthusiastic Job Seeker#7";
 	else if (.@r == 5)
-		npctalk "Buscaempleo Entusiasta: ¿Por qué no me aceptas? ¡Soy lo bastante fuerte para cazar coyotes allá afuera!", "Buscaempleo Entus.#9";
+		npctalk "Buscaempleo Entusiasta: ¿Por qué no me aceptas? ¡Soy lo bastante fuerte para cazar coyotes allá afuera!", "Enthusiastic Job Seeker#9";
 	else
-		npctalk "Buscaempleo Entusiasta: Únete a un grupo de subyugación de Bandidos Búfalo/Coyotes. Bienvenidos quienes los acaben en 5 minutos.", "Buscaempleo Entus.#11";
+		npctalk "Buscaempleo Entusiasta: Únete a un grupo de subyugación de Bandidos Búfalo/Coyotes. Bienvenidos quienes los acaben en 5 minutos.", "Enthusiastic Job Seeker#11";
 	end;
 
 OnEnable:
 	.@r = rand(1,4);
 	if (.@r == 1)
-		npctalk "Buscaempleo Entusiasta: ¡Oye, ¿y nosotros?!", "Buscaempleo Entus.#4";
+		npctalk "Buscaempleo Entusiasta: ¡Oye, ¿y nosotros?!", "Enthusiastic Job Seeker#4";
 	else if (.@r == 2)
-		npctalk "Buscaempleo Entusiasta: ¡Yo también quiero trabajar!", "Buscaempleo Entus.#7";
+		npctalk "Buscaempleo Entusiasta: ¡Yo también quiero trabajar!", "Enthusiastic Job Seeker#7";
 	else if (.@r == 3)
-		npctalk "Buscaempleo Entusiasta: ¡No puedes mostrar favoritismo!", "Buscaempleo Entus.#9";
+		npctalk "Buscaempleo Entusiasta: ¡No puedes mostrar favoritismo!", "Enthusiastic Job Seeker#9";
 	else
-		npctalk "Buscaempleo Entusiasta: ¡Esto es injusto!", "Buscaempleo Entus.#2";
+		npctalk "Buscaempleo Entusiasta: ¡Esto es injusto!", "Enthusiastic Job Seeker#2";
 	end;
 }
 
-harboro1,357,155,3	script	Vigilante de Acero#1	4_M_MASKMAN,{
+harboro1,357,155,3	script	Vigilante de Acero#1::Steel Vigilante#1	4_M_MASKMAN,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
 		mes "Llevo demasiados tipos de artículos. Primero debería aligerar mi bolso.";
@@ -3660,7 +3660,7 @@ harboro1,357,155,3	script	Vigilante de Acero#1	4_M_MASKMAN,{
 	close;
 }
 
-harboro1,357,152,3	script	Vigilante de Acero#2	4_M_ACROSS,{
+harboro1,357,152,3	script	Vigilante de Acero#2::Steel Vigilante#2	4_M_ACROSS,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
 		mes "Llevo demasiados tipos de artículos. Primero debería aligerar mi bolso.";
@@ -3727,7 +3727,7 @@ harboro1,357,152,3	script	Vigilante de Acero#2	4_M_ACROSS,{
 			mes "Son los oficiales de rango medio de los búfalos fusileros. Quiero que te deshagas de 10 ^0000ffBuffalo Bandits con rifle y ojos azules brillantes^000000.";
 			close2;
 			if (!.@no_npctalk)
-				npctalk "Buscaempleo Entusiasta: ¿Cazar búfalos con rifle? Por favor déjenme unirme.", "Buscaempleo Entus.#11";
+				npctalk "Buscaempleo Entusiasta: ¿Cazar búfalos con rifle? Por favor déjenme unirme.", "Enthusiastic Job Seeker#11";
 			end;
 		case 12400:// Hunt Heinous Criminals
 			mes "[Vigilante de acero]";
@@ -3740,7 +3740,7 @@ harboro1,357,152,3	script	Vigilante de Acero#2	4_M_ACROSS,{
 			mes "Son los oficiales de rango medio de los búfalos enmascarados. Quiero que te deshagas de 10 ^0000ffBuffalo Bandits con máscaras verdes^000000.";
 			close2;
 			if (!.@no_npctalk)
-				npctalk "Buscaempleo Entusiasta: ¿Cazar búfalos enmascarados? Por favor déjenme unirme.", "Buscaempleo Entus.#11";
+				npctalk "Buscaempleo Entusiasta: ¿Cazar búfalos enmascarados? Por favor déjenme unirme.", "Enthusiastic Job Seeker#11";
 			end;
 		case 12401:// Hunt Heinous Criminals
 			mes "[Vigilante de acero]";
@@ -3753,7 +3753,7 @@ harboro1,357,152,3	script	Vigilante de Acero#2	4_M_ACROSS,{
 			mes "Son los oficiales de rango medio de los búfalos espada. Quiero que te deshagas de 10 ^0000ffBuffalo Bandits que llevan un parche en el ojo y un chaleco verde pálido^000000.";
 			close2;
 			if (!.@no_npctalk)
-				npctalk "Buscaempleo Entusiasta: ¿Cazar búfalos con parche? Por favor déjenme unirme.", "Buscaempleo Entus.#11";
+				npctalk "Buscaempleo Entusiasta: ¿Cazar búfalos con parche? Por favor déjenme unirme.", "Enthusiastic Job Seeker#11";
 			end;
 		case 12402:// Eliminate Dangerous Gas
 			mes "[Vigilante de acero]";
@@ -3766,7 +3766,7 @@ harboro1,357,152,3	script	Vigilante de Acero#2	4_M_ACROSS,{
 			mes "Por favor, caza 10 ^0000ffGasters^000000 en la mina fuera de la aldea.";
 			close2;
 			if (!.@no_npctalk)
-				npctalk "Buscaempleo Entusiasta: ¿Cazar Gasters? Por favor déjenme unirme.", "Buscaempleo Entus.#11";
+				npctalk "Buscaempleo Entusiasta: ¿Cazar Gasters? Por favor déjenme unirme.", "Enthusiastic Job Seeker#11";
 			end;
 		}
 	}
@@ -3797,18 +3797,18 @@ harboro1,357,152,3	script	Vigilante de Acero#2	4_M_ACROSS,{
 }
 
 // note: official npcs have 2x2 trigger area but there is no event
-harboro1,347,133,2	duplicate(dummy_npc)	Artífice Asustado#1	4_M_LGTPOOR
-harboro1,344,133,2	duplicate(dummy_npc)	Artífice Asustado#2	4_M_03
-harboro1,340,137,3	duplicate(dummy_npc)	Artífice Asustado#3	4_M_DWARF
-harboro1,338,132,2	duplicate(dummy_npc)	Artífice Asustado#4	4_M_EINMAN2
-harboro1,343,137,3	duplicate(dummy_npc)	Artífice Asustado#5	4_M_ORIENT01
-harboro1,342,135,2	duplicate(dummy_npc)	Artífice Asustado#6	4_M_LGTPOOR
-harboro1,344,142,3	duplicate(dummy_npc)	Artífice Asustado#7	4_M_SEAMAN
-harboro1,341,131,2	duplicate(dummy_npc)	Artífice Asustado#8	4_M_DWARF
-harboro1,338,141,3	duplicate(dummy_npc)	Artífice Asustado#9	4_M_EINMAN
-harboro1,347,137,3	duplicate(dummy_npc)	Artífice Asustado#10	4_M_ORIENT01
-harboro1,341,141,3	duplicate(dummy_npc)	Artífice Asustado#11	4_M_DWARF
-harboro1,338,136,3	duplicate(dummy_npc)	Artífice Asustado#12	4_M_LGTPOOR
+harboro1,347,133,2	duplicate(dummy_npc)	Artífice Asustado#1::Scared Artificer#1	4_M_LGTPOOR
+harboro1,344,133,2	duplicate(dummy_npc)	Artífice Asustado#2::Scared Artificer#2	4_M_03
+harboro1,340,137,3	duplicate(dummy_npc)	Artífice Asustado#3::Scared Artificer#3	4_M_DWARF
+harboro1,338,132,2	duplicate(dummy_npc)	Artífice Asustado#4::Scared Artificer#4	4_M_EINMAN2
+harboro1,343,137,3	duplicate(dummy_npc)	Artífice Asustado#5::Scared Artificer#5	4_M_ORIENT01
+harboro1,342,135,2	duplicate(dummy_npc)	Artífice Asustado#6::Scared Artificer#6	4_M_LGTPOOR
+harboro1,344,142,3	duplicate(dummy_npc)	Artífice Asustado#7::Scared Artificer#7	4_M_SEAMAN
+harboro1,341,131,2	duplicate(dummy_npc)	Artífice Asustado#8::Scared Artificer#8	4_M_DWARF
+harboro1,338,141,3	duplicate(dummy_npc)	Artífice Asustado#9::Scared Artificer#9	4_M_EINMAN
+harboro1,347,137,3	duplicate(dummy_npc)	Artífice Asustado#10::Scared Artificer#10	4_M_ORIENT01
+harboro1,341,141,3	duplicate(dummy_npc)	Artífice Asustado#11::Scared Artificer#11	4_M_DWARF
+harboro1,338,136,3	duplicate(dummy_npc)	Artífice Asustado#12::Scared Artificer#12	4_M_LGTPOOR
 
 harboro1,341,136,0	script	#r_q2	HIDDEN_WARP_NPC,5,5,{
 	end;
@@ -3817,33 +3817,33 @@ OnTouch:
 		end;
 	.@r = rand(1,6);
 	if (.@r == 1)
-		npctalk "Artífice Asustado: Este lugar de abajo no es seguro.", "Artífice Asustado#2";
+		npctalk "Artífice Asustado: Este lugar de abajo no es seguro.", "Scared Artificer#2";
 	else if (.@r == 2)
-		npctalk "Artífice Asustado: ¡A menos que me prometan compensación laboral, me largo!", "Artífice Asustado#4";
+		npctalk "Artífice Asustado: ¡A menos que me prometan compensación laboral, me largo!", "Scared Artificer#4";
 	else if (.@r == 3)
-		npctalk "Artífice Asustado: Nunca había visto bichos tan grandes. Ya no puedo trabajar aquí.", "Artífice Asustado#6";
+		npctalk "Artífice Asustado: Nunca había visto bichos tan grandes. Ya no puedo trabajar aquí.", "Scared Artificer#6";
 	else if (.@r == 4)
-		npctalk "Artífice Asustado: Un enjambre de bichos trepó por encima de mis colegas en el suelo para llegar a mí, y yo estaba demasiado asustado para hacer nada. ¿Por qué nadie me avisó de esto antes?", "Artífice Asustado#8";
+		npctalk "Artífice Asustado: Un enjambre de bichos trepó por encima de mis colegas en el suelo para llegar a mí, y yo estaba demasiado asustado para hacer nada. ¿Por qué nadie me avisó de esto antes?", "Scared Artificer#8";
 	else if (.@r == 5)
-		npctalk "Artífice Asustado: ¡Si quieren que trabajemos, primero hagan seguro el lugar de trabajo!", "Artífice Asustado#10";
+		npctalk "Artífice Asustado: ¡Si quieren que trabajemos, primero hagan seguro el lugar de trabajo!", "Scared Artificer#10";
 	else
-		npctalk "Artífice Asustado: No has bajado ahí, ¿verdad? Tienes suerte.", "Artífice Asustado#12";
+		npctalk "Artífice Asustado: No has bajado ahí, ¿verdad? Tienes suerte.", "Scared Artificer#12";
 	end;
 
 OnEnable:
 	.@r = rand(1,4);
 	if (.@r == 1)
-		npctalk "Artífice Asustado: ¡Ese lugar de abajo ya no tiene salvación! ¡Aún no es tarde para parar!", "Artífice Asustado#7";
+		npctalk "Artífice Asustado: ¡Ese lugar de abajo ya no tiene salvación! ¡Aún no es tarde para parar!", "Scared Artificer#7";
 	else if (.@r == 2)
-		npctalk "Artífice Asustado: Eres demasiado joven para morir.", "Artífice Asustado#5";
+		npctalk "Artífice Asustado: Eres demasiado joven para morir.", "Scared Artificer#5";
 	else if (.@r == 3)
-		npctalk "Artífice Asustado: Más te vale pensarlo bien. Es peligroso ahí abajo.", "Artífice Asustado#3";
+		npctalk "Artífice Asustado: Más te vale pensarlo bien. Es peligroso ahí abajo.", "Scared Artificer#3";
 	else
-		npctalk "Artífice Asustado: Oye, tu vida es más importante que el dinero.", "Artífice Asustado#1";
+		npctalk "Artífice Asustado: Oye, tu vida es más importante que el dinero.", "Scared Artificer#1";
 	end;
 }
 
-harboro1,334,135,6	script	Jefe Desaliniz.	4_M_YURI,{
+harboro1,334,135,6	script	Jefe Desaliniz.::Desalination Facility Manager	4_M_YURI,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
 		mes "Llevo demasiados tipos de artículos. Primero debería aligerar mi bolso.";
@@ -4019,7 +4019,7 @@ harboro1,333,138,6	script	Jamie	4_F_KAFRA9,{
 	close;
 }
 
-harboro1,332,144,6	script	Pasaje Subterrán.#1	PORTAL,{
+harboro1,332,144,6	script	Pasaje Subterrán.#1::Underground Passage#1	PORTAL,{
 	if (BaseLevel < 100) {
 		mes "^0000ffAdvertencia: Este lugar no es para débiles o pusilánimes.^000000";
 		close;
@@ -4034,7 +4034,7 @@ harboro1,332,144,6	script	Pasaje Subterrán.#1	PORTAL,{
 	end;
 }
 
-harboro2,333,187,6	script	Pasaje Subterrán.#2	PORTAL,{
+harboro2,333,187,6	script	Pasaje Subterrán.#2::Underground Passage#2	PORTAL,{
 	mes "^0000ff¿Quieres ir a la superficie?^000000";
 	next;
 	if (select( "Muévete.", "Hacerlo después." ) == 2) {
@@ -4045,7 +4045,7 @@ harboro2,333,187,6	script	Pasaje Subterrán.#2	PORTAL,{
 	end;
 }
 
-harboro2,52,261,3	script	Tubería Roja#1	4_ENERGY_RED,{
+harboro2,52,261,3	script	Tubería Roja#1::Red Pipe#1	4_ENERGY_RED,{
 	.@npc_name$ = strnpcinfo(1);
 	if (.@npc_name$ == "Red Pipe")			.@quest_id = 12405;
 	else if (.@npc_name$ == "Blue Pipe")	.@quest_id = 12406;
@@ -4072,45 +4072,45 @@ OnTimer30000:
 	stopnpctimer;
 	end;
 }
-harboro2,54,216,3	duplicate(Red Pipe#1)	Tubería Azul#2	4_ENERGY_BLUE
-harboro2,59,243,3	duplicate(Red Pipe#1)	Tubería Amarilla#3	4_ENERGY_YELLOW
-harboro2,71,200,3	duplicate(Red Pipe#1)	Tubería Blanca#4	4_ENERGY_WHITE
-harboro2,73,102,3	duplicate(Red Pipe#1)	Tubería Roja#5	4_ENERGY_RED
-harboro2,74,173,3	duplicate(Red Pipe#1)	Tubería Azul#6	4_ENERGY_BLUE
-harboro2,86,160,3	duplicate(Red Pipe#1)	Tubería Amarilla#7	4_ENERGY_YELLOW
-harboro2,89,213,3	duplicate(Red Pipe#1)	Tubería Blanca#8	4_ENERGY_WHITE
-harboro2,89,223,3	duplicate(Red Pipe#1)	Tubería Roja#9	4_ENERGY_RED
-harboro2,89,234,3	duplicate(Red Pipe#1)	Tubería Azul#10	4_ENERGY_BLUE
-harboro2,92,124,3	duplicate(Red Pipe#1)	Tubería Amarilla#11	4_ENERGY_YELLOW
-harboro2,94,106,3	duplicate(Red Pipe#1)	Tubería Blanca#12	4_ENERGY_WHITE
-harboro2,97,209,3	duplicate(Red Pipe#1)	Tubería Roja#13	4_ENERGY_RED
-harboro2,106,233,3	duplicate(Red Pipe#1)	Tubería Azul#14	4_ENERGY_BLUE
-harboro2,108,112,3	duplicate(Red Pipe#1)	Tubería Amarilla#15	4_ENERGY_YELLOW
-harboro2,117,197,3	duplicate(Red Pipe#1)	Tubería Blanca#16	4_ENERGY_WHITE
-harboro2,120,116,3	duplicate(Red Pipe#1)	Tubería Roja#17	4_ENERGY_RED
-harboro2,121,157,3	duplicate(Red Pipe#1)	Tubería Azul#18	4_ENERGY_BLUE
-harboro2,140,115,3	duplicate(Red Pipe#1)	Tubería Amarilla#19	4_ENERGY_YELLOW
-harboro2,146,95,3	duplicate(Red Pipe#1)	Tubería Blanca#20	4_ENERGY_WHITE
-harboro2,148,128,3	duplicate(Red Pipe#1)	Tubería Roja#21	4_ENERGY_RED
-harboro2,151,123,3	duplicate(Red Pipe#1)	Tubería Azul#22	4_ENERGY_BLUE
-harboro2,158,151,3	duplicate(Red Pipe#1)	Tubería Amarilla#23	4_ENERGY_YELLOW
-harboro2,161,163,3	duplicate(Red Pipe#1)	Tubería Blanca#24	4_ENERGY_WHITE
-harboro2,169,125,3	duplicate(Red Pipe#1)	Tubería Roja#25	4_ENERGY_RED
-harboro2,170,224,3	duplicate(Red Pipe#1)	Tubería Azul#26	4_ENERGY_BLUE
-harboro2,177,134,3	duplicate(Red Pipe#1)	Tubería Amarilla#27	4_ENERGY_YELLOW
-harboro2,180,114,3	duplicate(Red Pipe#1)	Tubería Blanca#28	4_ENERGY_WHITE
-harboro2,181,155,3	duplicate(Red Pipe#1)	Tubería Roja#29	4_ENERGY_RED
-harboro2,187,113,3	duplicate(Red Pipe#1)	Tubería Azul#30	4_ENERGY_BLUE
-harboro2,207,121,3	duplicate(Red Pipe#1)	Tubería Amarilla#31	4_ENERGY_YELLOW
-harboro2,211,49,3	duplicate(Red Pipe#1)	Tubería Blanca#32	4_ENERGY_WHITE
-harboro2,221,234,3	duplicate(Red Pipe#1)	Tubería Roja#33	4_ENERGY_RED
-harboro2,224,199,3	duplicate(Red Pipe#1)	Tubería Azul#34	4_ENERGY_BLUE
-harboro2,226,69,3	duplicate(Red Pipe#1)	Tubería Amarilla#35	4_ENERGY_YELLOW
-harboro2,230,102,3	duplicate(Red Pipe#1)	Tubería Blanca#36	4_ENERGY_WHITE
-harboro2,240,83,3	duplicate(Red Pipe#1)	Tubería Roja#37	4_ENERGY_RED
-harboro2,244,161,3	duplicate(Red Pipe#1)	Tubería Azul#38	4_ENERGY_BLUE
-harboro2,266,129,3	duplicate(Red Pipe#1)	Tubería Amarilla#39	4_ENERGY_YELLOW
-harboro2,291,44,3	duplicate(Red Pipe#1)	Tubería Blanca#40	4_ENERGY_WHITE
+harboro2,54,216,3	duplicate(Red Pipe#1)	Tubería Azul#2::Blue Pipe#2	4_ENERGY_BLUE
+harboro2,59,243,3	duplicate(Red Pipe#1)	Tubería Amarilla#3::Yellow Pipe#3	4_ENERGY_YELLOW
+harboro2,71,200,3	duplicate(Red Pipe#1)	Tubería Blanca#4::White Pipe#4	4_ENERGY_WHITE
+harboro2,73,102,3	duplicate(Red Pipe#1)	Tubería Roja#5::Red Pipe#5	4_ENERGY_RED
+harboro2,74,173,3	duplicate(Red Pipe#1)	Tubería Azul#6::Blue Pipe#6	4_ENERGY_BLUE
+harboro2,86,160,3	duplicate(Red Pipe#1)	Tubería Amarilla#7::Yellow Pipe#7	4_ENERGY_YELLOW
+harboro2,89,213,3	duplicate(Red Pipe#1)	Tubería Blanca#8::White Pipe#8	4_ENERGY_WHITE
+harboro2,89,223,3	duplicate(Red Pipe#1)	Tubería Roja#9::Red Pipe#9	4_ENERGY_RED
+harboro2,89,234,3	duplicate(Red Pipe#1)	Tubería Azul#10::Blue Pipe#10	4_ENERGY_BLUE
+harboro2,92,124,3	duplicate(Red Pipe#1)	Tubería Amarilla#11::Yellow Pipe#11	4_ENERGY_YELLOW
+harboro2,94,106,3	duplicate(Red Pipe#1)	Tubería Blanca#12::White Pipe#12	4_ENERGY_WHITE
+harboro2,97,209,3	duplicate(Red Pipe#1)	Tubería Roja#13::Red Pipe#13	4_ENERGY_RED
+harboro2,106,233,3	duplicate(Red Pipe#1)	Tubería Azul#14::Blue Pipe#14	4_ENERGY_BLUE
+harboro2,108,112,3	duplicate(Red Pipe#1)	Tubería Amarilla#15::Yellow Pipe#15	4_ENERGY_YELLOW
+harboro2,117,197,3	duplicate(Red Pipe#1)	Tubería Blanca#16::White Pipe#16	4_ENERGY_WHITE
+harboro2,120,116,3	duplicate(Red Pipe#1)	Tubería Roja#17::Red Pipe#17	4_ENERGY_RED
+harboro2,121,157,3	duplicate(Red Pipe#1)	Tubería Azul#18::Blue Pipe#18	4_ENERGY_BLUE
+harboro2,140,115,3	duplicate(Red Pipe#1)	Tubería Amarilla#19::Yellow Pipe#19	4_ENERGY_YELLOW
+harboro2,146,95,3	duplicate(Red Pipe#1)	Tubería Blanca#20::White Pipe#20	4_ENERGY_WHITE
+harboro2,148,128,3	duplicate(Red Pipe#1)	Tubería Roja#21::Red Pipe#21	4_ENERGY_RED
+harboro2,151,123,3	duplicate(Red Pipe#1)	Tubería Azul#22::Blue Pipe#22	4_ENERGY_BLUE
+harboro2,158,151,3	duplicate(Red Pipe#1)	Tubería Amarilla#23::Yellow Pipe#23	4_ENERGY_YELLOW
+harboro2,161,163,3	duplicate(Red Pipe#1)	Tubería Blanca#24::White Pipe#24	4_ENERGY_WHITE
+harboro2,169,125,3	duplicate(Red Pipe#1)	Tubería Roja#25::Red Pipe#25	4_ENERGY_RED
+harboro2,170,224,3	duplicate(Red Pipe#1)	Tubería Azul#26::Blue Pipe#26	4_ENERGY_BLUE
+harboro2,177,134,3	duplicate(Red Pipe#1)	Tubería Amarilla#27::Yellow Pipe#27	4_ENERGY_YELLOW
+harboro2,180,114,3	duplicate(Red Pipe#1)	Tubería Blanca#28::White Pipe#28	4_ENERGY_WHITE
+harboro2,181,155,3	duplicate(Red Pipe#1)	Tubería Roja#29::Red Pipe#29	4_ENERGY_RED
+harboro2,187,113,3	duplicate(Red Pipe#1)	Tubería Azul#30::Blue Pipe#30	4_ENERGY_BLUE
+harboro2,207,121,3	duplicate(Red Pipe#1)	Tubería Amarilla#31::Yellow Pipe#31	4_ENERGY_YELLOW
+harboro2,211,49,3	duplicate(Red Pipe#1)	Tubería Blanca#32::White Pipe#32	4_ENERGY_WHITE
+harboro2,221,234,3	duplicate(Red Pipe#1)	Tubería Roja#33::Red Pipe#33	4_ENERGY_RED
+harboro2,224,199,3	duplicate(Red Pipe#1)	Tubería Azul#34::Blue Pipe#34	4_ENERGY_BLUE
+harboro2,226,69,3	duplicate(Red Pipe#1)	Tubería Amarilla#35::Yellow Pipe#35	4_ENERGY_YELLOW
+harboro2,230,102,3	duplicate(Red Pipe#1)	Tubería Blanca#36::White Pipe#36	4_ENERGY_WHITE
+harboro2,240,83,3	duplicate(Red Pipe#1)	Tubería Roja#37::Red Pipe#37	4_ENERGY_RED
+harboro2,244,161,3	duplicate(Red Pipe#1)	Tubería Azul#38::Blue Pipe#38	4_ENERGY_BLUE
+harboro2,266,129,3	duplicate(Red Pipe#1)	Tubería Amarilla#39::Yellow Pipe#39	4_ENERGY_YELLOW
+harboro2,291,44,3	duplicate(Red Pipe#1)	Tubería Blanca#40::White Pipe#40	4_ENERGY_WHITE
 
 
 // Pipe Cleaning
@@ -4174,7 +4174,7 @@ harboro1,138,157,5	script	Donovan	4_M_EINMAN2,{
 		mes "¿Serías tan amable?";
 		mes "como para ayudarme con algo?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "- Muy bien, ¿qué puedo hacer por ti?";
 		next;
 		mes "[Donovan]";
@@ -4242,7 +4242,7 @@ harboro1,138,157,5	script	Donovan	4_M_EINMAN2,{
 		mes "¿Cómo fue deshacerse de las anémonas de mar?";
 		mes "No fue demasiado difícil, ¿verdad?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "- No, no lo fue.";
 		mes "- Aunque fue aburrido.";
 		next;
@@ -4296,7 +4296,7 @@ harboro2,167,82,3	script	Midnight#srdg01	4_M_COWRAIDERS2,{
 	close;
 }
 
-harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
+harboro2,164,80,5	script	Demonio#srdg01::Demon#srdg01	4_M_NFMAN,{
 	if (checkweight(1304,3) == 0) {
 		mes "[Demonio]";
 		mes "Llevas tantas cosas que me preocupa que te rompas el hombro. ¿Por qué no vas primero a aligerar tu bolso?";
@@ -4374,7 +4374,7 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 		mes "[Medianoche]";
 		mes "*Mirada*";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Por qué juegas con fuego en medio de la nada? Eres sospechoso.";
 		next;
 		mes "[Medianoche]";
@@ -4434,7 +4434,7 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 		mes "Oye, chico. ¿Te gustaría unirte a nosotros en el negocio?";
 		next;
 		if (select( "¿Qué negocio?", "No, gracias." ) == 2) {
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Pareces peligroso. No quiero hacer nada peligroso.";
 			next;
 			mes "[Demonio]";
@@ -4447,7 +4447,7 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 			mes "¿Por qué estás tan paranoico? Está bien, chico. Sólo vete. ¡Pero vuelve si cambias de opinión!";
 			close;
 		}
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Qué negocio?";
 		next;
 		mes "[Demonio]";
@@ -4485,13 +4485,13 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 		mes "[Demonio]";
 		mes "De todos modos, los Buffalo Bandits se dieron cuenta de lo lucrativa que era la mina y se establecieron allí.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "He oído eso.";
 		next;
 		mes "[Demonio]";
 		mes "¿Tienes? ¿De donde?";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "En la oficina del sheriff.";
 		next;
 		emotion ET_BIGTHROB;
@@ -4525,7 +4525,7 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 		mes "[Demonio]";
 		mes "Soy muy bueno con las manos y me gustan los fuegos artificiales. ¿Cuál crees que sería el mejor trabajo para alguien como yo?";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Fabricante de petardos?";
 		sleep2 1000;
 		npctalk "Es adorable.", "Midnight#srdg01", bc_self;
@@ -4588,7 +4588,7 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 		emotion ET_KIK;
 		npctalk "Tanto le gusto.", "", bc_self;
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Se vengó después de ser liberado?";
 		next;
 		mes "[Demonio]";
@@ -4607,7 +4607,7 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 		mes "[Demonio]";
 		mes "¿Estás seguro de que quieres ayudar? Porque no me gusta obligar a la gente ni ponerla en peligro. Si realmente quieres ayudar, puedes conseguirme algunos materiales para la bomba.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Para poder robar la mina?";
 		next;
 		mes "[Demonio]";
@@ -4620,7 +4620,7 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 		mes "[Demonio]";
 		mes "Quiero hacer una ^0000cdfiesta de fuegos artificiales dentro de la mina^000000 y ^0000cdespantar a los bandidos^000000.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Pero, Sr. Midnight, solían ser su...";
 		npctalk "¿Mi qué?", "Midnight#srdg01", bc_self;
 		next;
@@ -4651,7 +4651,7 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 		mes "[Demonio]";
 		mes "Necesito 10 polvos venenosos mortales y... déjame ver... 1 polvo explosivo.";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "¿Polvo venenoso mortal? ¿Vas a matarlos? Dijiste que sólo querías asustarlos.";
 		next;
 		mes "[Demonio]";
@@ -4670,7 +4670,7 @@ harboro2,164,80,5	script	Demonio#srdg01	4_M_NFMAN,{
 		mes "[Demonio]";
 		mes "Los búfalos saldrían de la mina cuando comenzaran los fuegos artificiales, pero esos grupos de gas podrían desencadenar una reacción en cadena y hacer estallar toda la mina. Caza 15 de ellos por ahora. ¿Puedes hacerlo?";
 		next;
-		mes "[" + .@player_name$ + "]";
+		mes "[' + .@player_name$ + ']";
 		mes "Seguro.";
 		next;
 		mes "[Demonio]";
@@ -4743,7 +4743,7 @@ OnInit:
 	end;
 }
 
-harboro2,166,80,5	script	Rastros de Fuego#srdg01	4_TRACE,{
+harboro2,166,80,5	script	Rastros de Fuego#srdg01::Traces of Fire#srdg01	4_TRACE,{
 	end;
 OnEffect:
 	specialeffect EF_SPR_SOULE;
@@ -4769,13 +4769,13 @@ OnTimer30000:
 	end;
 }
 
-harboro2,165,77,5	duplicate(dummy_npc)	Herramienta#srdg01	4_ROPEPILE
-harboro2,164,78,5	duplicate(dummy_npc)	Herramienta#srdg02	4_BRICKPILE
-harboro2,166,78,5	duplicate(dummy_npc)	Herramienta#srdg03	4_WOODPILE
+harboro2,165,77,5	duplicate(dummy_npc)	Herramienta#srdg01::Tool#srdg01	4_ROPEPILE
+harboro2,164,78,5	duplicate(dummy_npc)	Herramienta#srdg02::Tool#srdg02	4_BRICKPILE
+harboro2,166,78,5	duplicate(dummy_npc)	Herramienta#srdg03::Tool#srdg03	4_WOODPILE
 
 
 // Gas! Gas!
-rockrdg2,295,328,5	script	Espectro Frágil#rockdaily	4_M_COWRAIDERS2,{
+rockrdg2,295,328,5	script	Espectro Frágil#rockdaily::Frail Ghast#rockdaily	4_M_COWRAIDERS2,{
 	if (rock_main_quest < 22) {
 		mes "[Frágil fantasma]";
 		mes "Aww, sólo una mirada a ellos,";
@@ -4955,7 +4955,7 @@ harboro1,347,65,3	script	Mrs. McPhy#rockdaily	1_F_MERCHANT_02,{
 		else
 			.@string$ = "flyswatter";
 		mes "[Señora. McPhy]";
-		mes "Hoy Spotty tomó una" + .@string$ + ". ¿Podrías buscarlo? Tal vez sea fácil de reemplazar, pero no puedo seguir comprando cada vez que Spotty se lleva algo.";
+		mes "Hoy Spotty tomó una' + .@string$ + '. ¿Podrías buscarlo? Tal vez sea fácil de reemplazar, pero no puedo seguir comprando cada vez que Spotty se lleva algo.";
 		next;
 		mes "[Señora. McPhy]";
 		mes "Sal del pueblo y habla con mi marido. Él te dirá dónde podría estar.";
@@ -5221,7 +5221,7 @@ OnInit:
 	end;
 }
 
-rockrdg1,170,233,3	script	Agujero#rkdqgd1	4_CRACK,{
+rockrdg1,170,233,3	script	Agujero#rkdqgd1::Hole#rkdqgd1	4_CRACK,{
 	setarray .@list[0],1321,1323,1324,1325,1326,1327;
 	.@size = getarraysize(.@list);
 	for ( .@i = 0; .@i < .@size; .@i++ ) {
@@ -5242,8 +5242,8 @@ rockrdg1,170,233,3	script	Agujero#rkdqgd1	4_CRACK,{
 	mes "- No tengo que buscar más allá de esto. -";
 	close;
 }
-rockrdg1,183,143,3	duplicate(Hole#rkdqgd1)	Agujero#rkdqgd2	4_CRACK
-rockrdg1,215,72,3	duplicate(Hole#rkdqgd1)	Agujero#rkdqgd3	4_CRACK
+rockrdg1,183,143,3	duplicate(Hole#rkdqgd1)	Agujero#rkdqgd2::Hole#rkdqgd2	4_CRACK
+rockrdg1,215,72,3	duplicate(Hole#rkdqgd1)	Agujero#rkdqgd3::Hole#rkdqgd3	4_CRACK
 
 rockrdg1,170,233,3	script	#rkdqgd11	4_ENERGY_WHITE,{
 	end;
@@ -5320,11 +5320,11 @@ rockrdg1,43,145,3	script	Agujero#rkq1321	4_CRACK,{
 		close;
 	}
 }
-rockrdg1,100,230,3	duplicate(Hole#rkq1321)	Agujero#rkq1323	4_CRACK
-rockrdg1,58,195,3	duplicate(Hole#rkq1321)	Agujero#rkq1324	4_CRACK
-rockrdg1,71,149,3	duplicate(Hole#rkq1321)	Agujero#rkq1325	4_CRACK
-rockrdg1,109,60,3	duplicate(Hole#rkq1321)	Agujero#rkq1326	4_CRACK
-rockrdg1,191,101,3	duplicate(Hole#rkq1321)	Agujero#rkq1327	4_CRACK
+rockrdg1,100,230,3	duplicate(Agujero#rkq1321)	Agujero#rkq1323	4_CRACK
+rockrdg1,58,195,3	duplicate(Agujero#rkq1321)	Agujero#rkq1324	4_CRACK
+rockrdg1,71,149,3	duplicate(Agujero#rkq1321)	Agujero#rkq1325	4_CRACK
+rockrdg1,109,60,3	duplicate(Agujero#rkq1321)	Agujero#rkq1326	4_CRACK
+rockrdg1,191,101,3	duplicate(Agujero#rkq1321)	Agujero#rkq1327	4_CRACK
 
 rockrdg1,43,145,3	duplicate(dummy_npc)	#rkq1321	4_ENERGY_WHITE
 rockrdg1,100,230,3	duplicate(dummy_npc)	#rkq1323	4_ENERGY_WHITE
@@ -5515,7 +5515,7 @@ rockrdg1,297,84,7	script	Taneska#rockc08	4_CAT_MERMASTER,{
 	close;
 }
 
-rockrdg1,285,96,3	script	Águila Mirona#rockc01	4_M_CACTUSMAN3,{
+rockrdg1,285,96,3	script	Águila Mirona#rockc01::Glaring Eagle#rockc01	4_M_CACTUSMAN3,{
 	mes "[Águila deslumbrante]";
 	mes "Los extranjeros perdieron la batalla con el mar y abandonaron sus hogares. Pensé que se irían, pero son tan resistentes como la maleza; construyeron otra aldea encima de sus antiguas casas.";
 	next;
@@ -5561,12 +5561,12 @@ rockrdg1,331,111,3	script	Juanitas#rockc02	4_M_CACTUSCHILD,5,5,{
 OnTouch:
 	npctalk "¡Soy el Capitán Aventurero! ¡Voy a cazar cien coyotes!", "Karintas#rockc04", bc_self;
 	npctalk "¡Entonces voy a cazar cien-cien-cien coyotes!", "", bc_self;
-	npctalk "¡Soy un aventurero cazador de coyotes!", "Escorpión Veloz#rockc03", bc_self;
+	npctalk "¡Soy un aventurero cazador de coyotes!", "Swift Scorpion#rockc03", bc_self;
 	npctalk "¡Bribones, les dije que no jugaran a ser aventureros!", "Mrs. Cacturon#rrrem01", bc_self;
 	end;
 }
 
-rockrdg1,327,109,5	script	Escorpión Veloz#rockc03	4_F_CACTUSCHILD2,{
+rockrdg1,327,109,5	script	Escorpión Veloz#rockc03::Swift Scorpion#rockc03	4_F_CACTUSCHILD2,{
 	mes "[Escorpión ágil]";
 	mes "*Se queja* Pero queremos cazar coyotes como ellos. ¡Ladrar! ¡Sí, sí! ¡Hola!";
 	next;
@@ -5834,23 +5834,23 @@ OnTouch_:
 		npctalk "¡Por Rock Ridge!";
 		sleep 3000;
 		npctalk "¡Salud!", "Carmen O'Neil#rockwn06";
-		npctalk "¡Salud, nya!", "Doram Borracho#rockwn11";
+		npctalk "¡Salud, nya!", "Drunk Doram#rockwn11";
 		sleep 9000;
 		npctalk "¡Muajaja! ¡La cerveza es lo mejor!";
 		sleep 1000;
 		npctalk "¡Me gusta especialmente beberlo de día!", "Carmen O'Neil#rockwn06";
 		sleep 1000;
-		npctalk "¡Pollo! *Hipo* ¡Hay que comerlo con pollo!", "Doram Borracho#rockwn11";
+		npctalk "¡Pollo! *Hipo* ¡Hay que comerlo con pollo!", "Drunk Doram#rockwn11";
 		sleep 9000;
 		npctalk "¿Quiénes somos?";
 		sleep 1000;
 		npctalk "¡Somos los pioneros de Rock Ridge!", "Carmen O'Neil#rockwn06";
 		sleep 1000;
-		npctalk "¡Somos valientes! ¡Somos gallardos!", "Doram Borracho#rockwn11";
+		npctalk "¡Somos valientes! ¡Somos gallardos!", "Drunk Doram#rockwn11";
 		sleep 3000;
 		npctalk "¡Somos los pioneros de Rock Ridge!";
 		npctalk "¡Somos los pioneros de Rock Ridge!", "Carmen O'Neil#rockwn06";
-		npctalk "¡Nya, nya, nya! Ji ji, nya!", "Doram Borracho#rockwn11";
+		npctalk "¡Nya, nya, nya! Ji ji, nya!", "Drunk Doram#rockwn11";
 		sleep 9000;
 		.talk = 0;
 	}
@@ -5886,7 +5886,7 @@ harboro1,229,64,3	script	Rosemary Weber#rockn03	4_F_EINWOMAN,{
 	close;
 }
 
-harboro1,87,207,1	script	Doram Borracho#rockwn11	4_CAT_SAILOR5,{
+harboro1,87,207,1	script	Doram Borracho#rockwn11::Drunk Doram#rockwn11	4_CAT_SAILOR5,{
 	mes "[Leland Wenkins]";
 	mes "¡Somos los grandes pioneros de Rock Ridge! ¡Oye, hola!";
 	next;
@@ -5912,7 +5912,7 @@ harboro1,80,204,7	script	Elsie#rockwn05	4W_KID,5,5,{
 	mes "Ah, ese precio es sólo para aventureros.";
 	mes "Las señoritas bonitas como tú pueden conseguirlo por doscientos zenys.";
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "Soy bonita y pequeña también.";
 	next;
 	emotion ET_SWEAT;
@@ -5921,7 +5921,7 @@ harboro1,80,204,7	script	Elsie#rockwn05	4W_KID,5,5,{
 	mes "o descarado.";
 	next;
 	emotion ET_FRET, playerattached();
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "¡Eres un descarado!";
 	close;
 
@@ -5943,7 +5943,7 @@ harboro1,81,205,1	script	Mortimer#rockwn07	4_M_ROGUE,5,5,{
 	mes "Te haré un descuento especial. Este accesorio de plumas cuesta sólo dos millones de zenys. Este pañuelo de aquí es... ¡Oh, guau! - ¡sólo cinco millones!";
 	next;
 	emotion ET_HUK, playerattached();
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "¡Qué desorbitado!";
 	close;
 
@@ -6108,7 +6108,7 @@ harboro1,74,259,3	script	Eloise McCurdy#rockn14	4_F_GUNSLINGER,{
 	close;
 }
 
-harboro1,130,237,3	script	Capataz del Muelle#ro	4_M_05,{
+harboro1,130,237,3	script	Capataz del Muelle#ro::Loading Dock Foreman#ro	4_M_05,{
 	mes "[Capataz del muelle de carga]";
 	mes "El tren trae minerales de la mina y trae suministros para los mineros desde este muelle.";
 	next;
@@ -6165,7 +6165,7 @@ harboro1,130,232,7	script	Portnias#rockn13	4_CAT_SAILOR2,{
 	close;
 }
 
-harboro1,144,262,7	script	Chatarrero#s1	4_M_CAVE1,{
+harboro1,144,262,7	script	Chatarrero#s1::Scrap Metal Collector#s1	4_M_CAVE1,{
 	mes "[Recolector de chatarra]";
 	mes "Quiero ir a casa. Aquí nunca vamos a ganar mucho dinero.";
 	next;
@@ -6183,7 +6183,7 @@ harboro1,144,262,7	script	Chatarrero#s1	4_M_CAVE1,{
 	close;
 }
 
-harboro1,146,264,3	script	Chatarrero#s2	4_M_HUBOY,{
+harboro1,146,264,3	script	Chatarrero#s2::Scrap Metal Collector#s2	4_M_HUBOY,{
 	mes "[Recolector de chatarra]";
 	mes "¿Por qué no hay metal aquí? Algunos debieron caer cuando el tren fue atacado.";
 	next;
@@ -6201,30 +6201,30 @@ harboro1,146,264,3	script	Chatarrero#s2	4_M_HUBOY,{
 	close;
 }
 
-harboro1,182,241,5	script	Perro Callejero#srdg02	4_DOG01,{
+harboro1,182,241,5	script	Perro Callejero#srdg02::Stray Dog#srdg02	4_DOG01,{
 	emotion ET_SEXY;
 	npctalk "Espero que me dejen algo de comida.", "", bc_self;
 	end;
 }
 
-harboro1,183,241,5	script	Perro Callejero#srdg01	4_DOG01,{
+harboro1,183,241,5	script	Perro Callejero#srdg01::Stray Dog#srdg01	4_DOG01,{
 	emotion ET_SEXY;
 	npctalk "Me encantaría un pedazo de esa carne.", "", bc_self;
 	end;
 }
 
-harboro1,187,236,3	script	Cliente#srdg01	4_TOWER_04,{
+harboro1,187,236,3	script	Cliente#srdg01::Customer#srdg01	4_TOWER_04,{
 	mes "[Cliente]";
 	mes "No hay mucha gente en este restaurante.";
 	next;
-	emotion ET_FRET, getnpcid(0, "Cliente#srdg02");
+	emotion ET_FRET, getnpcid(0, "Customer#srdg02");
 	mes "[Cliente]";
 	mes "¿Quién querría comer una comida tan terrible?";
 	next;
 	mes "[Cliente]";
 	mes "Oh, ¿sabes dónde está el mejor restaurante de este lugar?";
 	next;
-	emotion ET_QUESTION, getnpcid(0, "Cliente#srdg02");
+	emotion ET_QUESTION, getnpcid(0, "Customer#srdg02");
 	mes "[Cliente]";
 	mes "¿Dónde?";
 	next;
@@ -6236,21 +6236,21 @@ harboro1,187,236,3	script	Cliente#srdg01	4_TOWER_04,{
 	close;
 }
 
-harboro1,182,236,5	script	Cliente#srdg02	4_TOWER_02,{
+harboro1,182,236,5	script	Cliente#srdg02::Customer#srdg02	4_TOWER_02,{
 	mes "[Cliente]";
 	mes "¿Por qué nos miran?";
 	next;
 	mes "[Cliente]";
 	mes "Están rogando.";
 	next;
-	emotion ET_SPARK, getnpcid(0, "Perro Callejero#srdg01");
-	emotion ET_SPARK, getnpcid(0, "Perro Callejero#srdg02");
+	emotion ET_SPARK, getnpcid(0, "Stray Dog#srdg01");
+	emotion ET_SPARK, getnpcid(0, "Stray Dog#srdg02");
 	mes "[Cliente]";
 	mes "Uf, sus ojos fijos me hacen sentir demasiado incómodo para comer.";
 	close;
 }
 
-harboro1,231,251,4	script	Cofre del Mercader	4_TREASURE_BOX,{
+harboro1,231,251,4	script	Cofre del Mercader::Merchant's Chest	4_TREASURE_BOX,{
 	npctalk "Mercader Exótico: ¡El cofre del tesoro de Hudin! No lo toques. ¡Gracias!", "Mercader Exótico";
 	end;
 }
@@ -6262,20 +6262,20 @@ harboro1,229,256,7	script	Charlotte	4_DST_CAMEL,{
 	end;
 }
 
-harboro1,192,262,7	duplicate(dummy_npc)	Camello Comerciante#1	4_DST_CAMEL
-harboro1,197,262,7	duplicate(dummy_npc)	Camello Comerciante#2	4_DST_CAMEL
-harboro1,210,262,7	duplicate(dummy_npc)	Camello Comerciante#7	4_DST_CAMEL
-harboro1,216,262,7	duplicate(dummy_npc)	Camello Comerciante#8	4_DST_CAMEL
-harboro1,223,261,1	duplicate(dummy_npc)	Camello Comerciante#9	4_DST_CAMEL
-harboro1,225,257,6	duplicate(dummy_npc)	Camello Comerciante#10	4_DST_CAMEL
-harboro1,227,263,1	duplicate(dummy_npc)	Camello Comerciante#11	4_DST_CAMEL
-harboro1,229,258,6	duplicate(dummy_npc)	Camello Comerciante#12	4_DST_CAMEL
-harboro1,234,259,3	duplicate(dummy_npc)	Camello Comerciante#13	4_DST_CAMEL
-harboro1,236,252,6	duplicate(dummy_npc)	Camello Comerciante#14	4_DST_CAMEL
-harboro1,237,256,3	duplicate(dummy_npc)	Camello Comerciante#15	4_DST_CAMEL
-harboro1,238,258,3	duplicate(dummy_npc)	Camello Comerciante#16	4_DST_CAMEL
+harboro1,192,262,7	duplicate(dummy_npc)	Camello Comerciante#1::Bulk Trader's Camel#1	4_DST_CAMEL
+harboro1,197,262,7	duplicate(dummy_npc)	Camello Comerciante#2::Bulk Trader's Camel#2	4_DST_CAMEL
+harboro1,210,262,7	duplicate(dummy_npc)	Camello Comerciante#7::Bulk Trader's Camel#7	4_DST_CAMEL
+harboro1,216,262,7	duplicate(dummy_npc)	Camello Comerciante#8::Bulk Trader's Camel#8	4_DST_CAMEL
+harboro1,223,261,1	duplicate(dummy_npc)	Camello Comerciante#9::Bulk Trader's Camel#9	4_DST_CAMEL
+harboro1,225,257,6	duplicate(dummy_npc)	Camello Comerciante#10::Bulk Trader's Camel#10	4_DST_CAMEL
+harboro1,227,263,1	duplicate(dummy_npc)	Camello Comerciante#11::Bulk Trader's Camel#11	4_DST_CAMEL
+harboro1,229,258,6	duplicate(dummy_npc)	Camello Comerciante#12::Bulk Trader's Camel#12	4_DST_CAMEL
+harboro1,234,259,3	duplicate(dummy_npc)	Camello Comerciante#13::Bulk Trader's Camel#13	4_DST_CAMEL
+harboro1,236,252,6	duplicate(dummy_npc)	Camello Comerciante#14::Bulk Trader's Camel#14	4_DST_CAMEL
+harboro1,237,256,3	duplicate(dummy_npc)	Camello Comerciante#15::Bulk Trader's Camel#15	4_DST_CAMEL
+harboro1,238,258,3	duplicate(dummy_npc)	Camello Comerciante#16::Bulk Trader's Camel#16	4_DST_CAMEL
 
-harboro1,226,255,3	script	Camello Comerciante#3	4_DST_CAMEL,{
+harboro1,226,255,3	script	Camello Comerciante#3::Bulk Trader's Camel#3	4_DST_CAMEL,{
 	mes "[Camello]";
 	mes "Ga-a-ah.";
 	close;
@@ -6286,9 +6286,9 @@ harboro1,227,260,3	script	Camello Comerciante#4	4_DST_CAMEL,{
 	mes "*Resoplido*";
 	close;
 }
-harboro1,227,260,3	duplicate(Bulk Trader's Camel#4)	Camello Comerciante#6	4_DST_CAMEL
+harboro1,227,260,3	duplicate(Camello Comerciante#4)	Camello Comerciante#6	4_DST_CAMEL
 
-harboro1,232,258,6	script	Camello Comerciante#5	4_DST_CAMEL,{
+harboro1,232,258,6	script	Camello Comerciante#5::Bulk Trader's Camel#5	4_DST_CAMEL,{
 	mes "[Camello]";
 	mes "¿Por qué sigues pinchándome?";
 	next;
@@ -6301,7 +6301,7 @@ harboro1,232,258,6	script	Camello Comerciante#5	4_DST_CAMEL,{
 	close;
 }
 
-harboro1,210,219,5	script	Sacerdote#srdg01	4_M_MINISTER,{
+harboro1,210,219,5	script	Sacerdote#srdg01::Priest#srdg01	4_M_MINISTER,{
 	setpcblock PCBLOCK_NPC, true;
 	npctalk "¿Estás angustiado o triste? Déjame ayudarte.", "", bc_self;
 	sleep2 1500;
@@ -6355,7 +6355,7 @@ harboro1,168,216,3	script	Hilliard#rockn09	4_TOWER_12,{
 	close;
 }
 
-harboro1,156,215,5	script	Posadera#rockridge	1_ETC_01,{
+harboro1,156,215,5	script	Posadera#rockridge::Innkeeper#rockridge	1_ETC_01,{
 	mes "[Posadero]";
 	mes "Bienvenido a la posada del Lazy Owl.";
 	next;
@@ -6390,7 +6390,7 @@ harboro1,156,215,5	script	Posadera#rockridge	1_ETC_01,{
 	}
 }
 
-harboro1,228,170,3	script	Doram Errante#rkrgtwn	4_DR_STELO,5,5,{
+harboro1,228,170,3	script	Doram Errante#rkrgtwn::Wanderer Doram#rkrgtwn	4_DR_STELO,5,5,{
 	mes "[Vagabundo Doram]";
 	mes "¡Boohoo! ¿Dónde diablos está la oficina del sheriff? ¡Mi dinero! ¡Dineroeeey!";
 	next;
@@ -6455,23 +6455,23 @@ harboro1,132,157,3	script	Nahari#rockn19	4_F_CACTUSCHILD2,{
 	close;
 }
 
-harboro1,99,127,7	script	Niño#srdg01	4_KID01,{
+harboro1,99,127,7	script	Niño#srdg01::Kid#srdg01	4_KID01,{
 	npctalk "Oye, ¿se pelearon?", "", bc_self;
 	end;
 }
 
 harboro1,96,130,3	duplicate(dummy_npc)	Thunder#srdg01	4_DONKEY
 harboro1,104,130,5	duplicate(dummy_npc)	Lightning#srdg01	4_DONKEY
-harboro1,102,133,7	duplicate(dummy_npc)	Corredor Veloz 2#srdg01	4_DONKEY
-harboro1,104,132,5	duplicate(dummy_npc)	Corredor Veloz 1#srdg01	4_DONKEY
+harboro1,102,133,7	duplicate(dummy_npc)	Corredor Veloz 2#srdg01::Speed Racer 2#srdg01	4_DONKEY
+harboro1,104,132,5	duplicate(dummy_npc)	Corredor Veloz 1#srdg01::Speed Racer 1#srdg01	4_DONKEY
 
 
-harboro1,174,125,3	script	Aldeano#srdg01	1_M_INNKEEPER,{
+harboro1,174,125,3	script	Aldeano#srdg01::Villager#srdg01	1_M_INNKEEPER,{
 	npctalk "Hoy hace bastante viento. Mejor mantengo cerradas todas las puertas y ventanas.", "", bc_self;
 	end;
 }
 
-harboro1,184,123,5	script	Viajero#srdg02_1	4_M_SIT_NOVICE,{
+harboro1,184,123,5	script	Viajero#srdg02_1::Traveler#srdg02_1	4_M_SIT_NOVICE,{
 	mes "[Viajero]";
 	mes "Quizás deberíamos explorar más allá de la mina y profundizar lo más que podamos.";
 	next;
@@ -6489,7 +6489,7 @@ harboro1,184,123,5	script	Viajero#srdg02_1	4_M_SIT_NOVICE,{
 	close;
 }
 
-harboro1,188,123,3	script	Viajero#srdg02_2	4_M_SITDOWN,{
+harboro1,188,123,3	script	Viajero#srdg02_2::Traveler#srdg02_2	4_M_SITDOWN,{
 	mes "[Viajero]";
 	mes "¡Lo he decidido! ¡Me uniré a los Vigilantes!";
 	next;
@@ -6501,7 +6501,7 @@ harboro1,188,123,3	script	Viajero#srdg02_2	4_M_SITDOWN,{
 	close;
 }
 
-harboro1,211,115,5	script	Trabajador#srdg01	1_M_SIGNMONK2,{
+harboro1,211,115,5	script	Trabajador#srdg01::Worker#srdg01	1_M_SIGNMONK2,{
 	mes "[Obrero]";
 	mes "Hace días que no trabajamos. ¿Puedes creer eso?";
 	next;
@@ -6513,7 +6513,7 @@ harboro1,211,115,5	script	Trabajador#srdg01	1_M_SIGNMONK2,{
 	close;
 }
 
-harboro1,213,117,3	script	Trabajador#srdg02	1_M_JOBGUIDER,{
+harboro1,213,117,3	script	Trabajador#srdg02::Worker#srdg02	1_M_JOBGUIDER,{
 	mes "[Obrero]";
 	mes "Parece que hoy no estaríamos trabajando, como ayer y anteayer.";
 	next;
@@ -6525,7 +6525,7 @@ harboro1,213,117,3	script	Trabajador#srdg02	1_M_JOBGUIDER,{
 	close;
 }
 
-harboro1,211,113,7	script	Capataz#srdg01	4_F_EDEN_OFFICER,{
+harboro1,211,113,7	script	Capataz#srdg01::Foreman#srdg01	4_F_EDEN_OFFICER,{
 	mes "[Obrero]";
 	mes "¿Cuándo podremos empezar a trabajar de nuevo?";
 	next;
@@ -6552,7 +6552,7 @@ harboro1,211,113,7	script	Capataz#srdg01	4_F_EDEN_OFFICER,{
 	close;
 }
 
-harboro1,214,115,3	script	Trabajador#srdg03	1_M_HOF,{
+harboro1,214,115,3	script	Trabajador#srdg03::Worker#srdg03	1_M_HOF,{
 	mes "[Obrero]";
 	mes "¿Al sheriff le importa siquiera esta situación?";
 	next;
@@ -6586,8 +6586,8 @@ harboro1,273,259,4	script	Alain Morlein#dy	4_M_YURI,{
 	mes "[Alain Morlein]";
 	mes "Oye, ¿por qué no puedes darme un préstamo?";
 	next;
-	emotion ET_PROFUSELY_SWEAT, getnpcid(0, "Empleado Banco#dy");
-	emotion ET_SORRY, getnpcid(0, "Empleado Banco#dy");
+	emotion ET_PROFUSELY_SWEAT, getnpcid(0, "Bank Clerk#dy");
+	emotion ET_SORRY, getnpcid(0, "Bank Clerk#dy");
 	mes "[Empleado de banco]";
 	mes "Lo sentimos, pero no ofrecemos servicios a clientes individuales.";
 	next;
@@ -6604,13 +6604,13 @@ harboro1,273,259,4	script	Alain Morlein#dy	4_M_YURI,{
 	mes "[Alain Morlein]";
 	mes "*Resoplido*";
 	next;
-	emotion ET_THANKS, getnpcid(0, "Empleado Banco#dy");
+	emotion ET_THANKS, getnpcid(0, "Bank Clerk#dy");
 	mes "[Empleado de banco]";
 	mes "Gracias por su comprensión. Que tenga un buen día.";
 	close;
 }
 
-harboro1,270,252,6	script	Empleado Banco#dy	4_M_MANAGER,{
+harboro1,270,252,6	script	Empleado Banco#dy::Bank Clerk#dy	4_M_MANAGER,{
 	emotion ET_BIGTHROB;
 	mes "[Empleado de banco]";
 	mes "Hola.";
@@ -6619,10 +6619,10 @@ harboro1,270,252,6	script	Empleado Banco#dy	4_M_MANAGER,{
 	switch( select( "Revisa mi cuenta bancaria.", "Comprar un producto de inversión.", "¿Qué es el Banco GC?", "Solo pasaba por aquí." ) ) {
 	case 1:
 		mes "[Empleado de banco]";
-		mes "" + strcharinfo(0) + ", ¿verdad?";
+		mes "' + strcharinfo(0) + ', ¿verdad?";
 		next;
 		mes "[Empleado de banco]";
-		mes "No tienes una cuenta con nosotros, pero sí tienes una cuenta a nombre de" + strcharinfo(0) + ". ¿Hay algo más en lo que pueda ayudarte hoy?";
+		mes "No tienes una cuenta con nosotros, pero sí tienes una cuenta a nombre de' + strcharinfo(0) + '. ¿Hay algo más en lo que pueda ayudarte hoy?";
 		close2;
 		openbank;
 		end;
@@ -6658,7 +6658,7 @@ harboro1,270,252,6	script	Empleado Banco#dy	4_M_MANAGER,{
 	}
 }
 
-harboro1,241,200,5	script	Pistolero Posh#rockn05	4_M_HUMERCHANT,{
+harboro1,241,200,5	script	Pistolero Posh#rockn05::Gunslinger Posh#rockn05	4_M_HUMERCHANT,{
 	mes "[Pistolero elegante]";
 	mes "¿Estás buscando una buena arma? Sabes que las armas son las armas principales en esta zona, ¿verdad?";
 	next;
@@ -6675,7 +6675,7 @@ harboro1,241,200,5	script	Pistolero Posh#rockn05	4_M_HUMERCHANT,{
 	close;
 }
 
-harboro1,274,214,5	script	Ramita Blanca#rockn19	4_F_CACTUSLADY3,5,5,{
+harboro1,274,214,5	script	Ramita Blanca#rockn19::White Twig#rockn19	4_F_CACTUSLADY3,5,5,{
 	mes "[Ramita blanca]";
 	mes "¡Akuha! ¡Nahari! ¿Adónde han ido?";
 	next;
@@ -6733,7 +6733,7 @@ harboro1,280,195,3	script	Lucas Richie#rockn08	4_M_ROGUE,{
 
 -	shop	bread_rockridge	-1,580:150
 
-harboro1,314,211,4	script	Dueño Panadería#dy	4_COOK,3,3,{
+harboro1,314,211,4	script	Dueño Panadería#dy::Bakery Owner#dy	4_COOK,3,3,{
 	npctalk "¡Bienvenido!", "", bc_self;
 	callshop "bread_rockridge",1;
 	end;
@@ -6757,7 +6757,7 @@ OnTouch:
 	end;
 }
 
-harboro1,282,201,3	script	Tigre Rock Ridge#srdg01	4_CAT_REST,{
+harboro1,282,201,3	script	Tigre Rock Ridge#srdg01::Rock Ridge Tiger#srdg01	4_CAT_REST,{
 	emotion ET_SLEEPY;
 	end;
 }
@@ -6768,7 +6768,7 @@ harboro1,302,175,7	script	Sammy#srdg01	4_DOG01,{
 	end;
 }
 
-harboro1,312,173,8	script	Cazarrecompensas#rockn18	8_F_GIRL,{
+harboro1,312,173,8	script	Cazarrecompensas#rockn18::Bounty Hunter#rockn18	8_F_GIRL,{
 	mes "[Cazarrecompensas]";
 	mes "¿Qué estoy mirando? Ah, esos búfalos. Se ofrece una gran suma de dinero por sus cabezas.";
 	next;
@@ -6780,7 +6780,7 @@ harboro1,312,173,8	script	Cazarrecompensas#rockn18	8_F_GIRL,{
 	close;
 }
 
-harboro1,301,175,7	script	Pastor#srdg01	4_F_JOB_BLACKSMITH,{
+harboro1,301,175,7	script	Pastor#srdg01::Shepherd#srdg01	4_F_JOB_BLACKSMITH,{
 	emotion ET_CRY;
 	mes "[Pastor]";
 	mes "Lo siento chicos. Nunca debí haberte traído aquí...";
@@ -6793,10 +6793,10 @@ harboro1,301,175,7	script	Pastor#srdg01	4_F_JOB_BLACKSMITH,{
 	close;
 }
 
-harboro1,303,179,3	duplicate(dummy_npc)	Oveja Desnutrida#srdg	4_LAM
-harboro1,299,179,7	duplicate(dummy_npc)	Oveja Frágil#srdg01	4_LAM
-harboro1,305,178,5	duplicate(dummy_npc)	Oveja Pelo Áspero#srd	4_LAM
-harboro1,297,178,5	duplicate(dummy_npc)	Oveja Dormilona#srdg01	4_LAM
+harboro1,303,179,3	duplicate(dummy_npc)	Oveja Desnutrida#srdg::Malnourished Sheep#srdg	4_LAM
+harboro1,299,179,7	duplicate(dummy_npc)	Oveja Frágil#srdg01::Frail Sheep#srdg01	4_LAM
+harboro1,305,178,5	duplicate(dummy_npc)	Oveja Pelo Áspero#srd::Coarse-haired Sheep#srd	4_LAM
+harboro1,297,178,5	duplicate(dummy_npc)	Oveja Dormilona#srdg01::Dozing Sheep#srdg01	4_LAM
 
 harboro1,311,53,5	script	Joyce Leslie#rockn06	4_F_01,{
 	mes "[Joyce Leslie]";
@@ -6847,7 +6847,7 @@ harboro1,324,124,7	script	Joe	4_MAL_CAPTAIN,{
 	end;
 }
 
-harboro1,352,199,5	script	Obrero Hambriento#1	4W_M_03,5,5,{
+harboro1,352,199,5	script	Obrero Hambriento#1::Hungry Laborer#1	4W_M_03,5,5,{
 	end;
 OnTouch:
 	if (isbegin_quest(12381) == 2)
@@ -6865,12 +6865,12 @@ OnTouch:
 		npctalk "Obrero Hambriento: ¡Oye, no ves la fila? ¡Ve al final de la fila!";
 	end;
 }
-harboro1,352,187,5	duplicate(Hungry Laborer#1)	Persona Curiosa#5	4_M_LGTPOOR,5,5
-harboro1,352,178,5	duplicate(Hungry Laborer#1)	Obrero Hambriento#8	4W_SAILOR,5,5
-harboro1,352,169,5	duplicate(Hungry Laborer#1)	Obrero Hambriento#11	4_M_EINMAN,5,5
-harboro1,355,164,5	duplicate(Hungry Laborer#1)	Obrero Hambriento#13	4W_SAILOR,5,5
+harboro1,352,187,5	duplicate(Hungry Laborer#1)	Persona Curiosa#5::Curious Person#5	4_M_LGTPOOR,5,5
+harboro1,352,178,5	duplicate(Hungry Laborer#1)	Obrero Hambriento#8::Hungry Laborer#8	4W_SAILOR,5,5
+harboro1,352,169,5	duplicate(Hungry Laborer#1)	Obrero Hambriento#11::Hungry Laborer#11	4_M_EINMAN,5,5
+harboro1,355,164,5	duplicate(Hungry Laborer#1)	Obrero Hambriento#13::Hungry Laborer#13	4W_SAILOR,5,5
 
-harboro2,67,191,5	script	Maníaco del Olor#srdg01	4_M_ALCHE_B,{
+harboro2,67,191,5	script	Maníaco del Olor#srdg01::Smell Maniac#srdg01	4_M_ALCHE_B,{
 	mes "[Huele maníaco]";
 	mes "*Sniff Sniff* ¿No te huele bien este lugar? ¡Me encanta su olor salado, húmedo y a humedad! ¡Podría vivir aquí por el resto de mi vida!";
 	next;
@@ -6878,7 +6878,7 @@ harboro2,67,191,5	script	Maníaco del Olor#srdg01	4_M_ALCHE_B,{
 	mes "... Si tan solo no hubiera tantos errores. Voy a embotellar el olor y llevármelo.";
 	close;
 }
-harboro2,57,239,3	script	Hombre Desempleado#srdg01	4_M_03,{
+harboro2,57,239,3	script	Hombre Desempleado#srdg01::Unemployed Man#srdg01	4_M_03,{
 	mes "[Hombre desempleado]";
 	mes "¿Ves esas anémonas de mar? Siguen obstruyendo las tuberías de alcantarillado, por eso nos deshacemos de ellos periódicamente. Me gusta sentarme aquí y verlos moverse. Y cuando lo hago, el tiempo pasa muy rápido.";
 	next;
@@ -6890,7 +6890,7 @@ harboro2,57,239,3	script	Hombre Desempleado#srdg01	4_M_03,{
 	close;
 }
 
-harboro2,118,264,5	script	Anciana#srdg01	4_F_LGTGRAND,{
+harboro2,118,264,5	script	Anciana#srdg01::Old Woman#srdg01	4_F_LGTGRAND,{
 	mes "[Anciana]";
 	mes "Este lugar no ha cambiado en absoluto.";
 	next;
@@ -6920,7 +6920,7 @@ harboro2,118,264,5	script	Anciana#srdg01	4_F_LGTGRAND,{
 	close;
 }
 
-harboro2,120,265,3	script	Anciano#srdg01	4_M_DST_GRAND,{
+harboro2,120,265,3	script	Anciano#srdg01::Old Man#srdg01	4_M_DST_GRAND,{
 	mes "[Viejo]";
 	mes "¿Mmm? ¿Quién está ahí? ¿Eres tú, Charlie?";
 	next;
@@ -6944,7 +6944,7 @@ harboro2,120,265,3	script	Anciano#srdg01	4_M_DST_GRAND,{
 	close;
 }
 
-harboro2,125,196,3	script	Hijo de Mamá#srdg01	4_F_CHILD,{
+harboro2,125,196,3	script	Hijo de Mamá#srdg01::Mom's Kid#srdg01	4_F_CHILD,{
 	mes "[Niño]";
 	mes "Mami, ¿cuándo podremos volver a vivir en la superficie?";
 	next;
@@ -6956,7 +6956,7 @@ harboro2,125,196,3	script	Hijo de Mamá#srdg01	4_F_CHILD,{
 	close;
 }
 
-harboro2,123,195,5	script	Mamá del Niño#srdg01	1_M_INNKEEPER,{
+harboro2,123,195,5	script	Mamá del Niño#srdg01::Kid's Mom#srdg01	1_M_INNKEEPER,{
 	mes "[Mom]";
 	mes "No he podido alimentar bien a mi hijo. No recuerdo la última vez que comió decentemente.";
 	next;
@@ -6968,7 +6968,7 @@ harboro2,123,195,5	script	Mamá del Niño#srdg01	1_M_INNKEEPER,{
 	close;
 }
 
-harboro2,142,155,7	script	Bandido Búfalo#srdg01	4_M_COWRAIDERS1,{
+harboro2,142,155,7	script	Bandido Búfalo#srdg01::Buffalo Bandit#srdg01	4_M_COWRAIDERS1,{
 	mes "[Bandido Búfalo]";
 	mes "¿No has visto un Buffalo Bandit antes?";
 	next;
@@ -6983,7 +6983,7 @@ harboro2,142,155,7	script	Bandido Búfalo#srdg01	4_M_COWRAIDERS1,{
 	close;
 }
 
-harboro2,144,156,1	script	Bandido Búfalo#srdg02	4_M_COWRAIDERS3,{
+harboro2,144,156,1	script	Bandido Búfalo#srdg02::Buffalo Bandit#srdg02	4_M_COWRAIDERS3,{
 	mes "[Bandido Búfalo]";
 	mes "Aparte de la puerta principal, hay algunas entradas más que sólo nosotros conocemos, y vigilamos una de ellas.";
 	next;
@@ -6995,7 +6995,7 @@ harboro2,144,156,1	script	Bandido Búfalo#srdg02	4_M_COWRAIDERS3,{
 	close;
 }
 
-harboro2,258,117,3	script	Monja Destacada#srdg02	1_F_PRIEST,{
+harboro2,258,117,3	script	Monja Destacada#srdg02::Dispatched Nun#srdg02	1_F_PRIEST,{
 	mes "[Monja enviada]";
 	mes "¿Puedes creer que algunas personas realmente viven aquí? La gente de la superficie no se preocupa por ellos. Oficialmente, este lugar está vacío, aunque no lo esté.";
 	next;
@@ -7019,7 +7019,7 @@ rockrdg1,310,48,3	script	Erekter#rockc06	4_M_CACTUSCHILD,{
 	close;
 }
 
-rockrdg1,308,49,5	script	Pluma Suave#rockc09	4_F_CACTUSLADY3,{
+rockrdg1,308,49,5	script	Pluma Suave#rockc09::Soft Feather#rockc09	4_F_CACTUSLADY3,{
 	mes "[Pluma suave]";
 	mes "Jo jo jo, no hay una sola red de pesca en el pueblo que no haya sido manipulada por mí.";
 	mes "Hay otros que hacen buenas redes, pero soy yo quien le da el toque final a las redes.";
@@ -7037,7 +7037,7 @@ rockrdg1,308,49,5	script	Pluma Suave#rockc09	4_F_CACTUSLADY3,{
 }
 
 // GM npc
-harboro1,1,1,3	script	Encargado#1	CLEAR_NPC,3,0,{
+harboro1,1,1,3	script	Encargado#1::Manager#1	CLEAR_NPC,3,0,{
 	.@equip_id = getequipid(EQI_ARMOR);
 	if (.@equip_id == -1)
 		end;

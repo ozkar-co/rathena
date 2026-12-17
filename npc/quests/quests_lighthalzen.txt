@@ -29,18 +29,18 @@
 
 // Gangster Alert [Official Conversion]
 //============================================================
-lighthalzen,1,1,0	script	Fuerzas del Orden	HIDDEN_NPC,{
+lighthalzen,1,1,0	script	Fuerzas del Orden::Law Enforcement	HIDDEN_NPC,{
 	end;
 
 OnEnable:
 	mapannounce "lighthalzen","Atención, ciudadanos. Nuestra seguridad ha sido violada y la ciudad está en estado de Alerta de Gangster. ¡Por favor, busca refugio inmediatamente!",bc_map;
 	initnpctimer;
 	for (set .@i, 0; .@i < 30; set .@i, .@i + 1)
-		monster "lighthalzen",0,0,"Gangster",1592,1,"Fuerzas del Orden::OnMyMobDead";
+		monster "lighthalzen",0,0,"Gangster",1592,1,"Law Enforcement::OnMyMobDead";
 	end;
 
 OnTimer220000:
-	killmonster "lighthalzen","Fuerzas del Orden::OnMyMobDead";
+	killmonster "lighthalzen","Law Enforcement::OnMyMobDead";
 	mapannounce "lighthalzen","Atención, ciudadanos. Nuestro departamento de policía ha logrado contener la situación. Se ha cancelado el estado de alerta.",bc_map;
 	set $@Lhz_Gangster_Alert, 0;
 	stopnpctimer;
@@ -50,7 +50,7 @@ OnMyMobDead:
 	end;
 }
 
-lighthalzen,267,200,3	script	Guardia#lhz01	4_M_LGTGUARD,{
+lighthalzen,267,200,3	script	Guardia#lhz01::Guard#lhz01	4_M_LGTGUARD,{
 	if (countitem(7350) > 0) {
 		mes "[Guardia]";
 		mes "¡Sostenlo bien! Oh. Lo";
@@ -77,7 +77,7 @@ lighthalzen,267,200,3	script	Guardia#lhz01	4_M_LGTGUARD,{
 		mes "gueto, así que hemos aumentado la";
 		mes "seguridad por aquí. ¿Pero cómo pueden";
 		mes "escapar tantos?";
-		donpcevent "Fuerzas del Orden::OnEnable";
+		donpcevent "Law Enforcement::OnEnable";
 		set $@Lhz_Gangster_Alert, 100;
 		close;
 	}
@@ -114,7 +114,7 @@ lighthalzen,267,200,3	script	Guardia#lhz01	4_M_LGTGUARD,{
 	}
 }
 
-lighthalzen,294,223,7	script	Guardia#lhz02	4_M_LGTGUARD,{
+lighthalzen,294,223,7	script	Guardia#lhz02::Guard#lhz02	4_M_LGTGUARD,{
 	if (countitem(7350) > 0) {
 		mes "[Guardia]";
 		mes "¡Sostenlo bien! Oh. Lo";
@@ -141,7 +141,7 @@ lighthalzen,294,223,7	script	Guardia#lhz02	4_M_LGTGUARD,{
 		mes "gueto, así que hemos aumentado la";
 		mes "seguridad por aquí. ¿Pero cómo pueden";
 		mes "escapar tantos?";
-		donpcevent "Fuerzas del Orden::OnEnable";
+		donpcevent "Law Enforcement::OnEnable";
 		set $@Lhz_Gangster_Alert, 100;
 		close;
 	}
@@ -225,7 +225,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			mes "podrías querer de";
 			mes "mí?";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Nada realmente. Me siento";
 			mes "como verte trabajar. ¿Qué";
 			mes "estás haciendo";
@@ -237,7 +237,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			mes "mirar lo que estoy haciendo,";
 			mes "¿verdad?";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "No... Creo que";
 			mes "estás bien en";
 			mes "general.";
@@ -255,7 +255,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			mes "cosquillas! ¿Por qué no";
 			mes "te vas?";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "Bueno, también me";
 			mes "preguntaba por qué estás";
 			mes "trabajando en un lugar tan...";
@@ -276,7 +276,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			mes "Diablos, incluso podría meterte en ese";
 			mes "Laboratorio...";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "¡Espera! ¿Un";
 			mes "laboratorio? ¿Hablas en";
 			mes "serio? ¿Puedes meterme en ese";
@@ -289,7 +289,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			mes "obstinado, chico. Pero no confío ni";
 			mes "sirvo a extraños, punto.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "¿Pero no hay nada que puedas";
 			mes "hacer para que puedas ayudarme a";
 			mes "entrar en el";
@@ -305,7 +305,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			close;
 		}
 		if (lhz_sincube == 3) {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Por favor... Por";
 			mes "favor dime cómo puedo";
 			mes "entrar en el Laboratorio. ¡Te";
@@ -321,7 +321,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 		}
 		if (lhz_sincube == 4) {
 			.@player_name$ = strcharinfo(0);
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "¿Por qué no me ayudas?";
 			mes "Pleeeeeease Tú eres el";
 			mes "único que se";
@@ -329,11 +329,11 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			next;
 			mes "[Fishbone]";
 			mes "Yeesh, eres un niño loco. Mira,";
-			mes ""no" significa "no". Eso es. Es";
+			mes "'no' significa 'no'. Eso es. Es";
 			mes "final. ¿Cuántas veces tienes que";
 			mes "hacer que lo deletree?";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "¿Pero hay algo que puedas";
 			mes "hacer para que me ayudes?";
 			mes "Así es como siempre funciona.";
@@ -355,7 +355,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			mes "suerte para ti, valiente";
 			mes "aventurero.";
 			next;
-			mes "[" + .@player_name$ + "]";
+			mes "[' + .@player_name$ + ']";
 			mes "¿Estás bromeando?¡No hay";
 			mes "manera de que puedas conseguir";
 			mes "tanto zeny! Tendría que al menos";
@@ -540,7 +540,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			if (isbegin_quest(12014) == 1)
 				completequest 12014;// More missions
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Sí... Eso";
 			mes "espero.";
 			next;
@@ -608,7 +608,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 	}
 }
 
-lhz_cube,237,198,0	script	Fajo Archivos#cube	HIDDEN_NPC,{
+lhz_cube,237,198,0	script	Fajo Archivos#cube::Bundle of Files#cube	HIDDEN_NPC,{
 	if (lhz_sincube < 7) {
 		mes "^3355FFHay un montón de archivos";
 		mes "dispersos en el";
@@ -905,7 +905,7 @@ lhz_cube,237,183,0	script	Barrel#cube	HIDDEN_NPC,{
 	close;
 }
 
-lhz_cube,224,192,0	script	Generador Energía#cube	HIDDEN_NPC,{
+lhz_cube,224,192,0	script	Generador Energía#cube::Power Generator#cube	HIDDEN_NPC,{
 	if (lhz_secret01 < 6) {
 		mes "^3355FFEsta es una máquina enorme que";
 		mes "opera ruidosamente con un panel";
@@ -952,7 +952,7 @@ lhz_cube,224,192,0	script	Generador Energía#cube	HIDDEN_NPC,{
 	close;
 }
 
-lhz_cube,244,201,0	script	Luz Estado#cube	HIDDEN_NPC,{
+lhz_cube,244,201,0	script	Luz Estado#cube::Status Light#cube	HIDDEN_NPC,{
 	if (lhz_secret01 < 7) {
 		mes "^3355FFLa luz del estado está";
 		mes "encendida. Parece que hay algo dentro";
@@ -1387,7 +1387,7 @@ lhz_cube,249,191,0	script	Cabinet#cube	HIDDEN_NPC,{
 	close;
 }
 
-lhz_cube,224,197,0	script	Tubo Experimento#cube	HIDDEN_NPC,{
+lhz_cube,224,197,0	script	Tubo Experimento#cube::Experiment Tube#cube	HIDDEN_NPC,{
 	if (lhz_secret01 < 8) {
 		mes "^3355FFUsted encuentra un tubo extraño";
 		mes "que parece contener algo. Debajo";
@@ -1630,7 +1630,7 @@ OnTouch_:
 
 // Lighthalzen Pickpocket Mini-Quest
 //============================================================
-lighthalzen,240,216,4	script	Tipo Sospechoso#lhz_01	4_M_LGTPOOR,2,2,{
+lighthalzen,240,216,4	script	Tipo Sospechoso#lhz_01::Suspicious Guy#lhz_01	4_M_LGTPOOR,2,2,{
 	end;
 
 OnTouch_:
@@ -1642,7 +1642,7 @@ OnTouch_:
 			set Zeny, Zeny-100;
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eh? Siento";
 		mes "algo... No. Podría ser mi";
 		mes "imaginación.";
@@ -1657,7 +1657,7 @@ OnTouch_:
 			set Zeny, Zeny-200;
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eh? Podría haber";
 		mes "jurado que estos bolsillos";
 		mes "llenos de zeny eran más pesados hace";
@@ -1673,7 +1673,7 @@ OnTouch_:
 			set Zeny, Zeny-10;
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eh? ¿Qué? Ese";
 		mes "tipo, ¿sólo...?¡Lo";
 		mes "hizo! ¡Oye! ¡Ese tipo me robó algo";
@@ -1685,22 +1685,22 @@ OnTouch_:
 		mes "buen chico!";
 		next;
 		if (rand(1,4) == 1) {
-			enablenpc "Tipo Sospechoso#lhz_03";
-			disablenpc "Tipo Sospechoso#lhz_01";
+			enablenpc "Suspicious Guy#lhz_03";
+			disablenpc "Suspicious Guy#lhz_01";
 		}
 		else {
-			enablenpc"Tipo Sospechoso#lhz_02";
-			disablenpc "Tipo Sospechoso#lhz_01";
+			enablenpc"Suspicious Guy#lhz_02";
+			disablenpc "Suspicious Guy#lhz_01";
 		}
 		close;
 	}
 }
 
-lighthalzen,220,169,3	script	Tipo Sospechoso#lhz_02	4_M_LGTPOOR,2,2,{
+lighthalzen,220,169,3	script	Tipo Sospechoso#lhz_02::Suspicious Guy#lhz_02	4_M_LGTPOOR,2,2,{
 	end;
 
 OnInit:
-	disablenpc "Tipo Sospechoso#lhz_02";
+	disablenpc "Suspicious Guy#lhz_02";
 	end;
 
 OnTouch_:
@@ -1712,7 +1712,7 @@ OnTouch_:
 			set Zeny, Zeny-100;
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eh? Siento";
 		mes "algo... No. Podría ser mi";
 		mes "imaginación.";
@@ -1727,7 +1727,7 @@ OnTouch_:
 			set Zeny, Zeny-200;
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eh? Podría haber";
 		mes "jurado que estos bolsillos";
 		mes "llenos de zeny eran más pesados hace";
@@ -1743,7 +1743,7 @@ OnTouch_:
 			set Zeny, Zeny-10;
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eh? ¿Qué? Ese";
 		mes "tipo, ¿sólo...?¡Lo";
 		mes "hizo! ¡Oye! ¡Ese tipo me robó algo";
@@ -1754,22 +1754,22 @@ OnTouch_:
 		mes "revolver! ¡Come mi polvo,";
 		mes "buen chico!";
 		if (rand(1,4) == 1) {
-			enablenpc "Tipo Sospechoso#lhz_03";
-			disablenpc "Tipo Sospechoso#lhz_02";
+			enablenpc "Suspicious Guy#lhz_03";
+			disablenpc "Suspicious Guy#lhz_02";
 		}
 		else {
-			enablenpc "Tipo Sospechoso#lhz_01";
-			disablenpc "Tipo Sospechoso#lhz_02";
+			enablenpc "Suspicious Guy#lhz_01";
+			disablenpc "Suspicious Guy#lhz_02";
 		}
 		close;
 	}
 }
 
-lighthalzen,164,127,4	script	Tipo Sospechoso#lhz_03	4_M_LGTPOOR,2,2,{
+lighthalzen,164,127,4	script	Tipo Sospechoso#lhz_03::Suspicious Guy#lhz_03	4_M_LGTPOOR,2,2,{
 	end;
 
 OnInit:
-	disablenpc "Tipo Sospechoso#lhz_03";
+	disablenpc "Suspicious Guy#lhz_03";
 	end;
 
 OnTouch_:
@@ -1782,7 +1782,7 @@ OnTouch_:
 			set Zeny, Zeny-100;
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eh? Siento";
 		mes "algo... No. Podría ser mi";
 		mes "imaginación.";
@@ -1798,7 +1798,7 @@ OnTouch_:
 			set Zeny, Zeny-200;
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eh? Podría haber";
 		mes "jurado que estos bolsillos";
 		mes "llenos de zeny eran más pesados hace";
@@ -1814,7 +1814,7 @@ OnTouch_:
 			set Zeny, Zeny-10;
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eh? ¿Qué? Ese";
 		mes "tipo, ¿sólo...?¡Lo";
 		mes "hizo! ¡Oye! ¡Ese tipo me robó algo";
@@ -1825,7 +1825,7 @@ OnTouch_:
 		mes "revolver! Come mi polvo,";
 		mes "buen gu...!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡No, no lo haces! ¡Te estoy";
 		mes "entregando,";
 		mes "piquete!";
@@ -1837,7 +1837,7 @@ OnTouch_:
 		mes "ir! ¡Mierda!";
 		emotion ET_CRY;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Está bien, está bien,¡pero";
 		mes "será mejor que abandones esta vida de";
 		mes "crimen!";
@@ -1928,12 +1928,12 @@ OnTouch_:
 			}
 		}
 		if (rand(1,2) == 1) {
-			enablenpc "Tipo Sospechoso#lhz_01";
-			disablenpc "Tipo Sospechoso#lhz_03";
+			enablenpc "Suspicious Guy#lhz_01";
+			disablenpc "Suspicious Guy#lhz_03";
 		}
 		else {
-			enablenpc "Tipo Sospechoso#lhz_02";
-			disablenpc "Tipo Sospechoso#lhz_03";
+			enablenpc "Suspicious Guy#lhz_02";
+			disablenpc "Suspicious Guy#lhz_03";
 		}
 		close;
 	}
@@ -2686,7 +2686,7 @@ lighthalzen,337,232,3	script	Maku	4_M_LGTPOOR,{
 		input .@input$;
 		if (.@input$ == "Hopeless bastard!") {
 			mes "[Maku]";
-			mes "¿"Desgraciado"? Bueno, al menos";
+			mes "¿'Desgraciado'? Bueno, al menos";
 			mes "tenía el estómago para decir";
 			mes "eso. ¡A través de alguien más!";
 			mes "¿Qué más dijo?";
@@ -2694,7 +2694,7 @@ lighthalzen,337,232,3	script	Maku	4_M_LGTPOOR,{
 			input .@input$;
 			if (.@input$ == "You're still a stubborn jerk!") {
 				mes "[Maku]";
-				mes "¿"Stubborn cretino"?¡Se necesita";
+				mes "¿'Stubborn cretino'?¡Se necesita";
 				mes "uno para conocer uno, bastardo! ¿Por";
 				mes "qué debería...? ¿Qué dijo";
 				mes "después?";
@@ -2886,7 +2886,7 @@ yuno_in04,107,14,5	script	Student	4_M_SAGE_A,{
 	close;
 }
 
-yuno_in04,96,106,5	script	Estudiante Apasionado	4_M_SAGE_A,{
+yuno_in04,96,106,5	script	Estudiante Apasionado::Passionate Student	4_M_SAGE_A,{
 	if ((MaxWeight-Weight) < 300 || checkweight(1201,1) == 0) {
 		mes "^3355FFEspera un segundo! Ahora";
 		mes "mismo, llevas demasiadas cosas contigo.";
@@ -4505,7 +4505,7 @@ lighthalzen,346,263,3	script	Elder#lhz	4_F_EINOLD,{
 	}
 }
 
-lhz_in03,32,162,3	script	Chica Discap.#li_tre	1_M_INNKEEPER,{
+lhz_in03,32,162,3	script	Chica Discap.#li_tre::Crippled Girl#li_tre	1_M_INNKEEPER,{
 	if (lhz_curse == 23) {
 		if (countitem(7341) > 0) {
 			mes "["+strcharinfo(0)+"]";
@@ -5235,7 +5235,7 @@ lhz_in01,27,247,5	script	Representative#li_02	1_F_LIBRARYGIRL,{
 	}
 }
 
-lhz_in01,25,251,3	script	Guía Rekenber#li	HIDDEN_NPC,{
+lhz_in01,25,251,3	script	Guía Rekenber#li::Rekenber Guidebook#li	HIDDEN_NPC,{
 	mes "..............";
 	next;
 	mes "^3131FF#La visión^000000 En la";
@@ -5269,7 +5269,7 @@ lhz_in01,25,251,3	script	Guía Rekenber#li	HIDDEN_NPC,{
 	close;
 }
 
-lhz_in01,273,121,1	script	Científico Loco#li	4_LGTSCIENCE,{
+lhz_in01,273,121,1	script	Científico Loco#li::Mad Scientist#li	4_LGTSCIENCE,{
 	if (lhz_curse == 13) {
 		mes "[Wolfchev]";
 		mes "¡Nadie interrumpirá mi";
@@ -5460,7 +5460,7 @@ lhz_in01,273,121,1	script	Científico Loco#li	4_LGTSCIENCE,{
 	}
 }
 
-lhz_in01,286,226,3	script	Secretaria Slierre#li	4_F_ZONDAGIRL,{
+lhz_in01,286,226,3	script	Secretaria Slierre#li::Secretary Slierre#li	4_F_ZONDAGIRL,{
 	if (lhz_curse == 26) {
 		mes "[Sueii Slierre]";
 		mes "Disculpa, pero no se te permite";
@@ -5968,7 +5968,7 @@ lhz_que01,89,15,3	script	File#li	HIDDEN_NPC,{
 	close;
 }
 
-lhz_in01,269,114,3	script	Un Archivo#li-1	HIDDEN_NPC,{
+lhz_in01,269,114,3	script	Un Archivo#li-1::A File#li-1	HIDDEN_NPC,{
 	mes "Nombre: Engeod Edad: XX";
 	mes "Altura: XXX Peso:";
 	mes "XX";
@@ -5985,7 +5985,7 @@ lhz_in01,269,114,3	script	Un Archivo#li-1	HIDDEN_NPC,{
 
 // President Quest, a.k.a. Schwarzwald Triology Quest
 //============================================================
-lighthalzen,179,170,4	script	Hombre Común	4W_M_02,{
+lighthalzen,179,170,4	script	Hombre Común::Ordinary Man	4W_M_02,{
 
 	if(!lhz_boss)
 	{
@@ -6728,7 +6728,7 @@ OnTouch_:
 	}
 }
 
-yuno_fild04,165,245,4	script	Tipo Sombrío	4_M_ORIENT02,{
+yuno_fild04,165,245,4	script	Tipo Sombrío::Dismal Guy	4_M_ORIENT02,{
 
 	if(lhz_boss < 8)
 	{
@@ -6844,7 +6844,7 @@ yuno_fild04,165,245,4	script	Tipo Sombrío	4_M_ORIENT02,{
 		next;
 		mes "[Gushaar]";
 		mes "El objetivo final de nuestro grupo,";
-		mes ""Ala Secreta", es establecer la verdadera";
+		mes "'Ala Secreta', es establecer la verdadera";
 		mes "independencia en la República";
 		mes "Schwarzwald destruyendo Corporación";
 		mes "Rekenber.";
@@ -6868,7 +6868,7 @@ yuno_fild04,165,245,4	script	Tipo Sombrío	4_M_ORIENT02,{
 	{
 		mes "[Gushaar]";
 		mes "Espero que entiendas el objetivo";
-		mes "final de "Ala Secreta" ahora. En";
+		mes "final de 'Ala Secreta' ahora. En";
 		mes "cualquier caso, tienes que conocer a nuestro";
 		mes "presidente, Karl Theodor";
 		mes "Weierstrass.";
@@ -7149,7 +7149,7 @@ yuno_pre,69,20,4	script	Secretary#1	4_F_LGTGIRL,{
 	}
 }
 
-yuno_pre,95,71,5	script	Guardia	4_M_EIN_SOLDIER,{
+yuno_pre,95,71,5	script	Guardia::Guard	4_M_EIN_SOLDIER,{
 
 	if(lhz_boss < 11)
 	{
@@ -7178,7 +7178,7 @@ yuno_pre,95,71,5	script	Guardia	4_M_EIN_SOLDIER,{
 			mes "ndido.";
 			mes "..";
 			next;
-			enablenpc "Caballero Elegante";
+			enablenpc "A Fine Gentleman";
 			next;
 			mes "[?????]";
 			mes "..........";
@@ -7209,7 +7209,7 @@ yuno_pre,95,71,5	script	Guardia	4_M_EIN_SOLDIER,{
 			mes "Cuídate, Sr.";
 			mes "Keshnaar.";
 			set lhz_boss,13;
-			disablenpc "Caballero Elegante";
+			disablenpc "A Fine Gentleman";
 			close;
 
 		}
@@ -7275,14 +7275,14 @@ yuno_pre,95,71,5	script	Guardia	4_M_EIN_SOLDIER,{
 	}
 }
 
-yuno_pre,96,69,2	script	Caballero Elegante	4_M_SAGE_A,{
+yuno_pre,96,69,2	script	Caballero Elegante::A Fine Gentleman	4_M_SAGE_A,{
 
 OnInit:
-	disablenpc "Caballero Elegante";
+	disablenpc "A Fine Gentleman";
 	end;
 }
 
-yuno_pre,69,79,4	script	Sr. Presidente	4_M_PRESIDENT,{
+yuno_pre,69,79,4	script	Sr. Presidente::Mr. President	4_M_PRESIDENT,{
 
 	if(checkweight(7342,1) != 1)
 	{
@@ -7314,7 +7314,7 @@ yuno_pre,69,79,4	script	Sr. Presidente	4_M_PRESIDENT,{
 		next;
 		mes "[Karl]";
 		mes "Como estoy seguro de que Ghalstein";
-		mes "te ha dicho, "Ala Secreta" fue formado para";
+		mes "te ha dicho, 'Ala Secreta' fue formado para";
 		mes "derrocar a la malvada Corporación";
 		mes "Rekenber. Estoy seguro de que debes tener";
 		mes "algunas preguntas para mí...";
@@ -7349,7 +7349,7 @@ L_Mission:
 				mes "para hacer frente a lo que percibimos";
 				mes "como un enemigo común. Antes de";
 				mes "mucho, reunimos más devotos a nuestra causa y";
-				mes "formamos el "Ala Secreta".";
+				mes "formamos el 'Ala Secreta'.";
 				next;
 				mes "[Karl]";
 				mes "Puede ser útil para ti saber que";
@@ -7944,7 +7944,7 @@ L_Mission:
 		mes "............ Sí,";
 		mes "señor...";
 		next;
-		enablenpc "Caballero Refinado";
+		enablenpc "A Neat Gentleman";
 		next;
 		mes "[Kurelle]";
 		mes "Hola, Sr. Presidente. ¿Qué";
@@ -8012,7 +8012,7 @@ L_Mission:
 		mes "seguridad,";
 		mes "Karl! ¡Bwahahahahahahaahahahahahah!";
 		next;
-		disablenpc "Caballero Refinado";
+		disablenpc "A Neat Gentleman";
 		mes "....... .........";
 		mes "..........";
 		mes ".";
@@ -8153,10 +8153,10 @@ OnInit:
 	end;
 }
 
-yuno_pre,75,73,0	script	Caballero Refinado	4_M_MANAGER,{
+yuno_pre,75,73,0	script	Caballero Refinado::A Neat Gentleman	4_M_MANAGER,{
 
 OnInit:
-	disablenpc "Caballero Refinado";
+	disablenpc "A Neat Gentleman";
 	end;
 }
 
@@ -8196,7 +8196,7 @@ OnTouch_:
 	}
 }
 
-aldebaran,58,225,4	script	Empleada Kafra#l1	4_F_KAFRA2,{
+aldebaran,58,225,4	script	Empleada Kafra#l1::Kafra Employee#l1	4_F_KAFRA2,{
 
 	if(lhz_boss != 17)
 	{
@@ -8261,7 +8261,7 @@ aldebaran,58,225,4	script	Empleada Kafra#l1	4_F_KAFRA2,{
 	}
 }
 
-aldeba_in,155,240,5	script	Empleada Kafra#l2	4_F_AGENTKAFRA,{
+aldeba_in,155,240,5	script	Empleada Kafra#l2::Kafra Employee#l2	4_F_AGENTKAFRA,{
 
 	if(checkweight(7343,1) != 1)
 	{
@@ -8528,7 +8528,7 @@ aldeba_in,155,240,5	script	Empleada Kafra#l2	4_F_AGENTKAFRA,{
 	}
 }
 
-lhz_fild02,228,214,0	script	Hombre Herido	4_M_DIEMAN,{
+lhz_fild02,228,214,0	script	Hombre Herido::Wounded Man	4_M_DIEMAN,{
 
 	if(checkweight(7343,1) != 1)
 	{
@@ -8600,7 +8600,7 @@ lhz_fild02,228,214,0	script	Hombre Herido	4_M_DIEMAN,{
 					mes "que aún lov...";
 					mes "^333333*Huk*^000000";
 					close2;
-					disablenpc "Hombre Herido";
+					disablenpc "Wounded Man";
 					end;
 				}
 				mes "[Jargeah]";
@@ -8622,11 +8622,11 @@ lhz_fild02,228,214,0	script	Hombre Herido	4_M_DIEMAN,{
 		}
 	}
 OnInit:
-	disablenpc "Hombre Herido";
+	disablenpc "Wounded Man";
 	end;
 }
 
-lhz_fild02,224,220,0	script	Hombre Herido Switch	HIDDEN_NPC,3,3,{
+lhz_fild02,224,220,0	script	Hombre Herido Switch::Wounded Man Switch	HIDDEN_NPC,3,3,{
 
 OnTouch_:
 	if(lhz_boss == 18)
@@ -8635,7 +8635,7 @@ OnTouch_:
 		mes "^333333*Cough cough*^000000 Todo se está";
 		mes "poniendo más oscuro. Así";
 		mes "que...";
-		enablenpc "Hombre Herido";
+		enablenpc "Wounded Man";
 		close;
 	}
 }
@@ -8649,13 +8649,13 @@ OnTouch_:
 		mes "Ven por";
 		mes "aquí.";
 		close2;
-		enablenpc "Mujer Misteriosa";
+		enablenpc "Mysterious Woman";
 		warp "lhz_fild01",64,223;
 		end;
 	}
 }
 
-lhz_fild01,66,219,4	script	Mujer Misteriosa	4_F_AGENTKAFRA,{
+lhz_fild01,66,219,4	script	Mujer Misteriosa::Mysterious Woman	4_F_AGENTKAFRA,{
 
 	if(lhz_boss == 26)
 	{
@@ -8704,7 +8704,7 @@ lhz_fild01,66,219,4	script	Mujer Misteriosa	4_F_AGENTKAFRA,{
 		set lhz_boss,27;
 		changequest 12024,12025;
 		close2;
-		disablenpc "Mujer Misteriosa";
+		disablenpc "Mysterious Woman";
 		end;
 	}
 	else if(lhz_boss == 27)
@@ -8741,7 +8741,7 @@ lhz_fild01,66,219,4	script	Mujer Misteriosa	4_F_AGENTKAFRA,{
 		mes "confirmada...";
 		set lhz_boss,37;
 		close2;
-		disablenpc "Mujer Misteriosa";
+		disablenpc "Mysterious Woman";
 		end;
 	}
 	else if(lhz_boss < 38)
@@ -8767,7 +8767,7 @@ lhz_fild01,66,219,4	script	Mujer Misteriosa	4_F_AGENTKAFRA,{
 		set lhz_boss,39;
 		getitem 7343,1;
 		close2;
-		disablenpc "Mujer Misteriosa";
+		disablenpc "Mysterious Woman";
 		end;
 	}
 	else if(lhz_boss == 39)
@@ -8840,7 +8840,7 @@ lhz_fild01,66,219,4	script	Mujer Misteriosa	4_F_AGENTKAFRA,{
 		set lhz_boss,41;
 		changequest 12027,12028;
 		close2;
-		disablenpc "Mujer Misteriosa";
+		disablenpc "Mysterious Woman";
 		end;
 	}
 	else
@@ -8852,7 +8852,7 @@ lhz_fild01,66,219,4	script	Mujer Misteriosa	4_F_AGENTKAFRA,{
 	}
 
 OnInit:
-	disablenpc "Mujer Misteriosa";
+	disablenpc "Mysterious Woman";
 	end;
 }
 
@@ -9275,7 +9275,7 @@ OnTimer190000:
 
 
 
-lhz_in01,182,35,0	script	Motor Búsqueda	HIDDEN_NPC,{
+lhz_in01,182,35,0	script	Motor Búsqueda::File Search Engine	HIDDEN_NPC,{
 
 	if((lhz_boss > 28) && (lhz_boss < 35))
 	{
@@ -9694,7 +9694,7 @@ lhz_in01,177,56,0	script	Area 6-1	HIDDEN_NPC,{
 	}
 }
 
-lhz_dun02,282,278,0	script	Máquina Rota	HIDDEN_NPC,{
+lhz_dun02,282,278,0	script	Máquina Rota::Broken Machine	HIDDEN_NPC,{
 
 	if(checkweight(7346,1) != 1)
 	{
@@ -9793,7 +9793,7 @@ sec_in02,17,170,4	script	boss::lght_boss_admin	1_M_SIGNMONK,{
 	close;
 }
 
-lhz_in02,19,274,2	script	Técnico Mant.	4_M_REPAIR,{
+lhz_in02,19,274,2	script	Técnico Mant.::Maintenance Guy	4_M_REPAIR,{
 
 	mes "[Kudiuu]";
 	mes "¡Santo cielo! ¿Se";
@@ -9806,7 +9806,7 @@ lhz_in02,19,274,2	script	Técnico Mant.	4_M_REPAIR,{
 
 // Rekenber Job Quest
 //============================================================
-lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
+lhz_in01,174,258,3	script	Joven#reken::Young Man#reken	4_M_LGTGUARD,{
 
 	if(lhz_rekenber > 21)
 	{
@@ -9837,7 +9837,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "vez? ¿Por qué no";
 		mes "descansas?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Kazien... Mientras";
 		mes "luchaba contra esos matones, uno";
 		mes "de los paquetes se abrió";
@@ -9852,7 +9852,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "..";
 		cutin "lhz_kaz08",2;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Por qué abasteces esas cosas? Si";
 		mes "dejamos que esos paquetes sean";
 		mes "importados por otros países, puede";
@@ -9865,14 +9865,14 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "Basta. No quiero oír";
 		mes "más.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Espera, merezco una respuesta!";
 		mes "¿Cómo se puede dar un ojo ciego y";
 		mes "proporcionar a cualquiera con ^FF0000hi-tech";
 		mes "weapons and guardians^000000?¡Es como si estuvieras";
 		mes "promoviendo la guerra y la violencia!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Y qué hay de tu hermanito Lyozien?¡No";
 		mes "tiene idea de lo que está haciendo!";
 		mes "¿No tenemos la responsabilidad del";
@@ -9888,7 +9888,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "los barrios bajos de";
 		mes "Lighthalzen!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes ".................";
 		next;
 		cutin "lhz_kaz04",2;
@@ -9923,7 +9923,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "estoy ensuciando mis manos, haciendo dinero de las muertes de otras";
 		mes "personas.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Pero eso todavía no está";
 		mes "bien. ¡Estás vendiendo armas para";
 		mes "que la gente pueda matarse! Aunque sea por proveer a tu";
@@ -10001,7 +10001,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "esperando, así que hazlo, ¿de";
 		mes "acuerdo?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Espera! Durante la última entrega,";
 		mes "fui atacado por un grupo de matones";
 		mes "que querían destruir los paquetes?";
@@ -10015,7 +10015,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "más por este trabajo ya que estás";
 		mes "arriesgando tu vida?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entiendo que la confidencialidad";
 		mes "del cliente es importante, pero me";
 		mes "sentiría mucho mejor si supiera lo que";
@@ -10064,7 +10064,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "te gusta trabajar con Lyozien? Es uno";
 		mes "de mis mejores hombres.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Espera, ¿no se supone que tú y";
 		mes "Lyozien sean";
 		mes "hermanos?";
@@ -10084,7 +10084,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "suerte, tengo otra entrega para";
 		mes "que trabajes en...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "En realidad, Kazien... tenía";
 		mes "curiosidad. ¿Qué entregamos";
 		mes "exactamente? Ni siquiera Lyozien sabe";
@@ -10235,7 +10235,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "Garins? ¿O encontró algún";
 		mes "problema?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, volví para avisarte";
 		mes "que no he podido encontrar un";
 		mes "camino dentro del Laboratorio";
@@ -10249,7 +10249,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "te dijeras que tenías que hablar con";
 		mes "Garins, ¿verdad?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Pero... Pensé que";
 		mes "dijiste que no se supone que te";
 		mes "diga a nadie los detalles de mi";
@@ -10263,7 +10263,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "feliz de decir, amigo,¡pasaste la";
 		mes "prueba!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Sí? Pero nunca llegué a";
 		mes "ver a Garins... No terminé la";
 		mes "tarea que me diste.";
@@ -10276,7 +10276,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "todo. ¿Ahora lo";
 		mes "entiendes?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Supongo. ¡Aún así, me";
 		mes "engañaste! ¿Cómo se supone que debo";
 		mes "confiar en ti ahora?";
@@ -10300,7 +10300,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "Garins? ¿O encontró algún";
 		mes "problema?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, no pude encontrarlo. De";
 		mes "hecho, no creo que Garins trabaje";
 		mes "en el Laboratorio";
@@ -10312,7 +10312,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "ser verdad. Bueno, ¿cómo lo";
 		mes "averiguaste?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Te pregunté a la Guardia de";
 		mes "Laboratorios, pero ni siquiera me";
 		mes "dejó entrar.";
@@ -10325,7 +10325,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "Lo siento, amigo, pero";
 		mes "fallaste la prueba.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Sí? ¿Qué? ¿Qué quieres";
 		mes "decir?";
 		next;
@@ -10422,7 +10422,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 		mes "estás bloqueando mi vista es";
 		mes "todo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Espera, ¿has dicho que necesitas";
 		mes "ayuda? Me gustaría ayudar a";
 		mes "resolver su problema, por una";
@@ -10502,7 +10502,7 @@ lhz_in01,174,258,3	script	Joven#reken	4_M_LGTGUARD,{
 	end;
 }
 
-lighthalzen,141,162,3	script	Anciano#reken	4_M_03,{
+lighthalzen,141,162,3	script	Anciano#reken::Old Man#reken	4_M_03,{
 
 	mes "[Anciano]";
 	mes "Últimamente, Kazien parece tener";
@@ -10530,7 +10530,7 @@ lighthalzen,141,162,3	script	Anciano#reken	4_M_03,{
 	close;
 }
 
-einbroch,55,52,3	script	Guardia Lab#reken	4_M_EIN_SOLDIER,{
+einbroch,55,52,3	script	Guardia Lab#reken::Laboratory Guard#reken	4_M_EIN_SOLDIER,{
 
 	if(lhz_rekenber == 3)
 	{
@@ -10554,7 +10554,7 @@ einbroch,55,52,3	script	Guardia Lab#reken	4_M_EIN_SOLDIER,{
 				switch( select( "Necesito ver al Sr. Garins...","Volveré más tarde." ) )
 				{
 					case 1:
-						mes "[" + strcharinfo(0) + "]";
+						mes "[' + strcharinfo(0) + ']";
 						mes "Necesito ver al Sr. Garins y";
 						mes "confirmar que recibió un paquete que";
 						mes "te fue enviado.";
@@ -10577,7 +10577,7 @@ einbroch,55,52,3	script	Guardia Lab#reken	4_M_EIN_SOLDIER,{
 						close;
 
 					case 2:
-						mes "[" + strcharinfo(0) + "]";
+						mes "[' + strcharinfo(0) + ']";
 						mes "Volveré más tarde. (^333333Es mejor";
 						mes "hablar con Kazien y hacerle saber que estoy";
 						mes "teniendo problemas para superar este";
@@ -10590,7 +10590,7 @@ einbroch,55,52,3	script	Guardia Lab#reken	4_M_EIN_SOLDIER,{
 				}
 
 			case 2:
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¡Me voy! (^333333Es mejor";
 				mes "hablar con Kazien y hacerle saber que estoy";
 				mes "teniendo problemas para superar este";
@@ -10678,7 +10678,7 @@ einbroch,55,52,3	script	Guardia Lab#reken	4_M_EIN_SOLDIER,{
 		mes "llegado con seguridad. ¿Es";
 		mes "cierto?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí, así es. En realidad, esta";
 		mes "vez fuimos atacados por un grupo";
 		mes "de matones, así que me preguntaba";
@@ -10729,7 +10729,7 @@ einbroch,55,52,3	script	Guardia Lab#reken	4_M_EIN_SOLDIER,{
 		mes "¿no está de acuerdo? Aún así, me";
 		mes "gusta sentarme aquí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Disculpa, ¿pero sabe dónde";
 		mes "puedo encontrar a un hombre";
 		mes "llamado Ahman? Tengo un mensaje para";
@@ -10741,7 +10741,7 @@ einbroch,55,52,3	script	Guardia Lab#reken	4_M_EIN_SOLDIER,{
 		mes "paquetes han llegado. ¿Estoy en lo";
 		mes "cierto?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí. Así es. Tus paquetes han";
 		mes "llegado y están siendo";
 		mes "vigilados hasta que vengas a";
@@ -10754,7 +10754,7 @@ einbroch,55,52,3	script	Guardia Lab#reken	4_M_EIN_SOLDIER,{
 		mes "¿Han empezado a contratar a tiempo";
 		mes "parcial?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí, así es. En realidad, estoy";
 		mes "trabajando para ellos a tiempo parcial.";
 		mes "Oí que estaban muy ocupados, así que";
@@ -10813,7 +10813,7 @@ OnMyMobDead:
 		mes "día!";
 		close2;
 		donpcevent "#bully1::OnInit";
-		donpcevent "Hombre#Lyozien::OnEnter";
+		donpcevent "Man#Lyozien::OnEnter";
 		stopnpctimer;
 	}
 	end;
@@ -10821,7 +10821,7 @@ OnMyMobDead:
 OnTimer120000:
 	donpcevent "#bully1::OnReset";
 	donpcevent "#bully1::OnInit";
-	donpcevent "Hombre#Lyozien::OnEnter";
+	donpcevent "Man#Lyozien::OnEnter";
 	stopnpctimer;
 	end;
 }
@@ -10885,7 +10885,7 @@ OnTouch_:
 		next;
 		set lhz_rekenber,23;
 		cutin "",255;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "...........";
 		close;
 	}
@@ -10920,7 +10920,7 @@ OnTouch_:
 		next;
 		set lhz_rekenber,23;
 		cutin "",255;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "..........";
 		mes ".............. ¡Maldita";
 		mes "sea!";
@@ -10988,7 +10988,7 @@ OnTouch_:
 //============================================================
 
 // OzRo: restored extract from quests_lighthalzen.txt.disabled_maps_extract
-airplane_01,96,48,3	script	Hombre#Lyozien	4_M_LGTMAN,{
+airplane_01,96,48,3	script	Hombre#Lyozien::Man#Lyozien	4_M_LGTMAN,{
 
 	if(lhz_rekenber > 21)
 	{
@@ -11044,7 +11044,7 @@ airplane_01,96,48,3	script	Hombre#Lyozien	4_M_LGTMAN,{
 		mes "trabajo!";
 		next;
 		cutin "lhz_ryo01",2;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Gracias, pero... Ahora";
 		mes "estoy muy preocupado por lo que";
 		mes "podría estar en esos paquetes.";
@@ -11093,7 +11093,7 @@ airplane_01,96,48,3	script	Hombre#Lyozien	4_M_LGTMAN,{
 		cutin "",255;
 		set lhz_rekenber,19;
 		donpcevent "#bully2::OnEnter";
-		donpcevent "Hombre#Lyozien::OnStop";
+		donpcevent "Man#Lyozien::OnStop";
 		end;
 	}
 	else if(lhz_rekenber == 17)
@@ -11242,7 +11242,7 @@ airplane_01,96,48,3	script	Hombre#Lyozien	4_M_LGTMAN,{
 		close2;
 		cutin "",255;
 		set lhz_rekenber,13;
-		donpcevent "Hombre#Lyozien::OnStop";
+		donpcevent "Man#Lyozien::OnStop";
 		donpcevent "#bully1::OnEnter";
 		end;
 	}
@@ -11269,7 +11269,7 @@ airplane_01,96,48,3	script	Hombre#Lyozien	4_M_LGTMAN,{
 		mes "listo para otro trabajo, sólo pregúntale a";
 		mes "mi hermano Kazien, ¿de acuerdo?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Lyozien, ¿sabes qué clase de";
 		mes "cosas estamos";
 		mes "entregando?";
@@ -11325,7 +11325,7 @@ airplane_01,96,48,3	script	Hombre#Lyozien	4_M_LGTMAN,{
 		mes "esto es bastante frágil. Gracias,";
 		mes "te lo agradezco.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Disculpa, ¿pero es tú";
 		mes "Lyozien?";
 		next;
@@ -11338,7 +11338,7 @@ airplane_01,96,48,3	script	Hombre#Lyozien	4_M_LGTMAN,{
 		mes "todos estos paquetes aquí.";
 		next;
 		cutin "lhz_ryo14",2;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Espera, ¿Kazien es tu";
 		mes "hermano? Eso es raro, crees";
 		mes "que lo mencionaría.";
@@ -11391,11 +11391,11 @@ airplane_01,96,48,3	script	Hombre#Lyozien	4_M_LGTMAN,{
 	end;
 
 OnEnter:
-	enablenpc "Hombre#Lyozien";
+	enablenpc "Man#Lyozien";
 	end;
 
 OnStop:
-	disablenpc "Hombre#Lyozien";
+	disablenpc "Man#Lyozien";
 	end;
 }
 
@@ -11419,21 +11419,21 @@ OnTouch_:
 		mes "de los";
 		mes "paquetes.^000000";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Dios mío! Estos son...";
 		mes "Son armas de destrucción en masa.";
 		mes "Incluso hay partes para el montaje de";
 		mes "guardianes, las clases que generalmente defienden esos castillos de";
 		mes "Guild...";
 		close2;
-		donpcevent "Hombre#Lyozien::OnEnter";
+		donpcevent "Man#Lyozien::OnEnter";
 		donpcevent "#packidentity::OnInit";
 		stopnpctimer;
 		end;
 	}
 
 OnTimer120000:
-	donpcevent "Hombre#Lyozien::OnEnter";
+	donpcevent "Man#Lyozien::OnEnter";
 	donpcevent "#packidentity::OnInit";
 	stopnpctimer;
 	end;
@@ -11465,11 +11465,11 @@ airplane_01,10,10,3	script	#LyozienSwitch	HIDDEN_NPC,{
 		switch(select("On:OFF")) {
 		case 1:
 			set .@str$,"activated";
-			donpcevent "Hombre#Lyozien::OnEnable";
+			donpcevent "Man#Lyozien::OnEnable";
 			break;
 		case 2:
 			set .@str$,"deactivated";
-			donpcevent "Hombre#Lyozien::OnDisable";
+			donpcevent "Man#Lyozien::OnDisable";
 			break;
 		}
 		mes "[Lyozien Switch]";

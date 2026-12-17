@@ -165,7 +165,7 @@ function	script	F_Invest_Abyss	{
 			close;
 		}
 		mes .@npc_name$;
-		mes "has invertido"+callfunc("F_InsertPlural",.@units,"unit")+" "+callfunc("F_InsertComa",.@zeny)+"Zeny"+getarg(2,"")+".";
+		mes "has invertido"+callfunc('F_InsertPlural',.@units,'unit')+" "+callfunc('F_InsertComa',.@zeny)+"Zeny"+getarg(2,'')+".";
 		mes "No mucho, pero es un pequeño regalo. Puedes intercambiarlo con artículos en Malangdo.";
 		set Zeny, Zeny-.@zeny;
 		setd getarg(0), getd(getarg(0)) + .@units;
@@ -317,7 +317,7 @@ OnCalculate:
 			case 15: set $2011_agit_invest,21; break; //Prontera|Payon|Al De Baran|Geffen
 		}
 		if ($2011_agit_invest >= 11)
-			donpcevent "Gestor Revoto#Invest1::OnStart";
+			donpcevent "Revoting Manager#Invest1::OnStart";
 		end;
 	} else {
 		setd "$"+.@cas$[.@ele]+"_invest_result",3;
@@ -466,7 +466,7 @@ OnTimer3600000:
 	}
 }
 
-prt_gld,164,98,3	script	Gestor Revoto#Invest1	421,{
+prt_gld,164,98,3	script	Gestor Revoto#Invest1::Revoting Manager#Invest1	421,{
 	mes "[Gestor Revoto]";
 	mes "No aceptamos votos adicionales.";
 	mes "Espera nuestro anuncio de resultados.";
@@ -474,11 +474,11 @@ prt_gld,164,98,3	script	Gestor Revoto#Invest1	421,{
 OnInit:
 	set .@invest_status, callfunc("F_Invest_Status");
 	if (.@invest_status == 2 && $2011_agit_invest >= 11 && $agit_revoting_timer < 30) {
-		donpcevent "Gestor Revoto#Invest2::OnEnable";
+		donpcevent "Revoting Manager#Invest2::OnEnable";
 		initnpctimer;
 	} else if (.@invest_status == 3 && $2011_agit_invest >= 11)
-		donpcevent "Gestor Revoto#Invest1::OnCalculate";
-	donpcevent "Gestor Revoto#Invest1::OnDisable";
+		donpcevent "Revoting Manager#Invest1::OnCalculate";
+	donpcevent "Revoting Manager#Invest1::OnDisable";
 	end;
 OnCalculate:
 	switch($2011_agit_invest) {
@@ -517,18 +517,18 @@ OnCalculate:
 	set $agit_revoting_timer,0;
 	end;
 OnEnable:
-	enablenpc "Gestor Revoto#Invest1";
+	enablenpc "Revoting Manager#Invest1";
 	end;
 OnDisable:
-	disablenpc "Gestor Revoto#Invest1";
+	disablenpc "Revoting Manager#Invest1";
 	end;
 OnStart:
 	initnpctimer;
-	donpcevent "Gestor Revoto#Invest2::OnNotice_on";
+	donpcevent "Revoting Manager#Invest2::OnNotice_on";
 	end;
 OnEnd:
 	stopnpctimer;
-	disablenpc "Gestor Revoto#Invest1";
+	disablenpc "Revoting Manager#Invest1";
 	end;
 OnTimerReset:
 	initnpctimer;
@@ -537,32 +537,32 @@ OnTimer60000:
 	set .@revote, $agit_revoting_timer;
 	if (.@revote < 30) {
 		set $agit_revoting_timer, $agit_revoting_timer+1;
-		donpcevent "Gestor Revoto#Invest1::OnTimerReset";
+		donpcevent "Revoting Manager#Invest1::OnTimerReset";
 	} else if (.@revote == 30) {
 		announce "Gremio Mercader Pata de Gato: Ahora vamos a cerrar la votación adicional. Anunciaremos los resultados pronto.",bc_all,0xFF0000; //FW_NORMAL 10
-		donpcevent "Gestor Revoto#Invest2::OnDisable";
-		donpcevent "Gestor Revoto#Invest1::OnEnable";
+		donpcevent "Revoting Manager#Invest2::OnDisable";
+		donpcevent "Revoting Manager#Invest1::OnEnable";
 		set $agit_revoting_timer, $agit_revoting_timer+1;
-		donpcevent "Gestor Revoto#Invest1::OnTimerReset";
+		donpcevent "Revoting Manager#Invest1::OnTimerReset";
 	} else if (.@revote == 31) {
-		donpcevent "Gestor Revoto#Invest1::OnCalculate";
-		donpcevent "Gestor Revoto#Invest1::OnDisable";
+		donpcevent "Revoting Manager#Invest1::OnCalculate";
+		donpcevent "Revoting Manager#Invest1::OnDisable";
 		stopnpctimer;
 		end;
 	} else {
-		donpcevent "Gestor Revoto#Invest1::OnDisable";
+		donpcevent "Revoting Manager#Invest1::OnDisable";
 		stopnpctimer;
 	}
 	end;
 }
 
-prt_gld,164,98,3	script	Gestor Revoto#Invest2	421,{
+prt_gld,164,98,3	script	Gestor Revoto#Invest2::Revoting Manager#Invest2	421,{
 	set .@invest, $2011_agit_invest;
 	if (.@invest < 11) {
 		mes "[Gestor Revoto]";
 		mes "¡No! Este no es el momento de volver a votar.";
 		close2;
-		disablenpc "Gestor Revoto#Invest2";
+		disablenpc "Revoting Manager#Invest2";
 		end;
 	}
 	set .@playtime, checkquest(7349,PLAYTIME);
@@ -622,13 +622,13 @@ OnGetCandidates:
 	}
 	return "";
 OnInit:
-	disablenpc "Gestor Revoto#Invest2";
+	disablenpc "Revoting Manager#Invest2";
 	end;
 OnEnable:
-	enablenpc "Gestor Revoto#Invest2";
+	enablenpc "Revoting Manager#Invest2";
 	end;
 OnDisable:
-	disablenpc "Gestor Revoto#Invest2";
+	disablenpc "Revoting Manager#Invest2";
 	stopnpctimer;
 	end;
 OnNotice_on:
@@ -664,7 +664,7 @@ OnTimer20000:
 	set $fund_gef_extra,0;
 	set $fund_alde_extra,0;
 	set $agit_revoting_timer,0;
-	donpcevent "Gestor Revoto#Invest2::OnEnable";
+	donpcevent "Revoting Manager#Invest2::OnEnable";
 	stopnpctimer;
 	end;
 }
@@ -939,7 +939,7 @@ OnAgitInvest:
 	}
 }
 
--	script	Admin. Puerta#realm	-1,{
+-	script	Admin. Puerta#realm::Gate Manager#realm	-1,{
 
 	if (compare(strnpcinfo(4),"alde")) {
 		set .@npc$,"alde";
@@ -1020,7 +1020,7 @@ OnAgitInvest:
 	end;
 }
 
--	script	Tablero Inversion	-1,{
+-	script	Tablero Inversion::Investment Status Board	-1,{
 	set .@invest_status, callfunc("F_Invest_Status");
 	if (.@invest_status == 1) {
 		if (compare(strnpcinfo(4),"alde")) {
@@ -1082,7 +1082,7 @@ OnAgitInvest:
 
 // Inside Castles - Gate Managers
 //============================================================
--	script	Admin. Puerta#castle	-1,{
+-	script	Admin. Puerta#castle::Gate Manager#castle	-1,{
 
 	set .@id, atoi(charat(strnpcinfo(2),getstrlen(strnpcinfo(2))-1));
 	if (compare(strnpcinfo(2),"alde")) {
@@ -1256,7 +1256,7 @@ L_Enter:
 
 // Item Investments :: tooja_namis
 //============================================================
-malangdo,218,126,4	script	Aviso Pata de Gato	857,{
+malangdo,218,126,4	script	Aviso Pata de Gato::Cat Paw Merchants Notice	857,{
 	mes "<< Aviso de pata de gato Merchants >>";
 	mes "'^C379CE¡Invierta artículos no utilizados para obtener premios!^000000'";
 	next;
@@ -1462,7 +1462,7 @@ OnTouch:
 
 // Investment Rewards :: tooja_japanki
 //============================================================
-malangdo,215,119,4	script	Maq. Tickets Gracias	564,{
+malangdo,215,119,4	script	Maq. Tickets Gracias::Thanks Ticket Machine	564,{
 	if (MaxWeight - Weight < 4500 || checkweight(1201,1) == 0) {
 		mes "- Actualmente llevas -";
 		mes "- demasiados artículos contigo. -";
@@ -1660,7 +1660,7 @@ L_Purchase:
 	getitem getarg(1),getarg(2);
 	mes "- ¡Hecho! -";
 	next;
-	mes "El elemento ^0000FF"+((getargcount() > 3)?getarg(3,""):getitemname(getarg(1)))+"Se ha obtenido ^000000.";
+	mes "El elemento ^0000FF"+((getargcount() > 3)?getarg(3,''):getitemname(getarg(1)))+"Se ha obtenido ^000000.";
 	close;
 
 //callsub L_Bag,<reward ID>,<reward amount>{,<reward name>};
@@ -1668,6 +1668,6 @@ L_Bag:
 	getitem getarg(0),getarg(1);
 	mes "- ¡Hecho! -";
 	next;
-	mes "El elemento ^0000FF"+((getargcount() > 2)?getarg(2,""):getitemname(getarg(0)))+"Se ha obtenido ^000000.";
+	mes "El elemento ^0000FF"+((getargcount() > 2)?getarg(2,''):getitemname(getarg(0)))+"Se ha obtenido ^000000.";
 	close;
 }

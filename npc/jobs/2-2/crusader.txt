@@ -38,7 +38,7 @@
 
 // Senior Crusader: 1st Collect Items Test
 //============================================================
--	script	Cruzado veterano_	-1,{
+-	script	Cruzado veterano_::Senior Crusader_	-1,{
 	mes "[Michael Halig]";
 	if (Upper == 1) { //the baby classes were totally blocked... due to missing == 1
 		mes "Id y entrenaos en preparación para la guerra santa que se avecina. La victoria estará en manos de quienes estén más dispuestos a recibirla.";
@@ -140,7 +140,7 @@
 				next;
 				mes "[Michael Halig]";
 				mes "Tu nombre es";
-				mes "" + strcharinfo(0) + "...?";
+				mes "' + strcharinfo(0) + '...?";
 				mes "Veamos...";
 				next;
 				if (countitem(1004) && countitem(1009)) {
@@ -318,7 +318,7 @@
 
 // Suffering Man: 2nd Endurance Test
 //============================================================
--	script	Hombre angustiado_	-1,{
+-	script	Hombre angustiado_::Man in Anguish_	-1,{
 	mes "[Murnak Mijoul]";
 	if(BaseJob != Job_Swordman) {
 		if (BaseJob == Job_Crusader) {
@@ -358,7 +358,7 @@
 			next;
 			mes "[Murnak Mijoul]";
 			mes "Tu nombre es";
-			mes "" + strcharinfo(0) + "...?";
+			mes "' + strcharinfo(0) + '...?";
 			mes "Déjame tomar";
 			mes "una mirada a tu rostro.";
 			next;
@@ -452,7 +452,7 @@
 
 // Gabriel Valentine: 3rd Knowledge Test
 //============================================================
-prt_church,95,127,3	script	Cruzado	745,{
+prt_church,95,127,3	script	Cruzado::Crusader	745,{
 	mes "[Gabriel Valentine]";
 	if(BaseJob != Job_Swordman) {
 		if (BaseJob == Job_Crusader) {
@@ -723,8 +723,8 @@ prt_church,95,127,3	script	Cruzado	745,{
 		mes "ver sus resultados.";
 		next;
 		mes "[Gabriel Valentine]";
-		mes " " + strcharinfo(0) + "la puntuación";
-		mes "es" + .@cru_t + "agujas...";
+		mes " ' + strcharinfo(0) + 'la puntuación";
+		mes "es' + .@cru_t + 'agujas...";
 		if(.@cru_t == 100) {
 			set CRUS_Q, 8;
 			changequest 3011,3013;
@@ -801,7 +801,7 @@ prt_church,95,127,3	script	Cruzado	745,{
 
 // Crusader: 4th Purification Test
 //============================================================
--	script	Caballero patrón_	-1,{
+-	script	Caballero patrón_::Patron Knight_	-1,{
 	mes "[Bliant Piyord]";
 	mes "Bienvenido.";
 	if(BaseJob != Job_Swordman) {
@@ -1208,7 +1208,7 @@ OnDead:
 //----------------------------------------------------------------------------
 // Purification Test
 //----------------------------------------------------------------------------
-job_cru,24,187,4	script	Caballero patrón#2	751,{
+job_cru,24,187,4	script	Caballero patrón#2::Patron Knight#2	751,{
 	mes "[Bliant Piyord]";
 	mes "Bienvenido.";
 	mes "";
@@ -1229,8 +1229,8 @@ job_cru,24,187,2	script	Sala espera#cr1	700,{
 	end;
 
 OnInit:
-	//disablenpc  "Waiting Room#cr1";
-	hideonnpc "Waiting Room#cr1";
+	//disablenpc  "Sala espera#cr1";
+	hideonnpc "Sala espera#cr1";
 	waitingroom "Sala de espera",20,"Sala de espera#cr1::OnStartArena",1;
 	enablewaitingroomevent;
 	end;
@@ -1246,7 +1246,7 @@ OnStart:
 	end;
 }
 
-job_cru,168,17,0	script	Guía zombie	-1,2,2,{
+job_cru,168,17,0	script	Guía zombie::Zombie Guide	-1,2,2,{
 OnTouch_:
 	mes "[Bliant Piyord]";
 	mes "Avanza y derrota a todos.";
@@ -1414,7 +1414,7 @@ OnTimer241000:
 	donpcevent "Monster Summon#cr5::OnEnd";
 	donpcevent "Monster Summon#cr6::OnStop";
 	donpcevent "Monster Summon#cr6::OnEnd";
-	donpcevent "Waiting Room#cr1::OnStart";
+	donpcevent "Sala espera#cr1::OnStart";
 	end;
 
 OnInit:

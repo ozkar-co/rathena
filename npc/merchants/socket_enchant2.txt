@@ -395,14 +395,14 @@ function	script	Func_Socket2	{
 	if (.@item_req[1] != 0 && .@req_amount[1] != 0)
 	{
 		mes getitemname(.@item_id) +"... Okay, then you need to bring me";
-		mes "@@@@@"+ (.@zeny_req >= 1000 ? (.@zeny_req /1000 +",000") : .@zeny_req) +",000 zeny as service charge,";
+		mes "@@@@@"+ (.@zeny_req >= 1000 ? (.@zeny_req /1000 +",000') : .@zeny_req) +",000 zeny as service charge,";
 		mes "@@@@@"+ .@req_amount[0] +"ea "+ getitemname(.@item_req[0]) +" and "+ .@req_amount[1] +"ea "+ getitemname(.@item_req[1]) +".";
 		mes "@@@@@ Por supuesto, necesitas un"+ getitemname(.@item_id) +".^000000";
 	}
 	else
 	{
 		mes getitemname(.@item_id) +"? Okay, then you need to bring me";
-		mes "@@@@@"+ (.@zeny_req >= 1000 ? (.@zeny_req/1000 +",000") : .@zeny_req) +",000 zeny as service charge and "+ .@req_amount[0] +" "+ getitemname(.@item_req[0]) + (.@req_amount[0] > 1 && .@item_req[0] != 999 ? "s":"") +" as the requirement.";
+		mes "@@@@@"+ (.@zeny_req >= 1000 ? (.@zeny_req/1000 +",000') : .@zeny_req) +",000 zeny as service charge and "+ .@req_amount[0] +" "+ getitemname(.@item_req[0]) + (.@req_amount[0] > 1 && .@item_req[0] != 999 ? 's':'') +" as the requirement.";
 		mes "@@@@ Por supuesto, no olvides traerme un"+ getitemname(.@item_id) +".";
 		mes "@@@@@ Usted debe tener todos los elementos.^000000@";
 	}
@@ -410,8 +410,8 @@ function	script	Func_Socket2	{
 	mes "[Leablem]";
 	mes "¿Ya los trajiste a todos?";
 	mes "Para tu información, si no creas una ranura,";
-	mes "perderá todo el requisito del artículo, así como el objetivo"+ ((getiteminfo(.@item_id, ITEMINFO_LOCATIONS)&EQP_HAND_R) ? "weapon" : "armor") +".";
-	mes "También recuerde, si el"+ ((getiteminfo(.@item_id, ITEMINFO_LOCATIONS)&EQP_HAND_R) ? "weapon" : "armor") +" has been upgraded, and has been inserted with a card,";
+	mes "perderá todo el requisito del artículo, así como el objetivo"+ ((getiteminfo(.@item_id, ITEMINFO_LOCATIONS)&EQP_HAND_R) ? 'weapon' : 'armor') +".";
+	mes "También recuerde, si el"+ ((getiteminfo(.@item_id, ITEMINFO_LOCATIONS)&EQP_HAND_R) ? 'weapon' : 'armor') +" has been upgraded, and has been inserted with a card,";
 	mes "los perderás aunque tengas éxito en crear una ranura.";
 	next;
 	switch(select("Pida la creación de la ranura.:Prueba la próxima vez."))

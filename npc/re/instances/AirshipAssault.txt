@@ -12,7 +12,7 @@
 //= 2.2 Dialogues clean-ups [Aleos]
 //============================================================
 
-dali02,136,79,3	script	Aventurero Leon#air1	4_M_DST_GRAND,{
+dali02,136,79,3	script	Aventurero Leon#air1::Adventurer Leon#air1	4_M_DST_GRAND,{
 	mes "[Aventurero Leon]";
 	mes "Hm... después de varios días de observación, este lugar parece ser un dispositivo grabado con los recuerdos de una aeronave.";
 	next;
@@ -56,7 +56,7 @@ dali02,142,81,3	script	Dimensional Device#air1	PORTAL,{
 		if (instance_create(.@md_name$) < 0) {
 			mes "Nombre del grupo:" + getpartyname( getcharid(1) );
 			mes "Nombre del personaje:" + strcharinfo(0);
-			mes "^0000ff" + .@md_name$ + "^000000 - ¡Creación fallida!";
+			mes "^0000ff' + .@md_name$ + '^000000 - ¡Creación fallida!";
 			close;
 		}
 		mes "^ff0000Después de que se haya formado el dispositivo de dimensión^000000";
@@ -130,7 +130,7 @@ dali02,142,81,3	script	Dimensional Device#air1	PORTAL,{
 1@air1,215,67,5	script	Iris#air1	4_F_IRIS,{ end; }
 1@air1,214,66,5	duplicate(Iris#air1)	Chaos#air1	4_M_CHAOS
 
-1@air1,217,67,3	script	Capitan Ferlock#air1	4_M_REINDEER,{
+1@air1,217,67,3	script	Capitan Ferlock#air1::Captain Ferlock#air1	4_M_REINDEER,{
 	if ('airship_status == 0) {
 		cutin "h_iris02",2;
 		mes "[Iris]";
@@ -294,7 +294,7 @@ dali02,142,81,3	script	Dimensional Device#air1	PORTAL,{
 		mes "[Capitán Ferlock]";
 		mes "Maldita sea... si tan solo tuviera mi arma...";
 		next;
-		disablenpc instance_npcname("Capitan Ferlock#air1");
+		disablenpc instance_npcname("Captain Ferlock#air1");
 		cutin "h_chaos02",2;
 		mes "[Caos]";
 		mes "¡Iris!! ¡Vamos al cuarto de máquinas! ¡Loki y Fenrir, mantengan este lugar!";
@@ -329,12 +329,12 @@ dali02,142,81,3	script	Dimensional Device#air1	PORTAL,{
 	end;
 OnStart:
 	enablenpc instance_npcname("#airshipputmob1");
-	enablenpc instance_npcname("Caballero Viajero#air1");
-	enablenpc instance_npcname("Borracho Dormido#air1");
-	enablenpc instance_npcname("Hombre rico#a");
-	enablenpc instance_npcname("Bardo Viajero#air1");
-	enablenpc instance_npcname("Gerente Cafeteria#air1");
-	enablenpc instance_npcname("Espiritu Apostador#air1");
+	enablenpc instance_npcname("Traveling Knight#air1");
+	enablenpc instance_npcname("Passed out Drunkard#air1");
+	enablenpc instance_npcname("Wealthy man at a meal#a");
+	enablenpc instance_npcname("Free Riding Bard#air1");
+	enablenpc instance_npcname("Airship Cafeteria Manager#air1");
+	enablenpc instance_npcname("Gambling Spirit#air1");
 	'airship_status = 2;
 	initnpctimer;
 	end;
@@ -394,7 +394,7 @@ OnMyMobDead:
 	end;
 }
 
-1@air1,120,62,3	script	Caballero Viajero#air1	4_M_JOB_KNIGHT1,{
+1@air1,120,62,3	script	Caballero Viajero#air1::Traveling Knight#air1	4_M_JOB_KNIGHT1,{
 	mes "[Caballero Viajero]";
 	mes "¿Qué son estas cosas?";
 	mes "¿Debería cortarlos todos? ...No, no es suficiente dinero para que me involucre...";
@@ -403,7 +403,7 @@ OnMyMobDead:
 	end;
 }
 
-1@air1,95,47,3	script	Borracho Dormido#air1	4_M_LIEMAN,{
+1@air1,95,47,3	script	Borracho Dormido#air1::Passed out Drunkard#air1	4_M_LIEMAN,{
 	mes "[Ebrio desmayado]";
 	mes "Uf... Emborracharse... hipo";
 	mes "....Ronquido...Zzz";
@@ -412,21 +412,21 @@ OnMyMobDead:
 	end;
 }
 
-1@air1,75,71,5	script	Hombre rico#a	1_M_JOBTESTER,{
+1@air1,75,71,5	script	Hombre rico#a::Wealthy man at a meal#a	1_M_JOBTESTER,{
 	mes "[Hombre rico en una comida]";
 	mes "¿Q-qué son estos monstruos?!";
 	mes "¡Cómo te atreves a interrumpir mi precioso tiempo de comida! ¡Guardia! ¿Dónde estás?";
 	close;
 }
 
-1@air1,61,88,5	script	Bardo Viajero#air1	1_M_BARD,{
+1@air1,61,88,5	script	Bardo Viajero#air1::Free Riding Bard#air1	1_M_BARD,{
 	mes "[Bardo Gratis]";
 	mes "Guau... Hermoso~ Fantástico~";
 	mes "Incluso el barco que explota es increíble~ ¡Guau~!";
 	close;
 }
 
-1@air1,46,61,5	script	Gerente Cafeteria#air1	1_M_PUBMASTER,{
+1@air1,46,61,5	script	Gerente Cafeteria#air1::Airship Cafeteria Manager#air1	1_M_PUBMASTER,{
 	mes "[Gerente de Cafeteria]";
 	mes "Pueden parecer amenazantes, pero esos monstruos también son clientes de mi cafetería.";
 	mes "¿Qué le gustaría, cliente monstruo?";
@@ -436,7 +436,7 @@ OnMyMobDead:
 	close;
 }
 
-1@air1,28,67,5	script	Espiritu Apostador#air1	4_M_YURI,{
+1@air1,28,67,5	script	Espiritu Apostador#air1::Gambling Spirit#air1	4_M_YURI,{
 	mes "[Espíritu del juego]";
 	mes "¡Oye! ¡No toques mis cartas!";
 	mes "¡Fuera tus manos y tu cuello!";
@@ -452,8 +452,8 @@ OnMyMobDead:
 	end;
 OnStart:
 	enablenpc instance_npcname("#airshipputmob2");
-	enablenpc instance_npcname("Tripulacion#1air1");
-	enablenpc instance_npcname("Tripulacion#2air1");
+	enablenpc instance_npcname("Airship Crew#1air1");
+	enablenpc instance_npcname("Airship Crew#2air1");
 	enablenpc instance_npcname("King's Escort#1air1");
 	enablenpc instance_npcname("King's Escort#2air1");
 	enablenpc instance_npcname("Tourist#1air1");
@@ -507,13 +507,13 @@ OnMyMobDead:
 	end;
 }
 
-1@air1,93,193,3	script	Tripulacion#1air1	4_M_EIN_SOLDIER,{
+1@air1,93,193,3	script	Tripulacion#1air1::Airship Crew#1air1	4_M_EIN_SOLDIER,{
 	mes "[Tripulacion del Dirigible]";
 	mes "Esta es la entrada a la sala de máquinas. ¡Evítales entrar!";
 	close;
 }
 
-1@air1,22,182,7	script	Tripulacion#2air1	4_M_EIN_SOLDIER,{
+1@air1,22,182,7	script	Tripulacion#2air1::Airship Crew#2air1	4_M_EIN_SOLDIER,{
 	mes "[Tripulacion del Dirigible]";
 	mes "¡Maldita sea...! ¡Hay demasiados de ellos! ¡¡La sala de máquinas podría ser invadida!!";
 	close;
@@ -527,7 +527,7 @@ OnMyMobDead:
 1@air1,39,191,4	duplicate(King's Escort#1air1)	King's Escort#2air1	8W_SOLDIER
 
 1@air1,58,197,3	script	Tourist#1air1	4_M_LIEMAN,{
-	mes "[" + strnpcinfo(1) + "]";
+	mes "[' + strnpcinfo(1) + ']";
 	mes "....Ronquido...Zzz";
 	close;
 }
@@ -598,12 +598,12 @@ OnStart:
 	enablenpc instance_npcname("#airshipputmob3");
 	enablenpc instance_npcname("warp3a#air1");
 	enablenpc instance_npcname("warp3b#air1");
-	enablenpc instance_npcname("Borracho Dormido#air2");
-	enablenpc instance_npcname("Hombre rico#b");
-	enablenpc instance_npcname("Caballero Viajero#air2");
-	enablenpc instance_npcname("Bardo Viajero#air2");
-	enablenpc instance_npcname("Espiritu Apostador#air2");
-	enablenpc instance_npcname("Gerente Cafeteria#air2");
+	enablenpc instance_npcname("Passed out Drunkard#air2");
+	enablenpc instance_npcname("Wealthy man at a meal#b");
+	enablenpc instance_npcname("Traveling Knight#air2");
+	enablenpc instance_npcname("Free Riding Bard#air2");
+	enablenpc instance_npcname("Gambling Spirit#air2");
+	enablenpc instance_npcname("Airship Cafeteria Manager#air2");
 
 	.@label$ = instance_npcname("#airshipputmob3") + "::OnMyMobDead";
 	monster 'map_air2$,115,68, "Beholder",3177,1, .@label$;
@@ -658,31 +658,31 @@ OnMyMobDead:
 	end;
 }
 
-1@air2,95,47,3	duplicate(Borracho Dormido#air1)	Borracho Dormido#air2	4_M_LIEMAN
-1@air2,75,71,5	duplicate(Hombre rico#a)	Hombre rico#b	1_M_JOBTESTER
+1@air2,95,47,3	duplicate(Passed out Drunkard#air1)	Borracho Dormido#air2::Passed out Drunkard#air2	4_M_LIEMAN
+1@air2,75,71,5	duplicate(Wealthy man at a meal#a)	Hombre rico#b::Wealthy man at a meal#b	1_M_JOBTESTER
 
-1@air2,120,62,3	script	Caballero Viajero#air2	4_M_JOB_KNIGHT1,{
+1@air2,120,62,3	script	Caballero Viajero#air2::Traveling Knight#air2	4_M_JOB_KNIGHT1,{
 	mes "[Caballero Viajero]";
 	mes "Ah.. ¡Argh!!";
 	mes "¡Va a explotar! Tengo que ir... ¡Tengo que ir a esa nave aérea al otro lado!";
 	close;
 }
 
-1@air2,61,88,5	script	Bardo Viajero#air2	1_M_BARD,{
+1@air2,61,88,5	script	Bardo Viajero#air2::Free Riding Bard#air2	1_M_BARD,{
 	mes "[Bardo Gratis]";
 	mes "Guau... Hermoso~ Fantástico~";
 	mes "Incluso el barco que explota es increíble~ ¡Guau~!";
 	close;
 }
 
-1@air2,28,67,5	script	Espiritu Apostador#air2	4_M_YURI,{
+1@air2,28,67,5	script	Espiritu Apostador#air2::Gambling Spirit#air2	4_M_YURI,{
 	mes "[Espíritu del juego]";
 	mes "¿Qué es esto? ¿Fuego?";
 	mes "Ahhhhhh~";
 	close;
 }
 
-1@air2,46,61,5	script	Gerente Cafeteria#air2	1_M_PUBMASTER,{
+1@air2,46,61,5	script	Gerente Cafeteria#air2::Airship Cafeteria Manager#air2	1_M_PUBMASTER,{
 	mes "[Gerente de Cafeteria]";
 	mes "¿Este barco.. va a caer..?";
 	mes "¡Sin embargo, compartiré el destino de este barco. Este barco y yo somos uno!";
@@ -907,7 +907,7 @@ OnMyMobDead:
 		for ( .@i = 1; .@i <= 8; .@i++ )
 			enablenpc instance_npcname("Gremlin#" + .@i + "air2");
 		enablenpc instance_npcname("Iris#2air2");
-		enablenpc instance_npcname("Capitan Ferlock#air2");
+		enablenpc instance_npcname("Captain Ferlock#air2");
 		disablenpc instance_npcname("calla#air2");
 		'airship_status = 8;
 	}
@@ -995,7 +995,7 @@ OnMyMobDead:
 	end;
 }
 
-1@air2,247,51,3	duplicate(Iris#air1)	Capitan Ferlock#air2	4_M_REINDEER
+1@air2,247,51,3	duplicate(Iris#air1)	Capitan Ferlock#air2::Captain Ferlock#air2	4_M_REINDEER
 
 1@air2,104,52,0	script	callb#air2	HIDDEN_WARP_NPC,{
 	end;
@@ -1003,7 +1003,7 @@ OnStart:
 	'airship_status = 9;
 	for ( .@i = 1; .@i <= 8; .@i++ )
 		disablenpc instance_npcname("Gremlin#" + .@i + "air2");
-	disablenpc instance_npcname("Capitan Ferlock#air2");
+	disablenpc instance_npcname("Captain Ferlock#air2");
 	disablenpc instance_npcname("Iris#2air2");
 	enablenpc instance_npcname("callb#air2");
 	monster 'map_air2$,247,51,"Out of control Captain",3181,1, instance_npcname("callb#air2") + "::OnMyMobDead";// E1_FELOCK
@@ -1014,7 +1014,7 @@ OnMyMobDead:
 	end;
 OnTimer6000:
 	enablenpc instance_npcname("Chaos#air2");
-	enablenpc instance_npcname("Capitan Ferlock#2air2");
+	enablenpc instance_npcname("Captain Ferlock#2air2");
 	disablenpc instance_npcname("callb#air2");
 	'airship_status = 10;
 	stopnpctimer;
@@ -1112,7 +1112,7 @@ OnTimer6000:
 	mes "[Capitán Ferlock]";
 	mes "Sí, tienes razón...";
 	mes "Con eso dicho, te dejaré encargarte de las consecuencias. ¡Me voy!";
-	disablenpc instance_npcname("Capitan Ferlock#2air2");
+	disablenpc instance_npcname("Captain Ferlock#2air2");
 	next;
 	cutin "h_chaos03",2;
 	mes "[Caos]";
@@ -1179,7 +1179,7 @@ OnTimer6000:
 	end;
 }
 
-1@air2,243,58,3	duplicate(Iris#air1)	Capitan Ferlock#2air2	4_M_REINDEER
+1@air2,243,58,3	duplicate(Iris#air1)	Capitan Ferlock#2air2::Captain Ferlock#2air2	4_M_REINDEER
 
 // Explosions
 1@air2,113,52,0	duplicate(Iris#air1)	fire1#air2	HIDDEN_WARP_NPC
@@ -1309,20 +1309,20 @@ OnInstanceInit:
 
 	// Step 1
 	disablenpc instance_npcname("#airshipputmob1");
-	disablenpc instance_npcname("Caballero Viajero#air1");
-	disablenpc instance_npcname("Borracho Dormido#air1");
-	disablenpc instance_npcname("Hombre rico#a");
-	disablenpc instance_npcname("Bardo Viajero#air1");
-	disablenpc instance_npcname("Gerente Cafeteria#air1");
-	disablenpc instance_npcname("Espiritu Apostador#air1");
+	disablenpc instance_npcname("Traveling Knight#air1");
+	disablenpc instance_npcname("Passed out Drunkard#air1");
+	disablenpc instance_npcname("Wealthy man at a meal#a");
+	disablenpc instance_npcname("Free Riding Bard#air1");
+	disablenpc instance_npcname("Airship Cafeteria Manager#air1");
+	disablenpc instance_npcname("Gambling Spirit#air1");
 
 	// Step 2
 	disablenpc instance_npcname("#airshipputmob2");
 	disablenpc instance_npcname("Iris#2air1");
 	disablenpc instance_npcname("Chaos#2air1");
 	disablenpc instance_npcname("Gremlin#2aair1");
-	disablenpc instance_npcname("Tripulacion#1air1");
-	disablenpc instance_npcname("Tripulacion#2air1");
+	disablenpc instance_npcname("Airship Crew#1air1");
+	disablenpc instance_npcname("Airship Crew#2air1");
 	disablenpc instance_npcname("King's Escort#1air1");
 	disablenpc instance_npcname("King's Escort#2air1");
 	disablenpc instance_npcname("Tourist#1air1");
@@ -1332,12 +1332,12 @@ OnInstanceInit:
 	// Step 3 - 1@air2
 	disablenpc instance_npcname("#airshipputmob3");
 	disablenpc instance_npcname("firecontrol#air2");
-	disablenpc instance_npcname("Borracho Dormido#air2");
-	disablenpc instance_npcname("Hombre rico#b");
-	disablenpc instance_npcname("Caballero Viajero#air2");
-	disablenpc instance_npcname("Bardo Viajero#air2");
-	disablenpc instance_npcname("Espiritu Apostador#air2");
-	disablenpc instance_npcname("Gerente Cafeteria#air2");
+	disablenpc instance_npcname("Passed out Drunkard#air2");
+	disablenpc instance_npcname("Wealthy man at a meal#b");
+	disablenpc instance_npcname("Traveling Knight#air2");
+	disablenpc instance_npcname("Free Riding Bard#air2");
+	disablenpc instance_npcname("Gambling Spirit#air2");
+	disablenpc instance_npcname("Airship Cafeteria Manager#air2");
 
 	// Step 4
 	disablenpc instance_npcname("calla#air2");
@@ -1352,7 +1352,7 @@ OnInstanceInit:
 	disablenpc instance_npcname("Acidus#2air2");
 	disablenpc instance_npcname("Rotar Zairo#1air2");
 	disablenpc instance_npcname("Rotar Zairo#2air2");
-	disablenpc instance_npcname("Capitan Ferlock#air2");
+	disablenpc instance_npcname("Captain Ferlock#air2");
 	for ( .@i = 1; .@i <= 3; .@i++ )
 		hideonnpc instance_npcname("Gremlin#" + .@i + "air2");
 	for ( .@i = 4; .@i <= 8; .@i++ )
@@ -1364,7 +1364,7 @@ OnInstanceInit:
 
 	// Final
 	disablenpc instance_npcname("Chaos#air2");
-	disablenpc instance_npcname("Capitan Ferlock#2air2");
+	disablenpc instance_npcname("Captain Ferlock#2air2");
 
 	// Blast
 	for ( .@i = 1; .@i <= 15; .@i++ )

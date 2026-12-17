@@ -52,15 +52,15 @@ L_Greet:
 		mes "Tu otra vez...";
 		mes "No me caes bien, pero negocio es negocio.";
 	} else if (OZRO_KARMA > 0) {
-		mes "Ah, " + strcharinfo(0) + ".";
+		mes "Ah, ' + strcharinfo(0) + '.";
 		mes "Contigo casi siempre hay trato.";
 	} else {
 		mes "Bienvenido.";
 		mes "La basura de uno vale para otro.";
 	}
-	mes "Hoy ando con " + F_InsertComma(#GARRETT_CAP) + " zeny.";
-	mes "Tengo en mente " + #GARRETT_BOARD_SIZE + " cosas.";
-	mes "Me quedan " + F_InsertComma(#GARRETT_CAP - #GARRETT_SPENT) + " z.";
+	mes "Hoy ando con ' + F_InsertComma(#GARRETT_CAP) + ' zeny.";
+	mes "Tengo en mente ' + #GARRETT_BOARD_SIZE + ' cosas.";
+	mes "Me quedan ' + F_InsertComma(#GARRETT_CAP - #GARRETT_SPENT) + ' z.";
 	return;
 
 L_ShowBoard:
@@ -72,7 +72,7 @@ L_ShowBoard:
 		.@base = #GARRETT_BOARD_PRICE[.@i];
 		.@p = #GARRETT_BOARD_P[.@i];
 		.@price = callsub(L_EffectivePrice, .@base, .@p);
-		mes "- " + callsub(L_MenuItemName, .@id, 22) + " (" + F_InsertComma(.@price) + "z)";
+		mes "- ' + callsub(L_MenuItemName, .@id, 22) + ' (' + F_InsertComma(.@price) + 'z)";
 	}
 	next;
 	if (#GARRETT_HAGGLE_DONE == 0 && rand(100) < .haggle_chance) {
@@ -190,10 +190,10 @@ L_TradeOffers:
 	.@max = min(.@room_slot, .@room_cap);
 
 	mes .npc_name$;
-	mes "Te los pagaré a " + F_InsertComma(.@price) + "z.";
+	mes "Te los pagaré a ' + F_InsertComma(.@price) + 'z.";
 	mes "¿Cuantos me traes?";
-	mes "Llevas " + countitem(.@item) + ".";
-	mes "Puedo comprar " + .@max + ".";
+	mes "Llevas ' + countitem(.@item) + '.";
+	mes "Puedo comprar ' + .@max + '.";
 	next;
 	input .@amount;
 	if (.@amount <= 0) {
@@ -216,7 +216,7 @@ L_TradeOffers:
 	.@total = .@amount * .@price;
 	mes .npc_name$;
 	mes callsub(L_MenuItemName, .@item, 24) + " x" + .@amount;
-	mes "Total: " + F_InsertComma(.@total) + " z.";
+	mes "Total: ' + F_InsertComma(.@total) + ' z.";
 	next;
 	.@deal = prompt("Trato hecho.:Mejor no.");
 	if (.@deal == 255) {
@@ -250,8 +250,8 @@ L_MissionMenu:
 	if (#GARRETT_MISSION_ACTIVE == 0) {
 		mes .npc_name$;
 		mes "Tengo un encargo especial.";
-		mes "Busco " + #GARRETT_MISSION_QTY + "x " + callsub(L_MenuItemName, #GARRETT_MISSION_ITEM, 22) + ".";
-		mes "Pago: " + F_InsertComma(#GARRETT_MISSION_PAY) + "z.";
+		mes "Busco ' + #GARRETT_MISSION_QTY + 'x ' + callsub(L_MenuItemName, #GARRETT_MISSION_ITEM, 22) + '.";
+		mes "Pago: ' + F_InsertComma(#GARRETT_MISSION_PAY) + 'z.";
 		mes "Tiempo: 6h.";
 		next;
 		.@take = prompt("Me encargo.:Ahora no.");
@@ -285,8 +285,8 @@ L_MissionMenu:
 	mes .npc_name$;
 	mes "Encargo:";
 	mes callsub(L_MenuItemName, #GARRETT_MISSION_ITEM, 24) + " x" + #GARRETT_MISSION_QTY;
-	mes "Llevas " + #GARRETT_MISSION_DELIVERED + "/" + #GARRETT_MISSION_QTY + ".";
-	mes "Quedan " + .@hours + "h " + .@mins + "m.";
+	mes "Llevas ' + #GARRETT_MISSION_DELIVERED + '/' + #GARRETT_MISSION_QTY + '.";
+	mes "Quedan ' + .@hours + 'h ' + .@mins + 'm.";
 	next;
 	.@sel = prompt("Te entrego lo pedido.:Cancelo el encargo.:Sigo buscando.");
 	if (.@sel == 255) {
@@ -313,7 +313,7 @@ L_MissionMenu:
 
 	mes .npc_name$;
 	mes "¿Cuanto entregas?";
-	mes "Tienes " + countitem(#GARRETT_MISSION_ITEM) + ".";
+	mes "Tienes ' + countitem(#GARRETT_MISSION_ITEM) + '.";
 	next;
 	input .@amount;
 	if (.@amount <= 0) return;
@@ -340,14 +340,14 @@ L_MissionMenu:
 		getitem "Ozro_Bronze_Coin", #GARRETT_MISSION_COIN;
 		mes .npc_name$;
 		mes "Perfecto.";
-		mes "Aqui tienes " + F_InsertComma(#GARRETT_MISSION_PAY) + "z.";
+		mes "Aqui tienes ' + F_InsertComma(#GARRETT_MISSION_PAY) + 'z.";
 		mes "Sin otro encargo hasta mañana.";
 		return;
 	}
 
 	mes .npc_name$;
 	mes "Recibido.";
-	mes "Faltan " + (#GARRETT_MISSION_QTY - #GARRETT_MISSION_DELIVERED) + ".";
+	mes "Faltan ' + (#GARRETT_MISSION_QTY - #GARRETT_MISSION_DELIVERED) + '.";
 	return;
 
 L_MissionExpireCheck:
@@ -364,10 +364,10 @@ L_MissionExpireCheck:
 
 L_Business:
 	mes .npc_name$;
-	mes "Inverti " + F_InsertComma(#GARRETT_TOTAL_SPENT) + "z en chatarra.";
-	mes "Contigo cerre " + #GARRETT_TRADES + " tratos.";
-	mes "Encargos listos: " + #GARRETT_MISSIONS_DONE + ".";
-	mes "Hoy quedan " + F_InsertComma(#GARRETT_CAP - #GARRETT_SPENT) + "z.";
+	mes "Inverti ' + F_InsertComma(#GARRETT_TOTAL_SPENT) + 'z en chatarra.";
+	mes "Contigo cerre ' + #GARRETT_TRADES + ' tratos.";
+	mes "Encargos listos: ' + #GARRETT_MISSIONS_DONE + '.";
+	mes "Hoy quedan ' + F_InsertComma(#GARRETT_CAP - #GARRETT_SPENT) + 'z.";
 	return;
 
 L_EffectivePrice:

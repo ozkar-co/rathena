@@ -8,14 +8,14 @@
 //= 1.1 ES LATAM (tuteo), Latin-1.
 //============================================================
 
-dali02,51,130,4	script	Viajero Dimensional	4_F_SHABBY,{
+dali02,51,130,4	script	Viajero Dimensional::Dimension Traveler	4_F_SHABBY,{
 	if (checkweight(28100,1) == 0) {// Thanos Axe
 		mes "- No puedes continuar porque llevas demasiados objetos. -";
 		close;
 	}
 	.@item_name_req$ = getitemname(6672);// Gray_Shard
 	mes "[Viajero Dimensional]";
-	mes "Amigo aventurero, " + mesitemlink( 6672 ) + " es lo que necesito. ¿Qué te parece cambiarlo por algo que tengo?";
+	mes "Amigo aventurero, ' + mesitemlink( 6672 ) + ' es lo que necesito. ¿Qué te parece cambiarlo por algo que tengo?";
 	next;
 	.@type = select( "Muéstrame tus armas.", "Muéstrame tus armaduras.", "¿Algo especial?", "No lo necesito." ) - 1;
 	mes "[Viajero Dimensional]";
@@ -35,7 +35,7 @@ dali02,51,130,4	script	Viajero Dimensional	4_F_SHABBY,{
 	}
 	next;
 	mes "[Viajero Dimensional]";
-	mes "¡Ah! El número escrito junto a " + mesitemlink( 6672 ) + " es lo que necesitarás.";
+	mes "¡Ah! El número escrito junto a ' + mesitemlink( 6672 ) + ' es lo que necesitarás.";
 	mes "Tenlo en mente.";
 
 	switch(.@type) {
@@ -82,8 +82,8 @@ dali02,51,130,4	script	Viajero Dimensional	4_F_SHABBY,{
 		.@s = (select(.@menu$) - 1) * 2;
 		mes "[Viajero Dimensional]";
 		if (.@type != 1)	// armor type doesn't display item info
-			mes "¿Te refieres a " + mesitemlink( .@items[.@s] ) + "?";
-		mes "Se necesitan " + .@items[.@s+1] + " ^006400" + .@item_name_req$ + "^000000 a cambio.";
+			mes "¿Te refieres a ' + mesitemlink( .@items[.@s] ) + '?";
+		mes "Se necesitan ' + .@items[.@s+1] + ' ^006400' + .@item_name_req$ + '^000000 a cambio.";
 		next;
 		switch( select( "Hagamos el cambio.", "Déjame ver otras cosas.", "Vuelvo más tarde." ) ) {
 		case 1:
@@ -98,7 +98,7 @@ dali02,51,130,4	script	Viajero Dimensional	4_F_SHABBY,{
 				mes "Tenemos muchas armaduras para ti. ¿Por qué no eliges una?";
 				break;
 			case 2:
-				mes "Si me traes " + .@item_name_req$ + ", te lo cambio por lo que quieras.";
+				mes "Si me traes ' + .@item_name_req$ + ', te lo cambio por lo que quieras.";
 				break;
 			}
 			continue;
@@ -110,7 +110,7 @@ dali02,51,130,4	script	Viajero Dimensional	4_F_SHABBY,{
 		if (countitem(6672) < .@items[.@s+1]) {
 			mes "[Viajero Dimensional]";
 			mes "Me pones en una situación difícil, amigo.";
-			mes "Necesito " + .@item_name_req$ + ". Te lo cambio por ^006400" + .@items[.@s+1] + " " + .@item_name_req$ + "^000000.";
+			mes "Necesito ' + .@item_name_req$ + '. Te lo cambio por ^006400' + .@items[.@s+1] + ' ' + .@item_name_req$ + '^000000.";
 			close;
 		}
 		mes "[Viajero Dimensional]";

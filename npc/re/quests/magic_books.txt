@@ -24,7 +24,7 @@
 
 // Main Quest :: war_book
 //============================================================
-geffen_in,176,105,4	script	Maestro Velofos	1_M_WIZARD,{
+geffen_in,176,105,4	script	Maestro Velofos::Master Velofos	1_M_WIZARD,{
 	if (checkweight(1201,1) == 0) {
 		mes "Estás llevando demasiados objetos. Por favor, haz algo de espacio en tu bolsa primero.";
 		close;
@@ -562,7 +562,7 @@ mid_camp,255,244,4	script	Galfos	4_M_JOB_WIZARD,{
 	close;
 }
 
-dic_in01,25,190,0	script	Docs misteriosos	CLEAR_NPC,{
+dic_in01,25,190,0	script	Docs misteriosos::Mysterious Documents	CLEAR_NPC,{
 	if (isequipped(2782) < 1) {
 		mes "Será mejor que no olvide equipar mi anillo.";
 		close;
@@ -711,14 +711,14 @@ function	script	Magic_Book_Essence	{
 		progressbar "ffff00",4;
 		delitem .@item_req,.@req_amount;
 		if (rand(2)) {
-			mes "Has usado"+ callfunc("F_InsertPlural",.@req_amount,getitemname(.@item_req)) +"crear^999900"+ getarg(3) +"Esencia^000000.";
+			mes "Has usado"+ callfunc('F_InsertPlural',.@req_amount,getitemname(.@item_req)) +"crear^999900"+ getarg(3) +"Esencia^000000.";
 			next;
 			mes "^008800The"+getarg(3)+"La esencia durará permanentemente, a menos que haya un problema.^000000";
 			completequest getarg(0);
 			specialeffect2 EF_LORD;
 			close;
 		}
-		mes "^008888Has fallado en refinar la esencia usando"+ callfunc("F_InsertPlural",.@req_amount,getitemname(.@item_req)) +".^000000";
+		mes "^008888Has fallado en refinar la esencia usando"+ callfunc('F_InsertPlural',.@req_amount,getitemname(.@item_req)) +".^000000";
 		close;
 	}
 	if (checkquest(getarg(0)) == 2) {
@@ -728,8 +728,8 @@ function	script	Magic_Book_Essence	{
 	mes "Alguien ya usó esta área.";
 	close;
 }
-thor_v02,163,104,0	script	Energía lava#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12218,7097,40,"Lava"; end; }
-thor_v01,185,91,0	script	Energía llama#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12219,7098,10,"Flame"; end; }
-ice_dun03,137,148,0	script	Energía glaciar	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12220,7561,10,"Glacier"; end; }
-ein_dun02,181,124,0	script	Energía fósil	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12221,7312,10,"Fossil"; end; }
-gon_dun02,252,198,0	script	Energía tormenta#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12222,7266,10,"Storm"; end; }
+thor_v02,163,104,0	script	Energía lava#33::Powerful Lava Energy#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12218,7097,40,"Lava"; end; }
+thor_v01,185,91,0	script	Energía llama#33::Powerful Flame Energy#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12219,7098,10,"Flame"; end; }
+ice_dun03,137,148,0	script	Energía glaciar::Powerful Glacier Energy	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12220,7561,10,"Glacier"; end; }
+ein_dun02,181,124,0	script	Energía fósil::Powerful Fossil Energy	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12221,7312,10,"Fossil"; end; }
+gon_dun02,252,198,0	script	Energía tormenta#33::Powerful Storm Energy#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12222,7266,10,"Storm"; end; }

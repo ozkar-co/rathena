@@ -118,7 +118,7 @@ OnEvent05:
 	npctalk "Dien: ¡El aventurero también está aquí! ¿Por qué tienes miedo?",.@dien$;
 	next;
 	mes "[Dien]";
-	mes "Hola" + strcharinfo(0) + ".";
+	mes "Hola' + strcharinfo(0) + '.";
 	sleep2 2000;
 	cutin "ep162_dn01",2;
 	mes "Hemos venido aquí a hacer algo... Era demasiado problemático contárselo a los jóvenes.";
@@ -220,7 +220,7 @@ OnMobKill:
 	close3;
 }
 
-1@os_b,115,112,3	script	Disp. Peligroso#s_os_0	1_SHADOW_NPC,3,3,{
+1@os_b,115,112,3	script	Disp. Peligroso#s_os_0::Dangerous-Looking Device#s_os_0	1_SHADOW_NPC,3,3,{
 	end;
 
 OnTouch:
@@ -239,8 +239,8 @@ OnTouch:
 	end;
 }
 
-1@os_b,115,126,3	duplicate(Disp. Peligroso#s_os_0)	Disp. Peligroso#s_os_1	1_SHADOW_NPC,3,3
-1@os_b,115,144,3	duplicate(Disp. Peligroso#s_os_0)	Disp. Peligroso#s_os_2	1_SHADOW_NPC,3,3
+1@os_b,115,126,3	duplicate(Dangerous-Looking Device#s_os_0)	Disp. Peligroso#s_os_1::Dangerous-Looking Device#s_os_1	1_SHADOW_NPC,3,3
+1@os_b,115,144,3	duplicate(Dangerous-Looking Device#s_os_0)	Disp. Peligroso#s_os_2::Dangerous-Looking Device#s_os_2	1_SHADOW_NPC,3,3
 
 1@os_b,137,107,0	script	Thick Wire#171_os_0	4_ENERGY_BLUE,{
 	.@id = atoi(replacestr(strnpcinfo(2),"171_os_",""));
