@@ -4,537 +4,515 @@
 //= rAthena Dev Team; L0ne_W0lf
 //===== Current Version: =====================================
 //= 2.3
+//= Traducido ES (LatAm, tuteo).
 //===== Compatible With: =====================================
 //= rAthena Project
-//===== Description: =========================================
-//= [Official Conversion]
-//= Al De Baran Town NPCs
-//===== Additional Comments: =================================
-//= 1.1 Added RS125 NPC.  Added another Kafra Reserve points agent.
-//=     The 2nd reserve points agent is not complete yet.
-//= 1.2 Lottery input number fix [Lupus], 1.2a - label typo fixed
-//= 1.3 Gatekeeper's bug fixed (wrong check and wrong item ID
-//=     for underground), fixed some typos [Lupus]
-//= 1.4 Fixed Typos & Spellcheck [massdriller]
-//= 1.5 Finally added the Special Reserve 2 Lotto 8))
-//=  with official prizes (80% official, 4-5 entries are made up)
-//=  also changed typo Orange Potions -> Red Potions [Lupus]
-//= 1.6 Fixed bug (missing label), optimized all menus [Lupus]
-//= 1.7 Fixed exploits [Lupus] 1.8 Removed Duplicates [Silent]
-//= 1.9 Fixed a bunch of typos with information from Crono/Hollengrhen [Evera]
-//= 1.9a Now Pavianne doesn't sell Kafra Passes. She refunds them [Lupus]
-//= 2.0 Re-made all the dialog-only NPCs with official dialogs.
-//=     Kafra and Clock Tower NPCs pending remake. [DZeroX]
-//= 2.01 removed all .GATs [Lupus]
-//= 2.1 Rescripted most NPCs to Aegis 10.3 standards. [L0ne_W0lf]
-//= 2.2 Corrected NPC names to fall within proper restrictions. [L0ne_W0lf]
-//= 2.3 Fixed exploit with kafra pass
-//= 2.4 Updated Kafra Reserve to official dialog. [Capuche]
+//= Description: Al De Baran Town NPCs
 //============================================================
 
 // Al De Baran
 //============================================================
-aldebaran,113,70,4	script	Forger Munster#alde	48,{
+aldebaran,113,70,4	script	Herrero Munster#alde	48,{
 	mes "[Munster]";
-	mes "My family used to live in Geffen. So I guess it was natural that we studied forging and eventually became Blacksmiths. Then, we finally moved to this town,";
+	mes "Mi familia solía vivir en Geffen. Así que era natural que estudiáramos la forja y termináramos siendo Blacksmiths. Luego nos mudamos a este pueblo,";
 	mes "Al De Baran.";
 	next;
-	if (select("About ^3355FFItem Upgrade^000000:Quit") == 1) {
+	if (select("Sobre la ^3355FFmejora de objetos^000000:Salir") == 1) {
 		mes "[Munster]";
-		mes "My father was a famous blacksmith in Geffen, and he taught me a lot about forging equipment.";
+		mes "Mi padre era un blacksmith famoso en Geffen, y me enseñó mucho sobre forjar equipo.";
 		next;
 		mes "[Munster]";
-		mes "One of the fundamentals is that the success probability of upgrading an item depends on the level of the weapon.";
+		mes "Una de las bases es que la probabilidad de éxito al mejorar un objeto depende del nivel del arma.";
 		next;
 		mes "[Munster]";
-		mes "For level 1 weapons, you may upgrade up to + 7 without the risk of breaking the weapon. Level 2 weapons can be upgraded to +6. Level 3 weapons can be upgraded to +5 safely.";
+		mes "En armas de nivel 1, puedes mejorar hasta +7 sin riesgo de romperlas. Las de nivel 2, hasta +6. Las de nivel 3, hasta +5 con seguridad.";
 		next;
 		mes "[Munster]";
-		mes "For level 4 weapons, you can upgrade + 4 without too much risk. As for armors, you can upgrade them to +4. But if the upgrade for the equipment fails, it will be destroyed!";
+		mes "En armas de nivel 4, puedes mejorar hasta +4 sin demasiado riesgo. En armaduras, hasta +4. ¡Pero si la mejora falla, el equipo se destruye!";
 		close;
 	}
 	mes "[Munster]";
 	mes "Hmm...";
-	mes "If you get a chance, try to visit my father's workshop here in Al de Baran. If I may say so, he's a pretty talented Blacksmith.";
+	mes "Si tienes oportunidad, visita el taller de mi padre aquí en Al De Baran. Si me permites decirlo, es un blacksmith bastante talentoso.";
 	close;
 }
 
-aldebaran,64,104,4	script	Smithing Guy#alde	55,{
+aldebaran,64,104,4	script	Tipo de forja#alde	55,{
 	mes "[Quatro]";
-	mes "Have you heard that a famous Blacksmith moved here from Geffen?";
+	mes "¿Oíste que un blacksmith famoso se mudó aquí desde Geffen?";
 	next;
-	if (select("Famous Blacksmith?:End Conversation") == 1) {
+	if (select("¿Un blacksmith famoso?:Terminar conversación") == 1) {
 		mes "[Quatro]";
-		mes "From what I've heard, he's one of those Blacksmiths that can upgrade your weapons and armor. When you upgrade a weapon, its attack strength is increased.";
+		mes "Por lo que oí, es de esos blacksmiths que pueden mejorar tus armas y armaduras. Cuando mejoras un arma, aumenta su poder de ataque.";
 		next;
 		mes "[Quatro]";
-		mes "For each upgrade level, attack strength increases by 2 for level 1 weapons. On level 2 weapons, 3 attack strength is added.";
+		mes "Por cada nivel de mejora, el ataque sube 2 en armas de nivel 1. En armas de nivel 2, se suman 3 de ataque.";
 		next;
 		mes "[Quatro]";
-		mes "On level 3 weapons, 5 attack strength is added for each level, and for level 4 weapons, 7 attack strength is added for each level.";
+		mes "En armas de nivel 3, se suman 5 de ataque por nivel, y en las de nivel 4, 7 de ataque por nivel.";
 		close;
 	}
 	mes "[Quatro]";
-	mes "This Blacksmith's family lives here, since his wife is sick and weak. Because of her condition, she needs to take medicinal herbs that grow near Al de Baran.";
+	mes "La familia de ese blacksmith vive aquí porque su esposa está enferma y débil. Por su condición, necesita hierbas medicinales que crecen cerca de Al De Baran.";
 	next;
 	mes "[Quatro]";
-	mes "They also have a dutiful son who's always helping out with the family business. I'm sure that kid will grow up to become a good Blacksmith like his father.";
+	mes "También tienen un hijo muy responsable que siempre ayuda con el negocio familiar. Seguro que ese chico crecerá para ser un buen blacksmith como su padre.";
 	close;
 }
 
-aldebaran,49,93,4	script	Young Man#alde	83,{
+aldebaran,49,93,4	script	Joven#alde	83,{
 	mes "[Miller]";
-	mes "Aren't level 4 weapons cool!";
-	mes "I can't believe such powerful";
-	mes "weapons exist!";
+	mes "¡Las armas de nivel 4 son geniales!";
+	mes "¡No puedo creer que existan";
+	mes "armas tan poderosas!";
 	next;
 	mes "[Miller]";
-	mes "Well, they're rarely seen in the open market, but boss monsters will drop them by a low chance if you happen to be able to kill them.";
+	mes "Bueno, casi no se ven en el mercado abierto, pero los monstruos jefe las sueltan con poca probabilidad si logras derrotarlos.";
 	close;
 }
 
-aldebaran,81,61,4	script	Shell Gathering Lady#ald	101,{
+aldebaran,81,61,4	script	Dama de conchas#ald	101,{
 	mes "[Joanne]";
-	mes "I enjoy gathering shells from the sea. It's really fun and relaxing~";
+	mes "Me gusta recolectar conchas en el mar. Es muy divertido y relajante~";
 	next;
-	if (select("Shell Gathering?:End Conversation") == 1) {
+	if (select("¿Recolectar conchas?:Terminar conversación") == 1) {
 		mes "[Joanne]";
-		mes "When you see bubbles popping up from the sand or muddy puddles, try digging into the ground a bit. You might find some shells underneath the ground!";
+		mes "Cuando veas burbujas saliendo de la arena o de charcos de lodo, prueba a cavar un poco. ¡Quizá encuentres conchas bajo la tierra!";
 		next;
 		mes "[Joanne]";
-		mes "Have you heard";
-		mes "of Ambernite?";
-		mes "That shell monster";
-		mes "is pretty tough~";
+		mes "¿Has oído hablar";
+		mes "de Ambernite?";
+		mes "Ese monstruo concha";
+		mes "es bastante duro~";
 		next;
 		mes "[Joanne]";
-		mes "It's usually seen at the beach near the west province of Prontera. If you ever try attacking it without being prepared, you might be in trouble.";
+		mes "Suele verse en la playa cerca de la provincia oeste de Prontera. Si lo atacas sin prepararte, podrías meterte en problemas.";
 		next;
 		mes "[Joanne]";
-		mes "Ambernite is";
-		mes "pretty strong!";
-		mes "So look out for it!";
+		mes "¡Ambernite es";
+		mes "bastante fuerte!";
+		mes "¡Así que ten cuidado!";
 		close;
 	}
 	mes "[Joanne]";
-	mes "Ambernite is";
-	mes "pretty strong!";
-	mes "So look out for it!";
+	mes "¡Ambernite es";
+	mes "bastante fuerte!";
+	mes "¡Así que ten cuidado!";
 	close;
 }
 
-aldebaran,46,129,4	script	Canal Guy#alde	97,{
+aldebaran,46,129,4	script	Tipo del canal#alde	97,{
 	mes "[Panama]";
-	mes "Al De Baran is known world wide as the City of Canals. The waterways really add a sophisticated, romantic touch to our fair city.";
+	mes "Al De Baran es conocida en todo el mundo como la Ciudad de los Canales. Los canales le dan un toque sofisticado y romántico a nuestra hermosa ciudad.";
 	next;
-	switch(select("About the Canals:End Conversation")) {
+	switch(select("Sobre los canales:Terminar conversación")) {
 	case 1:
 		mes "[Panama]";
-		mes "Well, a canal is an artificial waterway used for travel,";
-		mes "shipping, or irrigation.";
+		mes "Bueno, un canal es una vía de agua artificial usada para viajar,";
+		mes "transportar o irrigar.";
 		next;
 		mes "[Panama]";
-		mes "However, the canals over here are just for show. If we needed to transport anything, we just use the Kafra Corporation Teleport service!";
+		mes "Sin embargo, los canales de aquí son solo de adorno. Si necesitamos transportar algo, ¡usamos el servicio de teletransporte de Kafra Corporation!";
 		close;
 		break;
 	case 2:
 		mes "[Panama]";
-		mes "I have that you will enjoy your stay in Al De Baran.";
+		mes "Espero que disfrutes tu estadía en Al De Baran.";
 		close;
 		break;
 	}
 }
 
-aldebaran,67,154,4	script	Forest Guy#alde	98,{
+aldebaran,67,154,4	script	Tipo del bosque#alde	98,{
 	mes "[Isenberg]";
-	mes "Mt. Mjolnir and Payon Forest.";
-	mes "Both of those places are tough";
-	mes "to travel through.";
+	mes "El monte Mjolnir y el bosque de Payon.";
+	mes "Los dos son difíciles";
+	mes "de atravesar.";
 	next;
-	switch(select("Mt.Mjolnir?:Payon Forest...?:End Conversation")) {
+	switch(select("¿El monte Mjolnir?:¿El bosque de Payon...?:Terminar conversación")) {
 	case 1:
 		mes "[Isenberg]";
-		mes "To arrive here from Prontera or Geffen, you've got to cross the Mjolnir Mountains.";
+		mes "Para llegar aquí desde Prontera o Geffen, tienes que cruzar las montañas Mjolnir.";
 		next;
 		mes "[Isenberg]";
-		mes "If you've made it here by foot without using the Kafra Teleportation service,";
-		mes "then good job!";
+		mes "Si llegaste a pie sin usar el teletransporte de Kafra,";
+		mes "¡buen trabajo!";
 		next;
 		mes "[Isenberg]";
-		mes "The Mjolnir Mountains are really steep, and it's full of aggressive and hostile monsters. So it's always a risk to travel through there alone.";
+		mes "Las montañas Mjolnir son muy empinadas y están llenas de monstruos agresivos y hostiles. Así que siempre es un riesgo atravesarlas solo.";
 		close;
 	case 2:
 		mes "[Isenberg]";
-		mes "If you wish to visit Alberta or the city of Payon, you must first travel through the Payon Forest.";
+		mes "Si quieres visitar Alberta o la ciudad de Payon, primero debes atravesar el bosque de Payon.";
 		next;
 		mes "[Isenberg]";
-		mes "The Payon Forest is a winding, intricate maze where it's easy to get lost. Unless you concentrate and keep track of your path, you might be stuck wandering in that dangerous place.";
+		mes "El bosque de Payon es un laberinto intrincado donde es fácil perderse. Si no te concentras y no llevas la cuenta del camino, podrías quedarte vagando en ese lugar peligroso.";
 		next;
 		mes "[Isenberg]";
-		mes "Payon, the Archer Village, was built deep inside this steep and rugged forest so that it may be protected from outside invaders. So I guess that a good decision on their part.";
+		mes "Payon, la aldea de los arqueros, se construyó en lo profundo de este bosque empinado y accidentado para protegerse de invasores. Así que creo que fue una buena decisión de su parte.";
 		close;
 	case 3:
 		mes "[Isenberg]";
-		mes "The huge mountains surrounding this town";
-		mes "blocks people from outside to come into this town.";
-		mes "That may be a part of the reason how we have been able to";
-		mes "keep this beautiful canal and mysterious alchemy";
-		mes "without any influence from outside.";
+		mes "Las enormes montañas que rodean este pueblo";
+		mes "impiden que la gente de fuera entre con facilidad.";
+		mes "Tal vez por eso hemos podido";
+		mes "conservar este hermoso canal y la misteriosa alquimia";
+		mes "sin tanta influencia externa.";
 		close;
 	}
 }
 
-aldebaran,90,170,4	script	Slot Guy#alde	47,{
+aldebaran,90,170,4	script	Tipo de ranuras#alde	47,{
 	mes "[Epthiel]";
-	mes "Some weapons or armor have Slots where you can insert Cards obtained from monsters.";
+	mes "Algunas armas o armaduras tienen ranuras donde puedes insertar cartas obtenidas de monstruos.";
 	next;
-	switch(select("About the number of Slots:Relation between Cards and Slots:End Conversation")) {
+	switch(select("Sobre la cantidad de ranuras:Relación entre cartas y ranuras:Terminar conversación")) {
 	case 1:
 		mes "[Epthiel]";
-		mes "Items dropped by monsters possess more Slots than ordinary weapons or armor sold in NPC shops.";
+		mes "Los objetos que sueltan los monstruos suelen tener más ranuras que las armas o armaduras normales que venden las tiendas de NPC.";
 		next;
 		mes "[Epthiel]";
-		mes "I guess you can assume that an item with more Slots is more valuable than the same item with fewer Slots.";
+		mes "Supongo que puedes asumir que un objeto con más ranuras vale más que el mismo objeto con menos.";
 		close;
 	case 2:
 		mes "[Epthiel]";
-		mes "Once a Card is inserted into a Slot, it is impossible to remove it. So please be careful when you insert Cards into weapons or armor.";
+		mes "Una vez que insertas una carta en una ranura, es imposible quitarla. Así que ten cuidado al insertar cartas en armas o armaduras.";
 		next;
 		mes "[Epthiel]";
-		mes "Also, when you mouse over equipment in the Item Window or Vending Window, the name of the item will be followed by the number of its Slots in brackets.";
+		mes "Además, cuando pasas el cursor sobre el equipo en la ventana de objetos o de venta, el nombre va seguido del número de ranuras entre corchetes.";
 		next;
 		mes "[Epthiel]";
-		mes "For example, a Shield with 1 Slot, when moused over, would display the name 'Shield [1].'";
+		mes "Por ejemplo, un escudo con 1 ranura, al pasar el cursor, mostraría el nombre 'Shield [1]'.";
 		next;
 		mes "[Epthiel]";
-		mes "You may also right-click an item, and check the Card Slot window below the item description window for the number of Slots.";
+		mes "También puedes hacer clic derecho en un objeto y revisar la ventana de ranuras de cartas debajo de la descripción para ver cuántas tiene.";
 		close;
 	case 3:
 		mes "[Epithiel]";
-		mes "Have you ever obtained a card from a monster?";
+		mes "¿Alguna vez obtuviste una carta de un monstruo?";
 		close;
 	}
 }
 
-aldebaran,117,181,4	script	Phracon Guy#alde	48,{
+aldebaran,117,181,4	script	Tipo Phracon#alde	48,{
 	mes "[Joy]";
-	mes "Level 1 weapons, which are the lowest grade, need a metal named ^3355FFPhracon^000000 in order to be upgraded.";
+	mes "Las armas de nivel 1, que son las de menor grado, necesitan un metal llamado ^3355FFPhracon^000000 para mejorarlas.";
 	next;
-	switch(select("About Phracon:Advice about Phracon:End Conversation")) {
+	switch(select("Sobre el Phracon:Consejo sobre el Phracon:Terminar conversación")) {
 	case 1:
 		mes "[Joy]";
-		mes "Phracon is a pretty common metal and can be found all over the Midgard continent.";
+		mes "El Phracon es un metal bastante común y se encuentra por todo el continente de Midgard.";
 		next;
 		mes "[Joy]";
-		mes "Although it lacks the strength of other metals, it's easy to find and obtain. You can get Phracons by killing monsters or by buying them in Forging Shops in towns.";
+		mes "Aunque no tiene la fuerza de otros metales, es fácil de encontrar y obtener. Puedes conseguir Phracons matando monstruos o comprándolos en las tiendas de forja de los pueblos.";
 		next;
 		mes "[Joy]";
-		mes "When you no longer need Phracons because you are using higher level weapons, you can sell them for some zeny!";
+		mes "Cuando ya no los necesites porque uses armas de nivel más alto, ¡puedes venderlos por un poco de zeny!";
 		close;
 	case 2:
 		mes "[Joy]";
-		mes "Well, I hear lots of monsters carry Phracons and will drop them once killed. Why don't you go hunting for them?";
+		mes "Bueno, oí que muchos monstruos llevan Phracons y los sueltan al morir. ¿Por qué no sales a cazarlos?";
 		next;
 		mes "[Joy]";
-		mes "It shouldn't be too difficult. Once I found a Phracon that dropped after killing a Bebe Savage! But if you're desperate, you can always buy them at the Forging Shop.";
+		mes "No debería ser tan difícil. Una vez encontré un Phracon que soltó un Bebe Savage. Pero si estás desesperado, siempre puedes comprarlos en la tienda de forja.";
 		close;
 	case 3:
 		mes "[Joy]";
-		mes "Good luck with finding Phracons!";
+		mes "¡Buena suerte encontrando Phracons!";
 		close;
 	}
 }
 
-aldebaran,121,231,4	script	Alchemy Guy#alde	49,{
+aldebaran,121,231,4	script	Tipo alquimia#alde	49,{
 	mes "[Chemirre]";
-	mes "Alchemists, one of the 2nd Jobs, are able to create items out of several materials using knowledge from the ancient age of Al De Baran.";
+	mes "Los Alchemists, una de las segundas clases, pueden crear objetos a partir de varios materiales usando el conocimiento de la antigua era de Al De Baran.";
 	next;
-	switch(select("About Alchemy in Payon:Definition of Alchemy:. . . . .:End Conversation")) {
+	switch(select("Sobre la alquimia en Payon:Definición de alquimia:. . . . .:Terminar conversación")) {
 	case 1:
 		mes "[Chemirre]";
-		mes "Most people don't know that there was an oriental form of Alchemy that developed in Payon.";
+		mes "La mayoría no sabe que existió una forma oriental de alquimia que se desarrolló en Payon.";
 		next;
 		mes "[Chemirre]";
-		mes "These Payon Alchemists were able to create Gold out of different materials. However, Payon Alchemy never advanced as much as the Alchemy in Al De Baran.";
+		mes "Esos alquimistas de Payon podían crear oro a partir de distintos materiales. Sin embargo, la alquimia de Payon nunca avanzó tanto como la de Al De Baran.";
 		next;
 		mes "[Chemirre]";
-		mes "Materials for Alchemy in Payon were scarce and interest in that field eventually waned. Now, you can only study Alchemy here in Al De Baran.";
+		mes "Los materiales escaseaban y el interés en ese campo se fue apagando. Ahora solo puedes estudiar alquimia aquí, en Al De Baran.";
 		next;
 		mes "[Chemirre]";
-		mes "Still, I can't help but wonder what secrets were lost after the Payon art of Alchemy disappeared from the face of the Earth...";
+		mes "Aun así, no dejo de preguntarme qué secretos se perdieron cuando el arte de la alquimia de Payon desapareció de la faz de la Tierra...";
 		close;
 	case 2:
 		mes "[Chemirre]";
-		mes "Alchemists specialize in chemical research in order to create useful items out of various things.";
+		mes "Los Alchemists se especializan en investigación química para crear objetos útiles a partir de distintas cosas.";
 		next;
 		mes "[Chemirre]";
-		mes "I also hear that they create all sorts of Potions, and can even summon certain monsters! It seems that their studies have all sorts of nifty applications.";
+		mes "También oí que crean todo tipo de pociones, ¡e incluso pueden invocar ciertos monstruos! Parece que sus estudios tienen un montón de aplicaciones interesantes.";
 		close;
 	case 3:
 		mes "[Chemirre]";
-		mes "You are bored, aren't you?";
-		mes "Alright then, I will tell you a story about monster cards and item slots.";
-		mes "As you already know, if you ever have obtained a monster card before,";
+		mes "Estás aburrido, ¿verdad?";
+		mes "Está bien, entonces te cuento una historia sobre cartas de monstruos y ranuras de objetos.";
+		mes "Como ya sabes, si alguna vez obtuviste una carta de monstruo,";
 		next;
 		mes "[Chemirre]";
-		mes "you can only insert a monster card to an item";
-		mes "that satisfies the card's location requirement.";
-		mes "For instance, let's say, you have obtained a Poring Card.";
+		mes "solo puedes insertarla en un objeto";
+		mes "que cumpla el requisito de ubicación de la carta.";
+		mes "Por ejemplo, digamos que obtuviste una Poring Card.";
 		next;
 		mes "[Chemirre]";
-		mes "When you right click on the card, you will see";
-		mes "its ability as LUK+2 and Perfect Dodge+1";
-		mes "and its location as 'Armor'. ";
+		mes "Cuando haces clic derecho en la carta, verás";
+		mes "su habilidad como LUK+2 y Perfect Dodge+1";
+		mes "y su ubicación como 'Armor'. ";
 		next;
 		mes "[Chemirre]";
-		mes "If you try to insert this card to a dagger with many slots,";
-		mes "it is not going to work because the card only can be inserted to";
-		mes "armor items.";
+		mes "Si intentas insertar esta carta en una daga con muchas ranuras,";
+		mes "no va a funcionar porque la carta solo se puede insertar";
+		mes "en objetos de armadura.";
 		next;
 		mes "[Chemirre]";
-		mes "Almost every armor items that are being sold";
-		mes "in town shops do not have slots on them.";
-		mes "That means, you can only obtain";
-		mes "slotted armors by hunting monsters.";
+		mes "Casi todas las armaduras que se venden";
+		mes "en las tiendas de los pueblos no tienen ranuras.";
+		mes "Eso significa que solo puedes obtener";
+		mes "armaduras con ranuras cazando monstruos.";
 		next;
 		mes "[Chemirre]";
-		mes "Ah, let me tell you how you can insert a card to an item.";
-		mes "If you want to insert a card on your equipped armor,";
-		mes "you must unequip the armor first.";
-		mes "And then, double click a card that you want to use.";
-		mes "Then a list of armor, that you can insert the card, will be displayed.";
+		mes "Ah, déjame decirte cómo insertar una carta en un objeto.";
+		mes "Si quieres insertar una carta en la armadura que llevas puesta,";
+		mes "primero debes desequiparla.";
+		mes "Luego, haz doble clic en la carta que quieras usar.";
+		mes "Entonces aparecerá una lista de armaduras en las que puedes insertarla.";
 		next;
 		mes "[Chemirre]";
-		mes "It is not that complicated, is it?";
+		mes "No es tan complicado, ¿verdad?";
 		close;
 	case 4:
 		mes "[Chemirre]";
-		mes "You can talk about Rune-Midgarts' alchemy";
-		mes "without talking about the Al De Baran Alchemist Guild!";
-		mes "Long Live Alchemists!";
+		mes "¡No se puede hablar de la alquimia de Rune-Midgarts";
+		mes "sin hablar del Gremio de Alquimistas de Al De Baran!";
+		mes "¡Larga vida a los Alchemists!";
 		close;
 	}
 }
 
-aldebaran,86,228,4	script	Little Kid#alde	62,{
+aldebaran,86,228,4	script	Niño#alde	62,{
 	mes "[Bebe]";
-	mes "A while ago I went out for a walk toward Mt. Mjolnir with my pet Savage Bebe. His name is NukNuk!";
-	mes "We got attacked, but luckily we weren't hurt.";
+	mes "Hace un tiempo salí a caminar hacia el monte Mjolnir con mi mascota Savage Bebe. ¡Se llama NukNuk!";
+	mes "Nos atacaron, pero por suerte no nos pasó nada.";
 	next;
-	switch(select("Attacked?:About Mt.Mjolnir:End Conversation")) {
+	switch(select("¿Los atacaron?:Sobre el monte Mjolnir:Terminar conversación")) {
 	case 1:
 		mes "[Bebe]";
-		mes "I was walking up a narrow path, and out of the blue, a giant and ugly plant started to attack me and NukNuk!";
+		mes "Iba por un camino estrecho y, de la nada, ¡una planta gigante y fea empezó a atacarnos a mí y a NukNuk!";
 		next;
 		mes "[Bebe]";
-		mes "I was so surprised, so me and NukNuk had to run away. I threw rocks at it, but I don't think I hurt it. It must have been really strong!";
+		mes "Me asusté mucho, así que NukNuk y yo salimos corriendo. Le tiré piedras, pero no creo haberle hecho daño. ¡Debía de ser muy fuerte!";
 		next;
 		mes "[Bebe]";
-		mes "What really surprised me was the plant that attacked me was a huge flower with the face of a person! So, look out for those. They're dangerous!";
+		mes "Lo que más me sorprendió es que la planta que me atacó era una flor enorme con cara de persona. Así que ten cuidado con esas. ¡Son peligrosas!";
 		close;
 	case 2:
 		mes "[Bebe]";
-		mes "Even though people are fascinated by the scenic beauty of Mt. Mjolnir, it's full of dangerous monsters!";
+		mes "Aunque a la gente le fascina la belleza del monte Mjolnir, ¡está lleno de monstruos peligrosos!";
 		next;
 		mes "[Bebe]";
-		mes "There are Flowers, Insects, Bees, Butterflies and Moths that are big enough to kill you if you're not careful!";
+		mes "¡Hay flores, insectos, abejas, mariposas y polillas lo bastante grandes como para matarte si no tienes cuidado!";
 		next;
 		mes "[Bebe]";
-		mes "Then again, most of these monsters won't hurt you if you don't attack first. But some of them will attack you once they see you!";
+		mes "Bueno, la mayoría de esos monstruos no te hace daño si no atacas primero. ¡Pero algunos te atacan en cuanto te ven!";
 		close;
 	case 3:
 		mes "[Bebe]";
-		mes "By the way, where is my NukNuk...?";
-		mes "NukNuk! Come out!";
+		mes "Por cierto, ¿dónde está mi NukNuk...?";
+		mes "¡NukNuk! ¡Sal!";
 		close;
 	}
 }
 
-aldebaran,159,242,4	script	Insect Guy#alde	119,{
+aldebaran,159,242,4	script	Tipo insectos#alde	119,{
 	mes "[Stromme]";
-	mes "Even to a strong Swordman, the Insects or Mt. Mjolnir pose a considerable threat. You've got to know your enemy before engaging it in battle!";
+	mes "Incluso para un Swordman fuerte, los insectos del monte Mjolnir son una amenaza considerable. ¡Tienes que conocer a tu enemigo antes de enfrentarlo!";
 	next;
-	if (select("About Insects:End Conversation") == 1) {
+	if (select("Sobre los insectos:Terminar conversación") == 1) {
 		mes "[Stromme]";
-		mes "Honey Bees, Butterflies and Moths seem like simple creatures, but that doesn't mean you should underestimate them.";
+		mes "Las abejas, mariposas y polillas parecen criaturas simples, pero eso no significa que debas subestimarlas.";
 		next;
 		mes "[Stromme]";
-		mes "These Insects have evolved over time, and can counter attacks from threats like you adventurers!";
+		mes "Estos insectos evolucionaron con el tiempo y pueden contraatacar amenazas como ustedes, los aventureros.";
 		next;
 		mes "[Stromme]";
-		mes "There are also carnivorous Insects, such as praying Spiders, praying Mantises, and the millipede like Argiopes.";
+		mes "También hay insectos carnívoros, como arañas, mantis y los Argiopes, parecidos a milpiés.";
 		next;
 		mes "[Stromme]";
-		mes "These monsters have mutated and are too strong for a person at certain levels. You should especially watch out for Argiopes.";
+		mes "Esos monstruos mutaron y son demasiado fuertes para alguien de ciertos niveles. Sobre todo, ten cuidado con los Argiopes.";
 		next;
 		mes "[Stromme]";
-		mes "Luckily, their eyesight is pretty bad, so it won't notice you if you walk a safe distance away from it.";
+		mes "Por suerte, su vista es bastante mala, así que no te notará si caminas a una distancia segura.";
 		close;
 	}
 	mes "[Stromme]";
-	mes "No matter how harmless and pretty insects are,";
-	mes "take heed to not touch them.";
-	mes "They are extremely strong unlike their innocent looking.";
-	mes "Don't belittle the livings in the Mt. Mjolnir.";
+	mes "Por más inofensivos y bonitos que parezcan los insectos,";
+	mes "ten cuidado de no tocarlos.";
+	mes "Son extremadamente fuertes, a diferencia de su aspecto inocente.";
+	mes "No subestimes a los seres del monte Mjolnir.";
 	close;
 }
 
 aldebaran,60,70,4	script	Sylvia#alde	69,{
 	mes "[Sylvia]";
-	mes "I came all the way here from Prontera because I heard the Kafra Main Office was somewhere here in Al De Baran.";
+	mes "Vine desde Prontera porque oí que la sede principal de Kafra estaba en algún lado de Al De Baran.";
 	next;
 	mes "[Sylvia]";
-	mes "It shouldn't be that hard to find, but I'm awful at following directions. I always get lost, no matter how hard I try!";
+	mes "No debería ser tan difícil de encontrar, pero soy pésima siguiendo direcciones. ¡Siempre me pierdo, por más que lo intente!";
 	next;
 	mes "[Sylvia]";
-	mes "If that wasn't bad enough, I left my Magnifiers back in Prontera, so now I have to find someone to help me with these weapons I've got to appraise!";
+	mes "Y como si no bastara, dejé mis Magnifiers en Prontera, ¡así que ahora tengo que encontrar a alguien que me ayude a identificar estas armas!";
 	next;
-	if (select("Appraise?:That's very nice.") == 1) {
+	if (select("¿Identificar?:Qué bueno.") == 1) {
 		mes "[Sylvia]";
-		mes "Equipment that is dropped by monsters can't be equipped right away.";
+		mes "El equipo que sueltan los monstruos no se puede equipar de inmediato.";
 		next;
 		mes "[Sylvia]";
-		mes "If you right-click the equippable item in the Item Inventory, you'll see that it is Unidentified and that Appraisal is needed. What to do?";
+		mes "Si haces clic derecho en el objeto equipable en el inventario, verás que está sin identificar y que necesita evaluación. ¿Qué hacer?";
 		next;
 		mes "[Sylvia]";
-		mes "Well, in that case, you've gotta use ^3355FF Magnifier^000000!";
+		mes "Bueno, en ese caso, ¡tienes que usar un ^3355FFMagnifier^000000!";
 		next;
 		mes "[Sylvia]";
-		mes "Even without a Blacksmith, Alchemist or Merchant in your party, you can appraise your equipment! Of course, a Magnifier is consumed each time you use one...";
+		mes "Incluso sin un Blacksmith, Alchemist o Merchant en tu grupo, ¡puedes identificar tu equipo! Claro, cada vez que usas uno se consume un Magnifier...";
 		close;
 	}
 	mes "[Sylvia]";
-	mes "Hey...";
-	mes "Was that a hint of sarcasm in your voice when you said that?";
+	mes "Oye...";
+	mes "¿Hubo un dejo de sarcasmo en tu voz cuando dijiste eso?";
 	close;
 }
 
 aldebaran,93,80,4	script	Issei#alde	48,{
 	mes "[Issei]";
-	mes "Al De Baran is such a wonderful place with its romantic canals and classic architecture. I love nothing more than to stroll through this city with my beautiful girlfriend.";
+	mes "Al De Baran es un lugar maravilloso, con sus canales románticos y su arquitectura clásica. No hay nada que me guste más que pasear por esta ciudad con mi hermosa novia.";
 	next;
-	if (select("You have a girlfriend?:End Conversation.") == 1) {
+	if (select("¿Tienes novia?:Terminar conversación.") == 1) {
 		mes "[Issei]";
-		mes "Hey...";
-		mes "Is that so hard to believe?! Yeah, ask anyone! She really exists! Although, sometimes, just sometimes mind you, she gets too excited about weapons and armor.";
+		mes "Oye...";
+		mes "¿Tan difícil es de creer?! ¡Sí, pregúntale a quien quieras! ¡Existe de verdad! Aunque, a veces, solo a veces, se emociona demasiado con las armas y las armaduras.";
 		next;
 		mes "[Issei]";
-		mes "I mean, instead of enjoying a romantic dinner, she'll just go on about how equipment dropped from monsters is higher quality than those sold in shops...";
+		mes "O sea, en vez de disfrutar una cena romántica, se pone a hablar de cómo el equipo que sueltan los monstruos es de mejor calidad que el de las tiendas...";
 		next;
 		mes "[Issei]";
-		mes "I mean, why should I care if equipment dropped by monsters tend to have more Slots?! I can't even kill a Poring!";
+		mes "¡O sea, por qué debería importarme si el equipo de monstruos suele tener más ranuras?! ¡Ni siquiera puedo matar a un Poring!";
 		next;
 		mes "[Issei]";
-		mes "As you can see,";
-		mes "I'm a lover,";
-		mes " not a fighter.";
+		mes "Como ves,";
+		mes "yo soy de amar,";
+		mes " no de pelear.";
 		close;
 	}
 	mes "[Issei]";
-	mes "So, you don't think of me stupid, do you?";
+	mes "Entonces... ¿no piensas que soy un tonto, verdad?";
 	close;
 }
 
 aldebaran,180,46,4	script	Joo Jahk#alde	88,{
 	mes "[Joo Jahk]";
-	mes "I'm a tourist";
-	mes "from Payon,";
-	mes "the City of Forests.";
+	mes "Soy un turista";
+	mes "de Payon,";
+	mes "la Ciudad de los Bosques.";
 	next;
 	mes "[Joo Jahk]";
-	mes "The tempature here in Al De Baran is very cool, probably because of the waterways. Do you think the water in the canals is drinkable?";
+	mes "La temperatura aquí en Al De Baran es muy fresca, probablemente por los canales. ¿Crees que el agua de los canales se pueda beber?";
 	next;
 	mes "[Joo Jahk]";
-	mes "Well, it's too late for me, since I already drank some. Still, I'm a little worried...";
+	mes "Bueno, para mí ya es tarde: ya tomé un poco. Aun así, estoy un poco preocupado...";
 	next;
-	if (select("Continue.:End conversation.") == 1) {
+	if (select("Continuar.:Terminar conversación.") == 1) {
 		mes "[Joo Jahk]";
-		mes "On one of my travels around Midgard, I've heard from a really high level Mage that physical attacks, or magic with Neutral Property, won't damage Spiritual Property monsters.";
+		mes "En uno de mis viajes por Midgard, oí de un Mage de nivel muy alto que los ataques físicos, o la magia de propiedad Neutral, no dañan a los monstruos de propiedad espiritual.";
 		next;
 		mes "[Joo Jahk]";
-		mes "Maybe that advice will come in handy, now that you know that. Always remember the importance of the Properties of your skills and weapons when battling monsters.";
+		mes "Tal vez ese consejo te sirva, ahora que lo sabes. Recuerda siempre la importancia de las propiedades de tus habilidades y armas al pelear contra monstruos.";
 		close;
 	}
 	mes "[Joo Jahk]";
-	mes "On the other hand, the water I drank did taste pretty good. Hopefully it didn't have anything too weird in it...";
+	mes "Por otro lado, el agua que tomé sabía bastante bien. Ojalá no tuviera nada demasiado raro...";
 	close;
 }
 
-aldebaran,212,122,4	script	Citizen#alde	97,{
+aldebaran,212,122,4	script	Ciudadano#alde	97,{
 	mes "[Gavin]";
-	mes "Welcome!";
-	mes "The town of";
+	mes "¡Bienvenido!";
+	mes "¡El pueblo de";
 	mes "Al De Baran";
-	mes "welcomes you!";
+	mes "te da la bienvenida!";
 	next;
 	mes "[Gavin]";
-	mes "Well, that might be an exaggeration. After all, it's just me that's welcoming you.";
-	mes "Hey there!";
+	mes "Bueno, eso podría ser una exageración. Después de todo, solo soy yo quien te da la bienvenida.";
+	mes "¡Hola!";
 	next;
-	if (select("Now, tell me about monsters.:End conversation.") == 1) {
+	if (select("Ahora, cuéntame de los monstruos.:Terminar conversación.") == 1) {
 		mes "[Gavin]";
-		mes "Monsters...?";
-		mes "Aren't we straying off topic a little bit? Ah, you must be one of those adventurers!";
+		mes "¿Monstruos...?";
+		mes "¿No nos estamos desviando un poco del tema? Ah, ¡debes de ser uno de esos aventureros!";
 		next;
 		mes "[Gavin]";
-		mes "Can't get your mind off the job, eh? Alright, now there was some monster that I saw just recently...";
+		mes "No puedes dejar de pensar en el trabajo, ¿eh? Está bien, ahora... había un monstruo que vi hace poco...";
 		next;
 		mes "[Gavin]";
-		mes "Ah, now I remember! Just a few days ago, I saw a really interesting looking monster! It was a Poring with Angel's wings!";
+		mes "¡Ah, ya me acordé! ¡Hace unos días vi un monstruo de aspecto muy interesante! ¡Era un Poring con alas de ángel!";
 		next;
 		mes "[Gavin]";
-		mes "I swear! He was jumping around somewhere near Mt. Mjolnir with some ordinary Porings. I think he was, like, their leader.";
+		mes "¡Te lo juro! Saltaba por ahí cerca del monte Mjolnir con unos Poring normales. Creo que era, tipo, su líder.";
 		close;
 	}
 	mes "[Gavin]";
 	mes "Awww...";
-	mes "Don't be too disappointed that there's only one person in your welcome wagon!";
+	mes "¡No te decepciones demasiado de que solo haya una persona en tu comité de bienvenida!";
 	close;
 }
 
-aldebaran,146,124,4	script	Town Girl#alde	101,{
+aldebaran,146,124,4	script	Chica del pueblo#alde	101,{
 	mes "[Nastasia]";
-	mes "Somewhere in the world there is an ^3355FFAssassin Guild^000000, where they teach people the subtle art of assassination.";
+	mes "En algún lugar del mundo hay un ^3355FFAssassin Guild^000000, donde enseñan el sutil arte del asesinato.";
 	next;
 	mes "[Nastasia]";
-	mes "But isn't killing illegal? And do they even collect educational tuition?";
+	mes "¿Pero matar no es ilegal? ¿Y cobran matrícula educativa?";
 	next;
-	if (select("Continue conversation.:End Conversation.") == 1) {
+	if (select("Continuar conversación.:Terminar conversación.") == 1) {
 		mes "[Nastasia]";
-		mes "Although Assassins benefit from being very quick and having lots of AGI, they should still have some DEX.";
+		mes "Aunque a los Assassins les beneficia ser muy rápidos y tener mucha AGI, igual deberían tener algo de DEX.";
 		next;
 		mes "[Nastasia]";
-		mes "DEX is especially important if you want to hit monsters with wings. Those monsters are quick moving and fast in attacking.";
+		mes "La DEX es especialmente importante si quieres acertar a monstruos con alas. Esos monstruos se mueven rápido y atacan con velocidad.";
 		next;
 		mes "[Nastasia]";
-		mes "In general, if you want to hit monsters that are as fast, or even faster, than you are, you're going to need some DEX.";
+		mes "En general, si quieres acertar a monstruos tan rápidos, o incluso más rápidos que tú, vas a necesitar algo de DEX.";
 		close;
 	}
 	mes "[Nastasia]";
-	mes "It's usually said that in this world, nothing is free. Still, if you don't have to pay money to learn to be an Assassin...";
+	mes "Suele decirse que en este mundo nada es gratis. Aun así, si no tienes que pagar para aprender a ser Assassin...";
 	close;
 }
 
-aldebaran,143,136,4	script	Bell Keeper#A	89,{
-	mes "[Bell Keeper]";
-	mes "I have been charged by the Committee of 'Heaven on Earth' to guard this entrance of the Clock Tower.";
+aldebaran,143,136,4	script	Guardián Torre#A	89,{
+	mes "[Guardián de la Torre]";
+	mes "El Comité de 'Cielo en la Tierra' me encargó cuidar esta entrada de la Torre del Reloj.";
 	next;
-	if (select("About Clock Tower.:Quit.") == 1) {
-		mes "[Bell Keeper]";
-		mes "Every floor of this tower is connected to each other by a certain device we like to call 'Warp Gear.'";
+	if (select("Sobre la Torre del Reloj.:Salir.") == 1) {
+		mes "[Guardián de la Torre]";
+		mes "Cada piso de esta torre está conectado con los demás por un dispositivo que llamamos 'Engranaje Warp'.";
 		next;
-		mes "[Bell Keeper]";
-		mes "Even though there are interconnecting warps everywhere in the Clock Tower, beware the 'Random Warp.'";
+		mes "[Guardián de la Torre]";
+		mes "Aunque hay warps interconectados por todas partes en la Torre del Reloj, ten cuidado con el 'Warp aleatorio'.";
 		next;
-		mes "[Bell Keeper]";
-		mes "The 'Random Warp' will transport you to an unknown spot. Be advised if you don't want to suddenly be separated from your party...";
+		mes "[Guardián de la Torre]";
+		mes "El 'Warp aleatorio' te lleva a un lugar desconocido. Tenlo en cuenta si no quieres separarte de pronto de tu grupo...";
 		next;
-		mes "[Bell Keeper]";
-		mes "Remember, Random Warps are shown in green on the mini-map. So keep your eyes peeled for that, as well as for those dangerous Clocks.";
+		mes "[Guardián de la Torre]";
+		mes "Recuerda: los warps aleatorios se muestran en verde en el mini-mapa. Así que mantén los ojos abiertos, y también con esos peligrosos Clocks.";
 		close;
 	}
-	mes "[Bell Keeper]";
-	mes "Please take heed that this Clock Tower is filled with extremely dangerous monsters.";
+	mes "[Guardián de la Torre]";
+	mes "Ten en cuenta que esta Torre del Reloj está llena de monstruos extremadamente peligrosos.";
 	close;
 }
 
@@ -542,241 +520,241 @@ aldebaran,143,136,4	script	Bell Keeper#A	89,{
 //============================================================
 aldeba_in,232,241,4	script	RS125#alde	48,{
 	mes "[RS125]";
-	mes "I may sound inhuman rather robotic";
-	mes "however, I hope you will not be afraid of me. I am as humane as you are.";
+	mes "Puedo sonar inhumanamente robótico,";
+	mes "pero espero que no me tengas miedo. Soy tan humano como tú.";
 	next;
 	mes "[RS125]";
-	mes "I may have a machine heart and I may disturb you with loud noises from the heart,";
-	mes "that will never stop me from running for future of Al De Baran.";
+	mes "Puede que tenga un corazón de máquina y que te molesten los ruidos fuertes de ese corazón,";
+	mes "pero eso nunca me detendrá de correr por el futuro de Al De Baran.";
 	next;
-	if (select("Listen to his story.:End Conversation") == 1) {
+	if (select("Escuchar su historia.:Terminar conversación") == 1) {
 		mes "[RS125]";
-		mes "It's been 3 years already.";
-		mes "My brother 996 used to be a short track athlete in the Al De Baran city field team.";
-		mes "Back then, people gave him a nickname, 'Al De Baran's Peco Peco',";
-		mes "for his amazingly fast legs...";
+		mes "Ya pasaron 3 años.";
+		mes "Mi hermano 996 era atleta de pista corta en el equipo de campo de Al De Baran.";
+		mes "En aquella época le pusieron el apodo de 'Peco Peco de Al De Baran',";
+		mes "por sus piernas increíblemente rápidas...";
 		next;
 		mes "[RS125]";
-		mes "He became so popular for his exciting play,";
-		mes "so every time when the 'Al De Baran Turbo Track' was held once every 4 years,";
-		mes "many people from all over the continent came to this city only to see my brother.";
-		mes "I was his manager at the time and I was so stressed out because of his fans.";
+		mes "Se volvió muy popular por su estilo emocionante,";
+		mes "así que cada vez que se celebraba el 'Turbo Track de Al De Baran' cada 4 años,";
+		mes "mucha gente de todo el continente venía a esta ciudad solo para ver a mi hermano.";
+		mes "Yo era su manager y estaba muy estresado por sus fanáticos.";
 		next;
 		mes "[RS125]";
-		mes "However, there is nothing last forever...";
-		mes "One day, a girl from Payon beat my brother from a game.";
+		mes "Sin embargo, nada dura para siempre...";
+		mes "Un día, una chica de Payon derrotó a mi hermano en una competencia.";
 		next;
 		mes "[RS125]";
-		mes "My brother couldn't accept the fact that he lost the game";
-		mes "so he did too much of practice and had a serious heart attack.";
-		mes "He is still in bed.";
+		mes "Mi hermano no pudo aceptar que había perdido,";
+		mes "así que entrenó de más y tuvo un ataque al corazón grave.";
+		mes "Todavía está en cama.";
 		next;
 		mes "[RS125]";
-		mes "I am my brother's only hope and the future of Al De Baran!";
-		mes "Please wish me luck, I will beat her, 'Breezy Havana' from Payon!";
+		mes "¡Yo soy la única esperanza de mi hermano y el futuro de Al De Baran!";
+		mes "¡Deséame suerte! ¡Voy a vencerla a ella, a 'Breezy Havana' de Payon!";
 		close;
 	}
 	mes "[RS125]";
-	mes "I want to travel around the world one of these days.";
-	mes "If I can see the ocean from the port of Alberta, it must be so wonderful.";
-	mes "After the next year's athletic competition, I will go on a round-the-world tour with my brother.";
+	mes "Quiero viajar por el mundo uno de estos días.";
+	mes "Si pudiera ver el océano desde el puerto de Alberta, sería maravilloso.";
+	mes "Después de la competencia atlética del año que viene, haré una gira mundial con mi hermano.";
 	close;
 }
 
-aldeba_in,223,121,4	script	Threatening-Looking Man	63,{
-	mes "[Threatening-Looking Man]";
-	mes "Hey, you don't come inside someone else's house without permission.";
-	mes "This is ridiculous!";
-	mes "How dare you to come inside of my house and talk to me as if that is a normal thing to do?";
+aldeba_in,223,121,4	script	Hombre amenazante	63,{
+	mes "[Hombre amenazante]";
+	mes "Oye, no entras a la casa de alguien sin permiso.";
+	mes "¡Esto es ridículo!";
+	mes "¿Cómo te atreves a entrar a mi casa y hablarme como si fuera lo más normal del mundo?";
 	next;
-	mes "[Threatening-Looking Man]";
-	mes "Hahahaha...chill out, I was just joking.";
+	mes "[Hombre amenazante]";
+	mes "Jajajaja... relájate, solo bromeaba.";
 	next;
-	if (select("Continue:Quit") == 1) {
-		mes "[Threatening-Looking Man]";
-		mes "You may know this already, but";
-		mes "we have a system called, the mercenary system in this world.";
-		mes "Yes, I am a mercenary soldier.";
+	if (select("Continuar:Salir") == 1) {
+		mes "[Hombre amenazante]";
+		mes "Quizá ya lo sepas, pero";
+		mes "en este mundo existe un sistema llamado sistema de mercenarios.";
+		mes "Sí, soy un soldado mercenario.";
 		next;
-		mes "[Threatening-Looking Man]";
-		mes "It is simple. You just pay for someone to aid you in fight.";
-		mes "Better mercenary soldier you want, more money you have to pay, you know?";
+		mes "[Hombre amenazante]";
+		mes "Es simple. Pagas para que alguien te ayude en la pelea.";
+		mes "Mientras mejor mercenario quieras, más dinero tienes que pagar, ¿sabes?";
 		next;
-		mes "[Threatening-Looking Man]";
-		mes "Let's stop talking about boring stuffs.";
-		mes "I will tell you how you can find a good mercenary soldier.";
+		mes "[Hombre amenazante]";
+		mes "Dejemos de hablar de cosas aburridas.";
+		mes "Te voy a decir cómo encontrar un buen mercenario.";
 		next;
-		mes "[Threatening-Looking Man]";
-		mes "Check its nose if it is clean and wet.";
-		mes "A good mercenary soldier must have the wet nose";
-		mes "because it shows that the soldier is at his best in health condition.";
-		mes "If the nose is dry, that means that he caught a cold.";
+		mes "[Hombre amenazante]";
+		mes "Revisa si su nariz está limpia y húmeda.";
+		mes "Un buen mercenario debe tener la nariz húmeda";
+		mes "porque eso muestra que está en su mejor condición de salud.";
+		mes "Si la nariz está seca, significa que se resfrió.";
 		next;
-		mes "[Threatening-Looking Man]";
-		mes "And don't forget to check the soldier's ankle.";
-		mes "The best mercenary soldier has thin ankles and a white neck!";
-		mes "If he has long hair, it's better! If the hair is permed and wavy, that's perfect!";
+		mes "[Hombre amenazante]";
+		mes "Y no olvides revisar el tobillo del soldado.";
+		mes "¡El mejor mercenario tiene tobillos delgados y cuello blanco!";
+		mes "¡Si tiene el pelo largo, mejor! ¡Si el pelo está ondulado, perfecto!";
 		next;
-		mes "[Threatening-Looking Man]";
-		mes "Lastly, you have to check whether he is ready to serve you with quality service!";
-		mes "That means, he must do his best in aiding you in fight!";
+		mes "[Hombre amenazante]";
+		mes "Por último, tienes que ver si está listo para servirte con calidad.";
+		mes "¡Eso significa que debe dar lo mejor de sí ayudándote en la pelea!";
 		close;
 	}
-	mes "[Threatening-Looking Man]";
-	mes "Get out, now!";
-	mes "If you a cop, show me a warrant,";
-	mes "if you are a member of my family, prove it with your birth mark!";
+	mes "[Hombre amenazante]";
+	mes "¡Sal de aquí, ahora!";
+	mes "Si eres policía, muéstrame una orden,";
+	mes "¡si eres de mi familia, demuéstralo con tu marca de nacimiento!";
 	close;
 }
 
-aldeba_in,219,61,4	script	Friendly-Looking Man#ald	109,{
-	mes "[Friendly-Looking Man]";
-	mes "You don't have to listen to a guy right next to my room.";
-	mes "Two years ago, he was in a mercenary training center and fell off from a tree";
-	mes "while trying to gather a nut from it.";
+aldeba_in,219,61,4	script	Hombre amable#ald	109,{
+	mes "[Hombre amable]";
+	mes "No tienes que hacerle caso al tipo de la habitación de al lado.";
+	mes "Hace dos años estaba en un centro de entrenamiento de mercenarios y se cayó de un árbol";
+	mes "mientras intentaba agarrar una nuez.";
 	next;
-	mes "[Friendly-Looking Man]";
-	mes "He keeps talking to himself loud and it gives me a headache...";
-	mes "Gosh!";
+	mes "[Hombre amable]";
+	mes "Se la pasa hablando solo en voz alta y me da dolor de cabeza...";
+	mes "¡Caray!";
 	close;
 }
 
-aldeba_in,152,47,4	script	Fussy Man#alde	97,{
-	mes "[Fussy Man]";
-	mes "Aaaaarrrggghhh...I AM IN TROUBLE!";
-	mes "My little chicken has left me!";
-	mes "Oh, my god! Oh, my god!";
+aldeba_in,152,47,4	script	Hombre nervioso#alde	97,{
+	mes "[Hombre nervioso]";
+	mes "Aaaaarrrggghhh... ¡ESTOY EN PROBLEMAS!";
+	mes "¡Mi pollito se me fue!";
+	mes "¡Dios mío! ¡Dios mío!";
 	next;
-	if (select("What do you call the chicken?:. . . . .") == 1) {
-		mes "[Fussy Man]";
-		mes "I used to call it 'Amazing Picky'...";
-		mes "*Sob* What should I do! How could this happen!";
-		mes "Please, please help me to find my sweet little chicken!";
+	if (select("¿Cómo llamas al pollito?:. . . . .") == 1) {
+		mes "[Hombre nervioso]";
+		mes "Solía llamarlo 'Amazing Picky'...";
+		mes "*Sollozo* ¡Qué voy a hacer! ¡Cómo pudo pasar esto!";
+		mes "¡Por favor, ayúdame a encontrar a mi dulce pollito!";
 		next;
-		if (select("What? That is such a boring name!:. . . . .") == 1) {
-			mes "[Fussy Man]";
-			mes "Don't be so ridiculous!";
-			mes "'Amazing Picky' is the most wonderful and the most unique name";
-			mes "in this world, and my chicken deserves the name!";
+		if (select("¿Qué? ¡Ese nombre es tan aburrido!:. . . . .") == 1) {
+			mes "[Hombre nervioso]";
+			mes "¡No seas ridículo!";
+			mes "'Amazing Picky' es el nombre más maravilloso y único";
+			mes "de este mundo, ¡y mi pollito se lo merece!";
 			close;
 		}
-		mes "[Fussy Man]";
-		mes "You don't care, do you?";
-		mes "I am only child in my family, so I have been thinking of my little chicken as my brother!";
-		mes "I want my chicken back...*Sob*";
+		mes "[Hombre nervioso]";
+		mes "No te importa, ¿verdad?";
+		mes "¡Soy hijo único, así que siempre pensé en mi pollito como mi hermano!";
+		mes "¡Quiero a mi pollito de vuelta...*Sollozo*";
 		close;
 	}
-	mes "[Fussy Man]";
-	mes "You don't care, do you?";
-	mes "I am only child in my family, so I have been thinking of my little chicken as my brother!";
-	mes "I want my chicken back...*Sob*";
+	mes "[Hombre nervioso]";
+	mes "No te importa, ¿verdad?";
+	mes "¡Soy hijo único, así que siempre pensé en mi pollito como mi hermano!";
+	mes "¡Quiero a mi pollito de vuelta...*Sollozo*";
 	close;
 }
 
-aldeba_in,156,179,4	script	Master#alde	61,{
-	mes "[Master]";
-	mes "The Kafra Corporation Headquarters is located here in Al De Baran.";
-	mes "Do you know";
-	mes "what that means?";
+aldeba_in,156,179,4	script	Maestro#alde	61,{
+	mes "[Maestro]";
+	mes "La sede de Kafra Corporation está aquí en Al De Baran.";
+	mes "¿Sabes";
+	mes "lo que eso significa?";
 	next;
-	mes "[Master]";
-	mes "That means those cute Kafra Employees come here for their lunch breaks! Isn't that great?!";
+	mes "[Maestro]";
+	mes "¡Significa que esas lindas empleadas Kafra vienen aquí en su pausa del almuerzo! ¿No es genial?!";
 	next;
-	mes "[Master]";
-	mes "Alright, then!";
-	mes "Pop Quiz Time!";
-	mes "Who's your";
-	mes "favorite Kafra girl?";
+	mes "[Maestro]";
+	mes "¡Bien, entonces!";
+	mes "¡Hora del cuestionario!";
+	mes "¿Quién es tu";
+	mes "empleada Kafra favorita?";
 	next;
 	if (Sex == SEX_FEMALE) {
-		mes "[Master]";
-		mes "Oh, and don't worry. I know that girls have some kind of opinion about how pretty other girls are.";
+		mes "[Maestro]";
+		mes "Ah, y no te preocupes. Sé que las chicas también tienen opinión sobre lo guapas que son otras chicas.";
 		next;
 	}
-	if (select("Awesome!:No way, I ain't a perv.") == 1) {
-		mes "[Master]";
-		mes "Alright, here we go!";
-		mes "Choose your favorite Kafra Lady!";
+	if (select("¡Genial!:Ni loco, no soy un pervertido.") == 1) {
+		mes "[Maestro]";
+		mes "¡Bien, allá vamos!";
+		mes "¡Elige a tu dama Kafra favorita!";
 		next;
-		mes "[Master]";
-		mes "The original Kafra Mascot, the classic blue haired lady! Candidate Number One: ^3355FFPavianne^000000!";
+		mes "[Maestro]";
+		mes "¡La mascota original de Kafra, la clásica dama de cabello azul! Candidata número uno: ^3355FFPavianne^000000!";
 		next;
-		mes "[Master]";
-		mes "Her graceful ponytail takes men's breath away! The fan favorite amongst teen males! Candidate Number Two: ^5533FFBlossom^000000!";
+		mes "[Maestro]";
+		mes "¡Su graciosa coleta les quita el aliento a los hombres! ¡La favorita de los adolescentes! Candidata número dos: ^5533FFBlossom^000000!";
 		next;
-		mes "[Master]";
-		mes "Her long, straight hair, like silk from the East, is her charm point. Direct from Payon, it's Candidate Number Three: ^555555Jasmine^000000!";
+		mes "[Maestro]";
+		mes "Su cabello largo y lacio, como seda del Este, es su punto fuerte. Directo desde Payon, ¡candidata número tres: ^555555Jasmine^000000!";
 		next;
-		mes "[Master]";
-		mes "A tomboy with bright orange, shortly cut hair. Candidate Number Four: ^1133DDRoxie^000000!";
+		mes "[Maestro]";
+		mes "Una marimacha con cabello corto y naranja brillante. ¡Candidata número cuatro: ^1133DDRoxie^000000!";
 		next;
-		mes "[Master]";
-		mes "Intelligent, sophisticated and never seen without her luxurious glasses. It's Candidate Number Five: ^33FF55Leilah^000000!";
+		mes "[Maestro]";
+		mes "Inteligente, sofisticada y nunca vista sin sus lujosos lentes. ¡Es la candidata número cinco: ^33FF55Leilah^000000!";
 		next;
-		mes "[Master]";
-		mes "Pretty, cute and fresh faced. Although She looks young and immature, she's the best staff!";
-		mes "Candidate Number (6) ^AAAA00Curly Sue^000000 !!";
+		mes "[Maestro]";
+		mes "Bonita, linda y de rostro fresco. Aunque se ve joven e inmadura, ¡es la mejor del personal!";
+		mes "¡Candidata número (6) ^AAAA00Curly Sue^000000!";
 		next;
 		switch(select("(1) Pavianne:(2) Blossom:(3) Jasmine:(4) Roxie:(5) Leilah:(6) Curly Sue")) {
 		case 1:
-			mes "[Master]";
+			mes "[Maestro]";
 			mes "Oh~";
-			mes "So you're a lover of classics. I respect that very much.";
+			mes "Así que eres amante de los clásicos. Te respeto mucho por eso.";
 			next;
-			mes "[Master]";
-			mes "I'll also guess that you tend to enjoy the original movie more than sequels, and dislike bad imitations. Am I right?";
+			mes "[Maestro]";
+			mes "También apostaría a que disfrutas más la película original que las secuelas, y te disgustan las malas imitaciones. ¿Me equivoco?";
 			close;
 		case 2:
-			mes "[Master]";
+			mes "[Maestro]";
 			mes "Hmmm...";
-			mes "Blossom strikes me as the girl-next-door type. So I guess that's the type of girl you're attracted to, eh?";
+			mes "Blossom me parece del tipo chica de al lado. Así que esa es la que te atrae, ¿eh?";
 			close;
 		case 3:
-			mes "[Master]";
-			mes "So...";
-			mes "Long, luxurious hair is important to you, hmm? I suppose it such hair makes a woman look quite elegant.";
+			mes "[Maestro]";
+			mes "Así que...";
+			mes "El cabello largo y lujoso es importante para ti, ¿hmm? Supongo que ese cabello hace que una mujer se vea bastante elegante.";
 			close;
 		case 4:
-			mes "[Master]";
-			mes "Ah, so you tend to like active, spontaneous types. I can understand that...";
+			mes "[Maestro]";
+			mes "Ah, así que te gustan los tipos activos y espontáneos. Puedo entenderlo...";
 			next;
-			mes "[Master]";
-			mes "Since Roxie isn't exactly the demure housewife type, you probably have an open mind when it comes to defining femininity, right?";
+			mes "[Maestro]";
+			mes "Como Roxie no es exactamente el tipo ama de casa discreta, probablemente tienes la mente abierta sobre lo que define lo femenino, ¿verdad?";
 			close;
 		case 5:
-			mes "[Master]";
-			mes "Ah, so you like the intellectual type. That's good, that's good.";
+			mes "[Maestro]";
+			mes "Ah, así que te gusta el tipo intelectual. Está bien, está bien.";
 			next;
-			mes "[Master]";
-			mes "Still, that Leilah can be cold as stone sometimes. I've seen her shrug off many young men and crush even more hearts!";
+			mes "[Maestro]";
+			mes "Aun así, esa Leilah a veces puede ser fría como la piedra. ¡La he visto rechazar a muchos jóvenes y romper aún más corazones!";
 			close;
 		case 6:
-			mes "[Master]";
-			mes "Say whaaat?!";
-			mes "She's too young!";
+			mes "[Maestro]";
+			mes "¿¡Cómo que qué?!";
+			mes "¡Es demasiado joven!";
 			close;
 		}
 	}
-	mes "[Master]";
-	mes "But I worked so hard on this delightful survey! Come now, be a sport! Admiring a pretty woman is like appreciating fine art.";
+	mes "[Maestro]";
+	mes "¡Pero trabajé tanto en esta encuesta tan deliciosa! ¡Vamos, anímate! Admirar a una mujer bonita es como apreciar una obra de arte.";
 	close;
 }
 
-aldeba_in,84,166,4	script	Kafra Service#alde	117,{
+aldeba_in,84,166,4	script	Empleada Kafra#alde	117,{
 	cutin "kafra_01",2;
 	mes "[Kafra Pavianne]";
-	mes "Welcome! I'm Pavianne,";
-	mes "one of the senior Kafra Employees. The Kafra Corporation Service is always trying to satisfy 100 % of our customers' expectations.";
+	mes "¡Bienvenido! Soy Pavianne,";
+	mes "una de las empleadas Kafra senior. El servicio de Kafra Corporation siempre intenta satisfacer al 100 % las expectativas de nuestros clientes.";
 	next;
 	mes "[Kafra Pavianne]";
-	mes "Due to a change in customer support policy, we no longer accept Kafra Passes. However, we are offering refunds for our customers who still possess these passes.";
+	mes "Por un cambio en la política de atención, ya no aceptamos Pases Kafra. Sin embargo, ofrecemos reembolsos a los clientes que todavía los tengan.";
 	next;
-	if (select("Sell Kafra Pass:Alright, bye~") == 1) {
+	if (select("Vender Pase Kafra:Está bien, adiós~") == 1) {
 		if (countitem(1084) == 0) {
 			mes "[Kafra Pavianne]";
-			mes "I'm sorry,";
-			mes "but you don't";
-			mes "have any Kafra Passes.";
+			mes "Lo siento,";
+			mes "pero no tienes";
+			mes "ningún Pase Kafra.";
 			close2;
 			cutin "",255;
 			end;
@@ -784,20 +762,20 @@ aldeba_in,84,166,4	script	Kafra Service#alde	117,{
 		else {
 			set .@kafrapassmoney,countitem(1084)*2000;
 			mes "[Kafra Pavianne]";
-			mes "Let's see...";
+			mes "Veamos...";
 			if (countitem(1084) == 1) {
-				mes "You have 1 Kafra Pass.";
-				mes "You can sell that pass to us for 2000 zeny. Would you like to sell this Kafra Pass back to the Kafra Corporation?";
+				mes "Tienes 1 Pase Kafra.";
+				mes "Puedes vendérnoslo por 2000 zeny. ¿Quieres vender este Pase Kafra de vuelta a Kafra Corporation?";
 			}
 			else {
-				mes "You have "+ countitem(1084) +" Kafra Passes.";
-				mes "If you want to sell them to us, you will receive "+ .@kafrapassmoney +" zeny. Would you like to sell these back to the Kafra Corporation?";
+				mes "Tienes "+ countitem(1084) +" Pases Kafra.";
+				mes "Si quieres vendérnoslos, recibirás "+ .@kafrapassmoney +" zeny. ¿Quieres vendérselos de vuelta a Kafra Corporation?";
 			}
 			next;
-			if (select("Yes:No") == 1) {
+			if (select("Sí:No") == 1) {
 				if (countitem(1084) == 0) {
 					mes "[Kafra Pavianne]";
-					mes "I'm sorry, but you don't have any Kafra Passes.";
+					mes "Lo siento, pero no tienes ningún Pase Kafra.";
 					close2;
 					cutin "",255;
 					end;
@@ -805,7 +783,7 @@ aldeba_in,84,166,4	script	Kafra Service#alde	117,{
 				delitem 1084,countitem(1084); //Kapra's_Pass
 				set Zeny,Zeny+.@kafrapassmoney;
 				mes "[Kafra Pavianne]";
-				mes "Thank you.";
+				mes "Gracias.";
 			}
 			close2;
 			cutin "",255;
@@ -813,62 +791,62 @@ aldeba_in,84,166,4	script	Kafra Service#alde	117,{
 		}
 	}
 	mes "[Kafra Pavianne]";
-	mes "Thank you,";
-	mes "have a good day.";
+	mes "Gracias,";
+	mes "que tengas un buen día.";
 	close2;
 	cutin "",255;
 	end;
 }
 
-aldeba_in,83,245,4	script	Kafra Service#2alde	116,{
+aldeba_in,83,245,4	script	Empleada Kafra#2alde	116,{
 	cutin "kafra_02",2;
 	mes "[Kafra Blossom]";
-	mes "Welcome to the";
+	mes "Bienvenido a";
 	mes "Kafra Corporation.";
-	mes "The Kafra Employees are";
-	mes "always here to serve you.";
+	mes "Las empleadas Kafra";
+	mes "siempre estamos para servirte.";
 	next;
 	mes "[Kafra Blossom]";
-	mes "We appreciate your continued use of the Kafra Service. Please feel free to ask me if you have any questions.";
+	mes "Agradecemos que sigas usando el servicio Kafra. No dudes en preguntarme si tienes alguna duda.";
 	next;
-	switch(select("How does Kafra Storage work?:How do you teleport people?")) {
+	switch(select("¿Cómo funciona el almacén Kafra?:¿Cómo teletransportan a la gente?")) {
 	case 1:
 		mes "[Kafra Blossom]";
-		mes "Well, adventurers like yourself can place items into Kafra Storage, so that you don't have to carry all of your stuff around.";
+		mes "Bueno, aventureros como tú pueden guardar objetos en el almacén Kafra, para no tener que cargar con todo.";
 		next;
 		mes "[Kafra Blossom]";
-		mes "Now, the Kafra Storage Window is separated into three tabs into which items are automatically sorted.";
+		mes "Ahora, la ventana del almacén Kafra está separada en tres pestañas en las que los objetos se ordenan automáticamente.";
 		next;
 		mes "[Kafra Blossom]";
-		mes "The ^3355FFItem^000000, ^3355FFEquip^000000, and ^3355FFEtc^000000 tabs work just like the tabs in your character Item Inventory.";
+		mes "Las pestañas ^3355FFItem^000000, ^3355FFEquip^000000 y ^3355FFEtc^000000 funcionan igual que las del inventario de tu personaje.";
 		next;
 		mes "[Kafra Blossom]";
-		mes "Multiple items of the same type will only take up one Slot in the Item and Etc. tabs. For example, 324 Jellopies would take up only one Slot, and 22 Red Potions would take another Slot.";
+		mes "Varios objetos del mismo tipo solo ocupan un espacio en las pestañas Item y Etc. Por ejemplo, 324 Jellopies ocuparían un solo espacio, y 22 Red Potions otro.";
 		next;
 		mes "[Kafra Blossom]";
-		mes "However, in the Equip tab, each and every single item takes up its own Slot. I guess that's because each and every single equipment can be uniquely upgraded by forging or through Cards.";
+		mes "Sin embargo, en la pestaña Equip, cada objeto ocupa su propio espacio. Supongo que es porque cada equipo puede mejorarse de forma única con forja o con cartas.";
 		next;
 		mes "[Kafra Blossom]";
-		mes "There's a total of 300 Slots for all three item categories in the Kafra Storage, so it might be helpful to remember that.";
+		mes "Hay un total de 300 espacios para las tres categorías en el almacén Kafra, así que tal vez te sirva recordarlo.";
 		next;
 		break;
 	case 2:
 		mes "[Kafra Blossom]";
-		mes "Oh, I get that question all the time. '^CC0066Oh Blossom, how do you do it?^000000' Well...";
+		mes "Oh, me hacen esa pregunta todo el tiempo. '^CC0066Oh Blossom, ¿cómo lo hacen?^000000' Bueno...";
 		next;
 		mes "[Kafra Blossom]";
-		mes "Well, I couldn't really go too much into detail, of course. That's confidential information. But I can tell you our teleportation works through a mix of magic and technology.";
+		mes "Bueno, no podría entrar en demasiados detalles, claro. Es información confidencial. Pero puedo decirte que nuestro teletransporte funciona con una mezcla de magia y tecnología.";
 		next;
 		mes "[Kafra Blossom]";
-		mes "Also, the Kafra girls alone can't teleport our customers. We just receive and process your teleportation request.";
+		mes "Además, las chicas Kafra solas no teletransportamos a los clientes. Solo recibimos y procesamos tu solicitud de teletransporte.";
 		next;
 		mes "[Kafra Blossom]";
-		mes "Behind the scenes, skilled professionals and technicians are working 24 hours a day to ensure that you teleport quickly and safely to your destination.";
+		mes "Detrás de escena, profesionales y técnicos expertos trabajan las 24 horas para que te teletransportes rápido y seguro a tu destino.";
 		next;
 		break;
 	}
 	mes "[Kafra Blossom]";
-	mes "Anyway, I hope you enjoy your visit here in the Kafra Corporation Headquarters.";
+	mes "De todos modos, espero que disfrutes tu visita aquí en la sede de Kafra Corporation.";
 	if (rand(1,11) == 9) {
 		next;
 		mes "[Kafra Blossom]";
@@ -889,56 +867,56 @@ aldeba_in,83,245,4	script	Kafra Service#2alde	116,{
 aldeba_in,24,245,4	script	Kafra Jasmine#alde	115,{
 	cutin "kafra_03",2;
 	mes "[Kafra Jasmine]";
-	mes "Welcome!";
-	mes "The Kafra service is";
-	mes "always on your side.";
+	mes "¡Bienvenido!";
+	mes "El servicio Kafra";
+	mes "siempre está de tu lado.";
 	next;
 	mes "[Kafra Jasmine]";
-	mes "Thank you for coming all the way to visit us at the Kafra Corporation Headquarters here in Al De Baran!";
+	mes "¡Gracias por venir hasta la sede de Kafra Corporation aquí en Al De Baran!";
 	next;
 	mes "[Kafra Jasmine]";
-	mes "The Kafra Service is always behind our customers with a dependable reputation that has been established over five thousand, eight hundred years...";
+	mes "El servicio Kafra siempre respalda a nuestros clientes con una reputación confiable construida a lo largo de cinco mil ochocientos años...";
 	next;
-	switch(select("What?! I can't believe that!:Ahh~ Shut Up!:Your service is great!")) {
+	switch(select("¿¡Qué?! ¡No puedo creerlo!:Ahh~ ¡Cállate!:¡Su servicio es genial!")) {
 	case 1:
 		mes "["+ strcharinfo(0) +"]";
-		mes "What?!";
-		mes "I can't";
-		mes "believe that!";
+		mes "¿¡Qué?!";
+		mes "¡No puedo";
+		mes "creerlo!";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "FIVE THOUSAND AND EIGHT HUNDRED YEARS?! THAT'S INSANE!";
+		mes "¿¡CINCO MIL OCHOCIENTOS AÑOS?! ¡ES UNA LOCURA!";
 		next;
 		mes "[Kafra Jasmine]";
-		mes "Arrrrghh! Shut up and listen! It took me a week to memorize all this! My memory isn't as good as the other Kafra Employees...!";
+		mes "¡Arrrrghh! ¡Cállate y escucha! ¡Me tomó una semana memorizar todo esto! ¡Mi memoria no es tan buena como la de las otras empleadas Kafra...!";
 		next;
 		mes "[Kafra Jasmine]";
-		mes "Now, um...";
-		mes "As I was saying, the Kafra Corporation was founded eight thousand, five hundred years ago by, um, Emilio Alexander Kafra... Inventor of the word 'Kafra?'";
+		mes "Ahora, um...";
+		mes "Como decía, Kafra Corporation fue fundada hace ocho mil quinientos años por, um, Emilio Alexander Kafra... ¿Inventor de la palabra 'Kafra'?";
 		next;
 		mes "[Kafra Jasmine]";
-		mes "He...";
-		mes "He was a great man. He... Argh! I can't remember!";
+		mes "Él...";
+		mes "Era un gran hombre. Él... ¡Argh! ¡No me acuerdo!";
 		next;
 		mes "[Kafra Jasmine]";
-		mes "Oh no...!";
-		mes "This can't be the right story! Five million, eight hundred years?! It's impossible!";
+		mes "¡Oh no...!";
+		mes "¡Esta no puede ser la historia correcta! ¿¡Cinco millones ochocientos años?! ¡Es imposible!";
 		break;
 	case 2:
 		mes "[Kafra Jasmine]";
-		mes "Listen...";
+		mes "Escucha...";
 		mes "Punk.";
 		next;
 		mes "[Kafra Jasmine]";
-		mes "I was a member of the Kafra Garrison before joining the Kafra Service Team. My specialty was ^990000Magnum Break^000000, so if you know what's good for you, don't mess with me.";
+		mes "Fui miembro de la Guarnición Kafra antes de unirme al equipo de servicio. Mi especialidad era ^990000Magnum Break^000000, así que si sabes lo que te conviene, no te metas conmigo.";
 		next;
 		mes "[Kafra Jasmine]";
-		mes "I'm trying my best to live as quietly and as femininely as I can, so don't make me break your knuckles! You got it?!";
+		mes "Estoy intentando vivir lo más tranquila y femenina que puedo, ¡así que no me hagas romperte los nudillos! ¿Entendido?!";
 		break;
 	case 3:
 		mes "[Kafra Jasmine]";
-		mes "Hooray!";
-		mes "That's great news to hear. We're always working hard to make sure that our customers are satisfied with the services that we provide.";
+		mes "¡Hurra!";
+		mes "Es una gran noticia. Siempre trabajamos duro para que nuestros clientes queden satisfechos con los servicios que ofrecemos.";
 		break;
 	}
 	close2;
@@ -946,75 +924,75 @@ aldeba_in,24,245,4	script	Kafra Jasmine#alde	115,{
 	end;
 }
 
-aldeba_in,142,238,4	script	Kafra Service#3alde	114,{
+aldeba_in,142,238,4	script	Empleada Kafra#3alde	114,{
 	cutin "kafra_04",2;
 	mes "[Kafra Roxie]";
-	mes "Welcome~!";
-	mes "The Kafra Corporation will always support Midgard's adventurers with our excellent services.";
+	mes "¡Bienvenido~!";
+	mes "Kafra Corporation siempre apoyará a los aventureros de Midgard con nuestros excelentes servicios.";
 	next;
 	mes "[Kafra Roxie]";
-	mes "My name is Roxie!";
-	mes "I hope you enjoy";
-	mes "your visit here in";
-	mes "Kafra Corporation's";
-	mes "Headquarters.";
+	mes "¡Me llamo Roxie!";
+	mes "Espero que disfrutes";
+	mes "tu visita aquí en";
+	mes "la sede de";
+	mes "Kafra Corporation.";
 	next;
 	mes "[Kafra Roxie]";
-	mes "I'm here to answer any of your questions regarding Kafra Corporations policies, as well as take note of any of your feedback.";
+	mes "Estoy aquí para responder tus preguntas sobre las políticas de Kafra Corporation, y también para tomar nota de tus comentarios.";
 	next;
-	switch(select("Kafra Policies:I love Kafra!")) {
+	switch(select("Políticas de Kafra:¡Amo a Kafra!")) {
 	case 1:
 		mes "[Kafra Roxie]";
-		mes "So, you'd like more details on our policies and eligibility for our services? What would you like me to explain?";
+		mes "Así que te gustaría más detalles sobre nuestras políticas y la elegibilidad para nuestros servicios. ¿Qué quieres que te explique?";
 		next;
-		switch(select("Kafra Storage:Cart Rental:Actually, never mind.")) {
+		switch(select("Almacén Kafra:Alquiler de carreta:En realidad, olvídalo.")) {
 		case 1:
 			mes "[Kafra Roxie]";
-			mes "As you probably already know, our customers must have at least Basic Skill level 6 in order to use the Kafra Storage.";
+			mes "Como probablemente ya sepas, nuestros clientes deben tener al menos el nivel 6 de Basic Skill para usar el almacén Kafra.";
 			next;
 			mes "[Kafra Roxie]";
-			mes "As for the reason for this certain policy, we've had problems with young, fresh faced Novices that would put everything into their Storage.";
+			mes "En cuanto al motivo de esa política, tuvimos problemas con Novices jóvenes e ilusionados que metían todo en su almacén.";
 			next;
 			mes "[Kafra Roxie]";
-			mes "Now you remember your days as a Novice. Everything was new and exciting, but zeny was scarce. Well, a lot of Novices would even put their weapons and armor in Kafra Storage.";
+			mes "Seguro recuerdas tus días de Novice. Todo era nuevo y emocionante, pero el zeny escaseaba. Bueno, muchos Novices incluso guardaban sus armas y armaduras en el almacén Kafra.";
 			next;
 			mes "[Kafra Roxie]";
-			mes "However, by this time, they've already spent what little zeny they had to open their Storage. But they don't have enough to access their Storage again!";
+			mes "Sin embargo, para entonces ya habían gastado el poco zeny que tenían en abrir el almacén. ¡Pero no les alcanzaba para abrirlo otra vez!";
 			next;
 			mes "[Kafra Roxie]";
-			mes "So, these weaponless, armorless Novices must fight monsters with their bare hands until they gather the zeny to open their Kafra Storage again!";
+			mes "Así que esos Novices sin armas ni armadura tenían que pelear a mano limpia hasta reunir el zeny para abrir el almacén Kafra otra vez.";
 			next;
 			mes "[Kafra Roxie]";
-			mes "It's a silly mistake, to be sure, but we here at Kafra Corporation value human life, and decided on the Basic Skill Level 6 Requirement to prevent this kind of mishap.";
+			mes "Es un error tonto, sin duda, pero aquí en Kafra Corporation valoramos la vida humana, y decidimos el requisito de Basic Skill nivel 6 para evitar ese tipo de percance.";
 			break;
 		case 2:
 			mes "[Kafra Roxie]";
-			mes "As you may know, the Kafra Corporation has a special relationship with the Merchant Guild, as well as the Blacksmith and Alchemist guilds in Midgard.";
+			mes "Como sabrás, Kafra Corporation tiene una relación especial con el Merchant Guild, así como con los gremios de Blacksmith y Alchemist de Midgard.";
 			next;
 			mes "[Kafra Roxie]";
-			mes "The Kafra Corporation only rents Carts to Merchants, Blacksmiths and Alchemists since these job associations have a special contract with us.";
+			mes "Kafra Corporation solo alquila carretas a Merchants, Blacksmiths y Alchemists porque esas asociaciones de clase tienen un contrato especial con nosotros.";
 			next;
 			mes "[Kafra Roxie]";
-			mes "Also, it'd be really impractical to rent carts out to people who couldn't create or sell goods.";
+			mes "Además, sería muy poco práctico alquilar carretas a gente que no puede crear ni vender bienes.";
 			next;
 			mes "[Kafra Roxie]";
-			mes "As for Super Novices, well, we're really not supposed to rent carts to them since the Super Novice Society in Al De Baran doesn't have a contract with us.";
+			mes "En cuanto a los Super Novices, bueno, en realidad no deberíamos alquilarles carretas porque la Sociedad de Super Novices de Al De Baran no tiene contrato con nosotros.";
 			next;
 			mes "[Kafra Roxie]";
-			mes "If a Kafra Employee rented a Cart to a Super Novice, she'd probably get in big trouble with Leilah...";
+			mes "Si una empleada Kafra le alquilara una carreta a un Super Novice, probablemente se metería en un gran problema con Leilah...";
 			break;
 		case 3:
 			mes "[Kafra Roxie]";
-			mes "Oh, alright~!";
-			mes "If you have any questions,";
-			mes "please let me know!";
+			mes "¡Oh, está bien~!";
+			mes "Si tienes alguna pregunta,";
+			mes "¡házmelo saber!";
 			break;
 		}
 		break;
 	case 2:
 		mes "[Kafra Roxie]";
-		mes "Thank you!";
-		mes "It's great to know that we're appreciated by our customers! All of us are working hard to make sure that our service meets your standards of excellence~";
+		mes "¡Gracias!";
+		mes "¡Es genial saber que nuestros clientes nos aprecian! Todas trabajamos duro para que nuestro servicio esté a la altura de tu excelencia~";
 		break;
 	}
 	close2;
@@ -1022,142 +1000,143 @@ aldeba_in,142,238,4	script	Kafra Service#3alde	114,{
 	end;
 }
 
-aldeba_in,91,244,4	script	Kafra Service#4alde	112,{
+aldeba_in,91,244,4	script	Empleada Kafra#4alde	112,{
 	cutin "kafra_06",2;
 	mes "[Kafra Curly Sue]";
-	mes "Hello, hello!!";
-	mes "I'm Curly Sue,";
-	mes "the newest member";
-	mes "of the Kafra Staff!";
+	mes "¡Hola, hola!!";
+	mes "Soy Curly Sue,";
+	mes "¡la miembro más nueva";
+	mes "del personal Kafra!";
 	next;
 	mes "[Kafra Curly Sue]";
-	mes "I may still need to learn more about serving our customers, but I'm always doing my best!";
+	mes "Puede que todavía tenga que aprender más sobre atender a los clientes, ¡pero siempre doy lo mejor de mí!";
 	next;
-	if (select("Where's your mommy, kid?:End conversation.") == 1) {
+	if (select("¿Dónde está tu mamá, niña?:Terminar conversación.") == 1) {
 		mes "[Kafra Curly Sue]";
-		mes "Waaaaaaah~!";
-		mes "I'm not a kid!";
+		mes "¡Waaaaaaah~!";
+		mes "¡No soy una niña!";
 		close2;
 		cutin "",255;
 		end;
 	}
 	mes "[Kafra Curly Sue]";
-	mes "Here at Kafra Corporation, we are all doing our very best to give you the excellent service that you expect from us.";
+	mes "Aquí en Kafra Corporation, todas hacemos nuestro mejor esfuerzo para darte el excelente servicio que esperas de nosotras.";
 	close2;
 	cutin "",255;
 	end;
 }
 
+
 // Kafra Special Reserve Point NPCs
 //============================================================
 // Special Reserve ----------------------------------------------
-aldeba_in,79,161,7	script	Kafra Employee#reserve1	4_F_KAFRA3,{
+aldeba_in,79,161,7	script	Empleada Kafra#reserve1	4_F_KAFRA3,{
 	if (checkweight(1201,1) == 0) {
-		mes "^3355FFWait a minute! Right now,";
-		mes "you're carrying too many items";
-		mes "in your inventory. Please come";
-		mes "back after storing some of";
-		mes "your things in Kafra Storage.";
+		mes "^3355FF¡Espera un momento! Ahora mismo";
+		mes "llevas demasiados objetos";
+		mes "en el inventario. Por favor, vuelve";
+		mes "después de guardar algunas de";
+		mes "tus cosas en el almacén Kafra.";
 		close;
 	}
-	mes "[Kafra Employee]";
-	mes "Welcome, "+ strcharinfo(0) +"~";
-	mes "Here, you can exchange";
-	mes "the Special Reserve Points";
-	mes "you've earned by using the";
-	mes "Kafra Services for some";
-	mes "neat and useful prizes~";
+	mes "[Empleada Kafra]";
+	mes "Bienvenido, "+ strcharinfo(0) +"~";
+	mes "Aquí puedes canjear";
+	mes "los Puntos de Reserva Especial";
+	mes "que ganaste usando los";
+	mes "servicios Kafra por";
+	mes "premios útiles y geniales~";
 	next;
-	mes "[Kafra Employee]";
-	mes "Please remember that each window has a different amount of special reserve points you can Use";
-	mes "You can use ^7D0781from 100p to 3000p^000000 in here.";
+	mes "[Empleada Kafra]";
+	mes "Recuerda que cada ventanilla tiene una cantidad distinta de puntos de reserva especial que puedes usar.";
+	mes "Aquí puedes usar ^7D0781de 100p a 3000p^000000.";
 	next;
-	mes "[Kafra Employee]";
+	mes "[Empleada Kafra]";
 	if ((MaxWeight - Weight) < 11000) {
-		mes "Um, but I don't think";
-		mes "you're able to carry";
-		mes "very much right now.";
-		mes "It looks like you have";
-		mes "too much stuff inside";
-		mes "your inventory.";
+		mes "Um, pero no creo";
+		mes "que puedas cargar";
+		mes "mucho ahora mismo.";
+		mes "Parece que tienes";
+		mes "demasiadas cosas en";
+		mes "tu inventario.";
 		next;
-		mes "[Kafra Employee]";
-		mes "Please put some of";
-		mes "your things into Kafra";
-		mes "Storage. To use this";
-		mes "service, we ask that you";
-		mes "have about ^FF00001,100^000000 free units";
-		mes "of weight in your inventory.";
+		mes "[Empleada Kafra]";
+		mes "Por favor, guarda algunas de";
+		mes "tus cosas en el almacén";
+		mes "Kafra. Para usar este";
+		mes "servicio, te pedimos que";
+		mes "tengas unas ^FF00001.100^000000 unidades libres";
+		mes "de peso en tu inventario.";
 		close;
 	}
 	.@total = RESRVPTS;
-	mes "Let's see...";
+	mes "Veamos...";
 	mes strcharinfo(0) +"...";
-	mes "Ah, you have a total of";
-	mes .@total +" Special Reserve Points.";
-	mes "Now what you would like";
-	mes "to exchange them for?";
+	mes "Ah, tienes un total de";
+	mes .@total +" Puntos de Reserva Especial.";
+	mes "¿Por qué te gustaría";
+	mes "canjearlos?";
 	next;
 	setarray .@select_price[0], 516, 100,7, 200,15, 300,25, 400,35, 500,50, 600,60, 700,75, 800,85, 900,100, 1000;// <item_id>,<points required>,<item quantity>
 	.@s = select( "100 = Potato 7 ea", "200 = Potato 15 ea", "300 = Potato 25 ea", "400 = Potato 35 ea", "500 = Potato 50 ea", "600 = Potato 60 ea", "700 = Potato 75 ea",
-		"800 = Potato 85 ea", "900 = Potato 100 ea", "1000 = 1st Lottery Chance!", "Next Articles", "Cancel" );
+		"800 = Potato 85 ea", "900 = Potato 100 ea", "1000 = ¡1.ª oportunidad de lotería!", "Siguientes artículos", "Cancelar" );
 	if (.@s == 11) {
 		setarray .@select_price[0], 501, 1100,7, 1300,15, 1500,25, 1700,35, 1900,50, 2100,60, 2300,75, 2500,85, 2800,100, 3000;
 		.@s = select( "1100 = Red Potion 7 ea:1300 = Red Potion 15 ea:1500 = Red Potion 25 ea:1700 = Red Potion 35 ea:1900 = Red Potion 50 ea:2100 = Red Potion 60 ea:" +
-			"2300 = Red Potion 75 ea:2500 = Red Potion 85 ea:2800 = Red Potion 100 ea:3000 = 2nd Lotery Chance!::Cancel" );
+			"2300 = Red Potion 75 ea:2500 = Red Potion 85 ea:2800 = Red Potion 100 ea:3000 = ¡2.ª oportunidad de lotería!::Cancelar" );
 		.@choose_sub_select = 1;
 	}
 	if (.@s != 12) {// cancel
-		mes "[Kafra Employee]";
+		mes "[Empleada Kafra]";
 		.@index_points = .@s * 2 - 1;
 		.@index_quantity = .@s * 2;
 		if (.@total < .@select_price[.@index_points]) {
 			.@points = .@select_price[.@index_points] - .@total;
-			mes "I'm sorry, but you don't";
-			mes "enough Special Reserve";
-			mes "Points to exchange for this";
-			mes "reward. You need at least";
-			mes "^0000FF"+ .@points +"^000000 more points.";
+			mes "Lo siento, pero no tienes";
+			mes "suficientes Puntos de Reserva";
+			mes "Especial para canjear esta";
+			mes "recompensa. Necesitas al menos";
+			mes "^0000FF"+ .@points +"^000000 puntos más.";
 			close;
 		}
 		.@total = .@total - .@select_price[.@index_points];
-		mes "After receiving this";
-		mes "reward, you'll have";
-		mes "^AC0000"+ .@total +"^000000 Special Reserve";
-		mes "Points left. Would you";
-		mes "like to redeem your";
-		mes "points for this reward?";
+		mes "Después de recibir esta";
+		mes "recompensa, te quedarán";
+		mes "^AC0000"+ .@total +"^000000 Puntos de Reserva";
+		mes "Especial. ¿Quieres";
+		mes "canjear tus puntos";
+		mes "por esta recompensa?";
 		next;
-		if (select( "Exchange.", "Cancel" ) == 1) {
+		if (select( "Canjear.", "Cancelar" ) == 1) {
 			RESRVPTS = .@total;
 			if (.@s < 10)
 				getitem .@select_price[0], .@select_price[.@index_quantity];
 			else {
-				mes "[Kafra Employee]";
+				mes "[Empleada Kafra]";
 				if (.@choose_sub_select == 0) {
-					mes "^0000FF1st Lottery Chance!!^000000";
-					mes "It's time to test out";
-					mes "your luck. Get ready!";
+					mes "^0000FF¡1.ª oportunidad de lotería!!^000000";
+					mes "Es hora de poner a prueba";
+					mes "tu suerte. ¡Prepárate!";
 				}
 				else {
 					mes "Uh oh...";
-					mes "It's that time again~";
-					mes "It's Kafra Lottery Time!";
-					mes "Let's see how good your";
-					mes "luck is today. Ready?";
+					mes "Llegó esa hora otra vez~";
+					mes "¡Es la hora de la lotería Kafra!";
+					mes "Veamos qué tan buena está";
+					mes "tu suerte hoy. ¿Listo?";
 				}
 				next;
-				mes "[Kafra Employee]";
-				mes "How many times";
-				mes "would you like to spin";
-				mes "the lottery machine?";
-				mes "You can spin it 1 to 5 times.";
+				mes "[Empleada Kafra]";
+				mes "¿Cuántas veces";
+				mes "quieres girar";
+				mes "la máquina de lotería?";
+				mes "Puedes girarla de 1 a 5 veces.";
 				next;
 				while( input(.@input,1,5) != 0 ) {
-					mes "[Kafra Employee]";
-					mes "Excuse me...?";
-					mes "Please choose";
-					mes "a number from 1 to 5.";
+					mes "[Empleada Kafra]";
+					mes "¿Disculpa...?";
+					mes "Por favor elige";
+					mes "un número del 1 al 5.";
 					next;
 				}
 				.@choose_prize = rand(1,20);
@@ -1178,155 +1157,155 @@ aldeba_in,79,161,7	script	Kafra Employee#reserve1	4_F_KAFRA3,{
 					next;
 					.@random_while++;
 				}
-				mes "[Kafra Employee]";
+				mes "[Empleada Kafra]";
 				if (.@choose_sub_select == 0) {
-					mes "Ooh, something";
-					mes "came out! Let's see";
-					mes "what you've won~";
-					mes "Oh goodness, it's...!";
+					mes "Ooh, ¡salió algo!";
+					mes "Veamos";
+					mes "qué ganaste~";
+					mes "¡Oh cielos, es...!";
 					next;
-					mes "[Kafra Employee]";
+					mes "[Empleada Kafra]";
 					if (.@choose_prize <= 10) {
 						getitem 516,100;// Sweet_Potato
-						mes "Hm? F-fourth prize?";
-						mes "You got the 4th prize!!";
-						mes "Well, that's not too bad.";
-						mes "That's 100 Potatoes!";
-						mes "When they're sliced, then fried, they make a great snack when";
-						mes "drinking with your friends~";
+						mes "¿Hm? ¿¿Cuarto premio??";
+						mes "¡¡Sacaste el 4.º premio!!";
+						mes "Bueno, no está tan mal.";
+						mes "¡Son 100 Potatoes!";
+						mes "Cuando las cortas y las fríes, quedan geniales";
+						mes "para picar con tus amigos~";
 					}
 					else if (.@choose_prize <= 15) {
 						getitem 602,4;// Wing_Of_Butterfly
-						mes "It's Third Prize!";
+						mes "¡Es el tercer premio!";
 						mes "4 Butterfly Wings~";
-						mes "When you're in trouble,";
-						mes "just wave one of these";
-						mes "to take you away...";
-						mes "To your safe place.";
+						mes "Cuando estés en problemas,";
+						mes "solo agita una de estas";
+						mes "para llevarte lejos...";
+						mes "A tu lugar seguro.";
 					}
 					else if (.@choose_prize <= 19) {
 						getitem 2403,1;// Shoes
-						mes "Second Prize!";
-						mes "A brand new shiny pair";
-						mes "of Shoes! Its elegant design";
-						mes "and durability comes with our";
-						mes "highest recommendation. We";
-						mes "hope you enjoy your new shoes~";
+						mes "¡Segundo premio!";
+						mes "¡Un par de Shoes nuevo";
+						mes "y brillante! Su diseño elegante";
+						mes "y su durabilidad tienen nuestra";
+						mes "máxima recomendación. Esperamos";
+						mes "que disfrutes tus zapatos nuevos~";
 					}
 					else if (.@choose_prize == 20) {
 						getitem 2328,1;// Wooden_Mail
-						mes "Whoa...!";
-						mes "First Prize!";
-						mes "Your very own";
+						mes "¡Whoa...!";
+						mes "¡Primer premio!";
+						mes "¡Tu propio";
 						next;
-						mes "set of Wooden Mail!";
-						mes "Today must be your";
-						mes "lucky day, adventurer!";
+						mes "set de Wooden Mail!";
+						mes "¡Hoy debe ser tu";
+						mes "día de suerte, aventurero!";
 					}
 				}
 				else {
-					mes "It looks like";
-					mes "something came";
-					mes "out! What could it be?";
-					mes "Ooh, you just won...";
+					mes "Parece que";
+					mes "salió algo.";
+					mes "¿Qué será?";
+					mes "Ooh, acabas de ganar...";
 					next;
-					mes "[Kafra Employee]";
+					mes "[Empleada Kafra]";
 					if (.@choose_prize <= 10) {
 						getitem 501,100;// Red_Potion
-						mes "F-fourth prize...?!";
+						mes "¿¿C-cuarto premio...??";
 						mes "Boooo! 100 Red Potions.";
-						mes "Wait.. That's actually pretty";
-						mes "good! Yaaaaaay~ Now you";
-						mes "can look like a high roller by";
-						mes "sharing them with your friends!";
+						mes "Espera... En realidad está bastante";
+						mes "bien. ¡Yuuujuu~! Ahora puedes";
+						mes "parecer un gran apostador";
+						mes "compartiéndolas con tus amigos!";
 					}
 					else if (.@choose_prize <= 16) {
 						getitem 2201,1;// Sunglasses
-						mes "Third Prize!";
-						mes "Your very own pair";
-						mes "of suave Sunglasses!";
-						mes "It'll give you an edge in";
-						mes "the war of looking cool,";
-						mes "or when playing poker~";
+						mes "¡Tercer premio!";
+						mes "¡Tu propio par";
+						mes "de Sunglasses elegantes!";
+						mes "Te dan ventaja en";
+						mes "la guerra por lucir cool,";
+						mes "o cuando juegas póker~";
 					}
 					else if (.@choose_prize <= 19) {
 						getitem 2226,1;// Cap
-						mes "Second Prize!";
-						mes "A... Cap? Hmmm,";
-						mes "these have pretty good";
-						mes "Defense, but I'm not so";
-						mes "sure of how fashionable";
-						mes "this hat is. Oh well...";
+						mes "¡Segundo premio!";
+						mes "¿Un... Cap? Hmmm,";
+						mes "tienen bastante buena";
+						mes "Defensa, pero no estoy tan";
+						mes "segura de lo a la moda que";
+						mes "está este sombrero. Bueno...";
 					}
 					else if (.@choose_prize == 20) {
 						getitem 505,3;// Blue_Potion
-						mes "Oh wow...!";
-						mes "First Prize!";
+						mes "¡Oh wow...!";
+						mes "¡Primer premio!";
 						mes "3 Blue Potions~";
-						mes "With enough of these,";
-						mes "you can use your skills";
-						mes "with a bit more impunity~";
+						mes "Con suficientes de estas,";
+						mes "puedes usar tus habilidades";
+						mes "con un poco más de libertad~";
 					}
 				}
 			}
 			next;
 		}
 	}
-	mes "[Kafra Employee]";
-	mes "Alright then. Please";
-	mes "use our services to";
-	mes "collect more and more";
-	mes "Special Reserve Points";
-	mes "for even better rewards.";
-	mes "Thank you for your patronage.";
+	mes "[Empleada Kafra]";
+	mes "De acuerdo entonces. Por favor";
+	mes "usa nuestros servicios para";
+	mes "juntar más y más";
+	mes "Puntos de Reserva Especial";
+	mes "por recompensas aún mejores.";
+	mes "Gracias por tu preferencia.";
 	close;
 }
 
-aldeba_in,88,161,3	script	Kafra Employee#reserve2	4_F_KAFRA3,{
-	mes "[Kafra Employee]";
-	mes "Welcome~ "+ strcharinfo(0) +".";
-	mes "Currently, we, Kafra Center is having a special event for our customers.";
+aldeba_in,88,161,3	script	Empleada Kafra#reserve2	4_F_KAFRA3,{
+	mes "[Empleada Kafra]";
+	mes "Bienvenido~ "+ strcharinfo(0) +".";
+	mes "En este momento, el Centro Kafra tiene un evento especial para nuestros clientes.";
 	next;
-	mes "[Kafra Employee]";
-	mes "You can get free gifts by using special reserve points with ^FF0000Special Kafra ^529DFFGift Event!^000000";
-	mes "Kafra Corporation added new gifts in this event.";
+	mes "[Empleada Kafra]";
+	mes "¡Puedes obtener regalos gratis usando puntos de reserva especial con el ^FF0000Evento especial de ^529DFFregalos Kafra!^000000";
+	mes "Kafra Corporation agregó nuevos regalos en este evento.";
 	next;
-	mes "[Kafra Employee]";
-	mes "Do you want to use your points?";
+	mes "[Empleada Kafra]";
+	mes "¿Quieres usar tus puntos?";
 	next;
-	if (select( "Yes, I do","Maybe in next time" ) == 1) {
-		mes "[Kafra Employee]";
+	if (select( "Sí, quiero","Tal vez la próxima vez" ) == 1) {
+		mes "[Empleada Kafra]";
 		if ((MaxWeight - Weight) < 11000) {
-			mes "....Oh dear... What are you carrying so many things...?";
-			mes "I don't think you can keep the received items~";
+			mes "....Ay, cielos... ¿Qué cargas tantas cosas...?";
+			mes "No creo que puedas guardar los objetos que recibas~";
 			next;
-			mes "[Kafra Employee]";
-			mes "I'm sorry~ but~";
-			mes "Please, visit Kafra warehouse and store your items until you have free space of ^0000FF1100^000000 and come back.";
-			mes "I apologize for inconvenience~";
+			mes "[Empleada Kafra]";
+			mes "Lo siento~ pero~";
+			mes "Por favor, visita el almacén Kafra y guarda tus objetos hasta que tengas espacio libre de ^0000FF1100^000000 y vuelve.";
+			mes "Lamento las molestias~";
 			close;
 		}
-		mes "Your special reserve points are ^FF0000"+ RESRVPTS +"^000000~";
-		mes "Choose a category to test your luck.";
+		mes "Tus puntos de reserva especial son ^FF0000"+ RESRVPTS +"^000000~";
+		mes "Elige una categoría para probar tu suerte.";
 		next;
 		setarray .@points[1],5000,7000,10000;
-		.@s = select( "5000p = 1st Lottery Chance!", "7000p = 2nd Lottery Chance!", "10000p = 3rd Lottery Chance!", "Cancel" );
+		.@s = select( "5000p = ¡1.ª oportunidad de lotería!", "7000p = ¡2.ª oportunidad de lotería!", "10000p = ¡3.ª oportunidad de lotería!", "Cancelar" );
 		if (.@s != 4) {
-			mes "[Kafra Employee]";
+			mes "[Empleada Kafra]";
 			if (RESRVPTS < .@points[.@s]) {
-				mes "I'm sorry~ dear~";
-				mes "You can't choose the selected chance because you do not have enough special reserve points.";
-				mes "Please check your special reserve points and choose another one~";
+				mes "Lo siento~ querido~";
+				mes "No puedes elegir esa oportunidad porque no tienes suficientes puntos de reserva especial.";
+				mes "Por favor revisa tus puntos y elige otra~";
 				close;
 			}
 			RESRVPTS = RESRVPTS - .@points[.@s];
-			mes "^0000FF"+ F_GetNumSuffix(.@s) +" Lottery Chance!!^000000";
+			mes "^0000FF¡"+ F_GetNumSuffix(.@s) +" oportunidad de lotería!!^000000";
 			next;
-			mes "[Kafra Employee]";
-			mes "It's time to try your luck.";
+			mes "[Empleada Kafra]";
+			mes "Es hora de probar tu suerte.";
 			next;
-			mes "[Kafra Employee]";
-			mes "Let's see how lucky you are. Now! Get ready!";
+			mes "[Empleada Kafra]";
+			mes "Veamos qué tan afortunado eres. ¡Ahora! ¡Prepárate!";
 			next;
 			.@sound_word = rand(1,3);
 			if (.@sound_word == 1)
@@ -1334,262 +1313,262 @@ aldeba_in,88,161,3	script	Kafra Employee#reserve2	4_F_KAFRA3,{
 			else if (.@sound_word == 2)
 				mes "'Rrrrrrr...'";
 			else if (.@sound_word == 3)
-				mes "'Boing.. Boing.. Clink!'";
+				mes "'Boing.. Boing.. ¡Clink!'";
 			next;
-			mes "[Kafra Employee]";
-			mes "Something has come out~ Let's see what you got~";
-			mes "G~ U~ E~ S~ S~ W~ H~ A~ T~";
+			mes "[Empleada Kafra]";
+			mes "Algo salió~ Veamos qué te tocó~";
+			mes "A~ D~ I~ V~ I~ N~ A~";
 			next;
-			mes "[Kafra Employee]";
-			mes "^FF0000Oh, my goodness! It's!!^000000";
+			mes "[Empleada Kafra]";
+			mes "^FF0000¡Oh, cielos! ¡Es!!^000000";
 			next;
-			mes "[Kafra Employee]";
+			mes "[Empleada Kafra]";
 			.@choose_prize = rand(1,20);
 			if (.@s == 1) {
 				if (.@choose_prize < 15) {
 					getitem 501,150;// Red_Potion
-					mes "What a pity!";
-					mes "You got the 4th prize!!";
-					mes "The prize is ^00FF00150 Red Potions~^000000";
+					mes "¡Qué lástima!";
+					mes "¡¡Sacaste el 4.º premio!!";
+					mes "El premio es ^00FF00150 Red Potions~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "Whoa~ 150 potions! It is enough to share with your friends~";
+					mes "[Empleada Kafra]";
+					mes "Whoa~ ¡150 pociones! Es suficiente para compartir con tus amigos~";
 				}
 				else if (.@choose_prize < 18) {
 					getitem 645,15;// Center_Potion
-					mes "The 3rd~~";
-					mes "The 3rd prize!";
-					mes "The prize is ^00FF0015 Concentration Potion~^000000";
+					mes "¡El 3.º~~";
+					mes "¡El 3.er premio!";
+					mes "El premio es ^00FF0015 Concentration Potion~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "We always use this when we need to concentrate on something.";
-					mes "However, overdose is not good for your body~";
+					mes "[Empleada Kafra]";
+					mes "Siempre usamos esto cuando necesitamos concentrarnos en algo.";
+					mes "Sin embargo, una sobredosis no es buena para el cuerpo~";
 				}
 				else if (.@choose_prize < 20) {
 					getitem 505,3;// Blue_Potion
-					mes "The 2nd~~";
-					mes "The 3rd prize~~";
-					mes "The prize is ^00FF003 Blue Potions~^000000";
+					mes "¡El 2.º~~";
+					mes "¡El 2.º premio~~";
+					mes "El premio es ^00FF003 Blue Potions~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "Try these when your spiritual power is low~";
+					mes "[Empleada Kafra]";
+					mes "Prueba estas cuando tu poder espiritual esté bajo~";
 				}
 				else if (.@choose_prize == 20) {
 					getitem 608,1;// Seed_Of_Yggdrasil
-					mes "Whoa~!! The first... The First!!!";
-					mes "Congratulations~~ You got the 1st prize~";
-					mes "The prize is ^00FF001 Yggdrasil Seed~^000000";
+					mes "¡Whoa~!! ¡El primero... ¡El primero!!!";
+					mes "¡Felicidades~~ Sacaste el 1.er premio~";
+					mes "El premio es ^00FF001 Yggdrasil Seed~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "I guess you spent entire luck for this lottery chance~";
+					mes "[Empleada Kafra]";
+					mes "Creo que gastaste toda la suerte en esta oportunidad de lotería~";
 				}
 			}
 			else if (.@s == 2) {
 				if (.@choose_prize < 15) {
 					getitem 504,10;// White_Potion
-					mes "What a pity!";
-					mes "You got the 4th prize!!";
-					mes "The prize is ^00FF0010 White Potions~^000000";
+					mes "¡Qué lástima!";
+					mes "¡¡Sacaste el 4.º premio!!";
+					mes "El premio es ^00FF0010 White Potions~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "The greatest among potions! Use it before you fall into faint~";
+					mes "[Empleada Kafra]";
+					mes "¡La mejor entre las pociones! Úsala antes de caer desmayado~";
 				}
 				else if (.@choose_prize < 18) {
 					getitem 656,15;// Awakening_Potion
-					mes "The 3rd~~";
-					mes "The 3rd prize!";
-					mes "The prize is ^00FF0015 Awakening Potions~^000000";
+					mes "¡El 3.º~~";
+					mes "¡El 3.er premio!";
+					mes "El premio es ^00FF0015 Awakening Potions~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "An awakening potion is better than a concentration potion!";
-					mes "Overdose is not good for your body~";
+					mes "[Empleada Kafra]";
+					mes "¡Una poción de despertar es mejor que una de concentración!";
+					mes "Una sobredosis no es buena para el cuerpo~";
 				}
 				else if (.@choose_prize < 20) {
 					getitem 657,10;// Berserk_Potion
-					mes "The 2nd~~";
-					mes "The 3rd prize~~";
-					mes "The prize is ^00FF0010 Berserk Potions~^000000";
+					mes "¡El 2.º~~";
+					mes "¡El 2.º premio~~";
+					mes "El premio es ^00FF0010 Berserk Potions~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "Overdose may cause madness~";
+					mes "[Empleada Kafra]";
+					mes "Una sobredosis puede causar locura~";
 				}
 				else if (.@choose_prize == 20) {
 					getitem 608,1;// Seed_Of_Yggdrasil
 					getitem 607,1;// Yggdrasilberry
-					mes "Whoa~!! The first... The First!!!";
-					mes "Congratulations~~ You got the 1st prize~";
-					mes "The prize is ^00FF001 Yggdrasilberry~^000000";
-					mes "The prize is ^00FF001 Yggdrasil Seed~^000000";
+					mes "¡Whoa~!! ¡El primero... ¡El primero!!!";
+					mes "¡Felicidades~~ Sacaste el 1.er premio~";
+					mes "El premio es ^00FF001 Yggdrasilberry~^000000";
+					mes "El premio es ^00FF001 Yggdrasil Seed~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "I guess you spent entire luck for this lottery chance~";
+					mes "[Empleada Kafra]";
+					mes "Creo que gastaste toda la suerte en esta oportunidad de lotería~";
 				}
 			}
 			else if (.@s == 3) {
 				if (.@choose_prize < 15) {
 					getitem 504,30;// White_Potion
-					mes "What a pity!";
-					mes "You got the 4th prize!!";
-					mes "The prize is ^00FF0030 White Potions~^000000";
+					mes "¡Qué lástima!";
+					mes "¡¡Sacaste el 4.º premio!!";
+					mes "El premio es ^00FF0030 White Potions~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "The greatest among potions! Use it before you fall into faint~";
+					mes "[Empleada Kafra]";
+					mes "¡La mejor entre las pociones! Úsala antes de caer desmayado~";
 				}
 				else if (.@choose_prize < 18) {
 					getitem 505,10;// Blue_Potion
-					mes "The 3rd~~";
-					mes "The 3rd prize!";
-					mes "The prize is ^00FF0010 Blue Potions~^000000";
+					mes "¡El 3.º~~";
+					mes "¡El 3.er premio!";
+					mes "El premio es ^00FF0010 Blue Potions~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "Try these when your spiritual power is low~";
+					mes "[Empleada Kafra]";
+					mes "Prueba estas cuando tu poder espiritual esté bajo~";
 				}
 				else if (.@choose_prize < 20) {
 					getitem 608,1;// Seed_Of_Yggdrasil
 					getitem 526,10;// Royal_Jelly
-					mes "The 2nd~~";
-					mes "The 3rd prize~~";
-					mes "The prize is ^00FF001 Yggdrasil Seed~^000000";
-					mes "The prize is ^00FF0010 Royal Jellies~^000000";
+					mes "¡El 2.º~~";
+					mes "¡El 2.º premio~~";
+					mes "El premio es ^00FF001 Yggdrasil Seed~^000000";
+					mes "El premio es ^00FF0010 Royal Jellies~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "What a gift set~";
-					mes "These are very healthy food so ~";
+					mes "[Empleada Kafra]";
+					mes "¡Qué set de regalos~";
+					mes "Son comida muy saludable, así que~";
 				}
 				else if (.@choose_prize == 20) {
 					getitem 607,3;// Yggdrasilberry
 					getitem 608,2;// Seed_Of_Yggdrasil
-					mes "Whoa~!! The first... The First!!!";
-					mes "Congratulations~~ You got the 1st prize~";
-					mes "The prize is ^00FF003 Yggdrasilberries~^000000";
-					mes "The prize is ^00FF002 Yggdrasil Seeds~^000000";
+					mes "¡Whoa~!! ¡El primero... ¡El primero!!!";
+					mes "¡Felicidades~~ Sacaste el 1.er premio~";
+					mes "El premio es ^00FF003 Yggdrasilberries~^000000";
+					mes "El premio es ^00FF002 Yggdrasil Seeds~^000000";
 					next;
-					mes "[Kafra Employee]";
-					mes "I guess you spent entire luck for this lottery chance~";
+					mes "[Empleada Kafra]";
+					mes "Creo que gastaste toda la suerte en esta oportunidad de lotería~";
 				}
 			}
-			mes "Congratulations~~";
+			mes "¡Felicidades~~";
 			close;
 		}
 	}
-	mes "[Kafra Employee]";
-	mes "No Problem~";
-	mes "Collect more~ and more~ special reserve points~";
-	mes "Thank you for using Kafra Corporation's services~~";
+	mes "[Empleada Kafra]";
+	mes "No hay problema~";
+	mes "Junta más~ y más~ puntos de reserva especial~";
+	mes "Gracias por usar los servicios de Kafra Corporation~~";
 	close;
 }
 
 // Inside Clock Tower
 //============================================================
-c_tower3,10,249,4	script	Gatekeeper#ct	84,{
+c_tower3,10,249,4	script	Portero#ct	84,{
 	//Key_Of_Clock_Tower
-	callfunc "F_ClockTowerGate","4th",7026,"c_tower4",185,44;
+	callfunc "F_ClockTowerGate","4.º",7026,"c_tower4",185,44;
 }
 
-alde_dun03,264,16,4	script	Gatekeeper#ct1	101,{
+alde_dun03,264,16,4	script	Portero#ct1	101,{
 	//Underground_Key
-	callfunc "F_ClockTowerGate","B4th",7027,"alde_dun04",79,267;
+	callfunc "F_ClockTowerGate","B4.º",7027,"alde_dun04",79,267;
 }
 
 function	script	F_ClockTowerGate	{
 	.@floor$ = getarg(0);
 	.@item_req = getarg(1);
 
-	mes "[Gatekeeper Boy]";
-	mes "Welcome to";
+	mes "[Chico portero]";
+	mes "Bienvenido a";
 	mes "Kinase - Blue Gallino";
-	mes "The one of Local Speciality in Aldebaran.";
-	mes "You can't go through from "+ .@floor$ +" Floor,";
-	mes "Please go back.";
+	mes "Una de las especialidades locales de Aldebaran.";
+	mes "No puedes pasar del piso "+ .@floor$ +",";
+	mes "por favor regresa.";
 	next;
-	switch(select("About Clock Tower:About the "+ .@floor$ +" Floor:Move to the "+ .@floor$ +" Floor:End Dialogue")) {
+	switch(select("Sobre la Torre del Reloj:Sobre el piso "+ .@floor$ +":Ir al piso "+ .@floor$ +":Terminar diálogo")) {
 	case 1:
-		mes "[Gatekeeper Boy]";
-		mes "Homeland of Alchemy, Aldebaran!";
-		mes "Long Time ago, there were";
-		mes "3 Legendary Alchemists...They are";
+		mes "[Chico portero]";
+		mes "¡Patria de la alquimia, Aldebaran!";
+		mes "Hace mucho tiempo, había";
+		mes "3 alquimistas legendarios... Ellos son";
 		mes "Bruke Seimer";
 		mes "Philip Warisez";
-		mes "And ..";
+		mes "Y ..";
 		next;
-		mes "[Gatekeeper Boy]";
-		mes "Romero Specialre!";
-		mes "This venerable architecture is";
-		mes "their masterpiece.";
-		mes "I assume you would feel something unusual";
-		mes "While on the way to this floor,";
-		mes "Every feature of This Clocktower ";
+		mes "[Chico portero]";
+		mes "¡Romero Specialre!";
+		mes "Esta venerable arquitectura es";
+		mes "su obra maestra.";
+		mes "Asumo que sentiste algo inusual";
+		mes "en el camino hasta este piso.";
+		mes "Cada rasgo de esta Torre del Reloj ";
 		next;
-		mes "[Gatekeeper Boy]";
-		mes "Consists of Mysterious Ancient Magics.";
-		mes "If you just wander around here,";
-		mes " without any intention";
+		mes "[Chico portero]";
+		mes "Consiste en misteriosas magias antiguas.";
+		mes "Si solo deambulas por aquí,";
+		mes "sin ninguna intención";
 		next;
-		mes "[Gatekeeper Boy]";
-		mes "By any means,";
-		mes "You will meet with a mishap";
-		mes "by Gatekeeper Creatures.";
-		mes "Please be careful ..";
+		mes "[Chico portero]";
+		mes "De cualquier forma,";
+		mes "te encontrarás con una desgracia";
+		mes "a manos de las criaturas guardianas.";
+		mes "Por favor, ten cuidado ..";
 		close;
 	case 2:
-		mes "[Gatekeeper Boy]";
-		mes "Ancient Alchemists";
-		mes "Sealed the Gate of 4th Floor using an Alchemistic Device ";
-		mes "To keep something";
-		mes "From Evil Creatures and Human Enemies.";
-		mes "To go through this door";
+		mes "[Chico portero]";
+		mes "Los antiguos alquimistas";
+		mes "sellaron la puerta del 4.º piso con un dispositivo alquímico ";
+		mes "para guardar algo";
+		mes "de criaturas malignas y enemigos humanos.";
+		mes "Para pasar por esta puerta";
 		next;
-		mes "[Gatekeeper Boy]";
-		mes "It needs a Key.";
-		mes "That Key has rumored to be possessed by Gatekeeper Creatures";
-		mes "Prowling around here.";
+		mes "[Chico portero]";
+		mes "Se necesita una llave.";
+		mes "Se rumorea que esa llave la poseen las criaturas guardianas";
+		mes "que merodean por aquí.";
 		next;
-		mes "[Gatekeeper Boy]";
-		mes "The Key is the Intensiveness of Ancient Alchemy,";
-		mes "By hearsay When used once,";
-		mes "It will be released from being spelled";
-		mes "And be disappeared.";
+		mes "[Chico portero]";
+		mes "La llave es la concentración de la alquimia antigua.";
+		mes "Según se dice, al usarla una vez,";
+		mes "se libera del hechizo";
+		mes "y desaparece.";
 		next;
-		mes "[Gatekeeper Boy]";
-		mes "If that key";
-		mes "Comes into your possession,";
-		mes "Please show me.";
-		mes "The one who possesses the Key";
-		mes "Will have access to go through";
-		mes "This Gate with his own will!";
+		mes "[Chico portero]";
+		mes "Si esa llave";
+		mes "llega a tus manos,";
+		mes "por favor muéstramela.";
+		mes "¡Quien posea la llave";
+		mes "podrá atravesar";
+		mes "esta puerta por su propia voluntad!";
 		next;
-		mes "[Gatekeeper Boy]";
-		mes "I will give you a chance.";
+		mes "[Chico portero]";
+		mes "Te daré una oportunidad.";
 		mes ". . . . .";
 		close;
 	case 3:
 		if (countitem(.@item_req) > 0) {
-			mes "[Gatekeeper Boy]";
-			mes "Hmm! I already felt that you are not an Ordinary person,";
-			mes "Now it seems to be successful in Speculation.";
-			mes "Please, you may enter.";
-			mes "May God bless you ..";
+			mes "[Chico portero]";
+			mes "¡Hmm! Ya sentí que no eres una persona ordinaria,";
+			mes "y ahora parece que acerté en la especulación.";
+			mes "Por favor, puedes entrar.";
+			mes "Que Dios te bendiga ..";
 			close2;
 			delitem .@item_req,1;
 			warp getarg(2),getarg(3),getarg(4);
 			end;
 		}
 		else {
-			mes "[Gatekeeper Boy]";
+			mes "[Chico portero]";
 			mes ". . . . . .";
-			mes "Unfortunately you don't have a privilege";
-			mes "To enter this Gate ..";
-			mes "You won't be able to go through";
-			mes "As long as Ancient Alchemists";
-			mes " Don't grant you.";
+			mes "Lamentablemente no tienes el privilegio";
+			mes "de entrar por esta puerta ..";
+			mes "No podrás pasar";
+			mes "mientras los antiguos alquimistas";
+			mes " no te lo concedan.";
 			close;
 		}
 	case 4:
-		mes "[Gatekeeper Boy]";
-		mes "This Clock Tower";
-		mes "Is the place where the 3 Ancient Legendary Alchemists";
-		mes "Has left their Spirits and Skills.";
-		mes "Please Do not Scribble or Damage on the Interior.";
+		mes "[Chico portero]";
+		mes "Esta Torre del Reloj";
+		mes "es el lugar donde los 3 antiguos alquimistas legendarios";
+		mes "dejaron sus espíritus y habilidades.";
+		mes "Por favor, no rayes ni dañes el interior.";
 		close;
 	}
 }

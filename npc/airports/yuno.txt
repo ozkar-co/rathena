@@ -17,60 +17,58 @@
 
 
 
-
-yuno,14,262,5	script	Airship Staff#yuno01	91,{
-	mes "[Airship Staff]";
-	mes "Welcome to Juno Airport.";
-	mes "Please use this door to";
-	mes "board the Airship that will";
-	mes "be flying all the way to Izlude";
-	mes "in the Rune-Midgarts Kingdom,";
-	mes "and to Rachel in the Arunafeltz";
-	mes "Republic.";
+yuno,14,262,5	script	Personal Aeronave#yuno01	91,{
+	mes "[Personal de la Aeronave]";
+	mes "Bienvenido al Aeropuerto de Juno.";
+	mes "Usa esta puerta para";
+	mes "abordar la Aeronave que volará";
+	mes "hasta Izlude, en el Reino de";
+	mes "Rune-Midgarts, y hasta Rachel,";
+	mes "en la República de Arunafeltz.";
 	next;
-	mes "[Airship Staff]";
-	mes "Otherwise, if Juno is";
-	mes "your intended destination,";
-	mes "please head down the stairs";
-	mes "and ask the Arrival Staff to lead";
-	mes "you to the main terminal. Thank";
-	mes "you, and enjoy your travels.";
+	mes "[Personal de la Aeronave]";
+	mes "Si, en cambio, Juno es";
+	mes "tu destino,";
+	mes "baja por las escaleras";
+	mes "y pide al Personal de Llegadas";
+	mes "que te lleve a la terminal";
+	mes "principal. Gracias, y buen viaje.";
 	close;
 }
 
-yuno,88,263,3	script	Airship Staff#yuno02	91,{
-	mes "[Airship Staff]";
-	mes "Welcome to Juno Airport.";
-	mes "Please use this door to";
-	mes "board the Airship which stops";
-	mes "over Einbroch, Lighthalzen and";
-	mes "Hugel in the Schwarzwald Republic.";
+yuno,88,263,3	script	Personal Aeronave#yuno02	91,{
+	mes "[Personal de la Aeronave]";
+	mes "Bienvenido al Aeropuerto de Juno.";
+	mes "Usa esta puerta para";
+	mes "abordar la Aeronave que hace";
+	mes "escalas en Einbroch, Lighthalzen y";
+	mes "Hugel, en la República de Schwarzwald.";
 	next;
-	mes "[Airship Staff]";
-	mes "Otherwise, if Juno is";
-	mes "your intended destination,";
-	mes "please head down the stairs";
-	mes "and ask the Arrival Staff to lead";
-	mes "you to the main terminal. Thank";
-	mes "you, and enjoy your travels.";
+	mes "[Personal de la Aeronave]";
+	mes "Si, en cambio, Juno es";
+	mes "tu destino,";
+	mes "baja por las escaleras";
+	mes "y pide al Personal de Llegadas";
+	mes "que te lleve a la terminal";
+	mes "principal. Gracias, y buen viaje.";
 	close;
 }
 
 // OzRo: restored extract from yuno.txt.disabled_maps_extract
-y_airport,143,43,5	script	Airport Staff#y_air1a::y_airport1	90,{
-	mes "[Airport Staff]";
-	mes "Welcome to Juno Airport where we offer domestic flights to Einbroch, Lighthalzen and Hugel,";
-	mes "and international flights to Izlude and Rachel.";
-	mes "How may I be of service?";
+y_airport,143,43,5	script	Personal Aeropuerto#y_air1a::y_airport1	90,{
+	mes "[Personal del Aeropuerto]";
+	mes "Bienvenido al Aeropuerto de Juno, con vuelos nacionales a Einbroch, Lighthalzen y Hugel,";
+	mes "e internacionales a Izlude y Rachel.";
+	mes "¿En qué puedo ayudarte?";
 	next;
-	if (select("Board the Airship.:Cancel.") == 1) {
-		mes "[Airport Staff]";
-		mes "The boarding fee for all";
-		mes "flights is 1,200 zeny. If you";
-		mes "use a Free Ticket for Airship,";
-		mes "the boarding fee will be waived.So would you like to depart?";
+	if (select("Abordar la Aeronave.:Cancelar.") == 1) {
+		mes "[Personal del Aeropuerto]";
+		mes "La tarifa de abordaje para todos";
+		mes "los vuelos es de 1,200 zeny. Si";
+		mes "usas un Boleto Gratis de Aeronave,";
+		mes "se omite la tarifa. ¿Quieres partir?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("Sí:No") == 1) {
 			if (countitem(7311) > 0) {
 				delitem 7311,1; //Free_Flying_Ship_Ticket
 				warp "y_airport",148,51;
@@ -81,90 +79,90 @@ y_airport,143,43,5	script	Airport Staff#y_air1a::y_airport1	90,{
 				warp "y_airport",148,51;
 				end;
 			}
-			mes "[Airport Staff]";
-			mes "I'm sorry, but you don't";
-			mes "have 1,200 zeny to pay";
-			mes "for the boarding fee.";
+			mes "[Personal del Aeropuerto]";
+			mes "Lo siento, pero no";
+			mes "tienes 1,200 zeny para pagar";
+			mes "la tarifa de abordaje.";
 			close;
 		}
 	}
-	mes "[Airport Staff]";
-	mes "Thank you and";
-	mes "have a nice day.";
+	mes "[Personal del Aeropuerto]";
+	mes "Gracias y";
+	mes "que tengas un buen día.";
 	close;
 }
 
-y_airport,158,43,5	duplicate(y_airport1)	Airport Staff#y_air1b	90
+y_airport,158,43,5	duplicate(y_airport1)	Personal Aeropuerto#y_air1b	90
 
-y_airport,126,43,5	duplicate(y_airport1)	Airport Staff#y_air1c	90
+y_airport,126,43,5	duplicate(y_airport1)	Personal Aeropuerto#y_air1c	90
 
-y_airport,143,49,3	script	Arrival Staff#y_air2a::y_airport2	90,{
-	mes "[Airport Staff]";
-	mes "Welcome to Juno Airport. If you've just arrived from your";
-	mes "flight, let me guide you to the main terminal. Otherwise, please";
-	mes "board the departing Airship to reach your intended destination.";
+y_airport,143,49,3	script	Personal Llegadas#y_air2a::y_airport2	90,{
+	mes "[Personal del Aeropuerto]";
+	mes "Bienvenido al Aeropuerto de Juno. Si acabas de llegar de tu";
+	mes "vuelo, déjame guiarte a la terminal principal. Si no,";
+	mes "aborda la Aeronave que parte para llegar a tu destino.";
 	next;
-	if (select("Exit to main terminal:Cancel") == 1) {
-		mes "[Airport Staff]";
-		mes "Once you're in the main terminal, you must pay the fee once again";
-		mes "to board a departing Airship. You should only exit if your intended";
-		mes "destination is Juno. Proceed to";
-		mes "exit to the main terminal?";
+	if (select("Salir a la terminal principal:Cancelar") == 1) {
+		mes "[Personal del Aeropuerto]";
+		mes "Una vez en la terminal principal, deberás pagar de nuevo";
+		mes "para abordar una Aeronave que parta. Solo deberías salir si tu destino";
+		mes "es Juno. ¿Continúas hacia";
+		mes "la terminal principal?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("Sí:No") == 1) {
 			warp "y_airport",142,40;
 			end;
 		}
 	}
-	mes "[Airport Staff]";
-	mes "Alright, thank you";
-	mes "for your patronage";
-	mes "and I hope you have";
-	mes "a pleasant flight~";
+	mes "[Personal del Aeropuerto]";
+	mes "De acuerdo, gracias";
+	mes "por tu preferencia";
+	mes "y espero que tengas";
+	mes "un vuelo agradable~";
 	close;
 }
 
-y_airport,126,51,3	duplicate(y_airport2)	Arrival Staff#y_air2b	90
+y_airport,126,51,3	duplicate(y_airport2)	Personal Llegadas#y_air2b	90
 
-y_airport,158,50,3	duplicate(y_airport2)	Arrival Staff#y_air2c	90
+y_airport,158,50,3	duplicate(y_airport2)	Personal Llegadas#y_air2c	90
 
-y_airport,145,63,5	script	Domestic Boarding	91,{
-	mes "[Boarding Staff]";
-	mes "Would you like to board the";
-	mes "Airship that flies to Einbroch,";
-	mes "Lighthalzen and Hugel? If so,";
-	mes "please let me guide you to that";
-	mes "Airship's boarding area.";
+y_airport,145,63,5	script	Embarque Nacional	91,{
+	mes "[Personal de Embarque]";
+	mes "¿Te gustaría abordar la";
+	mes "Aeronave que vuela a Einbroch,";
+	mes "Lighthalzen y Hugel? Si es así,";
+	mes "déjame guiarte a la zona";
+	mes "de embarque de esa Aeronave.";
 	next;
-	if (select("Yes:No") == 1) {
+	if (select("Sí:No") == 1) {
 		warp "yuno",59,244;
 		end;
 	}
-	mes "[Boarding Staff]";
-	mes "Very well, then.";
-	mes "Thank you for your";
-	mes "patronage, and I hope";
-	mes "you enjoy your travels~";
+	mes "[Personal de Embarque]";
+	mes "Muy bien, entonces.";
+	mes "Gracias por tu";
+	mes "preferencia, y espero";
+	mes "que disfrutes tus viajes~";
 	close;
 }
 
-y_airport,140,63,5	script	International Boarding	91,{
-	mes "[Boarding Staff]";
-	mes "Would you like to board";
-	mes "the Airship which flies to";
-	mes "Juno, Izlude and Rachel?";
-	mes "If so, let me guide";
-	mes "you to the boarding area.";
+y_airport,140,63,5	script	Embarque Internacional	91,{
+	mes "[Personal de Embarque]";
+	mes "¿Te gustaría abordar";
+	mes "la Aeronave que vuela a";
+	mes "Juno, Izlude y Rachel?";
+	mes "Si es así, déjame guiarte";
+	mes "a la zona de embarque.";
 	next;
-	if (select("Yes:No") == 1) {
+	if (select("Sí:No") == 1) {
 		warp "yuno",47,244;
 		end;
 	}
-	mes "[Boarding Staff]";
-	mes "Alright, then.";
-	mes "Thank you for flying";
-	mes "with us, and I hope you";
-	mes "enjoy your travels on our";
-	mes "state of the art Airships.";
+	mes "[Personal de Embarque]";
+	mes "De acuerdo, entonces.";
+	mes "Gracias por volar";
+	mes "con nosotros, y espero que";
+	mes "disfrutes tus viajes en";
+	mes "nuestras Aeronaves de última generación.";
 	close;
 }
