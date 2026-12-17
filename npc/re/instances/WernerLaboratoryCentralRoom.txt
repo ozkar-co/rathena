@@ -49,7 +49,7 @@ slabw01,236,91,3	script	Rookie#ep162_04	4_M_ROOKIE,{
 		npctalk "¿Q-qué?! ¡Por favor no me mates!", "Investigador asustado#ep162", bc_self;
 		mes "[Skia]";
 		mes "¿De verdad? Entonces llevaré a este investigador al escuadrón afuera.";
-		mes "Acerca de la sala central," + strcharinfo(0) + "¡Cuento contigo!";
+		mes "Acerca de la sala central,' + strcharinfo(0) + '¡Cuento contigo!";
 		next;
 		cloakonnpc( "Skia#ep162_06", getcharid(0) );
 		cloakonnpc( "Scared researcher#ep162", getcharid(0) );
@@ -203,10 +203,10 @@ OnTouch:
 	if (instance_live_info(ILI_NAME) == "Werner Laboratory central room#1")	// terra_gloria_main == 21
 		enablenpc instance_npcname("Eisen Werner#werner01");
 	else {
-		enablenpc instance_npcname("Guardia#gard01");
-		enablenpc instance_npcname("Guardia#gard02");
-		enablenpc instance_npcname("Guardia#gard03");
-		enablenpc instance_npcname("Guardia#gard04");
+		enablenpc instance_npcname("Guard#gard01");
+		enablenpc instance_npcname("Guard#gard02");
+		enablenpc instance_npcname("Guard#gard03");
+		enablenpc instance_npcname("Guard#gard04");
 	}
 	end;
 
@@ -232,13 +232,13 @@ OnInstanceInit:
 	disablenpc instance_npcname("Security device#switch11");
 	disablenpc instance_npcname("Security device#switch12");
 
-	disablenpc instance_npcname("Guardia#gard01");
-	disablenpc instance_npcname("Guardia#gard02");
-	disablenpc instance_npcname("Guardia#gard03");
-	disablenpc instance_npcname("Guardia#gard04");
-	disablenpc instance_npcname("Guardia#gard05");
-	disablenpc instance_npcname("Guardia#gard06");
-	disablenpc instance_npcname("Guardia#gard07");
+	disablenpc instance_npcname("Guard#gard01");
+	disablenpc instance_npcname("Guard#gard02");
+	disablenpc instance_npcname("Guard#gard03");
+	disablenpc instance_npcname("Guard#gard04");
+	disablenpc instance_npcname("Guard#gard05");
+	disablenpc instance_npcname("Guard#gard06");
+	disablenpc instance_npcname("Guard#gard07");
 
 	disablenpc instance_npcname("Seyren Windsor#seiren");
 	disablenpc instance_npcname("Pet child#boss_master");
@@ -263,8 +263,8 @@ OnInstanceInit:
 		"^4d4dffTwilight^000000", "OT-Wxx00c3b",
 		"^4d4dffGirl^000000's ^ff0000dream^000000", "MT-Wxx0ax2-1";
 	.@num = (atoi(strnpcinfo(2)) - 1) * 2;
-	mes "[" + .@sample$[.@num] + "]";
-	mes "Número_de_experimento:" + .@sample$[.@num+1] + "";
+	mes "[' + .@sample$[.@num] + ']";
+	mes "Número_de_experimento:' + .@sample$[.@num+1] + '";
 	close;
 }
 1@slw,201,145,3	duplicate(Displayed sample#01)	Displayed sample#02	CLEAR_NPC
@@ -407,7 +407,7 @@ OnInstanceInit:
 	}
 	callsub S_Code, .@string$, .@answer;
 	mes "Hay códigos de seguridad escritos.";
-	mes "[" + .@string$ + "]";
+	mes "[' + .@string$ + ']";
 	mes "¿Qué vas a ingresar?";
 	next;
 	if (select( "^ff0000" + .@string$ + "^000000", "^4d4dff" + .@string$ + "^000000" ) != .@answer) {
@@ -431,9 +431,9 @@ OnInstanceInit:
 		if (instance_live_info(ILI_NAME) == "Werner Laboratory central room#1")	// terra_gloria_main == 21
 			enablenpc instance_npcname("Eisen Werner#werner03");
 		else {
-			enablenpc instance_npcname("Guardia#gard05");
-			enablenpc instance_npcname("Guardia#gard06");
-			enablenpc instance_npcname("Guardia#gard07");
+			enablenpc instance_npcname("Guard#gard05");
+			enablenpc instance_npcname("Guard#gard06");
+			enablenpc instance_npcname("Guard#gard07");
 		}
 		break;
 	case 1:
@@ -471,7 +471,7 @@ S_Code:
 
 
 // * Events - Daily
-1@slw,188,58,3	script	Guardia#gard01	3622,4,4,{
+1@slw,188,58,3	script	Guardia#gard01::Guard#gard01	3622,4,4,{
 	end;
 OnTouch:
 	.@num = atoi( replacestr( strnpcinfo(2), "gard0", "" ) );
@@ -517,12 +517,12 @@ OnTouch:
 	areamonster .@map$, (.@x-2), (.@y-2), (.@x+2), (.@y+2), "Special Guard", 3622, .@mob_count, .@label$;	// EP16_2_MM_S_GUARDS
 	end;
 }
-1@slw,189,117,3	duplicate(Guardia#gard01)	Guardia#gard02	3622,4,4
-1@slw,171,167,3	duplicate(Guardia#gard01)	Guardia#gard03	3622,4,4
-1@slw,206,167,3	duplicate(Guardia#gard01)	Guardia#gard04	3622,4,4
-1@slw,70,38,5	duplicate(Guardia#gard01)	Guardia#gard05	3622,4,4
-1@slw,33,52,3	duplicate(Guardia#gard01)	Guardia#gard06	3622,4,4
-1@slw,111,52,3	duplicate(Guardia#gard01)	Guardia#gard07	3622,4,4
+1@slw,189,117,3	duplicate(Guard#gard01)	Guardia#gard02::Guard#gard02	3622,4,4
+1@slw,171,167,3	duplicate(Guard#gard01)	Guardia#gard03::Guard#gard03	3622,4,4
+1@slw,206,167,3	duplicate(Guard#gard01)	Guardia#gard04::Guard#gard04	3622,4,4
+1@slw,70,38,5	duplicate(Guard#gard01)	Guardia#gard05::Guard#gard05	3622,4,4
+1@slw,33,52,3	duplicate(Guard#gard01)	Guardia#gard06::Guard#gard06	3622,4,4
+1@slw,111,52,3	duplicate(Guard#gard01)	Guardia#gard07::Guard#gard07	3622,4,4
 
 1@slw,1,1,3	script	#security_device_lab	HIDDEN_WARP_NPC,{
 	end;

@@ -8,7 +8,7 @@
 //= 1.1 Updated to match official script. [Capuche]
 //============================================================
 
-moro_cav,61,69,3	script	Rastreador Senior#a1	4_M_JOB_ASSASSIN,{
+moro_cav,61,69,3	script	Rastreador Senior#a1::Senior Tracker#a1	4_M_JOB_ASSASSIN,{
 	if (ep14_3_isle == 0) {
 		mes "[Rastreador Senior]";
 		mes "Esta es nuestra base avanzada";
@@ -372,7 +372,7 @@ OnInstanceInit:
 	disablenpc instance_npcname("#Battle_3RZ6");
 	disablenpc instance_npcname("#Battle_3RZ7");
 
-	disablenpc instance_npcname("Morocc Debilitado#RZ1");
+	disablenpc instance_npcname("Weakened Morocc#RZ1");
 	disablenpc instance_npcname("Morocc Necromancer#RZ1");
 	end;
 }
@@ -532,7 +532,7 @@ OnEnd:
 	end;
 OnTouch:
 	disablenpc instance_npcname("#RZ Event_3");
-	enablenpc instance_npcname("Morocc Debilitado#RZ1");
+	enablenpc instance_npcname("Weakened Morocc#RZ1");
 	unittalk getcharid(3), "" + strcharinfo(0) + ": Finalmente, aquí estamos, Morocc.";
 	setpcblock PCBLOCK_NPC, true;
 	sleep2 3000;
@@ -542,11 +542,11 @@ OnTouch:
 	sleep2 3000;
 	setpcblock PCBLOCK_NPC, false;
 	specialeffect2 EF_LOCKON;
-	donpcevent instance_npcname("Morocc Debilitado#RZ1") + "::OnTalk1";
+	donpcevent instance_npcname("Weakened Morocc#RZ1") + "::OnTalk1";
 	end;
 }
 
-1@rev,111,178,4	script	Morocc Debilitado#RZ1	1916,{
+1@rev,111,178,4	script	Morocc Debilitado#RZ1::Weakened Morocc#RZ1	1916,{
 	end;
 OnTalk1:
 	npctalk "Marrueco debilitado: Debería castigarte por interrumpir mi sueño.";
@@ -563,9 +563,9 @@ OnTalk1:
 	npctalk "¡Marrueco debilitado: la muerte es tu única salida!";
 	specialeffect EF_VOLCANO;
 	sleep 3000;
-	disablenpc instance_npcname("Morocc Debilitado#RZ1");
+	disablenpc instance_npcname("Weakened Morocc#RZ1");
 	initnpctimer;
-	monster 'map_rev$,111,178,"Weakened Morocc",2998,1, instance_npcname("Morocc Debilitado#RZ1") + "::OnMobDead";	// EP14_MORS_EVENT
+	monster 'map_rev$,111,178,"Weakened Morocc",2998,1, instance_npcname("Weakened Morocc#RZ1") + "::OnMobDead";	// EP14_MORS_EVENT
 	end;
 OnTalk2:
 	npctalk "Marrueco Debilitado: Lo siento, pero no he recuperado toda mi fuerza.";
@@ -578,7 +578,7 @@ OnTalk2:
 	sleep 3000;
 	npctalk "Morroc debilitado: ¡Y vuestras almas serán mías! ¡Mwah ja ja!";
 	sleep 3000;
-	disablenpc instance_npcname("Morocc Debilitado#RZ1");
+	disablenpc instance_npcname("Weakened Morocc#RZ1");
 	sleep 3000;
 	enablenpc instance_npcname("#RZ Move_1");
 	enablenpc instance_npcname("#RZ Move_2");
@@ -588,10 +588,10 @@ OnTalk2:
 	enablenpc instance_npcname("#Battle_1RZ2");
 	end;
 OnTimer2000:
-	if (mobcount( 'map_rev$, instance_npcname("Morocc Debilitado#RZ1") + "::OnMobDead" ) < 1) {
+	if (mobcount( 'map_rev$, instance_npcname("Weakened Morocc#RZ1") + "::OnMobDead" ) < 1) {
 		stopnpctimer;
-		enablenpc instance_npcname("Morocc Debilitado#RZ1");
-		donpcevent instance_npcname("Morocc Debilitado#RZ1") + "::OnTalk2";
+		enablenpc instance_npcname("Weakened Morocc#RZ1");
+		donpcevent instance_npcname("Weakened Morocc#RZ1") + "::OnTalk2";
 	}
 	end;
 OnTimer4000:

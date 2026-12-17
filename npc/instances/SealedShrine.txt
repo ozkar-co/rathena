@@ -31,7 +31,7 @@
 
 // Sealed Catacomb Entrance
 //============================================================
-monk_test,309,146,3	script	Fraile Patrick#edq	412,{
+monk_test,309,146,3	script	Fraile Patrick#edq::Friar Patrick#edq	412,{
 	cutin "ins_cata_pri_n",2;
 	mes "[Fraile Patrick]";
 	mes "La paz de este mundo no puede durar para siempre... Las manos del Mal están alcanzando de nuevo al mundo...";
@@ -201,7 +201,7 @@ monk_test,309,146,3	script	Fraile Patrick#edq	412,{
 	end;
 }
 
-monk_test,306,151,3	script	Tumba de Baphomet#edq	111,{
+monk_test,306,151,3	script	Tumba de Baphomet#edq::Grave of Baphomet#edq	111,{
 	if (countitem(6002)) delitem 6002,countitem(6002); //Token_Of_Apostle
 	mes "Esta lápida tiene una talla de un diablo malvado con grandes cuernos. Provoca una sensación ominosa.";
 	next;
@@ -251,7 +251,7 @@ monk_test,306,151,3	script	Tumba de Baphomet#edq	111,{
 	}
 }
 
-prt_monk,261,91,3	script	Rust Mano Negra#edq	826,{
+prt_monk,261,91,3	script	Rust Mano Negra#edq::Rust Blackhand#edq	826,{
 	set .@new_maje,checkquest(3043);
 	mes "[Rust Mano Negra]";
 	mes "¿Quién eres tú? ¿Para qué me quieres?";
@@ -482,7 +482,7 @@ OnMyMobDead:
 
 // Soul of hero near the north grave
 //============================================================
-1@cata,141,221,0	script	Lapida#	844,3,3,{
+1@cata,141,221,0	script	Lapida#::Gravestone#	844,3,3,{
 	set .@party_id,getcharid(1);
 	if ('ins_baphomet == 0) {
 		mes "La lápida está temblando...";
@@ -550,8 +550,8 @@ OnMyMobDead:
 			mes "Sí... Esto es... Mi colgante...";
 			next;
 			delitem 6003,1; //Soul_Pendant
-			enablenpc instance_npcname("Alma Heroe Antiguo#1F");
-			disablenpc instance_npcname("Lapida#");
+			enablenpc instance_npcname("Ancient Hero's Soul#1F");
+			disablenpc instance_npcname("Gravestone#");
 			mes "[Voz de la Lapida]";
 			mes "Ahora puedo materializar mi alma. Te esperaré frente al altar de fuego ubicado en el centro de esta tumba. Encontrémonos allí.";
 			next;
@@ -589,7 +589,7 @@ OnInstanceInit: // Temporary fix for @reloadscript.
 	end;
 }
 
-1@cata,176,119,4	script	Alma Heroe Antiguo#1F	411,{
+1@cata,176,119,4	script	Alma Heroe Antiguo#1F::Ancient Hero's Soul#1F	411,{
 	set .@party_id,getcharid(1);
 	cutin "ins_cata_champ_n",2;
 	if ('ins_baphomet == 2) {
@@ -805,7 +805,7 @@ OnInstanceInit: // Temporary fix for @reloadscript.
 	}
 
 OnInstanceInit:
-	disablenpc instance_npcname("Alma Heroe Antiguo#1F");
+	disablenpc instance_npcname("Ancient Hero's Soul#1F");
 	end;
 }
 
@@ -832,13 +832,13 @@ OnInstanceInit:
 
 // Gravestones
 //============================================================
--	script	Lapida#SS1	-1,{
+-	script	Lapida#SS1::Gravestone#SS1	-1,{
 	if ('ins_baphomet == 1) {
 		getitem 6003,1; //Soul_Pendant
 		set 'ins_baphomet,2;
 		mes "Un pequeño objeto brilla bajo una tumba inclinada.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Creo que este es el colgante...";
 		close;
 	}
@@ -847,37 +847,37 @@ OnInstanceInit:
 		close;
 	}
 }
-1@cata,86,214,0	duplicate(Lapida#SS1)	Lapida#1F_1T	844
-1@cata,200,209,0	duplicate(Lapida#SS1)	Lapida#1F_2T	844
-1@cata,230,195,0	duplicate(Lapida#SS1)	Lapida#1F_3T	844
-1@cata,118,182,0	duplicate(Lapida#SS1)	Lapida#1F_4T	844
-1@cata,193,182,0	duplicate(Lapida#SS1)	Lapida#1F_5T	844
-1@cata,253,156,0	duplicate(Lapida#SS1)	Lapida#1F_6T	844
-1@cata,88,154,0	duplicate(Lapida#SS1)	Lapida#1F_7T	844
-1@cata,127,116,0	duplicate(Lapida#SS1)	Lapida#1F_8T	844
-1@cata,90,98,0	duplicate(Lapida#SS1)	Lapida#1F_9T	844
-1@cata,188,84,0	duplicate(Lapida#SS1)	Lapida#1F_10T	844
-1@cata,244,42,0	duplicate(Lapida#SS1)	Lapida#1F_11T	844
-1@cata,127,32,0	duplicate(Lapida#SS1)	Lapida#1F_12T	844
-1@cata,267,30,0	duplicate(Lapida#SS1)	Lapida#1F_13T	844
+1@cata,86,214,0	duplicate(Gravestone#SS1)	Lapida#1F_1T::Gravestone#1F_1T	844
+1@cata,200,209,0	duplicate(Gravestone#SS1)	Lapida#1F_2T::Gravestone#1F_2T	844
+1@cata,230,195,0	duplicate(Gravestone#SS1)	Lapida#1F_3T::Gravestone#1F_3T	844
+1@cata,118,182,0	duplicate(Gravestone#SS1)	Lapida#1F_4T::Gravestone#1F_4T	844
+1@cata,193,182,0	duplicate(Gravestone#SS1)	Lapida#1F_5T::Gravestone#1F_5T	844
+1@cata,253,156,0	duplicate(Gravestone#SS1)	Lapida#1F_6T::Gravestone#1F_6T	844
+1@cata,88,154,0	duplicate(Gravestone#SS1)	Lapida#1F_7T::Gravestone#1F_7T	844
+1@cata,127,116,0	duplicate(Gravestone#SS1)	Lapida#1F_8T::Gravestone#1F_8T	844
+1@cata,90,98,0	duplicate(Gravestone#SS1)	Lapida#1F_9T::Gravestone#1F_9T	844
+1@cata,188,84,0	duplicate(Gravestone#SS1)	Lapida#1F_10T::Gravestone#1F_10T	844
+1@cata,244,42,0	duplicate(Gravestone#SS1)	Lapida#1F_11T::Gravestone#1F_11T	844
+1@cata,127,32,0	duplicate(Gravestone#SS1)	Lapida#1F_12T::Gravestone#1F_12T	844
+1@cata,267,30,0	duplicate(Gravestone#SS1)	Lapida#1F_13T::Gravestone#1F_13T	844
 
--	script	Lapida#SS2	-1,{
+-	script	Lapida#SS2::Gravestone#SS2	-1,{
 	mes "Solo puedo sentir tristeza de esta lápida.";
 	close;
 }
-1@cata,86,214,0	duplicate(Lapida#SS2)	Lapida#1F_1F	844
-1@cata,200,209,0	duplicate(Lapida#SS2)	Lapida#1F_2F	844
-1@cata,230,195,0	duplicate(Lapida#SS2)	Lapida#1F_3F	844
-1@cata,118,182,0	duplicate(Lapida#SS2)	Lapida#1F_4F	844
-1@cata,193,182,0	duplicate(Lapida#SS2)	Lapida#1F_5F	844
-1@cata,253,156,0	duplicate(Lapida#SS2)	Lapida#1F_6F	844
-1@cata,88,154,0	duplicate(Lapida#SS2)	Lapida#1F_7F	844
-1@cata,127,116,0	duplicate(Lapida#SS2)	Lapida#1F_8F	844
-1@cata,90,98,0	duplicate(Lapida#SS2)	Lapida#1F_9F	844
-1@cata,188,84,0	duplicate(Lapida#SS2)	Lapida#1F_10F	844
-1@cata,244,42,0	duplicate(Lapida#SS2)	Lapida#1F_11F	844
-1@cata,127,32,0	duplicate(Lapida#SS2)	Lapida#1F_12F	844
-1@cata,267,30,0	duplicate(Lapida#SS2)	Lapida#1F_13F	844
+1@cata,86,214,0	duplicate(Gravestone#SS2)	Lapida#1F_1F::Gravestone#1F_1F	844
+1@cata,200,209,0	duplicate(Gravestone#SS2)	Lapida#1F_2F::Gravestone#1F_2F	844
+1@cata,230,195,0	duplicate(Gravestone#SS2)	Lapida#1F_3F::Gravestone#1F_3F	844
+1@cata,118,182,0	duplicate(Gravestone#SS2)	Lapida#1F_4F::Gravestone#1F_4F	844
+1@cata,193,182,0	duplicate(Gravestone#SS2)	Lapida#1F_5F::Gravestone#1F_5F	844
+1@cata,253,156,0	duplicate(Gravestone#SS2)	Lapida#1F_6F::Gravestone#1F_6F	844
+1@cata,88,154,0	duplicate(Gravestone#SS2)	Lapida#1F_7F::Gravestone#1F_7F	844
+1@cata,127,116,0	duplicate(Gravestone#SS2)	Lapida#1F_8F::Gravestone#1F_8F	844
+1@cata,90,98,0	duplicate(Gravestone#SS2)	Lapida#1F_9F::Gravestone#1F_9F	844
+1@cata,188,84,0	duplicate(Gravestone#SS2)	Lapida#1F_10F::Gravestone#1F_10F	844
+1@cata,244,42,0	duplicate(Gravestone#SS2)	Lapida#1F_11F::Gravestone#1F_11F	844
+1@cata,127,32,0	duplicate(Gravestone#SS2)	Lapida#1F_12F::Gravestone#1F_12F	844
+1@cata,267,30,0	duplicate(Gravestone#SS2)	Lapida#1F_13F::Gravestone#1F_13F	844
 
 // Bobbing Torches
 //============================================================
@@ -917,18 +917,18 @@ OnInstanceInit:
 	disablenpc();
 	end;
 }
-1@cata,267,210,0	duplicate(Antorcha#SS)	Antorcha#1	844
-1@cata,85,182,0	duplicate(Antorcha#SS)	Antorcha#2	844
-1@cata,267,154,0	duplicate(Antorcha#SS)	Antorcha#3	844
-1@cata,157,139,0	duplicate(Antorcha#SS)	Antorcha#4	844
-1@cata,193,138,0	duplicate(Antorcha#SS)	Antorcha#5	844
-1@cata,193,102,0	duplicate(Antorcha#SS)	Antorcha#6	844
-1@cata,157,102,0	duplicate(Antorcha#SS)	Antorcha#7	844
-1@cata,113,112,0	duplicate(Antorcha#SS)	Antorcha#8	844
-1@cata,253,56,0	duplicate(Antorcha#SS)	Antorcha#9	844
-1@cata,239,56,0	duplicate(Antorcha#SS)	Antorcha#10	844
-1@cata,71,42,0	duplicate(Antorcha#SS)	Antorcha#11	844
-1@cata,155,14,0	duplicate(Antorcha#SS)	Antorcha#12	844
+1@cata,267,210,0	duplicate(Antorcha#SS)	Antorcha#1::Bobbing Torch#1	844
+1@cata,85,182,0	duplicate(Antorcha#SS)	Antorcha#2::Bobbing Torch#2	844
+1@cata,267,154,0	duplicate(Antorcha#SS)	Antorcha#3::Bobbing Torch#3	844
+1@cata,157,139,0	duplicate(Antorcha#SS)	Antorcha#4::Bobbing Torch#4	844
+1@cata,193,138,0	duplicate(Antorcha#SS)	Antorcha#5::Bobbing Torch#5	844
+1@cata,193,102,0	duplicate(Antorcha#SS)	Antorcha#6::Bobbing Torch#6	844
+1@cata,157,102,0	duplicate(Antorcha#SS)	Antorcha#7::Bobbing Torch#7	844
+1@cata,113,112,0	duplicate(Antorcha#SS)	Antorcha#8::Bobbing Torch#8	844
+1@cata,253,56,0	duplicate(Antorcha#SS)	Antorcha#9::Bobbing Torch#9	844
+1@cata,239,56,0	duplicate(Antorcha#SS)	Antorcha#10::Bobbing Torch#10	844
+1@cata,71,42,0	duplicate(Antorcha#SS)	Antorcha#11::Bobbing Torch#11	844
+1@cata,155,14,0	duplicate(Antorcha#SS)	Antorcha#12::Bobbing Torch#12	844
 
 1@cata,1,1,0	script	ins_baphomet_1f_timer	-1,{
 OnInstanceInit:
@@ -1113,13 +1113,13 @@ OnInstanceInit:
 	disablenpc();
 	end;
 }
-2@cata,79,81,0	duplicate(Sello Magico#SS)	Sello Magico#0	844
-2@cata,123,109,0	duplicate(Sello Magico#SS)	Sello Magico#2	844
-2@cata,123,22,0	duplicate(Sello Magico#SS)	Sello Magico#4	844
-2@cata,35,21,0	duplicate(Sello Magico#SS)	Sello Magico#8	844
-2@cata,35,109,0	duplicate(Sello Magico#SS)	Sello Magico#10	844
+2@cata,79,81,0	duplicate(Sello Magico#SS)	Sello Magico#0::Magical Seal#0	844
+2@cata,123,109,0	duplicate(Sello Magico#SS)	Sello Magico#2::Magical Seal#2	844
+2@cata,123,22,0	duplicate(Sello Magico#SS)	Sello Magico#4::Magical Seal#4	844
+2@cata,35,21,0	duplicate(Sello Magico#SS)	Sello Magico#8::Magical Seal#8	844
+2@cata,35,109,0	duplicate(Sello Magico#SS)	Sello Magico#10::Magical Seal#10	844
 
-2@cata,79,65,0	script	Altar Principal#ss	844,{
+2@cata,79,65,0	script	Altar Principal#ss::The Main Altar#ss	844,{
 	if (('ins_baphomet == 5) && is_party_leader() == true) {
 		mes "Un poder malvado, demasiado terrible para describir, yace bajo el gran altar irradiando un color violeta.";
 		next;
@@ -1129,11 +1129,11 @@ OnInstanceInit:
 		next;
 		specialeffect EF_METEORSTORM;
 		specialeffect EF_METEORSTORM;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Cuidado! Algo... Algo se acerca.";
 		set 'ins_baphomet,6;
 		donpcevent instance_npcname("ins_2f_hero_broad")+"::OnEnable";
-		disablenpc instance_npcname("Altar Principal#ss");
+		disablenpc instance_npcname("The Main Altar#ss");
 		close;
 	}
 	else {
@@ -1145,7 +1145,7 @@ OnInstanceInit:
 	end;
 }
 
-2@cata,80,63,4	script	Alma Heroe Antiguo#2F	411,{
+2@cata,80,63,4	script	Alma Heroe Antiguo#2F::Ancient Hero's Soul#2F	411,{
 	cutin "ins_cata_champ_s",2;
 	if (checkquest(3041)>=0) erasequest 3041;
 	mes "[Alma del Heroe Antiguo]";
@@ -1177,7 +1177,7 @@ OnInstanceInit:
 	}
 
 OnInstanceInit:
-	disablenpc instance_npcname("Alma Heroe Antiguo#2F");
+	disablenpc instance_npcname("Ancient Hero's Soul#2F");
 	end;
 }
 
@@ -1239,7 +1239,7 @@ OnMyMobDead:
 		if (isbegin_quest(3041))
 			erasequest 3041;
 		mapannounce .@map$, "Baphomet: ¡No! ¡No no no! ¡Cómo se atreven estos débiles a derrotarme!... ¡No!!...",bc_map,"0xdb7093";
-		enablenpc instance_npcname("Alma Heroe Antiguo#2F");
+		enablenpc instance_npcname("Ancient Hero's Soul#2F");
 		disablenpc instance_npcname("slave_down");
 		disablenpc instance_npcname("slave_left");
 		disablenpc instance_npcname("slave_right");
@@ -1293,11 +1293,11 @@ OnTimer22000:
 
 OnTimer26000:
 	mapannounce instance_mapname("2@cata"), "Alma del Héroe Antiguo: El poder mágico del sello central se está agotando. Ve al sello central y coloca el poder mágico.",bc_map,"0xFFFF00";
-	enablenpc instance_npcname("Sello Magico#0");
-	disablenpc instance_npcname("Sello Magico#2");
-	disablenpc instance_npcname("Sello Magico#4");
-	disablenpc instance_npcname("Sello Magico#8");
-	disablenpc instance_npcname("Sello Magico#10");
+	enablenpc instance_npcname("Magical Seal#0");
+	disablenpc instance_npcname("Magical Seal#2");
+	disablenpc instance_npcname("Magical Seal#4");
+	disablenpc instance_npcname("Magical Seal#8");
+	disablenpc instance_npcname("Magical Seal#10");
 	donpcevent instance_npcname("ins_2f_hero_pattern_c")+"::OnEnable";
 	stopnpctimer;
 	disablenpc instance_npcname("ins_2f_hero_broad2");
@@ -1370,11 +1370,11 @@ Ongo:
 
 OnDisable:
 	stopnpctimer;
-	disablenpc instance_npcname("Sello Magico#0");
-	disablenpc instance_npcname("Sello Magico#2");
-	disablenpc instance_npcname("Sello Magico#4");
-	disablenpc instance_npcname("Sello Magico#8");
-	disablenpc instance_npcname("Sello Magico#10");
+	disablenpc instance_npcname("Magical Seal#0");
+	disablenpc instance_npcname("Magical Seal#2");
+	disablenpc instance_npcname("Magical Seal#4");
+	disablenpc instance_npcname("Magical Seal#8");
+	disablenpc instance_npcname("Magical Seal#10");
 	donpcevent instance_npcname("ins_2f_hero_pattern")+"::OnDisable";
 	disablenpc instance_npcname("ins_2f_hero_pattern_c");
 	end;
@@ -1408,43 +1408,43 @@ OnTimer70000:
 	switch(rand(1,5)) {
 	case 1:
 		mapannounce instance_mapname("2@cata"), "Alma del Héroe Antiguo: El sello del Altar Principal se está agotando. ¡Fortalece el sello del Altar Principal!",bc_map,"0xFFFF00";
-		enablenpc instance_npcname("Sello Magico#0");
-		disablenpc instance_npcname("Sello Magico#2");
-		disablenpc instance_npcname("Sello Magico#4");
-		disablenpc instance_npcname("Sello Magico#8");
-		disablenpc instance_npcname("Sello Magico#10");
+		enablenpc instance_npcname("Magical Seal#0");
+		disablenpc instance_npcname("Magical Seal#2");
+		disablenpc instance_npcname("Magical Seal#4");
+		disablenpc instance_npcname("Magical Seal#8");
+		disablenpc instance_npcname("Magical Seal#10");
 		break;
 	case 2:
 		mapannounce instance_mapname("2@cata"), "Alma del Héroe Antiguo: El poder mágico del sello a las 2 en punto se está agotando. Ve a las 2 en punto y coloca el poder mágico en el sello.",bc_map,"0xFFFF00";
-		disablenpc instance_npcname("Sello Magico#0");
-		enablenpc instance_npcname("Sello Magico#2");
-		disablenpc instance_npcname("Sello Magico#4");
-		disablenpc instance_npcname("Sello Magico#8");
-		disablenpc instance_npcname("Sello Magico#10");
+		disablenpc instance_npcname("Magical Seal#0");
+		enablenpc instance_npcname("Magical Seal#2");
+		disablenpc instance_npcname("Magical Seal#4");
+		disablenpc instance_npcname("Magical Seal#8");
+		disablenpc instance_npcname("Magical Seal#10");
 		break;
 	case 3:
 		mapannounce instance_mapname("2@cata"), "Alma del Héroe Antiguo: El poder mágico del sello a las 4 en punto se está agotando. Ve a las 4 en punto y coloca el poder mágico en el sello.",bc_map,"0xFFFF00";
-		disablenpc instance_npcname("Sello Magico#0");
-		disablenpc instance_npcname("Sello Magico#2");
-		enablenpc instance_npcname("Sello Magico#4");
-		disablenpc instance_npcname("Sello Magico#8");
-		disablenpc instance_npcname("Sello Magico#10");
+		disablenpc instance_npcname("Magical Seal#0");
+		disablenpc instance_npcname("Magical Seal#2");
+		enablenpc instance_npcname("Magical Seal#4");
+		disablenpc instance_npcname("Magical Seal#8");
+		disablenpc instance_npcname("Magical Seal#10");
 		break;
 	case 4:
 		mapannounce instance_mapname("2@cata"), "Alma del Héroe Antiguo: El poder mágico del sello a las 8 en punto se está agotando. Ve a las 8 en punto y coloca el poder mágico en el sello.",bc_map,"0xFFFF00";
-		disablenpc instance_npcname("Sello Magico#0");
-		disablenpc instance_npcname("Sello Magico#2");
-		disablenpc instance_npcname("Sello Magico#4");
-		enablenpc instance_npcname("Sello Magico#8");
-		disablenpc instance_npcname("Sello Magico#10");
+		disablenpc instance_npcname("Magical Seal#0");
+		disablenpc instance_npcname("Magical Seal#2");
+		disablenpc instance_npcname("Magical Seal#4");
+		enablenpc instance_npcname("Magical Seal#8");
+		disablenpc instance_npcname("Magical Seal#10");
 		break;
 	case 5:
 		mapannounce instance_mapname("2@cata"), "Alma del Héroe Antiguo: El poder mágico del sello a las 10 en punto se está agotando. Ve a las 10 en punto y coloca el poder mágico en el sello.",bc_map,"0xFFFF00";
-		disablenpc instance_npcname("Sello Magico#0");
-		disablenpc instance_npcname("Sello Magico#2");
-		disablenpc instance_npcname("Sello Magico#4");
-		disablenpc instance_npcname("Sello Magico#8");
-		enablenpc instance_npcname("Sello Magico#10");
+		disablenpc instance_npcname("Magical Seal#0");
+		disablenpc instance_npcname("Magical Seal#2");
+		disablenpc instance_npcname("Magical Seal#4");
+		disablenpc instance_npcname("Magical Seal#8");
+		enablenpc instance_npcname("Magical Seal#10");
 	}
 	stopnpctimer;
 	donpcevent instance_npcname("ins_2f_hero_pattern_c")+"::Ongo";

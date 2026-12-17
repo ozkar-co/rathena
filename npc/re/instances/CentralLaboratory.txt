@@ -131,8 +131,8 @@ verus01,149,155,5	script	Civilization Explorer#pa0829_01	4_LGTSCIENCE,{
 		if (select( "Producir una grieta en el tiempo", "Cancelar" ) == 2)
 			close;
 		if (instance_create("Central Laboratory") < 1) {
-			mes "Grupo:" + getpartyname( getcharid(1) ) + "";
-			mes "Líder:" + getpartyleader( getcharid(1) ) + "";
+			mes "Grupo:' + getpartyname( getcharid(1) ) + '";
+			mes "Líder:' + getpartyleader( getcharid(1) ) + '";
 			mes "^0000ffLaboratorio Central ^000000 - Error Desconocido";
 			close;
 		}
@@ -237,8 +237,8 @@ OnInstanceInit:
 1@lab,37,37,3	script	Switch1#	CLEAR_NPC,{
 	.@num = charat( strnpcinfo(1),6 );
 	setarray .@position$[0], "OFF", "ON";
-	mes "[Interruptor" + .@num + "]";
-	mes "El interruptor está actualmente en el" + .@position$[ 'switch_position[.@num] ] + "posición. ¿Qué harás?";
+	mes "[Interruptor' + .@num + ']";
+	mes "El interruptor está actualmente en el' + .@position$[ 'switch_position[.@num] ] + 'posición. ¿Qué harás?";
 	next;
 	'switch_position[.@num] = !( select( "ENCENDIDO","OFF" ) - 1 );
 	close;
@@ -290,7 +290,7 @@ OnInstanceInit:
 	mes "Parece que estás aquí para participar en el experimento de aceleración de partículas.";
 	next;
 	mes "[Investigador Senior]";
-	mes "El código de acceso de hoy es ^0000ff" + .@code + "^000000.";
+	mes "El código de acceso de hoy es ^0000ff' + .@code + '^000000.";
 	mes "El código necesita ser ingresado como un número binario. Usa los interruptores detrás de mí para ingresarlo.";
 	next;
 	mes "[Investigador Senior]";

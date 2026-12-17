@@ -60,7 +60,7 @@ prt_q,252,79,4	script	Doek#a1	8W_SOLDIER,{
 	close;
 }
 
-prt_q,249,79,4	script	Cientifica Doyeon#a1	4_M_MAYOR,{
+prt_q,249,79,4	script	Cientifica Doyeon#a1::Scientist Doyeon#a1	4_M_MAYOR,{
 	if (!checkweight(2104,2)) {
 		mes "- Está lleno de artículos";
 		mes "así que no puedes continuar con la conversación. -";
@@ -371,7 +371,7 @@ prt_q,243,75,3	script	Fortress Entry Warp Portal#1	PORTAL,{
 		mes "Ocurrió un error desconocido.";
 		close;
 	case IE_NOINSTANCE:
-		mes "Mazmorra Conmemorativa" + .@md_name$ + "no existe.";
+		mes "Mazmorra Conmemorativa' + .@md_name$ + 'no existe.";
 		mes "El líder del grupo no ha creado la Mazmorra Conmemorativa.";
 		close;
 	case IE_NOMEMBER:
@@ -425,7 +425,7 @@ dali02,115,61,3	script	Fortress Entry Warp Portal#2	PORTAL,{
 		mes "Ocurrió un error desconocido.";
 		close;
 	case IE_NOINSTANCE:
-		mes "Mazmorra Conmemorativa" + .@md_name$ + "no existe.";
+		mes "Mazmorra Conmemorativa' + .@md_name$ + 'no existe.";
 		mes "El líder del grupo no ha creado la Mazmorra Conmemorativa.";
 		close;
 	case IE_NOMEMBER:
@@ -448,7 +448,7 @@ OnInit:
 	end;
 }
 
-dali02,122,63,2	script	Cientifica Doyeon#a2	4_M_MAYOR,{
+dali02,122,63,2	script	Cientifica Doyeon#a2::Scientist Doyeon#a2	4_M_MAYOR,{
 	if (!checkweight(2104,2)) {
 		mes "- Está lleno de artículos";
 		mes "así que no puedes continuar con la conversación. -";
@@ -903,7 +903,7 @@ OnTouch:
 1@sthc,15,88,0	duplicate(#sthd_move_back_a_1)	#sthd_move_back_a_6	WARPNPC,2,2
 
 // Room entrance
-1@sthb,34,86,1	script	Warp Activado#sthd_mov_1	1_SHADOW_NPC,{
+1@sthb,34,86,1	script	Warp Activado#sthd_mov_1::Activated Warp#sthd_mov_1	1_SHADOW_NPC,{
 	if (select( "No pises en la distorsión.", "Entra en la distorsión." ) == 1) {
 		mes "- Deformación sombría -";
 		mes "- La luz negra está brillando. -";
@@ -925,13 +925,13 @@ OnTouch:
 	end;
 }
 
-1@sthb,84,99,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_2	1_SHADOW_NPC
-1@sthb,24,40,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_3	1_SHADOW_NPC
-1@sthb,206,80,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_4	1_SHADOW_NPC
-1@sthb,147,86,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_5	1_SHADOW_NPC
-1@sthb,179,51,1	duplicate(Warp Activado#sthd_mov_1)	Warp Activado#sthd_mov_6	1_SHADOW_NPC
+1@sthb,84,99,1	duplicate(Activated Warp#sthd_mov_1)	Warp Activado#sthd_mov_2::Activated Warp#sthd_mov_2	1_SHADOW_NPC
+1@sthb,24,40,1	duplicate(Activated Warp#sthd_mov_1)	Warp Activado#sthd_mov_3::Activated Warp#sthd_mov_3	1_SHADOW_NPC
+1@sthb,206,80,1	duplicate(Activated Warp#sthd_mov_1)	Warp Activado#sthd_mov_4::Activated Warp#sthd_mov_4	1_SHADOW_NPC
+1@sthb,147,86,1	duplicate(Activated Warp#sthd_mov_1)	Warp Activado#sthd_mov_5::Activated Warp#sthd_mov_5	1_SHADOW_NPC
+1@sthb,179,51,1	duplicate(Activated Warp#sthd_mov_1)	Warp Activado#sthd_mov_6::Activated Warp#sthd_mov_6	1_SHADOW_NPC
 
-1@sthb,34,85,1	script	Warp Desactivado#sthd_mov_1	4_ENERGY_WHITE,{
+1@sthb,34,85,1	script	Warp Desactivado#sthd_mov_1::Deactivated Warp#sthd_mov_1	4_ENERGY_WHITE,{
 	if (select( "Desactiva la distorsión.", "Activa la distorsión." ) == 1) {
 		mes "- Mueve la fortaleza a un lugar especial -";
 		mes "- Puerta accesible -";
@@ -954,11 +954,11 @@ OnTouch:
 	close;
 }
 
-1@sthb,83,99,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_2	4_ENERGY_WHITE
-1@sthb,24,39,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_3	4_ENERGY_WHITE
-1@sthb,206,79,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_4	4_ENERGY_WHITE
-1@sthb,147,87,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_5	4_ENERGY_WHITE
-1@sthb,178,51,1	duplicate(Warp Desactivado#sthd_mov_1)	Warp Desactivado#sthd_mov_6	4_ENERGY_WHITE
+1@sthb,83,99,1	duplicate(Deactivated Warp#sthd_mov_1)	Warp Desactivado#sthd_mov_2::Deactivated Warp#sthd_mov_2	4_ENERGY_WHITE
+1@sthb,24,39,1	duplicate(Deactivated Warp#sthd_mov_1)	Warp Desactivado#sthd_mov_3::Deactivated Warp#sthd_mov_3	4_ENERGY_WHITE
+1@sthb,206,79,1	duplicate(Deactivated Warp#sthd_mov_1)	Warp Desactivado#sthd_mov_4::Deactivated Warp#sthd_mov_4	4_ENERGY_WHITE
+1@sthb,147,87,1	duplicate(Deactivated Warp#sthd_mov_1)	Warp Desactivado#sthd_mov_5::Deactivated Warp#sthd_mov_5	4_ENERGY_WHITE
+1@sthb,178,51,1	duplicate(Deactivated Warp#sthd_mov_1)	Warp Desactivado#sthd_mov_6::Deactivated Warp#sthd_mov_6	4_ENERGY_WHITE
 
 
 // Spawn in the rooms
@@ -985,7 +985,7 @@ OnTimer2000:
 		end;
 	}
 	stopnpctimer;
-	enablenpc instance_npcname("Tesoro Fortaleza#1");
+	enablenpc instance_npcname("Sky Fortress Gold Treasure#1");
 	end;
 OnMobDead:
 	end;
@@ -1014,7 +1014,7 @@ OnTimer2000:
 		end;
 	}
 	stopnpctimer;
-	enablenpc instance_npcname("Tesoro Fortaleza#2");
+	enablenpc instance_npcname("Sky Fortress Gold Treasure#2");
 	end;
 OnMobDead:
 	end;
@@ -1043,7 +1043,7 @@ OnTimer2000:
 		end;
 	}
 	stopnpctimer;
-	enablenpc instance_npcname("Tesoro Fortaleza#3");
+	enablenpc instance_npcname("Sky Fortress Gold Treasure#3");
 	end;
 OnMobDead:
 	end;
@@ -1072,7 +1072,7 @@ OnTimer2000:
 		end;
 	}
 	stopnpctimer;
-	enablenpc instance_npcname("Tesoro Fortaleza#4");
+	enablenpc instance_npcname("Sky Fortress Gold Treasure#4");
 	end;
 OnMobDead:
 	end;
@@ -1109,7 +1109,7 @@ OnTouch:
 }
 
 // Chest
-1@sthc,66,137,4	script	Tesoro Fortaleza#1	4_TREASURE_BOX,{
+1@sthc,66,137,4	script	Tesoro Fortaleza#1::Sky Fortress Gold Treasure#1	4_TREASURE_BOX,{
 	mes "- Has encontrado -";
 	mes "- la Brillante Caja del Tesoro. -";
 	next;
@@ -1162,16 +1162,16 @@ OnTouch:
 		specialeffect EF_PNEUMA;
 	}
 	getitem .@item_id, 1;
-	mes "- has encontrado el" + getitemname(.@item_id) + ". -";
+	mes "- has encontrado el' + getitemname(.@item_id) + '. -";
 	close;
 OnBar:
 	progressbar_npc "000000",3;
 	end;
 }
 
-1@sthc,116,137,4	duplicate(Tesoro Fortaleza#1)	Tesoro Fortaleza#2	4_TREASURE_BOX
-1@sthc,116,55,4	duplicate(Tesoro Fortaleza#1)	Tesoro Fortaleza#3	4_TREASURE_BOX
-1@sthc,66,55,4	duplicate(Tesoro Fortaleza#1)	Tesoro Fortaleza#4	4_TREASURE_BOX
+1@sthc,116,137,4	duplicate(Sky Fortress Gold Treasure#1)	Tesoro Fortaleza#2::Sky Fortress Gold Treasure#2	4_TREASURE_BOX
+1@sthc,116,55,4	duplicate(Sky Fortress Gold Treasure#1)	Tesoro Fortaleza#3::Sky Fortress Gold Treasure#3	4_TREASURE_BOX
+1@sthc,66,55,4	duplicate(Sky Fortress Gold Treasure#1)	Tesoro Fortaleza#4::Sky Fortress Gold Treasure#4	4_TREASURE_BOX
 
 // Cursed Knight
 1@sthc,16,132,4	script	Sky Fortress Treasure Box	CLEAR_NPC,{
@@ -1254,7 +1254,7 @@ OnKnightB:
 }
 
 // Wind Ghost
-1@sthc,16,54,4	script	Fantasma Viento	CLEAR_NPC,{
+1@sthc,16,54,4	script	Fantasma Viento::Wind Ghost in Experiment	CLEAR_NPC,{
 	if (select( "Examine el tubo de ensayo.", "No examines el tubo de ensayo." ) == 2) {
 		mes "- Estoy seguro de que hay algo -";
 		mes "- extremadamente temible. -";
@@ -2045,10 +2045,10 @@ OnInstanceInit:
 
 	disablenpc instance_npcname("#sthd_key_control");
 
-	disablenpc instance_npcname("Tesoro Fortaleza#1");
-	disablenpc instance_npcname("Tesoro Fortaleza#2");
-	disablenpc instance_npcname("Tesoro Fortaleza#3");
-	disablenpc instance_npcname("Tesoro Fortaleza#4");
+	disablenpc instance_npcname("Sky Fortress Gold Treasure#1");
+	disablenpc instance_npcname("Sky Fortress Gold Treasure#2");
+	disablenpc instance_npcname("Sky Fortress Gold Treasure#3");
+	disablenpc instance_npcname("Sky Fortress Gold Treasure#4");
 	disablenpc instance_npcname("Sky Fortress Treasure Box");
 	disablenpc instance_npcname("Fantasma Viento");
 	disablenpc instance_npcname("Immortal Cursed Knight#");

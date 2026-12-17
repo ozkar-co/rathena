@@ -11,7 +11,7 @@
 // Timeless Item Quests
 // The Owner Of Old Ring
 //============================================================
-payon,157,54,5	script	Una anciana#pa0829	8_F_GRANDMOTHER,{
+payon,157,54,5	script	Una anciana#pa0829::An Old Woman#pa0829	8_F_GRANDMOTHER,{
 	if (!checkweight(1201,1)) {
 		mes "Tienes demasiados tipos de pertenencias. Intentemos de nuevo después de reducir la cantidad de tipos de artículos.";
 		close;
@@ -227,7 +227,7 @@ payon,161,50,1	script	Strong Looking Man#pa829	4_M_ORIENT01,{
 
 // Keaton's Bracelet
 //============================================================
-payon,139,68,4	script	Hombre sombrio#pa0829	4_M_NFDEADMAN,{
+payon,139,68,4	script	Hombre sombrio#pa0829::A dreary man#pa0829	4_M_NFDEADMAN,{
 	if (!checkweight(1201,1)) {
 		mes "Tienes demasiados tipos de pertenencias. Intentemos de nuevo después de reducir los tipos de objetos.";
 		close;
@@ -304,8 +304,8 @@ dali,83,67,5	script	Old Sign#1	4_BOARD3,{
 	if (.@face_miembro > 0)
 		.@string$ =  "con ^ff0044" + .@face_miembro + "fiesta" + ( .@face_miembro > 1 ? "miembros" : "miembros" )  + "^000000";
 	mes "-- Discos Nido de Gusano Facial --";
-	mes "El mejor tiempo pertenece al aventurero ^ff0044" + .@face_name$ + "^000000" + .@string$ + ".";
-	mes "El tiempo récord actual es ^0000ff" + .@time_txt$ + "^000000.";
+	mes "El mejor tiempo pertenece al aventurero ^ff0044' + .@face_name$ + '^000000' + .@string$ + '.";
+	mes "El tiempo récord actual es ^0000ff' + .@time_txt$ + '^000000.";
 	close;
 
 OnInit:
@@ -455,7 +455,7 @@ dali,72,55,4	script	Interdimensional Device	CLEAR_NPC,{
 	next;
 	select("¡Espera! Es un malentendido.");
 	cutin "",255;
-	mes "[" + .@player_name$ + "]";
+	mes "[' + .@player_name$ + ']";
 	mes "¡No! ¡Creo que estás equivocado! No somos cazarrecompensas...";
 	unittalk .@account_id, .@player_name$ + ": ¡No! ¡Creo que estás equivocado! No somos cazarrecompensas...";
 	next;
@@ -466,7 +466,7 @@ dali,72,55,4	script	Interdimensional Device	CLEAR_NPC,{
 	next;
 	select("¿Gusano de cara?");
 	cutin "",255;
-	mes "[" + .@player_name$ + "]";
+	mes "[' + .@player_name$ + ']";
 	mes "¿Faceworm? Nunca había oído hablar de ello.";
 	unittalk .@account_id, .@player_name$ + ": ¿Gusano de cara? Nunca había oído hablar de eso.";
 	close2;
@@ -693,7 +693,7 @@ OnInstanceInit:
 	next;
 	select("El grande, justo antes...");
 	cutin "",255;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "¿El grande que justo vimos antes es un jefe aquí?";
 	unittalk getcharid(3), strcharinfo(0) + ": ¿El grande que justo vimos antes es un jefe aquí?";
 	next;
@@ -2571,7 +2571,7 @@ OnInstanceInit:
 
 // Instance Treasures :: in_face_t
 //============================================================
-1@face,183,314,3	script	Caja Princ. Merc.#1	4_TREASURE_BOX,{
+1@face,183,314,3	script	Caja Princ. Merc.#1::Merchant Prince's Box#1	4_TREASURE_BOX,{
 	specialeffect EF_COIN;
 	hideonnpc instance_npcname(strnpcinfo(0));
 	initnpctimer;
@@ -2709,32 +2709,32 @@ OnInstanceInit:
 	hideonnpc instance_npcname(strnpcinfo(0));
 	end;
 }
-1@face,164,343,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#2	4_TREASURE_BOX
-1@face,31,364,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#3	4_TREASURE_BOX
-1@face,26,290,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#4	4_TREASURE_BOX
-1@face,56,269,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#5	4_TREASURE_BOX
-1@face,80,213,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#6	4_TREASURE_BOX
-1@face,51,174,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#7	4_TREASURE_BOX
-1@face,261,62,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#8	4_TREASURE_BOX
-1@face,70,36,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#9	4_TREASURE_BOX
-1@face,182,51,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#10	4_TREASURE_BOX
-1@face,128,139,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#11	4_TREASURE_BOX
-1@face,108,232,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#12	4_TREASURE_BOX
-1@face,117,303,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#13	4_TREASURE_BOX
-1@face,134,294,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#14	4_TREASURE_BOX
-1@face,152,159,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#15	4_TREASURE_BOX
-1@face,177,208,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#16	4_TREASURE_BOX
-1@face,260,220,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#17	4_TREASURE_BOX
-1@face,216,357,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#18	4_TREASURE_BOX
-1@face,310,263,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#19	4_TREASURE_BOX
-1@face,307,158,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#20	4_TREASURE_BOX
-1@face,307,56,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#21	4_TREASURE_BOX
-1@face,240,64,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#22	4_TREASURE_BOX
-1@face,214,90,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#23	4_TREASURE_BOX
-1@face,237,108,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#24	4_TREASURE_BOX
-1@face,284,165,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#25	4_TREASURE_BOX
-1@face,184,363,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#26	4_TREASURE_BOX
-1@face,48,220,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#27	4_TREASURE_BOX
+1@face,164,343,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#2::Merchant Prince's Box#2	4_TREASURE_BOX
+1@face,31,364,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#3::Merchant Prince's Box#3	4_TREASURE_BOX
+1@face,26,290,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#4::Merchant Prince's Box#4	4_TREASURE_BOX
+1@face,56,269,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#5::Merchant Prince's Box#5	4_TREASURE_BOX
+1@face,80,213,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#6::Merchant Prince's Box#6	4_TREASURE_BOX
+1@face,51,174,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#7::Merchant Prince's Box#7	4_TREASURE_BOX
+1@face,261,62,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#8::Merchant Prince's Box#8	4_TREASURE_BOX
+1@face,70,36,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#9::Merchant Prince's Box#9	4_TREASURE_BOX
+1@face,182,51,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#10::Merchant Prince's Box#10	4_TREASURE_BOX
+1@face,128,139,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#11::Merchant Prince's Box#11	4_TREASURE_BOX
+1@face,108,232,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#12::Merchant Prince's Box#12	4_TREASURE_BOX
+1@face,117,303,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#13::Merchant Prince's Box#13	4_TREASURE_BOX
+1@face,134,294,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#14::Merchant Prince's Box#14	4_TREASURE_BOX
+1@face,152,159,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#15::Merchant Prince's Box#15	4_TREASURE_BOX
+1@face,177,208,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#16::Merchant Prince's Box#16	4_TREASURE_BOX
+1@face,260,220,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#17::Merchant Prince's Box#17	4_TREASURE_BOX
+1@face,216,357,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#18::Merchant Prince's Box#18	4_TREASURE_BOX
+1@face,310,263,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#19::Merchant Prince's Box#19	4_TREASURE_BOX
+1@face,307,158,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#20::Merchant Prince's Box#20	4_TREASURE_BOX
+1@face,307,56,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#21::Merchant Prince's Box#21	4_TREASURE_BOX
+1@face,240,64,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#22::Merchant Prince's Box#22	4_TREASURE_BOX
+1@face,214,90,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#23::Merchant Prince's Box#23	4_TREASURE_BOX
+1@face,237,108,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#24::Merchant Prince's Box#24	4_TREASURE_BOX
+1@face,284,165,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#25::Merchant Prince's Box#25	4_TREASURE_BOX
+1@face,184,363,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#26::Merchant Prince's Box#26	4_TREASURE_BOX
+1@face,48,220,3	duplicate(Merchant Prince's Box#1)	Caja Princ. Merc.#27::Merchant Prince's Box#27	4_TREASURE_BOX
 
 // Instance GM Function :: in_face_ad
 //==========================================
@@ -2798,7 +2798,7 @@ OnInstanceInit:
 }
 
 1@face,3,1,3	script	#forestspiritboss1	CLEAR_NPC,{
-	mes "" + getmapusers('map_name$) + "gente.";
+	mes "' + getmapusers('map_name$) + 'gente.";
 	if (callfunc("F_GM_NPC",1854,0) == 1) {
 		mes "[Jefe Gerente]";
 		mes "¿A qué hora te gustaría regresar?";

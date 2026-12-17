@@ -40,7 +40,7 @@
 //----------------------------------------------------------------------------
 // Kain Himere
 //----------------------------------------------------------------------------
-airplane,47,61,7	script	Tripulante	4_M_ZONDAOYAJI,{
+airplane,47,61,7	script	Tripulante::Crewman	4_M_ZONDAOYAJI,{
 	mes "[Kain Himere]";
 	if (kain_ticket == 4) {
 		mes "Ah...";
@@ -1070,7 +1070,7 @@ function	script	F_Cherno	{
 //----------------------------------------------------------------------------
 // Unidentified Machine
 //----------------------------------------------------------------------------
-ein_in01,122,103,5	script	Máq. desconocida#ein	HIDDEN_NPC,{
+ein_in01,122,103,5	script	Máq. desconocida#ein::Unidentified Machine#ein	HIDDEN_NPC,{
 	mes "^3355FFEs...";
 	mes "Es realmente";
 	mes "de aspecto extraño";
@@ -1082,7 +1082,7 @@ ein_in01,122,103,5	script	Máq. desconocida#ein	HIDDEN_NPC,{
 //----------------------------------------------------------------------------
 // Mirror
 //----------------------------------------------------------------------------
-ein_in01,121,99,3	script	Espejo#ein	HIDDEN_NPC,{
+ein_in01,121,99,3	script	Espejo#ein::Mirror#ein	HIDDEN_NPC,{
 	if (kain_ticket == 8) {
 		mes "^3355FFEs un espejo.";
 		mes "Entonces, por supuesto el";
@@ -1203,7 +1203,7 @@ ein_in01,121,99,3	script	Espejo#ein	HIDDEN_NPC,{
 //----------------------------------------------------------------------------
 // Tree from Einbech
 //----------------------------------------------------------------------------
-einbech,45,113,5	script	Árbol#t1-1::Tree	HIDDEN_NPC,{
+einbech,45,113,5	script	Árbol#t1-1::Tree#t1-1	HIDDEN_NPC,{
 	if (kain_ticket == 11) {
 		mes "^3355FFTe agachas";
 		mes "debajo del árbol y";
@@ -1390,14 +1390,14 @@ L_Diary:
 	mes "Tarsha, aunque sea por un momento.^000000";
 	return;
 }
-einbech,36,100,5	duplicate(Tree)	Árbol#t1-2	HIDDEN_NPC
-einbech,44,90,5	duplicate(Tree)	Árbol#t1-3	HIDDEN_NPC
-einbech,53,94,5	duplicate(Tree)	Árbol#t1-4	HIDDEN_NPC
+einbech,36,100,5	duplicate(Tree)	Árbol#t1-2::Tree#t1-2	HIDDEN_NPC
+einbech,44,90,5	duplicate(Tree)	Árbol#t1-3::Tree#t1-3	HIDDEN_NPC
+einbech,53,94,5	duplicate(Tree)	Árbol#t1-4::Tree#t1-4	HIDDEN_NPC
 
 //----------------------------------------------------------------------------
 // Expert Repairman
 //----------------------------------------------------------------------------
-ein_in01,117,80,5	script	Máq. desconocida#as	HIDDEN_NPC,{
+ein_in01,117,80,5	script	Máq. desconocida#as::Unidentified Machine#as	HIDDEN_NPC,{
 	if (kain_ticket > 12) {
 		mes "["+strcharinfo(0)+"]";
 		mes "Esto es el";
@@ -1417,7 +1417,7 @@ ein_in01,117,80,5	script	Máq. desconocida#as	HIDDEN_NPC,{
 				.@total = .@total + @inventorylist_attribute[.@i];
 			mes "*Bip-*";
 			mes "Tienes un total";
-			mes "of " + .@total + "artículos dañados.";
+			mes "of ' + .@total + 'artículos dañados.";
 			mes "¿Debería repararlos?";
 			next;
 			if (select("Yes", "No") == 1) {
@@ -1462,7 +1462,7 @@ ein_in01,117,80,5	script	Máq. desconocida#as	HIDDEN_NPC,{
 //----------------------------------------------------------------------------
 // Captain Ferlock :: lght_ymir
 //----------------------------------------------------------------------------
-airplane,236,163,5	script	Cap. aeronave#03	4_M_REINDEER,{
+airplane,236,163,5	script	Cap. aeronave#03::Airship Captain#03	4_M_REINDEER,{
 	cutin "fly_trock.bmp",2;
 	mes "[Ferlock]";
 	if (hg_ma1 == 3 || hg_ma1 == 4) {
@@ -2742,7 +2742,7 @@ OnTouch_:
 }
 
 // OzRo: restored extract from quests_airship.txt.disabled_maps_extract
-airplane_01,1,1,0	script	Aeronave#airplane02	-1,{
+airplane_01,1,1,0	script	Aeronave#airplane02::Airship#airplane02	-1,{
 	end;
 OnEnable:
 	initnpctimer;
@@ -2804,11 +2804,11 @@ OnTimer58000:
 	mapannounce "airplane_01", "Captain Tarlock: What?! I've got to stop them!",bc_map,0x70DBDB;
 	end;
 OnTimer63000:
-	hideonnpc "Cap. aeronave#01";
-	hideoffnpc "Cap. aeronave#02";
+	hideonnpc "Airship Captain#01";
+	hideoffnpc "Airship Captain#02";
 	end;
 OnTimer68000:
-	emotion ET_ANGER, getnpcid(0, "Cap. aeronave#02");
+	emotion ET_ANGER, getnpcid(0, "Airship Captain#02");
 	mapannounce "airplane_01", "Captain Tarlock: You ugly, godforsaken creatures... Get off my ship!",bc_map,0x70DBDB;
 	end;
 OnTimer73000:
@@ -2874,15 +2874,15 @@ OnTimer87000:
 	specialeffect EF_SUI_EXPLOSION,AREA,"boom7#airplane";
 	end;
 OnTimer88000:
-	emotion ET_ANGER, getnpcid(0, "Cap. aeronave#02");
+	emotion ET_ANGER, getnpcid(0, "Airship Captain#02");
 	mapannounce "airplane_01", "Captain Tarlock: You dirty monsters are dealing with this ship's captain...",bc_map,0x70DBDB;
 	end;
 OnTimer93000:
-	emotion ET_ANGER, getnpcid(0, "Cap. aeronave#02");
+	emotion ET_ANGER, getnpcid(0, "Airship Captain#02");
 	mapannounce "airplane_01", "Captain Tarlock: I'll protect this ship and my crew with my life!",bc_map,0x70DBDB;
 	end;
 OnTimer98000:
-	emotion ET_HNG, getnpcid(0, "Cap. aeronave#02");
+	emotion ET_HNG, getnpcid(0, "Airship Captain#02");
 	mapannounce "airplane_01", "Captain Tarlock: Here goes! Special Exodus Joker XIII Doom Rifle!",bc_map,0x70DBDB;
 	end;
 OnTimer103000:
@@ -2930,7 +2930,7 @@ OnTimer108000:
 	killmonster "airplane_01","Airship#airplane02::OnCaptainMobDead";
 	end;
 OnTimer113000:
-	emotion ET_HNG, getnpcid(0, "Cap. aeronave#02");
+	emotion ET_HNG, getnpcid(0, "Airship Captain#02");
 	mapannounce "airplane_01","Captain Tarlock: Filthy animals! Stop ruining my ship!",bc_map,0x70DBDB;
 	end;
 OnTimer118000:
@@ -2990,23 +2990,23 @@ OnTimer127000:
 	specialeffect EF_SUI_EXPLOSION,AREA,"boom7#airplane";
 	end;
 OnTimer128000:
-	emotion ET_FRET, getnpcid(0, "Cap. aeronave#02");
+	emotion ET_FRET, getnpcid(0, "Airship Captain#02");
 	mapannounce "airplane_01", "Captain Tarlock: There's... Too many to handle!",bc_map,0x70DBDB;
 	end;
 OnTimer133000:
 	mapannounce "airplane_01", "Pilot: Captain, sir, the situation is getting critical!",bc_map,0x00FF00;
 	end;
 OnTimer138000:
-	emotion ET_SWEAT, getnpcid(0, "Cap. aeronave#02");
+	emotion ET_SWEAT, getnpcid(0, "Airship Captain#02");
 	mapannounce "airplane_01", "Captain Tarlock: We'll need all the help we can get!",bc_map,0x70DBDB;
 	end;
 OnTimer143000:
-	emotion ET_SORRY, getnpcid(0, "Cap. aeronave#02");
+	emotion ET_SORRY, getnpcid(0, "Airship Captain#02");
 	mapannounce "airplane_01", "Captain Tarlock: All hands and any passenger who can fight! We've got to drive away these monsters!",bc_map,0x70DBDB;
 	end;
 OnTimer148000:
-	hideonnpc "Cap. aeronave#02";
-	hideoffnpc "Cap. aeronave#01";
+	hideonnpc "Airship Captain#02";
+	hideoffnpc "Airship Captain#01";
 	end;
 OnTimer400000:
 	killmonster "airplane_01","Airship#airplane02::OnMyMobDead";
@@ -3081,7 +3081,7 @@ OnCaptainMobDead:
 	end;
 }
 
-airplane_01,246,54,3	script	Cap. aeronave#02	4_M_REINDEER,{
+airplane_01,246,54,3	script	Cap. aeronave#02::Airship Captain#02	4_M_REINDEER,{
 	cutin "fly_felrock",2;
 	mes "[Tarlock]";
 	mes "Yo soy Tarlock,";
@@ -3094,7 +3094,7 @@ airplane_01,246,54,3	script	Cap. aeronave#02	4_M_REINDEER,{
 	end;
 	
 OnInit:
-	hideonnpc "Cap. aeronave#02";
+	hideonnpc "Airship Captain#02";
 	end;
 }
 
@@ -3120,7 +3120,7 @@ airplane_01,234,65,0	script	boom9#airplane	HIDDEN_WARP_NPC,{ end; }
 
 airplane_01,227,67,0	script	boom10#airplane	HIDDEN_WARP_NPC,{ end; }
 
-airplane_01,238,154,3	script	Cap. aeronave#01	4_M_REINDEER,{
+airplane_01,238,154,3	script	Cap. aeronave#01::Airship Captain#01	4_M_REINDEER,{
 	cutin "fly_felrock",2;
 	mes "[Tarlock]";
 	mes "Yo soy Tarlock,";

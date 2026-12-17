@@ -10,7 +10,7 @@
 //= 1.2 Added Flaming Basin and Doom Prayers quests. [Capuche]
 //============================================================
 
-moro_vol,94,110,5	script	Guardiana Nidhogg#143nyd01	4_F_NYDHOG,{
+moro_vol,94,110,5	script	Guardiana Nidhogg#143nyd01::Guardian Nidhogg#143nyd01	4_F_NYDHOG,{
 	mes "[Nidhogg]";
 	if (ep4_3_mockill == 0) {
 		mes "Pronto enfrentaremos una guerra decisiva.";
@@ -96,7 +96,7 @@ OnTimer60000:
 		initnpctimer;
 	}
 	else
-		donpcevent "Guardiana Nidhogg#143nyd01::OnStop";
+		donpcevent "Guardian Nidhogg#143nyd01::OnStop";
 	end;
 OnStop:
 	stopnpctimer;
@@ -114,7 +114,7 @@ OnInit:
 	end;
 OnInterIfInitOnce:
 	if ($ep143_3_expbuff == 1)
-		donpcevent "Guardiana Nidhogg#143nyd01::OnEventOn";
+		donpcevent "Guardian Nidhogg#143nyd01::OnEventOn";
 	end;
 }
 
@@ -135,12 +135,12 @@ OnTimer11500:
 	announce " ", bc_all, "0xFF0000";
 	end;
 OnTimer12000:
-	donpcevent "Guardiana Nidhogg#143nyd01::OnEventOn";
+	donpcevent "Guardian Nidhogg#143nyd01::OnEventOn";
 	stopnpctimer;
 	end;
 }
 
-moro_vol,98,107,3	script	Erudito mágico#143avt01	4_M_FAIRYAVANT,{
+moro_vol,98,107,3	script	Erudito mágico#143avt01::Magic Scholar#143avt01	4_M_FAIRYAVANT,{
 	if (checkweight(1304,3) == 0) {
 		mes "Estás llevando demasiados objetos para continuar con la misión.";
 		mes "Por favor, haz espacio en tu inventario.";
@@ -416,7 +416,7 @@ OnInit:
 	end;
 }
 
-moro_vol,108,88,5	script	Cmdte. Hibba Agip#14301	4_M_REDSWORD,{
+moro_vol,108,88,5	script	Cmdte. Hibba Agip#14301::Commander Hibba Agip#14301	4_M_REDSWORD,{
 	cutin "ep13_captin_edq.bmp",2;
 	mes "[Hibba Agip]";
 	if (ep14_3_mors01 == 0 || BaseLevel < 160) {
@@ -601,7 +601,7 @@ OnInit:
 	end;
 }
 
-moro_vol,110,90,3	script	Ayudante Abidal#14302	4_M_SAGE_C,{
+moro_vol,110,90,3	script	Ayudante Abidal#14302::Adjutant Abidal#14302	4_M_SAGE_C,{
 	switch( checkquest(7599,PLAYTIME) ) {
 	case -1:
 		switch( checkquest(7594,HUNTING) ) {
@@ -1036,7 +1036,7 @@ function	script	kick_mob	{
 	return;
 }
 
-moro_vol,88,107,5	script	Erudito Dophe#143vol01	4_F_FAIRYKID5,{
+moro_vol,88,107,5	script	Erudito Dophe#143vol01::Magic Scholar Dophe#143vol01	4_F_FAIRYKID5,{
  	mes "[Dophe]";
  	mes "Un humano, ya veo.";
  	mes "Mirándote, no puedo evitar reflexionar sobre nuestra situación.";
@@ -1065,14 +1065,14 @@ moro_vol,88,107,5	script	Erudito Dophe#143vol01	4_F_FAIRYKID5,{
 	close;
 }
 
-moro_vol,87,104,5	script	Erudito Konpana#143vol02	4_M_FAIRYKID5,{
+moro_vol,87,104,5	script	Erudito Konpana#143vol02::Magic Scholar Konpana#143vol02	4_M_FAIRYKID5,{
 	mes "[Konpana]";
 	mes "Este lugar no es nada como lo había imaginado.";
 	mes "¿Realmente ningún campo de hierba o bosque?";
 	close;
 }
 
-moro_vol,88,102,6	script	Erudito Makia#143vol03	4_M_FAIRYKID3,{
+moro_vol,88,102,6	script	Erudito Makia#143vol03::Magic Scholar Makia#143vol03	4_M_FAIRYKID3,{
 	mes "[Makia]";
 	mes "Este lugar está invadido por criaturas extrañas.";
 	mes "En todas partes está ardiendo con fuego, pero el aire no es asfixiante.";
@@ -1080,17 +1080,17 @@ moro_vol,88,102,6	script	Erudito Makia#143vol03	4_M_FAIRYKID3,{
 	close;
 }
 
-moro_vol,104,109,0	script	Laphine combate#sol01	4_M_FAIRYSOLDIER,{ end; }
-moro_vol,106,109,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol02	4_M_FAIRYSOLDIER
-moro_vol,108,109,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol03	4_M_FAIRYSOLDIER
-moro_vol,104,107,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol04	4_M_FAIRYSOLDIER
-moro_vol,106,107,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol05	4_M_FAIRYSOLDIER
-moro_vol,108,107,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol06	4_M_FAIRYSOLDIER
-moro_vol,104,105,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol07	4_M_FAIRYSOLDIER
-moro_vol,106,105,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol08	4_M_FAIRYSOLDIER
-moro_vol,108,105,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol09	4_M_FAIRYSOLDIER
+moro_vol,104,109,0	script	Laphine combate#sol01::Combat Laphine#sol01	4_M_FAIRYSOLDIER,{ end; }
+moro_vol,106,109,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol02::Combat Laphine#sol02	4_M_FAIRYSOLDIER
+moro_vol,108,109,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol03::Combat Laphine#sol03	4_M_FAIRYSOLDIER
+moro_vol,104,107,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol04::Combat Laphine#sol04	4_M_FAIRYSOLDIER
+moro_vol,106,107,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol05::Combat Laphine#sol05	4_M_FAIRYSOLDIER
+moro_vol,108,107,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol06::Combat Laphine#sol06	4_M_FAIRYSOLDIER
+moro_vol,104,105,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol07::Combat Laphine#sol07	4_M_FAIRYSOLDIER
+moro_vol,106,105,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol08::Combat Laphine#sol08	4_M_FAIRYSOLDIER
+moro_vol,108,105,0	duplicate(Combat Laphine#sol01)	Laphine combate#sol09::Combat Laphine#sol09	4_M_FAIRYSOLDIER
 
-moro_vol,106,111,3	script	Cmdte. de batalla#sol10	4_M_FAIRYSOLDIER,3,3,{
+moro_vol,106,111,3	script	Cmdte. de batalla#sol10::Battle Commander#sol10	4_M_FAIRYSOLDIER,3,3,{
 	mes "[Comandante Laphine]";
 	mes "Estamos en el proceso de reagruparnos para la próxima batalla.";
 	mes "Por favor, no nos molesten.";
@@ -1145,7 +1145,7 @@ OnInit:
 	end;
 }
 
-moro_vol,101,102,0	script	Mago Laphine#wsol01	4_F_FAIRY2,{
+moro_vol,101,102,0	script	Mago Laphine#wsol01::Laphine Magician#wsol01	4_F_FAIRY2,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "...Freeze them all! Freeze!";
@@ -1160,7 +1160,7 @@ moro_vol,101,102,0	script	Mago Laphine#wsol01	4_F_FAIRY2,{
 	end;
 }
 
-moro_vol,103,102,0	script	Mago Laphine#wsol02	4_F_MORAFINE1,{
+moro_vol,103,102,0	script	Mago Laphine#wsol02::Laphine Magician#wsol02	4_F_MORAFINE1,{
 	if (rand(1,5) == 5)
 		npctalk "Shush.";
 	else
@@ -1168,7 +1168,7 @@ moro_vol,103,102,0	script	Mago Laphine#wsol02	4_F_MORAFINE1,{
 	end;
 }
 
-moro_vol,105,102,0	script	Mago Laphine#wsol03	4_M_FAIRYKID5,{
+moro_vol,105,102,0	script	Mago Laphine#wsol03::Laphine Magician#wsol03	4_M_FAIRYKID5,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "Those Humans behind us are bothering me.";
@@ -1183,7 +1183,7 @@ moro_vol,105,102,0	script	Mago Laphine#wsol03	4_M_FAIRYKID5,{
 	end;
 }
 
-moro_vol,107,102,0	script	Mago Laphine#wsol04	4_F_FAIRYKID5,{
+moro_vol,107,102,0	script	Mago Laphine#wsol04::Laphine Magician#wsol04	4_F_FAIRYKID5,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "I'm nervous.";
@@ -1198,7 +1198,7 @@ moro_vol,107,102,0	script	Mago Laphine#wsol04	4_F_FAIRYKID5,{
 	end;
 }
 
-moro_vol,109,102,0	script	Mago Laphine#wsol05	4_M_FAIRYKID5,{
+moro_vol,109,102,0	script	Mago Laphine#wsol05::Laphine Magician#wsol05	4_M_FAIRYKID5,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "I'm trying to remember to fire the moment I see the enemy.";
@@ -1213,7 +1213,7 @@ moro_vol,109,102,0	script	Mago Laphine#wsol05	4_M_FAIRYKID5,{
 	end;
 }
 
-moro_vol,93,128,1	script	Laphine combate#line01	4_M_FAIRYSOLDIER2,2,3,{
+moro_vol,93,128,1	script	Laphine combate#line01::Combat Laphine#line01	4_M_FAIRYSOLDIER2,2,3,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "Yeah, yeah~";
@@ -1238,14 +1238,14 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,96,130,1	duplicate(Combat Laphine#line01)	Laphine combate#line02	4_M_FAIRYSOLDIER2
-moro_vol,99,131,1	duplicate(Combat Laphine#line01)	Laphine combate#line03	4_M_FAIRYSOLDIER2,2,3
-moro_vol,102,132,7	duplicate(Combat Laphine#line01)	Laphine combate#line04	4_M_FAIRYSOLDIER
-moro_vol,105,132,7	duplicate(Combat Laphine#line01)	Laphine combate#line05	4_F_FAIRYSOLDIER,2,3
-moro_vol,108,131,7	duplicate(Combat Laphine#line01)	Laphine combate#line06	4_M_FAIRYSOLDIER2
-moro_vol,111,129,7	duplicate(Combat Laphine#line01)	Laphine combate#line07	4_M_FAIRYSOLDIER,2,3
+moro_vol,96,130,1	duplicate(Combat Laphine#line01)	Laphine combate#line02::Combat Laphine#line02	4_M_FAIRYSOLDIER2
+moro_vol,99,131,1	duplicate(Combat Laphine#line01)	Laphine combate#line03::Combat Laphine#line03	4_M_FAIRYSOLDIER2,2,3
+moro_vol,102,132,7	duplicate(Combat Laphine#line01)	Laphine combate#line04::Combat Laphine#line04	4_M_FAIRYSOLDIER
+moro_vol,105,132,7	duplicate(Combat Laphine#line01)	Laphine combate#line05::Combat Laphine#line05	4_F_FAIRYSOLDIER,2,3
+moro_vol,108,131,7	duplicate(Combat Laphine#line01)	Laphine combate#line06::Combat Laphine#line06	4_M_FAIRYSOLDIER2
+moro_vol,111,129,7	duplicate(Combat Laphine#line01)	Laphine combate#line07::Combat Laphine#line07	4_M_FAIRYSOLDIER,2,3
 
-moro_vol,85,117,1	script	Laphine combate#line11	4_F_FAIRYSOLDIER,2,2,{
+moro_vol,85,117,1	script	Laphine combate#line11::Combat Laphine#line11	4_F_FAIRYSOLDIER,2,2,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "Yeah, yeah~";
@@ -1271,14 +1271,14 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,89,118,1	duplicate(Combat Laphine#line11)	Laphine combate#line12	4_M_FAIRYSOLDIER
-moro_vol,92,119,7	duplicate(Combat Laphine#line11)	Laphine combate#line13	4_M_FAIRYSOLDIER,2,2
-moro_vol,96,119,7	duplicate(Combat Laphine#line11)	Laphine combate#line14	4_M_FAIRYSOLDIER2
-moro_vol,100,117,7	duplicate(Combat Laphine#line11)	Laphine combate#line15	4_M_FAIRYSOLDIER,2,2
-moro_vol,107,118,7	duplicate(Combat Laphine#line11)	Laphine combate#line17	4_F_FAIRYSOLDIER,2,2
-moro_vol,114,114,7	duplicate(Combat Laphine#line11)	Laphine combate#line19	4_M_FAIRYSOLDIER2,2,2
+moro_vol,89,118,1	duplicate(Combat Laphine#line11)	Laphine combate#line12::Combat Laphine#line12	4_M_FAIRYSOLDIER
+moro_vol,92,119,7	duplicate(Combat Laphine#line11)	Laphine combate#line13::Combat Laphine#line13	4_M_FAIRYSOLDIER,2,2
+moro_vol,96,119,7	duplicate(Combat Laphine#line11)	Laphine combate#line14::Combat Laphine#line14	4_M_FAIRYSOLDIER2
+moro_vol,100,117,7	duplicate(Combat Laphine#line11)	Laphine combate#line15::Combat Laphine#line15	4_M_FAIRYSOLDIER,2,2
+moro_vol,107,118,7	duplicate(Combat Laphine#line11)	Laphine combate#line17::Combat Laphine#line17	4_F_FAIRYSOLDIER,2,2
+moro_vol,114,114,7	duplicate(Combat Laphine#line11)	Laphine combate#line19::Combat Laphine#line19	4_M_FAIRYSOLDIER2,2,2
 
-moro_vol,103,118,1	script	Laphine combate#line16	4_F_FAIRYSOLDIER,{
+moro_vol,103,118,1	script	Laphine combate#line16::Combat Laphine#line16	4_F_FAIRYSOLDIER,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "The Sapphas had better not flank us.";
@@ -1293,7 +1293,7 @@ moro_vol,103,118,1	script	Laphine combate#line16	4_F_FAIRYSOLDIER,{
 	end;
 }
 
-moro_vol,110,117,7	duplicate(Combat Laphine#line16)	Laphine combate#line18	4_M_FAIRYSOLDIER2
+moro_vol,110,117,7	duplicate(Combat Laphine#line16)	Laphine combate#line18::Combat Laphine#line18	4_M_FAIRYSOLDIER2
 
 moro_vol,104,86,3	script	Ryoson#14304	4_M_ALCHE_A,{
 	mes "[Ryoson]";
@@ -1310,7 +1310,7 @@ moro_vol,104,86,3	script	Ryoson#14304	4_M_ALCHE_A,{
 	close;
 }
 
-moro_vol,101,87,5	script	Caballero R-M#mid01	4_M_KNIGHT_BLACK,{
+moro_vol,101,87,5	script	Caballero R-M#mid01::Rune-Midgarts Knight#mid01	4_M_KNIGHT_BLACK,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "...";
@@ -1325,7 +1325,7 @@ moro_vol,101,87,5	script	Caballero R-M#mid01	4_M_KNIGHT_BLACK,{
 	end;
 }
 
-moro_vol,101,85,5	script	Caballero R-M#mid02	4_M_KNIGHT_GOLD,{
+moro_vol,101,85,5	script	Caballero R-M#mid02::Rune-Midgarts Knight#mid02	4_M_KNIGHT_GOLD,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "I'm here to protect important personnel.";
@@ -1340,7 +1340,7 @@ moro_vol,101,85,5	script	Caballero R-M#mid02	4_M_KNIGHT_GOLD,{
 	end;
 }
 
-moro_vol,103,83,1	script	Caballero R-M#mid03	4_M_KNIGHT_SILVER,{
+moro_vol,103,83,1	script	Caballero R-M#mid03::Rune-Midgarts Knight#mid03	4_M_KNIGHT_SILVER,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "Ryoson, no one's going to bite ya. Don't be so afraid.";
@@ -1377,7 +1377,7 @@ moro_vol,110,83,3	script	Hugh#14305	4_M_LGTGUARD,{
 	close;
 }
 
-moro_vol,108,81,7	script	Élite Schwarzwald#sch01	4_M_EIN_SOLDIER,{
+moro_vol,108,81,7	script	Élite Schwarzwald#sch01::Schwarzwald Elite#sch01	4_M_EIN_SOLDIER,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "For the glory of Schwarzwald!";
@@ -1392,7 +1392,7 @@ moro_vol,108,81,7	script	Élite Schwarzwald#sch01	4_M_EIN_SOLDIER,{
 	end;
 }
 
-moro_vol,111,80,1	script	Élite Schwarzwald#sch02	4_M_EIN_SOLDIER,{
+moro_vol,111,80,1	script	Élite Schwarzwald#sch02::Schwarzwald Elite#sch02	4_M_EIN_SOLDIER,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "For the glory of Schwarzwald!";
@@ -1407,7 +1407,7 @@ moro_vol,111,80,1	script	Élite Schwarzwald#sch02	4_M_EIN_SOLDIER,{
 	end;
 }
 
-moro_vol,113,81,3	script	Élite Schwarzwald#sch03	4_M_EIN_SOLDIER,{
+moro_vol,113,81,3	script	Élite Schwarzwald#sch03::Schwarzwald Elite#sch03	4_M_EIN_SOLDIER,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "Sigh.";
@@ -1434,7 +1434,7 @@ moro_vol,118,86,5	script	Henjinne#14306	4_M_RACHMAN1,{
 	close;
 }
 
-moro_vol,116,84,7	script	Cruzado Arunafeltz#aru01	4_M_TRAINEE,{
+moro_vol,116,84,7	script	Cruzado Arunafeltz#aru01::Arunafeltz Crusader#aru01	4_M_TRAINEE,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "Everything is Her will.";
@@ -1449,7 +1449,7 @@ moro_vol,116,84,7	script	Cruzado Arunafeltz#aru01	4_M_TRAINEE,{
 	end;
 }
 
-moro_vol,118,83,7	script	Cruzado Arunafeltz#aru02	4_F_MASK,{
+moro_vol,118,83,7	script	Cruzado Arunafeltz#aru02::Arunafeltz Crusader#aru02	4_F_MASK,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "Everything is Her will.";
@@ -1464,7 +1464,7 @@ moro_vol,118,83,7	script	Cruzado Arunafeltz#aru02	4_F_MASK,{
 	end;
 }
 
-moro_vol,121,84,1	script	Cruzado Arunafeltz#aru03	4_F_TRAINEE,{
+moro_vol,121,84,1	script	Cruzado Arunafeltz#aru03::Arunafeltz Crusader#aru03	4_F_TRAINEE,{
 	.@ttemp = rand(1,5);
 	if (.@ttemp == 1)
 		npctalk "Goddess is watching over us.";
@@ -1479,7 +1479,7 @@ moro_vol,121,84,1	script	Cruzado Arunafeltz#aru03	4_F_TRAINEE,{
 	end;
 }
 
-moro_vol,119,106,3	script	Instr. Jakken#h_sol01	4_M_YOUNGKNIGHT,3,3,{
+moro_vol,119,106,3	script	Instr. Jakken#h_sol01::Instructor Jakken#h_sol01	4_M_YOUNGKNIGHT,3,3,{
 	mes "[Instructor Jakken]";
 	mes "Cuando me ofrecí como voluntario para la Expedición Ash-Bakum, supe que este día llegaría.";
 	next;
@@ -1551,20 +1551,20 @@ OnInit:
 	end;
 }
 
-moro_vol,117,104,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol02	4_M_MOC_SOLDIER
-moro_vol,117,102,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol05	4_M_MOC_SOLDIER
-moro_vol,117,100,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol08	4_M_MOC_SOLDIER
-moro_vol,117,98,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol11	4_M_MOC_SOLDIER
-moro_vol,119,104,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol03	4_M_EIN_SOLDIER
-moro_vol,119,102,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol06	4_M_EIN_SOLDIER
-moro_vol,119,100,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol09	4_M_LGTGUARD
-moro_vol,119,98,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol12	4_M_LGTGUARD
-moro_vol,121,104,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol04	4_M_RASWORD
-moro_vol,121,102,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol07	4_M_RASWORD
-moro_vol,121,100,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol10	4_DST_SOLDIER
-moro_vol,121,98,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol13	4_DST_SOLDIER
+moro_vol,117,104,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol02::Midgard Alliance Soldier#h_sol02	4_M_MOC_SOLDIER
+moro_vol,117,102,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol05::Midgard Alliance Soldier#h_sol05	4_M_MOC_SOLDIER
+moro_vol,117,100,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol08::Midgard Alliance Soldier#h_sol08	4_M_MOC_SOLDIER
+moro_vol,117,98,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol11::Midgard Alliance Soldier#h_sol11	4_M_MOC_SOLDIER
+moro_vol,119,104,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol03::Midgard Alliance Soldier#h_sol03	4_M_EIN_SOLDIER
+moro_vol,119,102,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol06::Midgard Alliance Soldier#h_sol06	4_M_EIN_SOLDIER
+moro_vol,119,100,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol09::Midgard Alliance Soldier#h_sol09	4_M_LGTGUARD
+moro_vol,119,98,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol12::Midgard Alliance Soldier#h_sol12	4_M_LGTGUARD
+moro_vol,121,104,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol04::Midgard Alliance Soldier#h_sol04	4_M_RASWORD
+moro_vol,121,102,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol07::Midgard Alliance Soldier#h_sol07	4_M_RASWORD
+moro_vol,121,100,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol10::Midgard Alliance Soldier#h_sol10	4_DST_SOLDIER
+moro_vol,121,98,1	duplicate(Combat Laphine#sol01)	Soldado Alianza#h_sol13::Midgard Alliance Soldier#h_sol13	4_DST_SOLDIER
 
-moro_vol,105,97,3	script	Asesino expedición#ass01	4_M_ACROSS,{
+moro_vol,105,97,3	script	Asesino expedición#ass01::Expedition Assassin#ass01	4_M_ACROSS,{
 	mes "[Asesino de Expedición]";
 	mes "Pronto se anunciará una nueva misión.";
 	mes "Nuestro objetivo es localizar al Dios Demonio.";
@@ -1578,7 +1578,7 @@ moro_vol,105,97,3	script	Asesino expedición#ass01	4_M_ACROSS,{
 	close;
 }
 
-moro_vol,103,96,5	script	Asesino expedición#ass02	4_F_ACROSS,{
+moro_vol,103,96,5	script	Asesino expedición#ass02::Expedition Assassin#ass02	4_F_ACROSS,{
 	mes "[Asesino de Expedición]";
 	mes "Esta área... Bueno,";
 	mes "Lo revisaré más tarde.";
@@ -1589,7 +1589,7 @@ moro_vol,103,96,5	script	Asesino expedición#ass02	4_F_ACROSS,{
 	close;
 }
 
-moro_vol,105,95,1	script	Asesino expedición#ass03	4_TOWER_15,{
+moro_vol,105,95,1	script	Asesino expedición#ass03::Expedition Assassin#ass03	4_TOWER_15,{
 	mes "[Asesino de Expedición]";
 	mes "... ";
 	mes "Bueno, estoy en el fondo de la cadena alimentaria.";
@@ -1598,7 +1598,7 @@ moro_vol,105,95,1	script	Asesino expedición#ass03	4_TOWER_15,{
 	close;
 }
 
-moro_vol,114,128,1	script	Guardia continental#line01	4_M_MOCASS1,2,2,{
+moro_vol,114,128,1	script	Guardia continental#line01::Continental Guard#line01	4_M_MOCASS1,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "It is dangerous past this point. Please move back.";
@@ -1615,12 +1615,12 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,119,130,1	duplicate(Continental Guard#line01)	Guardia continental#line02	4_M_MOCASS2
-moro_vol,122,130,7	duplicate(Continental Guard#line01)	Guardia continental#line03	4_M_MOCASS1,2,2
-moro_vol,125,129,7	duplicate(Continental Guard#line01)	Guardia continental#line04	4_M_MOCASS1
-moro_vol,127,127,7	duplicate(Continental Guard#line01)	Guardia continental#line05	4_M_MOCASS2
+moro_vol,119,130,1	duplicate(Continental Guard#line01)	Guardia continental#line02::Continental Guard#line02	4_M_MOCASS2
+moro_vol,122,130,7	duplicate(Continental Guard#line01)	Guardia continental#line03::Continental Guard#line03	4_M_MOCASS1,2,2
+moro_vol,125,129,7	duplicate(Continental Guard#line01)	Guardia continental#line04::Continental Guard#line04	4_M_MOCASS1
+moro_vol,127,127,7	duplicate(Continental Guard#line01)	Guardia continental#line05::Continental Guard#line05	4_M_MOCASS2
 
-moro_vol,135,123,1	script	Soldado Alianza#line21	4_M_MONK,2,2,{
+moro_vol,135,123,1	script	Soldado Alianza#line21::Midgard Alliance Soldier#line21	4_M_MONK,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Those Continentals are damn good fighters.";
@@ -1637,7 +1637,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,139,124,1	script	Soldado Alianza#line22	4_F_CRU,{
+moro_vol,139,124,1	script	Soldado Alianza#line22::Midgard Alliance Soldier#line22	4_F_CRU,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "...";
@@ -1648,7 +1648,7 @@ moro_vol,139,124,1	script	Soldado Alianza#line22	4_F_CRU,{
 	end;
 }
 
-moro_vol,143,124,1	script	Soldado Alianza#line23	4_M_JOB_WIZARD,{
+moro_vol,143,124,1	script	Soldado Alianza#line23::Midgard Alliance Soldier#line23	4_M_JOB_WIZARD,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "The Guardians are making things easier, but...";
@@ -1659,7 +1659,7 @@ moro_vol,143,124,1	script	Soldado Alianza#line23	4_M_JOB_WIZARD,{
 	end;
 }
 
-moro_vol,147,124,7	script	Soldado Alianza#line24	4_M_MOC_SOLDIER,2,2,{
+moro_vol,147,124,7	script	Soldado Alianza#line24::Midgard Alliance Soldier#line24	4_M_MOC_SOLDIER,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "...";
@@ -1676,7 +1676,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,150,121,7	script	Soldado Alianza#line25	4_M_MOC_SOLDIER,{
+moro_vol,150,121,7	script	Soldado Alianza#line25::Midgard Alliance Soldier#line25	4_M_MOC_SOLDIER,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Wh-where's the next relief?!";
@@ -1687,7 +1687,7 @@ moro_vol,150,121,7	script	Soldado Alianza#line25	4_M_MOC_SOLDIER,{
 	end;
 }
 
-moro_vol,151,119,7	script	Soldado Alianza#line26	4_M_EIN_SOLDIER,{
+moro_vol,151,119,7	script	Soldado Alianza#line26::Midgard Alliance Soldier#line26	4_M_EIN_SOLDIER,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Stop acting like a hero and move back!";
@@ -1698,7 +1698,7 @@ moro_vol,151,119,7	script	Soldado Alianza#line26	4_M_EIN_SOLDIER,{
 	end;
 }
 
-moro_vol,153,116,7	script	Soldado Alianza#line27	4_M_EIN_SOLDIER,2,2,{
+moro_vol,153,116,7	script	Soldado Alianza#line27::Midgard Alliance Soldier#line27	4_M_EIN_SOLDIER,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "...";
@@ -1715,7 +1715,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,118,115,1	script	Soldado Alianza#line31	4_M_JOB_WIZARD,2,2,{
+moro_vol,118,115,1	script	Soldado Alianza#line31::Midgard Alliance Soldier#line31	4_M_JOB_WIZARD,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "I think I've chosen the wrong team...";
@@ -1732,7 +1732,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,121,115,1	script	Soldado Alianza#line32	4_M_EIN_SOLDIER,{
+moro_vol,121,115,1	script	Soldado Alianza#line32::Midgard Alliance Soldier#line32	4_M_EIN_SOLDIER,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "...Loud.";
@@ -1743,7 +1743,7 @@ moro_vol,121,115,1	script	Soldado Alianza#line32	4_M_EIN_SOLDIER,{
 	end;
 }
 
-moro_vol,124,116,1	script	Soldado Alianza#line33	4_M_EIN_SOLDIER,2,2,{
+moro_vol,124,116,1	script	Soldado Alianza#line33::Midgard Alliance Soldier#line33	4_M_EIN_SOLDIER,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "All clear.";
@@ -1760,7 +1760,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,128,116,1	script	Soldado Alianza#line34	4_M_EIN_SOLDIER,{
+moro_vol,128,116,1	script	Soldado Alianza#line34::Midgard Alliance Soldier#line34	4_M_EIN_SOLDIER,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "I wasn't napping!";
@@ -1771,7 +1771,7 @@ moro_vol,128,116,1	script	Soldado Alianza#line34	4_M_EIN_SOLDIER,{
 	end;
 }
 
-moro_vol,131,115,7	script	Soldado Alianza#line35	4_M_RASWORD,{
+moro_vol,131,115,7	script	Soldado Alianza#line35::Midgard Alliance Soldier#line35	4_M_RASWORD,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "I can't believe I'm fighting beside heretics.";
@@ -1782,7 +1782,7 @@ moro_vol,131,115,7	script	Soldado Alianza#line35	4_M_RASWORD,{
 	end;
 }
 
-moro_vol,133,113,7	script	Soldado Alianza#line36	4_DST_SOLDIER,{
+moro_vol,133,113,7	script	Soldado Alianza#line36::Midgard Alliance Soldier#line36	4_DST_SOLDIER,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "*Yawn* Where's the next relief?";
@@ -1793,7 +1793,7 @@ moro_vol,133,113,7	script	Soldado Alianza#line36	4_DST_SOLDIER,{
 	end;
 }
 
-moro_vol,136,111,7	script	Soldado Alianza#line37	4_M_RASWORD,2,2,{
+moro_vol,136,111,7	script	Soldado Alianza#line37::Midgard Alliance Soldier#line37	4_M_RASWORD,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Please step back.";
@@ -1810,7 +1810,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,138,108,7	script	Soldado Alianza#line38	4_DST_SOLDIER,{
+moro_vol,138,108,7	script	Soldado Alianza#line38::Midgard Alliance Soldier#line38	4_DST_SOLDIER,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "May the Goddess bless you.";
@@ -1839,7 +1839,7 @@ moro_vol,134,83,5	script	Jeruth Vehanus#ep143	4_MAN_JERUTOO,{
 	close;
 }
 
-moro_vol,138,84,3	script	Ayudante Tiera#ep143	4_MAN_NITT,{
+moro_vol,138,84,3	script	Ayudante Tiera#ep143::Adjutant Tiera#ep143	4_MAN_NITT,{
 	mes "[Tiera]";
 	mes "Los Jeruths y Nits en Dicastes Diel pueden haber accedido a la súplica de Hesranta,";
 	next;
@@ -1857,7 +1857,7 @@ moro_vol,138,84,3	script	Ayudante Tiera#ep143	4_MAN_NITT,{
 	close;
 }
 
-moro_vol,134,87,1	script	Cap. Avaranc#ep143	4_MAN_GALTUN,{
+moro_vol,134,87,1	script	Cap. Avaranc#ep143::Advance Captain Avaranc#ep143	4_MAN_GALTUN,{
 	mes "[Avalancha]";
 	mes "Mi unidad consiste en lo mejor de los mejores Gartens.";
 	mes "Guerrero humano,";
@@ -1868,7 +1868,7 @@ moro_vol,134,87,1	script	Cap. Avaranc#ep143	4_MAN_GALTUN,{
 	close;
 }
 
-moro_vol,131,86,1	script	Jardín Dicastes#gal01	4_MAN_GALTUN1,{
+moro_vol,131,86,1	script	Jardín Dicastes#gal01::Dicastes Garten#gal01	4_MAN_GALTUN1,{
 	mes "[El jardín de Dicastes]";
 	mes "¿Cuándo podemos pelear?";
 	mes "¿Cuándo?";
@@ -1879,7 +1879,7 @@ moro_vol,131,86,1	script	Jardín Dicastes#gal01	4_MAN_GALTUN1,{
 	close;
 }
 
-moro_vol,138,87,7	script	Jardín Dicastes#gal02	4_MAN_GALTUN1,{
+moro_vol,138,87,7	script	Jardín Dicastes#gal02::Dicastes Garten#gal02	4_MAN_GALTUN1,{
 	mes "[El jardín de Dicastes]";
 	mes "Mi deber es proteger a Jeruth Hesranta.";
 	mes "Será mejor que te alejes,";
@@ -1887,21 +1887,21 @@ moro_vol,138,87,7	script	Jardín Dicastes#gal02	4_MAN_GALTUN1,{
 	close;
 }
 
-moro_vol,140,97,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal11	4_MAN_GALTUN1
-moro_vol,143,97,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal12	4_MAN_GALTUN1
-moro_vol,146,97,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal13	4_MAN_GALTUN1
-moro_vol,140,94,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal14	4_MAN_GALTUN
-moro_vol,143,94,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal15	4_MAN_GALTUN
-moro_vol,146,94,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal16	4_MAN_GALTUN
+moro_vol,140,97,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal11::Dicastes Elite#gal11	4_MAN_GALTUN1
+moro_vol,143,97,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal12::Dicastes Elite#gal12	4_MAN_GALTUN1
+moro_vol,146,97,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal13::Dicastes Elite#gal13	4_MAN_GALTUN1
+moro_vol,140,94,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal14::Dicastes Elite#gal14	4_MAN_GALTUN
+moro_vol,143,94,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal15::Dicastes Elite#gal15	4_MAN_GALTUN
+moro_vol,146,94,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal16::Dicastes Elite#gal16	4_MAN_GALTUN
 
-moro_vol,150,86,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal21	4_MAN_GALTUN1
-moro_vol,153,86,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal22	4_MAN_GALTUN1
-moro_vol,156,86,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal23	4_MAN_GALTUN1
-moro_vol,150,83,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal24	4_MAN_GALTUN
-moro_vol,153,83,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal25	4_MAN_GALTUN
-moro_vol,156,83,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal26	4_MAN_GALTUN
+moro_vol,150,86,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal21::Dicastes Elite#gal21	4_MAN_GALTUN1
+moro_vol,153,86,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal22::Dicastes Elite#gal22	4_MAN_GALTUN1
+moro_vol,156,86,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal23::Dicastes Elite#gal23	4_MAN_GALTUN1
+moro_vol,150,83,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal24::Dicastes Elite#gal24	4_MAN_GALTUN
+moro_vol,153,83,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal25::Dicastes Elite#gal25	4_MAN_GALTUN
+moro_vol,156,83,1	duplicate(Combat Laphine#sol01)	Élite Dicastes#gal26::Dicastes Elite#gal26	4_MAN_GALTUN
 
-moro_vol,139,104,1	script	Defensor Manuk#line01	4_MAN_GALTUN1,{
+moro_vol,139,104,1	script	Defensor Manuk#line01::Manuk Defender#line01	4_MAN_GALTUN1,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Hm!";
@@ -1918,9 +1918,9 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,143,106,1	duplicate(Manuk Defender#line01)	Defensor Manuk#line02	4_MAN_GALTUN1,2,2
+moro_vol,143,106,1	duplicate(Manuk Defender#line01)	Defensor Manuk#line02::Manuk Defender#line02	4_MAN_GALTUN1,2,2
 
-moro_vol,147,108,1	script	Defensor Manuk#line03	4_MAN_GALTUN1,{
+moro_vol,147,108,1	script	Defensor Manuk#line03::Manuk Defender#line03	4_MAN_GALTUN1,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Do you hear some bugs buzzing?";
@@ -1931,7 +1931,7 @@ moro_vol,147,108,1	script	Defensor Manuk#line03	4_MAN_GALTUN1,{
 	end;
 }
 
-moro_vol,152,109,1	script	Defensor Manuk#line04	4_MAN_GALTUN1,2,2,{
+moro_vol,152,109,1	script	Defensor Manuk#line04::Manuk Defender#line04	4_MAN_GALTUN1,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Hm!";
@@ -1948,7 +1948,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,156,110,1	script	Defensor Manuk#line05	4_MAN_GALTUN1,{
+moro_vol,156,110,1	script	Defensor Manuk#line05::Manuk Defender#line05	4_MAN_GALTUN1,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Don't compare us to those winged jerks!";
@@ -1959,7 +1959,7 @@ moro_vol,156,110,1	script	Defensor Manuk#line05	4_MAN_GALTUN1,{
 	end;
 }
 
-moro_vol,160,110,7	script	Defensor Manuk#line06	4_MAN_GALTUN1,2,2,{
+moro_vol,160,110,7	script	Defensor Manuk#line06::Manuk Defender#line06	4_MAN_GALTUN1,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Hm!";
@@ -1976,7 +1976,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,164,109,7	script	Defensor Manuk#line07	4_MAN_GALTUN1,{
+moro_vol,164,109,7	script	Defensor Manuk#line07::Manuk Defender#line07	4_MAN_GALTUN1,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Hm!";
@@ -1987,7 +1987,7 @@ moro_vol,164,109,7	script	Defensor Manuk#line07	4_MAN_GALTUN1,{
 	end;
 }
 
-moro_vol,167,107,7	script	Defensor Manuk#line08	4_MAN_GALTUN1,2,2,{
+moro_vol,167,107,7	script	Defensor Manuk#line08::Manuk Defender#line08	4_MAN_GALTUN1,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Hm!";
@@ -2004,7 +2004,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,169,104,7	script	Defensor Manuk#line09	4_MAN_GALTUN1,{
+moro_vol,169,104,7	script	Defensor Manuk#line09::Manuk Defender#line09	4_MAN_GALTUN1,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Hm!";
@@ -2015,7 +2015,7 @@ moro_vol,169,104,7	script	Defensor Manuk#line09	4_MAN_GALTUN1,{
 	end;
 }
 
-moro_vol,171,100,5	script	Defensor Manuk#line10	4_MAN_GALTUN1,2,2,{
+moro_vol,171,100,5	script	Defensor Manuk#line10::Manuk Defender#line10	4_MAN_GALTUN1,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Hm!";
@@ -2032,7 +2032,7 @@ OnTouchNPC:
 	end;
 }
 
-moro_vol,172,95,5	script	Defensor Manuk#line11	4_MAN_GALTUN1,{
+moro_vol,172,95,5	script	Defensor Manuk#line11::Manuk Defender#line11	4_MAN_GALTUN1,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Hm!";
@@ -2043,7 +2043,7 @@ moro_vol,172,95,5	script	Defensor Manuk#line11	4_MAN_GALTUN1,{
 	end;
 }
 
-moro_vol,173,89,5	script	Defensor Manuk#line12	4_MAN_GALTUN1,2,2,{
+moro_vol,173,89,5	script	Defensor Manuk#line12::Manuk Defender#line12	4_MAN_GALTUN1,2,2,{
 	.@ttemp = rand(1,3);
 	if (.@ttemp == 1)
 		npctalk "Hm!";
@@ -2062,7 +2062,7 @@ OnTouchNPC:
 
 
 // Dimensional Travel Quest
-morocc,138,238,4	script	Trapos apilados#ep14bs	4_M_DIEMAN,{
+morocc,138,238,4	script	Trapos apilados#ep14bs::Piled Rags#ep14bs	4_M_DIEMAN,{
 	if (BaseLevel < 140) {
 		mes "- Hay un montón de trapos sucios. -";
 		close;
@@ -2087,14 +2087,14 @@ morocc,138,238,4	script	Trapos apilados#ep14bs	4_M_DIEMAN,{
 			mes "- Asustado, corriste. -";
 			close;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Hola,";
 		mes "¡despierta!";
 		next;
 		mes "[???]";
 		mes "Uf...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Estás bien?";
 		next;
 		mes "[???]";
@@ -2141,7 +2141,7 @@ morocc,138,238,4	script	Trapos apilados#ep14bs	4_M_DIEMAN,{
 			next;
 		}
 		if (ep14_3_newerabs == 2) {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Estás bien?";
 			next;
 			mes "[???]";
@@ -2184,7 +2184,7 @@ morocc,138,238,4	script	Trapos apilados#ep14bs	4_M_DIEMAN,{
 			next;
 			select("Preséntate.");
 			mes "[Tamarino]";
-			mes "" + strcharinfo(0) + ", ¿eh? Ese es un buen nombre.";
+			mes "' + strcharinfo(0) + ', ¿eh? Ese es un buen nombre.";
 			next;
 		}
 		if (ep14_3_newerabs <= 3) {
@@ -2447,7 +2447,7 @@ moc_ruins,106,140,4	script	Tamarin#ep14bs_ru	4_M_TAMARIN,{
 dali,112,69,4	script	Tamarin#ep14bs_cha	4_M_TAMARIN,{
 	if (ep14_3_newerabs == 7) {
 		mes "[Tamarino]";
-		mes "" + strcharinfo(0) + ", ¡por aquí!";
+		mes "' + strcharinfo(0) + ', ¡por aquí!";
 		mes "Estás temprano.";
 		cutin "ep143_tasta.bmp",2;
 		next;
@@ -2492,7 +2492,7 @@ dali,112,69,4	script	Tamarin#ep14bs_cha	4_M_TAMARIN,{
 	close3;
 }
 
-dali02,90,62,0	script	Montículo arena#ep14bs	4_SOIL,{
+dali02,90,62,0	script	Montículo arena#ep14bs::Sand Mound#ep14bs	4_SOIL,{
 	if (ep14_3_newerabs < 8) {
 		mes "- Un montículo de arena se alza torpemente, luciendo fuera de lugar. -";
 		close;
@@ -2535,7 +2535,7 @@ dali02,90,62,0	script	Montículo arena#ep14bs	4_SOIL,{
 	end;
 }
 
-moro_vol,137,136,0	script	Montículo arena#ep14bs_	4_SOIL,{
+moro_vol,137,136,0	script	Montículo arena#ep14bs_::Sand Mound#ep14bs_	4_SOIL,{
 	if (ep14_3_newerabs < 9) {
 		mes "- Un montículo de arena se alza torpemente, luciendo fuera de lugar. -";
 		close;
@@ -2647,7 +2647,7 @@ moro_vol,132,140,4	script	Tamarin#ep14bs_ju	4_M_TAMARIN,{
 	if (ep14_3_newerabs == 24) {
 		mes "[Tamarino]";
 		mes "¡Arrgh!";
-		mes "" + strcharinfo(0) + "¡Entra en la cueva antes de que todos los demás la exploren!";
+		mes "' + strcharinfo(0) + '¡Entra en la cueva antes de que todos los demás la exploren!";
 		cutin "ep143_tahuk.bmp",2;
 		close3;
 	}
@@ -2764,7 +2764,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 		next;
 		mes "[Tamarino]";
 		mes "Hmm...";
-		mes "" + strcharinfo(0) + ", wait!";
+		mes "' + strcharinfo(0) + ', wait!";
 		cutin "ep143_tahuk.bmp",2;
 		close3;
 	}
@@ -2918,7 +2918,7 @@ moro_vol,198,179,4	script	Tamarin#ep14bs_st	4_M_TAMARIN,{
 		cutin "ep143_taang.bmp",2;
 		next;
 		mes "[Tamarino]";
-		mes "" + strcharinfo(0) + ", ¿quieres probarlo?";
+		mes "' + strcharinfo(0) + ', ¿quieres probarlo?";
 		mes "Traje algunos tallos por el bien de los recuerdos.";
 		cutin "ep143_tasmi.bmp",2;
 		next;
@@ -2961,7 +2961,7 @@ moro_vol,198,179,4	script	Tamarin#ep14bs_st	4_M_TAMARIN,{
 	}
 	mes "[Tamarino]";
 	mes "¡Arrgh!";
-	mes "" + strcharinfo(0) + "¡Entra allí antes de que todos los demás lo exploren!";
+	mes "' + strcharinfo(0) + '¡Entra allí antes de que todos los demás lo exploren!";
 	cutin "ep143_tahuk.bmp",2;
 	next;
 	if (select( "Enter.", "Quit." ) == 2) {
@@ -2977,7 +2977,7 @@ moro_vol,198,179,4	script	Tamarin#ep14bs_st	4_M_TAMARIN,{
 	end;
 }
 
-moro_vol,105,71,5	script	Instr. Rugen#ep14bs	4_M_YOUNGKNIGHT,{
+moro_vol,105,71,5	script	Instr. Rugen#ep14bs::Instructor Rugen#ep14bs	4_M_YOUNGKNIGHT,{
 	if (ep14_3_newerabs < 20) {
 		mes "[Instructor Rugen]";
 		mes "Uf...";
@@ -3075,7 +3075,7 @@ moro_vol,105,71,5	script	Instr. Rugen#ep14bs	4_M_YOUNGKNIGHT,{
 	close;
 }
 
-moro_vol,104,70,4	script	Pac. intoxicado#ep14bs	4_M_LIEMAN,{
+moro_vol,104,70,4	script	Pac. intoxicado#ep14bs::Intoxicated Patient#ep14bs	4_M_LIEMAN,{
 	if (ep14_3_newerabs == 21) {
 		mes "[Paciente envenenado]";
 		mes "Uf...";
@@ -3099,25 +3099,25 @@ moro_vol,104,70,4	script	Pac. intoxicado#ep14bs	4_M_LIEMAN,{
 	close;
 }
 
-moro_vol,101,72,4	script	Paciente#ep14bs1	4_M_PATIENT,{
+moro_vol,101,72,4	script	Paciente#ep14bs1::Patient#ep14bs1	4_M_PATIENT,{
 	mes "[Paciente]";
 	mes "Uf...";
 	close;
 }
 
-moro_vol,101,74,4	script	Paciente#ep14bs2	4_F_FAIRYKID6,{
+moro_vol,101,74,4	script	Paciente#ep14bs2::Patient#ep14bs2	4_F_FAIRYKID6,{
 	mes "[Paciente]";
 	mes "*Gemir*";
 	close;
 }
 
-moro_vol,103,71,6	script	Paciente#ep14bs3	4_F_PATIENT,{
+moro_vol,103,71,6	script	Paciente#ep14bs3::Patient#ep14bs3	4_F_PATIENT,{
 	mes "[Paciente]";
 	mes "*Gemido*";
 	close;
 }
 
-moro_vol,106,69,4	script	Paciente#ep14bs4	4_M_PATIENT,{
+moro_vol,106,69,4	script	Paciente#ep14bs4::Patient#ep14bs4	4_M_PATIENT,{
 	mes "[Paciente]";
 	mes "Aww...";
 	close;
@@ -3215,7 +3215,7 @@ OnTimer60000:
 moro_vol,1,2,3	duplicate(#f_boss0)	#f_boss1	CLEAR_NPC
 moro_vol,1,2,3	duplicate(#f_boss0)	#f_boss2	CLEAR_NPC
 
-moro_vol,86,167,7	script	Def. base avanzada#1	4_M_CRU_HEAD,3,3,{
+moro_vol,86,167,7	script	Def. base avanzada#1::Advance Base Defender#1	4_M_CRU_HEAD,3,3,{
 	mes "[Defensor de Base Avanzada]";
 	.@num = atoi(strnpcinfo(2));
 	if (.@num == 1 || .@num == 11)
@@ -3267,30 +3267,30 @@ OnTouchNPC:
 	unitwarp 0,"moro_vol",145,148;
 	end;
 }
-moro_vol,93,166,7	duplicate(Advance Base Defender#1)	Def. base avanzada#2	4_M_CRU_KNT,3,3
-moro_vol,100,165,7	duplicate(Advance Base Defender#1)	Def. base avanzada#3	4_M_CRU_SOLD,3,3
-moro_vol,107,164,7	duplicate(Advance Base Defender#1)	Def. base avanzada#4	4_M_KY_HEAD,3,3
-moro_vol,114,162,7	duplicate(Advance Base Defender#1)	Def. base avanzada#5	4_M_KY_KIYOM,3,3
-moro_vol,121,160,7	duplicate(Advance Base Defender#1)	Def. base avanzada#6	4_M_KY_KNT,3,3
-moro_vol,128,158,7	duplicate(Advance Base Defender#1)	Def. base avanzada#7	4_M_CRU_HEAD,3,3
-moro_vol,135,155,7	duplicate(Advance Base Defender#1)	Def. base avanzada#8	4_M_CRU_KNT,3,3
-moro_vol,142,152,7	duplicate(Advance Base Defender#1)	Def. base avanzada#9	4_M_CRU_SOLD,3,3
-moro_vol,149,148,7	duplicate(Advance Base Defender#1)	Def. base avanzada#10	4_M_KY_HEAD,3,3
-moro_vol,156,144,7	duplicate(Advance Base Defender#1)	Def. base avanzada#11	4_M_KY_KIYOM,3,3
-moro_vol,162,137,6	duplicate(Advance Base Defender#1)	Def. base avanzada#12	4_M_KY_KNT,3,3
-moro_vol,168,130,6	duplicate(Advance Base Defender#1)	Def. base avanzada#13	4_M_CRU_HEAD,3,3
-moro_vol,174,123,6	duplicate(Advance Base Defender#1)	Def. base avanzada#14	4_M_CRU_KNT,3,3
-moro_vol,178,116,6	duplicate(Advance Base Defender#1)	Def. base avanzada#15	4_M_CRU_SOLD,3,3
-moro_vol,182,109,6	duplicate(Advance Base Defender#1)	Def. base avanzada#16	4_M_KY_HEAD,3,3
-moro_vol,185,102,6	duplicate(Advance Base Defender#1)	Def. base avanzada#17	4_M_KY_KIYOM,3,3
-moro_vol,187,95,6	duplicate(Advance Base Defender#1)	Def. base avanzada#18	4_M_KY_KNT,3,3
-moro_vol,189,88,6	duplicate(Advance Base Defender#1)	Def. base avanzada#19	4_M_CRU_HEAD,3,3
-moro_vol,191,81,6	duplicate(Advance Base Defender#1)	Def. base avanzada#20	4_M_CRU_KNT,3,3
+moro_vol,93,166,7	duplicate(Advance Base Defender#1)	Def. base avanzada#2::Advance Base Defender#2	4_M_CRU_KNT,3,3
+moro_vol,100,165,7	duplicate(Advance Base Defender#1)	Def. base avanzada#3::Advance Base Defender#3	4_M_CRU_SOLD,3,3
+moro_vol,107,164,7	duplicate(Advance Base Defender#1)	Def. base avanzada#4::Advance Base Defender#4	4_M_KY_HEAD,3,3
+moro_vol,114,162,7	duplicate(Advance Base Defender#1)	Def. base avanzada#5::Advance Base Defender#5	4_M_KY_KIYOM,3,3
+moro_vol,121,160,7	duplicate(Advance Base Defender#1)	Def. base avanzada#6::Advance Base Defender#6	4_M_KY_KNT,3,3
+moro_vol,128,158,7	duplicate(Advance Base Defender#1)	Def. base avanzada#7::Advance Base Defender#7	4_M_CRU_HEAD,3,3
+moro_vol,135,155,7	duplicate(Advance Base Defender#1)	Def. base avanzada#8::Advance Base Defender#8	4_M_CRU_KNT,3,3
+moro_vol,142,152,7	duplicate(Advance Base Defender#1)	Def. base avanzada#9::Advance Base Defender#9	4_M_CRU_SOLD,3,3
+moro_vol,149,148,7	duplicate(Advance Base Defender#1)	Def. base avanzada#10::Advance Base Defender#10	4_M_KY_HEAD,3,3
+moro_vol,156,144,7	duplicate(Advance Base Defender#1)	Def. base avanzada#11::Advance Base Defender#11	4_M_KY_KIYOM,3,3
+moro_vol,162,137,6	duplicate(Advance Base Defender#1)	Def. base avanzada#12::Advance Base Defender#12	4_M_KY_KNT,3,3
+moro_vol,168,130,6	duplicate(Advance Base Defender#1)	Def. base avanzada#13::Advance Base Defender#13	4_M_CRU_HEAD,3,3
+moro_vol,174,123,6	duplicate(Advance Base Defender#1)	Def. base avanzada#14::Advance Base Defender#14	4_M_CRU_KNT,3,3
+moro_vol,178,116,6	duplicate(Advance Base Defender#1)	Def. base avanzada#15::Advance Base Defender#15	4_M_CRU_SOLD,3,3
+moro_vol,182,109,6	duplicate(Advance Base Defender#1)	Def. base avanzada#16::Advance Base Defender#16	4_M_KY_HEAD,3,3
+moro_vol,185,102,6	duplicate(Advance Base Defender#1)	Def. base avanzada#17::Advance Base Defender#17	4_M_KY_KIYOM,3,3
+moro_vol,187,95,6	duplicate(Advance Base Defender#1)	Def. base avanzada#18::Advance Base Defender#18	4_M_KY_KNT,3,3
+moro_vol,189,88,6	duplicate(Advance Base Defender#1)	Def. base avanzada#19::Advance Base Defender#19	4_M_CRU_HEAD,3,3
+moro_vol,191,81,6	duplicate(Advance Base Defender#1)	Def. base avanzada#20::Advance Base Defender#20	4_M_CRU_KNT,3,3
 
 
 // Flaming Basin and Doom Prayers
 // gef_fild02,106,225,4	script	Base Investigator#bl	4_M_KY_HEAD,{
-moro_vol,131,103,3	script	Inv. de base#bl	4_M_KY_HEAD,{
+moro_vol,131,103,3	script	Inv. de base#bl::Base Investigator#bl	4_M_KY_HEAD,{
 	if (checkweight(1301,3) == 0) {
 		mes "- No puedes avanzar con el diálogo porque tienes demasiados elementos. -";
 		close;
@@ -3562,7 +3562,7 @@ OnInit:
 }
 
 //gef_fild02,106,225,4	script	Explorador#bl	4_M_CRU_SOLD,{
-moro_vol,234,301,3	script	Explorador#bl	4_M_CRU_SOLD,{
+moro_vol,234,301,3	script	Explorador#bl::Scout#bl	4_M_CRU_SOLD,{
 	if (checkweight(1301,3) == 0) {
 		mes "- No puedes avanzar con el diálogo porque tienes demasiados elementos. -";
 		close;
@@ -3720,7 +3720,7 @@ moro_vol,232,266,0	duplicate(#bg1)	#bg10	HIDDEN_WARP_NPC,2,2
 
 
 // moro_vol,104,141,3	script	Doom Prayers Leader#bl	4_M_BELIEVER01,{
-moro_vol,91,197,3	script	Líder Plegarias#bl	4_M_BELIEVER01,{
+moro_vol,91,197,3	script	Líder Plegarias#bl::Doom Prayers Leader#bl	4_M_BELIEVER01,{
 	if (checkweight(1301,3) == 0) {
 		mes "- No puedes avanzar con el diálogo porque tienes demasiados elementos. -";
 		close;
@@ -3880,43 +3880,43 @@ moro_vol,91,197,3	script	Líder Plegarias#bl	4_M_BELIEVER01,{
 		mes "[Oraciones del Destino]";
 		mes "¡¡Ay!!";
 		emotion 19;
-		emotion 19, getnpcid(0, "Subjefe Plegarias#bl");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl1");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl2");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl3");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl4");
+		emotion 19, getnpcid(0, "Doom Prayers Second-in-command#bl");
+		emotion 28, getnpcid(0, "Doom Prayer#bl1");
+		emotion 19, getnpcid(0, "Doom Prayer#bl2");
+		emotion 19, getnpcid(0, "Doom Prayer#bl3");
+		emotion 28, getnpcid(0, "Doom Prayer#bl4");
 		next;
 		mes "[Oraciones del Destino]";
 		mes "¡¡Ay!!";
 		mes "¡Ay! ¡Caramba!";
 		emotion 19;
-		emotion 19, getnpcid(0, "Subjefe Plegarias#bl");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl1");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl3");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl4");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl6");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl7");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl9");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl0");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl12");
+		emotion 19, getnpcid(0, "Doom Prayers Second-in-command#bl");
+		emotion 28, getnpcid(0, "Doom Prayer#bl1");
+		emotion 19, getnpcid(0, "Doom Prayer#bl3");
+		emotion 28, getnpcid(0, "Doom Prayer#bl4");
+		emotion 19, getnpcid(0, "Doom Prayer#bl6");
+		emotion 28, getnpcid(0, "Doom Prayer#bl7");
+		emotion 19, getnpcid(0, "Doom Prayer#bl9");
+		emotion 28, getnpcid(0, "Doom Prayer#bl0");
+		emotion 19, getnpcid(0, "Doom Prayer#bl12");
 		next;
 		mes "[Oraciones del Destino]";
 		mes "¡Kyaah-!";
 		mes "Aww! ¡Er!";
 		emotion 19;
-		emotion 19, getnpcid(0, "Subjefe Plegarias#bl");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl1");
-		emotion 4, getnpcid(0, "Plegaria Fatal#bl2");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl3");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl4");
-		emotion 4, getnpcid(0, "Plegaria Fatal#bl5");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl6");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl7");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl8");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl9");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl0");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl11");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl12");
+		emotion 19, getnpcid(0, "Doom Prayers Second-in-command#bl");
+		emotion 28, getnpcid(0, "Doom Prayer#bl1");
+		emotion 4, getnpcid(0, "Doom Prayer#bl2");
+		emotion 19, getnpcid(0, "Doom Prayer#bl3");
+		emotion 28, getnpcid(0, "Doom Prayer#bl4");
+		emotion 4, getnpcid(0, "Doom Prayer#bl5");
+		emotion 19, getnpcid(0, "Doom Prayer#bl6");
+		emotion 28, getnpcid(0, "Doom Prayer#bl7");
+		emotion 19, getnpcid(0, "Doom Prayer#bl8");
+		emotion 19, getnpcid(0, "Doom Prayer#bl9");
+		emotion 28, getnpcid(0, "Doom Prayer#bl0");
+		emotion 19, getnpcid(0, "Doom Prayer#bl11");
+		emotion 19, getnpcid(0, "Doom Prayer#bl12");
 		next;
 		mes "[Líder de Oraciones del Apocalipsis]";
 		mes "¡Eso duele!";
@@ -3937,30 +3937,30 @@ moro_vol,91,197,3	script	Líder Plegarias#bl	4_M_BELIEVER01,{
 		mes "¡Mi cabeza!";
 		mes "Aww! ¡Kyaaooh-!";
 		emotion 19;
-		emotion 19, getnpcid(0, "Subjefe Plegarias#bl");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl1");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl2");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl3");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl4");
+		emotion 19, getnpcid(0, "Doom Prayers Second-in-command#bl");
+		emotion 28, getnpcid(0, "Doom Prayer#bl1");
+		emotion 19, getnpcid(0, "Doom Prayer#bl2");
+		emotion 19, getnpcid(0, "Doom Prayer#bl3");
+		emotion 28, getnpcid(0, "Doom Prayer#bl4");
 		next;
 		mes "[Oraciones del Destino]";
 		mes "¡Kyaah-!";
 		mes "¡Mi nariz!";
 		mes "¡Kyaah-! ¡Kyaarrr-!";
 		emotion 19;
-		emotion 19, getnpcid(0, "Subjefe Plegarias#bl");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl1");
-		emotion 4, getnpcid(0, "Plegaria Fatal#bl2");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl3");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl4");
-		emotion 4, getnpcid(0, "Plegaria Fatal#bl5");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl6");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl7");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl8");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl9");
-		emotion 28, getnpcid(0, "Plegaria Fatal#bl0");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl11");
-		emotion 19, getnpcid(0, "Plegaria Fatal#bl12");
+		emotion 19, getnpcid(0, "Doom Prayers Second-in-command#bl");
+		emotion 28, getnpcid(0, "Doom Prayer#bl1");
+		emotion 4, getnpcid(0, "Doom Prayer#bl2");
+		emotion 19, getnpcid(0, "Doom Prayer#bl3");
+		emotion 28, getnpcid(0, "Doom Prayer#bl4");
+		emotion 4, getnpcid(0, "Doom Prayer#bl5");
+		emotion 19, getnpcid(0, "Doom Prayer#bl6");
+		emotion 28, getnpcid(0, "Doom Prayer#bl7");
+		emotion 19, getnpcid(0, "Doom Prayer#bl8");
+		emotion 19, getnpcid(0, "Doom Prayer#bl9");
+		emotion 28, getnpcid(0, "Doom Prayer#bl0");
+		emotion 19, getnpcid(0, "Doom Prayer#bl11");
+		emotion 19, getnpcid(0, "Doom Prayer#bl12");
 		next;
 		mes "[Líder de Oraciones del Apocalipsis]";
 		mes "¡Me duele!";
@@ -3981,19 +3981,19 @@ moro_vol,91,197,3	script	Líder Plegarias#bl	4_M_BELIEVER01,{
 		mes "¡Bu!";
 		mes "¡Bu!";
 		emotion 32;
-		emotion 32, getnpcid(0, "Subjefe Plegarias#bl");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl1");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl2");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl3");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl4");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl5");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl6");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl7");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl8");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl9");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl0");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl11");
-		emotion 6, getnpcid(0, "Plegaria Fatal#bl12");
+		emotion 32, getnpcid(0, "Doom Prayers Second-in-command#bl");
+		emotion 6, getnpcid(0, "Doom Prayer#bl1");
+		emotion 6, getnpcid(0, "Doom Prayer#bl2");
+		emotion 6, getnpcid(0, "Doom Prayer#bl3");
+		emotion 6, getnpcid(0, "Doom Prayer#bl4");
+		emotion 6, getnpcid(0, "Doom Prayer#bl5");
+		emotion 6, getnpcid(0, "Doom Prayer#bl6");
+		emotion 6, getnpcid(0, "Doom Prayer#bl7");
+		emotion 6, getnpcid(0, "Doom Prayer#bl8");
+		emotion 6, getnpcid(0, "Doom Prayer#bl9");
+		emotion 6, getnpcid(0, "Doom Prayer#bl0");
+		emotion 6, getnpcid(0, "Doom Prayer#bl11");
+		emotion 6, getnpcid(0, "Doom Prayer#bl12");
 		next;
 		mes "[Oraciones del Destino]";
 		mes "¡La destrucción es una bendición!";
@@ -4128,7 +4128,7 @@ OnInit:
 	end;
 }
 
-moro_vol,95,195,3	script	Subjefe Plegarias#bl	4_F_BELIEVER01,{
+moro_vol,95,195,3	script	Subjefe Plegarias#bl::Doom Prayers Second-in-command#bl	4_F_BELIEVER01,{
 	if (checkweight(1301,3) == 0) {
 		mes "- No puedes avanzar con el diálogo porque tienes demasiados elementos. -";
 		close;
@@ -4282,18 +4282,18 @@ moro_vol,95,195,3	script	Subjefe Plegarias#bl	4_F_BELIEVER01,{
 	close;
 }
 
-moro_vol,100,183,1	script	Centinela de base#bl	4_M_KY_SOLD,{
+moro_vol,100,183,1	script	Centinela de base#bl::Base Sentry#bl	4_M_KY_SOLD,{
 	mes "[Centinela de la Base]";
 	mes "Esta área es peligrosa.";
 	mes "Por favor, abstente de explorarlo solo.";
 	close;
 }
-moro_vol,102,188,1	duplicate(Base Sentry#bl)	Centinela de base#bl1	4_M_KY_SOLD
-moro_vol,104,193,1	duplicate(Base Sentry#bl)	Centinela de base#bl2	4_M_KY_SOLD
-moro_vol,95,182,1	duplicate(Base Sentry#bl)	Centinela de base#bl3	4_M_KY_SOLD
-moro_vol,90,181,7	duplicate(Base Sentry#bl)	Centinela de base#bl4	4_M_KY_SOLD
+moro_vol,102,188,1	duplicate(Base Sentry#bl)	Centinela de base#bl1::Base Sentry#bl1	4_M_KY_SOLD
+moro_vol,104,193,1	duplicate(Base Sentry#bl)	Centinela de base#bl2::Base Sentry#bl2	4_M_KY_SOLD
+moro_vol,95,182,1	duplicate(Base Sentry#bl)	Centinela de base#bl3::Base Sentry#bl3	4_M_KY_SOLD
+moro_vol,90,181,7	duplicate(Base Sentry#bl)	Centinela de base#bl4::Base Sentry#bl4	4_M_KY_SOLD
 
-moro_vol,85,196,7	script	Plegaria Fatal#bl1	4_M_BELIEVER02,{
+moro_vol,85,196,7	script	Plegaria Fatal#bl1::Doom Prayer#bl1	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡La destrucción es una bendición!";
@@ -4306,7 +4306,7 @@ moro_vol,85,196,7	script	Plegaria Fatal#bl1	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,87,193,7	script	Plegaria Fatal#bl2	4_M_BELIEVER02,{
+moro_vol,87,193,7	script	Plegaria Fatal#bl2::Doom Prayer#bl2	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡Destrucción! ¡Bendito!";
@@ -4319,7 +4319,7 @@ moro_vol,87,193,7	script	Plegaria Fatal#bl2	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,90,191,7	script	Plegaria Fatal#bl3	4_M_BELIEVER02,{
+moro_vol,90,191,7	script	Plegaria Fatal#bl3::Doom Prayer#bl3	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡La destrucción es una bendición!";
@@ -4335,7 +4335,7 @@ moro_vol,90,191,7	script	Plegaria Fatal#bl3	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,93,189,7	script	Plegaria Fatal#bl4	4_M_BELIEVER02,{
+moro_vol,93,189,7	script	Plegaria Fatal#bl4::Doom Prayer#bl4	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡Destrucción! ¡Bendito!";
@@ -4348,7 +4348,7 @@ moro_vol,93,189,7	script	Plegaria Fatal#bl4	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,83,193,7	script	Plegaria Fatal#bl5	4_M_BELIEVER02,{
+moro_vol,83,193,7	script	Plegaria Fatal#bl5::Doom Prayer#bl5	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡La destrucción es una bendición!";
@@ -4361,7 +4361,7 @@ moro_vol,83,193,7	script	Plegaria Fatal#bl5	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,86,190,7	script	Plegaria Fatal#bl6	4_M_BELIEVER02,{
+moro_vol,86,190,7	script	Plegaria Fatal#bl6::Doom Prayer#bl6	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡La destrucción es una bendición!";
@@ -4374,7 +4374,7 @@ moro_vol,86,190,7	script	Plegaria Fatal#bl6	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,89,188,7	script	Plegaria Fatal#bl7	4_M_BELIEVER02,{
+moro_vol,89,188,7	script	Plegaria Fatal#bl7::Doom Prayer#bl7	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡Destrucción! ¡Bendito!";
@@ -4387,7 +4387,7 @@ moro_vol,89,188,7	script	Plegaria Fatal#bl7	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,93,185,7	script	Plegaria Fatal#bl8	4_M_BELIEVER02,{
+moro_vol,93,185,7	script	Plegaria Fatal#bl8::Doom Prayer#bl8	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡La destrucción es una bendición!";
@@ -4401,7 +4401,7 @@ moro_vol,93,185,7	script	Plegaria Fatal#bl8	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,81,197,7	script	Plegaria Fatal#bl9	4_M_BELIEVER02,{
+moro_vol,81,197,7	script	Plegaria Fatal#bl9::Doom Prayer#bl9	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡Destrucción! ¡Bendito!";
@@ -4414,7 +4414,7 @@ moro_vol,81,197,7	script	Plegaria Fatal#bl9	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,84,201,5	script	Plegaria Fatal#bl0	4_M_BELIEVER02,{
+moro_vol,84,201,5	script	Plegaria Fatal#bl0::Doom Prayer#bl0	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡La destrucción es una bendición!";
@@ -4427,7 +4427,7 @@ moro_vol,84,201,5	script	Plegaria Fatal#bl0	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,97,187,5	script	Plegaria Fatal#bl11	4_M_BELIEVER02,{
+moro_vol,97,187,5	script	Plegaria Fatal#bl11::Doom Prayer#bl11	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡Destrucción! ¡Bendito!";
@@ -4441,7 +4441,7 @@ moro_vol,97,187,5	script	Plegaria Fatal#bl11	4_M_BELIEVER02,{
 	close;
 }
 
-moro_vol,82,189,7	script	Plegaria Fatal#bl12	4_M_BELIEVER02,{
+moro_vol,82,189,7	script	Plegaria Fatal#bl12::Doom Prayer#bl12	4_M_BELIEVER02,{
 	if (ep14_3_fall_bless < 12) {
 		mes "[Oración de la Perdición]";
 		mes "¡Oh, Dios de la Destrucción!";
@@ -4496,13 +4496,13 @@ moro_vol,5,1,3	script	#timemaster	CLEAR_NPC,{
 		close;
 	case 4:
 		mes "Reloj inicializado.";
-		donpcevent "Guardiana Nidhogg#143nyd01::OnStop";
+		donpcevent "Guardian Nidhogg#143nyd01::OnStop";
 		close;
 	}
 }
 
 // gef_fild02,98,226,4	script	Perishing Blessing Assistant#bl	4_FROG,{
-moro_vol,1,3,4	script	Asist. Bendición#bl	4_FROG,{
+moro_vol,1,3,4	script	Asist. Bendición#bl::Perishing Blessing Assistant#bl	4_FROG,{
 	if (callfunc("F_GM_NPC",1854,0) < 1) {
 		mes "¡Tosa!";
 		close;

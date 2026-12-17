@@ -175,7 +175,7 @@ dali02,99,148,3	script	Dimensional Device#XX1	PORTAL,{
 		mes "Ocurrió un error desconocido.";
 		close;
 	case IE_NOINSTANCE:
-		mes "Mazmorra Conmemorativa" + .@md_name$ + "no existe.";
+		mes "Mazmorra Conmemorativa' + .@md_name$ + 'no existe.";
 		mes "El líder del grupo no ha creado la Mazmorra Conmemorativa.";
 		close;
 	case IE_NOMEMBER:
@@ -191,7 +191,7 @@ dali02,99,148,3	script	Dimensional Device#XX1	PORTAL,{
 	}
 }
 
-dali02,93,146,6	script	Prof. Asistente#a1	4_M_REPAIR,{
+dali02,93,146,6	script	Prof. Asistente#a1::Assistant Professor#a1	4_M_REPAIR,{
 	if (sarah_fenrir == 0)
 		end;
 	disable_items;
@@ -245,7 +245,7 @@ dali02,93,146,6	script	Prof. Asistente#a1	4_M_REPAIR,{
 			.@equip_id = getequipid(.@part);
 			if (.@equip_id != .@sarah_item_id) {
 				mes "[Asistente Jefe]";
-				mes "Si deseas encantar, debes equipar a Sarah" + .@sarah_earring$ + "arete.";
+				mes "Si deseas encantar, debes equipar a Sarah' + .@sarah_earring$ + 'arete.";
 				close;
 			}
 			setarray .@card[0], getequipcardid(.@part,0), getequipcardid(.@part,1), getequipcardid(.@part,2), getequipcardid(.@part,3);
@@ -266,7 +266,7 @@ dali02,93,146,6	script	Prof. Asistente#a1	4_M_REPAIR,{
 			}
 			next;
 			mes "[Asistente Jefe]";
-			mes "¿Qué habilidad quieres como encantamiento en la ranura?" + .@slot + "?";
+			mes "¿Qué habilidad quieres como encantamiento en la ranura?' + .@slot + '?";
 			next;
 			switch( select( "CRI o Crítico", "Arquero experto o Sangrar", "Conservación o MATK", "Ataque con Retraso o Habilidad con Retraso" ) ) {
 			case 1:
@@ -278,7 +278,7 @@ dali02,93,146,6	script	Prof. Asistente#a1	4_M_REPAIR,{
 					4941,	// Critical4
 					4865;	// Fatal3
 				mes "[Asistente Jefe]";
-				mes "Seleccionado para ranura CRI o Encantamiento Crítico" + .@slot + ".";
+				mes "Seleccionado para ranura CRI o Encantamiento Crítico' + .@slot + '.";
 				break;
 			case 2:
 				setarray .@bonus[0],
@@ -289,7 +289,7 @@ dali02,93,146,6	script	Prof. Asistente#a1	4_M_REPAIR,{
 					4944,	// Dodge3
 					4834;	// Expert_Archer3
 				mes "[Asistente Jefe]";
-				mes "Seleccionado para arquero experto o ranura de encantamiento de sangrado" + .@slot + ".";
+				mes "Seleccionado para arquero experto o ranura de encantamiento de sangrado' + .@slot + '.";
 				break;
 			case 3:
 				setarray .@bonus[0],
@@ -300,7 +300,7 @@ dali02,93,146,6	script	Prof. Asistente#a1	4_M_REPAIR,{
 					4947,	// Thrift3
 					4899;	// Matk5p
 				mes "[Asistente Jefe]";
-				mes "Seleccionado para Conservación o ranura de Encantamiento MATK" + .@slot + ".";
+				mes "Seleccionado para Conservación o ranura de Encantamiento MATK' + .@slot + '.";
 				break;
 			case 4:
 				setarray .@bonus[0],
@@ -311,7 +311,7 @@ dali02,93,146,6	script	Prof. Asistente#a1	4_M_REPAIR,{
 					4950,	// Skill_Delay3
 					4873;	// Attack_Delay_3
 				mes "[Asistente Jefe]";
-				mes "Seleccionado para ranura de Ataque de Retardo o Encantamiento de Habilidad de Retardo" + .@slot + ".";
+				mes "Seleccionado para ranura de Ataque de Retardo o Encantamiento de Habilidad de Retardo' + .@slot + '.";
 				break;
 			}
 			next;
@@ -425,7 +425,7 @@ dali02,93,146,6	script	Prof. Asistente#a1	4_M_REPAIR,{
 				close;
 			}
 			mes "[Asistente Jefe]";
-			mes "Has seleccionado la de Sarah" + .@sarah_earring$ + "arete en el" + .@column$ + "columna.";
+			mes "Has seleccionado la de Sarah' + .@sarah_earring$ + 'arete en el' + .@column$ + 'columna.";
 			mes "Es imposible restaurar habilidades que se han perdido después de la inicialización.";
 			mes "¿Todavía quieres continuar?";
 			next;
@@ -1921,11 +1921,11 @@ OnTouch:
 1@glast,353,290,8	duplicate(#effect_glast_event01_1)	Sarah Irene's alter ego	4_F_SARAH
 
 // Shards Events
-1@glast,290,147,4	script	Gigantes Antiguo#glast_1	4_GIGANTES_BIG,6,6,{
+1@glast,290,147,4	script	Gigantes Antiguo#glast_1::Ancient Gigantes#glast_1	4_GIGANTES_BIG,6,6,{
 	end;
 OnTouch:
-	disablenpc instance_npcname("Gigantes Antiguo#glast_1");
-	.@label$ = instance_npcname("Gigantes Antiguo#glast_1") + "::OnMobDead";
+	disablenpc instance_npcname("Ancient Gigantes#glast_1");
+	.@label$ = instance_npcname("Ancient Gigantes#glast_1") + "::OnMobDead";
 	monster 'map_glast$,290,147, "Gigantes Antiguo#X1",3196,1, .@label$;		// MM_L_GIGAN3
 	monster 'map_glast$,290,146, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
 	monster 'map_glast$,288,147, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
@@ -1941,11 +1941,11 @@ OnMobDead:
 	end;
 }
 
-1@glast,300,248,4	script	Gigantes Antiguo#glast_2	4_GIGANTES_BIG,4,4,{
+1@glast,300,248,4	script	Gigantes Antiguo#glast_2::Ancient Gigantes#glast_2	4_GIGANTES_BIG,4,4,{
 	end;
 OnTouch:
-	disablenpc instance_npcname("Gigantes Antiguo#glast_2");
-	.@label$ = instance_npcname("Gigantes Antiguo#glast_2") + "::OnMobDead";
+	disablenpc instance_npcname("Ancient Gigantes#glast_2");
+	.@label$ = instance_npcname("Ancient Gigantes#glast_2") + "::OnMobDead";
 	monster 'map_glast$,300,248, "Gigantes Antiguo#X2",3196,1, .@label$;		// MM_L_GIGAN3
 	monster 'map_glast$,299,250, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
 	monster 'map_glast$,302,246, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
@@ -1960,11 +1960,11 @@ OnMobDead:
 	end;
 }
 
-1@glast,292,344,4	script	Gigantes Antiguo#glast_3	4_GIGANTES_BIG,6,6,{
+1@glast,292,344,4	script	Gigantes Antiguo#glast_3::Ancient Gigantes#glast_3	4_GIGANTES_BIG,6,6,{
 	end;
 OnTouch:
-	disablenpc instance_npcname("Gigantes Antiguo#glast_3");
-	.@label$ = instance_npcname("Gigantes Antiguo#glast_3") + "::OnMobDead";
+	disablenpc instance_npcname("Ancient Gigantes#glast_3");
+	.@label$ = instance_npcname("Ancient Gigantes#glast_3") + "::OnMobDead";
 	monster 'map_glast$,292,344, "Gigantes Antiguo#X3",3196,1, .@label$;		// MM_L_GIGAN3
 	monster 'map_glast$,290,346, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
 	monster 'map_glast$,291,344, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
@@ -1977,11 +1977,11 @@ OnMobDead:
 	end;
 }
 
-1@glast,107,147,6	script	Gigantes Antiguo#glast_4	4_GIGANTES_BIG,6,6,{
+1@glast,107,147,6	script	Gigantes Antiguo#glast_4::Ancient Gigantes#glast_4	4_GIGANTES_BIG,6,6,{
 	end;
 OnTouch:
-	disablenpc instance_npcname("Gigantes Antiguo#glast_4");
-	.@label$ = instance_npcname("Gigantes Antiguo#glast_4") + "::OnMobDead";
+	disablenpc instance_npcname("Ancient Gigantes#glast_4");
+	.@label$ = instance_npcname("Ancient Gigantes#glast_4") + "::OnMobDead";
 	monster 'map_glast$,107,147, "Gigantes Antiguo#X4",3196,1, .@label$;		// MM_L_GIGAN3
 	monster 'map_glast$,107,145, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
 	monster 'map_glast$,106,148, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
@@ -1997,11 +1997,11 @@ OnMobDead:
 	end;
 }
 
-1@glast,98,248,6	script	Gigantes Antiguo#glast_5	4_GIGANTES_BIG,4,4,{
+1@glast,98,248,6	script	Gigantes Antiguo#glast_5::Ancient Gigantes#glast_5	4_GIGANTES_BIG,4,4,{
 	end;
 OnTouch:
-	disablenpc instance_npcname("Gigantes Antiguo#glast_5");
-	.@label$ = instance_npcname("Gigantes Antiguo#glast_5") + "::OnMobDead";
+	disablenpc instance_npcname("Ancient Gigantes#glast_5");
+	.@label$ = instance_npcname("Ancient Gigantes#glast_5") + "::OnMobDead";
 	monster 'map_glast$,98,248, "Gigantes Antiguo#X5",3196,1, .@label$;		// MM_L_GIGAN3
 	monster 'map_glast$,96,250, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
 	monster 'map_glast$,98,247, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
@@ -2016,11 +2016,11 @@ OnMobDead:
 	end;
 }
 
-1@glast,107,344,6	script	Gigantes Antiguo#glast_6	4_GIGANTES_BIG,6,6,{
+1@glast,107,344,6	script	Gigantes Antiguo#glast_6::Ancient Gigantes#glast_6	4_GIGANTES_BIG,6,6,{
 	end;
 OnTouch:
-	disablenpc instance_npcname("Gigantes Antiguo#glast_6");
-	.@label$ = instance_npcname("Gigantes Antiguo#glast_6") + "::OnMobDead";
+	disablenpc instance_npcname("Ancient Gigantes#glast_6");
+	.@label$ = instance_npcname("Ancient Gigantes#glast_6") + "::OnMobDead";
 	monster 'map_glast$,107,344, "Gigantes Antiguo#X6",3196,1, .@label$;		// MM_L_GIGAN3
 	monster 'map_glast$,107,344, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3
 	monster 'map_glast$,109,346, "Ancient Medium Gigantes",3193,1, .@label$;	// MM_M_GIGAN3

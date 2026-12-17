@@ -96,7 +96,7 @@ OnInit:
 	end;
 }
 
-lasa_fild01,53,322,3	script	Aspirante Paul#doramt13	4_M_MERCAT1,4,4,{
+lasa_fild01,53,322,3	script	Aspirante Paul#doramt13::Applicant Paul#doramt13	4_M_MERCAT1,4,4,{
 	if (Class != Job_Summoner) {
 		mes "[Paul]";
 		mes "~Shrieks ~ ¡Me asustaste!";
@@ -157,21 +157,21 @@ lasa_fild01,53,322,3	script	Aspirante Paul#doramt13	4_M_MERCAT1,4,4,{
 OnTouch:
 	if (Class == Job_Summoner && isbegin_quest(7723) == 0) {
 		setpcblock PCBLOCK_NPC, true;
-		npctalk "¡Tú, imbécil! ¡Nada daña! Deberías aumentar tu STR ¡Primero!", "Aspirante Paul#doramt13", bc_self;
+		npctalk "¡Tú, imbécil! ¡Nada daña! Deberías aumentar tu STR ¡Primero!", "Applicant Paul#doramt13", bc_self;
 		sleep2 2000;
-		npctalk "¡No tienes idea! DEX viene primero si quieres que tu ataque sea exitoso!!", "Aspirante MacCarnie#doramt13", bc_self;
+		npctalk "¡No tienes idea! DEX viene primero si quieres que tu ataque sea exitoso!!", "Applicant MacCarnie#doramt13", bc_self;
 		sleep2 1000;
 		setpcblock PCBLOCK_NPC, false;
-		emotion ET_STARE, getnpcid(0, "Aspirante Paul#doramt13");
-		emotion ET_OHNO, getnpcid(0, "Aspirante MacCarnie#doramt13");
+		emotion ET_STARE, getnpcid(0, "Applicant Paul#doramt13");
+		emotion ET_OHNO, getnpcid(0, "Applicant MacCarnie#doramt13");
 	}
 	end;
 OnInit:
-	if (strnpcinfo(0) == "Aspirante Paul#doramt13")
+	if (strnpcinfo(0) == "Applicant Paul#doramt13")
 		questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(7723)" );
 	end;
 }
-lasa_fild01,50,321,6	duplicate(Aspirante Paul#doramt13)	Aspirante MacCarnie#doramt13	4_M_MERCAT1
+lasa_fild01,50,321,6	duplicate(Applicant Paul#doramt13)	Aspirante MacCarnie#doramt13::Applicant MacCarnie#doramt13	4_M_MERCAT1
 
 lasa_fild01,54,325,3	script	Vigilante Gnocchi#doramt13	4_DR_SOLDIER,{
 	if (Class != Job_Summoner) {
@@ -402,10 +402,10 @@ lasa_fild01,60,322,3	script	Vigilante Aglio#doram02	4_DR_AGLIO,{
 			lasagna_quest[0] = 3;
 		}
 		next;
-		classchange( 4_DR_KID_01, "Niño#doram03t", bc_self );
+		classchange( 4_DR_KID_01, "Kid#doram03t", bc_self );
 		mes "[Vigilante Aglio]";
 		mes "Te dirigiré al pueblo, ahora.";
-		npctalk "¡Aglio ooooooo!", "Niño#doram03t", bc_self;
+		npctalk "¡Aglio ooooooo!", "Kid#doram03t", bc_self;
 		next;
 		npctalk "¡Oh, mis días! ¡Me asustaste!", "", bc_self;
 		mes "[Vigilante Aglio]";
@@ -442,17 +442,17 @@ lasa_fild01,60,322,3	script	Vigilante Aglio#doram02	4_DR_AGLIO,{
 		mes "Vamos... Soy el gatito más pequeño de Lasagna!";
 		mes "De todos modos, espero que me ayudes encontrando esa caja. Por favor.";
 		next;
-		npctalk "Sabes que te quiero, ¿verdad?", "Niño#doram03t", bc_self;
+		npctalk "Sabes que te quiero, ¿verdad?", "Kid#doram03t", bc_self;
 		sleep2 1000;
 		npctalk "¡Sólo ve, ya!", "", bc_self;
-		classchange( HIDDEN_WARP_NPC, "Niño#doram03t", bc_self );
+		classchange( HIDDEN_WARP_NPC, "Kid#doram03t", bc_self );
 		mes "[Vigilante Aglio]";
 		mes ".....";
 		mes "....";
 		next;
 		mes "[Vigilante Aglio]";
 		mes "Bueno, entonces no hay elección.";
-		mes "" + strcharinfo(0) + "";
+		mes "' + strcharinfo(0) + '";
 		mes "Creo que puedes levantarte y manejarlo esta vez.";
 		next;
 		mes "[Vigilante Aglio]";
@@ -538,9 +538,9 @@ OnInit:
 	end;
 }
 
-lasa_fild01,62,321,3	script	Niño#doram03t	HIDDEN_WARP_NPC,{ end; }
+lasa_fild01,62,321,3	script	Niño#doram03t::Kid#doram03t	HIDDEN_WARP_NPC,{ end; }
 
-lasa_fild01,132,374,3	script	Perezoso#doram	4_DR_KID_01,3,3,{
+lasa_fild01,132,374,3	script	Perezoso#doram::Sloth#doram	4_DR_KID_01,3,3,{
 	if (checkweight(1001,3) == 0) {
 		mes "- ¡Espera un segundo!! -";
 		mes "- Tienes demasiados objetos. -";
@@ -647,7 +647,7 @@ OnInit:
 	end;
 }
 
-lasa_fild01,103,344,3	script	Travieso famoso	4_DR_KID_01,3,3,{
+lasa_fild01,103,344,3	script	Travieso famoso::Well-known Troublemaker	4_DR_KID_01,3,3,{
 	if (Class != Job_Summoner) {
 		mes "[Travieso famoso]";
 		mes "¿Qué te trajo hasta aquí, humano?";
@@ -821,9 +821,9 @@ OnInit:
 
 lasa_fild01,102,342,7	script	Vigilante Aglio#doram12	HIDDEN_WARP_NPC,{ end; }
 
--	shop	Comerciante de camarones Pata de Gato#shop::doram_shrimp	-1,515:-1,567:-1,11602:-1
+-	shop	Comerciante de camarones Pata de Gato#shop::Cat Paw Shrimp Merchant#shop	-1,515:-1,567:-1,11602:-1
 
-lasagna,168,125,3	script	Niño#doram04t	4_DR_KID_01,{
+lasagna,168,125,3	script	Niño#doram04t::Kid#doram04t	4_DR_KID_01,{
 	if (lasagna_quest[0] == 5) {
 		if (countitem(1081) > 0) {
 			mes "[Gatito]";
@@ -845,7 +845,7 @@ lasagna,168,125,3	script	Niño#doram04t	4_DR_KID_01,{
 			classchange( HIDDEN_WARP_NPC, "", bc_self );
 			lasagna_quest[0] = 6;
 			next;
-			npctalk "Eso fue rápido.", "Comerciante de herramientas#doram05t", bc_self;
+			npctalk "Eso fue rápido.", "Tool Merchant#doram05t", bc_self;
 			mes "[Comerciante de herramientas]";
 			mes "De todos modos, gracias por encontrar la caja.";
 			mes "Si tienes tiempo, siéntate y habla conmigo.";
@@ -869,14 +869,14 @@ lasagna,168,125,3	script	Niño#doram04t	4_DR_KID_01,{
 	mes "Me dijeron que ibas al Nuevo Continente.";
 	mes "¡Yo también quiero ir allí!";
 	close2;
-	npctalk "¡Eres demasiado joven! Únete al Cuerpo de Vigilantes.", "Comerciante de herramientas#doram05t", bc_self;
+	npctalk "¡Eres demasiado joven! Únete al Cuerpo de Vigilantes.", "Tool Merchant#doram05t", bc_self;
 	end;
 OnInit:
 	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(7716) == 1" );
 	end;
 }
 
-lasagna,165,125,5	script	Comerciante de herramientas#doram05t	4_DR_M_01,{
+lasagna,165,125,5	script	Comerciante de herramientas#doram05t::Tool Merchant#doram05t	4_DR_M_01,{
 	if (lasagna_quest[0] == 5) {
 		if (countitem(1081) > 0) {
 			mes "[Gatito]";
@@ -895,7 +895,7 @@ lasagna,165,125,5	script	Comerciante de herramientas#doram05t	4_DR_M_01,{
 			delitem 1081, countitem(1081);// Delivery Box
 			completequest 7716;// To the Village!
 			getexp 70,70;
-			classchange( HIDDEN_WARP_NPC, "Niño#doram04t", bc_self );
+			classchange( HIDDEN_WARP_NPC, "Kid#doram04t", bc_self );
 			lasagna_quest[0] = 6;
 			next;
 			npctalk "Eso fue rápido.", "", bc_self;
@@ -1000,7 +1000,7 @@ OnInit:
 -	shop	tool_shop_lasagna	-1,1750:-1,611:-1,501:-1,502:-1,503:-1,504:-1,645:-1,656:-1,713:-1,601:-1,602:-1,1065:-1
 -	shop	tool_shop_lasagna#Extended	-1,611:-1,602:-1,601:-1,23280:-1,23288:-1,645:-1,656:-1,657:-1,501:-1,502:-1,503:-1,504:-1,506:-1,610:-1,713:-1,717:-1,1771:-1
 
-lasagna,224,126,5	script	Sanadora Haru#doram07t	4_DR_M_02,{
+lasagna,224,126,5	script	Sanadora Haru#doram07t::Healer Haru#doram07t	4_DR_M_02,{
 	if (lasagna_quest[0] == 7) {
 		mes "[Sanadora Haru]";
 		mes "Veo muchos fuera de la ciudad estos días.";
@@ -1130,7 +1130,7 @@ lasagna,224,126,5	script	Sanadora Haru#doram07t	4_DR_M_02,{
 			mes "Vamos. ¡Deprisa!";
 			close2;
 			if (lasagna_quest[0] == 7 && Class == Job_Summoner)
-				npctalk "Hola. Newbie Doram. Háblame.", "Hipnotista#doram08t", bc_self;
+				npctalk "Hola. Newbie Doram. Háblame.", "Hypnotist#doram08t", bc_self;
 			end;
 		}
 		if (isbegin_quest(7718) == 1) {
@@ -1224,7 +1224,7 @@ OnInit:
 	end;
 }
 
-lasagna,222,123,5	script	Hipnotista#doram08t	4_CAT_MERMASTER,{
+lasagna,222,123,5	script	Hipnotista#doram08t::Hypnotist#doram08t	4_CAT_MERMASTER,{
 	if (Class != Job_Summoner) {
 		mes "[Hipnotista]";
 		mes "¡Oh! ¡Así que eres el famoso humano del que todos hablan!";
@@ -1297,7 +1297,7 @@ lasagna,230,127,3	script	Vigilante Aglio#doram09	HIDDEN_WARP_NPC,{
 	}
 }
 
-izlude,117,165,3	script	Comerciante de camarones Pata de Gato#iz	4_M_MERCAT1,{
+izlude,117,165,3	script	Comerciante de camarones Pata de Gato#iz::Cat Paw Shrimp Merchant#iz	4_M_MERCAT1,{
 	npctalk "¡Aquí están los camarones, zanahorias y nabos!", "", bc_self;
 	switch( select( "Comprar", "Vender", "Cancelar" ) ) {
 	case 1:
@@ -1312,40 +1312,40 @@ izlude,117,165,3	script	Comerciante de camarones Pata de Gato#iz	4_M_MERCAT1,{
 	}
 }
 
-alberta,111,159,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#alb	4_M_MERCAT1
-aldeba_in,89,56,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#ald	4_M_MERCAT1
-amatsu,102,122,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#ama	4_M_MERCAT1
+alberta,111,159,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#alb::Cat Paw Shrimp Merchant#alb	4_M_MERCAT1
+aldeba_in,89,56,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#ald::Cat Paw Shrimp Merchant#ald	4_M_MERCAT1
+amatsu,102,122,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#ama::Cat Paw Shrimp Merchant#ama	4_M_MERCAT1
 // ayo_in01,15,177
-brasilis,249,257,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#bra	4_M_MERCAT1
-comodo,103,136,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#com	4_M_MERCAT1
-dewata,193,169,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#dew	4_M_MERCAT1
-einbroch,164,316,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#ein	4_M_MERCAT1
-ein_in01,194,22,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#ein1	4_M_MERCAT1
-dic_in01,242,119,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#dic	4_M_MERCAT1
-ecl_in01,72,86,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#ecl	4_M_MERCAT1
-geffen_in,75,140,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#gef	4_M_MERCAT1
-gonryun,147,88,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#gon	4_M_MERCAT1
-hugel,76,165,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#hug	4_M_MERCAT1
-izlude_a,117,165,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#iz_a	4_M_MERCAT1
-izlude_b,117,165,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#iz_b	4_M_MERCAT1
-izlude_c,117,165,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#iz_c	4_M_MERCAT1
-izlude_d,117,165,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#iz_d	4_M_MERCAT1
-lasagna,166,117,6	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#las	4_M_MERCAT1
-lhz_in02,29,219,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#lhz	4_M_MERCAT1
-lou_in02,241,168,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#lou	4_M_MERCAT1
-malaya,286,175,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#mal	4_M_MERCAT1
-mora,110,118,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#mora	4_M_MERCAT1
-morocc,169,105,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#moro	4_M_MERCAT1
-mosk_in,30,246,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#mosk	4_M_MERCAT1
-payon,155,96,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#pay	4_M_MERCAT1
-prontera,137,223,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#prt	4_M_MERCAT1
-ra_in01,243,272,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#ra	4_M_MERCAT1
-um_in,104,118,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#um	4_M_MERCAT1
-ve_in,263,303,3	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#ve	4_M_MERCAT1
-xmas_in,32,38,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#xma	4_M_MERCAT1
-yuno,205,116,5	duplicate(Comerciante de camarones Pata de Gato#iz)	Comerciante de camarones Pata de Gato#yu	4_M_MERCAT1
+brasilis,249,257,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#bra::Cat Paw Shrimp Merchant#bra	4_M_MERCAT1
+comodo,103,136,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#com::Cat Paw Shrimp Merchant#com	4_M_MERCAT1
+dewata,193,169,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#dew::Cat Paw Shrimp Merchant#dew	4_M_MERCAT1
+einbroch,164,316,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#ein::Cat Paw Shrimp Merchant#ein	4_M_MERCAT1
+ein_in01,194,22,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#ein1::Cat Paw Shrimp Merchant#ein1	4_M_MERCAT1
+dic_in01,242,119,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#dic::Cat Paw Shrimp Merchant#dic	4_M_MERCAT1
+ecl_in01,72,86,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#ecl::Cat Paw Shrimp Merchant#ecl	4_M_MERCAT1
+geffen_in,75,140,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#gef::Cat Paw Shrimp Merchant#gef	4_M_MERCAT1
+gonryun,147,88,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#gon::Cat Paw Shrimp Merchant#gon	4_M_MERCAT1
+hugel,76,165,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#hug::Cat Paw Shrimp Merchant#hug	4_M_MERCAT1
+izlude_a,117,165,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#iz_a::Cat Paw Shrimp Merchant#iz_a	4_M_MERCAT1
+izlude_b,117,165,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#iz_b::Cat Paw Shrimp Merchant#iz_b	4_M_MERCAT1
+izlude_c,117,165,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#iz_c::Cat Paw Shrimp Merchant#iz_c	4_M_MERCAT1
+izlude_d,117,165,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#iz_d::Cat Paw Shrimp Merchant#iz_d	4_M_MERCAT1
+lasagna,166,117,6	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#las::Cat Paw Shrimp Merchant#las	4_M_MERCAT1
+lhz_in02,29,219,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#lhz::Cat Paw Shrimp Merchant#lhz	4_M_MERCAT1
+lou_in02,241,168,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#lou::Cat Paw Shrimp Merchant#lou	4_M_MERCAT1
+malaya,286,175,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#mal::Cat Paw Shrimp Merchant#mal	4_M_MERCAT1
+mora,110,118,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#mora::Cat Paw Shrimp Merchant#mora	4_M_MERCAT1
+morocc,169,105,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#moro::Cat Paw Shrimp Merchant#moro	4_M_MERCAT1
+mosk_in,30,246,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#mosk::Cat Paw Shrimp Merchant#mosk	4_M_MERCAT1
+payon,155,96,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#pay::Cat Paw Shrimp Merchant#pay	4_M_MERCAT1
+prontera,137,223,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#prt::Cat Paw Shrimp Merchant#prt	4_M_MERCAT1
+ra_in01,243,272,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#ra::Cat Paw Shrimp Merchant#ra	4_M_MERCAT1
+um_in,104,118,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#um::Cat Paw Shrimp Merchant#um	4_M_MERCAT1
+ve_in,263,303,3	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#ve::Cat Paw Shrimp Merchant#ve	4_M_MERCAT1
+xmas_in,32,38,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#xma::Cat Paw Shrimp Merchant#xma	4_M_MERCAT1
+yuno,205,116,5	duplicate(Cat Paw Shrimp Merchant#iz)	Comerciante de camarones Pata de Gato#yu::Cat Paw Shrimp Merchant#yu	4_M_MERCAT1
 
-izlude,195,213,5	script	Tripulante de Con-Chliina#doi	4_M_MERCAT1,{
+izlude,195,213,5	script	Tripulante de Con-Chliina#doi::Con-Chliina Crewman#doi	4_M_MERCAT1,{
 	mes "[Tripulante de Con-Chliina]";
 	mes "Del continente Midgard a Far-Star!";
 	next;
@@ -1354,7 +1354,7 @@ izlude,195,213,5	script	Tripulante de Con-Chliina#doi	4_M_MERCAT1,{
 		.@cost = 200;
 	else
 		.@cost = 2000;
-	mes "Sólo ^0000cd" + .@cost + " Zenies^000000 a la ciudad portuaria Lasagna.";
+	mes "Sólo ^0000cd' + .@cost + ' Zenies^000000 a la ciudad portuaria Lasagna.";
 	next;
 	if (select( "A Lasagna - " + .@cost + "z", "Cancelar" ) == 2) {
 		mes "[Tripulante de Con-Chliina]";
@@ -1370,11 +1370,11 @@ izlude,195,213,5	script	Tripulante de Con-Chliina#doi	4_M_MERCAT1,{
 	warp "lasagna",206,297;
 	end;
 }
-malangdo,218,81,5	duplicate(Tripulante de Con-Chliina#doi)	Tripulante de Con-Chliina#dom	4_M_MERCAT1
-izlude_a,195,213,5	duplicate(Tripulante de Con-Chliina#doi)	Tripulante de Con-Chliina#doia	4_M_MERCAT1
-izlude_b,195,213,5	duplicate(Tripulante de Con-Chliina#doi)	Tripulante de Con-Chliina#doib	4_M_MERCAT1
-izlude_c,195,213,5	duplicate(Tripulante de Con-Chliina#doi)	Tripulante de Con-Chliina#doic	4_M_MERCAT1
-izlude_d,195,213,5	duplicate(Tripulante de Con-Chliina#doi)	Tripulante de Con-Chliina#doid	4_M_MERCAT1
+malangdo,218,81,5	duplicate(Con-Chliina Crewman#doi)	Tripulante de Con-Chliina#dom::Con-Chliina Crewman#dom	4_M_MERCAT1
+izlude_a,195,213,5	duplicate(Con-Chliina Crewman#doi)	Tripulante de Con-Chliina#doia::Con-Chliina Crewman#doia	4_M_MERCAT1
+izlude_b,195,213,5	duplicate(Con-Chliina Crewman#doi)	Tripulante de Con-Chliina#doib::Con-Chliina Crewman#doib	4_M_MERCAT1
+izlude_c,195,213,5	duplicate(Con-Chliina Crewman#doi)	Tripulante de Con-Chliina#doic::Con-Chliina Crewman#doic	4_M_MERCAT1
+izlude_d,195,213,5	duplicate(Con-Chliina Crewman#doi)	Tripulante de Con-Chliina#doid::Con-Chliina Crewman#doid	4_M_MERCAT1
 
 izlude,138,183,3	script	Vigilante Penne#doect01	4_DR_SOLDIER,{
 	if (Class == Job_Summoner) {
@@ -1493,7 +1493,7 @@ lasagna,227,187,1	script	Vongolo#dorcon01	4_CAT_SAILOR1,{
 	close;
 }
 
-lasagna,220,172,6	script	Maestro de propiedades#do_h	4_M_BABYCAT,{
+lasagna,220,172,6	script	Maestro de propiedades#do_h::Master of Property#do_h	4_M_BABYCAT,{
 	.@r = rand(0,4);
 	if (.@r == 0)
 		npctalk "El elemento de la Tierra derrota el elemento Viento.", "", bc_self;
@@ -1538,7 +1538,7 @@ lasagna,220,172,6	script	Maestro de propiedades#do_h	4_M_BABYCAT,{
 	close;
 }
 
-lasagna,208,188,3	script	Servicio Pata de Gato#lasagna	4_M_MERCAT1,4,4,{
+lasagna,208,188,3	script	Servicio Pata de Gato#lasagna::Cat Paw Service#lasagna	4_M_MERCAT1,4,4,{
 	if (Class == Job_Summoner && isbegin_quest(7720) == 0) {
 		if (checkweight(1001,2) == 0) {
 			mes "- ¡Espera un segundo!! -";
@@ -1684,7 +1684,7 @@ OnInit:
 	end;
 }
 
-lasagna,171,105,5	script	Paciente de emergencia#dorco	4_M_DIEMAN,5,5,{
+lasagna,171,105,5	script	Paciente de emergencia#dorco::Emergency Patient#dorco	4_M_DIEMAN,5,5,{
 	emotion ET_HELP;
 	npctalk "Alguien me ayuda... Dorams, son tan lindos que voy a morir...", "", bc_self;
 	end;
@@ -1693,7 +1693,7 @@ OnTouch:
 	end;
 }
 
-lasagna,200,278,5	script	Reclutador#dorcon01	4_CAT_ADV2,{
+lasagna,200,278,5	script	Reclutador#dorcon01::Recruiter#dorcon01	4_CAT_ADV2,{
 	mes "[Reclutador]";
 	mes "¡Aproveche para ganar un viaje de crucero y un salario anual de cien millones con un precio de tres anchoas! ¡Las posibilidades están a favor de los que no dudan!";
 	next;
@@ -1710,7 +1710,7 @@ lasagna,202,276,5	script	Gomae#dorcon01	4_DR_F_01,{
 	end;
 }
 
-lasagna,211,186,5	script	Asistente de embarque#dorc	4_CAT_ADV1,5,5,{
+lasagna,211,186,5	script	Asistente de embarque#dorc::Boarding Attendant#dorc	4_CAT_ADV1,5,5,{
 	if (lasagna_quest[1] < 12) {
 		mes "[Asistente de embarque]";
 		mes "Te deseamos un día agradable en Con-Chliina!";
@@ -1741,20 +1741,20 @@ OnInit:
 	end;
 }
 
-lasa_fild01,356,374,7	script	Vaca#dorcon01	4_BULL,{
+lasa_fild01,356,374,7	script	Vaca#dorcon01::Cow#dorcon01	4_BULL,{
 	npctalk "Moo...", "", bc_self;
 	end;
 }
-lasa_fild01,352,376,5	script	Vaca#dorcon02	4_WHITE_COW,{
+lasa_fild01,352,376,5	script	Vaca#dorcon02::Cow#dorcon02	4_WHITE_COW,{
 	npctalk "Moo - Moo -", "", bc_self;
 	end;
 }
-lasa_fild01,361,372,3	script	Vaca#dorcon03	4_BULL,{
+lasa_fild01,361,372,3	script	Vaca#dorcon03::Cow#dorcon03	4_BULL,{
 	npctalk "Bba -", "", bc_self;
 	end;
 }
 
-lasagna,217,192,5	script	Gatito#do_hint01	4_CAT_SAILOR1,{
+lasagna,217,192,5	script	Gatito#do_hint01::Kittie#do_hint01	4_CAT_SAILOR1,{
 	npctalk "F12! F12!", "", bc_self;
 	mes "[Gatito]";
 	mes "^4d4dffPresiona el F12 llave y traerá las ranuras de tecla de acceso directo.^000000";
@@ -1780,32 +1780,32 @@ lasagna,260,134,3	script	Rasmus#dorcon01	4_CAT_SAILOR3,{
 	end;
 }
 
-lasagna,244,231,3	script	Tripulante del Pez Anchoa	4_CAT_SAILOR1,{
+lasagna,244,231,3	script	Tripulante del Pez Anchoa::Crewman of Anchovy Fish	4_CAT_SAILOR1,{
 	npctalk "Sigue este camino de queso amarillo y llegarás a mi ciudad natal. Quiero volver allí un día.", "", bc_self;
 	end;
 }
 
-lasagna,190,239,5	script	Jovencito miau#dorcon01	4_CAT_ADV1,{
+lasagna,190,239,5	script	Jovencito miau#dorcon01::Youngster meow#dorcon01	4_CAT_ADV1,{
 	npctalk "Soy el jefe de este parque infantil...", "", bc_self;
 	end;
 }
 
-lasagna,180,230,7	script	Jovencito miau#dorcon02	4_CAT_ADV2,{
+lasagna,180,230,7	script	Jovencito miau#dorcon02::Youngster meow#dorcon02	4_CAT_ADV2,{
 	npctalk "Vaya, niños pequeños... Ustedes son muy jóvenes para mí.", "", bc_self;
 	end;
 }
 
-lasagna,192,245,7	script	Jovencito miau#dorcon03	4_CAT_REST,{
+lasagna,192,245,7	script	Jovencito miau#dorcon03::Youngster meow#dorcon03	4_CAT_REST,{
 	npctalk "Hay una diez dos diez diez tres bolas de hilo... ¡Tantos!", "", bc_self;
 	end;
 }
 
-lasagna,184,234,5	script	Jovencito miau#dorcon04	4_M_BABYCAT,{
+lasagna,184,234,5	script	Jovencito miau#dorcon04::Youngster meow#dorcon04	4_M_BABYCAT,{
 	npctalk "Cualquiera que quiera montar la sierra... ven aquí...", "", bc_self;
 	end;
 }
 
-lasagna,186,231,3	script	Jovencito miau#dorcon05	4_DR_KID_01,{
+lasagna,186,231,3	script	Jovencito miau#dorcon05::Youngster meow#dorcon05	4_DR_KID_01,{
 	emotion ET_CRY;
 	npctalk "¿Por qué no esta rodando? Hazlo rodar.", "", bc_self;
 	end;
@@ -1839,10 +1839,10 @@ lasagna,226,196,5	script	Aram#dorcon01	4_DR_F_02,{
 	sleep2 2000;
 	npctalk "Sí, sí. No lo mostraré.", "Tos#dorcon01", bc_self;
 	sleep2 2000;
-	classchange( 4_CAT_SAILOR3, "Empleado#dorcon01", bc_self );
-	npctalk "Tres vasos de leche de kaluna. Aquí tienes.", "Empleado#dorcon01", bc_self;
+	classchange( 4_CAT_SAILOR3, "Employee#dorcon01", bc_self );
+	npctalk "Tres vasos de leche de kaluna. Aquí tienes.", "Employee#dorcon01", bc_self;
 	sleep2 2000;
-	classchange( HIDDEN_WARP_NPC, "Empleado#dorcon01", bc_self );
+	classchange( HIDDEN_WARP_NPC, "Employee#dorcon01", bc_self );
 	npctalk "¡Por fin!", "Porto#dorcon01", bc_self;
 	sleep2 2000;
 	npctalk "Hagamos un brindis. Alto los vasos!", "Tos#dorcon01", bc_self;
@@ -1882,14 +1882,14 @@ lasagna,229,197,5	script	Tos#dorcon01	4_DR_M_02,{
 	end;
 }
 
-lasagna,226,199,5	script	Empleado#dorcon01	HIDDEN_WARP_NPC,{ end; }
+lasagna,226,199,5	script	Empleado#dorcon01::Employee#dorcon01	HIDDEN_WARP_NPC,{ end; }
 
-lasagna,230,192,3	script	Doram animado#do_hint03	4_CAT_ADV2,{
+lasagna,230,192,3	script	Doram animado#do_hint03::Perky Doram#do_hint03	4_CAT_ADV2,{
 	npctalk "¡Siempre haz clic derecho cuando se trata de información! Haz clic derecho en un humano, objeto y gato para saber más sobre ellos!", "", bc_self;
 	end;
 }
 
-lasagna,235,193,3	script	Cliente#dorcon02	4_DR_TORTEL,{
+lasagna,235,193,3	script	Cliente#dorcon02::Customer#dorcon02	4_DR_TORTEL,{
 	setpcblock PCBLOCK_NPC, true;
 	npctalk "¡Siempre haz clic derecho cuando se trata de información! Haz clic derecho en un humano, objeto y gato para saber más sobre ellos!", "", bc_self;
 	sleep2 1000;
@@ -1902,30 +1902,30 @@ lasagna,235,193,3	script	Cliente#dorcon02	4_DR_TORTEL,{
 	end;
 }
 
-lasagna,220,190,5	script	Cliente#dorcon01	4_CAT_ADV1,{
+lasagna,220,190,5	script	Cliente#dorcon01::Customer#dorcon01	4_CAT_ADV1,{
 	npctalk "¿Has visto alguna vez a la loca gaviota cerca del puente sur de allí? Estaba saltando como loco. ¿Qué está pasando?", "", bc_self;
 	end;
 }
 
-lasagna,220,194,3	script	Doram serio#do_hint08	4_M_MERCAT1,{
+lasagna,220,194,3	script	Doram serio#do_hint08::Serious Doram#do_hint08	4_M_MERCAT1,{
 	npctalk "Los humanos dicen que sus armas se vuelven más fuertes a través del refinamiento. ¿Qué es el refinamiento?", "", bc_self;
 	end;
 }
 
 
-lasagna,221,175,5	script	Doram listo#do_hint06	4_CAT_SAILOR2,{
+lasagna,221,175,5	script	Doram listo#do_hint06::Smart Doram#do_hint06	4_CAT_SAILOR2,{
 	npctalk "DEX (Dexteridad) se trata de la precisión y la velocidad de fundición.", "", bc_self;
 	end;
 }
 
-lasagna,219,178,3	script	Gatito#do_hint02	4_CAT_SAILOR3,{
+lasagna,219,178,3	script	Gatito#do_hint02::Kittie#do_hint02	4_CAT_SAILOR3,{
 	npctalk "Haga doble clic en un objeto consumible para usar.", "", bc_self;
 	end;
 }
 
 // Intended ?
 /*
-lasagna,208,179,3	script	Gatito el borrador#do_hi	4_M_MERCAT1,{
+lasagna,208,179,3	script	Gatito el borrador#do_hi::Kittie the Eraser#do_hi	4_M_MERCAT1,{
 	npctalk "Estoy eliminando todas las filas de 7711 a 7720.", "", bc_self;
 	lasagna_quest[0] = 0;
 	for ( .@quest_id = 7711; .@quest_id < 7721; .@quest_id++ ) {
@@ -1936,22 +1936,22 @@ lasagna,208,179,3	script	Gatito el borrador#do_hi	4_M_MERCAT1,{
 }
 */
 
-lasagna,225,174,3	script	Doram de viaje#do	4_CAT_3COLOR,{
+lasagna,225,174,3	script	Doram de viaje#do::Doram On The Journey#do	4_CAT_3COLOR,{
 	npctalk "No se puede recuperar naturalmente si los elementos que lleva exceden el 50% del peso máximo.", "", bc_self;
 	end;
 }
 
-lasagna,233,174,5	script	Borracho#dorcon01	4_CAT_SAILOR5,{
+lasagna,233,174,5	script	Borracho#dorcon01::Boozer#dorcon01	4_CAT_SAILOR5,{
 	npctalk "La leche Kaluna debe ser removida. Con muchos vagabundos por aquí últimamente, ha habido un aumento en los que la sacuden. Pero así lo beben los niños, ¿no?", "", bc_self;
 	end;
 }
 
-lasagna,236,173,3	script	Borracho#dorcon02	4_CAT_SAILOR5,{
+lasagna,236,173,3	script	Borracho#dorcon02::Boozer#dorcon02	4_CAT_SAILOR5,{
 	npctalk "La leche Kaluna debe ser sacudida. Tú tiene que sacudirlo para saborear el sabor delicado producido cuando la kaluna fermentada adecuada se mezcla con leche.", "", bc_self;
 	end;
 }
 
-lasagna,236,179,5	script	Matón miau#dorcon01	4_DR_M_01,{
+lasagna,236,179,5	script	Matón miau#dorcon01::Meow goon#dorcon01	4_DR_M_01,{
 	mes "[Matón miau]";
 	mes "Si te enfrentas a un problema, pídeles ayuda. Ya sabes, los gemelos del cuerpo de vigilantes. Aglio Ali...";
 	next;
@@ -1959,7 +1959,7 @@ lasagna,236,179,5	script	Matón miau#dorcon01	4_DR_M_01,{
 	mes "¡Correcto! Ellos son Aglio ¡Y Oligo!";
 	npctalk "Aglio ¡Y Oligo!", "", bc_self;
 	next;
-	emotion ET_SWEAT, getnpcid(0, "Miau matón#dorcon01");
+	emotion ET_SWEAT, getnpcid(0, "Goon meow#dorcon01");
 	mes "[Miau matón]";
 	mes "Oye, no es eso...";
 	next;
@@ -1968,21 +1968,21 @@ lasagna,236,179,5	script	Matón miau#dorcon01	4_DR_M_01,{
 	next;
 	mes "[Miau matón]";
 	mes "Ellos son Aglio y Olio. No Aglio y Oligo. Los hiciste sonar como un azúcar.";
-	npctalk "Ellos son Aglio y Olio.", "Miau matón#dorcon01", bc_self;
+	npctalk "Ellos son Aglio y Olio.", "Goon meow#dorcon01", bc_self;
 	next;
 	mes "[Matón miau]";
 	mes "Lo que sea.";
 	close;
 }
 
-lasagna,235,178,5	script	Miau matón#dorcon01	4_DR_M_02,{
+lasagna,235,178,5	script	Miau matón#dorcon01::Goon meow#dorcon01	4_DR_M_02,{
 	mes "[Miau matón]";
 	mes "Es peligroso meterte en el mundo. Toma estas anchoas tricolores.";
 	npctalk "Es peligroso meterte en el mundo.", "", bc_self;
 	next;
 	mes "[Matón miau]";
 	mes "¡Todos aléjense! Soy peligroso. Krahh! ¿Cuánto tiempo pueden aguantar las anchoas tricolores?!";
-	npctalk "¡Todos aléjense! Soy peligroso.", "Matón miau#dorcon01", bc_self;
+	npctalk "¡Todos aléjense! Soy peligroso.", "Meow goon#dorcon01", bc_self;
 	next;
 	mes "[Miau matón]";
 	mes "He terminado... Adelante...";
@@ -1991,10 +1991,10 @@ lasagna,235,178,5	script	Miau matón#dorcon01	4_DR_M_02,{
 	mes "Kah... ¡El poltergeist que había estado durmiendo dentro de mi bolsa está furioso!";
 	next;
 	emotion ET_BEST;
-	emotion ET_BEST, getnpcid(0, "Matón miau#dorcon01");
+	emotion ET_BEST, getnpcid(0, "Meow goon#dorcon01");
 	mes "[Miau matón]";
 	mes "¡Bien! Esto debería ser suficiente para evitar que me sorprenda en el Nuevo Continente.";
-	npctalk "Estamos bien preparados.", "Matón miau#dorcon01";
+	npctalk "Estamos bien preparados.", "Meow goon#dorcon01";
 	close;
 }
 
@@ -2013,7 +2013,7 @@ lasagna,232,187,6	script	Fettuccina#dorcon01	4_CAT_SAILOR2,{
 	close;
 }
 
-lasagna,131,245,5	script	El diligente segundo hijo	4_CAT_3COLOR,{
+lasagna,131,245,5	script	El diligente segundo hijo::The diligent second son	4_CAT_3COLOR,{
 	if (checkweight(1001,1) == 0) {
 		mes "- ¡Espera un segundo!! -";
 		mes "- Tienes demasiados objetos. -";
@@ -2037,15 +2037,15 @@ lasagna,131,245,5	script	El diligente segundo hijo	4_CAT_3COLOR,{
 		mes "[Yota Chara]";
 		mes "Cada vez que llega un correo...";
 		next;
-		emotion ET_CRY, getnpcid(0, "El nervioso cuarto#wea");
+		emotion ET_CRY, getnpcid(0, "The skittish fourth#wea");
 		mes "[Dandi Chara]";
 		mes "¿Qué pasó con nuestros padres? ~Bursting into cry ~";
 		next;
-		emotion ET_BEST, getnpcid(0, "El valiente tercero#weapon");
+		emotion ET_BEST, getnpcid(0, "The brave third#weapon");
 		mes "[Jogi Chara]";
 		mes "Bueno, entonces. ¡Seré tu padre!";
 		next;
-		emotion ET_CRY, getnpcid(0, "El nervioso cuarto#wea");
+		emotion ET_CRY, getnpcid(0, "The skittish fourth#wea");
 		emotion ET_PROFUSELY_SWEAT;
 		mes "[Dandi Chara]";
 		mes "?Keeps llorando incontrolablemente ? ¡De ninguna manera! ¡Mamá! ¡Papá!";
@@ -2093,7 +2093,7 @@ lasagna,131,245,5	script	El diligente segundo hijo	4_CAT_3COLOR,{
 		.@cost = 30;
 		.@item_id = 28418 + .@s;
 	}
-	mes "Lo cambiarás por " + .@cost + " " + mesitemlink( 25142, false ) + "?";
+	mes "Lo cambiarás por ' + .@cost + ' ' + mesitemlink( 25142, false ) + '?";
 	next;
 	if (select( "Canjear", "Cancelar" ) == 2) {
 		mes "[Yota Chara]";
@@ -2113,7 +2113,7 @@ lasagna,131,245,5	script	El diligente segundo hijo	4_CAT_3COLOR,{
 	close;
 }
 
-lasagna,131,250,5	script	El valiente tercero#weapon	4_DR_M_02,{
+lasagna,131,250,5	script	El valiente tercero#weapon::The brave third#weapon	4_DR_M_02,{
 	if (checkweight(1001,1) == 0) {
 		mes "- ¡Espera un segundo!! -";
 		mes "- Tienes demasiados objetos. -";
@@ -2157,7 +2157,7 @@ lasagna,131,250,5	script	El valiente tercero#weapon	4_DR_M_02,{
 		mes "[Jogi Chara]";
 		mes "¡Dani! ¡El entrenamiento de hoy es para hacer 10 lombrices en la cabeza! ¡Ven aquí!";
 		next;
-		emotion ET_CRY, getnpcid(0, "El nervioso cuarto#wea");
+		emotion ET_CRY, getnpcid(0, "The skittish fourth#wea");
 		mes "[Dandi Chara]";
 		mes "¡Goma Chara!";
 		close;
@@ -2165,7 +2165,7 @@ lasagna,131,250,5	script	El valiente tercero#weapon	4_DR_M_02,{
 	emotion ET_SPARK;
 	mes "[Jogi Chara]";
 	mes "¡Un arma nueva! ¡Nuevo poder!";
-	mes "¿Qué me vas a dar? ¿Tienes muchas armas? ¿Puedo buscarlos? Lo cambiarás por " + mesitemlink( 25142, false ) + "?";
+	mes "¿Qué me vas a dar? ¿Tienes muchas armas? ¿Puedo buscarlos? Lo cambiarás por ' + mesitemlink( 25142, false ) + '?";
 	next;
 	if (select( "Buscar", "Cancelar" ) == 1) {
 		setarray .@item_data[0],
@@ -2193,8 +2193,8 @@ lasagna,131,250,5	script	El valiente tercero#weapon	4_DR_M_02,{
 			}
 			else {
 				mes "[Jogi Chara]";
-				mes "Whoa! Esto es... ^3131FF" + getitemname(.@item_data[.@i]) + "^000000!";
-				mes "Intercambia por " + .@item_data[.@i+1] + " " + mesitemlink( 25142, false ) + "¿Por favor? ¿Lo harás, por favor?";
+				mes "Whoa! Esto es... ^3131FF' + getitemname(.@item_data[.@i]) + '^000000!";
+				mes "Intercambia por ' + .@item_data[.@i+1] + ' ' + mesitemlink( 25142, false ) + '¿Por favor? ¿Lo harás, por favor?";
 				next;
 				if (select( "Canjear", "Dejar de canjear" ) == 2) {
 					mes "[Jogi Chara]";
@@ -2215,7 +2215,7 @@ lasagna,131,250,5	script	El valiente tercero#weapon	4_DR_M_02,{
 	close;
 }
 
-lasagna,140,250,3	script	El nervioso cuarto#wea	4_DR_F_01,{
+lasagna,140,250,3	script	El nervioso cuarto#wea::The skittish fourth#wea	4_DR_F_01,{
 	if (checkweight(1001,1) == 0) {
 		mes "- ¡Espera un segundo!! -";
 		mes "- Tienes demasiados objetos. -";
@@ -2254,7 +2254,7 @@ lasagna,140,250,3	script	El nervioso cuarto#wea	4_DR_F_01,{
 	}
 	mes "[Dandi Chara]";
 	mes "¿Te importa si te busco para ver los elementos que tienes contigo?";
-	mes "Si encuentro un objeto adecuado para Jogi, pagaré " + mesitemlink( 25142, false ) + "....";
+	mes "Si encuentro un objeto adecuado para Jogi, pagaré ' + mesitemlink( 25142, false ) + '....";
 	next;
 	if (select( "Buscar", "Cancelar" ) == 1) {
 		setarray .@item_data[0],	// keep the order
@@ -2298,8 +2298,8 @@ lasagna,140,250,3	script	El nervioso cuarto#wea	4_DR_F_01,{
 			}
 			else {
 				mes "[Dandi Chara]";
-				mes "Esto debe ser ^3131FF" + getitemname(.@item_data[.@i]) + "^000000!!";
-				mes "No quieres cambiar esto con " + .@item_data[.@i+1] + " " + mesitemlink( 25142, false ) + "?";
+				mes "Esto debe ser ^3131FF' + getitemname(.@item_data[.@i]) + '^000000!!";
+				mes "No quieres cambiar esto con ' + .@item_data[.@i+1] + ' ' + mesitemlink( 25142, false ) + '?";
 				next;
 				if (select( "Canjear", "Dejar de canjear" ) == 2) {
 					mes "[Dandi Chara]";
@@ -2320,7 +2320,7 @@ lasagna,140,250,3	script	El nervioso cuarto#wea	4_DR_F_01,{
 	close;
 }
 
-lasagna,140,245,3	script	Ela de mente sensible	4_CAT_SAILOR3,{
+lasagna,140,245,3	script	Ela de mente sensible::The sensitive-minded ela	4_CAT_SAILOR3,{
 	if (checkweight(1001,1) == 0) {
 		mes "- ¡Espera un segundo!! -";
 		mes "- Tienes demasiados objetos. -";
@@ -2385,12 +2385,12 @@ lasagna,140,245,3	script	Ela de mente sensible	4_CAT_SAILOR3,{
 		close;
 	}
 	mes "[Goma Chara]";
-	mes "Déjame. Hmm... " + getitemname(.@your_charm_ID) + "Lo es.";
+	mes "Déjame. Hmm... ' + getitemname(.@your_charm_ID) + 'Lo es.";
 	mes "Sabía que esto iba a suceder de nuevo. Peor, este debe requerir mucho más tiempo para pulir!";
 	next;
 	mes "[Goma Chara]";
-	mes "Oye, si me das " + .@needCoin + " " + mesitemlink( 25142, false ) + "Te arreglaré esto.";
-	mes "Esto debe producir " + mesitemlink( .@next_charm_ID, false ) + "Supongo. ¿Te gusta?";
+	mes "Oye, si me das ' + .@needCoin + ' ' + mesitemlink( 25142, false ) + 'Te arreglaré esto.";
+	mes "Esto debe producir ' + mesitemlink( .@next_charm_ID, false ) + 'Supongo. ¿Te gusta?";
 	next;
 	if (select( "Mejorar", "Cancelar" ) == 2) {
 		mes "[Goma Chara]";
@@ -2412,7 +2412,7 @@ lasagna,140,245,3	script	Ela de mente sensible	4_CAT_SAILOR3,{
 }
 
 // Daily Quests
-lasa_fild01,353,370,5	script	Pastor#dorcon	4_DR_KID_01,{
+lasa_fild01,353,370,5	script	Pastor#dorcon::Shepherd#dorcon	4_DR_KID_01,{
 	if (BaseLevel < 6 || BaseLevel > 9) {
 		if (BaseLevel > 9) {
 			if (checkquest(14592,PLAYTIME) == 2)
@@ -2478,11 +2478,11 @@ lasa_fild01,353,370,5	script	Pastor#dorcon	4_DR_KID_01,{
 			mes "Hola, ¿eres la persona que está aquí para ayudarnos? Entonces puedes empezar ahora.";
 			next;
 			if (select( "¿Qué está pasando?", "No estoy trabajando." ) == 2) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿Trabajo? Eso está fuera de lo azul. ¡No, no lo haré!";
 				close;
 			}
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Si necesitas ayuda, entonces deberías al menos decirme qué debo hacer.";
 			next;
 			mes "[Pastor]";
@@ -2604,18 +2604,18 @@ lasa_fild02,102,372,5	script	Florin#dorcon	4_DR_F_01,{
 			mes "[Florin]";
 			mes "¡No te llevarás mi miel!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¡Ay! ¿Por qué me golpeas de repente?";
 			next;
 			mes "[Florin]";
 			mes "¡Oh! Lo siento. Pensé que eran los cuernos otra vez.";
 			next;
 			if (select( "Parece que necesitas ayuda.", "Ten cuidado la próxima vez." ) == 2) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Casi me lastimé. Por favor, ten cuidado la próxima vez.";
 				close;
 			}
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Parece que necesitas ayuda. ¿Quieres que te ayude?";
 			next;
 			mes "[Florin]";
@@ -2763,7 +2763,7 @@ lasa_fild02,177,241,5	script	Prok#dorcon	4_DR_M_02,{
 			mes "¿Puedes ayudarme? Si tienes tiempo, eso es.";
 			next;
 			if (select( "Te ayudo.", "Estoy ocupado ahora." ) == 2) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Estoy ocupado ahora mismo. Te ayudaré la próxima vez. ¡Lo siento!";
 				close;
 			}
@@ -2800,7 +2800,7 @@ lasa_fild02,177,241,5	script	Prok#dorcon	4_DR_M_02,{
 			mes "[Prok]";
 			mes "Wow, gracias! Eso fue rápido.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Puedo pedir un favor otra vez? Necesito tomar uno nuevo todos los días.";
 			erasequest 14589;// Sticky ingredient
 			setquest 14592;// Resting Time
@@ -2832,7 +2832,7 @@ OnInit:
 	end;
 }
 
-lasa_fild02,326,170,5	script	Pescador#dorcon	4_CAT_ADV2,{
+lasa_fild02,326,170,5	script	Pescador#dorcon::Fisher#dorcon	4_CAT_ADV2,{
 	if (BaseLevel < 16 || BaseLevel > 19) {
 		if (BaseLevel > 19) {
 			if (checkquest(14592,PLAYTIME) == 2)
@@ -2958,7 +2958,7 @@ OnInit:
 	end;
 }
 
-lasa_fild02,331,251,5	script	Miau dormilón#dorcon	4_CAT_REST,{
+lasa_fild02,331,251,5	script	Miau dormilón#dorcon::Sleepy meow#dorcon	4_CAT_REST,{
 	if (BaseLevel != 20) {
 		if (checkquest(14592,PLAYTIME) == 2)
 			erasequest 14592;
@@ -3018,7 +3018,7 @@ lasa_fild02,331,251,5	script	Miau dormilón#dorcon	4_CAT_REST,{
 			mes "Aventurero... por favor sálvame...";
 			next;
 			if (select( "¿Por qué? ¿Qué pasa?", "¿Qué quieres decir con salvarte?" ) == 2) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Creo que alguien con más experiencia debe cuidar de esto. Todavía soy un novato.";
 				next;
 				mes "[Miau dormilón]";
@@ -3028,7 +3028,7 @@ lasa_fild02,331,251,5	script	Miau dormilón#dorcon	4_CAT_REST,{
 			mes "[Miau dormilón]";
 			mes "Creo que voy a morir a este ritmo...";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Qué pasa?";
 			next;
 			mes "[Miau dormilón]";
@@ -3256,7 +3256,7 @@ lasagna,222,187,3	script	Chef#dorcon	4_CAT_CHEF,{
 			mes "Piénsalo como continuación de tu entrenamiento y por favor ayúdame. Te daré un salario elevado, ¿qué dijiste?";
 			next;
 			if (select( "Lo intentaré.", "Estoy ocupado." ) == 2) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Estoy ocupado ahora mismo. Lo haré más tarde.";
 				close;
 			}
@@ -3341,7 +3341,7 @@ lasagna,222,187,3	script	Chef#dorcon	4_CAT_CHEF,{
 				mes "[Chef]";
 				mes "Oye, aventurero, ¿qué dijiste? ¿No cuidarás de esos lobos y salvarás nuestras cuerdas?";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿Cuáles son las cuerdas?";
 				next;
 				mes "[Chef]";
@@ -3357,7 +3357,7 @@ lasagna,222,187,3	script	Chef#dorcon	4_CAT_CHEF,{
 			case 14591:
 				mes "¿Sabes cuál es el menú de firma de Pub-Oven?";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿Leche Kaluna?";
 				next;
 				mes "[Chef]";
@@ -3378,7 +3378,7 @@ lasagna,222,187,3	script	Chef#dorcon	4_CAT_CHEF,{
 				mes "[Chef]";
 				mes "Y ahora mismo, ese esfuerzo está siendo desafiado.";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿Qué está pasando?";
 				next;
 				mes "[Chef]";
@@ -3399,7 +3399,7 @@ lasagna,222,187,3	script	Chef#dorcon	4_CAT_CHEF,{
 				mes "[Chef]";
 				mes "No quería pedir ayuda a esa cabeza dormilona, pero era la única persona disponible.";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Así que quieres que consiga algunas esporas de hongos, ¿verdad?";
 				next;
 				mes "[Chef]";
@@ -3408,7 +3408,7 @@ lasagna,222,187,3	script	Chef#dorcon	4_CAT_CHEF,{
 				mes "[Chef]";
 				mes "En su camino, tal vez tú puede derrotar Trans Spore con fines de entrenamiento. Atrapa a unos diez espías trans también.";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿Y por qué es eso?";
 				next;
 				mes "[Chef]";
@@ -3549,7 +3549,7 @@ lasagna,222,187,3	script	Chef#dorcon	4_CAT_CHEF,{
 		mes "¿También ayudarás hoy?";
 		next;
 		if (select( "Lo intentaré.", "Estoy ocupado." ) == 2) {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Estoy ocupado ahora mismo. Lo haré más tarde.";
 			close;
 		}
@@ -3639,26 +3639,26 @@ OnInit:
 	end;
 }
 
-lasagna,85,93,5	script	Chamán miau#dorcon	4_DR_KID_01,{
+lasagna,85,93,5	script	Chamán miau#dorcon::Shaman meow#dorcon	4_DR_KID_01,{
 	if (conch_in_boatswain == 1) {
 		mes "[Chamán miau]";
 		mes "¿Hoy no será aburrido? Me pregunto quién me visitará hoy. ¿Quién es?";
 		npctalk "Meow miau", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Hay alguien aquí?";
 		next;
 		mes "[Chamán miau]";
 		mes "¡Ah! Estás aquí. Adelante. Este es un lugar mágico de la señora anciana milagrosa. Es un santuario.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Señora mayor? No parece una. Como un... joven Doram.";
 		next;
 		mes "[Chamán miau]";
 		mes "¡Yo no!";
 		npctalk "Meow miau", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Quién más?";
 		next;
 		mes "[Chamán miau]";
@@ -3670,34 +3670,34 @@ lasagna,85,93,5	script	Chamán miau#dorcon	4_DR_KID_01,{
 		mes "[Chamán miau]";
 		mes "¿Pero no existió el Nuevo Continente y el humano?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entiendo lo que estás diciendo.";
 		next;
 		mes "[Chamán miau]";
 		mes "¿Qué te trae aquí?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Hay una persona que sufre y estoy aquí.";
 		next;
 		mes "[Chamán miau]";
 		mes "¿Qué dolor es ese? Si la abuela y yo podemos cuidarlo, lo haremos. Uno no debería apartarse de una víctima.";
 		npctalk "Meow miau", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, está en negación pero creo que ha sido poseído por un espíritu maligno. Abrió un frasco sellado en una isla deshabitada.";
 		next;
 		mes "[Chamán miau]";
 		mes "Dios mío. ¿Quién hubiera pensado que habría otro idiota como el ^0000cdbarcoswain de Con-Chliina^000000.";
 		npctalk "Meow miau", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Uh, ese navío es la persona que había pedido mi ayuda.";
 		next;
 		emotion ET_HUK;
 		mes "[Chamán miau]";
 		mes "De hecho, ¿quién más haría algo tan idiota? No puedo ayudarlo, así que por favor vete.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Realmente no hay manera de ayudarlo?";
 		next;
 		mes "[Chamán miau]";
@@ -3713,7 +3713,7 @@ lasagna,85,93,5	script	Chamán miau#dorcon	4_DR_KID_01,{
 		mes "[Chamán miau]";
 		mes "Cuando le dije que ?una persona noble de un nuevo lugar resuelve el problema? significaba que el problema se moverá hacia ^0000cduna nueva persona^000000 Parece que me malinterpretó y te envió.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces, también...";
 		next;
 		mes "[Chamán miau]";
@@ -3742,20 +3742,20 @@ lasagna,85,93,5	script	Chamán miau#dorcon	4_DR_KID_01,{
 		mes "[Chamán miau]";
 		mes "Debería estar contando sus días después de sufrir tanto.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "En realidad no. Parecía muy energético.";
 		next;
 		mes "[Chamán miau]";
 		mes "Supongo que no todos tienen lo que se necesita para convertirse en el naufragio de Con-Chliina ¿Cómo sobrevivió todo este tiempo?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno... Parece estar viviendo en una superstición a otra. Como muñecas y sales.";
 		next;
 		mes "[Chamán miau]";
 		mes "Oh Dios, realmente es un idiota. Si hubiera venido a mí antes, le habría contado un camino menos doloroso.";
 		npctalk "Meow.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "En cualquier caso, si debe depender de un nuevo talismán todos los días, ¿cuál es el talismán de hoy? Estoy seguro de que el navío necesita tiempo para pensar las cosas, así que hasta entonces necesitará talismán.";
 		next;
 		mes "[Chamán miau]";
@@ -3769,7 +3769,7 @@ lasagna,85,93,5	script	Chamán miau#dorcon	4_DR_KID_01,{
 		mes "[Chamán miau]";
 		mes "El talismán de hoy es ^0000cd20 basils y 5 cerraduras de bajo^000000 Atadlos firmemente y llevadlos por ahí. Entonces estará a salvo hoy.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Bloqueo de basil y basil?";
 		next;
 		mes "[Chamán miau]";
@@ -3779,7 +3779,7 @@ lasagna,85,93,5	script	Chamán miau#dorcon	4_DR_KID_01,{
 		mes "Pero son muy sucios. Apuesto a que el navío te pedirá un favor ya que no querrá coger uno con sus propias manos.";
 		npctalk "Meow.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Claro. Se lo diré.";
 		next;
 		mes "[Chamán miau]";
@@ -3860,7 +3860,7 @@ lasagna,85,93,5	script	Chamán miau#dorcon	4_DR_KID_01,{
 	close;
 }
 
-lasagna,174,160,3	script	Guía vigilante#lasa	4_DR_SOLDIER,5,5,{
+lasagna,174,160,3	script	Guía vigilante#lasa::Vigilante Guide#lasa	4_DR_SOLDIER,5,5,{
 	mes "[Guía vigilante]";
 	mes "Hola.";
 	mes "El tiempo es bueno hoy, ¿no?";
@@ -3914,7 +3914,7 @@ OnInit:
 	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(11435)" );
 	end;
 }
-lasagna,202,291,3	duplicate(Guía vigilante#lasa)	Guía vigilante#lasa2	4_DR_SOLDIER,5,5
+lasagna,202,291,3	duplicate(Vigilante Guide#lasa)	Guía vigilante#lasa2::Vigilante Guide#lasa2	4_DR_SOLDIER,5,5
 
 lasagna,233,197,5	script	Vigilante Olio#lasa	4_DR_OLIO,{
 	if (lasagna_quest[1] == 0) {
@@ -4063,7 +4063,7 @@ lasagna,233,197,5	script	Vigilante Olio#lasa	4_DR_OLIO,{
 	close;
 }
 
-lasagna,235,198,3	script	Jefe Peperoncino#lasa	4_DR_PEPE,{
+lasagna,235,198,3	script	Jefe Peperoncino#lasa::Chief Peperoncino#lasa	4_DR_PEPE,{
 	if (lasagna_quest[1] < 2) {
 		mes "[Jefe Peperoncino]";
 		mes "Encantado.";
@@ -4221,7 +4221,7 @@ lasagna,235,198,3	script	Jefe Peperoncino#lasa	4_DR_PEPE,{
 	}
 }
 
-lasa_in01,61,91,5	script	Prisionero basilisco#lasai	4_BASIL_SLAVE,{
+lasa_in01,61,91,5	script	Prisionero basilisco#lasai::Basilisk Prisoner#lasai	4_BASIL_SLAVE,{
 	if (lasagna_quest[1] < 5) {
 		mes "[Prisionero basilisco]";
 		mes "............";
@@ -4405,7 +4405,7 @@ lasa_in01,64,92,3	script	Jindou#lasain	4_DOU_JINDO,{
 			close;
 		}
 		mes "[Jindou]";
-		mes "Salga hacia el este de la ciudad a la \"Selva Ravioli\", y siga yendo hacia el este hasta que encuentre enormes vides espinosas.";
+		mes "Salga hacia el este de la ciudad a la \'Selva Ravioli\', y siga yendo hacia el este hasta que encuentre enormes vides espinosas.";
 		next;
 		mes "[Jindou]";
 		mes "Trae 5 ramas de esas vides espinasas.";
@@ -4427,7 +4427,7 @@ lasa_in01,64,92,3	script	Jindou#lasain	4_DOU_JINDO,{
 	}
 }
 
-lasa_in01,59,90,5	script	Jefe Peperoncino#lasai	4_DR_PEPE,{
+lasa_in01,59,90,5	script	Jefe Peperoncino#lasai::Chief Peperoncino#lasai	4_DR_PEPE,{
 	if (lasagna_quest[1] == 4) {
 		mes "[Jefe Peperoncino]";
 		mes "No estoy seguro si lo sabes, pero esto es un Basilisk, una carrera que vive no muy lejos de aquí.";
@@ -4475,7 +4475,7 @@ lasa_in01,59,90,5	script	Jefe Peperoncino#lasai	4_DR_PEPE,{
 	}
 }
 
-lasa_fild02,340,251,3	script	Espina de vid espinosa#las	HIDDEN_NPC,4,4,{
+lasa_fild02,340,251,3	script	Espina de vid espinosa#las::Thorny Vine's Thorn#las	HIDDEN_NPC,4,4,{
 	if (checkweight(1001,1) == 0) {
 		mes "- ¡Espera un segundo!! -";
 		mes "- Tienes demasiados objetos. -";
@@ -4590,7 +4590,7 @@ lasagna,77,263,5	script	Tali#lasa	4_DR_F_02,{
 		mes "¿Cómo te llamas?";
 		next;
 		mes "[Tali]";
-		mes "" + strcharinfo(0) + "Es un buen nombre.";
+		mes "' + strcharinfo(0) + 'Es un buen nombre.";
 		mes "Lleva un tiempo bordar el nombre.";
 		mes "Lo llevaré al jefe cuando termine, para que puedas ir primero.";
 		close;
@@ -4619,7 +4619,7 @@ lasagna,205,325,5	script	Eggling#dorcon	4_M_MERCAT1,2,2,{
 			mes "[Eggling]";
 			mes "El boleto.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿El boleto?";
 			next;
 			mes "[Eggling]";
@@ -4652,25 +4652,25 @@ lasagna,205,325,5	script	Eggling#dorcon	4_M_MERCAT1,2,2,{
 		mes "[Eggling]";
 		mes "El boleto.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Aquí...";
 		next;
 		mes "[Eggling]";
 		mes "Oye, aventurero! ¿Es tu primer viaje?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí.";
 		next;
 		mes "[Eggling]";
 		mes "Bueno, no traigas deshonor al nombre de Doram, ¿vale? Sin embargo, ya que tú ha sido entrenado aquí, tú será capaz de jugar su parte dondequiera que tú es. Buena suerte.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Gracias.";
 		next;
 		mes "[Eggling]";
 		mes "Tengo un favor que preguntarte. ¿Podrías traerlo a la ^0000cdSous chef^000000 ¿Puedes hacer esto por mí? Seguirás navegando en este barco de vez en cuando, ¿verdad?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí.";
 		next;
 		mes "[Eggling]";
@@ -4682,14 +4682,14 @@ lasagna,205,325,5	script	Eggling#dorcon	4_M_MERCAT1,2,2,{
 		mes "[Eggling]";
 		mes "Sabes a lo que me refiero, ¿verdad?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí.";
 		next;
 		mes "[Eggling]";
 		mes "Pareces entenderlo tan bien. Me gusta. ¿Cómo te llamas? Haha...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
-		mes "Mi nombre es " + strcharinfo(0) + ".";
+		mes "[' + strcharinfo(0) + ']";
+		mes "Mi nombre es ' + strcharinfo(0) + '.";
 		next;
 		mes "[Eggling]";
 		mes "Ya veo. Digamos hola cuando nos encontramos. Bueno, asegúrate de seguir mis instrucciones cuando lo entregues al Sous chef, ¿de acuerdo?";
@@ -4697,7 +4697,7 @@ lasagna,205,325,5	script	Eggling#dorcon	4_M_MERCAT1,2,2,{
 		mes "[Eggling]";
 		mes "Si hay algo que quieras saber, no dudes en venir a verme. Y cuando llegues, asegúrate de saludar al ^0000cdpurser^000000.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí. Gracias.";
 		next;
 		mes "[Eggling]";
@@ -4735,14 +4735,14 @@ lasagna,205,325,5	script	Eggling#dorcon	4_M_MERCAT1,2,2,{
 			mes "[Eggling]";
 			mes "El punk nunca muere y regresa.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Me querías muerto?";
 			next;
 			mes "[Eggling]";
 			mes "No. ¿No lo sabes? Es una letra de este último éxito. Por favor, no actúes como si fueras de un pueblo rural. ¿Qué pensarían de todos nosotros? De todos modos, ¿qué pasa con lo que se supone que debes traer? ¿Lo tienes?";
 			next;
 			if (countitem(25049) < 3) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Aún no. ¿Cuántos preguntaste?";
 				next;
 				mes "[Eggling]";
@@ -4752,37 +4752,37 @@ lasagna,205,325,5	script	Eggling#dorcon	4_M_MERCAT1,2,2,{
 				mes "¡No subirías al barco hasta que me lo traigas!";
 				close;
 			}
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Aquí están. Los Basilrocks.";
 			next;
 			mes "[Eggling]";
 			mes "Ha. Eres muy bueno. ¿Qué tal retirarse de las aventuras y convertirse en un aprendiz mío? Estaré bien.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Tengo que decir que no. No quiero pasar la eternidad como un marinero.";
 			next;
 			mes "[Eggling]";
 			mes "¿Qué? ¿Qué dijiste? ¿Un marinero? ¡Oye! No soy sólo un marinero, sino un invaluable activo que cuida de negocios diversos Con-Chliina! ¡Este barco no puede navegar sin mí!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Ya veo. Por favor, discúlpeme.";
 			next;
 			mes "[Eggling]";
 			mes "Casi me enojas.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Ya veo. Lo siento.";
 			next;
 			mes "[Eggling]";
 			mes "Bueno, gracias de todos modos. No esperaba que me lo trajeras. No tengo nada más que ofrecerte. Ya que hay un mundo peligroso ahí fuera, toma esto.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Anchovy?";
 			next;
 			mes "[Eggling]";
 			mes "Ya sabes, la anchoa de Lasagna es lo mejor. No puedes comprar esto con dinero. Tómalo cuando te lo ofrezca. Y dame todos los Basilrocks que tienes.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Ya veo. Gracias.";
 			next;
 			mes "[Eggling]";
@@ -4801,7 +4801,7 @@ lasagna,205,325,5	script	Eggling#dorcon	4_M_MERCAT1,2,2,{
 		mes "[Eggling]";
 		mes "El punk nunca muere y regresa.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Me querías muerto?";
 		next;
 		mes "[Eggling]";
@@ -4845,7 +4845,7 @@ lasagna,205,325,5	script	Eggling#dorcon	4_M_MERCAT1,2,2,{
 		.@menu$[2] = "A Malangdo - " + .@cost + "z";
 		mes "[Eggling]";
 		mes "O te diriges a ^0000cdIzlude^000000 o ^0000cdMalangdo^000000 ¿En el nuevo continente?";
-		mes "Donde quiera que vayas, cuesta ^0000cd" + .@cost + " Zeny^000000.";
+		mes "Donde quiera que vayas, cuesta ^0000cd' + .@cost + ' Zeny^000000.";
 		next;
 	}
 	switch( select( .@menu$[0], .@menu$[1], .@menu$[2], "Cancelar" ) ) {
@@ -4882,7 +4882,7 @@ S_quest21:
 		mes "[Eggling]";
 		mes "Hola. Ven por aquí. ¿Realmente lo has tirado al Sous chef porque te lo dije?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sólo he hecho lo que me dijiste que hiciera.";
 		next;
 		mes "[Eggling]";
@@ -4891,26 +4891,26 @@ S_quest21:
 		mes "[Eggling]";
 		mes "Basta. Bueno, ya que pareces arrepentido, te perdonaré si traes un ^0000cdBasilrock^000000 Soy un hombre muy generoso.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Por qué debería...?";
 		next;
 		mes "[Eggling]";
 		mes "¿Realmente quieres inscribirte para el peor viaje de tu vida?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué es un Basilrock?";
 		npctalk "Ahora estamos hablando.", "", bc_self;
 		next;
 		mes "[Eggling]";
 		mes "Nadie sabe lo que es. Sin embargo, todos los marineros lo tienen. Deberías dejar de preguntar. Ve a buscarlo ahora. Doy 10 segundos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Todos deben saber dónde conseguirlo para llevarla. ¿Dónde puedo conseguirlo?";
 		next;
 		mes "[Eggling]";
 		mes "Cuando sales del pueblo, hay una cueva en el extremo derecho del campo en la que serpientes desagradables llamaban a las ^0000cdBasilisks^000000 vivir. Puedes conseguirlo de ellos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Ya que voy para allá, conseguiré algo para ti si puedo. Sin embargo, mi misión viene primero. No esperas que lo procese antes de la misión que el capitán me ha dado, ¿verdad?";
 		next;
 		mes "[Eggling]";
@@ -4930,28 +4930,28 @@ OnInit:
 }
 
 // hall
-conch_in,65,58,3	script	Sobrecargo#dorcon	4_CAT_ADV1,{
+conch_in,65,58,3	script	Sobrecargo#dorcon::Purser#dorcon	4_CAT_ADV1,{
 	if (lasagna_quest[1] == 13) {
 		if (Class != Job_Summoner) {
 			mes "[Sobrecargo]";
 			mes "Bienvenido a bordo. Bienvenido a ^0000cdCon-Chliina^000000 Te enviaremos con seguridad a tu destino. Sin embargo, no podemos navegar en este momento.";
 			npctalk "Sin embargo, no podemos navegar en este momento.", "", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Qué está pasando?";
 			next;
 			mes "[Sobrecargo]";
 			mes "Mira. Lasagna ahí fuera.";
 			npctalk "Ahí. Por ahí.", "", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No veo nada.";
 			next;
 			mes "[Sobrecargo]";
 			mes "Cierto. No puedes ver nada. Hay esto ^0000cdgruesa niebla^000000 Me pregunto si podríamos salir ahora.";
 			npctalk "Hay una niebla gruesa. Me pregunto si podríamos apagar no", "", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Tengo prisa.";
 			next;
 			mes "[Sobrecargo]";
@@ -4967,13 +4967,13 @@ conch_in,65,58,3	script	Sobrecargo#dorcon	4_CAT_ADV1,{
 		mes "¿Sí?";
 		npctalk "Dime tu nombre.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
-		mes "Mi nombre es " + strcharinfo(0) + ".";
+		mes "[' + strcharinfo(0) + ']";
+		mes "Mi nombre es ' + strcharinfo(0) + '.";
 		next;
 		mes "[Sobrecargo]";
-		mes "Sí. Veo tu nombre en la lista. " + strcharinfo(0) + ".";
+		mes "Sí. Veo tu nombre en la lista. ' + strcharinfo(0) + '.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí... Encantado.";
 		next;
 		mes "[Sobrecargo]";
@@ -5022,7 +5022,7 @@ conch_in,65,58,3	script	Sobrecargo#dorcon	4_CAT_ADV1,{
 		mes "Bueno. ¿Los has conocido?";
 		npctalk "Todas son buenas personas.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No todos. No pude encontrarlos a todos.";
 		next;
 		mes "[Sobrecargo]";
@@ -5032,14 +5032,14 @@ conch_in,65,58,3	script	Sobrecargo#dorcon	4_CAT_ADV1,{
 		mes "[Sobrecargo]";
 		mes "¿No es eso? ^0000cdKahlugnag^000000 ¿Estás sosteniendo en la mano? Nadie puede tenerlo, ¿sabes?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "El que revisaba el billete en la entrada me pidió que lo entregara al Chef principal.";
 		next;
 		mes "[Sobrecargo]";
 		mes "¿Por qué no se lo diste al Chef principal entonces? ¡Ve y líbraselo!";
 		npctalk "¡Adelante y dáselo al Chef principal!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Sí, sí!";
 		erasequest 14535;// To Purser
 		setquest 14536;// Delivery to Chef
@@ -5056,40 +5056,40 @@ conch_in,65,58,3	script	Sobrecargo#dorcon	4_CAT_ADV1,{
 		mes "Hum, tenemos un problema.";
 		npctalk "Nya nya nya... Un problema.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Lo he entregado. Y el Contramaestre quería saber cuándo ^0000cdSailing Signal^000000 se publicará.";
 		next;
 		mes "[Sobrecargo]";
 		mes "Estaba pensando en ello ahora mismo. Bueno, ¿te han entrenado adecuadamente para la aventura? no quieres ^0000cdprueba tu fuerza^000000 antes de eso?";
 		npctalk "Es crucial probar tu fuerza antes de empezar una aventura.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Puedo ayudarle?";
 		next;
 		mes "[Sobrecargo]";
 		mes "Mira. Lasagna ¿Qué piensas?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Creo que es un pueblo animado y feliz!";
 		next;
 		mes "[Sobrecargo]";
 		mes "Eso no es lo que quiero oír. Echa un vistazo al mar que estamos a punto de explorar.";
 		npctalk "No necesitas decir las cosas que no necesitas decir.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿La niebla?";
 		next;
 		mes "[Sobrecargo]";
 		mes "Sí. El ^0000cdniebla^000000 sobre el mar. La niebla del mar.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No me sorprenderá que un monstruo salga de la niebla. Huelo algo ahumado también. ¿Ha estallado recientemente un volcán por aquí?";
 		next;
 		mes "[Sobrecargo]";
 		mes "No podemos emitir la señal de navegación debido a la niebla. Preguntar ^0000cdOficial Jefe^000000 si hubiera algún cambio en el horario de navegación. Si hay alguno, ve a arreglarlo.";
 		npctalk "Sólo el Oficial Jefe puede decir si podemos ir al nuevo continente o ahora.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué? Ayer terminé el entrenamiento.";
 		next;
 		mes "[Sobrecargo]";
@@ -5099,7 +5099,7 @@ conch_in,65,58,3	script	Sobrecargo#dorcon	4_CAT_ADV1,{
 		mes "Consideradlo como un calentamiento para todas las dificultades que encontraréis en el nuevo continente.";
 		npctalk "El oficial jefe está en la cabina del capitán.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Sí!";
 		erasequest 14537;// When do we take off?
 		setquest 14538;// Can we take off?
@@ -5172,15 +5172,15 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 		close;
 	}
 	if (lasagna_quest[1] == 20) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Querido Oficial Jefe!";
 		next;
 		mes "[Stello]";
 		mes "¿Qué está pasando?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "El Sobrecargo me pidió que comprobara si no hubiera ningún problema saliendo con el grueso ^0000cdniebla^000000.";
-		npctalk "¡La niebla!", "Capitán Gamberi#dorcon0", bc_self;
+		npctalk "¡La niebla!", "Captain Gamberi#dorcon0", bc_self;
 		npctalk "Cierto.", "", bc_self;
 		next;
 		mes "[Stello]";
@@ -5195,7 +5195,7 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 		next;
 		mes "[Capitán Gamberi]";
 		mes "Stello Supongo que deberías ir allí tú mismo.";
-		npctalk "No hay otra manera.", "Capitán Gamberi#dorcon0", bc_self;
+		npctalk "No hay otra manera.", "Captain Gamberi#dorcon0", bc_self;
 		next;
 		mes "[Stello]";
 		mes "Vamos a enviar Eggling.";
@@ -5210,13 +5210,13 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 		mes "[Capitán Gamberi]";
 		mes "Stello Un caballero debe usar un buen idioma en todo momento.";
 		npctalk "Debería irme. Dios mío.", "", bc_self;
-		npctalk "Stello?", "Capitán Gamberi#dorcon0", bc_self;
+		npctalk "Stello?", "Captain Gamberi#dorcon0", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno... El Sobrecargo me ha enviado para cuidar el problema.";
 		next;
 		emotion ET_SURPRISE;
-		emotion ET_SURPRISE, getnpcid(0, "Capitán Gamberi#dorcon0");
+		emotion ET_SURPRISE, getnpcid(0, "Captain Gamberi#dorcon0");
 		mes "[Stello]";
 		mes "Ahí está.";
 		next;
@@ -5247,20 +5247,20 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 		mes "[Stello]";
 		mes "Es por eso que necesitamos deshacernos de toda la niebla que nos impide leer el sol y el viento.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Podemos deshacernos de la niebla?";
 		next;
 		mes "[Stello]";
 		mes "Si es una niebla normal. Tienes que esperar hasta que se levante. Sin embargo, hay ^0000cdalgo causando esta niebla^000000 Puede retirarse.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Hay algo que causa la niebla? ¿Un villano involucrado, tal vez? ¡Esto es emocionante!";
 		next;
 		mes "[Stello]";
 		mes "No del todo. Hay un dragón viviendo en una cueva cercana. El dragón respira fuego que quema todo a su alrededor. La niebla está hecha de humo.";
 		npctalk "Supongo que has leído muchas novelas de aventura, querido aventurero.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No es de extrañar que la niebla huele a humo.";
 		next;
 		mes "[Stello]";
@@ -5287,13 +5287,13 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 		close;
 	}
 	if (lasagna_quest[1] == 28) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Querido Oficial Jefe!";
 		next;
 		mes "[Stello]";
 		mes "Estás aquí. Estábamos hablando de ti.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿De qué hablabas?";
 		next;
 		mes "[Capitán Gamberi]";
@@ -5301,7 +5301,7 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 		emotion ET_HUK;
 		emotion ET_HUK, playerattached();
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué? ¿Fue una misión tan peligrosa?";
 		next;
 		mes "[Stello]";
@@ -5310,7 +5310,7 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 		next;
 		mes "[Capitán Gamberi]";
 		mes "Stello Se llama broma.";
-		npctalk "Se supone que un caballero tiene sentido del humor.", "Capitán Gamberi#dorcon0", bc_self;
+		npctalk "Se supone que un caballero tiene sentido del humor.", "Captain Gamberi#dorcon0", bc_self;
 		next;
 		mes "[Stello]";
 		mes "Una broma debe ser agradable para las dos fiestas. Esto es sólo una maldición.";
@@ -5322,7 +5322,7 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 		mes "[Stello]";
 		mes "Bueno, podemos hablar de eso más tarde. Me preguntaba cuándo volverías. Cuando la niebla fue levantada, descubrimos que habías tenido éxito, querido aventurero. Gracias por su esfuerzo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Fue una gran experiencia para mí.";
 		next;
 		mes "[Capitán Gamberi]";
@@ -5331,9 +5331,9 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 		mes "[Stello]";
 		mes "Sí. ¡Demos una gran mano al aventurero que ha regresado de la misión!";
 		npctalk "Whoa. Clap, clap, clap.", "", bc_self;
-		npctalk "Stello Tienes que decirlo en serio.", "Capitán Gamberi#dorcon0", bc_self;
+		npctalk "Stello Tienes que decirlo en serio.", "Captain Gamberi#dorcon0", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí. Bueno, gracias.";
 		next;
 		if (Class != Job_Summoner) {
@@ -5357,26 +5357,26 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 			mes "Lo que no puedes comprar con dinero cuando te vas Lasagna.";
 			npctalk "¡Eso! Debo haberlo puesto cerca...", "", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Anchovy?";
 			next;
 			mes "[Stello]";
 			mes "¡Oh! ¿Cómo lo supiste?";
 			emotion ET_HUK;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "He recibido un puñado. No necesito más.";
 			next;
 			mes "[Stello]";
 			mes "¿En serio? Entonces puede que no necesites esto tampoco. Qué pena. Lo he preparado para ti. Supongo que ahora pertenece a alguien más.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Qué? ¿Qué pasa?";
 			next;
 			mes "[Stello]";
 			mes "Es el pequeño regalo preparado para el aventurero novato por el líder de Farfalle Cuerpo de vigilantes y capitán de Con-Chliina en celebración de la primera misión.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Un sombrero y un anillo?";
 			next;
 			mes "[Stello]";
@@ -5435,7 +5435,7 @@ conch_in,24,62,5	script	Stello#dorcon	4_DR_STELO,{
 	}
 }
 
-conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
+conch_in,26,64,5	script	Capitán Gamberi#dorcon0::Captain Gamberi#dorcon0	4_DR_GAMBERI,{
 	if (lasagna_quest[1] < 14) {
 		mes "[Capitán Gamberi]";
 		mes "Asegúrate de tocar. Mantén tus modales.";
@@ -5462,13 +5462,13 @@ conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
 			npctalk "¿Siempre tiene que escuchar la respuesta?", "Stello#dorcon", bc_self;
 			npctalk "Stello?", "", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Disculpe.";
 			next;
 			mes "[Stello]";
 			mes "¿Quién eres? No se le permite entrar a escuchar sin permiso. Por favor, vete.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Hola. Soy un pasajero en este barco. Me gustaría saber cuándo sale esta nave.";
 			next;
 			mes "[Stello]";
@@ -5491,26 +5491,26 @@ conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
 			mes "[Capitán Gamberi]";
 			mes "Eso parece.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Sin embargo, realmente tengo prisa. ¿Debo esperar hasta que se levante la niebla?";
 			next;
 			mes "[Stello]";
 			mes "Esa niebla no será levantada si te sientas y esperas.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿No es una niebla natural?";
 			next;
 			mes "[Stello]";
 			mes "No lo es. Esta niebla está hecha del humo que se fume por ^0000cdel dragón que vive en la cueva^000000 cuando está molesto. Por favor, espere. ^0000cdlos vigilantes^000000 cuídalo.";
 			npctalk "Son profesionales. ¡Se encargarán de ello en poco tiempo!", "Stello#dorcon", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Entonces, ¿cuándo podríamos salir?";
 			next;
 			mes "[Stello]";
 			mes "Quizás mañana.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿No está la niebla cubriendo la zona cerca de la orilla? ¿No sería un problema navegar?";
 			next;
 			mes "[Stello]";
@@ -5520,7 +5520,7 @@ conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
 			mes "[Stello]";
 			mes "Es por eso que necesitamos deshacernos de todos los ^0000cdniebla^000000 que nos impide leer el sol y el viento.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Supongo que no queda elección para mí. Debería ir allí.";
 			next;
 			mes "[Stello]";
@@ -5540,7 +5540,7 @@ conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
 			mes "[Stello]";
 			mes "Pregúntele al vigilante cómo está haciendo el dragón y resuelva la situación con el cuerpo vigilante si se ha producido algún problema.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Ya veo. Déjame hacer un recorrido rápido.";
 			npctalk "Cuídate.", "", bc_self;
 			erasequest 14547;// Can we set out the sailing?
@@ -5567,14 +5567,14 @@ conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
 		npctalk "¿Siempre tiene que escuchar la respuesta?", "Stello#dorcon", bc_self;
 		npctalk "Stello?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, es esto...";
 		next;
 		mes "[Stello]";
 		mes "¿Quién eres? No se le permite entrar a escuchar sin permiso. Por favor, vete.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
-		mes "Hola. " + strcharinfo(0) + " que está en una nueva aventura.";
+		mes "[' + strcharinfo(0) + ']";
+		mes "Hola. ' + strcharinfo(0) + ' que está en una nueva aventura.";
 		next;
 		mes "[Capitán Gamberi]";
 		mes "Un nuevo aventurero. Un Doram amable siempre llama antes de entrar. Como debes estar nervioso antes de la aventura, lo dejaré deslizar esta vez.";
@@ -5603,7 +5603,7 @@ conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
 		mes "[Stello]";
 		mes "Todas las tripulaciones son tales caballeros, pero no tienen piedad de malos modales. Ten cuidado con esto.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí, lo haré. Gracias.";
 		erasequest 14532;// Greetings to Captain Gamberi
 		setquest 14533;// Say hi to recorder
@@ -5633,29 +5633,29 @@ conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
 	}
 
 	if (conch_in_recorder == 1) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Disculpe, capitán.";
 		next;
 		mes "[Capitán Gamberi]";
 		mes "¿Qué te trajo aquí?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Estoy aquí para cumplir ^0000cdmi deber como aventurero^000000.";
 		next;
 		mes "[Capitán Gamberi]";
 		mes "¿El deber como aventurero?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Aparte de salir en una aventura, recojo historias de aventura de otras personas. He oído al Capitán. Gamberi, has estado en Lasagna por mucho tiempo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Todo el mundo dice que puedo escuchar las historias de aventura Lasagna y Con-Chliina de ti.";
 		next;
 		mes "[Capitán Gamberi]";
 		mes "Hum! Entonces has encontrado al hombre adecuado. Es otra aventura para mí contar una historia de aventura a un aventurero. ¿Qué historia quieres oír ahora?";
 		npctalk "Ha pasado mucho tiempo desde que tuve una visita como tú.", "Stello#dorcon", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Estoy interesado en la historia sobre ti más.";
 		next;
 		mes "[Gamberi]";
@@ -5756,10 +5756,10 @@ conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
 		mes "[Gamberi]";
 		mes "¿Es suficiente?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Fue una gran historia. Realmente aprecio tu historia. Creo que al las numerosas aventuras te han hecho el hombre que eres ahora, querido capitán.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, supongo que es el momento de salir a buscar una nueva aventura, dejando atrás esta valiosa experiencia.";
 		next;
 		mes "[Capitán Gamberi]";
@@ -5784,7 +5784,7 @@ conch_in,26,64,5	script	Capitán Gamberi#dorcon0	4_DR_GAMBERI,{
 }
 
 // in G_H
-conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
+conch_in,96,29,5	script	Relator#dorcon::Recorder#dorcon	4_CAT_MERMASTER,{
 	if (checkweight(1001,1) == 0) {
 		mes "[Relator]";
 		mes "Se ve mucho y grande. ¿Qué tal cortar algunos?";
@@ -5796,14 +5796,14 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		close;
 	}
 	if (lasagna_quest[1] == 15) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Disculpe.";
 		next;
 		mes "[Relator]";
 		mes "Le dije que no molestara... ¿Quién eres?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
-		mes "Hola. " + strcharinfo(0) + ", buscando aventura del nuevo continente. Estoy aquí para saludar como lo ha aconsejado el Sobrecargo.";
+		mes "[' + strcharinfo(0) + ']";
+		mes "Hola. ' + strcharinfo(0) + ', buscando aventura del nuevo continente. Estoy aquí para saludar como lo ha aconsejado el Sobrecargo.";
 		npctalk "Ya veo.", "", bc_self;
 		next;
 		mes "[Relator]";
@@ -5813,14 +5813,14 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "Déjame grabar tu perfil ahora. No necesitas hacer nada. Puedes quedarte ahí.";
 		next;
 		mes "[Relator]";
-		mes "Tu nombre es... " + strcharinfo(0) + "La altura debe ser... y el color es... así... El acento tuyo... Debes haber vivido en Pane y mudarte a Bongola.";
+		mes "Tu nombre es... ' + strcharinfo(0) + 'La altura debe ser... y el color es... así... El acento tuyo... Debes haber vivido en Pane y mudarte a Bongola.";
 		npctalk "Y tú estás aquí. Lasagna...", "", bc_self;
 		next;
 		mes "[Relator]";
 		mes "La tierra y la hierba en tus pies... No eres una persona buena... No importa. No estoy escribiendo tus faltas... Esto es suficiente.";
 		next;
 		emotion ET_HUK;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Cómo sabes esas cosas en detalle?";
 		next;
 		mes "[Relator]";
@@ -5830,13 +5830,13 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "Veamos, debe haber conocido al Capitán y al Oficial Jefe. Este lugar debe ser tu segunda parada.";
 		next;
 		emotion ET_HUK;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Así es!";
 		next;
 		mes "[Relator]";
 		mes "Ahora es el momento de ver ^0000cdChef principal, el Timonel y el Contramaestre^000000 Deben estar en el ^0000cdcomedor^000000 al final del pasillo. Que tengas un viaje seguro.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Ja! Sí. Gracias.";
 		erasequest 14533;// Say hi to recorder
 		setquest 14534;// To the kitchen
@@ -5881,26 +5881,26 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 	}
 
 	if (conch_in_recorder == 0) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Disculpe.";
 		next;
 		mes "[Relator]";
 		mes "Le dije que no molestara... ¿Quién eres?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
-		mes "Hola. " + strcharinfo(0) + ", buscando aventura del nuevo continente. Estoy aquí para saludar como lo ha aconsejado el Sobrecargo.";
+		mes "[' + strcharinfo(0) + ']";
+		mes "Hola. ' + strcharinfo(0) + ', buscando aventura del nuevo continente. Estoy aquí para saludar como lo ha aconsejado el Sobrecargo.";
 		next;
 		mes "[Relator]";
 		mes "Ya veo. Encantado. Soy el Registrador de esta nave que está a cargo de todos los registros de esta nave. Puedes venir cuando tengas una pregunta. Tú es libre de acceder a cualquier registro excepto los clasificados.";
 		next;
 		mes "[Relator]";
-		mes "Déjame grabar tu perfil ahora. No necesitas hacer nada. Puedes quedarte ahí. Tu nombre es... " + strcharinfo(0) + "La altura debe ser... y el color es... así...";
+		mes "Déjame grabar tu perfil ahora. No necesitas hacer nada. Puedes quedarte ahí. Tu nombre es... ' + strcharinfo(0) + 'La altura debe ser... y el color es... así...";
 		npctalk "La gente del nuevo continente es tan alta.", "", bc_self;
 		next;
 		mes "[Relator]";
 		mes "No importa. No estoy escribiendo tus faltas... Esto es suficiente.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Cómo sabes esas cosas en detalle?";
 		next;
 		mes "[Relator]";
@@ -5911,14 +5911,14 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "De todos modos, justo a tiempo. Algo misterioso acaba de pasar, y necesito ^0000cdun ojo fresco que no está involucrado en él^000000.";
 		npctalk "No puedo confiar en nadie.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tengo una corazonada que tengo que dejar este lugar ahora.";
 		next;
 		mes "[Relator]";
 		mes "Tal vez quieras escucharme al menos. Como aventurero, ayuda a escuchar muchas historias.";
 		next;
 		if (select( "Escucharé la historia.", "No escucharé la historia." ) == 2) {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No lo escucharé. No quiero involucrarme en otro negocio molesto.";
 			next;
 			mes "[Relator]";
@@ -5928,14 +5928,14 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 			mes "Sin embargo, si cambias de opinión, vuelve en cualquier momento. Te estaré esperando.";
 			close;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Escucharé la historia.";
 		next;
 		mes "[Relator]";
 		mes "Bien. Por favor, echa un vistazo a este estante aquí.";
 		npctalk "¿No son hermosas?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Hay muchos libros.";
 		next;
 		mes "[Relator]";
@@ -5957,7 +5957,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Quien haya hecho eso ni siquiera intentó ocultar la escritura. Esta persona acaba de romper todo el libro sin piedad. Estaba arruinado.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Eh! ¿Es un caso en el que necesito encontrar la página perdida? El papel de este ojo fresco que estás buscando es proporcionar una nueva visión de la investigación para resolver el caso?";
 		next;
 		mes "[Relator]";
@@ -5968,7 +5968,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "Lamentablemente, la mayoría de las páginas se habían ido al fuego. Apenas pude reconocer el resto del documento.";
 		npctalk "Fue un alivio que no todo se había ido...", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿De qué eran las páginas perdidas?";
 		next;
 		mes "[Relator]";
@@ -5981,7 +5981,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "El disco perdido fue sobre la historia del Capitán Gamberi antes de convertirse en el capitán de Con-Chliina, que era muy raro.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Por qué?";
 		next;
 		mes "[Relator]";
@@ -5993,14 +5993,14 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Por eso ha tardado mucho en investigar y hacer el registro.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Debería ayudarte a encontrar al ladrón entonces?";
 		next;
 		mes "[Relator]";
 		mes "No. Ya he encontrado al ladrón. Planeo castigarlo de la manera más dolorosa posible. Sin embargo, hay cosas que tengo que cuidar antes de eso. Por eso lo mantengo callado.";
 		npctalk "Hay un tiempo para todo.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces, ¿para qué necesitas un ojo fresco?";
 		next;
 		mes "[Relator]";
@@ -6012,14 +6012,14 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "A veces le dice a un extraño o a un novato. ^0000cdsu historia y cómo Lasagna se ha desarrollado hasta ahora^000000 como está contando algunas historias de aventura. Me gustaría enviarte a escuchar de él esta vez.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Quieres decir que debería preguntarle sobre lo que pasó en el pasado sin darle la impresión de que me ha preguntado por ti.";
 		next;
 		mes "[Relator]";
 		mes "Sí, de hecho. Debería seguir siendo un secreto. Si Capitán Gamberi Se entera, tú y yo nunca nos escaparíamos.";
 		npctalk "Todo depende de ti.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Ya veo.";
 		next;
 		mes "[Relator]";
@@ -6037,7 +6037,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Estás aquí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "He oído de la historia del capitán. Gamberi, pero estoy muy confundido.";
 		npctalk "¡Por favor, dime la historia!", "", bc_self;
 		next;
@@ -6048,7 +6048,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "Eso es extraño. No puedo recordar todos los registros, pero la historia contada por el Capitán Gamberi ^0000cdes diferente^000000 de la parte del registro que recuerdo.";
 		npctalk "No se suponía que fuera largo así.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Fue la historia del oficial jefe verdad entonces?";
 		next;
 		mes "[Relator]";
@@ -6057,7 +6057,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Es un alivio que tenemos más personas para escuchar la historia, aparte del Capitán. Gamberi.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Quién más?";
 		next;
 		mes "[Relator]";
@@ -6067,7 +6067,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Siento preguntarte otra vez.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Quién es?";
 		next;
 		mes "[Relator]";
@@ -6094,7 +6094,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Supongo que debes haber escuchado la historia real esta vez.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "La historia Pepperoncino El lado me hace más confundido. Escúchate.";
 		next;
 		mes "[Cuando contaste la historia que escuchaste de Pepperoncino y sobre cómo Olio interrumpido, el Relator comenzó a escribirlo.]";
@@ -6112,14 +6112,14 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Sin embargo, no puedo dejar que los registros se pierdan así. ¿Qué debo hacer?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué tal preguntarle al capitán? Thomas de Navi?";
 		npctalk "Capitán Thomas?", "", bc_self;
 		next;
 		mes "[Relator]";
 		mes "Como puede ver, Capitán. Gamberi y Pepperoncino Sólo cuentan las historias que les gusta contar. No podemos confiar en la historia del Capitán Thomas Tampoco.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué tal la historia contada por la persona más antigua Lasagna?";
 		next;
 		mes "[Relator]";
@@ -6132,7 +6132,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Donde está el Club de Aventuras, solía haber ^0000cdPub-Oven^000000 El lugar solía vender Kahlugna Milk. Puedes ir a ver ^0000cdel primer propietario^000000 del lugar. Sin embargo...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Cuál es el problema?";
 		next;
 		mes "[Relator]";
@@ -6141,7 +6141,7 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Ve a conocerte ^0000cdla anciana que solía ser la dueña de Pub-Oven^000000 Está viviendo en ^0000cd pequeña casa cerca del Aventurero Club^000000.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí. Volveré pronto.";
 		erasequest 14582;// To Recorder
 		setquest 14583;// To Granma
@@ -6166,14 +6166,14 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Se llenará con más abundante detalle que el registro anterior.";
 		next;
-		classchange( 4_DR_GAMBERI, "Capitán Gamberi#dorcon0_2", bc_self );
+		classchange( 4_DR_GAMBERI, "Captain Gamberi#dorcon0_2", bc_self );
 		mes "[Relator]";
 		mes "Querido capitán, ¿qué haces aquí?";
 		next;
-		emotion ET_HUK, getnpcid(0, "Capitán Gamberi#dorcon0");
+		emotion ET_HUK, getnpcid(0, "Captain Gamberi#dorcon0");
 		mes "[Capitán Gamberi]";
 		mes "Estabas en su lugar. Sólo estoy comprobando si todos están en el lugar correcto antes del viaje.";
-		npctalk "Hum! Hum! Pensé que no había nadie por aquí.", "Capitán Gamberi#dorcon0_2", bc_self;
+		npctalk "Hum! Hum! Pensé que no había nadie por aquí.", "Captain Gamberi#dorcon0_2", bc_self;
 		next;
 		mes "[Relator]";
 		mes "¿Desde cuándo es tu deber comprobarlo? ¿Tan tranquilo? ¿Sin un golpe en la puerta?";
@@ -6185,17 +6185,17 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 		mes "[Relator]";
 		mes "Ya veo. ^0000cdDebe ser el deber del capitán de desgarrar y quemar el documento también^000000 Supongo.";
 		npctalk "¿De verdad pensaste que no me enteraría? Has dejado un largo rastro de pruebas después de ti.", "", bc_self;
-		npctalk "No sé de qué estás hablando.", "Capitán Gamberi#dorcon0_2", bc_self;
+		npctalk "No sé de qué estás hablando.", "Captain Gamberi#dorcon0_2", bc_self;
 		next;
 		mes "[Capitán Gamberi]";
 		mes "Oh, hum. Debería ir a ver si el boteswain está en el lugar correcto.";
-		npctalk "Debería pasar por muchos lugares.", "Capitán Gamberi#dorcon0_2", bc_self;
+		npctalk "Debería pasar por muchos lugares.", "Captain Gamberi#dorcon0_2", bc_self;
 		next;
-		classchange( HIDDEN_WARP_NPC, "Capitán Gamberi#dorcon0_2", bc_self );
+		classchange( HIDDEN_WARP_NPC, "Captain Gamberi#dorcon0_2", bc_self );
 		mes "[Relator]";
 		mes "¡Ni siquiera lo pienses a partir de ahora!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces, ¿el capitán debe tener...?";
 		next;
 		mes "[Relator]";
@@ -6220,15 +6220,15 @@ conch_in,96,29,5	script	Relator#dorcon	4_CAT_MERMASTER,{
 	}
 }
 
-conch_in,101,31,3	script	Capitán Gamberi#dorcon0_2	HIDDEN_WARP_NPC,{ end; }
+conch_in,101,31,3	script	Capitán Gamberi#dorcon0_2::Captain Gamberi#dorcon0_2	HIDDEN_WARP_NPC,{ end; }
 
-conch_in,98,33,5	script	Diario de a bordo de Con-Chliina#	HIDDEN_NPC,{
+conch_in,98,33,5	script	Diario de a bordo de Con-Chliina#::Con-Chliina Ship's Log#	HIDDEN_NPC,{
 	if (conch_in_recorder < 7) {
 		mes "[Relator]";
 		mes "Por favor no toques los libros.";
 		close;
 	}
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "¿Cuál debería leer primero?";
 	next;
 	switch( select( "Diario de a bordo", "Personajes principales", "Glosario", "Cierras el libro." ) ) {
@@ -6360,7 +6360,7 @@ conch_in,98,33,5	script	Diario de a bordo de Con-Chliina#	HIDDEN_NPC,{
 			mes "Sagrado desde Soft Island. Probablemente vamos a venir un par de veces más.";
 			close;
 		case 6:
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No hay nada que ver.";
 			close;
 		}
@@ -6451,7 +6451,7 @@ conch_in,98,33,5	script	Diario de a bordo de Con-Chliina#	HIDDEN_NPC,{
 			mes "Más tarde llegó y se estableció con seguridad en Soft Island del Nuevo Continente. Está expandiendo su dominio constantemente.";
 			close;
 		case 4:
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No hay nada que ver.";
 			close;
 		}
@@ -6484,13 +6484,13 @@ conch_in,98,33,5	script	Diario de a bordo de Con-Chliina#	HIDDEN_NPC,{
 		mes "Lasagna celebra este día anualmente con magníficos fuegos artificiales y festivales.";
 		close;
 	case 4:
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No hay nada que ver.";
 		close;
 	}
 }
 
-conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
+conch_in,181,61,5	script	Contramaestre#dorcon::Boatswain#dorcon	4_M_BOSSCAT,{
 	if (checkweight(1001,1) == 0) {
 		mes "[Contramaestre]";
 		mes "Se ve mucho y grande. ¿Qué tal cortar algunos?";
@@ -6509,13 +6509,13 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		close;
 	}
 	if (lasagna_quest[1] == 16) {
-		mes "[" + strcharinfo(0) + "]";
-		mes "Hola. " + strcharinfo(0) + " que está en una nueva aventura esta vez. Encantado.";
+		mes "[' + strcharinfo(0) + ']";
+		mes "Hola. ' + strcharinfo(0) + ' que está en una nueva aventura esta vez. Encantado.";
 		next;
 		mes "[Sous chef]";
 		mes "......";
 		npctalk "Tienes frío.", "", bc_self;
-		npctalk "Probablemente no lo oyó.", "Timonel#dorcon", bc_self;
+		npctalk "Probablemente no lo oyó.", "Helmsman#dorcon", bc_self;
 		next;
 		mes "[Contramaestre]";
 		mes "Oh, eres el recién entrenado aventurero en una aventura al nuevo continente. Me gusta un espíritu aventurero. Solía viajar de un lugar a otro cuando era joven.";
@@ -6535,12 +6535,12 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		mes "[Sous chef]";
 		mes "Lo entiendo. Es demasiado ruidoso allí. Puede irse ahora.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes ".......";
 		next;
 		mes "[Contramaestre]";
 		mes "El Sous chef siempre está al borde antes de salir. No lo tomes personalmente.";
-		npctalk "No significa que no le gustes.", "Timonel#dorcon", bc_self;
+		npctalk "No significa que no le gustes.", "Helmsman#dorcon", bc_self;
 		next;
 		mes "[Timonel]";
 		mes "Un Doram maduro no se aferra a tales cosas. Puede irse. Estamos a punto de empezar.";
@@ -6575,9 +6575,9 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		next;
 		mes "[Contramaestre]";
 		mes "¡Qué! ¡Quién rompió esta rama de Pussy Willow!";
-		npctalk "Otra vez no.", "Timonel#dorcon", bc_self;
+		npctalk "Otra vez no.", "Helmsman#dorcon", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Parece que estás en problemas. ¿Qué pasa?";
 		next;
 		if (BaseLevel < 140) {
@@ -6587,9 +6587,9 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		}
 		mes "[Contramaestre]";
 		mes "Tenemos que despegar pronto, y la preparación para navegar no se hace correctamente.";
-		npctalk "¡Oh! ¡Aventurero! ¡No quieres lidiar con él tan seriamente!", "Timonel#dorcon", bc_self;
+		npctalk "¡Oh! ¡Aventurero! ¡No quieres lidiar con él tan seriamente!", "Helmsman#dorcon", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No sé mucho sobre navegar, pero ninguno de esos sonidos relevantes para el barco.";
 		next;
 		mes "[Contramaestre]";
@@ -6610,13 +6610,13 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		mes "[Contramaestre]";
 		mes "Bien. Me gusta la actitud que no das por amenazas. Yo también. Bueno, yo también.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Por qué usas un pasado?";
 		next;
 		mes "[Contramaestre]";
 		mes "¿Crees en cosas invisibles? ¿Como aquellos que realmente no existen? Especialmente los especiales que aparecen en la noche...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Oh, los muertos.";
 		next;
 		mes "[Contramaestre]";
@@ -6643,7 +6643,7 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		mes "[Contramaestre]";
 		mes "He tirado la olla y me he puesto Con-Chliina Y sucedió esa noche.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Supongo que nos estamos metiendo en la buena parte. Me gusta mucho.";
 		next;
 		mes "[Contramaestre]";
@@ -6652,7 +6652,7 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		mes "[Contramaestre]";
 		mes "Me sentí como si pudiera agarrar la melodía con mi mano. Cuando estaba caminando, siguiendo el sonido, alguien me agitó fuerte. Lo siguiente que noté fue que estaba siendo retenido por los equipos justo antes de saltar de la nave.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Encantada por la canción?";
 		next;
 		mes "[Contramaestre]";
@@ -6668,7 +6668,7 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		mes "[Contramaestre]";
 		mes "He estado sufriendo de ^0000cdel fenómeno sobrenatural^000000 desde entonces.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Quieres decir que lo que haya ahí te ha maldecido, ¿verdad?";
 		next;
 		mes "[Contramaestre]";
@@ -6677,7 +6677,7 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		mes "[Contramaestre]";
 		mes "Lo único que podía hacer era debilitarlo tanto como fuera posible cada día.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Está dependiendo de todo tipo de supersticiones la manera de debilitarla?";
 		npctalk "¿Supersticiones? No, están basados en ciencia pura.", "", bc_self;
 		next;
@@ -6690,14 +6690,14 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		mes "[Contramaestre]";
 		mes "Por favor, ve a contarle esta historia al manicomio Shaman y tráeme el remedio. Haré cualquier cosa por ti si te deshaces de ello.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Algo? ¿Es una promesa?";
 		next;
 		mes "[Contramaestre]";
 		mes "El naufragio de Con-Chliina no miente. Si no confías en mí, deberías confiar en ti. Gamberi que me ha contratado como el navío de Con-Chliina.";
 		npctalk "Nunca traicionaré Gamberi.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Volveré pronto.";
 		next;
 		mes "[Contramaestre]";
@@ -6725,52 +6725,52 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		mes "Prefiero pasar el resto de la vida luchando que vivir con los fantasmas!";
 		npctalk "¡Sí! ¡Ustedes son los fantasmas!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Chamán miau no es tan malo como crees. ¿Por qué no vas a pedir un consejo cuando tienes tiempo?";
 		next;
 		mes "[Contramaestre]";
 		mes "Fingiré que no dijiste eso. ¡Me importa un comino que digan esas cosas maliciosas!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "El fantasma malvado absorberá la vida de ustedes. No durarás muchos días como este, querido Contramaestre.";
 		next;
 		mes "[Contramaestre]";
 		mes "¿Qué? Espera... Eso es...";
 		npctalk "Eso no es bueno... ¿No duraré?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Puedes sobrevivir un día con un ^0000cdamuleto diario^000000 Supongo que deberías estar más cerca del miau Shaman.";
 		next;
 		mes "[Contramaestre]";
 		mes "......";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Y el amuleto de hoy es ^0000cd20 Basils y 5 Basilrocks^000000 Puedes conseguirlos de los basilisk.";
 		next;
 		mes "[Contramaestre]";
 		mes "Ba... Basilisks... De la sartén en el fuego. No me gusta lidiar con esas cosas sucias.";
 		npctalk "¿Debería saltar de la cubierta...?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, Eso es de mí. Debería irme...";
 		next;
 		mes "[Contramaestre]";
 		mes "Sí, el extraño cuidando de este problema. Debe haber sido nuestro destino.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "En realidad, significaba que morirías y el fantasma malo encontraría un nuevo anfitrión.";
 		next;
 		mes "[Contramaestre]";
 		mes "No, no, nunca. No puedes salir de esto así. ^0000cdDebe haber sido nuestro destino.^000000 ¡Es un destino! Deberías ayudarme.";
 		npctalk "Y tú vas a ayudarme.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Como he oído de Shaman Meow. Me dijeron que el naufragio me haría hacerlo.";
 		next;
 		mes "[Contramaestre]";
 		mes "Ese Chamán miau parece tener la visión. Ahora soy un creyente. Creo que el amuleto es realmente efectivo. Por favor, ve a buscarme uno ahora. Por favor.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No puedo evitarlo. Sólo por hoy.";
 		erasequest 14557;// Truth is alway harsh
 		setquest 14558;// Dirty Creatures
@@ -6783,23 +6783,23 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 			mes "¡El amuleto de hoy es 20 Basils y 5 Basilrocks! ¡El sol caerá pronto!";
 			close;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Aquí están el Basil y Basilrock.";
 		next;
 		mes "[Contramaestre]";
 		mes "Argh... Dámelo. No, no. No así. Envuélvelo un poco para que nadie pueda ver. Cierto. Así. Dame todo lo que tengas.";
 		npctalk "No puedo creer que deba estar conmigo todo el día...", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Esto es difícil.";
-		npctalk "Pareces sospechoso.", "Timonel#dorcon", bc_self;
+		npctalk "Pareces sospechoso.", "Helmsman#dorcon", bc_self;
 		npctalk "¡No, no importa!", "", bc_self;
 		next;
 		mes "[Contramaestre]";
 		mes "Esto... Esto es...";
 		specialeffect EF_CURE;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué piensas?";
 		next;
 		mes "[Contramaestre]";
@@ -6807,22 +6807,22 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		next;
 		mes "[Contramaestre]";
 		mes "¡Es injusto que no haya sabido de este método hasta ahora!";
-		npctalk "¿Qué es injusto?", "Timonel#dorcon", bc_self;
+		npctalk "¿Qué es injusto?", "Helmsman#dorcon", bc_self;
 		npctalk "¡Nada! ¿No tienes otras cosas que hacer?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sólo dura un día. Cuando expire, se quemará. Supongo que deberías estar cerca de Shaman Meow de ahora en adelante.";
 		next;
 		mes "[Contramaestre]";
 		mes "No, nunca. No tengo la intención de ser amiga de Chamán miau o cazar los basilisks yo mismo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué vas a hacer entonces?";
 		next;
 		mes "[Contramaestre]";
 		mes "Bueno, no tengo. ^0000cdnuevo ayudante^000000 delante de mí?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Lo sabía!";
 		emotion ET_FRET, playerattached();
 		next;
@@ -6830,21 +6830,21 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 		mes "Te recompensaré muy bien. Sin embargo, no has podido resolver el problema permanentemente así que no tengo que cumplir la promesa que he hecho.";
 		npctalk "No has resuelto el problema para siempre.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Esto es injusto.";
-		npctalk "El naufragio es un poco perezoso.", "Timonel#dorcon", bc_self;
+		npctalk "El naufragio es un poco perezoso.", "Helmsman#dorcon", bc_self;
 		next;
 		mes "[Contramaestre]";
 		mes "Te recompensaré muy bien. Por favor hazme otro favor mañana.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Ya veremos. Volveré si quiero.";
 		next;
 		mes "[Contramaestre]";
 		mes "Oh, vendrías. Tengo una corazonada.";
 		npctalk "Mi corazon nunca está mal.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Estoy bastante seguro de que es el fantasma malo hablando contigo.";
 		next;
 		mes "[Contramaestre]";
@@ -6927,7 +6927,7 @@ conch_in,181,61,5	script	Contramaestre#dorcon	4_M_BOSSCAT,{
 	}
 }
 
-conch_in,181,58,3	script	Timonel#dorcon	4_CAT_SAILOR5,{
+conch_in,181,58,3	script	Timonel#dorcon::Helmsman#dorcon	4_CAT_SAILOR5,{
 	if (checkweight(1001,1) == 0) {
 		mes "[Timonel]";
 		mes "Se ve mucho y grande. ¿Qué tal cortar algunos?";
@@ -6939,12 +6939,12 @@ conch_in,181,58,3	script	Timonel#dorcon	4_CAT_SAILOR5,{
 		close;
 	}
 	if (lasagna_quest[1] == 16) {
-		mes "[" + strcharinfo(0) + "]";
-		mes "Hola. " + strcharinfo(0) + " que está en una nueva aventura esta vez. Encantado.";
+		mes "[' + strcharinfo(0) + ']";
+		mes "Hola. ' + strcharinfo(0) + ' que está en una nueva aventura esta vez. Encantado.";
 		next;
 		mes "[Sous chef]";
 		mes "......";
-		npctalk "Tienes frío.", "Contramaestre#dorcon", bc_self;
+		npctalk "Tienes frío.", "Boatswain#dorcon", bc_self;
 		npctalk "Probablemente no lo oyó.", "", bc_self;
 		next;
 		mes "[Contramaestre]";
@@ -6965,7 +6965,7 @@ conch_in,181,58,3	script	Timonel#dorcon	4_CAT_SAILOR5,{
 		mes "[Sous chef]";
 		mes "Lo entiendo. Es demasiado ruidoso allí. Puede irse ahora.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes ".......";
 		next;
 		mes "[Contramaestre]";
@@ -6992,45 +6992,45 @@ conch_in,181,58,3	script	Timonel#dorcon	4_CAT_SAILOR5,{
 	}
 }
 
-conch_in,179,64,5	script	Vaca#dorcon01_bis	4_WHITE_COW,{
+conch_in,179,64,5	script	Vaca#dorcon01_bis::Cow#dorcon01_bis	4_WHITE_COW,{
 	mes "[Vaca]";
 	mes "Moo...";
 	next;
 	mes "[Contramaestre]";
 	mes "¡Quítate la sucia mano de ella! ¡Nadie más que yo puede tocarla!";
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "El nombre de una vaca es...";
 	next;
 	mes "[Contramaestre]";
 	mes "¿Y? ¡Qué! La gané en una apuesta. Cada vez que llamo su nombre, me recuerda ese momento de victoria. Es hermoso.";
 	npctalk "Moo...", "", bc_self;
 	emotion ET_BIGTHROB;
-	npctalk "¿Verdad?", "Contramaestre#dorcon", bc_self;
+	npctalk "¿Verdad?", "Boatswain#dorcon", bc_self;
 	emotion ET_THROB;
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "¿Por qué hay una vaca en esta nave?";
 	next;
 	mes "[Contramaestre]";
 	mes "¿Por qué? ¡Porque queremos beber leche fresca todos los días!";
 	npctalk "Moo- Moo -", "", bc_self;
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "¿Trajiste una vaca a bordo para leche fresca?";
 	next;
 	mes "[Timonel]";
 	mes "El navío no puede dejar su lado por un segundo porque es su diosa de la fortuna. Por suerte para nosotros, podemos tener leche de kaluna todos los días.";
-	npctalk "¿Quién hubiera imaginado que podríamos tener leche de kaluna en un barco todos los días?", "Timonel#dorcon", bc_self;
+	npctalk "¿Quién hubiera imaginado que podríamos tener leche de kaluna en un barco todos los días?", "Helmsman#dorcon", bc_self;
 	next;
 	mes "[Contramaestre]";
 	mes "¡Oye! ¡Sigue hablando y lo vas a hacer!";
 	npctalk "Moo...", "", bc_self;
-	npctalk "No, esa persona no te hará daño...", "Contramaestre#dorcon", bc_self;
+	npctalk "No, esa persona no te hará daño...", "Boatswain#dorcon", bc_self;
 	close;
 }
 
-conch_in,189,63,3	script	Chef principal#dorcon	4_DR_TORTEL,{
+conch_in,189,63,3	script	Chef principal#dorcon::Head Chef#dorcon	4_DR_TORTEL,{
 	emotion ET_SLEEPY;
 	mes "[Chef principal]";
 	mes "*Snore*";
@@ -7038,7 +7038,7 @@ conch_in,189,63,3	script	Chef principal#dorcon	4_DR_TORTEL,{
 	close;
 }
 
-conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
+conch_in,186,57,3	script	Sous chef#dorcon::Sous Chef#dorcon	4_CAT_CHEF,{
 	if (checkweight(1001,1) == 0) {
 		mes "[Sous chef]";
 		mes "Se ve mucho y grande. ¿Qué tal cortar algunos?";
@@ -7050,13 +7050,13 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 		close;
 	}
 	if (lasagna_quest[1] == 16) {
-		mes "[" + strcharinfo(0) + "]";
-		mes "Hola. " + strcharinfo(0) + " que está en una nueva aventura esta vez. Encantado.";
+		mes "[' + strcharinfo(0) + ']";
+		mes "Hola. ' + strcharinfo(0) + ' que está en una nueva aventura esta vez. Encantado.";
 		next;
 		mes "[Sous chef]";
 		mes "......";
-		npctalk "Tienes frío.", "Contramaestre#dorcon", bc_self;
-		npctalk "Probablemente no lo oyó.", "Timonel#dorcon", bc_self;
+		npctalk "Tienes frío.", "Boatswain#dorcon", bc_self;
+		npctalk "Probablemente no lo oyó.", "Helmsman#dorcon", bc_self;
 		next;
 		mes "[Contramaestre]";
 		mes "Oh, eres el recién entrenado aventurero en una aventura al nuevo continente. Me gusta un espíritu aventurero. Solía viajar de un lugar a otro cuando era joven.";
@@ -7076,12 +7076,12 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 		mes "[Sous chef]";
 		mes "Lo entiendo. Es demasiado ruidoso allí. Puede irse ahora.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes ".......";
 		next;
 		mes "[Contramaestre]";
 		mes "El Sous chef siempre está al borde antes de salir. No lo tomes personalmente.";
-		npctalk "No significa que no le gustes.", "Timonel#dorcon", bc_self;
+		npctalk "No significa que no le gustes.", "Helmsman#dorcon", bc_self;
 		next;
 		mes "[Timonel]";
 		mes "Un Doram maduro no se aferra a tales cosas. Puede irse. Estamos a punto de empezar.";
@@ -7097,66 +7097,66 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 		close;
 	}
 	if (lasagna_quest[1] == 18) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Querido Sous chef.";
 		next;
 		mes "[Sous chef]";
 		mes "Mantenlo corto. Estoy ocupado.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Quiero decir, ^0000cd¡Aquí viene el novato!^000000";
-		emotion ET_HUK, getnpcid(0, "Contramaestre#dorcon");
-		emotion ET_HUK, getnpcid(0, "Timonel#dorcon");
+		emotion ET_HUK, getnpcid(0, "Boatswain#dorcon");
+		emotion ET_HUK, getnpcid(0, "Helmsman#dorcon");
 		next;
 		mes "[Sous chef]";
 		mes "¿Qué estás haciendo? ¿Es una nueva manera de que te maten? No tengo miedo de los desafíos. Dibuja tu arma.";
-		npctalk "¿Oíste lo que escuché?", "Contramaestre#dorcon", bc_self;
-		npctalk "Sí, lo hice. Los niños de hoy... Seguro que son imprudentes...", "Timonel#dorcon", bc_self;
+		npctalk "¿Oíste lo que escuché?", "Boatswain#dorcon", bc_self;
+		npctalk "Sí, lo hice. Los niños de hoy... Seguro que son imprudentes...", "Helmsman#dorcon", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No quiero decir... No quiero decir... Eso...";
 		next;
 		mes "[Sous chef]";
 		mes "¡Pequeña rata! Ahora dime. No creo que un novato como tú venga por tu cuenta. ¿Quién te envió aquí?";
-		npctalk "¡Hay un maestro de títeres para esto!", "Contramaestre#dorcon", bc_self;
-		npctalk "¿Cómo lo descubrió el Sous chef?", "Timonel#dorcon", bc_self;
-		npctalk "Espera, ese tipo está sosteniendo...", "Contramaestre#dorcon", bc_self;
+		npctalk "¡Hay un maestro de títeres para esto!", "Boatswain#dorcon", bc_self;
+		npctalk "¿Cómo lo descubrió el Sous chef?", "Helmsman#dorcon", bc_self;
+		npctalk "Espera, ese tipo está sosteniendo...", "Boatswain#dorcon", bc_self;
 		next;
 		mes "[Timonel]";
 		mes "¡Sous chef! Creo que este tipo está diciendo la verdad. Es ordenado por tú, ¿verdad?";
 		next;
 		mes "[Sous chef]";
 		mes "^0000cdKahlugnag^000000 ¿Eso? Eggring Hizo que este novato hiciera esto y sacara una broma! Lo siento. Por favor acepte mi disculpa.";
-		npctalk "Necesitas disculparte rápido y con cuidado.", "Contramaestre#dorcon", bc_self;
-		npctalk "Eso es lo que hace un caballero.", "Timonel#dorcon", bc_self;
+		npctalk "Necesitas disculparte rápido y con cuidado.", "Boatswain#dorcon", bc_self;
+		npctalk "Eso es lo que hace un caballero.", "Helmsman#dorcon", bc_self;
 		next;
 		mes "[Sous chef]";
 		mes "Me aseguraré de decirle que se arrepienta de ti. Es un problema. Siempre será más que un marinero.";
-		npctalk "Eggling Puede descansar en paz.", "Contramaestre#dorcon", bc_self;
+		npctalk "Eggling Puede descansar en paz.", "Boatswain#dorcon", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No, no importa.";
 		next;
 		mes "[Sous chef]";
 		mes "¿Te gusta? ^0000cdalimentos^000000 ?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Sí! ¡Sí!";
 		next;
 		mes "[Sous chef]";
 		mes "Quiero decir hacerlo, no comerlo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Nunca lo he probado, pero creo que me gustaría.";
 		next;
 		mes "[Sous chef]";
 		mes "Cuando vuelvas más tarde, ^0000cdTe enseñaré a cocinar.^000000 Es mi forma de decir lo siento. Bueno, puedes irte ahora.";
-		npctalk "¿Enseñando a cocinar? ¡Qué demonios!", "Contramaestre#dorcon", bc_self;
+		npctalk "¿Enseñando a cocinar? ¡Qué demonios!", "Boatswain#dorcon", bc_self;
 		next;
 		mes "[Contramaestre]";
 		mes "¡Hey novato! Pregúntele al Sobrecargo cuando salgamos de su camino. Creo que algo ha ido mal ya que no hay señales hasta ahora.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Bien, lo haré!";
 		delitem 25047,1;// Kahlunac
 		erasequest 14536;// Delivery to Chef
@@ -7408,18 +7408,18 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 		if (Class != Job_Summoner) {
 			mes "[Sous chef]";
 			mes "Te dije que no entraras en la cocina así... Oh... ¿Eres del nuevo continente?";
-			npctalk "¡El nuevo continente! ¡El nuevo continente!", "Chef principal#dorcon", bc_self;
+			npctalk "¡El nuevo continente! ¡El nuevo continente!", "Head Chef#dorcon", bc_self;
 			next;
 			mes "[Sous chef]";
 			mes "Te veo a menudo en estos días. Te ves tan extraño. La cara sin silbidos y el trasero sin cola.";
-			npctalk "¡No es cortés discutir el aspecto delante de la persona!", "Contramaestre#dorcon", bc_self;
-			npctalk "¡Mal modales!", "Timonel#dorcon", bc_self;
+			npctalk "¡No es cortés discutir el aspecto delante de la persona!", "Boatswain#dorcon", bc_self;
+			npctalk "¡Mal modales!", "Helmsman#dorcon", bc_self;
 			next;
 			mes "[Sous chef]";
 			mes "Por favor, discúlpeme. Soy el Chef Sous a cargo de esta cocina.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
-			mes "Hola. Soy yo. " + strcharinfo(0) + ".";
+			mes "[' + strcharinfo(0) + ']";
+			mes "Hola. Soy yo. ' + strcharinfo(0) + '.";
 			next;
 			mes "[Sous chef]";
 			mes "Tu nombre también es extraño.";
@@ -7428,31 +7428,31 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 			mes "[Sous chef]";
 			mes "Te dije que no entraras en la cocina así... Oh... Pareces familiar...";
 			next;
-			mes "[" + strcharinfo(0) + "]";
-			mes "Hola. Soy un aventurero " + strcharinfo(0) + " que ha iniciado una aventura en Con-Killina.";
+			mes "[' + strcharinfo(0) + ']";
+			mes "Hola. Soy un aventurero ' + strcharinfo(0) + ' que ha iniciado una aventura en Con-Killina.";
 			next;
 			mes "[Sous chef]";
 			mes "¿En serio? Déjame presentarme. Soy el Chef Sous a cargo de esta cocina.";
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué tal el Chef principal? ¿Por qué está el Chef Sous a cargo de la cocina?";
-		npctalk "¡No deberías haber dicho eso!", "Contramaestre#dorcon", bc_self;
-		npctalk "Empieza de nuevo. La larga historia.", "Timonel#dorcon", bc_self;
+		npctalk "¡No deberías haber dicho eso!", "Boatswain#dorcon", bc_self;
+		npctalk "Empieza de nuevo. La larga historia.", "Helmsman#dorcon", bc_self;
 		next;
 		mes "[Sous chef]";
 		mes "Mira ahí. El hombre durmiendo en el suelo que parece tan lejos de ser un caballero. ^0000cdÉl es nuestro Chef principal^000000 El capitán siempre ha dicho cómo tenemos que hacer todo lo posible por lo que hacemos. Pero no sirve de nada.";
-		emotion ET_SLEEPY, getnpcid(0, "Chef principal#dorcon");
-		npctalk "*Snore*","Chef principal#dorcon", bc_self;
+		emotion ET_SLEEPY, getnpcid(0, "Head Chef#dorcon");
+		npctalk "*Snore*","Head Chef#dorcon", bc_self;
 		next;
 		mes "[Sous chef]";
 		mes "¿Sabes cuál es la cosa más importante en la cocina? Es la pasión interminable y la búsqueda del mejor gusto. Sin embargo, nuestro Chef principal no tiene interés en tales cosas.";
-		npctalk "Sabor, es muy importante.", "Chef principal#dorcon", bc_self;
+		npctalk "Sabor, es muy importante.", "Head Chef#dorcon", bc_self;
 		next;
 		mes "[Sous chef]";
 		mes "Sin embargo, es muy bueno en hacer suficientes porciones para alimentar a un número de personas en poco tiempo. Por eso se ha convertido en el Chef principal. Pero cuando la gente empezó a quejarme del gusto, me llamaron.";
-		npctalk "No me importaban las cosas cocinadas por el Chef principal.", "Contramaestre#dorcon", bc_self;
-		npctalk "Hay algo malo en tu lengua.", "Timonel#dorcon", bc_self;
+		npctalk "No me importaban las cosas cocinadas por el Chef principal.", "Boatswain#dorcon", bc_self;
+		npctalk "Hay algo malo en tu lengua.", "Helmsman#dorcon", bc_self;
 		next;
 		mes "[Sous chef]";
 		mes "Desde entonces, el Chef principal me encargó de todo.";
@@ -7462,15 +7462,15 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 		next;
 		mes "[Sous chef]";
 		mes "Me gustaría salir y probar cada plato. Sin embargo, si lo hago, las tripulaciones de esta nave morirán de hambre.";
-		npctalk "Si quieres ir, deberías llevarme contigo.", "Chef principal#dorcon", bc_self;
+		npctalk "Si quieres ir, deberías llevarme contigo.", "Head Chef#dorcon", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Hum, hay muchos tipos de comida. También cazamos los ingredientes y cocinamos. Hay muchas cosas seguras...";
 		next;
 		mes "[Sous chef]";
 		mes "Tengo una ^0000cdCookbook del nuevo continente^000000 ¿Tienes alguno de los ingredientes para la comida ahora?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No realmente...";
 		next;
 		mes "[Sous chef]";
@@ -7484,8 +7484,8 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 		next;
 		mes "[Sous chef]";
 		mes "Si me las traes, te recompensaré con buen gusto.";
-		npctalk "Yo también estoy emocionada. Comida nueva.", "Contramaestre#dorcon", bc_self;
-		npctalk "¿No necesitas comida para llenar tu estómago?", "Timonel#dorcon", bc_self;
+		npctalk "Yo también estoy emocionada. Comida nueva.", "Boatswain#dorcon", bc_self;
+		npctalk "¿No necesitas comida para llenar tu estómago?", "Helmsman#dorcon", bc_self;
 		next;
 		mes "[Sous chef]";
 		mes "Bueno entonces. Cuento contigo.";
@@ -7502,10 +7502,10 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 		next;
 		mes "[Sous chef]";
 		mes "¿Puedo pedir más favores la próxima vez? Ya sabes, los ingredientes.";
-		npctalk "Alerta de explosión!", "Contramaestre#dorcon", bc_self;
-		npctalk "¡Es tan suave al pedir más favores!", "Timonel#dorcon", bc_self;
+		npctalk "Alerta de explosión!", "Boatswain#dorcon", bc_self;
+		npctalk "¡Es tan suave al pedir más favores!", "Helmsman#dorcon", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Déjame pasar cuando tenga tiempo.";
 		next;
 		mes "[Sous chef]";
@@ -7532,8 +7532,8 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 				}
 				mes "[Sous chef]";
 				mes "Este es el Bun... Está caliente y enorme. Esto es totalmente diferente al de nuestro lado.";
-				npctalk "Dame uno. Incluso uno de ellos sería suficiente para mantenerme lleno todo el día.", "Contramaestre#dorcon", bc_self;
-				npctalk "Sí, claro.", "Contramaestre#dorcon", bc_self;
+				npctalk "Dame uno. Incluso uno de ellos sería suficiente para mantenerme lleno todo el día.", "Boatswain#dorcon", bc_self;
+				npctalk "Sí, claro.", "Boatswain#dorcon", bc_self;
 				next;
 				mes "[Sous chef]";
 				mes "Gracias por traerme. Gracias a ti, la comida de Lasagna puede dar otro paso adelante.";
@@ -7552,8 +7552,8 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 				}
 				mes "[Sous chef]";
 				mes "Cat Hardtack y Malangdo Comida enlatada... Bueno, durarán bastante tiempo.";
-				npctalk "Puedo alimentarlos a mis nietos.", "Contramaestre#dorcon", bc_self;
-				npctalk "Si tienes algo.", "Timonel#dorcon", bc_self;
+				npctalk "Puedo alimentarlos a mis nietos.", "Boatswain#dorcon", bc_self;
+				npctalk "Si tienes algo.", "Helmsman#dorcon", bc_self;
 				next;
 				mes "[Sous chef]";
 				mes "Gracias por recibirlos. Ahora Con-Chliina puede venir con nuestras propias maneras de almacenar alimentos durante mucho tiempo.";
@@ -7573,8 +7573,8 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 				}
 				mes "[Sous chef]";
 				mes "Los cubos de hielo. Estoy tan emocionada de verlos. ¡Los cubos de hielo que no se derriten! Es el nuevo continente.";
-				npctalk "Cold Kahlugna La leche es la mejor.", "Contramaestre#dorcon", bc_self;
-				npctalk "¡Leche fresca en cualquier momento!", "Timonel#dorcon", bc_self;
+				npctalk "Cold Kahlugna La leche es la mejor.", "Boatswain#dorcon", bc_self;
+				npctalk "¡Leche fresca en cualquier momento!", "Helmsman#dorcon", bc_self;
 				next;
 				mes "[Sous chef]";
 				mes "Gracias por traerlos a mí. Gracias a ti, las tripulaciones de Con-Chliina puede comer algo de comida fresca.";
@@ -7591,8 +7591,8 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 			next;
 			mes "[Sous chef]";
 			mes "Ya que estoy de servicio, no puedo proceder con ningún estudio personal de cocinar. Vuelve después del descanso del día.";
-			npctalk "¿Cuál es la razón para ser tan impetuoso cuando eres tan joven?", "Contramaestre#dorcon", bc_self;
-			npctalk "Impetuoso por la juventud.", "Timonel#dorcon", bc_self;
+			npctalk "¿Cuál es la razón para ser tan impetuoso cuando eres tan joven?", "Boatswain#dorcon", bc_self;
+			npctalk "Impetuoso por la juventud.", "Helmsman#dorcon", bc_self;
 			npctalk "Toda la prisa no ayuda cuando se trata de cocinar.", "", bc_self;
 			close;
 		case 2:
@@ -7603,8 +7603,8 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 			switch( rand(3) ) {
 			case 0:
 				mes "Lo que necesito hoy es el ^0000cdBun^000000 Tenemos algo similar en Lasagna, pero la receta es totalmente diferente.";
-				npctalk "El Bun suena súper delicioso.", "Timonel#dorcon", bc_self;
-				npctalk "¿Hay algo que no te parezca delicioso?", "Contramaestre#dorcon", bc_self;
+				npctalk "El Bun suena súper delicioso.", "Helmsman#dorcon", bc_self;
+				npctalk "¿Hay algo que no te parezca delicioso?", "Boatswain#dorcon", bc_self;
 				next;
 				mes "[Sous chef]";
 				mes "Me gustaría saber cómo se hace. Por favor tráeme un poco. ^0000cd20 Buns^000000 lo haría.";
@@ -7613,9 +7613,9 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 				close;
 			case 1:
 				mes "Lo que necesito hoy es el ^0000cdCat Hardtack y Malangdo Alimentos en conserva^000000 Tengo curiosidad de cómo sobrevivieron las tripulaciones de Navi a través de un viaje tan largo.";
-				npctalk "Suena lindo, pero no suena muy delicioso.", "Contramaestre#dorcon", bc_self;
-				npctalk "Pero aún los comerás, ¿verdad?", "Timonel#dorcon", bc_self;
-				npctalk "Sí.", "Contramaestre#dorcon", bc_self;
+				npctalk "Suena lindo, pero no suena muy delicioso.", "Boatswain#dorcon", bc_self;
+				npctalk "Pero aún los comerás, ¿verdad?", "Helmsman#dorcon", bc_self;
+				npctalk "Sí.", "Boatswain#dorcon", bc_self;
 				next;
 				mes "[Sous chef]";
 				mes "Me gustaría saber cómo están hechos. Por favor tráeme un poco. ^0000cd5 Hardtacks Cat y 5 Malangdo Alimentos en conserva^000000 lo haría.";
@@ -7624,8 +7624,8 @@ conch_in,186,57,3	script	Sous chef#dorcon	4_CAT_CHEF,{
 				close;
 			case 2:
 				mes "Necesito ^0000cdCubos de hielo^000000 hoy. He oído que los Cubos de Hielo de esta cueva no se derrite ni siquiera en mitad del verano.";
-				npctalk "¡Qué demonios! ¿Por qué no se derrite?", "Timonel#dorcon", bc_self;
-				npctalk "Me pega. El mundo está lleno de misterios.", "Contramaestre#dorcon", bc_self;
+				npctalk "¡Qué demonios! ¿Por qué no se derrite?", "Helmsman#dorcon", bc_self;
+				npctalk "Me pega. El mundo está lleno de misterios.", "Boatswain#dorcon", bc_self;
 				next;
 				mes "[Sous chef]";
 				mes "Si los tuviéramos, podríamos mantener la comida fresca y beber leche fría de Kahlugna en cualquier momento. ^0000cd20 cubos de hielo^000000 Sí, gracias.";
@@ -7653,7 +7653,7 @@ S_Check:
 		mes "¿Qué esperas que haga sin los ingredientes?";
 		next;
 		mes "[Sous chef]";
-		mes "Tráeme. " + .@string$ + " ¡Ahora!";
+		mes "Tráeme. ' + .@string$ + ' ¡Ahora!";
 		close;
 	}
 	emotion ET_SPARK;
@@ -7666,26 +7666,26 @@ S_Check:
 lasagna,298,84,5	script	Vigilante#dorcon01	4_DR_SOLDIER,{
 	if (lasagna_quest[1] == 21) {
 		if (Class != Job_Summoner) {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Hola. Soy yo.";
 			next;
 			mes "[Vigilante]";
 			mes "El aventurero del nuevo continente. ¿Qué te trajo aquí? ¿Necesitas ayuda?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Oí que no podíamos salir por la niebla. Estoy aquí para comprobar la condición del dragón dentro de la cueva.";
 			next;
 			mes "[Vigilante]";
 			mes "¿Vas a hacerlo tú mismo?";
 			npctalk "Nunca ha pasado antes.", "", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Tengo prisa.";
 			next;
 			mes "[Vigilante]";
 			mes "La niebla está cubriendo el cielo. El ^0000cdpatrulla^000000 Aún no ha vuelto, así que puede tardar un tiempo.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Por favor hágame saber dónde vive el dragón.";
 			npctalk "¿Vas a ir allí tú mismo? ¿Y si pasa algo? ¿No causaría ningún problema diplomático? Oh... El fin Lasagna... ¡De ninguna manera!", "", bc_self;
 			next;
@@ -7696,26 +7696,26 @@ lasagna,298,84,5	script	Vigilante#dorcon01	4_DR_SOLDIER,{
 			lasagna_quest[1] = 22;
 			close;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Hola. Soy yo.";
 		next;
 		mes "[Vigilante]";
 		mes "¿Qué haces aquí? ¿Perdiste la nave?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Oí que no podíamos salir por la niebla. Estoy aquí para comprobar la condición del dragón dentro de la cueva.";
 		next;
 		mes "[Vigilante]";
 		mes "¿La niebla? ¡Eh! ¡La niebla! ¿Cuándo ocurrió esto? Y la patrulla aún no ha regresado.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces el Dragón es...";
 		next;
 		mes "[Vigilante]";
 		mes "La patrulla que fue a comprobarlo ^0000cdno ha vuelto todavía^000000 Algo debe haber pasado. Dijiste que irías allí para comprobar la condición del dragón, ¿verdad? Ven conmigo. Stone";
 		npctalk "Si algo hubiera pasado, necesitaría ayuda.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Dónde?";
 		next;
 		mes "[Vigilante]";
@@ -7817,7 +7817,7 @@ lasa_dun01,153,103,3	script	Vigilante#dorcon02	4_DR_SOLDIER,{
 		mes "¿Así que jugaste muerto? Buen trabajo. Un vigilante debe saber cómo salvar la vida. Bien por ti.";
 		npctalk "Eres el mejor cuando se trata de trucos pequeños.", "Machie#dorcon01", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿La situación es tan mala?";
 		next;
 		mes "[Machie]";
@@ -7848,7 +7848,7 @@ lasa_dun01,153,103,3	script	Vigilante#dorcon02	4_DR_SOLDIER,{
 			mes "^0000cdTartufi^000000 está arriba. Ve a preguntarle cuál es el problema. No muerde. No necesitas tener miedo.";
 			npctalk "Es sólo un bebé.", "Machie#dorcon01", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Sí, iré allí.";
 			next;
 			mes "[Vigilante]";
@@ -7864,13 +7864,13 @@ lasa_dun01,153,103,3	script	Vigilante#dorcon02	4_DR_SOLDIER,{
 			mes "[Machie]";
 			mes "Siento mandarte a solas.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Cómo puedo encontrar el nido del dragón?";
 			next;
 			mes "[Machie]";
 			mes "Es difícil de perder. Puedes decir que es el nido del dragón cuando lo ves. Se encuentra en un lugar alto y muy... Bueno, puedes decirlo.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Bueno, volveré.";
 			next;
 			mes "[Vigilante]";
@@ -7887,7 +7887,7 @@ lasa_dun01,153,103,3	script	Vigilante#dorcon02	4_DR_SOLDIER,{
 			mes "He oído que ^0000cdun extraño había estado jugando con los basilisks^000000.";
 			npctalk "¿Era ese tipo de ahí?", "", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Supongo que podría haberlo causado.";
 			next;
 			mes "[Vigilante]";
@@ -7921,7 +7921,7 @@ lasa_dun01,153,103,3	script	Vigilante#dorcon02	4_DR_SOLDIER,{
 			mes "Recuerden, la paz de Tartufi es la paz del océano. Significa esperanza. Por favor, ingratia con Tartufi.";
 			npctalk "Por favor.", "", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Sí. Me aseguraré de resolver el problema.";
 			close2;
 			erasequest 14549;// No news is not a good news
@@ -7966,26 +7966,26 @@ lasa_dun_q,162,158,3	script	Tartufi#dorcon01	4_TARUTUPI,{
 		mes "Animando moscas. Mosquiteros molestos. Sólo molesto. Por qué fama y riqueza estoy haciendo aquí sola...";
 		npctalk "Mamá, papá... Te extraño.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tartufi?";
 		next;
 		mes "[Tartufi]";
 		mes "Has sido bastante problemático. ¿Qué les pasa a todos hoy? ¿Todas las polillas tigre o algo así?";
 		npctalk "¿Quieres una huelga de tigre o algo así?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Mira, no soy un basilisk.";
 		next;
 		mes "[Tartufi]";
 		mes "¿Quién eres? De nuevo, nunca te había visto antes... ¿Dónde está Magchi?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Magchi fue herido durante una patrulla y regresó.";
 		next;
 		mes "[Tartufi]";
 		mes "Oh no. ¿Qué pasó?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Un gran basilisk apareció y estaba tan asustado que le hirió la pierna. Otro vigilante lo llevó, así que estoy seguro de que regresó a salvo.";
 		next;
 		mes "[Tartufi]";
@@ -7994,63 +7994,63 @@ lasa_dun_q,162,158,3	script	Tartufi#dorcon01	4_TARUTUPI,{
 		mes "[Tartufi]";
 		mes "Es [He visto un asesinato en la noche de la luna llena]. Dime, si sabes la historia.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Ni idea. Nunca he oído hablar de ello.";
 		next;
 		mes "[Tartufi]";
 		mes "¿En serio? ¿Entonces Magchi inventó esa historia? ¿Y vas a cuidar de ellos?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Perdón?";
 		next;
 		mes "[Tartufi]";
 		mes "Magchi solía luchar contra los basilisks que venían por aquí todos los días. Sin Magchi, hoy están siendo problemáticos. Qué molesto.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Por eso estás respirando fuego.";
 		next;
 		mes "[Tartufi]";
 		mes "Porque los mantiene alejados por ahora.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "El puerto está ahogado en niebla debido a ese humo. Así que vine a investigar porque los barcos no pueden navegar.";
 		next;
 		mes "[Tartufi]";
 		mes "¿A navegar? ¿Entonces eres un aventurero? He oído de Magchi que se ha descubierto un mundo nuevo. Una tierra desconocida donde nadie ha ido antes. Desearía poder irme también.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Puedes irte ahora mismo.";
 		next;
 		mes "[Tartufi]";
 		mes "No. Mi mamá y mi papá se fueron hace poco. Debo quedarme aquí y crecer un poco más. Duerme mucho y comer mucho. Una vez que me haga fuerte y duro, iré a hacer una visita.";
 		npctalk "Mi mamá y mi papá me dijeron una y otra vez.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eres tan grande y todavía te llamas niño?";
 		next;
 		mes "[Tartufi]";
 		mes "No me llames niño. Sólo tengo 457 años. Pero de nuevo, soy un niño en comparación con el abuelo escondido por ahí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Abuelo? ¿Quién?";
 		next;
 		mes "[Tartufi]";
 		mes "Él es ^0000cdImoogi^000000, un poco de un jefe de basilisk. Pero no lo sé. Se queja de cómo si no fuera por ^0000cdmi madre y mi padre, él ya habría ascendido al cielo^000000 Así que siempre tiene basilisks sueltos para acosarme.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Dios mío.";
 		next;
 		mes "[Tartufi]";
 		mes "¡Oh! Hay basilisks viniendo por aquí otra vez. Por favor, cuídalos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué hago?";
 		next;
 		mes "[Tartufi]";
 		mes "Bueno, Magchi usaba algún tipo de poste largo. Tal vez eso haría. ^0000cdAl menos 20^000000 deben cuidarse antes de huir.";
 		npctalk "Parece que no tienen habilidades de aprendizaje ya que lo hacen todos los días.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Recogí algunas cosas así que déjame intentarlo. Espera.";
 		erasequest 14542;// How is the Dragon
 		setquest 14543;// Basilisk Hunt
@@ -8071,20 +8071,20 @@ lasa_dun_q,162,158,3	script	Tartufi#dorcon01	4_TARUTUPI,{
 		mes "[Tartufi]";
 		mes "¿Se ha ido? Supongo que sí. Eso debería mantenerlos callados por un tiempo. Me preocupó al principio porque dijo que era un aventurero novato, pero debería ser capaz de sacar un pedazo de Doram.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Todo el mundo me trata como un nuevo huevo, pero también he completado un curso de entrenamiento formal!";
 		next;
 		mes "[Tartufi]";
 		mes "Magchi me dice que es un programa corto e intensivo. ¿Pero sería suficiente? Pasaste por un buen entrenamiento mientras derribas esos basilisk, así que ya no eres un novato.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí. Gracias.";
 		next;
 		mes "[Tartufi]";
 		mes "Para cuando esté listo para correr de nuevo, Magchi vendrá. Muchas gracias. ¿Dijiste que ibas a una aventura en el Nuevo Continente? Cuéntame sobre el Nuevo Continente cuando estés Lasagna tiempo a tiempo.";
 		npctalk "Tengo mucha curiosidad.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Lo haré. Adiós, entonces.";
 		next;
 		mes "[Tartufi]";
@@ -8106,38 +8106,38 @@ lasa_dun03,161,292,5	script	Lord Imuk#dorcon	4_NFWISP,{
 	if (Class == Job_Summoner)
 		end;
 	if (lasagna_quest[1] == 24) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Debe estar cerca de aquí que pueda comunicarse con Imoogi.";
 		next;
 		mes "[???]";
 		mes "¿Quién eres?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Un fantasma?";
 		next;
 		mes "[???]";
 		mes "¡Cómo te atreves a tratarme como un fantasma! He vivido para ^0000cd2.500 años^000000!";
 		specialeffect2 EF_LIGHTBOLT;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Eso duele. Lo siento si te he ofendido, ¿pero eres Imoogi, el jefe del Basilisk?";
 		next;
 		mes "[Señor] Imuk]";
 		mes "Tu lenguaje es tan vulgar como tu apariencia.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Eso es lo que Tartufi dicho.";
 		next;
 		mes "[Señor] Imuk]";
 		mes "Es joven y tonto por falta de aprendizaje. Soy Imook. Me llamo ^0000cdSeñor Imuk^000000.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Señor Imuk ¿Dijiste que viviste durante 2.500 años?";
 		next;
 		mes "[Señor] Imuk]";
 		mes "Sí. Y se suponía que debía ^0000cdconvertirse en un dragón y ascender al cielo^000000.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Ascendente? ¿Quieres decir subir al cielo?";
 		next;
 		mes "[Señor] Imuk]";
@@ -8146,19 +8146,19 @@ lasa_dun03,161,292,5	script	Lord Imuk#dorcon	4_NFWISP,{
 		mes "[Señor] Imuk]";
 		mes "Y ahora, ese joven se esconde Yeouiju en algún lugar y buscando la oportunidad de ascender después de 500 años. Voy a recuperar lo que es mío. Mis derechos están justificados.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Parece que Yeouiju es un deber-tener para convertirse en un dragón. Es por eso que los basilisk están molestando Tartufi?";
 		next;
 		mes "[Señor] Imuk]";
 		mes "El ^0000cdbasilisks se cargan con la tarea de recuperar Yeouiju^000000.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Ves? Tartufi respira fuego cuando es atacado, y el humo ahoga la ciudad. Esto impide que la gente viaje libremente.";
 		next;
 		mes "[Señor] Imuk]";
 		mes "Siento oír eso. Pero ese joven tiene la culpa. Basilisk continuará con su tarea hasta que el Yeouiju se recupera.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entiendo. Así que no tienes intención de renunciar hasta que lo consigas Yeouiju Voy a preguntar Tartufi sobre Yeouiju.";
 		next;
 		mes "[Señor] Imuk]";
@@ -8182,63 +8182,63 @@ lasa_dun03,162,158,3	script	Tartufi#dorcon02	4_TARUTUPI,{
 		mes "[Tartufi]";
 		mes "Animando moscas. Mosquiteros molestos. Sólo molesto. Extraño a mamá y papá.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tartufi?";
 		next;
 		mes "[Tartufi]";
 		mes "Has sido bastante problemático. ¿Qué les pasa a todos hoy? ¿La huelga de tigre no fue suficiente? ¿Todas las polillas tigre o algo así?";
 		npctalk "¡Ninguna serpiente asada!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Mira, no soy un basilisk.";
 		next;
 		mes "[Tartufi]";
 		mes "¿Quién eres? Tu ropa es rara y te ves rara. ¿Dónde fue Magchi?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Magchi fue herido durante una patrulla y regresó. Y soy del Nuevo Continente.";
 		next;
 		mes "[Tartufi]";
 		mes "Ya veo. Eres del Nuevo Continente. ¿Pero qué hay de Magchi?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Basilisks salió en una rampa y se lesionó la pierna. Otro vigilante lo llevó, así que estoy seguro de que regresó a salvo.";
 		next;
 		mes "[Tartufi]";
 		mes "¿Sí? Entonces es un alivio. Pero no sé qué hay en estas criaturas. Estaban tranquilos hasta ahora.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, estaba tras los basilisks justo antes.";
 		next;
 		mes "[Tartufi]";
 		mes "¿Qué? ¿Fuiste tras los basilisks? ¿Tú?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí. Lo siento. No quise hacerlo.";
 		next;
 		mes "[Tartufi]";
 		mes "No, no. No digo que lo que hiciste estuvo mal. ¿Pero puedes contarme más sobre eso?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Me pidieron que encontrara algunos albahacas. He oído que puedo encontrarlos de los basilisks, así que vine hasta aquí para atraparlos. Supongo que eso debe haberlos excitado.";
 		next;
 		mes "[Tartufi]";
 		mes "Ya veo. ¿Entonces eres fuerte? Dijiste que cogiste algunos basilisks.";
 		npctalk "Debes ser fuerte si los atrapas.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, supongo que puedes decir que...";
 		next;
 		mes "[Tartufi]";
 		mes "Magchi acaba de salir de los basilisks que vinieron por aquí todos los días. Eso fue suficiente, pero sin Magchi, me están molestando de nuevo. Qué molesto.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Por eso estás respirando fuego.";
 		next;
 		mes "[Tartufi]";
 		mes "Porque los mantiene alejados por ahora.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "El puerto está ahogado en niebla debido a ese humo. Así que vine a investigar porque los barcos no pueden navegar.";
 		next;
 		mes "[Tartufi]";
@@ -8248,7 +8248,7 @@ lasa_dun03,162,158,3	script	Tartufi#dorcon02	4_TARUTUPI,{
 		mes "[Tartufi]";
 		mes "Su nombre es Imoogi. No sé dónde vive, pero hay algo. ^0000cdallí arriba que puede comunicarse con Imoogi^000000 Basilisks ir allí todas las mañanas y escuchar algo...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Ya veo. Siento lo de los basilisks. Yo me encargaré.";
 		next;
 		mes "[Tartufi]";
@@ -8272,19 +8272,19 @@ lasa_dun03,162,158,3	script	Tartufi#dorcon02	4_TARUTUPI,{
 		mes "[Tartufi]";
 		mes "Yeouiju ¿Qué es eso?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No estoy exactamente seguro, pero es un deber-tener convertirse en un dragón y ascender al cielo.";
 		next;
 		mes "[Tartufi]";
 		mes "Lo que sea, lo buscaré. Debería tardar un tiempo en buscarlo aquí. Pero mientras tanto, ¿puedes cuidar de ellos?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Lo haré. ¿Cuánto tardaría?";
 		next;
 		mes "[Tartufi]";
 		mes "No lo sé. ¿Tal vez 200 años?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿200 años?";
 		next;
 		mes "[Tartufi]";
@@ -8293,20 +8293,20 @@ lasa_dun03,162,158,3	script	Tartufi#dorcon02	4_TARUTUPI,{
 		mes "[Tartufi]";
 		mes "De todos modos, lo buscaré, así que cuide de ellos. Sólo hoy. Mañana, quizás Magchi venga a deshacerse de ellos. Pero hoy lo haces. He oído que es por ti.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bien. Si por casualidad encuentras eso Yeouiju Por favor, dígale al Señor Imuk.";
 		next;
 		mes "[Tartufi]";
 		mes "Lo pensaré. Ni siquiera sé qué es eso. No puedo prometerte sin saber qué es.";
 		npctalk "Si es algo importante, no puedo dártelo.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Supongo que tienes razón. No puedo esperar para siempre así que debería deshacerme de esos basilisks. ¿Cuántos debo cuidar?";
 		next;
 		mes "[Tartufi]";
 		mes "Deshazte de ^0000cd20 o más^000000 y no se acercarán del miedo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bien. Si por casualidad encuentras eso Yeouiju Por favor, dígale al Señor Imuk.";
 		erasequest 14552;// Lord Imuk's message
 		setquest 14553;// Basilisk Hunt
@@ -8322,20 +8322,20 @@ lasa_dun03,162,158,3	script	Tartufi#dorcon02	4_TARUTUPI,{
 			mes "¿Lo olvidaste? Debes deshacerte de al menos 20 basilisks antes de que se calmen.";
 			close;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Vaya. Todos cuidado.";
 		next;
 		mes "[Tartufi]";
 		mes "Buen trabajo. Eso debería mantenerlos callados ahora. Voy a revisar mi tesoro pero necesito dormir primero. Estoy somnoliento porque he estado despierto durante tanto tiempo hoy.";
 		npctalk "He oído que tengo que dormir mucho para crecer mucho.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí. Estoy seguro, Señor. Imuk esperará también.";
 		next;
 		mes "[Tartufi]";
 		mes "Bien. Estás embarcando en un barco, ¿verdad? Espero que llegues a tu destino con seguridad.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Gracias. Creo que puedo navegar en un buen tiempo.";
 		next;
 		mes "[Tartufi]";
@@ -8356,7 +8356,7 @@ lasa_dun03,162,158,3	script	Tartufi#dorcon02	4_TARUTUPI,{
 }
 
 // recorder quest
-lasa_in01,186,57,3	script	Chef vigilante#dorcon99	4_CAT_CHEF,{
+lasa_in01,186,57,3	script	Chef vigilante#dorcon99::Vigilante Chef#dorcon99	4_CAT_CHEF,{
 	mes "Chef vigilante";
 	mes "Sólo los vigilantes pueden comer aquí.";
 	close;
@@ -8370,28 +8370,28 @@ OnTouch:
 	end;
 }
 
-lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
+lasa_in01,179,60,5	script	Jefe Peperoncino#dorco::Chief Peperoncino#dorco	4_DR_PEPE,{
 	if (conch_in_recorder == 3) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Hola.";
 		next;
 		mes "[Jefe Peperoncino]";
 		if (Class != Job_Summoner)
 			mes "¿Eres del Nuevo Continente? ¿Qué quiere una persona del Nuevo Continente conmigo?";
 		else {
-			mes "Eres de nuestro club de aventureros " + strcharinfo(0) + " ¿Verdad?";
+			mes "Eres de nuestro club de aventureros ' + strcharinfo(0) + ' ¿Verdad?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Me recuerdas.";
 			next;
 			mes "[Jefe Peperoncino]";
 			mes "Recuerdo a todos con los que he cruzado caminos.";
 		}
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Además de buscar nuevas aventuras, escuchar las historias de otras personas es el deber de un aventurero. Por lo que me he reunido, has estado en Lasagna más tiempo que la mayoría de la gente.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Todos recomendaron que le pidiera historias sobre Lasagna y Farfalle Vigilantes.";
 		next;
 		mes "[Jefe Peperoncino]";
@@ -8401,7 +8401,7 @@ lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
 		mes "[Jefe Peperoncino]";
 		mes "¿De qué tienes curiosidad?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tengo curiosidad por tu historia.";
 		next;
 		mes "[Peperoncino]";
@@ -8410,7 +8410,7 @@ lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
 		next;
 		mes "[Vigilante]";
 		mes "Señor, No es lo que dijiste la última vez que hablamos de una copa. Dijiste que te fuiste porque odiabas que te vieran por la pobreza.";
-		npctalk "Dijiste que le darías una bofetada al día.", "Chef vigilante#dorcon99", bc_self;
+		npctalk "Dijiste que le darías una bofetada al día.", "Vigilante Chef#dorcon99", bc_self;
 		next;
 		mes "[Peperoncino]";
 		mes "¿De qué estás hablando? Debes haber estado muy borracho ese día. ¿Qué más puede pedir un aventurero cuando puedes experimentar tantas cosas en un vasto océano?";
@@ -8431,7 +8431,7 @@ lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
 		next;
 		mes "Chef vigilante";
 		mes "Oí que pelearon.";
-		npctalk "Casi hasta el punto de destruir totalmente una tienda.", "Chef vigilante#dorcon99", bc_self;
+		npctalk "Casi hasta el punto de destruir totalmente una tienda.", "Vigilante Chef#dorcon99", bc_self;
 		npctalk "¿Cocinas con la boca?", "", bc_self;
 		next;
 		mes "[Peperoncino]";
@@ -8445,12 +8445,12 @@ lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
 		next;
 		mes "Chef vigilante";
 		mes "Esa historia no se suma.";
-		npctalk "Es diferente de la versión que escuché.", "Chef vigilante#dorcon99", bc_self;
+		npctalk "Es diferente de la versión que escuché.", "Vigilante Chef#dorcon99", bc_self;
 		next;
 		mes "[Peperoncino]";
 		mes "En cualquier caso, Capitán. Gamberry es un buen hombre. He was influence by me since his ragtag days and now he's become a Doram.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Cómo fue? Lasagna ¿En el pasado?";
 		next;
 		mes "[Peperoncino]";
@@ -8458,7 +8458,7 @@ lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
 		next;
 		mes "[Peperoncino]";
 		mes "Si la violencia somete a la violencia, ¿qué someterá esa violencia? De todos modos, Lasagna era como una basura podrida. En comparación, Fusilli es una ciudad con gente totalmente inocente!";
-		npctalk "Nunca oiré el final de ese maldito Fusilli.", "Chef vigilante#dorcon99", bc_self;
+		npctalk "Nunca oiré el final de ese maldito Fusilli.", "Vigilante Chef#dorcon99", bc_self;
 		next;
 		mes "Chef vigilante";
 		mes "Le pregunto a los recién llegados sobre Fusilli y ninguno de ellos lo sabe. Debe estar en las maderas traseras o algo así.";
@@ -8469,19 +8469,19 @@ lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
 		next;
 		mes "Chef vigilante";
 		mes "No, no los insultes. Es este lugar que es inusual.";
-		npctalk "Mi ciudad natal no era así.", "Chef vigilante#dorcon99", bc_self;
+		npctalk "Mi ciudad natal no era así.", "Vigilante Chef#dorcon99", bc_self;
 		next;
 		mes "[Peperoncino]";
 		mes "Al principio, traté de persuadir a esos tontos Dorams a través de la conversación. Traté de ser un caballero pero no escucharon. Ahí es cuando Gamberry tomó las cosas en sus propias manos.";
 		next;
 		mes "[Peperoncino]";
 		mes "¿No te lo dije antes? Se encargó por completo. Reuní esos tontos Dorams y les hablé. Estaban tan emocionados por mi discurso que se ofrecieron para unirse al cuerpo de vigilancia.";
-		npctalk "Los amenazó con unirse o irse.", "Chef vigilante#dorcon99", bc_self;
+		npctalk "Los amenazó con unirse o irse.", "Vigilante Chef#dorcon99", bc_self;
 		next;
 		mes "[Peperoncino]";
 		mes "¡Hmph! De todos modos, con los esfuerzos del cuerpo de vigilancia y los comerciantes, Lasagna renació a tu estado actual.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Cómo están los cuerpos de vigilancia y los comerciantes?";
 		next;
 		mes "[Peperoncino]";
@@ -8493,7 +8493,7 @@ lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
 		mes "Chef vigilante";
 		mes "¿Ves lo que quiero decir? Versión diferente de la última.";
 		npctalk "Estoy pensando en invitar a todos los tripulantes. Con-Chliina mañana y lanzar un banquete.", "", bc_self;
-		npctalk "No, está bien. Mantendré la boca cerrada.", "Chef vigilante#dorcon99", bc_self;
+		npctalk "No, está bien. Mantendré la boca cerrada.", "Vigilante Chef#dorcon99", bc_self;
 		next;
 		mes "[Peperoncino]";
 		mes "Recopilamos esos tontos Dorams y los enviamos al cuerpo de vigilancia y a los comerciantes. Lasagna's ^0000cdmantenimiento del orden fue manejado por los vigilantes^000000, y ^0000cdtodo lo relacionado con los productos fue manejado por los comerciantes^000000.";
@@ -8507,15 +8507,15 @@ lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
 		mes "Chef vigilante";
 		mes "Bueno, eso fue Stello de Con-Chliina...";
 		npctalk "¿Banquete?", "", bc_self;
-		npctalk "No.", "Chef vigilante#dorcon99", bc_self;
+		npctalk "No.", "Vigilante Chef#dorcon99", bc_self;
 		next;
 		mes "[Peperoncino]";
 		mes "¿Algo más que tengas curiosidad?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Fue... una aventura increíble. Gracias por compartir tu historia. Puedo ver claramente de dónde viene tu manera digna.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Gracias por su tiempo.";
 		next;
 		mes "[Jefe Peperoncino]";
@@ -8532,32 +8532,32 @@ lasa_in01,179,60,5	script	Jefe Peperoncino#dorco	4_DR_PEPE,{
 	}
 }
 
-lasagna,263,156,5	script	Abuela#dorcon01	4_CAT_REST,{
+lasagna,263,156,5	script	Abuela#dorcon01::Grandma#dorcon01	4_CAT_REST,{
 	if (conch_in_recorder == 5) {
 		mes "[Abuela]";
 		mes "¿Quién es? ¿Quién está ahí?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Vaya, tienes una increíble habilidad de detección.";
 		next;
 		mes "[Abuela]";
 		mes "Cuando vives solo durante mucho tiempo, te vuelves sensible al más mínimo ruido. ¿Qué te trae aquí? Estoy sin leche de kaluna ahora mismo. ¿Quieres pedir algo más?";
 		npctalk "Pero rompí todos los platos así que no tengo ninguno.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Hay algo que quería preguntarte. ¿Recuerdas algo sobre el capitán? Gamberry y Jefe Peperoncino?";
 		next;
 		mes "[Abuela]";
 		mes "Oh, esos chicos huevos. Hablando de eso, no los he visto mucho últimamente. ¿Se rindieron y se fueron? Lasagna?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No, ambos están bien y siguen en Lasagna Estoy aquí porque hay algo que quería saber sobre el capitán Gamberry.";
 		next;
 		mes "[Abuela]";
 		mes "¿Capitán? ¿Capitán quién? Gamberry ¿Ese chico de huevo? Tienes razón. Se convirtió en capitán. Recuerdo cuando apareció en mi pub con Pepe.";
 		npctalk "Eso fue hace mucho tiempo, cuando había una cáscara en un huevo.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Pepe?";
 		next;
 		mes "[Abuela]";
@@ -8566,7 +8566,7 @@ lasagna,263,156,5	script	Abuela#dorcon01	4_CAT_REST,{
 		mes "[Abuela]";
 		mes "¿Siguen los basilisk en la cueva? Cuando éramos jóvenes, ni siquiera nos acercamos a la cueva.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces, ¿qué pasó? Se presentaron en el pub y ¿qué hicieron?";
 		next;
 		mes "[Abuela]";
@@ -8585,7 +8585,7 @@ lasagna,263,156,5	script	Abuela#dorcon01	4_CAT_REST,{
 		mes "[Abuela]";
 		mes "De todos modos, tenía una gran deuda del barco y el pub. Los dos murmuraron sobre qué hacer y terminaron en el ^0000cdtaller de anchoas^000000 Pocos años después, ^0000cdGamberry se convirtió en el gerente del taller^000000 El trabajo era perfecto para él.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Cómo fue? Lasagna ¿En los viejos tiempos?";
 		next;
 		mes "[Abuela]";
@@ -8607,7 +8607,7 @@ lasagna,263,156,5	script	Abuela#dorcon01	4_CAT_REST,{
 		mes "[Abuela]";
 		mes "¿Pero quién eres? ¿Has venido a pedir leche de kaluna? ¿Estrado o sacudido? ¿Dónde fueron todos mis trabajadores?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Me voy ahora...";
 		next;
 		mes "[Abuela]";
@@ -8639,19 +8639,19 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		close;
 	}
 	if (lasagna_quest[2] == 0) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Un vaso de leche de kaluna por favor.";
 		next;
 		select("Removido.","Agitado.");
 		mes "[Kalu]";
 		mes "Si quieres beber leche de kaluna, ve a ver al tipo de al lado. Pero mejor date prisa. Extraño o sacudido, eso no importará muy pronto.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué está pasando?";
 		next;
 		mes "[Kalu]";
 		mes "¿Sabes cuáles son los ingredientes principales de la leche de kaluna? Ellos son ^0000cdkaluna^000000, la esencia hecha de fermentar un marisco especial llamado ^0000cdkalunyak^000000 y leche fresca.";
-		npctalk "¡Leche Kaluna! Shaken!", "Borracho#dorcon02", bc_self;
+		npctalk "¡Leche Kaluna! Shaken!", "Boozer#dorcon02", bc_self;
 		npctalk "¡Leche Kaluna, sacudido! ¡Un vaso!", "", bc_self;
 		next;
 		mes "[Kalu]";
@@ -8664,15 +8664,15 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		mes "[Kalu]";
 		mes "Sin kaluna, no hay leche de kaluna. ¿Tienes lo que eso significa?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué significa?";
 		npctalk "¿Qué quieres decir con que no lo sabes?", "", bc_self;
 		next;
 		mes "[Kalu]";
 		mes "Significa que los clientes que vinieron por leche de kaluna habrían hecho su viaje en vano.";
-		npctalk "¡Leche Kaluna! ¡Un vaso para el caballero!", "Borracho#dorcon01", bc_self;
+		npctalk "¡Leche Kaluna! ¡Un vaso para el caballero!", "Boozer#dorcon01", bc_self;
 		npctalk "¡Leche Kaluna, revuelto! ¡Un vaso para el caballero!", "", bc_self;
-		npctalk "Ohh!", "Miau matón#dorcon01", bc_self;
+		npctalk "Ohh!", "Goon meow#dorcon01", bc_self;
 		next;
 		mes "[Kalu]";
 		mes "La gente enojada que no llegó a beber leche de kaluna pronto causará un ^0000cddisturbios^000000, y pronto se extenderá sobre todo Lasagna.";
@@ -8681,14 +8681,14 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		mes "Entonces... Lasagna volverá a su antiguo estado de suciedad y peligro. No puedo dejar que eso suceda. Por fin vivimos como seres humanos decentes pero para volver a esa edad oscura...";
 		npctalk "Entonces me iré. Lasagna sin dudarlo.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Estoy seguro de que eso no sucederá sólo sobre un vaso de leche de kaluna.";
 		next;
 		mes "[Kalu]";
 		mes "No entiendes lo que significa la leche de kaluna para las personas Lasagna No es simplemente una bebida que relaja el cuerpo para estas personas.";
-		npctalk "¡Leche Kaluna!", "Miau matón#dorcon01", bc_self;
+		npctalk "¡Leche Kaluna!", "Goon meow#dorcon01", bc_self;
 		npctalk "¡Leche Kaluna, revuelto! ¡Un vaso!", "", bc_self;
-		npctalk "¡Ya has tenido suficiente!", "Matón miau#dorcon01", bc_self;
+		npctalk "¡Ya has tenido suficiente!", "Meow goon#dorcon01", bc_self;
 		next;
 		mes "[Kalu]";
 		mes "La leche Kaluna también simboliza ^0000cdfe y amistad, así como festival^000000 No puedo discutir los detalles aquí, pero si tienes curiosidad, ve a ver al contador de libros Con-Chliina.";
@@ -8697,20 +8697,20 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		mes "Es un maníaco de grabación que le encanta grabar todo.";
 		npctalk "Sólo revuelva cualquier objeto sobre mí.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No estoy exactamente seguro, pero puedo decir que es muy importante para la gente aquí.";
 		next;
 		mes "[Kalu]";
 		mes "Cierto. De eso estoy hablando. Siempre empiezas o terminas el día con leche de kaluna. ¡Pero esa kaluna casi se ha ido!";
-		npctalk "¡Leche Kaluna!", "Matón miau#dorcon01", bc_self;
+		npctalk "¡Leche Kaluna!", "Meow goon#dorcon01", bc_self;
 		npctalk "¡Leche Kaluna, revuelto! ¡Un vaso!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Por qué no envías a alguien y averiguas qué pasó?";
 		next;
 		mes "[Kalu]";
 		mes "No soy tonto. ¡Pero no hay nadie que enviar! Mira, todos están ocupados.";
-		npctalk "¡Leche Kaluna!", "Borracho#dorcon01", bc_self;
+		npctalk "¡Leche Kaluna!", "Boozer#dorcon01", bc_self;
 		npctalk "¡Leche Kaluna, revuelto!", "", bc_self;
 		next;
 		if (select( "Te ayudo.", "Oh no. Lo siento." ) == 2) {
@@ -8722,30 +8722,30 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		mes "¿Qué? ¿Qué acabas de decir? Si te escuché correctamente, dijiste que me ayudarías.";
 		npctalk "¡Esto es prácticamente una campana dorada!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Me has oído bien.";
 		next;
 		mes "[Kalu]";
 		mes "Querido señor, gracias. Así que así me pagas por todas las buenas obras que he hecho.";
-		npctalk "¡Leche Kaluna!", "Matón miau#dorcon01", bc_self;
+		npctalk "¡Leche Kaluna!", "Meow goon#dorcon01", bc_self;
 		npctalk "¡Leche Kaluna, revuelto! ¡Un vaso! ¡Qué diablos! ¡Dos vasos!", "", bc_self;
-		npctalk "¡Sí!", "Matón miau#dorcon01", bc_self;
+		npctalk "¡Sí!", "Meow goon#dorcon01", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Yo soy el que dijo que te ayudaré, pero ¿cómo es que el señor recibe el aprecio?";
-		npctalk "¿Cómo es que no tenemos ningún servicio?!", "Borracho#dorcon01", bc_self;
-		npctalk "¿Nos estás discriminando?", "Borracho#dorcon02", bc_self;
+		npctalk "¿Cómo es que no tenemos ningún servicio?!", "Boozer#dorcon01", bc_self;
+		npctalk "¿Nos estás discriminando?", "Boozer#dorcon02", bc_self;
 		next;
 		mes "[Kalu]";
 		mes "En absoluto. También te lo agradezco. De todos modos, si vas a la ^0000cdagujero de pesca cerca del puente sur^000000, te encontrarás ^0000cdLegalas^000000 que está de pie en muletas. Es el que nos suministra con kaluna.";
-		npctalk "¡Podemos beber juntos!", "Matón miau#dorcon01", bc_self;
+		npctalk "¡Podemos beber juntos!", "Meow goon#dorcon01", bc_self;
 		next;
 		mes "[Kalu]";
 		mes "La mayoría de la gente en Lasagna trabajo para el cuerpo vigilante o comerciantes, por lo que el pueblo siempre está corto de manos.";
 		npctalk "Me estoy metiendo en el estado de ánimo, así que espera un poco! ¡Si todo va bien, no sólo uno, sino dos copas sobre mí!", "", bc_self;
-		npctalk "¡Genial!", "Borracho#dorcon01", bc_self;
-		npctalk "¡Oh, sí!", "Borracho#dorcon02", bc_self;
-		npctalk "¡Esperaré! ¡Esperaré!", "Matón miau#dorcon01", bc_self;
+		npctalk "¡Genial!", "Boozer#dorcon01", bc_self;
+		npctalk "¡Oh, sí!", "Boozer#dorcon02", bc_self;
+		npctalk "¡Esperaré! ¡Esperaré!", "Meow goon#dorcon01", bc_self;
 		next;
 		mes "[Kalu]";
 		mes "Contratamos a extraños que quieren un trabajo como una política de tratamiento especial, y Legalas está a cargo de fermenting kaluna.";
@@ -8755,10 +8755,10 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		next;
 		mes "[Kalu]";
 		mes "Ve a buscar Legalas y descubrir qué está pasando. Y dile que haga la entrega lo antes posible. Al ritmo que vamos, estaremos fuera de servicio después de hoy.";
-		npctalk "¡Leche Kaluna!", "Borracho#dorcon01", bc_self;
+		npctalk "¡Leche Kaluna!", "Boozer#dorcon01", bc_self;
 		npctalk "¡Leche Kaluna, revuelto!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bien, iré a averiguarlo.";
 		next;
 		mes "[Kalu]";
@@ -8781,7 +8781,7 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		mes "Aventurero, ¿qué hizo? Legalas ¿Dijo? ¿Dijo que puede entregar kaluna?";
 		npctalk "Espero que sí. ¡Si no, estoy muerto!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí. Afortunadamente, dijo que está cerca de cumplir la cuota de entrega.";
 		next;
 		mes "[Kalu]";
@@ -8817,7 +8817,7 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		mes "Levántate.";
 		npctalk "Un equipo debe moverse como uno.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿M-me, también?";
 		next;
 		mes "[Gopara]";
@@ -8830,7 +8830,7 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		classchange( HIDDEN_WARP_NPC, "Daldal#dorcon05", bc_self );
 		classchange( HIDDEN_WARP_NPC, "Gopara#dorcon05", bc_self );
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Desde cuándo formé parte del equipo? Está bien, está bien... Vamos.";
 		getitem 25048,1;// Hearty Lunchbox
 		erasequest 14573;// I need the time on my own
@@ -8846,7 +8846,7 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		close;
 	}
 	if (lasagna_quest[2] == 9) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "He vuelto.";
 		next;
 		mes "[Gopara]";
@@ -8866,7 +8866,7 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		mes "[Daldal]";
 		mes "Si el tiempo lo permite, saldré temprano y esperaré.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿M-me, también?";
 		next;
 		mes "[Gopara]";
@@ -8878,7 +8878,7 @@ lasagna,226,181,3	script	Kalu#dorcon	4_CAT_CHEF,{
 		mes "[Gopara]";
 		mes "¡Equipo!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Un equipo. Si no llego, probablemente acosarán. Legalas otra vez. Bien.";
 		next;
 		mes "[Daldal]";
@@ -9004,19 +9004,19 @@ lasagna,248,105,5	script	Legalas#dorcon	4_RAGGLER,{
 		mes "Lo hice. Pero no pude evitarlo.";
 		npctalk "Estoy aburrido.", "Gopara#dorcon01", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Eres tú? Legalas ¿Quién suministra kaluna?";
 		next;
 		mes "[Legalas]";
 		mes "¡Mira! ¡Alguien está aquí porque no pude hacer la entrega! ¡Estoy arruinado ahora! ¡Me moriré de hambre!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Cálmate. La situación es mala pero no hay necesidad de ser tan pesimista. ¿Por qué todos están aquí tan extremos?";
 		next;
 		mes "[Legalas]";
 		mes "No sé a qué te refieres. Por favor explíquelo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Kalu del club de aventureros quiere saber por qué la entrega es tarde. Él tiene suficiente para vender por hoy, así que todo estará bien mientras tú pueda entregar por hoy.";
 		next;
 		mes "[Legalas]";
@@ -9025,7 +9025,7 @@ lasagna,248,105,5	script	Legalas#dorcon	4_RAGGLER,{
 		mes "[Legalas]";
 		mes "Si quieres kaluna, haz algo ^0000cdesos dos allí^000000 Estoy a punto de volverme loco porque no sólo me gritan, ahora están arruinando mi trabajo. Tal vez ¡Es mejor que vuelva al campo de batalla!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Por favor, cálmate. Hablaré con ellos.";
 		completequest 14567;// Kaluna milk is in Danger!
 		setquest 14568;// Time to persuade
@@ -9043,10 +9043,10 @@ lasagna,248,105,5	script	Legalas#dorcon	4_RAGGLER,{
 		close;
 	}
 	if (lasagna_quest[2] == 6) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Legalas, intenté todo para hacer que funcionen, pero no tienen las habilidades ni la voluntad.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Pero prometieron que no comerán kalunyak, así que ya no tendrás ningún problema con la entrega.";
 		npctalk "¿Qué está diciendo?", "Daldal#dorcon01", bc_self;
 		npctalk "¿Qué te pasa?", "Gopara#dorcon01", bc_self;
@@ -9088,7 +9088,7 @@ lasagna,248,105,5	script	Legalas#dorcon	4_RAGGLER,{
 		mes "[Legalas]";
 		mes "¡Por favor, llévelos contigo de nuevo, incluso por un corto tiempo!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Necesito enviar un mensaje a Kalu De todos modos, me llevo a los dos conmigo.";
 		npctalk "¿A dónde?", "Gopara#dorcon01", bc_self;
 		npctalk "No iré hasta que termine de comer esto.", "Daldal#dorcon01", bc_self;
@@ -9096,7 +9096,7 @@ lasagna,248,105,5	script	Legalas#dorcon	4_RAGGLER,{
 		mes "[Legalas]";
 		mes "¡Por favor, te lo ruego!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Chicos, ¿qué tal si vamos al ^0000cdPub-Oven^000000?";
 		next;
 		mes "[Gopara]";
@@ -9105,7 +9105,7 @@ lasagna,248,105,5	script	Legalas#dorcon	4_RAGGLER,{
 		mes "[Daldal]";
 		mes "¿Tiene mucha comida deliciosa? Si es así, iré.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Vamos entonces.";
 		erasequest 14572;// Helpless...
 		setquest 14573;// I need the time on my own
@@ -9121,7 +9121,7 @@ lasagna,248,105,5	script	Legalas#dorcon	4_RAGGLER,{
 
 lasagna,246,103,5	script	Gopara#dorcon01	4_GALAPAGO,3,3,{
 	if (lasagna_quest[2] == 2) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Chicos, hay algo que deseo compartir con ustedes.";
 		next;
 		mes "[Daldal]";
@@ -9130,7 +9130,7 @@ lasagna,246,103,5	script	Gopara#dorcon01	4_GALAPAGO,3,3,{
 		mes "[Gopara]";
 		mes "¿Cuándo comimos porque queríamos? Era más como comer porque estaba allí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Chicos?";
 		next;
 		mes "[Daldal]";
@@ -9141,41 +9141,41 @@ lasagna,246,103,5	script	Gopara#dorcon01	4_GALAPAGO,3,3,{
 		mes "¿Vas a jugar con nosotros?";
 		npctalk "¿Vas a jugar con nosotros?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Por lo que oigo, comes todos los kalunyaks que Legalas limpia. Ahora mismo, estamos casi fuera de kaluna hecha de esos kalunyaks. ¿Puedes controlarte un poco?";
 		next;
 		mes "[Daldal]";
 		mes "¿Por qué deberíamos?";
 		npctalk "Sí.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Porque no puedes hacer leche de kaluna sin kaluna. Alguien que se suponía que recibiría kaluna de Legalas está en un punto apretado ahora mismo.";
 		next;
 		mes "[Gopara]";
 		mes "¿Qué tiene que ver eso con nosotros?";
 		npctalk "Cierto.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Ves? Kalu realmente necesita kaluna. Sin kaluna, no puede continuar su negocio.";
 		next;
 		mes "[Daldal]";
 		mes "Eso no tiene nada que ver conmigo.";
 		npctalk "No sé quién es.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tiene mucho que ver. Legalas. Tú es consciente de que Legalas suministros Kalu con kaluna fermentada de Kalu nyak, ¿verdad?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Si no puede cumplir con la fecha límite o la cuota de entrega, perderá su trabajo a otra persona.";
 		next;
 		mes "[Gopara]";
 		mes "¿Qué tiene que ver eso con nosotros?";
 		npctalk "Solo necesito mi barriga para estar llena.", "Daldal#dorcon01", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Si Legalas pierde su trabajo, entonces no podrá ganar dinero. Y si no puede ganar dinero, ¿no sería eso ponerlos en un punto apretado?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "De lo que reuní, Legalas Te alimenta, te viste y te pone un techo sobre tus cabezas.";
 		next;
 		mes "[Daldal]";
@@ -9184,10 +9184,10 @@ lasagna,246,103,5	script	Gopara#dorcon01	4_GALAPAGO,3,3,{
 		mes "[Gopara]";
 		mes "Entonces... Legalas puede encontrar otro trabajo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Si estás arruinando su trabajo ahora mismo, ¿qué te hace pensar que Legalas ¿No hará nada más tarde? Probablemente se deshará de ustedes dos e irá a buscar otras oportunidades.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces vosotros dos que no podéis apoyaros vagando y moriréis de hambre en un sucio callejón de atrás.";
 		next;
 		mes "[Daldal]";
@@ -9196,7 +9196,7 @@ lasagna,246,103,5	script	Gopara#dorcon01	4_GALAPAGO,3,3,{
 		mes "[Gopara]";
 		mes "¡Eso es demasiado extremo!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces no deberían interferir ahora, ¿verdad? ¿Vas a comer más kalunyaks?";
 		next;
 		mes "[Daldal]";
@@ -9207,7 +9207,7 @@ lasagna,246,103,5	script	Gopara#dorcon01	4_GALAPAGO,3,3,{
 		mes "No comer kalunyaks no es suficiente. Nunca he pensado en la posibilidad de que Legalas puede dejarnos. Debemos hacer algo.";
 		npctalk "Tenemos que hacer algo también.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Gran actitud! Ahora Legalas Will...";
 		next;
 		mes "[Gopara]";
@@ -9222,13 +9222,13 @@ lasagna,246,103,5	script	Gopara#dorcon01	4_GALAPAGO,3,3,{
 		mes "[Daldal]";
 		mes "Donde quiera Legalas va, me voy.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "hay algo llamado basura Doram entre los Dorams. Qué pena que no puedas usarla ya que no eres Dorams y eso es todo. Bien.";
 		npctalk "¿Doram basura? ¿Qué? ¿Cómo puedes decir algo así?", "", bc_self;
 		npctalk "¿Qué significa eso?", "Daldal#dorcon01", bc_self;
 		npctalk "Es mejor que no lo sepas.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Yo soy el responsable y el pobre. Legalas Por favor, les ayudaré a encontrar un trabajo.";
 		next;
 		mes "[Gopara]";
@@ -9237,7 +9237,7 @@ lasagna,246,103,5	script	Gopara#dorcon01	4_GALAPAGO,3,3,{
 		mes "[Daldal]";
 		mes "Deberías contratarnos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No hay nada que pueda enseñarte. Pero como dije, buscaré un lugar donde puedas aprender.";
 		next;
 		mes "[Gopara]";
@@ -9247,7 +9247,7 @@ lasagna,246,103,5	script	Gopara#dorcon01	4_GALAPAGO,3,3,{
 		mes "[Daldal]";
 		mes "Sí, me gustan los bebés. Pequeño y lindo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bien. Veré si hay bebés por aquí. Hay algún tipo de ^0000cdparque infantil^000000 por encima del pub. Echaré un vistazo.";
 		erasequest 14568;// Time to persuade
 		setquest 14569;// Babysitter
@@ -9277,7 +9277,7 @@ OnTouch:
 
 lasagna,247,101,7	script	Daldal#dorcon01	4_SEA_OTTER,{
 	if (lasagna_quest[2] == 2) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Chicos, hay algo que deseo compartir con ustedes.";
 		next;
 		mes "[Daldal]";
@@ -9286,7 +9286,7 @@ lasagna,247,101,7	script	Daldal#dorcon01	4_SEA_OTTER,{
 		mes "[Gopara]";
 		mes "¿Cuándo comimos porque queríamos? Era más como comer porque estaba allí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Chicos?";
 		next;
 		mes "[Daldal]";
@@ -9297,41 +9297,41 @@ lasagna,247,101,7	script	Daldal#dorcon01	4_SEA_OTTER,{
 		mes "¿Vas a jugar con nosotros?";
 		npctalk "¿Vas a jugar con nosotros?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Por lo que oigo, comes todos los kalunyaks que Legalas limpia. Ahora mismo, estamos casi fuera de kaluna hecha de esos kalunyaks. ¿Puedes controlarte un poco?";
 		next;
 		mes "[Daldal]";
 		mes "¿Por qué deberíamos?";
 		npctalk "Sí.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Porque no puedes hacer leche de kaluna sin kaluna. Alguien que se suponía que recibiría kaluna de Legalas está en un punto apretado ahora mismo.";
 		next;
 		mes "[Gopara]";
 		mes "¿Qué tiene que ver eso con nosotros?";
 		npctalk "Cierto.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Ves? Kalu realmente necesita kaluna. Sin kaluna, no puede continuar su negocio.";
 		next;
 		mes "[Daldal]";
 		mes "Eso no tiene nada que ver conmigo.";
 		npctalk "No sé quién es.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tiene mucho que ver. Legalas. Tú es consciente de que Legalas suministros Kalu con kaluna fermentada de Kalu nyak, ¿verdad?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Si no puede cumplir con la fecha límite o la cuota de entrega, perderá su trabajo a otra persona.";
 		next;
 		mes "[Gopara]";
 		mes "¿Qué tiene que ver eso con nosotros?";
 		npctalk "Solo necesito mi barriga para estar llena.", "Daldal#dorcon01", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Si Legalas pierde su trabajo, entonces no podrá ganar dinero. Y si no puede ganar dinero, ¿no sería eso ponerlos en un punto apretado?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "De lo que reuní, Legalas Te alimenta, te viste y te pone un techo sobre tus cabezas.";
 		next;
 		mes "[Daldal]";
@@ -9340,10 +9340,10 @@ lasagna,247,101,7	script	Daldal#dorcon01	4_SEA_OTTER,{
 		mes "[Gopara]";
 		mes "Entonces... Legalas puede encontrar otro trabajo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Si estás arruinando su trabajo ahora mismo, ¿qué te hace pensar que Legalas ¿No hará nada más tarde? Probablemente se deshará de ustedes dos e irá a buscar otras oportunidades.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces vosotros dos que no podéis apoyaros vagando y moriréis de hambre en un sucio callejón de atrás.";
 		next;
 		mes "[Daldal]";
@@ -9352,7 +9352,7 @@ lasagna,247,101,7	script	Daldal#dorcon01	4_SEA_OTTER,{
 		mes "[Gopara]";
 		mes "¡Eso es demasiado extremo!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces no deberían interferir ahora, ¿verdad? ¿Vas a comer más kalunyaks?";
 		next;
 		mes "[Daldal]";
@@ -9363,7 +9363,7 @@ lasagna,247,101,7	script	Daldal#dorcon01	4_SEA_OTTER,{
 		mes "No comer kalunyaks no es suficiente. Nunca he pensado en la posibilidad de que Legalas puede dejarnos. Debemos hacer algo.";
 		npctalk "Tenemos que hacer algo también.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Gran actitud! Ahora Legalas Will...";
 		next;
 		mes "[Gopara]";
@@ -9378,13 +9378,13 @@ lasagna,247,101,7	script	Daldal#dorcon01	4_SEA_OTTER,{
 		mes "[Daldal]";
 		mes "Donde quiera Legalas va, me voy.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "hay algo llamado basura Doram entre los Dorams. Qué pena que no puedas usarla ya que no eres Dorams y eso es todo. Bien.";
 		npctalk "¿Doram basura? ¿Qué? ¿Cómo puedes decir algo así?", "", bc_self;
 		npctalk "¿Qué significa eso?", "Daldal#dorcon01", bc_self;
 		npctalk "Es mejor que no lo sepas.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Yo soy el responsable y el pobre. Legalas Por favor, les ayudaré a encontrar un trabajo.";
 		next;
 		mes "[Gopara]";
@@ -9393,7 +9393,7 @@ lasagna,247,101,7	script	Daldal#dorcon01	4_SEA_OTTER,{
 		mes "[Daldal]";
 		mes "Deberías contratarnos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No hay nada que pueda enseñarte. Pero como dije, buscaré un lugar donde puedas aprender.";
 		next;
 		mes "[Gopara]";
@@ -9403,7 +9403,7 @@ lasagna,247,101,7	script	Daldal#dorcon01	4_SEA_OTTER,{
 		mes "[Daldal]";
 		mes "Sí, me gustan los bebés. Pequeño y lindo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bien. Veré si hay bebés por aquí. Hay algún tipo de ^0000cdparque infantil^000000 por encima del pub. Echaré un vistazo.";
 		erasequest 14568;// Time to persuade
 		setquest 14569;// Babysitter
@@ -9453,7 +9453,7 @@ OnTouch:
 	end;
 }
 
-lasagna,195,235,3	script	Bebé adorable#dorcon	4_F_KR_TIGER,{
+lasagna,195,235,3	script	Bebé adorable#dorcon::Cute Baby#dorcon	4_F_KR_TIGER,{
 	if (lasagna_quest[2] == 3) {
 		mes "[Bebé]";
 		mes "Waa.";
@@ -9466,9 +9466,9 @@ lasagna,195,235,3	script	Bebé adorable#dorcon	4_F_KR_TIGER,{
 		mes "[Daldal]";
 		mes "Nena... ¿verdad?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Grande pero definitivamente... un bebé.";
-		npctalk "Waa - aah - miau", "Bebé adorable#dorcon", bc_self;
+		npctalk "Waa - aah - miau", "Cute Baby#dorcon", bc_self;
 		next;
 		mes "[Gopara]";
 		mes "Bien, ahora estoy sentado.";
@@ -9494,7 +9494,7 @@ lasagna,195,235,3	script	Bebé adorable#dorcon	4_F_KR_TIGER,{
 		mes "Waa. ¡Waa!";
 		next;
 		emotion ET_SWEAT, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Chicos? ¿No querías que te encontrara un trabajo de niñera?";
 		next;
 		mes "[Gopara]";
@@ -9505,7 +9505,7 @@ lasagna,195,235,3	script	Bebé adorable#dorcon	4_F_KR_TIGER,{
 		mes "Yo también.";
 		npctalk "Estamos comunicándonos.", "Gopara#dorcon02", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "La niñera no está sentada en silencio. ¡Está cuidando a un bebé!";
 		next;
 		mes "[Gopara]";
@@ -9522,7 +9522,7 @@ lasagna,195,235,3	script	Bebé adorable#dorcon	4_F_KR_TIGER,{
 		mes "Cállate. Sólo habla.";
 		npctalk "No quiero hacer esto más.", "Daldal#dorcon02", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Esto no va a funcionar. Olvidemos la niñera. ¿Había algo que siempre quisieras hacer?";
 		next;
 		mes "[Daldal]";
@@ -9535,7 +9535,7 @@ lasagna,195,235,3	script	Bebé adorable#dorcon	4_F_KR_TIGER,{
 		classchange( HIDDEN_WARP_NPC, "Daldal#dorcon02", bc_self );
 		classchange( HIDDEN_WARP_NPC, "Gopara#dorcon02", bc_self );
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bien, bien. Vamos al taller de anchoas. ^0000cdcerca del muelle^000000.";
 		erasequest 14569;// Babysitter
 		setquest 14570;// Processing Anchovy
@@ -9543,13 +9543,13 @@ lasagna,195,235,3	script	Bebé adorable#dorcon	4_F_KR_TIGER,{
 		close;
 	}
 	if (lasagna_quest[2] == 4) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Cariño, linda...";
 		next;
 		mes "[Bebé]";
 		mes "¡Waa waa!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Opps! Tenía que ir al taller de anchoas. Tengo que darnos prisa.";
 		close;
 	}
@@ -9587,7 +9587,7 @@ lasagna,222,290,5	script	Gopara#dorcon03	HIDDEN_WARP_NPC,{
 	end;
 }
 
-lasagna,225,290,5	script	Encargado del taller#dorcon	4_M_BOSSCAT,{
+lasagna,225,290,5	script	Encargado del taller#dorcon::Workshop Manager#dorcon	4_M_BOSSCAT,{
 	if (lasagna_quest[2] == 4) {
 		mes "[Encargado del taller]";
 		mes "¿Novato? ¿Tiene experiencia trabajando en este campo? Bueno, no importa si no lo haces. Puedes aprenderlo fácilmente.";
@@ -9608,26 +9608,26 @@ lasagna,225,290,5	script	Encargado del taller#dorcon	4_M_BOSSCAT,{
 		mes "[Daldal]";
 		mes "¿Qué es esto de aspecto asqueroso?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Anchovy. Dijiste que querías hacer algo que tenga que ver con las anchoas, así que te traje aquí.";
 		next;
 		mes "[Gopara]";
 		mes "Anchovy es un bocado largo y delgado Es un poco salado, ¿no? Pero esta cosa tiene una cabeza... ¡y ojos también!";
 		npctalk "¿Nos estás abofeteando?", "Gopara#dorcon03", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Por supuesto que tiene ojos y cabeza desde que es un pez.";
 		next;
 		mes "[Daldal]";
 		mes "¿Anchovy es un pez?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Entonces qué crees que fue?";
 		next;
 		mes "[Gopara]";
 		mes "Pensé que era una comida sabrosa hecha de algunos ingredientes misteriosos en la tienda.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Chicos... ¿cómo no saben que una anchoa es un pez? ¿Qué clase de vidas habéis vivido?";
 		next;
 		mes "[Encargado del taller]";
@@ -9641,7 +9641,7 @@ lasagna,225,290,5	script	Encargado del taller#dorcon	4_M_BOSSCAT,{
 		mes "No creo que pueda comer otra anchoa nunca más. Nuestros ojos se encontraron justo antes. Me seguirán cada vez que vea una anchoa.";
 		npctalk "No puedo creer que los haya estado comiendo todo el tiempo.", "Daldal#dorcon03", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Ha... ¿En serio? Parece que este trabajo tampoco es para ti. Entonces vamos a buscar otra cosa. ¿Había otro trabajo que quisieras probar?";
 		next;
 		mes "[Daldal]";
@@ -9653,7 +9653,7 @@ lasagna,225,290,5	script	Encargado del taller#dorcon	4_M_BOSSCAT,{
 		classchange( HIDDEN_WARP_NPC, "Daldal#dorcon03", bc_self );
 		classchange( HIDDEN_WARP_NPC, "Gopara#dorcon03", bc_self );
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Sí? Entonces vamos a eso ^0000cdbote de pesca anchosa arriba^000000.";
 		erasequest 14570;// Processing Anchovy
 		setquest 14571;// Anchovy fishing ship
@@ -9698,18 +9698,18 @@ lasagna,134,300,7	script	Daldal#dorcon04	HIDDEN_WARP_NPC,{
 	end;
 }
 
-lasagna,139,299,3	script	Capitán del Pez Anchoa	4_CAT_SAILOR5,{
+lasagna,139,299,3	script	Capitán del Pez Anchoa::Captain of Anchovy Fish	4_CAT_SAILOR5,{
 	if (lasagna_quest[2] == 5) {
 		mes "Capitán de Anchovy barco de pesca";
 		mes "¿Qué es?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Me preguntaba si necesitas ayuda en el barco.";
 		next;
 		mes "Capitán de Anchovy barco de pesca";
 		mes "El negocio de Anchovy definitivamente ha visto mejores días, pero siempre estoy corto de manos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces, ¿qué tal si les das a estos dos una oportunidad? Quieren trabajar en un barco, así que incluso un aprendiz sería agradable.";
 		next;
 		mes "[Gopara]";
@@ -9754,7 +9754,7 @@ lasagna,139,299,3	script	Capitán del Pez Anchoa	4_CAT_SAILOR5,{
 		mes "[Gopara]";
 		mes "¡Peleemos!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Ahora, cálmate. ¿Cómo se siente estar en un barco? Lleva anchoas desde el bote de pesca anchoa a Lasagna, pero no llegarás a verlos ya que el cargamento está almacenado en el área de almacenamiento.";
 		next;
 		mes "[Daldal]";
@@ -9790,7 +9790,7 @@ lasagna,139,299,3	script	Capitán del Pez Anchoa	4_CAT_SAILOR5,{
 		mes "Llévenlos de vuelta contigo. Trabajar en un barco no requiere alta inteligencia, pero estos idiotas probablemente ni siquiera pueden sacar un trabajo de limpieza. No, olvida la limpieza. Tendré suerte si no me vuelven loco primero.";
 		npctalk "¿Qué quieres decir con eso?", "Daldal#dorcon04", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entiendo.";
 		next;
 		mes "[Gopara]";
@@ -9799,7 +9799,7 @@ lasagna,139,299,3	script	Capitán del Pez Anchoa	4_CAT_SAILOR5,{
 		mes "[Daldal]";
 		mes "¿De qué estás hablando?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Esto no servirá. No creo que pueda ayudarte. Deberíamos volver a ^0000cdLegalas^000000 discutir el asunto con él. Vamos.";
 		next;
 		mes "[Daldal]";
@@ -9898,14 +9898,14 @@ lasa_dun02,55,153,3	script	Panna#dorcon	4_DR_SOLDIER,{
 		mes "[Panna]";
 		mes "Tengo mucha hambre. ¿Cuándo viene la comida? Comida.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		if (countitem(25048) < 1) {
 			mes "Panna?";
 			next;
 			mes "[Panna]";
 			mes "¿Dónde está el almuerzo? ¿Dónde está el mío? ¡No hay para mí! ¿Dónde lo dejaste? ¡Mi comida! ¡Mi comida!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Cálmate. Iré a buscarlo ahora mismo.";
 			next;
 			mes "[Gopara]";
@@ -9940,7 +9940,7 @@ lasa_dun02,55,153,3	script	Panna#dorcon	4_DR_SOLDIER,{
 		mes "[Panna]";
 		mes "Me siento mucho mejor ahora. Tenía tanta hambre que estaba a punto de comer un basilisk, y no pudiste venir en un mejor momento. Casi me convertí en un Doram que no pudo permanecer como uno y convertirse en un animal.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tomaré los platos vacíos.";
 		next;
 		mes "[Panna]";
@@ -9975,13 +9975,13 @@ lasa_dun02,55,153,3	script	Panna#dorcon	4_DR_SOLDIER,{
 	close;
 }
 
-conch_in,122,61,5	script	Tripulante#dorcon01	4_CAT_ADV1,{
+conch_in,122,61,5	script	Tripulante#dorcon01::Crewman#dorcon01	4_CAT_ADV1,{
 	npctalk "Gracias por abordar Con-Chliina. Por favor, disfrute de un viaje seguro y cómodo a su destino!", "", bc_self;
 	end;
 }
 
 // in C_D
-conch_in,59,29,5	script	Ingeniero#dorcon01	4_CAT_SAILOR5,{
+conch_in,59,29,5	script	Ingeniero#dorcon01::Engineer#dorcon01	4_CAT_SAILOR5,{
 	setpcblock PCBLOCK_NPC, true;
 	npctalk "¿Eres un aventurero dirigiéndose al Nuevo Continente? Bienvenido. ¿Has oído sobre cómo se mueve nuestra nave?", "", bc_self;
 	sleep2 2000;
@@ -10001,7 +10001,7 @@ conch_in,59,29,5	script	Ingeniero#dorcon01	4_CAT_SAILOR5,{
 }
 
 // in E_F
-conch_in,59,91,5	script	Pasajero#dorcon04	4_F_ALCHE_A,{
+conch_in,59,91,5	script	Pasajero#dorcon04::Passenger#dorcon04	4_F_ALCHE_A,{
 	setpcblock PCBLOCK_NPC, true;
 	npctalk "Dirigirse a Midgard Es mi primera vez en Lasagna ¡Y es genial, de verdad! Así que me quedaré aquí para siempre. ¡Encontré un lugar para vivir y firmé los papeles también!", "", bc_self;
 	sleep2 2000;
@@ -10011,7 +10011,7 @@ conch_in,59,91,5	script	Pasajero#dorcon04	4_F_ALCHE_A,{
 }
 
 // in_I_J
-conch_in,97,96,5	script	Comerciante#dorcon01	4_M_MERCAT2,{
+conch_in,97,96,5	script	Comerciante#dorcon01::Merchant#dorcon01	4_M_MERCAT2,{
 	setpcblock PCBLOCK_NPC, true;
 	npctalk "Puedes saber de este paquete, ¿verdad? No soy un aventurero novato. Soy un comerciante que viaja a diferentes lugares y vende cosas.", "", bc_self;
 	sleep2 2000;
@@ -10023,11 +10023,11 @@ conch_in,97,96,5	script	Comerciante#dorcon01	4_M_MERCAT2,{
 }
 
 // in_N_M
-conch_in,135,91,5	script	Pasajero#dorcon01	4_CAT_ADV2,{
+conch_in,135,91,5	script	Pasajero#dorcon01::Passenger#dorcon01	4_CAT_ADV2,{
 	npctalk "¿Qué quiere una nueva persona del mundo conmigo?", "", bc_self;
 	end;
 }
-conch_in,135,93,5	script	Pasajero#dorcon03	4_DR_TORTEL,{
+conch_in,135,93,5	script	Pasajero#dorcon03::Passenger#dorcon03	4_DR_TORTEL,{
 	setpcblock PCBLOCK_NPC, true;
 	npctalk "Es tu primera vez Con-Chliina Estaba en esta nave antes de llegar al Nuevo Continente una vez que mi entrenamiento terminó. En ese entonces, la comida era muy buena, así que...", "", bc_self;
 	sleep2 2000;
@@ -10035,7 +10035,7 @@ conch_in,135,93,5	script	Pasajero#dorcon03	4_DR_TORTEL,{
 	setpcblock PCBLOCK_NPC, false;
 	end;
 }
-conch_in,137,98,3	script	Pasajero#dorcon02	4_DR_F_01,{
+conch_in,137,98,3	script	Pasajero#dorcon02::Passenger#dorcon02	4_DR_F_01,{
 	setpcblock PCBLOCK_NPC, true;
 	npctalk "Es mi primera vez en el mundo nuevo y estoy muy emocionado. ¿Decidiste lo que harás primero cuando llegues? ¡Quiero ir a las montañas Mjolnir primero!", "", bc_self;
 	sleep2 2000;
@@ -10045,25 +10045,25 @@ conch_in,137,98,3	script	Pasajero#dorcon02	4_DR_F_01,{
 }
 
 // in_P_O
-conch_in,169,70,3	script	Tripulante#dorcon02	4_CAT_SAILOR2,{
+conch_in,169,70,3	script	Tripulante#dorcon02::Crewman#dorcon02	4_CAT_SAILOR2,{
 	setpcblock PCBLOCK_NPC, true;
 	npctalk "Midgard ha sido descubierto, así que me pregunto si hay otro lugar ahí fuera. Lugar donde nunca hemos estado y no en el mapa.", "", bc_self;
 	sleep2 2000;
-	npctalk "¿Crees que hay un lugar así?", "Tripulante#dorcon03", bc_self;
+	npctalk "¿Crees que hay un lugar así?", "Crewman#dorcon03", bc_self;
 	sleep2 2000;
 	npctalk "Antes de que fuera descubierto, no teníamos idea Midgard Incluso existía. Estoy seguro de que hay un lugar ahí fuera y no lo sabemos.", "", bc_self;
 	sleep2 2000;
-	npctalk "¿Crees que también nos está buscando?", "Tripulante#dorcon03", bc_self;
+	npctalk "¿Crees que también nos está buscando?", "Crewman#dorcon03", bc_self;
 	sleep2 2000;
 	npctalk "Mi corazón está latiendo solo por pensarlo.", "", bc_self;
 	setpcblock PCBLOCK_NPC, false;
 	end;
 }
-conch_in,166,68,6	script	Tripulante#dorcon03	4_CAT_SAILOR1,{
+conch_in,166,68,6	script	Tripulante#dorcon03::Crewman#dorcon03	4_CAT_SAILOR1,{
 	setpcblock PCBLOCK_NPC, true;
 	npctalk "Sabes, creo que Primer Oficial Stello puede ser capaz de encontrar otra ruta marítima al Nuevo Continente Eso no está en el mapa.", "", bc_self;
 	sleep2 2000;
-	npctalk "De hecho, si existe entonces podemos encontrarlo y navegar en él algún día!", "Tripulante#dorcon02", bc_self;
+	npctalk "De hecho, si existe entonces podemos encontrarlo y navegar en él algún día!", "Crewman#dorcon02", bc_self;
 	sleep2 2000;
 	npctalk "Debería quedarme. Con-Chliina por mucho tiempo y presenciar el momento en que hacemos un descubrimiento.", "", bc_self;
 	setpcblock PCBLOCK_NPC, false;

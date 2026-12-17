@@ -12,7 +12,7 @@
 
 // Criador de Dragones :: dragon
 //============================================================
-job3_rune01,88,62,5	script	Criador de Dragones	105,{
+job3_rune01,88,62,5	script	Criador de Dragones::Dragon Breeder	105,{
 	mes "[Criador de Dragones]";
 	if ((eaclass()&EAJ_THIRDMASK)==EAJ_RUNE_KNIGHT) {
 		mes "Bienvenido. ¿Quieres alquilar un Dragón?";
@@ -50,7 +50,7 @@ job3_rune01,88,62,5	script	Criador de Dragones	105,{
 
 // Dragon/Gryphon Master :: dragon
 //============================================================
-prontera,130,213,5	script	Maestro de Monturas	105,{
+prontera,130,213,5	script	Maestro de Monturas::Riding Creature Master	105,{
 	mes "[Maestro de Monturas]";
 	if ((eaclass()&EAJ_THIRDMASK)==EAJ_RUNE_KNIGHT) {
 		mes "Bienvenido. ¿Quieres alquilar un Dragón?";
@@ -112,15 +112,15 @@ prontera,130,213,5	script	Maestro de Monturas	105,{
 	mes "Estoy aquí para proveer monturas a Rune Knights y Royal Guards.";
 	close;
 }
-geffen,100,55,3	duplicate(Maestro de Monturas)	Maestro de Monturas#2	105
-payon,166,102,5	duplicate(Maestro de Monturas)	Maestro de Monturas#3	105
-aldebaran,133,109,5	duplicate(Maestro de Monturas)	Maestro de Monturas#4	105
-yuno,171,187,3	duplicate(Maestro de Monturas)	Maestro de Monturas#5	105
-rachel,106,130,5	duplicate(Maestro de Monturas)	Maestro de Monturas#6	105
+geffen,100,55,3	duplicate(Riding Creature Master)	Maestro de Monturas#2::Riding Creature Master#2	105
+payon,166,102,5	duplicate(Riding Creature Master)	Maestro de Monturas#3::Riding Creature Master#3	105
+aldebaran,133,109,5	duplicate(Riding Creature Master)	Maestro de Monturas#4::Riding Creature Master#4	105
+yuno,171,187,3	duplicate(Riding Creature Master)	Maestro de Monturas#5::Riding Creature Master#5	105
+rachel,106,130,5	duplicate(Riding Creature Master)	Maestro de Monturas#6::Riding Creature Master#6	105
 
 // Peco removing NPC :: dragon
 //============================================================
-prontera,125,208,5	script	Quitar Peco Peco	105,{
+prontera,125,208,5	script	Quitar Peco Peco::Peco Peco Remover	105,{
 	mes "[Soldado]";
 	mes "Si no puedes bajarte de un Peco Peco";
 	mes "por alguna razón desconocida,";
@@ -241,7 +241,7 @@ prontera,125,208,5	script	Quitar Peco Peco	105,{
 			}
 			if (!countitem(.@itemid)) {
 				mes "[Armero Mado Gear]";
-				mes "Lo siento, pero no tienes el " + getitemname(.@itemid) + ".";
+				mes "Lo siento, pero no tienes el ' + getitemname(.@itemid) + '.";
 				close;
 			}
 			if (Zeny < .@cost) {
@@ -253,7 +253,7 @@ prontera,125,208,5	script	Quitar Peco Peco	105,{
 			delitem .@itemid,1;
 			getitem (.@itemid == 2804 ? 2809 : 2810),1; //High_Quality_Cooler,Special_Cooler
 			mes "[Armero Mado Gear]";
-			mes "¡Aquí tienes! Tu propio " + getitemname(.@itemid) + ".";
+			mes "¡Aquí tienes! Tu propio ' + getitemname(.@itemid) + '.";
 			close;
 		case 5:
 			close;
@@ -263,13 +263,13 @@ prontera,125,208,5	script	Quitar Peco Peco	105,{
 	mes "Los Mado Gear solo están disponibles para Mechanics.";
 	close;
 }
-prontera,163,178,3	duplicate(mgm)	Armero Mado Gear#prt	105
-geffen,103,55,5	duplicate(mgm)	Armero Mado Gear#gef	105
-payon,166,106,5	duplicate(mgm)	Armero Mado Gear#pay	105
-aldebaran,133,112,5	duplicate(mgm)	Armero Mado Gear#alde	105
-yuno,167,187,3	duplicate(mgm)	Armero Mado Gear#yuno	105
-rachel,106,134,5	duplicate(mgm)	Armero Mado Gear#ra	105
-dicastes01,187,207,3	duplicate(mgm)	Armero Mado Gear#dic	105
-manuk,273,212,5	duplicate(mgm)	Armero Mado Gear#man	105
-splendide,180,174,5	duplicate(mgm)	Armero Mado Gear#spl	105
-mid_camp,242,243,3	duplicate(mgm)	Armero Mado Gear#mid	105
+prontera,163,178,3	duplicate(mgm)	Armero Mado Gear#prt::Mado Gear Armorer#prt	105
+geffen,103,55,5	duplicate(mgm)	Armero Mado Gear#gef::Mado Gear Armorer#gef	105
+payon,166,106,5	duplicate(mgm)	Armero Mado Gear#pay::Mado Gear Armorer#pay	105
+aldebaran,133,112,5	duplicate(mgm)	Armero Mado Gear#alde::Mado Gear Armorer#alde	105
+yuno,167,187,3	duplicate(mgm)	Armero Mado Gear#yuno::Mado Gear Armorer#yuno	105
+rachel,106,134,5	duplicate(mgm)	Armero Mado Gear#ra::Mado Gear Armorer#ra	105
+dicastes01,187,207,3	duplicate(mgm)	Armero Mado Gear#dic::Mado Gear Armorer#dic	105
+manuk,273,212,5	duplicate(mgm)	Armero Mado Gear#man::Mado Gear Armorer#man	105
+splendide,180,174,5	duplicate(mgm)	Armero Mado Gear#spl::Mado Gear Armorer#spl	105
+mid_camp,242,243,3	duplicate(mgm)	Armero Mado Gear#mid::Mado Gear Armorer#mid	105

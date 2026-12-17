@@ -257,7 +257,7 @@ moscovia,171,71,3	script	Berbayeff#npc	4_M_RUSMAN2,{
 //----------------------------------------------------------------------------
 // Bulletin Board - List Tide Times
 //----------------------------------------------------------------------------
-moscovia,135,52,0	script	Tablón#npc	2_BULLETIN_BOARD,{
+moscovia,135,52,0	script	Tablón#npc::Bulletin Board#npc	2_BULLETIN_BOARD,{
 	mes "[Charabel Schedule]";
 	mes "NOTICE, debido a la variable";
 	mes "mareas aquí en Moscovia,";
@@ -277,7 +277,7 @@ moscovia,135,52,0	script	Tablón#npc	2_BULLETIN_BOARD,{
 //----------------------------------------------------------------------------
 // Mr. Ibanoff - Docks
 //----------------------------------------------------------------------------
-moscovia,135,49,5	script	Sr. Ibanoff#npc	4_M_RUSBALD,{
+moscovia,135,49,5	script	Sr. Ibanoff#npc::Mr. Ibanoff#npc	4_M_RUSBALD,{
 	if (mos_whale_edq == 0) {
 		mes "[Sr. Ibanoff]";
 		mes "También eres un aventurero de otra provincia. También fui un gran aventurero.";
@@ -843,7 +843,7 @@ moscovia,135,49,5	script	Sr. Ibanoff#npc	4_M_RUSBALD,{
 //----------------------------------------------------------------------------
 // Mr. Ibanoff - Ship
 //----------------------------------------------------------------------------
-mosk_ship,98,110,3	script	Sr. Ibanoff#npc2	4_M_RUSBALD,{
+mosk_ship,98,110,3	script	Sr. Ibanoff#npc2::Mr. Ibanoff#npc2	4_M_RUSBALD,{
 	if (mos_whale_edq == 4) {
 		mes "[Sr. Ibanoff]";
 		mes "¡Qué tiempo para navegar!";
@@ -1186,7 +1186,7 @@ S_Rud1:
 //----------------------------------------------------------------------------
 // Aged Stranger - Whale Island
 //----------------------------------------------------------------------------
-mosk_fild01,86,104,3	script	Extraño anciano#npc	4_M_GUSLIMAN,{
+mosk_fild01,86,104,3	script	Extraño anciano#npc::Aged Stranger#npc	4_M_GUSLIMAN,{
 	if ((MaxWeight-Weight) < 2000) {
 		mes "[Extraño anciano]";
 		mes "Llevas demasiados artículos.";
@@ -1841,7 +1841,7 @@ S_AS_3:
 //----------------------------------------------------------------------------
 // Csar Alexsay III - Moscovia Palace
 //----------------------------------------------------------------------------
-mosk_in,131,92,3	script	Zar Alexsay III#npc	4_M_RUSKING,7,7,{
+mosk_in,131,92,3	script	Zar Alexsay III#npc::Csar Alexsay III#npc	4_M_RUSKING,7,7,{
 	if ((MaxWeight-Weight) < 2000) {
 		mes "[Zar Alexsay III]";
 		mes "Llevas demasiados artículos.";
@@ -1893,7 +1893,7 @@ mosk_in,131,92,3	script	Zar Alexsay III#npc	4_M_RUSKING,7,7,{
 		next;
 		if (countitem(7762) > 39) {
 			if(select("Enséñale los Pestles de Yaga. No hagas nada.") == 1) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Sí, aquí estás.";
 				next;
 				mes "-Ofrecí los Morteros de Yaga.-";
@@ -2195,7 +2195,7 @@ mosk_in,131,92,3	script	Zar Alexsay III#npc	4_M_RUSKING,7,7,{
 				next;
 				soundeffect "mos_gusli2.wav",0;
 				emotion ET_ANGER;
-				emotion ET_ANGER, getnpcid(0, "Primer Ministro Dmitree#m");
+				emotion ET_ANGER, getnpcid(0, "Prime Minister Dmitree#m");
 				mes "[Zar Alexsay III]";
 				mes "Um... ¿Qué es esto? ¿Me burlas?";
 				mes "Eres tan impotente... ¡Tú...!";
@@ -2316,7 +2316,7 @@ mosk_in,131,92,3	script	Zar Alexsay III#npc	4_M_RUSKING,7,7,{
 			mes "El Palacio de Zar cae con la melodía.-";
 			next;
 			emotion ET_CRY;
-			emotion ET_CRY, getnpcid(0, "Primer Ministro Dmitree#m");
+			emotion ET_CRY, getnpcid(0, "Prime Minister Dmitree#m");
 			mes "[Zar Alexsay III]";
 			mes "¡Oh! No puedo oír sin lágrimas.";
 			mes "Es una canción triste.";
@@ -2431,7 +2431,7 @@ OnTouch:
 	next;
 	if (countitem(7762) > 39) {
 		if(select("Enséñale los Pestles de Yaga. No hagas nada.") == 1) {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Sí, aquí estás.";
 			next;
 			mes "-Ofrecí los Morteros de Yaga.-";
@@ -2472,7 +2472,7 @@ OnTouch:
 //----------------------------------------------------------------------------
 // Prime Minister Dmitree - Moscovia Palace
 //----------------------------------------------------------------------------
-mosk_in,127,89,3	script	Primer Ministro Dmitree#m	4_M_RUSMAN1,{
+mosk_in,127,89,3	script	Primer Ministro Dmitree#m::Prime Minister Dmitree#m	4_M_RUSMAN1,{
 	if (mos_nowinter > 11 && mos_nowinter < 14) {
 		mes "[Primer Ministro Dmitree]";
 		mes "Estás en problemas si";
@@ -3072,7 +3072,7 @@ mosk_in,148,274,1	script	Anna#mos	4_F_RUSCHILD,{
 //----------------------------------------------------------------------------
 // Bed
 //----------------------------------------------------------------------------
-mosk_in,136,279,3	script	Cama#mos1	HIDDEN_NPC,{
+mosk_in,136,279,3	script	Cama#mos1::Bed#mos1	HIDDEN_NPC,{
 	mes "Hay sábanas y una almohada que parecen tan limpias y suaves que probablemente me quedaré dormida tan pronto como me acuesto sobre ellos.";
 	if (mos_swan != 11) close;
 	next;
@@ -3096,12 +3096,12 @@ mosk_in,136,279,3	script	Cama#mos1	HIDDEN_NPC,{
 	mes "- No encontraste nada...";
 	close;
 }
-mosk_in,161,279,3	duplicate(Cama#mos1)	Cama#mos2	HIDDEN_NPC
+mosk_in,161,279,3	duplicate(Bed#mos1)	Cama#mos2::Bed#mos2	HIDDEN_NPC
 
 //----------------------------------------------------------------------------
 // Fire pot + Mikhail
 //----------------------------------------------------------------------------
-mosk_in,205,268,3	script	Olla de fuego#mos	HIDDEN_NPC,{
+mosk_in,205,268,3	script	Olla de fuego#mos::Fire pot#mos	HIDDEN_NPC,{
 	if (!mos_swan) {
 		mes "- Es una olla de fuego para calentar la habitación o hornear algo -";
 		close;
@@ -3298,7 +3298,7 @@ OnEnable:
 //----------------------------------------------------------------------------
 // Sticky Herb Tree Inn NPCs
 //----------------------------------------------------------------------------
-mosk_in,135,191,5	script	Casero#mos	4_F_RUSWOMAN3,{
+mosk_in,135,191,5	script	Casero#mos::Landlord#mos	4_F_RUSWOMAN3,{
 	mes "[Casero]";
 	mes "Bienvenidos al Inn 'Sticky Herb Tree'.";
 	mes "Es el lugar más cómodo y tranquilo de todo Moscovia.";
@@ -3403,7 +3403,7 @@ mosk_in,135,191,5	script	Casero#mos	4_F_RUSWOMAN3,{
 	case 3:
 		mes "[Casero]";
 		emotion ET_THROB;
-		mes "¡Oh! ¡Te ves genial! Mira el"+((Sex == SEX_MALE)?"solid muscle":"fair skin")+"!";
+		mes "¡Oh! ¡Te ves genial! Mira el"+((Sex == SEX_MALE)?'solid muscle':'fair skin')+"!";
 		mes "Pero te ves cansado. ¿Es por un largo viaje?";
 		next;
 		mes "[Casero]";
@@ -3456,7 +3456,7 @@ mosk_in,135,191,5	script	Casero#mos	4_F_RUSWOMAN3,{
 	end;
 }
 
-mosk_in,141,212,3	script	Dueño del bar#mos	4_M_RUSBALD,{
+mosk_in,141,212,3	script	Dueño del bar#mos::Pub Owner#mos	4_M_RUSBALD,{
 	if ((MaxWeight-Weight) < 2000) {
 		mes "- ¡Por favor, para aquí!";
 		mes "- Llevas demasiados artículos -";
@@ -3605,7 +3605,7 @@ mosk_in,141,212,3	script	Dueño del bar#mos	4_M_RUSBALD,{
 	}
 	mes "[Dueño del bar]";
 	mes "Bienvenido a nuestro pub.";
-	mes "Soy Alexandre de^3131FF'Stream Pub'^000000. Pero todos me llaman \"Sasha\".";
+	mes "Soy Alexandre de^3131FF'Stream Pub'^000000. Pero todos me llaman \'Sasha\'.";
 	mes "Hoy es un buen día. Me siento como salir.";
 	close;
 }
@@ -3833,7 +3833,7 @@ OnTouch:
 //----------------------------------------------------------------------------
 // Swamp
 //----------------------------------------------------------------------------
-mosk_dun03,153,90,3	script	Pantano burbujeante#mos1	CLEAR_NPC,{
+mosk_dun03,153,90,3	script	Pantano burbujeante#mos1::Bubbling Swamp#mos1	CLEAR_NPC,{
 	if ((MaxWeight-Weight) < 2000) {
 		mes "- Tu bolsa es muy pesada hoy -";
 		close;
@@ -4046,7 +4046,7 @@ mosk_in,211,259,5	script	Larissa#mos_01	4_F_RUSWOMAN2,{
 //----------------------------------------------------------------------------
 // Acorn Dealer - Sells Acorns
 //----------------------------------------------------------------------------
-moscovia,208,182,7	script	Comerciante bellotas#mos	4_M_RUSMAN1,{
+moscovia,208,182,7	script	Comerciante bellotas#mos::Acorn Dealer#mos	4_M_RUSMAN1,{
 	mes "[Comerciante bellotas]";
 	mes "Tenemos bellotas muy frescas. ¡A todos les gustarán!";
 	mes "¡Puedes comprar un bellota por 100zeny!";
@@ -4220,7 +4220,7 @@ mosk_fild01,113,108,5	script	#mos_sq	1104,{ end; }
 //----------------------------------------------------------------------------
 // Baba Yaga, la Horrible - Starting Point
 //----------------------------------------------------------------------------
-mosk_in,215,46,5	script	Baba Yaga, la Horrible	4_F_BABAYAGA,7,7,{
+mosk_in,215,46,5	script	Baba Yaga, la Horrible::Baba Yaga, the Horrible	4_F_BABAYAGA,7,7,{
 	if (!mos_nowinter || mos_nowinter == 1) {
 		mes "[Baba Yaga, la Horrible]";
 		mes "Hoho";
@@ -4695,7 +4695,7 @@ mosk_in,215,46,5	script	Baba Yaga, la Horrible	4_F_BABAYAGA,7,7,{
 		mes "[Baba Yaga, la Horrible]";
 		mes "Para hacer la magia,";
 		mes "Necesito que contengas";
-		mes "la frase \"No quiero que venga el invierno\".";
+		mes "la frase \'No quiero que venga el invierno\'.";
 		mes "de las tres personas, kk.";
 		next;
 		mes "[Baba Yaga, la Horrible]";
@@ -5289,7 +5289,7 @@ mosk_in,221,43,0	script	#bowl	HIDDEN_NPC,{
 			if (.@m <= 2)
 				mes "Es olor drásticamente cambios.-";
 			else
-				mes "Es..."+ ( .@w ? "el olor" : "el color" ) +" cambia un poco.-";
+				mes "Es..."+ ( .@w ? 'el olor' : 'el color' ) +" cambia un poco.-";
 			break;
 		case 2:
 			if (.@nankai == 3) {
@@ -5329,7 +5329,7 @@ mosk_in,221,43,0	script	#bowl	HIDDEN_NPC,{
 					mes "para revolver tantas veces.";
 					mes "Déjame pensar de nuevo.";
 				} else {
-					mes "- Sí, debe ser" + .@input + " times.-";
+					mes "- Sí, debe ser' + .@input + ' times.-";
 					next;
 					mes "- Lo revuelo muy duro.";
 					mes "Está hervida.-";
@@ -5400,7 +5400,7 @@ mosk_in,221,43,0	script	#bowl	HIDDEN_NPC,{
 						specialeffect EF_SMOKE; 
 					}
 					.@nankai++;
-					mes "- Puse"+((.@m == 5)?" una":" el")+" "+ .@menu3$[.@m] +" en la olla.";
+					mes "- Puse"+((.@m == 5)?' una':' el')+" "+ .@menu3$[.@m] +" en la olla.";
 					if (.@m == 5)
 						mes "La solución cambia en color.-";
 					else
@@ -5434,7 +5434,7 @@ mosk_in,221,43,0	script	#bowl	HIDDEN_NPC,{
 						mes "revuelva tantas veces.";
 						mes "Déjame pensar de nuevo.";
 					} else {
-						mes "- Sí, debe ser" + .@input + " times.-";
+						mes "- Sí, debe ser' + .@input + ' times.-";
 						next;
 						mes "- Lo revuelo muy duro.";
 						mes "Está hervida.-";
@@ -5508,7 +5508,7 @@ moscovia,224,190,0	script	#nowinterplz	CLEAR_NPC,{
 //----------------------------------------------------------------------------
 // Villagers
 //----------------------------------------------------------------------------
-moscovia,252,203,5	script	Niña#mos1	4_F_RUSCHILD,{
+moscovia,252,203,5	script	Niña#mos1::A Little Girl#mos1	4_F_RUSCHILD,{
 	if (mos_nowinter == 10) {
 		if (mos_kid == 0) {
 			.@kid = rand(1,100);
@@ -5545,7 +5545,7 @@ moscovia,252,203,5	script	Niña#mos1	4_F_RUSCHILD,{
 	close;
 }
 
-moscovia,233,204,3	script	Joven#mos2	4_M_RUSMAN2,{
+moscovia,233,204,3	script	Joven#mos2::A Young Man#mos2	4_M_RUSMAN2,{
 	if (mos_nowinter == 10) {
 		if (mos_middle == 0) {
 			select("No te gusta el invierno, ¿verdad?");
@@ -5579,7 +5579,7 @@ moscovia,233,204,3	script	Joven#mos2	4_M_RUSMAN2,{
 	close;
 }
 
-moscovia,219,229,5	script	Hombre maduro#mos3	4_M_RUSBALD,{
+moscovia,219,229,5	script	Hombre maduro#mos3::A Middle-Aged Man#mos3	4_M_RUSBALD,{
 	if (mos_nowinter == 10) {
 		if (mos_elder == 0) {
 			select("¿A quién le gusta el invierno?");
@@ -5615,7 +5615,7 @@ moscovia,219,229,5	script	Hombre maduro#mos3	4_M_RUSBALD,{
 	close;
 }
 
-moscovia,255,203,3	script	Niño#mos4	4_M_RUSCHILD,{
+moscovia,255,203,3	script	Niño#mos4::A Little Boy#mos4	4_M_RUSCHILD,{
 	mes "[Vasili]";
 	mes "Wow, él es";
 	mes "un aventurero, un aventurero!!";
@@ -5672,7 +5672,7 @@ moscovia,255,203,3	script	Niño#mos4	4_M_RUSCHILD,{
 	close;
 }
 
-moscovia,204,188,5	script	Dama#mos5	4_F_RUSWOMAN1,{
+moscovia,204,188,5	script	Dama#mos5::A Lady#mos5	4_F_RUSWOMAN1,{
 	if (mos_nowinter == 10) {
 		if (mos_middle == 0) {
 			select("Te ves bien hoy.");
@@ -5709,7 +5709,7 @@ moscovia,204,188,5	script	Dama#mos5	4_F_RUSWOMAN1,{
 	close;
 }
 
-moscovia,167,97,3	script	Dama#mos6	4_F_RUSWOMAN3,{
+moscovia,167,97,3	script	Dama#mos6::A Lady#mos6	4_F_RUSWOMAN3,{
 	if (mos_nowinter == 10) {
 		if (mos_elder == 0) {
 			select("El clima se está calentando.");
@@ -5750,7 +5750,7 @@ moscovia,167,97,3	script	Dama#mos6	4_F_RUSWOMAN3,{
 	close;
 }
 
-moscovia,202,102,3	script	Niño#mos7	4_M_RUSCHILD,{
+moscovia,202,102,3	script	Niño#mos7::A Little Boy#mos7	4_M_RUSCHILD,{
 	if (mos_nowinter == 10) {
 		if (mos_kid == 0) {
 			select("¿Te gustan las historias misteriosas?");
@@ -5798,7 +5798,7 @@ moscovia,202,102,3	script	Niño#mos7	4_M_RUSCHILD,{
 	close;
 }
 
-moscovia,220,172,3	script	Joven#mos8	4_M_RUSMAN2,{
+moscovia,220,172,3	script	Joven#mos8::A Young Man#mos8	4_M_RUSMAN2,{
 	mes "[Ilyav]";
 	mes "Voy a ir a la aventura";
 	mes "para experimentar nuevos mundos";
@@ -5834,7 +5834,7 @@ moscovia,220,172,3	script	Joven#mos8	4_M_RUSMAN2,{
 	close;
 }
 
-moscovia,253,175,3	script	Hombre#mos9	4_M_RUSBALD,{
+moscovia,253,175,3	script	Hombre#mos9::A Man#mos9	4_M_RUSBALD,{
 	if (mos_nowinter == 10) {
 		if (mos_elder == 0) {
 			select("¿Qué haces normalmente en invierno?");
@@ -5875,7 +5875,7 @@ moscovia,253,175,3	script	Hombre#mos9	4_M_RUSBALD,{
 	close;
 }
 
-moscovia,168,135,3	script	Dama#mos10	4_F_RUSWOMAN3,{
+moscovia,168,135,3	script	Dama#mos10::A Lady#mos10	4_F_RUSWOMAN3,{
 	mes "[Kyra]";
 	mes "He visto a mucha gente.";
 	mes "de otras provincias recientemente.";
@@ -5913,7 +5913,7 @@ moscovia,168,135,3	script	Dama#mos10	4_F_RUSWOMAN3,{
 	close;
 }
 
-moscovia,192,80,3	script	Dama#mos11	4_F_RUSWOMAN1,{
+moscovia,192,80,3	script	Dama#mos11::A Lady#mos11	4_F_RUSWOMAN1,{
 	mes "[Sabina]";
 	mes "Los girasoles son exprimidos para el aceite y";
 	mes "sus cuerpos se utilizan para fines medicinales.";
@@ -5953,7 +5953,7 @@ moscovia,192,80,3	script	Dama#mos11	4_F_RUSWOMAN1,{
 	close;
 }
 
-moscovia,211,215,5	script	Joven#mos12	4_M_RUSMAN1,{
+moscovia,211,215,5	script	Joven#mos12::A Young Man#mos12	4_M_RUSMAN1,{
 	mes "[Izlof]";
 	mes "Hay un viejo dicho,";
 	mes "Una oportunidad es una oportunidad.";
@@ -5993,7 +5993,7 @@ moscovia,211,215,5	script	Joven#mos12	4_M_RUSMAN1,{
 	close;
 }
 
-moscovia,149,112,3	script	Hombre#mos13	4_M_RUSBALD,{
+moscovia,149,112,3	script	Hombre#mos13::A Man#mos13	4_M_RUSBALD,{
 	mes "[Lev]";
 	mes "Una vez fui como tú.";
 	mes "con un corazón caliente y una buena razón,";
@@ -6032,7 +6032,7 @@ moscovia,149,112,3	script	Hombre#mos13	4_M_RUSBALD,{
 	close;
 }
 
-moscovia,196,71,3	script	Joven#mos14	4_M_RUSMAN2,{
+moscovia,196,71,3	script	Joven#mos14::A Young Man#mos14	4_M_RUSMAN2,{
 	mes "[Fredek]";
 	mes "Los hombres de aquí crecen";
 	mes "después de pasar por las olas duras";
@@ -6071,7 +6071,7 @@ moscovia,196,71,3	script	Joven#mos14	4_M_RUSMAN2,{
 	close;
 }
 
-moscovia,234,168,5	script	Hombre#mos15	4_M_RUSBALD,{
+moscovia,234,168,5	script	Hombre#mos15::A Man#mos15	4_M_RUSBALD,{
 	mes "[Gavrel]";
 	mes "¿No crees que el castillo es magnífico?";
 	mes "Fue construido por mi gran abuelo.";
@@ -6112,7 +6112,7 @@ moscovia,234,168,5	script	Hombre#mos15	4_M_RUSBALD,{
 
 }
 
-moscovia,228,80,3	script	Niño#mos16	4_M_RUSCHILD,{
+moscovia,228,80,3	script	Niño#mos16::A Little Boy#mos16	4_M_RUSCHILD,{
 	if (mos_nowinter == 10) {
 		if (mos_kid == 0) {
 			select("¿Te gusta el verano?");
@@ -6162,7 +6162,7 @@ moscovia,228,80,3	script	Niño#mos16	4_M_RUSCHILD,{
 //----------------------------------------------------------------------------
 // Magic Bottle
 //----------------------------------------------------------------------------
-mosk_dun03,225,233,0	script	Montón esqueletos#Magic	HIDDEN_NPC,5,5,{
+mosk_dun03,225,233,0	script	Montón esqueletos#Magic::Pile of skeletons#Magic	HIDDEN_NPC,5,5,{
 	if (mos_nowinter == 8) {
 		mes "- Hay cráneos feos";
 		mes "por aquí pero,";
@@ -6432,7 +6432,7 @@ mosk_fild02,198,252,3	script	Sage#rus01	4_M_SAGE_C,{
 //----------------------------------------------------------------------------
 // Mysterious Stone
 //----------------------------------------------------------------------------
-mosk_dun01,169,162,0	script	Piedra misteriosa#rus02	HIDDEN_NPC,{
+mosk_dun01,169,162,0	script	Piedra misteriosa#rus02::Mysterious Stone#rus02	HIDDEN_NPC,{
 	if (!rhea_rus_main) {
 		mes "- El camino se bifurca aquí -";
 		close;
@@ -6504,7 +6504,7 @@ mosk_dun01,169,162,0	script	Piedra misteriosa#rus02	HIDDEN_NPC,{
 				next;
 				mes "- !!!!!! -";
 				emotion ET_HUK, playerattached();
-				donpcevent "Lobo Gris#rus03::OnEnable";
+				donpcevent "Gray Wolf#rus03::OnEnable";
 				rhea_rus_main = 2;
 				// if (isbegin_quest(8136))
 					// changequest 8136,8137;
@@ -6522,7 +6522,7 @@ mosk_dun01,169,162,0	script	Piedra misteriosa#rus02	HIDDEN_NPC,{
 		mes "- y decide esperar -";
 		if (rhea_rus_main == 3)
 			rhea_rus_main = 4;
-		donpcevent "Lobo Gris#rus03::OnEnable";
+		donpcevent "Gray Wolf#rus03::OnEnable";
 		close;
 	}
 }
@@ -6530,7 +6530,7 @@ mosk_dun01,169,162,0	script	Piedra misteriosa#rus02	HIDDEN_NPC,{
 //----------------------------------------------------------------------------
 // Gray Wolf
 //----------------------------------------------------------------------------
-mosk_dun01,167,160,3	script	Lobo Gris#rus03	4_RUS_DWOLF,{
+mosk_dun01,167,160,3	script	Lobo Gris#rus03::Gray Wolf#rus03	4_RUS_DWOLF,{
 	if (rhea_rus_main < 2) {
 		mes "[Lobo Gris]";
 		mes "Regresa, aventurero...";
@@ -6569,7 +6569,7 @@ mosk_dun01,167,160,3	script	Lobo Gris#rus03	4_RUS_DWOLF,{
 		mes "- El Lobo Gris te ataca...";
 		mes "- con sus garras y saltos -";
 		mes "- en los arbustos detrás de ti!";
-		donpcevent "Lobo Gris#rus03::OnDisable";
+		donpcevent "Gray Wolf#rus03::OnDisable";
 		close2;
 		warp "mosk_dun01",190,47;
 		end;
@@ -6626,14 +6626,14 @@ mosk_dun01,167,160,3	script	Lobo Gris#rus03	4_RUS_DWOLF,{
 		mes "- Salto y de repente...";
 		rhea_rus_main = 5;
 		// changequest 8138,8139;
-		donpcevent "Lobo Gris#rus03::OnDisable";
+		donpcevent "Gray Wolf#rus03::OnDisable";
 		close2;
 		warp "mosk_dun01",45,257;
 		end;
 	}
 
 OnEnable:
-	enablenpc "Lobo Gris#rus03";
+	enablenpc "Gray Wolf#rus03";
 	initnpctimer;
 	end;
 
@@ -6641,7 +6641,7 @@ OnTimer120000:
 OnDisable:
 	stopnpctimer;
 OnInit:
-	disablenpc "Lobo Gris#rus03";
+	disablenpc "Gray Wolf#rus03";
 	end;
 }
 
@@ -6660,7 +6660,7 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 			mes "["+ strcharinfo(0) +"]";
 			mes "...?!";
 			emotion ET_QUESTION, playerattached();
-			donpcevent "Lobo Gris#rus05::OnEnable";
+			donpcevent "Gray Wolf#rus05::OnEnable";
 			next;
 		} else {
 			mes "["+ strcharinfo(0) +"]";
@@ -6704,7 +6704,7 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 		next;
 		mes "[Girl's Voice]";
 		mes "Por favor, no te olvides de mí.";
-		donpcevent "Lobo Gris#rus05::OnDisable";
+		donpcevent "Gray Wolf#rus05::OnDisable";
 		rhea_rus_main = 6;
 		// changequest 8139,8140;
 		close;
@@ -6791,7 +6791,7 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 			next;
 			mes "[Girl's Voice]";
 			mes "¡Escucha con mucho cuidado!";
-			mes "Dejó la llave y gritó \"^0000ff\" El viento libre sopla y te lleva donde quieras^000000'.";
+			mes "Dejó la llave y gritó \'^0000ff\' El viento libre sopla y te lleva donde quieras^000000'.";
 			next;
 			input .@input$;
 			if (.@input$ == "The Free wind blows and gets you wherever you want") {
@@ -6851,12 +6851,12 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 			mes "[Lobo Gris]";
 			mes "¡Cuidado!";
 			next;
-			donpcevent "Lobo Gris#rus05::OnEnable";
+			donpcevent "Gray Wolf#rus05::OnEnable";
 			mes "[Koshei, el Inmortal]";
 			mes "Gray Wolf...";
 			mes "¿Crees que puedes pelear conmigo?";
 			next;
-			specialeffect EF_FIREHIT,AREA,"Lobo Gris#rus05";
+			specialeffect EF_FIREHIT,AREA,"Gray Wolf#rus05";
 			mes "- Acelerando de...";
 			mes "- Las llamas de Koshei,";
 			mes "- Gray Wolf rápido dime...";
@@ -6865,7 +6865,7 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 			mes "Escucha, todavía puedo ayudar a María si la trato ahora.";
 			mes "¡Yo huiré con ella y te dejaré para tratar con Koshei!";
 			next;
-			donpcevent "Lobo Gris#rus05::OnDisable";
+			donpcevent "Gray Wolf#rus05::OnDisable";
 			donpcevent "Maria Morebna#rus46::OnDisable";
 			mes "[Koshei, el Inmortal]";
 			mes "¡Para! ¿Adónde crees que vas?!!!";
@@ -6900,7 +6900,7 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 		mes "[Lobo Gris]";
 		mes "¡No, no es demasiado tarde!";
 		emotion ET_SURPRISE, playerattached();
-		donpcevent "Lobo Gris#rus05::OnEnable";
+		donpcevent "Gray Wolf#rus05::OnEnable";
 		next;
 		mes "[Lobo Gris]";
 		mes "Está viva.";
@@ -6914,7 +6914,7 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 		rhea_rus_main = 49;
 		// changequest 8177,8178;
 		close2;
-		donpcevent "Lobo Gris#rus05::OnDisable";
+		donpcevent "Gray Wolf#rus05::OnDisable";
 		end;
 	} else if (rhea_rus_main > 48 && rhea_rus_main < 51) {
 		mes "[Gray Wolf's voice]";
@@ -6941,7 +6941,7 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 		next;
 		mes "["+ strcharinfo(0) +"]";
 		mes "¡Los tengo! ¿Cómo está María?";
-		donpcevent "Lobo Gris#rus05::OnEnable";
+		donpcevent "Gray Wolf#rus05::OnEnable";
 		donpcevent "Maria Morebna#rus46::OnEnable";
 		next;
 		mes "[Lobo Gris]";
@@ -6975,7 +6975,7 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 			mes "[Lobo Gris]";
 			mes "¿Qué estás haciendo? ¡Te dije que no teníamos mucho tiempo! ¿Qué vas a hacer ahora?";
 			next;
-			donpcevent "Lobo Gris#rus05::OnDisable";
+			donpcevent "Gray Wolf#rus05::OnDisable";
 			donpcevent "Maria Morebna#rus46::OnDisable";
 			mes "["+ strcharinfo(0) +"]";
 			mes "Lo siento mucho. Pero queda agua...";
@@ -6994,14 +6994,14 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 			mes "Vierta el Agua de la Muerte otra vez...";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "No, no \"Agua de la Muerte\". Debería verter 'Life Water'...";
+			mes "No, no \'Agua de la Muerte\'. Debería verter 'Life Water'...";
 			next;
 			mes "[Lobo Gris]";
 			mes "............................";
 			mes "¿Puedo confiar en ti?";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "Hehehehe, puedes confiar en mí. El siguiente es el \"agua de la vida\".";
+			mes "Hehehehe, puedes confiar en mí. El siguiente es el \'agua de la vida\'.";
 			next;
 			mes "- I pour 'Life Water' on Maria -";
 			next;
@@ -7081,7 +7081,7 @@ mosk_dun01,45,259,0	script	Wall#rus04	HIDDEN_NPC,{
 			else if (BaseLevel < 99) getexp 888140,222035;
 			else getitem 617,1; //Old_Violet_Box
 		}
-		donpcevent "Lobo Gris#rus05::OnDisable";
+		donpcevent "Gray Wolf#rus05::OnDisable";
 		donpcevent "Maria Morebna#rus46::OnDisable";
 		close;
 	} else if (rhea_rus_main > 51) {
@@ -7177,13 +7177,13 @@ OnInit:
 	disablenpc();
 	end;
 }
-mosk_dun01,50,256,3	duplicate(mos_rus#main)	Lobo Gris#rus05	4_RUS_DWOLF
+mosk_dun01,50,256,3	duplicate(mos_rus#main)	Lobo Gris#rus05::Gray Wolf#rus05	4_RUS_DWOLF
 mosk_dun01,46,256,3	duplicate(mos_rus#main)	Maria Morebna#rus46	4_F_RUSCHILD
 
 //----------------------------------------------------------------------------
 // The Blacksmith (Golden Key)
 //----------------------------------------------------------------------------
-moscovia,178,127,0	script	El Herrero#rus06	1_M_SMITH,{
+moscovia,178,127,0	script	El Herrero#rus06::The Blacksmith#rus06	1_M_SMITH,{
 	if ((MaxWeight-Weight) < 3500) {
 		mes "[El Herrero]";
 		mes "¿Por qué llevas tanto?";
@@ -7258,7 +7258,7 @@ moscovia,178,127,0	script	El Herrero#rus06	1_M_SMITH,{
 		mes "Ok, primero, tráeme^0000ff25 Steel^000000. No iré a ninguna parte así que vuelve aquí cuando las tengas.";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "¿Así que eso es lo primero que necesitas para la \"Llave Dorada\"?";
+		mes "¿Así que eso es lo primero que necesitas para la \'Llave Dorada\'?";
 		next;
 		mes "[El Herrero]";
 		mes "Bahahaha";
@@ -7465,7 +7465,7 @@ moscovia,178,127,0	script	El Herrero#rus06	1_M_SMITH,{
 //----------------------------------------------------------------------------
 // Vassili Grandpapa (Red Ring)
 //----------------------------------------------------------------------------
-moscovia,206,81,0	script	Abuelo Vassili#rus07	4_M_05,{
+moscovia,206,81,0	script	Abuelo Vassili#rus07::Vassili Grandpapa#rus07	4_M_05,{
 	if ((MaxWeight-Weight) < 3500) {
 		mes "[Abuelo Vassili]";
 		mes "¿Por qué te preocupas tanto?";
@@ -8062,7 +8062,7 @@ moscovia,213,216,3	script	Ryubaba#rus08	4_F_RUSWOMAN2,{
 //----------------------------------------------------------------------------
 // Little Boy (Ryubaba Info)
 //----------------------------------------------------------------------------
-moscovia,223,210,3	script	Niño#rus09	4_M_RUSCHILD,{
+moscovia,223,210,3	script	Niño#rus09::Little Boy#rus09	4_M_RUSCHILD,{
 	if (rhea_rus_main < 8) {
 		mes "[Niño]";
 		mes "¡Seré un vengador y me casaré con la novia más hermosa!";
@@ -8129,7 +8129,7 @@ moscovia,223,210,3	script	Niño#rus09	4_M_RUSCHILD,{
 //----------------------------------------------------------------------------
 // Shepherdess (Wooden Flute for Red Ring)
 //----------------------------------------------------------------------------
-mosk_fild02,157,233,0	script	Pastora#rus10	1_F_04,{
+mosk_fild02,157,233,0	script	Pastora#rus10::Shepherdess#rus10	1_F_04,{
 	if (rhea_rus_main < 8) {
 		mes "[Pastora]";
 		mes "¡Haaaa, aburrido, aburrido! ¡El pastor de ovejas es realmente aburrido!";
@@ -8285,19 +8285,19 @@ OnEnable:
 	enablenpc();
 	end;
 }
-mosk_fild02,151,188,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus11	HIDDEN_NPC
-mosk_fild02,160,227,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus12	HIDDEN_NPC
-mosk_fild02,160,179,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus13	HIDDEN_NPC
-mosk_fild02,142,247,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus14	HIDDEN_NPC
-mosk_fild02,149,223,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus15	HIDDEN_NPC
-mosk_fild02,114,223,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus16	HIDDEN_NPC
-mosk_fild02,101,197,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus17	HIDDEN_NPC
-mosk_fild02,125,182,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus18	HIDDEN_NPC
+mosk_fild02,151,188,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus11::Pointed Tree#rus11	HIDDEN_NPC
+mosk_fild02,160,227,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus12::Pointed Tree#rus12	HIDDEN_NPC
+mosk_fild02,160,179,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus13::Pointed Tree#rus13	HIDDEN_NPC
+mosk_fild02,142,247,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus14::Pointed Tree#rus14	HIDDEN_NPC
+mosk_fild02,149,223,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus15::Pointed Tree#rus15	HIDDEN_NPC
+mosk_fild02,114,223,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus16::Pointed Tree#rus16	HIDDEN_NPC
+mosk_fild02,101,197,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus17::Pointed Tree#rus17	HIDDEN_NPC
+mosk_fild02,125,182,0	duplicate(PTree#rusmain)	Árbol puntiagudo#rus18::Pointed Tree#rus18	HIDDEN_NPC
 
 //----------------------------------------------------------------------------
 // Worried Mother (Lusalka's Hair)
 //----------------------------------------------------------------------------
-moscovia,166,145,1	script	Madre preocupada#rus19	4_F_RUSWOMAN3,{
+moscovia,166,145,1	script	Madre preocupada#rus19::Worried Mother#rus19	4_F_RUSWOMAN3,{
 	if (rhea_rus_main < 8) {
 		mes "[Madre preocupada]";
 		mes "¿Dónde está?";
@@ -8400,13 +8400,13 @@ moscovia,166,145,1	script	Madre preocupada#rus19	4_F_RUSWOMAN3,{
 //----------------------------------------------------------------------------
 // Marsh Warning Signs
 //----------------------------------------------------------------------------
--	script	Precaución#07rus::NoSwim	-1,{
+-	script	Precaución#07rus::Caution#07rus	-1,{
 	mes "¡Ay!";
 	mes "Nadando";
 	close;
 }
-mosk_fild02,101,204,0	duplicate(NoSwim)	Precaución#rus01	2_BULLETIN_BOARD
-mosk_fild02,101,200,0	duplicate(NoSwim)	Precaución#rus02	2_BULLETIN_BOARD
+mosk_fild02,101,204,0	duplicate(NoSwim)	Precaución#rus01::Caution#rus01	2_BULLETIN_BOARD
+mosk_fild02,101,200,0	duplicate(NoSwim)	Precaución#rus02::Caution#rus02	2_BULLETIN_BOARD
 
 //----------------------------------------------------------------------------
 // Lusalka Trigger (Lusalka's Hair)
@@ -8716,7 +8716,7 @@ OnInit:
 //----------------------------------------------------------------------------
 // Wanderer (Lusalka's Hair)
 //----------------------------------------------------------------------------
-prontera,228,279,3	script	Errante#rus24	4_M_RUSMAN2,{
+prontera,228,279,3	script	Errante#rus24::Wanderer#rus24	4_M_RUSMAN2,{
 	if (rhea_rus_main < 8) {
 		mes "[Un errante de una tierra extraña]";
 		mes "Hay muchos aventureros por aquí. ¡Puedo ver por qué es la capital del Reino Rune-Midgarts!";
@@ -8820,7 +8820,7 @@ prontera,228,279,3	script	Errante#rus24	4_M_RUSMAN2,{
 //----------------------------------------------------------------------------
 // Morocc Villager (Lusalka's Hair)
 //----------------------------------------------------------------------------
-morocc,165,82,0	script	Aldeano Morocc#rus25	1_M_02,{
+morocc,165,82,0	script	Aldeano Morocc#rus25::Morocc Villager#rus25	1_M_02,{
 	if (rhea_rus_main < 8) {
 		mes "[Aldeano Morocc]";
 		mes "Cada vez más aventureros se están acomodando aquí recientemente, así que es difícil saber quién es un aldeano o un aventurero.";
@@ -8892,7 +8892,7 @@ morocc,165,82,0	script	Aldeano Morocc#rus25	1_M_02,{
 //----------------------------------------------------------------------------
 // Soldier/Igor (Lusalka's Hair)
 //----------------------------------------------------------------------------
-moc_pryd04,126,120,0	script	Soldado#rus26	4_M_RUSMAN1,{
+moc_pryd04,126,120,0	script	Soldado#rus26::Soldier#rus26	4_M_RUSMAN1,{
 	if (rhea_rus_main < 8) {
 		mes "[A gloomy looking soldier]";
 		mes "............................";
@@ -9098,7 +9098,7 @@ OnTouch_:
 	end;
 }
 
-mosk_que,45,131,0	script	Horno de piedra#rus28	HIDDEN_NPC,{
+mosk_que,45,131,0	script	Horno de piedra#rus28::Stone Furnace#rus28	HIDDEN_NPC,{
 	if (rhea_rus_main == 8) {
 		if (rhea_rus_quiz == 1) {
 			if (getequipid(EQI_SHOES) != 2429 && getequipid(EQI_SHOES) != 2430) {
@@ -9137,7 +9137,7 @@ mosk_que,45,131,0	script	Horno de piedra#rus28	HIDDEN_NPC,{
 			rhea_rus_quiz = 2;
 			if (!$@rus_req01) {
 				initnpctimer;
-				monster "mosk_que",49,156,"Marozka's Guard",1889,1,"Horno de piedra#rus28::OnMyMobDead";
+				monster "mosk_que",49,156,"Marozka's Guard",1889,1,"Stone Furnace#rus28::OnMyMobDead";
 				$@rus_req01 = 1;
 			}
 			close;
@@ -9153,14 +9153,14 @@ OnMyMobDead:
 	end;
 
 OnTimer300000:
-	killmonster "mosk_que","Horno de piedra#rus28::OnMyMobDead";
+	killmonster "mosk_que","Stone Furnace#rus28::OnMyMobDead";
 	stopnpctimer;
 OnInit:
 	$@rus_req01 = 0;
 	end;
 }
 
-mosk_que,56,202,0	script	Manzano oculto#rus29	HIDDEN_NPC,{
+mosk_que,56,202,0	script	Manzano oculto#rus29::Occult Apple Tree#rus29	HIDDEN_NPC,{
 	if (rhea_rus_main == 8) {
 		if (rhea_rus_quiz == 2) {
 			if (getequipid(EQI_SHOES) != 2429 && getequipid(EQI_SHOES) != 2430) {
@@ -9221,7 +9221,7 @@ mosk_fild02,243,270,0	script	Marozka#rus31	4_M_LGTGRAND,{
 			mes ".................. viniste.";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "¿Eres Marozka? Te he probado mi fuerza ahora, ¿puedes hacerme el \"pan de oro\"?";
+			mes "¿Eres Marozka? Te he probado mi fuerza ahora, ¿puedes hacerme el \'pan de oro\'?";
 			mes "Necesito sacar a María de esa pared.";
 			next;
 			mes "- Pusiste las galletas y...";
@@ -9254,7 +9254,7 @@ mosk_fild02,243,270,0	script	Marozka#rus31	4_M_LGTGRAND,{
 			close;
 		} else if (rhea_rus_quiz == 28) {
 			mes "[Marozka]";
-			mes "Como prometí, aquí está el \"pan de oro\".";
+			mes "Como prometí, aquí está el \'pan de oro\'.";
 			mes "Entonces, realmente vas a luchar contra Koshei el Immportal, ¿eh?";
 			next;
 			mes "["+ strcharinfo(0) +"]";
@@ -9589,7 +9589,7 @@ mosk_dun02,48,214,5	script	Baba Yaga#rus32	4_F_BABAYAGA,{
 		mes "Oye, ¿me estás escuchando?";
 		next;
 		mes "[Baba Yaga]";
-		mes "\"¡Hay una orden para que abras los ojos!\"";
+		mes "\'¡Hay una orden para que abras los ojos!\'";
 		specialeffect2 EF_BEGINSPELL3;
 		rhea_rus_main = 29;
 		monster "mosk_dun02",52,210,"Alarm to 5 minutes",1193,1,"Baba Yaga#rus32::OnMyMobDead";
@@ -9790,7 +9790,7 @@ mosk_dun02,48,214,5	script	Baba Yaga#rus32	4_F_BABAYAGA,{
 			mes "Kehe, eres muy rápido.";
 			next;
 			mes "[Baba Yaga]";
-			mes "Ok, vamos a hacer el \"agua viva\" primero...";
+			mes "Ok, vamos a hacer el \'agua viva\' primero...";
 			next;
 			mes "- Baba Yaga trae una gran olla, -";
 			mes "- derrama el Agua Santa en ella, -";
@@ -9803,7 +9803,7 @@ mosk_dun02,48,214,5	script	Baba Yaga#rus32	4_F_BABAYAGA,{
 			specialeffect EF_PHARMACY_OK;
 			next;
 			mes "[Baba Yaga]";
-			mes "Aquí, hice el \"agua viva\", así que ahora hagamos el \"agua muerta\"...";
+			mes "Aquí, hice el \'agua viva\', así que ahora hagamos el \'agua muerta\'...";
 			next;
 			mes "- Baba Yaga derrama los malditos -";
 			mes "- agua en otra olla, entonces...";
@@ -9823,13 +9823,13 @@ mosk_dun02,48,214,5	script	Baba Yaga#rus32	4_F_BABAYAGA,{
 			mes "Toma esto y ayuda a María. Kehehehehehehehehehehehehe.";
 			next;
 			mes "[Baba Yaga]";
-			mes "En primer lugar, verter el \"agua muerta\" para quitar la herida y maldecir sobre ella y luego verter el \"agua viviente\" para animarla.";
+			mes "En primer lugar, verter el \'agua muerta\' para quitar la herida y maldecir sobre ella y luego verter el \'agua viviente\' para animarla.";
 			next;
 			mes "[Baba Yaga]";
 			mes "¡Ve ahora mismo! Kehehehehehehe";
 			next;
 			mes "- ^0000ffConsigues el 'Living Water'^000000 -";
-			mes "-^0000ffy el \"Agua muerta\"!^000000-";
+			mes "-^0000ffy el \'Agua muerta\'!^000000-";
 			delitem 523,1;
 			delitem 12020,1;
 			delitem 610,2;
@@ -9852,7 +9852,7 @@ mosk_dun02,48,214,5	script	Baba Yaga#rus32	4_F_BABAYAGA,{
 		mes "Ve a María para ayudarla.";
 		next;
 		mes "[Baba Yaga]";
-		mes "En primer lugar, verter el \"agua muerta\" para quitar la herida y maldecir sobre ella y luego verter el \"agua viviente\" para animarla.";
+		mes "En primer lugar, verter el \'agua muerta\' para quitar la herida y maldecir sobre ella y luego verter el \'agua viviente\' para animarla.";
 		next;
 		mes "[Baba Yaga]";
 		mes "¡Ve ahora mismo! Kehehehehehehe";
@@ -9874,7 +9874,7 @@ mosk_dun02,48,214,5	script	Baba Yaga#rus32	4_F_BABAYAGA,{
 		mes "Así que entonces decidí que si pudieras someter a Koshei, sería la única manera de liberar a María en lugar de usarla para mantener el sello.";
 		next;
 		mes "[Baba Yaga]";
-		mes "Por eso te ayudé haciendo la \"Llave Dorada\".";
+		mes "Por eso te ayudé haciendo la \'Llave Dorada\'.";
 		next;
 		mes "[Baba Yaga]";
 		mes "Koshei sigue vivo, pero es más débil que antes. Así que no necesito usar a María para sellar Koshei.";
@@ -10081,7 +10081,7 @@ OnTouch_:
 mosk_dun02,146,247,4	duplicate(Cow#rus33)	Cow#rus34	4_BULL,3,3
 mosk_dun02,102,107,4	duplicate(Cow#rus33)	Cow#rus35	4_BULL,3,3
 
-mosk_dun02,65,232,0	script	Ataúd ruidoso#rus36	4_NFCOFFIN,{
+mosk_dun02,65,232,0	script	Ataúd ruidoso#rus36::Noisy Coffin#rus36	4_NFCOFFIN,{
 	if (rhea_rus_main < 19) {
 		mes "[Ataúd ruidoso]";
 		mes "¿No es bueno estar vivo? ¿No es vivir?";
@@ -10124,7 +10124,7 @@ mosk_dun02,65,232,0	script	Ataúd ruidoso#rus36	4_NFCOFFIN,{
 				break;
 			case 2:
 				mes "["+ strcharinfo(0) +"]";
-				mes "Hmm, hmm! Cantaré un himno. ¡La primera frase \"Dios santo contra los males\"!";
+				mes "Hmm, hmm! Cantaré un himno. ¡La primera frase \'Dios santo contra los males\'!";
 				next;
 				mes "["+ strcharinfo(0) +"]";
 				mes "- El avaro, el perverso -";
@@ -10250,7 +10250,7 @@ mosk_dun02,65,232,0	script	Ataúd ruidoso#rus36	4_NFCOFFIN,{
 	close;
 }
 
-treasure01,165,58,0	script	Cofre viejo#rus37	HIDDEN_NPC,{
+treasure01,165,58,0	script	Cofre viejo#rus37::Old Treasure Box#rus37	HIDDEN_NPC,{
 	if ((MaxWeight-Weight) < 3500) {
 		mes "¡Estás cargando demasiado!";
 		mes "Pierde algo de peso e intenta de nuevo.";
@@ -10277,9 +10277,9 @@ treasure01,165,58,0	script	Cofre viejo#rus37	HIDDEN_NPC,{
 			next;
 		} else {
 			sc_start SC_BLIND,60000,0;
-			donpcevent "Cofre viejo#rus37::OnCall";
+			donpcevent "Old Treasure Box#rus37::OnCall";
 			close2;
-			donpcevent "Cofre viejo#rus37::OnDisable";
+			donpcevent "Old Treasure Box#rus37::OnDisable";
 			end;
 		}
 		mes "- Te ondas los brazos y cubres los ojos. ¡El espejo dentro de tu bolsa refleja la luz de sus ojos accidentalmente!";
@@ -10300,28 +10300,28 @@ treasure01,165,58,0	script	Cofre viejo#rus37	HIDDEN_NPC,{
 
 OnCall:
 	initnpctimer;
-	monster "treasure01",164,58,"Medusa",1148,1,"Cofre viejo#rus37::OnMyMobDead";
-	monster "treasure01",157,59,"Obeaune",1044,1,"Cofre viejo#rus37::OnMyMobDead";
-	monster "treasure01",164,54,"Obeaune",1044,1,"Cofre viejo#rus37::OnMyMobDead";
-	monster "treasure01",163,63,"Obeaune",1044,1,"Cofre viejo#rus37::OnMyMobDead";
-	monster "treasure01",168,59,"Obeaune",1044,1,"Cofre viejo#rus37::OnMyMobDead";
+	monster "treasure01",164,58,"Medusa",1148,1,"Old Treasure Box#rus37::OnMyMobDead";
+	monster "treasure01",157,59,"Obeaune",1044,1,"Old Treasure Box#rus37::OnMyMobDead";
+	monster "treasure01",164,54,"Obeaune",1044,1,"Old Treasure Box#rus37::OnMyMobDead";
+	monster "treasure01",163,63,"Obeaune",1044,1,"Old Treasure Box#rus37::OnMyMobDead";
+	monster "treasure01",168,59,"Obeaune",1044,1,"Old Treasure Box#rus37::OnMyMobDead";
 	end;
 
 OnDisable:
 	initnpctimer;
-	disablenpc "Cofre viejo#rus37";
+	disablenpc "Old Treasure Box#rus37";
 	end;
 
 OnTimer180000:
 	stopnpctimer;
-	killmonster "treasure01","Cofre viejo#rus37::OnMyMobDead";
+	killmonster "treasure01","Old Treasure Box#rus37::OnMyMobDead";
 
 OnMyMobDead:
-	enablenpc "Cofre viejo#rus37";
+	enablenpc "Old Treasure Box#rus37";
 	end;
 }
 
-treasure01,24,39,0	script	Cama vieja#rus38	HIDDEN_NPC,{
+treasure01,24,39,0	script	Cama vieja#rus38::Old Bed#rus38	HIDDEN_NPC,{
 	if (rhea_rus_main >= 21 && rhea_rus_main < 26) {
 		mes "- Una vieja cama cubierta de polvo y debe -";
 		next;
@@ -10379,7 +10379,7 @@ treasure01,24,39,0	script	Cama vieja#rus38	HIDDEN_NPC,{
 	end;
 }
 
-treasure01,98,119,0	script	Pared sucia#rus39	HIDDEN_NPC,{
+treasure01,98,119,0	script	Pared sucia#rus39::Dirty Wall#rus39	HIDDEN_NPC,{
 	if (rhea_rus_main >= 22 && rhea_rus_main < 26) {
 		mes "- Algo está grabado en la pared -";
 		next;
@@ -10420,7 +10420,7 @@ treasure01,61,183,0	script	Old_Wooden_Box#rus40	HIDDEN_NPC,{
 	end;
 }
 
-treasure01,27,115,0	script	Cofre abierto#41	HIDDEN_NPC,{
+treasure01,27,115,0	script	Cofre abierto#41::Opened Treasure Chest#41	HIDDEN_NPC,{
 	if (rhea_rus_main == 24) {
 		mes "- Abres la caja, la basura está en ella -";
 		next;
@@ -10544,7 +10544,7 @@ amatsu,233,234,3	script	Momotoro Publisher#rus42	4_F_JPN,{
 	close;
 }
 
-mosk_dun02,57,220,0	script	Jarra fantasma#rus43	HIDDEN_NPC,{
+mosk_dun02,57,220,0	script	Jarra fantasma#rus43::House Ghost Jar#rus43	HIDDEN_NPC,{
 	if (rhea_rus_main == 31) {
 		mes "["+ strcharinfo(0) +"]";
 		mes "¿Está aquí? Oye, oye...";
@@ -10565,10 +10565,10 @@ mosk_dun02,57,220,0	script	Jarra fantasma#rus43	HIDDEN_NPC,{
 		mes "- se roda al suelo -";
 		mes "- ¡Como salen los bichos!";
 		rhea_rus_main = 32;
-		monster "mosk_dun02",58,220,"Thief Bug Male",1054,1,"Jarra fantasma#rus43::OnMyMobDead";
-		monster "mosk_dun02",59,220,"Ancient Worm",1305,1,"Jarra fantasma#rus43::OnMyMobDead";
-		monster "mosk_dun02",60,220,"Thief Bug Male",1054,1,"Jarra fantasma#rus43::OnMyMobDead";
-		donpcevent "Jarra fantasma#rus43::OnDisable";
+		monster "mosk_dun02",58,220,"Thief Bug Male",1054,1,"House Ghost Jar#rus43::OnMyMobDead";
+		monster "mosk_dun02",59,220,"Ancient Worm",1305,1,"House Ghost Jar#rus43::OnMyMobDead";
+		monster "mosk_dun02",60,220,"Thief Bug Male",1054,1,"House Ghost Jar#rus43::OnMyMobDead";
+		donpcevent "House Ghost Jar#rus43::OnDisable";
 		close;
 	} else if (rhea_rus_main == 32) {
 		mes "["+ strcharinfo(0) +"]";
@@ -10748,19 +10748,19 @@ mosk_dun02,57,220,0	script	Jarra fantasma#rus43	HIDDEN_NPC,{
 
 OnDisable:
 	initnpctimer;
-	disablenpc "Jarra fantasma#rus43";
+	disablenpc "House Ghost Jar#rus43";
 	end;
 
 OnTimer180000:
 	stopnpctimer;
-	killmonster "mosk_dun02","Jarra fantasma#rus43::OnMyMobDead";
+	killmonster "mosk_dun02","House Ghost Jar#rus43::OnMyMobDead";
 
 OnMyMobDead:
-	enablenpc "Jarra fantasma#rus43";
+	enablenpc "House Ghost Jar#rus43";
 	end;
 }
 
-payon,65,119,0	script	Abuela Escoba#rus44	1_F_ORIENT_04,{
+payon,65,119,0	script	Abuela Escoba#rus44::Broom Grandma#rus44	1_F_ORIENT_04,{
 	if (rhea_rus_main < 36) {
 		mes "[Abuela Escoba]";
 		mes "¡Una escoba de Payon es la mejor!";
@@ -10818,7 +10818,7 @@ payon,65,119,0	script	Abuela Escoba#rus44	1_F_ORIENT_04,{
 	close;
 }
 
-pay_dun04,163,186,0	script	Árbol fantasma#rus45	HIDDEN_NPC,{
+pay_dun04,163,186,0	script	Árbol fantasma#rus45::Ghost Tree#rus45	HIDDEN_NPC,{
 	if (rhea_rus_main == 37) {
 		mes "[Árbol fantasma]";
 		mes "Errr, ¿un humano? ¿Qué haces aquí? ¿Quieres jugar conmigo?";

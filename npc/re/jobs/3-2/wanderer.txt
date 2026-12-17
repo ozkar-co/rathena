@@ -19,7 +19,7 @@
 //= 1.5 Added VIP features. [Euphy]
 //============================================================
 
-xmas,162,209,5	script	Aspirante Wanderer Soy	714,{
+xmas,162,209,5	script	Aspirante Wanderer Soy::Aspiring Wanderer, Soy	714,{
 	if (job_wan == 0) {
 		mes "[Soy]";
 		mes "Mimí, ¿qué debo hacer?";
@@ -113,9 +113,9 @@ xmas,162,209,5	script	Aspirante Wanderer Soy	714,{
 		close;
 	}
 }
-xmas,163,209,3	duplicate(Aspirante Wanderer Soy)	Aspirante Wanderer, Mimi	714
+xmas,163,209,3	duplicate(Aspiring Wanderer, Soy)	Aspirante Wanderer, Mimi::Aspiring Wanderer, Mimi	714
 
-xmas,132,143,5	script	Encargado de la presentación#wnd	713,{
+xmas,132,143,5	script	Encargado de la presentación#wnd::Performance Manager#wnd	713,{
 	mes "[Gerente de desempeño]";
 	if (job_wan == 0) {
 		mes "Ah, ¿qué debo hacer?";
@@ -220,7 +220,7 @@ xmas,132,143,5	script	Encargado de la presentación#wnd	713,{
 			}
 			if (.@loop) break;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Veo que te preocupa que el rendimiento se esté yendo por el desagüe.";
 		mes "Querías realizar una actuación exitosa que cumpliera con las expectativas de los fans.";
 		next;
@@ -233,10 +233,10 @@ xmas,132,143,5	script	Encargado de la presentación#wnd	713,{
 		mes "¿Por qué <Nollio> está adoptando este tipo de actitud hacia mí?";
 		mes "¿Cometí algún error? Después de firmar un contrato con ellos, ¡hice todo lo que me exigieron!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Es porque...";
 		input .@inputstr$;
-		mes "^3131FF" + .@inputstr$ + "^000000";
+		mes "^3131FF' + .@inputstr$ + '^000000";
 		mes "......";
 		next;
 		emotion ET_ANGER;
@@ -299,7 +299,7 @@ xmas,132,143,5	script	Encargado de la presentación#wnd	713,{
 	close;
 }
 
-comodo,140,86,5	script	Maestro sombrío	479,{
+comodo,140,86,5	script	Maestro sombrío::Cheerless Maestro	479,{
 	if (job_wan < 2) {
 		mes "[Maestro triste]";
 		mes "Puedes bailar ~";
@@ -371,7 +371,7 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 		set job_wan,3;
 		close;
 	} else if (job_wan == 3) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "(¿Me sería posible hacer que me cuente qué pasó con Nollio?)";
 		next;
 		switch(select("Usar deslumbrante:Usar canción de cuna:Usa la suerte")) {
@@ -379,10 +379,10 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 			if (getskilllv("DC_UGLYDANCE") == 5 || rand(100) >= 80) {
 				mes "- Te acercas al oído de Song. -";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Bueno-";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Oye-!!!!!";
 				specialeffect EF_STUNATTACK;
 				next;
@@ -391,22 +391,22 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 				mes "Casi me dañas el tímpano.";
 				emotion ET_FRET;
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¡¡¡Oye, anímate!!!";
 				next;
 				mes "[Guitar Song]";
 				mes "¿De qué estás hablando?";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿Deberías saber que la gente es adicta a tu música?";
 				mes "Mucha gente te está apoyando con anticipación.";
 				mes "¿Romperías tu promesa y decepcionarías a la gente? ¿No darle a la gente ninguna razón?";
 				next;
 			} else {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Bueno-";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Aaaaahh!!!!!";
 				next;
 				mes "[Guitar Song]";
@@ -425,7 +425,7 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 				mes "- No puedes utilizar esta habilidad sin aprenderla. -";
 				close;
 			}
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Parece que no obtendré respuesta incluso si lo fuerzo.";
 			close;
 		case 3:
@@ -434,43 +434,43 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 				close;
 			}
 			emotion ET_QUESTION, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Ah, ah mi canción de guitarra ~";
 			next;
 			mes "[Guitar Song]";
 			mes "¿Qué? Se me pone la piel de gallina.";
 			next;
 			emotion ET_QUESTION, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "He estado observando a <Nollio> durante años.";
 			next;
 			mes "[Guitar Song]";
 			mes "¡Sé que somos así de populares! ¡Ja, ja, ja!";
 			next;
 			emotion ET_QUESTION, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "He visto actuaciones de otros Maestros pero no había nadie mejor que Guitar Song.";
 			next;
 			mes "[Guitar Song]";
 			mes "¡Je, je, je! ¡Sí, lo sé, soy súper genial!";
 			next;
 			emotion ET_BEST, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Oh... Cuando escucho la interpretación de Guitar Song por primera vez, inmediatamente me enamoro de ti.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Fue como escuchar la canción de cuna de mamá~ Fue tan hermoso y conmovedor... Eres el mejor artista de nuestro tiempo.";
 			next;
 			specialeffect EF_STEAL;
 			mes "[Guitar Song]";
 			mes "Ja, ja, ja. Lo sé bien, ¡pero se siente bien escuchar un cumplido tuyo!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Así que estaba deseando ver tu actuación en Lutie esta vez.";
 			mes "Pero después de escuchar que cancelaron la presentación, me sentí muy triste.";
 			next;
 			emotion ET_CRY, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "";
 			mes "Quería bailar con tu música como una hermosa mariposa.";
 			mes "¿No hay manera de que mi sueño se haga realidad ahora? Sollozo sollozo...";
@@ -479,11 +479,11 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 			mes "¡Eh, eh! No, eso no es...";
 			next;
 			emotion ET_CRY, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Estoy muy feliz de conocerte en persona, pero espero ver tu actuación en la hermosa ciudad nevada, Lutie... Sollozo, sollozo...";
 			next;
 			emotion ET_CRY, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Por qué no nos muestras la interpretación, Guitar Song?";
 			mes "¿No te gusto? sollozo sollozo..";
 			next;
@@ -491,7 +491,7 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 			mes "[Guitar Song]";
 			mes "¡No, no es ese tipo de razón!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Entonces por favor dime, realmente amo tu música... pero ahora me siento tan triste...";
 			emotion ET_QUESTION;
 			next;
@@ -511,7 +511,7 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 		mes "[Guitar Song]";
 		mes "Bah.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Por qué se enojó tan de repente?";
 		next;
 		emotion ET_SWEAT;
@@ -520,7 +520,7 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 		mes "Así es ella.";
 		mes "De repente desapareció y me envió una carta diciéndome que el equipo se disolvería.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Dónde está Dancer Kim ahora?";
 		next;
 		mes "[Guitar Song]";
@@ -568,7 +568,7 @@ comodo,140,86,5	script	Maestro sombrío	479,{
 	close;
 }
 
-hu_in01,305,251,5	script	Dama de mirada vacía#wnd	879,{
+hu_in01,305,251,5	script	Dama de mirada vacía#wnd::Vacant Looking Lady#wnd	879,{
 	if (job_wan < 4) {
 		mes "[Dama de aspecto vacante]";
 		mes "(blanco...)";
@@ -634,7 +634,7 @@ hu_in01,305,251,5	script	Dama de mirada vacía#wnd	879,{
 		mes "[Dama de aspecto vacante]";
 		mes "¿También estás ignorando mi herido respeto por mí misma como mujer?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡No! ¡Él es realmente un hombre cariñoso!";
 		mes "Pero no creo que hayas disuelto tu precioso equipo sólo por eso.";
 		next;
@@ -703,7 +703,7 @@ hu_in01,305,251,5	script	Dama de mirada vacía#wnd	879,{
 		mes "Pero en esta situación...";
 		mes "¿Realmente tengo una manera de cambiarlo?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡El ejercicio es la mejor manera!";
 		mes "¡Si trabajas duro, tu mandona será más ligera que antes!";
 		next;
@@ -756,7 +756,7 @@ hu_in01,305,251,5	script	Dama de mirada vacía#wnd	879,{
 	close;
 }
 
-hu_fild05,342,130,5	script	Bailarina Kim#fild	879,{
+hu_fild05,342,130,5	script	Bailarina Kim#fild::Dancer Kim#fild	879,{
 	if (job_wan == 6) {
 		mes "[Dancer Kim]";
 		mes "Hacer ejercicio juntos es bueno, pero si competimos por ello, ¡creo que obtendremos un mejor efecto!";
@@ -894,7 +894,7 @@ OnTouch:
 	end;
 }
 
-xmas,147,135,5	script	Bailarina Kim#xmas	485,{
+xmas,147,135,5	script	Bailarina Kim#xmas::Dancer Kim#xmas	485,{
 	if (job_wan == 9) {
 		if (BaseJob != Job_Dancer && BaseLevel < 99 && JobLevel < 50) {
 			mes "- No puedes continuar la misión porque las condiciones para la misma no son apropiadas. -";
@@ -989,7 +989,7 @@ xmas,147,135,5	script	Bailarina Kim#xmas	485,{
 		next;
 		mes "[Dancer Kim]";
 		mapannounce "Navidad","Dancer Kim: ¡Presentamos al Wanderer en ascenso!" + strcharinfo(0) + "!",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
-		mes "Esta estrella en ascenso Wanderer," + strcharinfo(0) + "!";
+		mes "Esta estrella en ascenso Wanderer,' + strcharinfo(0) + '!";
 		jobchange roclass(eaclass()|EAJL_THIRD);
 		set job_wan,10;
 		getitem 2795,1; //Green_Apple_Ring
@@ -1006,7 +1006,7 @@ xmas,147,135,5	script	Bailarina Kim#xmas	485,{
 		mes "La diosa debe estar celosa al ver tu belleza.";
 		next;
 		mes "[Dancer Kim]";
-		mes "" + strcharinfo(0) + "! Espero ver tus hermosas hazañas en el futuro.";
+		mes "' + strcharinfo(0) + '! Espero ver tus hermosas hazañas en el futuro.";
 		mes "Además, espero que conozcas a tu precioso Maestro.";
 		mes "Actuaremos juntos más tarde, ¿de acuerdo? Ja ja.";
 		next;
@@ -1036,7 +1036,7 @@ OnInit:
 	disablenpc();
 	end;
 }
-xmas,149,135,3	duplicate(#wander_xmas)	Canción de guitarra#xmas	479
+xmas,149,135,3	duplicate(#wander_xmas)	Canción de guitarra#xmas::Guitar Song#xmas	479
 xmas,142,130,7	duplicate(#wander_xmas)	Spectator#xmas1	711
 xmas,145,127,7	duplicate(#wander_xmas)	Spectator#xmas2	712
 xmas,148,127,7	duplicate(#wander_xmas)	Soy#xmas	714

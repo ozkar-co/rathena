@@ -96,7 +96,7 @@ function	script	F_Kafra	{
 		break;
 	case 2:// Guild Castle Kafra message
 		mes "[Empleada Kafra]";
-		mes "Bienvenido. Miembro de ^ff0000" + getguildname( getcharid(2) ) + "^000000.";
+		mes "Bienvenido. Miembro de ^ff0000' + getguildname( getcharid(2) ) + '^000000.";
 		mes "La Corporación Kafra estará contigo dondequiera que vayas.";
 		break;
 	case 3:// Amatsu specific message (obsolete)
@@ -249,7 +249,7 @@ function	script	F_KafStor	{
 				mes "Lo siento, pero no tienes";
 				mes "suficiente zeny para usar";
 				mes "el Almacenamiento. La tarifa";
-				mes "de acceso es de " + .@fee + " zeny.";
+				mes "de acceso es de ' + .@fee + ' zeny.";
 				return;
 			}
 			Zeny -= .@fee;
@@ -303,7 +303,7 @@ function	script	F_KafTele	{
 			mes "Lo siento, pero no tienes";
 			mes "suficiente zeny para el";
 			mes "Teletransporte. La tarifa a";
-			mes "" + @wrpD$[.@j] + " es de " + @wrpP[.@j] + " zeny.";
+			mes "' + @wrpD$[.@j] + ' es de ' + @wrpP[.@j] + ' zeny.";
 			close3;
 		}
 		Zeny -= @wrpP[.@j];
@@ -363,7 +363,7 @@ function	script	F_KafCart	{
 	// Check if the player has the Pushcart skill
 	else if (getskilllv("MC_PUSHCART") == 0) {
 		mes "[Empleada Kafra]";
-		mes "Solo puedes alquilar una carreta después de aprender la habilidad \"Push Cart\".";
+		mes "Solo puedes alquilar una carreta después de aprender la habilidad \'Push Cart\'.";
 		return 1;
 	}
 	// Consume "Free Ticket for the Cart Service" if available.
@@ -374,7 +374,7 @@ function	script	F_KafCart	{
 		.@rental_fee = getarg(1);
 		mes "[Empleada Kafra]";
 		mes "El alquiler de Carreta";
-		mes "cuesta " + .@rental_fee + " zeny. ¿¿Quieres";
+		mes "cuesta ' + .@rental_fee + ' zeny. ¿¿Quieres";
 		mes "alquilar una Carreta?";
 		next;
 		if (select("Alquilar una Carreta.:Cancelar") == 2)
@@ -384,7 +384,7 @@ function	script	F_KafCart	{
 			mes "Lo siento, pero no";
 			mes "tienes suficiente";
 			mes "zeny para pagar el alquiler";
-			mes "de Carreta de " + .@rental_fee + " zeny.";
+			mes "de Carreta de ' + .@rental_fee + ' zeny.";
 			return 1;
 		}
 		Zeny -= .@rental_fee;
@@ -413,9 +413,9 @@ function	script	F_KafInfo	{
 		case 0:// Check Special Reserve Points.
 			mes "[Empleada Kafra]";
 			mes "Veamos...";
-			mes "" + strcharinfo(0) + "...";
+			mes "' + strcharinfo(0) + '...";
 			mes "Ah, tienes un total de";
-			mes "" + RESRVPTS + " Puntos de Reserva Especial.";
+			mes "' + RESRVPTS + ' Puntos de Reserva Especial.";
 			next;
 			mes "[Empleada Kafra]";
 			mes "Puedes canjear tus";
@@ -452,7 +452,7 @@ function	script	F_KafEnd	{
 	if (getarg(1) == true) {// Save
 		mes "Tu Punto de Respawn";
 		mes "se guardó aqui";
-		mes "" + getarg(2) + ".";
+		mes "' + getarg(2) + '.";
 		mes "Gracias por usar";
 		mes "los Servicios Kafra.";
 	} else if (.@type == 0 || .@type == 5) {// Generic End
@@ -496,7 +496,7 @@ function	script	F_SetKafCode	{
 
 	mes .@npc_name$;
 	if (#kafra_code == 0) {
-		mes "" + .@comp_name$ + " te presenta con orgullo un nuevo servicio:";
+		mes "' + .@comp_name$ + ' te presenta con orgullo un nuevo servicio:";
 		mes "Protección adicional del almacenamiento con contraseña.";
 		next;
 		if (select( "Establecer nueva contraseña -> 5000z", "Cancelar" ) == 1)
@@ -538,7 +538,7 @@ function	script	F_SetKafCode	{
 		if (.@code == #kafra_code) {
 			#kafra_code = 0;
 			mes "Quitaste con éxito la contraseña de tu almacenamiento.";
-			mes "Gracias por usar " + .@comp_name$ + ".";
+			mes "Gracias por usar ' + .@comp_name$ + '.";
 			emotion ET_THANKS;
 		} else {
 			mes "Contraseña incorrecta. No te devolvemos los 1000z.";
@@ -573,7 +573,7 @@ S_SET:
 	Zeny -= 5000;
 	#kafra_code = .@code;
 	mes "Protegiste tu almacenamiento con una contraseña secreta.";
-	mes "Gracias por usar " + .@comp_name$ + ".";
+	mes "Gracias por usar ' + .@comp_name$ + '.";
 	emotion ET_THANKS;
 	return;
 }

@@ -20,7 +20,7 @@
 
 // Arch Bishop Enchants :: coin_arc
 //============================================================
-mora,88,89,5	script	Guardián de Secretos#pa082	495,{
+mora,88,89,5	script	Guardián de Secretos#pa082::Keeper of Secrets#pa082	495,{
 	if (checkweight(1201,1) == 0) {
 		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
@@ -141,7 +141,7 @@ mora,88,89,5	script	Guardián de Secretos#pa082	495,{
 	}
 }
 
-mora,96,74,5	script	Maestro de Reliquias#pa0829	495,{
+mora,96,74,5	script	Maestro de Reliquias#pa0829::Master of Relics#pa0829	495,{
 	if (checkweight(1201,1) == 0) {
 		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
@@ -320,7 +320,7 @@ mora,96,74,5	script	Maestro de Reliquias#pa0829	495,{
 
 // Warlock Enchants :: coin_warrock
 //============================================================
-mora,104,76,4	script	Guardián Artefactos#p	495,{
+mora,104,76,4	script	Guardián Artefactos#p::Guardian of Artifacts#p	495,{
 	if (checkweight(1201,1) == 0) {
 		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
@@ -389,11 +389,11 @@ mora,104,76,4	script	Guardián Artefactos#p	495,{
 	delitem 6380,10; //Mora_Coin
 	getitem .@item,1;
 	mes "[Guardián Artefactos]";
-	mes "Tengo "+getitemname(.@item)+"^000000 available today. I hope "+((.@plural)?"they":"it")+" will come in handy...";
+	mes "Tengo "+getitemname(.@item)+"^000000 available today. I hope "+((.@plural)?'they':'it')+" will come in handy...";
 	close;
 }
 
-mora,99,93,5	script	Fabricante Artefactos#pa0829	495,{
+mora,99,93,5	script	Fabricante Artefactos#pa0829::Artifact Crafter#pa0829	495,{
 	if (checkweight(1201,1) == 0) {
 		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
 		close;
@@ -596,7 +596,7 @@ mora,152,97,5	script	Guardian of Power#pa082	515,{
 	close;
 }
 
-mora,148,98,3	script	Investigador Artefacto#new	521,{
+mora,148,98,3	script	Investigador Artefacto#new::Artifact Researcher#new	521,{
 	if (checkweight(1201,1) == 0) {
 		mes "Reduzca la cantidad de artículos que tiene en tu inventario antes de continuar.";
 		close;
@@ -1168,7 +1168,7 @@ L_Socket:
 
 // Arch Bishop & Warlock Empowering :: relic_change
 //============================================================
-mora,124,82,4	script	Coleccionista Artefacto#blan	522,{
+mora,124,82,4	script	Coleccionista Artefacto#blan::Artifact Collector#blan	522,{
 	if (checkweight(1201,1) == 0) {
 		mes "Reduzca la cantidad de artículos que tiene en tu inventario antes de continuar.";
 		close;
@@ -1385,7 +1385,7 @@ mora,124,82,4	script	Coleccionista Artefacto#blan	522,{
 	next;
 	emotion ET_OK;
 	mes "[Coleccionista de artefactos]";
-	mes "Si estás listo estoy a punto de mostrarte lo que puedo hacer con tu +" + .@equip_refine + " Artifact!";
+	mes "Si estás listo estoy a punto de mostrarte lo que puedo hacer con tu +" + .@equip_refine + ' Artifact!";
 	next;
 	mes "[Coleccionista de artefactos]";
 	mes "Voy a tomar su "+getequipname(EQI_HAND_R)+"^000000 and exchange it, are you ready?";
@@ -1529,7 +1529,7 @@ function	script	F_Mora_Enchant	{
 	getitem2 getarg(0),1,1,0,0,0,.@enchants[1],.@enchants[2],.@enchants[3];
 	return 1;
 }
-mora,105,176,4	script	Sastre Maestro#pa0829	509,{
+mora,105,176,4	script	Sastre Maestro#pa0829::Master Tailor#pa0829	509,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
 		mes "Tienes demasiadas cosas contigo para hacer eso. Saca algunos de ellos e intenta de nuevo.";
@@ -1750,7 +1750,7 @@ mora,134,166,4	script	Bulberry Westhood#pa0829	509,{
 		case 1:
 			mes "[Bulberry Westhood]";
 			mes "Ha...!";
-			mes "¿Dices "más tarde" cuando puedes tener el mejor artículo de calidad de inmediato? Bueno, tenlo a tu manera.";
+			mes "¿Dices 'más tarde' cuando puedes tener el mejor artículo de calidad de inmediato? Bueno, tenlo a tu manera.";
 			close;
 		case 2:
 			if (countitem(6380) < 5 || countitem(2568) == 0) {

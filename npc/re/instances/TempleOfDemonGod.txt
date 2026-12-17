@@ -63,7 +63,7 @@ moro_cav,41,73,4	script	Guardian Nidhogg#epeom01	4_F_NYDHOG,{
 		if (instance_create("Temple of the Demon God") < 1) {	// todo, custom text
 			mes "Nombre del grupo:" + getpartyname(.@party_id);
 			mes "Líder del grupo:" + strcharinfo(0);
-			mes "^0000ff" + .@md_name$ + "^000000 - Reserva Fallida.";
+			mes "^0000ff' + .@md_name$ + '^000000 - Reserva Fallida.";
 			close;
 		}
 		if (isbegin_quest(7596) == 1)
@@ -107,7 +107,7 @@ moro_cav,41,73,4	script	Guardian Nidhogg#epeom01	4_F_NYDHOG,{
 	}
 }
 
-moro_cav,45,75,0	script	Copia Yggdrasil#eom_gate	CLEAR_NPC,{
+moro_cav,45,75,0	script	Copia Yggdrasil#eom_gate::Yggdrasil Lookalike#eom_gate	CLEAR_NPC,{
 	switch( checkquest(7593,HUNTING) ) {
 	case -1:
 		mes "[Nidhogg]";
@@ -223,8 +223,8 @@ OnInstanceInit:
 
 	// Entrance
 	disablenpc instance_npcname("#door_mobmaster");
-	disablenpc instance_npcname("Orbe Alma Vacio#ahat01");
-	disablenpc instance_npcname("Orbe Alma Vacio#shnaim01");
+	disablenpc instance_npcname("Empty Soul Globe#ahat01");
+	disablenpc instance_npcname("Empty Soul Globe#shnaim01");
 	disablenpc instance_npcname("Filled Soul Globe#ahat02");
 	disablenpc instance_npcname("Filled Soul Globe#shnaim02");
 	disablenpc instance_npcname("#gate_to_center");
@@ -362,14 +362,14 @@ OnMyMobDead:
 	if ('apostle == 0) {
 		'step = 2;
 		disablenpc instance_npcname("#door_mobmaster");
-		enablenpc instance_npcname("Orbe Alma Vacio#shnaim01");
-		enablenpc instance_npcname("Orbe Alma Vacio#ahat01");
+		enablenpc instance_npcname("Empty Soul Globe#shnaim01");
+		enablenpc instance_npcname("Empty Soul Globe#ahat01");
 		mapannounce 'map_eom$, "Se activaron los Globos del Alma utilizados para abrir el Templo del Dios Demonio.", bc_map, 0x00ff00;
 	}
 	end;
 }
 
-1@eom,104,56,0	script	Orbe Alma Vacio#ahat01	CLEAR_NPC,{
+1@eom,104,56,0	script	Orbe Alma Vacio#ahat01::Empty Soul Globe#ahat01	CLEAR_NPC,{
 	if ('step == 2) {
 		if (strnpcinfo(2) == "ahat01")
 			callsub( S_Globe, 1, "Ahat", 6713, "ahat02" );
@@ -392,7 +392,7 @@ S_Globe:
 		mes "Si quieres activar los globos del alma, necesitas el alma de Shnaim.";
 		close;
 	}
-	mes "Inyectar" + .@visible_npc_name$ + "'s alma en la esfera vacía del alma.";
+	mes "Inyectar' + .@visible_npc_name$ + ''s alma en la esfera vacía del alma.";
 	next;
 	specialeffect EF_SPHERE;
 	progressbar "000000",10;
@@ -404,7 +404,7 @@ S_Globe:
 		enablenpc instance_npcname("Filled Soul Globe#" + .@hidden_npc_name$);
 		specialeffect EF_ENTRY,AREA, instance_npcname("Filled Soul Globe#" + .@hidden_npc_name$);
 		specialeffect EF_LEVEL99_3,AREA, instance_npcname("Filled Soul Globe#" + .@hidden_npc_name$);
-		mes "Activado con éxito" + .@visible_npc_name$ + "globo del alma.";
+		mes "Activado con éxito' + .@visible_npc_name$ + 'globo del alma.";
 		if ('inject_soul == 3 && 'step == 2) {
 			'step = 3;
 			if (isbegin_quest(7596) == 1)
@@ -417,7 +417,7 @@ S_Globe:
 	}
 	close;
 }
-1@eom,98,56,0	duplicate(Orbe Alma Vacio#ahat01)	Orbe Alma Vacio#shnaim01	CLEAR_NPC
+1@eom,98,56,0	duplicate(Empty Soul Globe#ahat01)	Orbe Alma Vacio#shnaim01::Empty Soul Globe#shnaim01	CLEAR_NPC
 
 1@eom,104,56,0	duplicate(dummy_npc)	Filled Soul Globe#ahat02	CLEAR_NPC
 1@eom,98,56,0	duplicate(dummy_npc)	Filled Soul Globe#shnaim02	CLEAR_NPC
@@ -584,7 +584,7 @@ OnTouch_:
 	}
 	setnpcdisplay instance_npcname("Nidhogg#eomnyd01"), 3087;
 	mes "[Nidhogg]";
-	mes "" + strcharinfo(0) + ",";
+	mes "' + strcharinfo(0) + ',";
 	mes "permíteme ayudarte en esta batalla.";
 	npctalk "Nidhogg: Permíteme ayudarte en esta batalla.";
 	specialeffect EF_SPHERE;

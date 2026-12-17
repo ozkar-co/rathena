@@ -16,7 +16,7 @@
 
 // Main NPC :: job_ko
 //============================================================
-que_ng,75,20,3	script	Artesano Tene#ko	762,{
+que_ng,75,20,3	script	Artesano Tene#ko::Artisan Tene#ko	762,{
 	disable_items;
 	mes "[Artesano Tene]";
 	mes "¿Hola? Soy el Artesano Tene, el herrero más respetado de todos.";
@@ -218,7 +218,7 @@ que_ng,75,20,3	script	Artesano Tene#ko	762,{
 		copyarray .@card[0], .@equip_card[0], 4;
 
 		mes "[Artesano Tene]";
-		mes "Tú quiere restablecer ^44B7BC" + getitemname(.@equip_id) + "^000000?";
+		mes "Tú quiere restablecer ^44B7BC' + getitemname(.@equip_id) + '^000000?";
 		next;
 		mes "[Artesano Tene]";
 		mes "El costo es el mismo pero sí proveo un servicio para eliminar sólo la opción en la tercera ranura y dejar la cuarta ranura como es. ¿Estás interesado?";
@@ -241,7 +241,7 @@ que_ng,75,20,3	script	Artesano Tene#ko	762,{
 	}
 	if (getequipisequiped(.@part) == 0) {
 		mes "[Artesano Tene]";
-		mes "Tendrás que equipar todos los elementos antes de ^44B7BC" + getitemname(.@equip_id) + "^000000.";
+		mes "Tendrás que equipar todos los elementos antes de ^44B7BC' + getitemname(.@equip_id) + '^000000.";
 		close;
 	}
 	if (Zeny < 100000) {  //custom translation
@@ -536,7 +536,7 @@ que_ng,75,20,3	script	Artesano Tene#ko	762,{
 	getitem2 .@equip_id,1,1,.@equip_refine,0,.@equip_card[0],.@equip_card[1],.@equip_card[2],.@equip_card[3];
 
 	mes "[Artesano Tene]";
-	mes "^44B7BC" + getitemname(.@equip_id) + "^000000";
+	mes "^44B7BC' + getitemname(.@equip_id) + '^000000";
 	mes "El equipo ha sido encantado."; //custom translation
 	close;
 }

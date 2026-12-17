@@ -267,7 +267,7 @@ L_CheckQuest:
 
 // Instance Creation :: pump
 //============================================================
-mal_in01,160,34,4	script	Missing Limpiador	545,{
+mal_in01,160,34,4	script	Missing Limpiador::Missing, the Cleaner	545,{
 	if (BaseLevel < 90) {
 		mes "[Missing, el Limpiador]";
 		mes "¿Estás hablándome a mí?!";
@@ -454,7 +454,7 @@ L_Enter:
 
 // Instance: Common Scripts
 //============================================================
-1@pump,63,100,4	script	Missing Limpiador#0	545,{
+1@pump,63,100,4	script	Missing Limpiador#0::Missing, the Cleaner#0	545,{
 	if (is_party_leader() == false) {
 		mes "[Missing, el Limpiador]";
 		mes "Estoy tratando de tener una conversación con su líder ahora. ¡Por favor, no moleste y espere!";
@@ -478,7 +478,7 @@ L_Enter:
 		}
 		set 'party_id,getcharid(1);
 		mapannounce instance_mapname("1@bomba"),"¡Faltante: Muévete hacia la dirección de las 3 en punto y espera mi próxima orden!",bc_map,"0xff88ff",FW_NORMAL,15;
-		disablenpc instance_npcname("Missing Limpiador#0");
+		disablenpc instance_npcname("Missing, the Cleaner#0");
 		enablenpc instance_npcname("Missing Limpiador#n");
 		close;
 	case 2:
@@ -500,7 +500,7 @@ L_Enter:
 		}
 		set 'party_id,getcharid(1);
 		mapannounce instance_mapname("1@bomba"),"Missing: ¡Iré primero, así que sígueme! ¡Abriré una puerta en la dirección de las 3 en punto!",bc_map,"0xff88ff",FW_NORMAL,15;
-		disablenpc instance_npcname("Missing Limpiador#0");
+		disablenpc instance_npcname("Missing, the Cleaner#0");
 		enablenpc instance_npcname("Culvert Entrance#i");
 		close;
 	case 3:
@@ -568,7 +568,7 @@ function	script	F_mal_missing	{
 
 // Instance: Normal Mode :: in_pump1
 //============================================================
-1@pump,84,105,4	script	Missing Limpiador#nf	545,{
+1@pump,84,105,4	script	Missing Limpiador#nf::Missing, the Cleaner#nf	545,{
 	mes "[Missing, el Limpiador]";
 	mes "Tengo el trabajo de limpieza desde hace 40 años y ¡nunca he visto un equipo tan terrible!!";
 	next;
@@ -634,7 +634,7 @@ OnFail:
 	donpcevent instance_npcname("Monster Hole#n")+"::OnClear";
 	set .@map$, instance_mapname("1@pump");
 	killmonster .@map$,instance_npcname("Missing Limpiador#n")+"::OnMyMobDead";
-	enablenpc instance_npcname("Missing Limpiador#nf");
+	enablenpc instance_npcname("Missing, the Cleaner#nf");
 	mapannounce .@map$,"¡¿Qué es esto!! Las algas están por todos los desagües! ¡Has terminado con la limpieza! ¡Sal de aquí!!",bc_map,"0xff88ff",FW_NORMAL,15;
 	disablenpc instance_npcname("Missing Limpiador#n");
 	end;
@@ -845,7 +845,7 @@ OnMyMobDead:
 	end;
 }
 
-1@pump,84,105,4	script	Missing Limpiador#no	545,{
+1@pump,84,105,4	script	Missing Limpiador#no::Missing, the Cleaner#no	545,{
 	set .@i$, charat(strnpcinfo(2),0);
 	if (.@i$ == "n") {
 		mes "[Missing, el Limpiador]";
@@ -890,7 +890,7 @@ OnInstanceInit:
 
 // Instance: Hard Mode :: in_pump2
 //============================================================
-2@pump,39,88,4	duplicate(Missing Limpiador#nf)	Missing Limpiador#hf	545
+2@pump,39,88,4	duplicate(Missing, the Cleaner#nf)	Missing Limpiador#hf::Missing, the Cleaner#hf	545
 
 2@pump,39,88,4	script	Missing Limpiador#h	545,{
 	callfunc "F_mal_missing";
@@ -917,7 +917,7 @@ OnFail:
 	donpcevent instance_npcname("Monster Hole#h")+"::OnClear";
 	set .@map$, instance_mapname("2@pump");
 	killmonster .@map$, instance_npcname("Missing Limpiador#h")+"::OnMyMobDead";
-	enablenpc instance_npcname("Missing Limpiador#hf");
+	enablenpc instance_npcname("Missing, the Cleaner#hf");
 	mapannounce .@map$,"¡¿Qué es esto!! Las algas están por todos los desagües! ¡Has terminado con la limpieza! ¡Sal de aquí!!",bc_map,"0xff88ff",FW_NORMAL,15;
 	disablenpc instance_npcname("Missing Limpiador#h");
 	end;
@@ -1030,7 +1030,7 @@ OnTouch:
 
 2@pump,1,1,4	duplicate(Monster Hole#n)	Monster Hole#h	-1
 2@pump,1,1,4	duplicate(Creacion Jefe#n)	Creacion Jefe#h	-1
-2@pump,39,88,4	duplicate(Missing Limpiador#no)	Missing Limpiador#ho	545
+2@pump,39,88,4	duplicate(Missing, the Cleaner#no)	Missing Limpiador#ho::Missing, the Cleaner#ho	545
 2@pump,38,100,0	duplicate(Culvert Entrance#n)	Culvert Entrance#h	3,3
 
 //MD_Putmob "2@pump" 0 0 0 0 20 HYDRA 0 0 2

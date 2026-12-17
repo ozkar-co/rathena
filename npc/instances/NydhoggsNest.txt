@@ -20,7 +20,7 @@
 //= 1.6 Added GM management NPCs. [Euphy]
 //============================================================ 
 
-nyd_dun02,100,201,3	script	Guardian Yggdrasil	111,8,8,{
+nyd_dun02,100,201,3	script	Guardian Yggdrasil::Yggdrasil Gatekeeper	111,8,8,{
 	if (ins_nyd == 0) {
 		mes "Un gran portal de piedra se alza ante ti. La escultura de un terrible dragón despliega sus alas de aspecto poderoso.";
 		next;
@@ -221,7 +221,7 @@ OnTouch_:
 	end;
 }
 
-mid_camp,271,299,3	script	Hist. Magnifier#edq	755,3,3,{
+mid_camp,271,299,3	script	Hist. Magnifier#edq::Historian Magnifier#edq	755,3,3,{
 	mes "[Historiador Magniffer]";
 	if (ins_nyd == 1) {
 		mes "Claro, el continente también tiene muchas aventuras interesantes... Hola, soy Magnifier, un historiador enviado por la corte real de Prontera.";
@@ -407,7 +407,7 @@ mid_camp,271,299,3	script	Hist. Magnifier#edq	755,3,3,{
 	}
 }
 
-prt_in,171,94,3	script	Asistente Naomi#edq	893,3,3,{
+prt_in,171,94,3	script	Asistente Naomi#edq::Assistant Naomi#edq	893,3,3,{
 	mes "[Asistente Naomi]";
 	set .@name$,strcharinfo(0);
 	if (ins_nyd == 3) {
@@ -710,7 +710,7 @@ splendide,240,164,3	script	Sighing Soldier#edq	461,3,3,{
 	}
 }
 
-spl_in01,109,60,3	script	Cmdte Lebiordirr#edq	435,3,3,{
+spl_in01,109,60,3	script	Cmdte Lebiordirr#edq::Commander Lebiordirr#edq	435,3,3,{
 	mes "[Comandante Lebiordirr]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 51) {
@@ -924,7 +924,7 @@ spl_in01,109,60,3	script	Cmdte Lebiordirr#edq	435,3,3,{
 	}
 }
 
-spl_in01,104,56,3	script	Ayudante Arioss#edq	437,3,3,{
+spl_in01,104,56,3	script	Ayudante Arioss#edq::Aide Arioss#edq	437,3,3,{
 	mes "[Ayudante Arioss]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 91) {
@@ -1072,21 +1072,21 @@ OnTouch_:
 	end;
 }
 
-spl_in01,101,52,5	script	Splendide Guardia#1_edq	447,1,1,{
+spl_in01,101,52,5	script	Splendide Guardia#1_edq::Splendide Guard#1_edq	447,1,1,{
 	mes "[Guardia Espléndido]";
 	if (isequipped(2782) == 1) mes "Esta es la oficina de Splendide. No actúes de manera grosera.";
 	else mes "AsíDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee";
 	close;
 }
 
-spl_in01,118,52,3	script	Splendide Guardia#2_edq	447,1,1,{
+spl_in01,118,52,3	script	Splendide Guardia#2_edq::Splendide Guard#2_edq	447,1,1,{
 	mes "[Guardia Espléndido]";
 	if (isequipped(2782) == 1) mes "Esta es la oficina de Splendide. No actúes de manera grosera.";
 	else mes "AsíDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee";
 	close;
 }
 
-man_in01,311,57,3	script	Etorr el Pulcro#edq	453,3,3,{
+man_in01,311,57,3	script	Etorr el Pulcro#edq::Neat Etorr#edq	453,3,3,{
 	mes "[Etorr el Pulcro]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 52) {
@@ -1296,21 +1296,21 @@ man_in01,311,57,3	script	Etorr el Pulcro#edq	453,3,3,{
 	}
 }
 
-man_in01,286,61,5	script	Manuk Guardia#1_edq	450,1,1,{
+man_in01,286,61,5	script	Manuk Guardia#1_edq::Manuk Guard#1_edq	450,1,1,{
 	mes "[Guardia Manuk]";
 	if (isequipped(2782) == 1) mes "Estoy vigilando a este prisionero Laphine. Déjame en paz.";
 	else mes "Klekod Oi Thekd Pheid Okei.";
 	close;
 }
 
-man_in01,295,61,3	script	Manuk Guardia#2_edq	450,1,1,{
+man_in01,295,61,3	script	Manuk Guardia#2_edq::Manuk Guard#2_edq	450,1,1,{
 	mes "[Guardia Manuk]";
 	if (isequipped(2782) == 1) mes "Estoy vigilando a este prisionero Laphine. Déjame en paz.";
 	else mes "Liek QUekdk Ohei Vue.";
 	close;
 }
 
-man_in01,291,62,3	script	Prisionero Laphine#edq	437,3,3,{
+man_in01,291,62,3	script	Prisionero Laphine#edq::Laphine Prisoner#edq	437,3,3,{
 	mes "[Prisionero Laphine]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 5) {
@@ -1921,7 +1921,7 @@ OnMyMobDead:
 	set .@map$, instance_mapname("2@nyd");
 	if (mobcount(.@map$,instance_npcname("nyd_2f_boss_enter_call")+"::OnMyMobDead") < 1) {
 		mapannounce .@map$, "Sombra de Nidhoggur: Guardián del Árbol del Mundo Yggdrasil... sus poderes están desapareciendo...",bc_map,"0x00ff99";
-		donpcevent instance_npcname("Arbol Mundo Yggdrasil#2F")+"::OnEnable";
+		donpcevent instance_npcname("World Tree Yggdrasil#2F")+"::OnEnable";
 		donpcevent instance_npcname("nyd_2f_boss_enter_call")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_boss_enter_logic")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_red_c")+"::OnDisable";
@@ -1955,7 +1955,7 @@ OnTimer180000:
 	end;
 }
 
-2@nyd,202,324,5	script	Arbol Mundo Yggdrasil#2F	437,3,3,{
+2@nyd,202,324,5	script	Arbol Mundo Yggdrasil#2F::World Tree Yggdrasil#2F	437,3,3,{
 	mes "[Arbol del Mundo Yggdrasil]";
 	mes "Gracias. Eres el salvador de los humanos y de la Tribu Laphine.";
 	next;
@@ -1993,11 +1993,11 @@ OnTimer180000:
 
 OnInstanceInit:
 OnDisable:
-	disablenpc instance_npcname("Arbol Mundo Yggdrasil#2F");
+	disablenpc instance_npcname("World Tree Yggdrasil#2F");
 	end;
 
 OnEnable:
-	enablenpc instance_npcname("Arbol Mundo Yggdrasil#2F");
+	enablenpc instance_npcname("World Tree Yggdrasil#2F");
 	mapannounce instance_mapname("2@nyd"), "Árbol del Mundo Yggdrasil: Lo hiciste bien. Haz que todos vayan al Círculo de Magia en el centro y prepárense para la destrucción del nido.",bc_map,"0x00ff99";
 	end;
 }

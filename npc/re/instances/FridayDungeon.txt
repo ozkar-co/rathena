@@ -38,7 +38,7 @@ gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 	case 0:
 	case 1:
 		mes "[Casarse Jay]";
-		mes "Lo siento, pero el período de inscripción para el" + .@md_name$ + "ha expirado.";
+		mes "Lo siento, pero el período de inscripción para el' + .@md_name$ + 'ha expirado.";
 		mes "Descansa mientras esperas a que la mazmorra esté disponible nuevamente.";
 		close;
 	case 2:
@@ -130,7 +130,7 @@ gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 	}
 	if (BaseLevel < 'mob[0]) {
 		mes "[Casarse Jay]";
-		mes "Tu nivel base es demasiado bajo para seleccionar esto, necesitas estar al nivel" + 'mob[0] + "o superior.";
+		mes "Tu nivel base es demasiado bajo para seleccionar esto, necesitas estar al nivel' + 'mob[0] + 'o superior.";
 		close;
 	}
 	close2;
@@ -342,7 +342,7 @@ OnTimer180000:	//3min before chest disappears
 
 
 //Merchant
-gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
+gef_tower,57,167,3	script	Coleccionista Am.#pa0829::Amateur Collector#pa0829	1_F_01,{
 	disable_items;
 	function F_equip_menu;
 	function F_enchant;
@@ -356,7 +356,7 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 		close;
 	}
 	mes "[Coleccionista Amateur]";
-	mes "Si me traes un" + mesitemlink(25235, false) + ", ¡puedo encantar un efecto maravilloso en tu accesorio!";
+	mes "Si me traes un' + mesitemlink(25235, false) + ', ¡puedo encantar un efecto maravilloso en tu accesorio!";
 	next;
 	switch( select( "¿Qué puedes hacer con la Piedra de Artesanía?", "Encantamiento de accesorio", "Reiniciar Encantamiento" ) ) {
 	case 1:
@@ -373,7 +373,7 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 		mes "Usando la Piedra de Artesanía, puedo encantar uno de tus accesorios con habilidades.";
 		next;
 		mes "[Coleccionista Amateur]";
-		mes "Necesito 10 x" + mesitemlink(25235, false) + "y 100,000 Zeny.";
+		mes "Necesito 10 x' + mesitemlink(25235, false) + 'y 100,000 Zeny.";
 		mes "No hay fracaso en el proceso de encantamiento.";
 		next;
 		mes "[Coleccionista Amateur]";
@@ -537,7 +537,7 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 		break;
 	default:
 		mes "[Coleccionista Amateur]";
-		mes "No puedo" + .@type_name$ + "esto" + mesitemlink(.@equip_id, false) + "accesorio.";
+		mes "No puedo' + .@type_name$ + 'esto' + mesitemlink(.@equip_id, false) + 'accesorio.";
 		close;
 	}
 
@@ -546,7 +546,7 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 		case 28483:	//Royal Ring Enchantment
 			if (.@equip_card[2] != 0) {
 				mes "[Coleccionista Amateur]";
-				mes "The " + mesitemlink(.@equip_id, false) + "ya tiene el encantamiento máximo.";
+				mes "The ' + mesitemlink(.@equip_id, false) + 'ya tiene el encantamiento máximo.";
 				mes "No puedo trabajar en esto más.";
 				close;
 			}
@@ -576,7 +576,7 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 			}
 			if (.@pos == 2) {
 				mes "[Coleccionista Amateur]";
-				mes "¿Estás seguro de mejorar el" + mesitemlink(.@equip_id, false) + "?";
+				mes "¿Estás seguro de mejorar el' + mesitemlink(.@equip_id, false) + '?";
 				mes "^0000FFNo hay ninguna posibilidad de fracaso^000000.";
 				next;
 				if (select( "Sí, por favor continúe", "Cancelar" ) == 2)
@@ -584,7 +584,7 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 			}
 			if (countitem(25235) < 10) {
 				mes "[Coleccionista Amateur]";
-				mes "Por favor tráeme 10 x" + mesitemlink(25235, false) + ".";
+				mes "Por favor tráeme 10 x' + mesitemlink(25235, false) + '.";
 				close;
 			}
 			if (Zeny < 100000) {
@@ -602,26 +602,26 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 			delequip .@slot;
 			specialeffect2 EF_REPAIRWEAPON;
 			mes "[Coleccionista Amateur]";
-			mes "The " + mesitemlink(.@equip_id, false) + "¡ha sido encantado!!";
+			mes "The ' + mesitemlink(.@equip_id, false) + '¡ha sido encantado!!";
 			getitem2 .@equip_id,1,1,0,0,.@equip_card[0],.@equip_card[1],.@equip_card[2],.@equip_card[3];
 			close;
 
 		default:	// Normal Accessory Enchantment
 			if (.@equip_card[3] != 0) {
 				mes "[Coleccionista Amateur]";
-				mes "The " + mesitemlink(.@equip_id, false) + "ya tiene un encantamiento.";
+				mes "The ' + mesitemlink(.@equip_id, false) + 'ya tiene un encantamiento.";
 				mes "No puedo trabajar en esto más.";
 				close;
 			}
 			mes "[Coleccionista Amateur]";
-			mes "¿Estás seguro de que quieres mejorar el" + mesitemlink(.@equip_id, false) + "?";
+			mes "¿Estás seguro de que quieres mejorar el' + mesitemlink(.@equip_id, false) + '?";
 			mes "^0000FFNo hay ninguna posibilidad de fracaso^000000.";
 			next;
 			if (select( "Sí, por favor continúe", "Cancelar") == 2)
 				end;
 			if (countitem(25235) < 10) {
 				mes "[Coleccionista Amateur]";
-				mes "Por favor tráeme 10 x" + mesitemlink(25235, false) + ".";
+				mes "Por favor tráeme 10 x' + mesitemlink(25235, false) + '.";
 				close;
 			}
 			if (Zeny < 100000) {
@@ -640,7 +640,7 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 			.@enchant = F_enchant(1);
 			specialeffect2 EF_REPAIRWEAPON;
 			mes "[Coleccionista Amateur]";
-			mes "The " + mesitemlink(.@equip_id, false) + "ha sido encantado con" + mesitemlink(.@enchant, false) + ".";
+			mes "The ' + mesitemlink(.@equip_id, false) + 'ha sido encantado con' + mesitemlink(.@enchant, false) + '.";
 			getitem2 .@equip_id,1,1,0,0,.@equip_card[0],.@equip_card[1],.@equip_card[2],.@enchant;
 			close;
 		}
@@ -656,19 +656,19 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 		}
 		if (.@equip_card[.@pos] == 0) {
 			mes "[Coleccionista Amateur]";
-			mes "The " + mesitemlink(.@equip_id, false) + "no está en su máximo encantamiento.";
+			mes "The ' + mesitemlink(.@equip_id, false) + 'no está en su máximo encantamiento.";
 			mes "No puedo restablecer este accesorio.";
 			close;
 		}
 		mes "[Coleccionista Amateur]";
-		mes "Todos los efectos encantados serán eliminados de" + mesitemlink(.@equip_id, false) + "?";
-		mes "^FF0000Hay una" + .@success + "% de probabilidad de éxito. ¡El accesorio será destruido si el reinicio falla!^000000";
+		mes "Todos los efectos encantados serán eliminados de' + mesitemlink(.@equip_id, false) + '?";
+		mes "^FF0000Hay una' + .@success + '% de probabilidad de éxito. ¡El accesorio será destruido si el reinicio falla!^000000";
 		next;
 		if (select( "Volveré más tarde", "Por favor, proceda") == 1)
 			end;
 		if (countitem(25235) < 10) {
 			mes "[Coleccionista Amateur]";
-			mes "Por favor tráeme 10 x" + mesitemlink(25235, false) + "";
+			mes "Por favor tráeme 10 x' + mesitemlink(25235, false) + '";
 			close;
 		}
 		if (Zeny < 100000) {
@@ -694,7 +694,7 @@ gef_tower,57,167,3	script	Coleccionista Am.#pa0829	1_F_01,{
 		specialeffect2 EF_REPAIRWEAPON;
 		mes "[Coleccionista Amateur]";
 		mes "He tenido éxito.";
-		mes "The " + mesitemlink(.@equip_id, false) + "ha sido inicializado.";
+		mes "The ' + mesitemlink(.@equip_id, false) + 'ha sido inicializado.";
 		getitem2 .@equip_id,1,1,0,0,.@equip_card[0],.@equip_card[1],0,0;
 		close;
 	}

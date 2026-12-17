@@ -8,7 +8,7 @@
 //= 1.0 First Version. [Capuche]
 //============================================================
 
-te_aldecas1,226,34,3	script	Herrero Cano#tegod01	4_M_RACHMAN1,{
+te_aldecas1,226,34,3	script	Herrero Cano#tegod01::Blacksmith Cano#tegod01	4_M_RACHMAN1,{
 	if (checkweight(1201,1) == 0) {
 		mes "Tienes demasiados objetos para continuar con la misión.";
 		mes "Por favor, aligera tu carga e inténtalo de nuevo.";
@@ -72,7 +72,7 @@ te_aldecas1,226,34,3	script	Herrero Cano#tegod01	4_M_RACHMAN1,{
 					mes "... así que... hagamos el trabajo.";
 					mes "Antes de que las chicas nos encuentren...";
 					next;
-					mes "[" + strcharinfo(0) + "]";
+					mes "[' + strcharinfo(0) + ']";
 					mes "¿Las chicas... ?";
 					next;
 					mes "["+ .@npc_name$ +"]";
@@ -85,7 +85,7 @@ te_aldecas1,226,34,3	script	Herrero Cano#tegod01	4_M_RACHMAN1,{
 					mes "¡No!";
 					mes "¡Ellos están aquí..!!";
 					next;
-					mes "[" + strcharinfo(0) + "]";
+					mes "[' + strcharinfo(0) + ']";
 					mes "Déjamelo a mí.";
 					next;
 					mes "^4d4dff!- Instrucción -!";
@@ -432,7 +432,7 @@ OnReset:// gm Initialization
 	$@2012_tegirls_alde01 = 0;
 	.npc_name$ = "";
 	enablenpc "aldeg-1-11_aldeg-1-15#te";
-	enablenpc "Herrero Cano#tegod01";
+	enablenpc "Blacksmith Cano#tegod01";
 	stopnpctimer;
 	end;
 
@@ -556,7 +556,7 @@ OnTimer4240000:
 
 OnTimer4243000:
 	mapannounce "te_aldecas1","You've failed to recapture the fortress. Cano is now gone.",bc_map,"0x00ff00",FW_NORMAL,12;
-	disablenpc "Herrero Cano#tegod01";
+	disablenpc "Blacksmith Cano#tegod01";
 	callsub S_EventOff;// clear setnpcdisplay
 	.npc_name$ = "";
 	stopnpctimer;

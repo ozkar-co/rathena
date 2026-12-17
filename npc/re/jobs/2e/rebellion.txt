@@ -9,7 +9,7 @@
 //= 1.1 Syntax change. [Capuche]
 //============================================================
 
-moc_fild12,261,318,3	script	Hombre sospechoso	4_M_MOCASS2,2,2,{
+moc_fild12,261,318,3	script	Hombre sospechoso#rb::Suspicious Man	4_M_MOCASS2,2,2,{
 	end;
 OnTouch:
 	if (Class == Job_Gunslinger && BaseLevel >= 99 && JobLevel >= 70) {
@@ -98,13 +98,13 @@ einbroch,54,97,3	script	Bouncer	4_M_REBELLION,{
 	}
 }
 
-job_gun,68,33,3	script	Rebellion implacable	4_F_REBELLION,{
+job_gun,68,33,3	script	Rebellion implacable::Ruthless Rebellion	4_F_REBELLION,{
 	mes "[Despiadado Rebellion]";
 	mes "¿Sabes usar un arma?";
 	close;
 }
 
-job_gun,78,33,3	script	Gunslinger sospechoso	4_M_JOB_BLACKSMITH,{
+job_gun,78,33,3	script	Gunslinger sospechoso::Suspicious Gunslinger	4_M_JOB_BLACKSMITH,{
 	mes "[Sospechoso Gunslinger]";
 	mes "...";
 	next;
@@ -113,14 +113,14 @@ job_gun,78,33,3	script	Gunslinger sospechoso	4_M_JOB_BLACKSMITH,{
 	close;
 }
 
-job_gun,74,24,6	script	Hombre borracho	4_M_LIEMAN,{
+job_gun,74,24,6	script	Hombre borracho::Drunken Man	4_M_LIEMAN,{
 	mes "[hombre borracho]";
 	mes "*Hipo* Oh, soy el dueño aquí.";
 	mes "Oh, espera, ¿estoy en el pub o en otro lugar? Zzz...";
 	close;
 }
 
-job_gun,64,33,6	script	Hombre ansioso	4_M_ALCHE_A,{
+job_gun,64,33,6	script	Hombre ansioso::Anxious Man	4_M_ALCHE_A,{
 	mes "[hombre ansioso]";
 	mes "Quizás estoy en el lugar equivocado. Este lugar no parece un pub.";
 	close;
@@ -483,8 +483,8 @@ job_gun,165,18,0	script	Controlador del horno#1	CLEAR_NPC,{
 				close;
 			}
 			mes "Inicializando el controlador del horno ZX-3100...";
-			disablenpc "Furnace Controller#1";
-			donpcevent "Furnace Controller#2::OnStart";
+			disablenpc "Controlador del horno#1";
+			donpcevent "Controlador del horno#2::OnStart";
 			close;
 		}
 	}
@@ -492,7 +492,7 @@ job_gun,165,18,0	script	Controlador del horno#1	CLEAR_NPC,{
 	close;
 }
 
-job_gun,214,36,0	script	Yunque automático#1	CLEAR_NPC,{
+job_gun,214,36,0	script	Yunque automático#1::Auto Anvil#1	CLEAR_NPC,{
 	if (Class != Job_Gunslinger) {
 		mes "Sólo el usuario autorizado puede realizar la operación.";
 		close;
@@ -535,7 +535,7 @@ job_gun,165,18,0	script	Controlador del horno#2	CLEAR_NPC,{
 	close;
 
 OnStart:
-	enablenpc "Furnace Controller#2";
+	enablenpc "Controlador del horno#2";
 	sleep 3000;
 	mapannounce "pistola_trabajo","Controlador del horno: Dragando un molde del horno... Trabajadores, esperen en la línea de producción.",bc_map,"0x00ff44";
 	sleep 500;
@@ -558,15 +558,15 @@ OnStart:
 	sleep 2000;
 	mapannounce "pistola_trabajo","Controlador del horno: Finalizando la operación... Entrando en modo de espera en 15 segundos.",bc_map,"0x00ff44";
 	sleep 15000;
-	disablenpc "Furnace Controller#2";
-	enablenpc "Furnace Controller#1";
+	disablenpc "Controlador del horno#2";
+	enablenpc "Controlador del horno#1";
 	end;
 OnInit:
-	disablenpc "Furnace Controller#2";
+	disablenpc "Controlador del horno#2";
 	end;
 }
 
-job_gun,130,31,0	script	Horno de calentamiento#3	CLEAR_NPC,{
+job_gun,130,31,0	script	Horno de calentamiento#3::Heating Furnace#3	CLEAR_NPC,{
 	end;
 OnStart:
 	specialeffect EF_FIREPILLAR;
@@ -574,10 +574,10 @@ OnStart:
 	specialeffect EF_FIREPILLARBOMB;
 	end;
 }
-job_gun,136,31,0	duplicate(Horno de calentamiento#3)	Horno de calentamiento#4	CLEAR_NPC
-job_gun,141,31,0	duplicate(Horno de calentamiento#3)	Horno de calentamiento#5	CLEAR_NPC
+job_gun,136,31,0	duplicate(Heating Furnace#3)	Horno de calentamiento#4::Heating Furnace#4	CLEAR_NPC
+job_gun,141,31,0	duplicate(Heating Furnace#3)	Horno de calentamiento#5::Heating Furnace#5	CLEAR_NPC
 
-job_gun,120,138,3	script	Iván Sidorenko#1	4_M_REBELLION,{
+job_gun,120,138,3	script	Iván Sidorenko#1::Ivan Sidorenko#1	4_M_REBELLION,{
 	if (Class != Job_Gunslinger) {
 		mes "[Ivan Sidorenko]";
 		mes "Esta es el área de prueba de tiro, no puedes venir aquí como quieras.";
@@ -725,7 +725,7 @@ OnMyMobDead:
 	end;
 }
 
-job_gun,220,132,3	script	Iván Sidorenko#2	10062,{
+job_gun,220,132,3	script	Iván Sidorenko#2::Ivan Sidorenko#2	10062,{
 	if (!checkweight(1201,1)) {
 		mes "Tienes demasiados elementos, redúcelos para continuar.";
 		close;
@@ -793,7 +793,7 @@ job_gun,220,132,3	script	Iván Sidorenko#2	10062,{
 
 job_gun,220,138,4	shop	Prop Vending Machine	2_VENDING_MACHINE1,13210:-1,13211:-1,13212:-1,13213:-1,13214:-1,7663:-1,7664:-1,7665:-1
 
-job_gun,216,138,4	script	Mayordomo Karlex	1_M_01,{
+job_gun,216,138,4	script	Mayordomo Karlex::Butler Karlex	1_M_01,{
 	mes "[Mayordomo Karlex]";
 	mes "Utilice este almacenamiento temporal para mantener sus artículos seguros mientras realiza la prueba de Avance.";
 	next;

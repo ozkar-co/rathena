@@ -267,7 +267,7 @@ prt_cas_q,21,39,3	script	Nihil M. Heine#ep162_01	4_EP16_NIHIL,{
 		next;
 		select("¿Qué fue?");
 		mes "[Spica]";
-		mes "" + strcharinfo(0) + ".";
+		mes "' + strcharinfo(0) + '.";
 		mes "Dado que estás desempeñando un papel importante, también necesitas saberlo.";
 		mes "Algo extremadamente importante para nuestra familia ha sido robado.";
 		cutin "ep16_spica_nerius01.bmp",1;
@@ -298,7 +298,7 @@ prt_cas_q,21,39,3	script	Nihil M. Heine#ep162_01	4_EP16_NIHIL,{
 		mes "Y por las manos que nos faltan...";
 		next;
 		mes "[Nihil]";
-		mes "" + strcharinfo(0) + ".";
+		mes "' + strcharinfo(0) + '.";
 		mes "Me siento tan afortunado de que estés con nosotros.";
 		mes "Por favor, acompañe a la señorita Spica.";
 		next;
@@ -322,7 +322,7 @@ prt_cas_q,21,39,3	script	Nihil M. Heine#ep162_01	4_EP16_NIHIL,{
 		cutin "ep16_spica_nerius07.bmp",1;
 		mes "[Spica]";
 		mes "Para ese asunto, por favor confíe en el siguiente líder de la familia Nerius.";
-		mes "Then " + strcharinfo(0) + ", vienes a^4d4dffAeropuerto Yuno^000000.";
+		mes "Then ' + strcharinfo(0) + ', vienes a^4d4dffAeropuerto Yuno^000000.";
 		mes "Continuaremos nuestra conversación allí.";
 		erasequest 7734;// Arrest
 		setquest 7735;// Secret Action 2
@@ -397,7 +397,7 @@ prt_cas_q,23,36,3	script	Spica Nerius#ep162_01	4_EP16_SPICA,{
 		next;
 		mes "[Nihil]";
 		mes "El problema es hacia dónde se dirige ese chambelán. Independientemente de su destino final, será bastante difícil para Crux solo.";
-		mes "" + strcharinfo(0) + ", ¿podrías ir a buscar refuerzos, por favor?";
+		mes "' + strcharinfo(0) + ', ¿podrías ir a buscar refuerzos, por favor?";
 		cutin "ep16_nihi_miseria_heine01.bmp",2;
 		next;
 		cutin "ep16_skia_shadow04.bmp",0;
@@ -571,7 +571,7 @@ prt_cas_q,18,37,5	script	Skia Nerius#ep162_01	4_EP16_SKIA,{
 		cloakoffnpcself( "Kronecker G. Heine#ep162" );
 		mes "[Kronecker]";
 		mes "Hmm. Las estimadas hijas de la familia Nerius también están aquí.";
-		mes "En primer lugar," + strcharinfo(0) + "He venido a mostrarte mi gratitud.";
+		mes "En primer lugar,' + strcharinfo(0) + 'He venido a mostrarte mi gratitud.";
 		cutin "ep16_kronecker_granz_heine.bmp",2;
 		next;
 		mes "[Kronecker]";
@@ -610,7 +610,7 @@ prt_cas_q,18,37,5	script	Skia Nerius#ep162_01	4_EP16_SKIA,{
 		next;
 		mes "[Kronecker]";
 		mes "Hmm, déjame dejar de hablar de cosas privadas.";
-		mes "Yo tengo" + strcharinfo(0) + "venir a compensar";
+		mes "Yo tengo' + strcharinfo(0) + 'venir a compensar";
 		next;
 		mes "[Kronecker]";
 		mes "Esto podría ser una pequeña recompensa considerando lo que has hecho por nosotros.";
@@ -637,7 +637,7 @@ prt_cas_q,18,37,5	script	Skia Nerius#ep162_01	4_EP16_SKIA,{
 		mes "[Spica]";
 		mes "¿Skia?";
 		mes "¿Por qué no tienes una conversación tranquila conmigo?";
-		mes "" + strcharinfo(0) + "Parece que la mayoría de las cosas están arregladas. Ahora me iré con mi pobre hermana.";
+		mes "' + strcharinfo(0) + 'Parece que la mayoría de las cosas están arregladas. Ahora me iré con mi pobre hermana.";
 		next;
 		cutin "ep16_skia_nerius03.bmp",0;
 		mes "[Skia]";
@@ -720,8 +720,8 @@ lighthalzen,202,167,5	script	Skia#ep162_n	4_EP16_SKIA,{
 }
 
 // Event Top Side
-lighthalzen,177,294,5	duplicate(dummy_cloaked_npc)	Hombre#ep162_01	1_M_01
-lighthalzen,179,293,1	duplicate(dummy_cloaked_npc)	Científico#ep162_01	4_LGTSCIENCE
+lighthalzen,177,294,5	duplicate(dummy_cloaked_npc)	Hombre#ep162_01::Man#ep162_01	1_M_01
+lighthalzen,179,293,1	duplicate(dummy_cloaked_npc)	Científico#ep162_01::Scientist#ep162_01	4_LGTSCIENCE
 
 lighthalzen,186,293,0	script	#ep162_evt01	HIDDEN_WARP_NPC,2,2,{
 	end;
@@ -775,7 +775,7 @@ OnTouch:
 }
 
 // Event Right Side
-lighthalzen,307,265,5	duplicate(dummy_cloaked_npc)	Mercenario sospech.#ep	3454
+lighthalzen,307,265,5	duplicate(dummy_cloaked_npc)	Mercenario sospech.#ep::Suspicious mercenary#ep	3454
 lighthalzen,305,264,6	duplicate(dummy_cloaked_npc)	Crux#ep162_02	4_EP16_CRUX
 
 lighthalzen,306,267,5	script	Skia#ep162_04	4_EP16_SKIA,{
@@ -798,7 +798,7 @@ OnInit:
 	end;
 }
 
-lighthalzen,309,263,3	script	Hombre#ep162_02	1_M_01,{
+lighthalzen,309,263,3	script	Hombre#ep162_02::Man#ep162_02	1_M_01,{
 	if (terra_gloria_main != 5)
 		npctalk "Hey, what are you looking at? Go away!", "", bc_self;
 	else {
@@ -969,7 +969,7 @@ lhz_in02,239,148,4	script	Philopontess#ep162_01	4_M_PHILOFONTES,{
 			next;
 			cutin "ep16_tes01.bmp",2;
 			mes "[Tess]";
-			mes "" + strcharinfo(0) + "No estoy seguro de cuánto sabes sobre esto. La situación política en Schwaltzvalt no es buena.";
+			mes "' + strcharinfo(0) + 'No estoy seguro de cuánto sabes sobre esto. La situación política en Schwaltzvalt no es buena.";
 			next;
 			mes "[Tess]";
 			mes "Si recuerdas el colapso del Ala Secreta, tal vez sabrás mucho sobre ello.";
@@ -1039,7 +1039,7 @@ lhz_in02,239,148,4	script	Philopontess#ep162_01	4_M_PHILOFONTES,{
 		next;
 		mes "[Tess]";
 		mes "Pero aquí, si es necesario, necesitamos la ayuda del aventurero ... ¿Cómo te llamas?";
-		mes "" + strcharinfo(0) + ", se requiere su cooperación.";
+		mes "' + strcharinfo(0) + ', se requiere su cooperación.";
 		next;
 		select("Estoy bien.");
 		mes "[Tess]";
@@ -1062,12 +1062,12 @@ lhz_in02,239,148,4	script	Philopontess#ep162_01	4_M_PHILOFONTES,{
 		mes "[Tess]";
 		mes "Sabes bastante sobre ello.";
 		mes "Por supuesto, espero algo de entusiasmo.";
-		mes "Por eso necesitamos" + strcharinfo(0) + ".";
+		mes "Por eso necesitamos' + strcharinfo(0) + '.";
 		next;
 		cutin "ep16_tes01.bmp",2;
 		mes "[Tess]";
 		mes "Dado que nos odian, no ha habido progreso en la negociación. Ese es el problema.";
-		mes "Esta vez," + strcharinfo(0) + "y la familia real está con nosotros. Así que el presidente piensa que tenemos una gran oportunidad.";
+		mes "Esta vez,' + strcharinfo(0) + 'y la familia real está con nosotros. Así que el presidente piensa que tenemos una gran oportunidad.";
 		next;
 		cutin "ep16_tes02.bmp",2;
 		mes "[Tess]";
@@ -1101,18 +1101,18 @@ lhz_in02,239,148,4	script	Philopontess#ep162_01	4_M_PHILOFONTES,{
 		next;
 		cutin "ep16_tes01.bmp",2;
 		mes "[Tess]";
-		mes "Y entonces," + strcharinfo(0) + "Me gustaría explicar nuestro horario ...";
+		mes "Y entonces,' + strcharinfo(0) + 'Me gustaría explicar nuestro horario ...";
 		next;
 		cutin "ep16_spica_nerius05.bmp",0;
 		mes "[Spica]";
 		mes "No tenemos otra opción.";
 		mes "Dicen que tiene que ser tú. Nadie más ...";
-		mes "" + strcharinfo(0) + "... ¿Nos ayudarás?";
+		mes "' + strcharinfo(0) + '... ¿Nos ayudarás?";
 		next;
 		select("Una vez que comenzamos, tenemos que terminarlo.");
 		cutin "ep16_spica_nerius07.bmp",0;
 		mes "[Spica]";
-		mes "Haha. " + strcharinfo(0) + "Nunca me decepcionas.";
+		mes "Haha. ' + strcharinfo(0) + 'Nunca me decepcionas.";
 		mes "Pero no puedo abandonar mi asiento por mucho tiempo.";
 		mes "Lamento no poder estar contigo hasta el final de esta misión.";
 		npctalk "But I'm sure that person is doing well ...", "Spica Nerius#ep162_02", bc_self;
@@ -1120,7 +1120,7 @@ lhz_in02,239,148,4	script	Philopontess#ep162_01	4_M_PHILOFONTES,{
 		cutin "ep16_tes01.bmp",2;
 		mes "[Tess]";
 		mes "Entonces vuelves, princesa.";
-		mes "" + strcharinfo(0) + ". Por favor, conozca^4d4dffLazy^000000en^4d4dffEinbroch^000000y trabajar con él. Es un negociador que hemos preparado.";
+		mes "' + strcharinfo(0) + '. Por favor, conozca^4d4dffLazy^000000en^4d4dffEinbroch^000000y trabajar con él. Es un negociador que hemos preparado.";
 		next;
 		mes "[Tess]";
 		mes "Un agente llamado ^4d4dffLazy^000000 te estará esperando en la estación de tren ^4d4dffEinbroch^000000.";
@@ -1144,7 +1144,7 @@ lhz_in02,239,148,4	script	Philopontess#ep162_01	4_M_PHILOFONTES,{
 		mes "Tengo que confiar en que te reúnas con ^4d4dffLazy en Einbroch^000000... Para otros asuntos, regresaré al palacio y los manejaré con el príncipe de la familia Heine.";
 		next;
 		mes "[Spica]";
-		mes "Then, " + strcharinfo(0) + ".";
+		mes "Then, ' + strcharinfo(0) + '.";
 		mes "Te deseo fortuna en la guerra.";
 		mes "Crux, volvamos.";
 		erasequest 7736;// Small differences between sightseeing and secret bussiness
@@ -1175,7 +1175,7 @@ einbroch,239,269,0	script	#16nego15	HIDDEN_WARP_NPC,3,0,{
 	end;
 OnTouch:
 	if (terra_gloria_main > 9)
-		cloakonnpcself( "Unusual person#16nego01" );
+		cloakonnpcself( "Persona inusual#16nego01" );
 	end;
 }
 einbroch,226,276,0	duplicate(#16nego15)	#16nego16	HIDDEN_WARP_NPC,3,0
@@ -1193,7 +1193,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "Yuno~ Visita Yuno~ Si naciste como humano, ve a Yuno~ Si has llegado a Schwaltzvalt, ve a Yuno~ Si estás respirando, ve a Yuno~";
 		emotion ET_BLABLA;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Me dijeron que me encontrara con el agente de las Alas Secretas. ¿Podría ser esa persona? Bueno, de ninguna manera...";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Looks like every moment will be painful if I am together with him.. It must not be him.", bc_self;
 		next;
@@ -1201,14 +1201,14 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "¡¡Yo! ¡Encantado de conocerte!";
 		emotion ET_SURPRISE;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No, nunca debería ser él... Ignorémoslo por ahora.";
 		emotion ET_THINK, playerattached();
 		next;
 		mes "[???]";
 		mes "Un herón se traga un pez solo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿La garza quiere beber agua?";
 		emotion ET_QUESTION, playerattached();
 		next;
@@ -1217,15 +1217,15 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "En ese caso, deberías decir 'Una garza esconde su secreto en las alas'. ¿No lo escuchaste antes de irte?";
 		npctalk "I mean, my code name is Heron.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Debes de estar confundiéndome con otra persona...";
 		next;
 		mes "[???]";
-		mes "" + strcharinfo(0) + "¿No eres tú...? ¡Debe ser tú! ¿Por qué finges que no lo eres?";
+		mes "' + strcharinfo(0) + '¿No eres tú...? ¡Debe ser tú! ¿Por qué finges que no lo eres?";
 		emotion ET_QUESTION;
 		next;
-		mes "[" + strcharinfo(0) + "]";
-		mes "Soy yo." + strcharinfo(0) + "esa persona. Pero...";
+		mes "[' + strcharinfo(0) + ']";
+		mes "Soy yo.' + strcharinfo(0) + 'esa persona. Pero...";
 		next;
 		cutin "16lei_01.bmp",2;
 		mes "[???]";
@@ -1234,7 +1234,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "[???]";
 		mes "Se me ha asignado a esta misión contigo. Tenemos que pedir cooperación a la Rebelión.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Si eres perezoso, debes ser el agente de las Alas Secretas. ¿Verdad?";
 		emotion ET_SWEAT, playerattached();
 		next;
@@ -1243,7 +1243,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "¡Cállate~ No debes decir esa palabra en un lugar público como este! ¡Siempre debes tener cuidado! ¡Recuerda que estamos en medio de una misión!";
 		npctalk "I taught my code name 'Heron' to them and you don't know that! Who was in charge of this communication? A drug user?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí, sí.";
 		emotion ET_SWEAT, playerattached();
 		next;
@@ -1266,7 +1266,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Por cierto, ¿cómo estás? ¿Has estado en Arunafeltz?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, sí. Más o menos...";
 		next;
 		mes "[Perezoso]";
@@ -1285,7 +1285,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Por cierto, ¿qué estamos haciendo aquí? ¿No se supone que debemos reunirnos en ^0000cdEinbech^000000? He estado esperando mucho tiempo y vine aquí. Y te encontré aquí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Me dijeron que viniera aquí.";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -1301,7 +1301,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Apresurémonos. Tenemos un largo camino por recorrer.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿A dónde vamos ahora?";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -1318,7 +1318,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Solo estoy diciendo que siento que es peligroso. No quiero decir que realmente será peligroso. Cálmate.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Si estamos negociando con la Rebelión, ¿por qué vamos a Einbech en lugar de Einbroch?";
 		next;
 		mes "[Perezoso]";
@@ -1346,7 +1346,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "Deberíamos darles un sentido de disculpa y una promesa de esperanza en el futuro. Al mismo tiempo, ^0000cdtenemos que relajar su mente y prometer con ellos cooperar en los asuntos futuros^000000...";
 		npctalk "We have to do it alone.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Solo con escucharlo, suena realmente difícil.";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -1357,7 +1357,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "En fin, pensaremos en el método en nuestro camino. Confía en mí y sígueme. Nada es imposible mientras confíes en mí. Puedes confiar en mí en cualquier situación.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No tengo mucha fe en ti.";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -1365,7 +1365,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "Está bien, porque confío en mí mismo. De todas estas personas en este gran mundo, yo soy el único en quien confío. Así que solo sígueme.";
 		emotion ET_BEST;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tienes gran fe en ti mismo.";
 		next;
 		cutin "16lei_01.bmp",2;
@@ -1384,7 +1384,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "Por supuesto, necesitas la capacidad para respaldar tu confianza. No puedes confiar en nada sin pruebas.";
 		emotion ET_BEST;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Después de escuchar lo que dijiste, no confío plenamente en ti. Pero siento que tengo que confiar en ti.";
 		next;
 		cutin "16lei_01.bmp",2;
@@ -1395,7 +1395,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Vamos. Por aquí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡La puerta de los boletos está allá! Tenemos que pagar por el tren. ¿Estás diciendo que vamos a caminar hasta allí?";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -1403,7 +1403,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "¡Vaya! ¡Cálmate! Por supuesto que vamos a tomar un tren. En un lugar especial y de una manera especial.";
 		emotion ET_FRET;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Un viaje gratis? ¿Por qué?";
 		npctalk "Please don't brand it as a free ride.", "", bc_self;
 		next;
@@ -1418,7 +1418,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Pero estamos en medio de una misión. Ya ha comenzado. Es una especie de emergencia. Así que tenemos que estar tensos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Realmente no entiendo la relación entre estar tenso y el viaje gratis.";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -1429,7 +1429,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		close2;
 		navigateto( "einbroch",267,268,NAV_NONE,1 );
 		cutin "",255;
-		cloakonnpcself( "Unusual person#16nego01" );
+		cloakonnpcself( "Persona inusual#16nego01" );
 		cloakoffnpcself( "Lazy#16nego06" );
 		end;
 	}
@@ -1440,7 +1440,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		close2;
 		navigateto( "einbroch",267,268,NAV_NONE,1 );
 		cutin "",255;
-		cloakonnpcself( "Unusual person#16nego01" );
+		cloakonnpcself( "Persona inusual#16nego01" );
 		cloakoffnpcself( "Lazy#16nego06" );
 		end;
 	}
@@ -1450,7 +1450,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "¡Hace mucho que no nos vemos! Me voy a otro lugar de misión. ¿Entendido? ¡Nos vemos luego!";
 		close2;
 		cutin "",255;
-		cloakonnpcself( "Unusual person#16nego01" );
+		cloakonnpcself( "Persona inusual#16nego01" );
 		end;
 	}
 	if (terra_gloria_main < 17) {
@@ -1459,7 +1459,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 		mes "¿Estás bien para estar aquí ahora?";
 		close2;
 		cutin "",255;
-		cloakonnpcself( "Unusual person#16nego01" );
+		cloakonnpcself( "Persona inusual#16nego01" );
 		end;
 	}
 	cutin "16lei_01.bmp",2;
@@ -1467,7 +1467,7 @@ einbroch,239,269,3	script	Persona inusual#16nego01	4_M_LAZY,{
 	mes "¡Hace mucho que no nos vemos! Me voy a otro lugar de misión. ¿Entendido? ¡Nos vemos luego!";
 	close2;
 	cutin "",255;
-	cloakonnpcself( "Unusual person#16nego01" );
+	cloakonnpcself( "Persona inusual#16nego01" );
 	end;
 
 OnInit:
@@ -1475,7 +1475,7 @@ OnInit:
 	end;
 }
 
-einbroch,270,267,5	script	Agujero muy chico#16nego0	4_CRACK,5,5,{
+einbroch,270,267,5	script	Agujero muy chico#16nego0::Very small hole#16nego0	4_CRACK,5,5,{
 	if (terra_gloria_main != 10 && terra_gloria_main != 11) {
 		cloakonnpcself( "Very small hole#16nego0" );
 		cloakonnpcself( "Lazy#16nego06" );
@@ -1505,7 +1505,7 @@ einbroch,270,268,3	script	Lazy#16nego06	4_M_LAZY,{
 	mes "[Perezoso]";
 	mes "Vamos a tomar un tren aquí. ¿Ves ^0000cdun agujero muy pequeño^000000 en la alcantarilla allá abajo?";
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "¿Es esto... un ^0000cdagujeroperro^000000? Escuché que las Alas Secretas son una oficina ejecutiva del Presidente. ¿Por qué eres tan necesitado?";
 	unittalk getcharid(3), "" + strcharinfo(0) + " : I can't believe it. This is not what I imagined.", bc_self;
 	next;
@@ -1516,14 +1516,14 @@ einbroch,270,268,3	script	Lazy#16nego06	4_M_LAZY,{
 	npctalk "Your imagination? Seems like you've read too much novels.", "", bc_self;
 	next;
 	emotion ET_FRET;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "Quiero decir, ¿por qué tienes que pasar por un lugar como este? ¿No te pagan ningún costo por la actividad? Quizás a su excelencia no le importe toda tu comodidad.";
 	next;
 	cutin "16lei_02.bmp",2;
 	mes "[Perezoso]";
 	mes "No es cierto. Recibimos un pase gratuito para usar todos los medios de transporte en este continente. Incluyen dirigible, tren y teletransporte, etc.";
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "Entonces, ¿por qué tienes que pasar por un lugar como este?";
 	next;
 	cutin "16lei_01.bmp",2;
@@ -1585,7 +1585,7 @@ einbech,46,208,3	script	Lazy#16nego01	4_M_LAZY,{
 		npctalk "It's a national secret.", "", bc_self;
 		next;
 		emotion ET_SWEAT, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "......";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -1593,7 +1593,7 @@ einbech,46,208,3	script	Lazy#16nego01	4_M_LAZY,{
 		mes "¡Oye! Acabo de contar un chiste antes de empezar la misión. ¿Ni siquiera puedes aceptarlo?";
 		npctalk "Look at your face now! Don't look at me like that~", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Estoy un poco nervioso. Una negociación...";
 		next;
 		cutin "16lei_01.bmp",2;
@@ -1609,7 +1609,7 @@ einbech,46,208,3	script	Lazy#16nego01	4_M_LAZY,{
 		mes "Eres conocido como un héroe en este continente de Midgard y un símbolo de confianza. Si vienes conmigo, la Rebelión será menos obstinada con nosotros. Una vez que ganemos su confianza, todo saldrá bien.";
 		next;
 		emotion ET_BEST;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Hablando así con esa ropa, no te ves muy persuasivo.";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -1624,21 +1624,21 @@ einbech,46,208,3	script	Lazy#16nego01	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Yuno es un lugar muy agradable. Tengo un sueño de comprar un edificio allí después de la jubilación y pasar mis años dorados cómodamente.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿No eligen normalmente un resort como Comodo durante años dorados?";
 		next;
 		cutin "16lei_03.bmp",2;
 		mes "[Perezoso]";
 		mes "Oh, no me gusta la playa. Vi el mar todos los días cuando era joven. Ahora estoy harto de su olor salado. Para alejarme del mar, solía tener un sueño de convertirme en capitán de dirigible.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Si querías convertirte en piloto, ¿por qué te hiciste agente secreto?";
 		next;
 		mes "[Perezoso]";
 		mes "No puedo decírtelo. Es confidencial.";
 		next;
 		emotion ET_SWEAT, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Ya veo.";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : I never expected.", bc_self;
 		next;
@@ -1647,7 +1647,7 @@ einbech,46,208,3	script	Lazy#16nego01	4_M_LAZY,{
 		mes "Oh, cuando regreses después de la misión, puedes comprar un boleto de tren y mostrárselo al empleado en la estación de tren. Pero para mí es gratis.";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : I have a favor to ask of you. Please let me hit you once.", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, ¿a dónde deberíamos ir ahora?";
 		next;
 		cutin "16lei_01.bmp",2;
@@ -1709,7 +1709,7 @@ einbech,88,114,0	duplicate(#16negobok08)	#16negobok09	HIDDEN_WARP_NPC,5,5
 einbech,76,111,0	duplicate(#16negobok08)	#16negobok10	HIDDEN_WARP_NPC,5,5
 
 einbech,74,130,5	duplicate(dummy_cloaked_npc)	Pila enorme#16nego01	4_SOIL
-einbech,74,130,5	duplicate(dummy_cloaked_npc)	Persona derrumbada#16nego	4_M_FALLENGONY
+einbech,74,130,5	duplicate(dummy_cloaked_npc)	Persona derrumbada#16nego::Collapsed person#16nego	4_M_FALLENGONY
 
 einbech,76,131,3	script	Lazy#16nego02	4_M_LAZY,{
 	if (terra_gloria_main == 12) {
@@ -1718,7 +1718,7 @@ einbech,76,131,3	script	Lazy#16nego02	4_M_LAZY,{
 		mes "Espera. Detente ahí mismo. Alguien está acostado aquí. No lo pises. ¡Oye, ten cuidado!";
 		next;
 		emotion ET_HUK, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Es esto un humano?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : How come?", bc_self;
 		next;
@@ -1734,7 +1734,7 @@ einbech,76,131,3	script	Lazy#16nego02	4_M_LAZY,{
 		mes "Wow... Creo que hoy es un día de suerte. Esta misión va a ser más fácil de lo que pensábamos.";
 		next;
 		emotion ET_QUESTION, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿De qué estás hablando?";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -1749,14 +1749,14 @@ einbech,76,131,3	script	Lazy#16nego02	4_M_LAZY,{
 		sleep2 800;
 		npctalk "Every single moment is unexpected. Do it now.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No sé cómo sanar.";
 		next;
 		cutin "16lei_03.bmp",2;
 		mes "[Perezoso]";
 		mes "¿No eres un aventurero?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "El aventurero no es todopoderoso.";
 		npctalk "My god. You're the least powerful adventurer I've ever met.", "", bc_self;
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Would you think about it only inside out?", bc_self;
@@ -1777,7 +1777,7 @@ einbech,76,131,3	script	Lazy#16nego02	4_M_LAZY,{
 		specialeffect EF_REVIVE, AREA, "Collapsed person#16nego";
 		sleep2 1000;
 		specialeffect EF_HO_UP, AREA, "Collapsed person#16nego";
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Wow... ¿Eres un agente secreto y también sabes curar?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Now you look different.", bc_self;
 		next;
@@ -1805,7 +1805,7 @@ einbech,76,131,3	script	Lazy#16nego02	4_M_LAZY,{
 		sleep2 500;
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Where did you hear that false rumor...", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Lo llevamos? Pensé que estábamos en una misión secreta.";
 		next;
 		cutin "16lei_01.bmp",2;
@@ -1813,7 +1813,7 @@ einbech,76,131,3	script	Lazy#16nego02	4_M_LAZY,{
 		mes "^0000cdzz debemos traer^000000 a él. Pase lo que pase, debemos traer a este hombre. Será nuestro billete para la base.";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Ticket?", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Quién es este hombre?";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -1879,13 +1879,13 @@ einbech,217,82,3	script	Lazy#16nego03	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Deja lo que has llevado.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Arrgh...";
 		cloakoffnpcself( "Gonie#16nego02" );
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Oh, I feel alive now.", bc_self;
 		npctalk "You are exaggerating your pain.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Dónde estoy? No hay nadie aquí.";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -1897,7 +1897,7 @@ einbech,217,82,3	script	Lazy#16nego03	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "De todos modos, entremos aquí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces, ¿dónde estoy?";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -1906,14 +1906,14 @@ einbech,217,82,3	script	Lazy#16nego03	4_M_LAZY,{
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Well, you are type of a guy who really loves explaining things later on!", bc_self;
 		next;
 		emotion ET_SWEAT, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Espera, ¿vamos a dejarlo aquí?";
 		next;
 		cutin "16lei_02.bmp",2;
 		mes "[Perezoso]";
 		mes "Sí. ¿Hay algún problema? ¿Es un problema? ¿Podría ser un problema?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Dijiste que deberíamos llevar al hombre herido. Luego me dijiste que lo cargara todo el camino hasta aquí. ¿Ahora lo estás abandonando aquí?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : I, CARRIED, HIM, ALL THE WAY HERE. DIDN'T I?", bc_self;
 		sleep2 300;
@@ -1925,7 +1925,7 @@ einbech,217,82,3	script	Lazy#16nego03	4_M_LAZY,{
 		unittalk getcharid(3), "" + strcharinfo(0) + " : What kind of life was it...?", bc_self;
 		next;
 		emotion ET_SWEAT, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Ese no es el problema aquí.";
 		next;
 		cutin "16lei_01.bmp",2;
@@ -1933,7 +1933,7 @@ einbech,217,82,3	script	Lazy#16nego03	4_M_LAZY,{
 		mes "Vamos, entremos. No tenemos mucho tiempo. Hablemos dentro. ¿No tienes curiosidad por saber qué hay ahí?";
 		npctalk "I'm curious! I'm curious! I want to know!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tenemos que ver algo para entrar allí.";
 		next;
 		cutin "16lei_01.bmp",2;
@@ -2031,7 +2031,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "¡Ay! La tienda parece más pequeña de lo que parece desde afuera. ¿Hay un espacio detrás del pilar?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Es esta una tienda de armas de fuego?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Why are we in a firearm store..? I already have a weapon.", bc_self;
 		next;
@@ -2147,7 +2147,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "¿No lo ves? Soy un turista y esta es mi secretaria.";
 		next;
 		emotion ET_SWEAT, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Sec, secretaria...?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Am I your secretary..!!?", bc_self;
 		sleep2 300;
@@ -2193,7 +2193,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "¿Puede llevarlo solo?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Es de aquí el tipo que se derrumbó?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : How do you know his name?", bc_self;
 		next;
@@ -2303,7 +2303,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "¡Oh, querido! Lo dejaste caer. Tal vez has estado trabajando demasiado.";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : That must hurt...", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Abrió los ojos! ¡Parece que está consciente!";
 		next;
 		mes "[Perezoso]";
@@ -2440,14 +2440,14 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "¡Entonces diles que salgan! ¡Salgan ahora! ¡Salgan! ¡Salgan!";
 		npctalk "Why can't you!!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Hmm, Perezoso. Esto es un poco embarazoso. Volvamos ahora. Tenemos una misión.";
 		next;
 		emotion ET_ANGER;
 		mes "[Perezoso]";
 		mes "¡Nunca! Soy impermeable a la vergüenza, así que seguiré gritando hasta que salgan. ¡Oye! ¡Novato! ¡Sal! ¡Sal!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Me siento avergonzado...";
 		npctalk "Are you ashamed of me?", "", bc_self;
 		next;
@@ -2542,7 +2542,7 @@ OnTouch:
 
 rebel_in,62,44,5	duplicate(dummy_cloaked_npc)	Philopontess#ep162_02	4_M_PHILOFONTES
 
-rebel_in,65,46,5	script	Escuadra Rebelión#ep16	4_M_GUNSLINGER2,3,3,{
+rebel_in,65,46,5	script	Escuadra Rebelión#ep16::Rebellion Squadder#ep16	4_M_GUNSLINGER2,3,3,{
 	if (terra_gloria_main < 17) {
 		mes "[Miembro del escuadrón]";
 		mes "Estos chicos son bastante ruidosos.";
@@ -2643,7 +2643,7 @@ OnInit:
 // Main - Einbroch Inn
 function	script	F_Terra_Gloria_Inn	{
 	if (countitem(25179) < 1) {	// no way to retrieve the item ?
-		mes "Dado que no tienes el ^00ffff" + getitemname(25179) + "^000000, no puedes continuar más.";
+		mes "Dado que no tienes el ^00ffff' + getitemname(25179) + '^000000, no puedes continuar más.";
 		close;
 	}
 	mes "[Tess]";
@@ -2768,7 +2768,7 @@ function	script	F_Terra_Gloria_Inn	{
 	mes "Tengo muchas cosas que manejar cuando regrese.";
 	next;
 	mes "[Nihil]";
-	mes "" + strcharinfo(0) + ".";
+	mes "' + strcharinfo(0) + '.";
 	mes "Vuelve al palacio y espera en tu habitación.";
 	mes "Me aseguraré de que recibas una compensación adecuada.";
 	next;
@@ -2780,7 +2780,7 @@ function	script	F_Terra_Gloria_Inn	{
 	select("¡Déjame unirme a ustedes!");
 	cutin "ep16_tes01.bmp",1;
 	mes "[Tess]";
-	mes "No, " + strcharinfo(0) + ", por favor, háblame un rato.";
+	mes "No, ' + strcharinfo(0) + ', por favor, háblame un rato.";
 	mes "¡Me gustaría obtener un poco más!";
 	next;
 	cutin "ep16_nihi_miseria_heine02.bmp",2;
@@ -2936,7 +2936,7 @@ ein_in01,269,285,5	script	Nihil#ep162_02	4_EP16_NIHIL,{
 		next;
 		cutin "ep16_tes02.bmp",0;
 		mes "[Tess]";
-		mes "¿Dijiste \"superior\"?";
+		mes "¿Dijiste \'superior\'?";
 		mes "¿Ya has olvidado quién proporcionó esta información?";
 		next;
 		cutin "",255;
@@ -2962,7 +2962,7 @@ ein_in01,269,285,5	script	Nihil#ep162_02	4_EP16_NIHIL,{
 		mes "Intervine para asegurar un procedimiento seguro y exitoso. Pero en realidad, ya te habíamos proporcionado todo lo que podemos.";
 		next;
 		mes "[Nihil]";
-		mes "" + strcharinfo(0) + ", una vez que la Rebelión ocupe el laboratorio, tienes que correr a la sala central más rápido que cualquier otra persona.";
+		mes "' + strcharinfo(0) + ', una vez que la Rebelión ocupe el laboratorio, tienes que correr a la sala central más rápido que cualquier otra persona.";
 		next;
 		cutin "ep16_nihi_miseria_heine02.bmp",2;
 		mes "[Nihil]";
@@ -3051,7 +3051,7 @@ OnInit:
 	end;
 }
 
-ein_in01,272,282,3	script	Novato#ep162_01	4_M_ROOKIE,{
+ein_in01,272,282,3	script	Novato#ep162_01::Rookie#ep162_01	4_M_ROOKIE,{
 	if (terra_gloria_main == 18) {
 		npctalk "Adventurer, you're late.", "", bc_self;
 		end;
@@ -3112,7 +3112,7 @@ OnInit:
 
 
 // Einbroch Field - instance
-ein_fild04,284,332,3	script	Novato#ep162_02	4_M_ROOKIE,{
+ein_fild04,284,332,3	script	Novato#ep162_02::Rookie#ep162_02	4_M_ROOKIE,{
 	if (terra_gloria_main < 19) {
 		mes "[Principiante]";
 		mes "... Realmente odio entrenar...";
@@ -3164,7 +3164,7 @@ OnInit:
 
 que_swat,147,57,5	duplicate(dummy_cloaked_npc)	Skia#ep162_07	4_EP16_SKIA
 
-que_swat,150,58,3	script	Novato#ep162_03	4_M_ROOKIE,{
+que_swat,150,58,3	script	Novato#ep162_03::Rookie#ep162_03	4_M_ROOKIE,{
 	if (checkweight(501,1) == 0) {
 		mes "- No puedes progresar en la misión porque tienes demasiados objetos en tu poder. -";
 		close;
@@ -3358,7 +3358,7 @@ OnInit:
 	end;
 }
 
-que_swat,141,57,5	script	Escuadra Rebelión#ep16	4_M_GUNSLINGER2,{
+que_swat,141,57,5	script	Escuadra Rebel#ep16b::Rebellion squadder#ep16	4_M_GUNSLINGER2,{
 	mes "[Escuadrón rebelde]";
 	mes "¿Quieres que te envíe de la zona de operaciones?";
 	next;
@@ -3676,7 +3676,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			npctalk "Elena Volkova: Otherwise I will have some fun and you won't.", "", bc_self;
 			next;
 			cutin "",255;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Yo soy... Revelaste que eres un aventurero que vino a ayudar a Secret Wings y solicitaste cooperación para la Rebelión.";
 			next;
 			cutin "162elena_01.bmp",2;
@@ -3686,7 +3686,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			mes "No quiero bailar al ritmo de pollitas aleteando. Solo vete.";
 			next;
 			cutin "",255;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No, espera por favor. De hecho, yo... no, mi compañero...";
 			next;
 			cutin "162elena_01.bmp",2;
@@ -3705,7 +3705,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			mes "Genial. Si me derrotas en una pelea, escucharé tu historia.";
 			next;
 			cutin "",255;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Perdón?";
 			next;
 			cutin "162elena_01.bmp",2;
@@ -3714,7 +3714,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			mes "Háblame cuando estés listo. Entonces te dejaré entrar en la sala de espera de la arena.";
 			next;
 			cutin "",255;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Debería pelear contigo de repente? Bueno, no tengo ganas de...";
 			next;
 			cutin "162elena_01.bmp",2;
@@ -3723,17 +3723,17 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			mes "Si no quieres pelear, supongo que no necesitas ninguna cooperación. Vuelve.";
 			next;
 			cutin "",255;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "(Estoy en problemas. ¿Qué debo hacer?)";
 			next;
 			if (select( "Fight Elena.", "I don't listen to someone weaker than me." ) == 1) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "(No tengo otra opción. Preparémonos para la pelea y hablemos con Elena Volkova nuevamente).";
 				setquest 16060;	// Fighting is the language of warmonger
 				setquest 16061;	// Fair and equitable result
 				close3;
 			}
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No escucho a alguien más débil que yo...";
 			next;
 			cutin "162elena_01.bmp",2;
@@ -3743,7 +3743,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			npctalk "Elena Volkova: Well, it should have been some dogs barking.", "", bc_self;
 			next;
 			cutin "",255;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Sí... lo haré.";
 			next;
 			cutin "162elena_02.bmp",2;
@@ -3832,7 +3832,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 					mes "Me gusta tu espíritu. ¿Dijiste que necesitas cooperación? ¿Por qué no? Estoy de acuerdo.";
 					next;
 					cutin "",255;
-					mes "[" + strcharinfo(0) + "]";
+					mes "[' + strcharinfo(0) + ']";
 					mes "¡Oh... ¿Perdón?!";
 					next;
 					cutin "162elena_01.bmp",2;
@@ -3852,7 +3852,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 					mes "Entonces apoyaré la cooperación con las Alas Secretas. ¿Necesitas mi firma?";
 					next;
 					cutin "",255;
-					mes "[" + strcharinfo(0) + "]";
+					mes "[' + strcharinfo(0) + ']";
 					mes "No, no tienes que hacerlo. Por favor, muestra tu opinión frente a los demás la próxima vez.";
 					next;
 					cutin "162elena_01.bmp",2;
@@ -3955,10 +3955,10 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 				mes "Como prometí, te escucharé. Adelante.";
 				next;
 				cutin "",255;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "(Así que ahora me está escuchando. Persuadirla será mucho más difícil).";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Sí. He venido a solicitar una cooperación entre las Alas Secretas y la Rebelión.";
 				mes "Para persuadir a la gente de las Rebeliones, me gustaría pedirte ayuda...";
 				next;
@@ -3968,7 +3968,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 				mes "¿Qué debo hacer?";
 				next;
 				cutin "",255;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿Perdón? Aún no has escuchado mi historia...";
 				next;
 				cutin "162elena_02.bmp",2;
@@ -3978,7 +3978,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 				mes "Así que apoyo la cooperación con las Alas Secretas. ¿Necesitas mi firma?";
 				next;
 				cutin "",255;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "No, no tienes que hacerlo. Por favor, muestra tu opinión frente a los demás la próxima vez.";
 				next;
 				cutin "162elena_01.bmp",2;
@@ -4090,7 +4090,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			mes "Te lo dije. No lucho contra clérigos.";
 			next;
 			cutin "",255;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¡Me gustaría pelear contigo! ¡Por favor, permítemelo!";
 			next;
 			cutin "162elena_01.bmp",2;
@@ -4441,7 +4441,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			next;
 			mes "[Comandante USU Elena]";
 			mes "Y debería haber hablado con Adler de antemano.";
-			mes "Thanks, " + strcharinfo(0) + ". Me ayudaste mucho.";
+			mes "Thanks, ' + strcharinfo(0) + '. Me ayudaste mucho.";
 			next;
 			mes "[Comandante USU Elena]";
 			mes "Supongo que de todas formas tengo que decirles algo.";
@@ -4567,7 +4567,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			cutin "162elena_01.bmp",2;
 			mes "[Comandante USU Elena]";
 			mes "Uf...";
-			mes "Buen trabajo," + strcharinfo(0) + ".";
+			mes "Buen trabajo,' + strcharinfo(0) + '.";
 			mes "Gracias a tu apoyo y preocupación, logramos hacer esto.";
 			next;
 			mes "[Comandante USU Elena]";
@@ -4757,7 +4757,7 @@ OnTouch:
 }
 
 // Square Leader - start the Old Lady part
-rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
+rebel_in,122,71,3	script	Líder Rebelión#162gmb::Rebellion leader#162gmb	4_M_RUPERT,{
 	if (terra_gloria_main < 16) {
 		mes "[Líder de la rebelión]";
 		mes "¿Quién eres?";
@@ -4781,8 +4781,8 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 		next;
 		mes "[Joven Rebelión]";
 		mes "¡Sí!!! ¡Sí!!!";
-		emotion ET_SURPRISE, getnpcid(0, "Rebelión joven#162gmbs1");
-		emotion ET_SURPRISE, getnpcid(0, "Rebelión joven#162gmbs2");
+		emotion ET_SURPRISE, getnpcid(0, "Young Rebellion#162gmbs1");
+		emotion ET_SURPRISE, getnpcid(0, "Young Rebellion#162gmbs2");
 		npctalk "Young Rebellion : Yes Sir!!!", "Young Rebellion#162gmbs1", bc_self;
 		npctalk "Young Rebellion : Yes Sir!!!", "Young Rebellion#162gmbs2", bc_self;
 		next;
@@ -4792,8 +4792,8 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 		next;
 		mes "[Joven Rebelión]";
 		mes "¡Sí! ¡¡¡Lo haré!!!";
-		emotion ET_OK, getnpcid(0, "Rebelión joven#162gmbs1");
-		emotion ET_OK, getnpcid(0, "Rebelión joven#162gmbs2");
+		emotion ET_OK, getnpcid(0, "Young Rebellion#162gmbs1");
+		emotion ET_OK, getnpcid(0, "Young Rebellion#162gmbs2");
 		npctalk "Young Rebellion : Yes! I will!!!!", "Young Rebellion#162gmbs1", bc_self;
 		npctalk "Young Rebellion : Yes! I will!!!!", "Young Rebellion#162gmbs2", bc_self;
 		next;
@@ -4803,13 +4803,13 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 		next;
 		mes "[Joven Rebelión]";
 		mes "¡Oh.. Sí, señor!";
-		emotion ET_AHA, getnpcid(0, "Rebelión joven#162gmbs1");
-		emotion ET_AHA, getnpcid(0, "Rebelión joven#162gmbs2");
+		emotion ET_AHA, getnpcid(0, "Young Rebellion#162gmbs1");
+		emotion ET_AHA, getnpcid(0, "Young Rebellion#162gmbs2");
 		next;
 		mes "[Joven Rebelión]";
 		mes "Por favor, sígueme, por aquí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Esperar!";
 		next;
 		mes "[Líder de la rebelión]";
@@ -4898,7 +4898,7 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 		next;
 		mes "[Joven Rebelión]";
 		mes "Por favor, sígueme, por aquí.";
-		emotion ET_CRY, getnpcid(0, "Rebelión joven#162gmbs1");
+		emotion ET_CRY, getnpcid(0, "Young Rebellion#162gmbs1");
 		next;
 		mes "[Líder de la rebelión]";
 		mes "Deja al aventurero solo.";
@@ -4961,7 +4961,7 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 		next;
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "Sí. Aquí está...";
-		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Líder guardia Rebel.#4");
+		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Rebellion Guard leader#4");
 		next;
 		mes "[Líder de la rebelión Rupert]";
 		mes "Es bastante inusual recibir una carta de ella.";
@@ -4987,7 +4987,7 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "¿Sí?";
 		mes "¡Sí, señor!";
-		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Líder guardia Rebel.#4");
+		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Rebellion Guard leader#4");
 		erasequest 11458;// Doubt
 		setquest 11459;// Doubt
 		terra_gloria_lady_part = 6;
@@ -5006,7 +5006,7 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "¿Sí?";
 		mes "¡Sí, señor!";
-		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Líder guardia Rebel.#4");
+		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Rebellion Guard leader#4");
 		close;
 	}
 	if (terra_gloria_lady_part == 7) {
@@ -5101,9 +5101,9 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 			npctalk "Dien : Are you trying to insult me?", "Dien#162gmbs2", bc_self;
 			emotion ET_FRET, getnpcid(0, "Dien#162gmbs2");
 			emotion ET_HUK;
-			emotion ET_HUK, getnpcid(0, "Líder guardia Rebel.#4");
-			emotion ET_HUK, getnpcid(0, "Rebelión joven#162gmbs1");
-			emotion ET_HUK, getnpcid(0, "Rebelión joven#162gmbs2");
+			emotion ET_HUK, getnpcid(0, "Rebellion Guard leader#4");
+			emotion ET_HUK, getnpcid(0, "Young Rebellion#162gmbs1");
+			emotion ET_HUK, getnpcid(0, "Young Rebellion#162gmbs2");
 			emotion ET_HUK, playerattached();
 			cutin "ep162_dr_cut.bmp",4;
 			next;
@@ -5133,14 +5133,14 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 			mes "[Líder de la Guardia Rebelde Larcis]";
 			mes "¡Dien! ¡Por favor, cálmate!";
 			mes "¡No deberías hacer esto aquí!";
-			emotion ET_HUK, getnpcid(0, "Líder guardia Rebel.#4");
+			emotion ET_HUK, getnpcid(0, "Rebellion Guard leader#4");
 			next;
 			mes "[Rebelión senior Dien]";
 			mes "¡Cállate!";
 			next;
 			mes "[Líder de la Guardia Rebelde Larcis]";
 			mes "Ja...";
-			emotion ET_CHAT_PROHIBIT, getnpcid(0, "Líder guardia Rebel.#4");
+			emotion ET_CHAT_PROHIBIT, getnpcid(0, "Rebellion Guard leader#4");
 			next;
 			mes "[Líder de la rebelión Rupert]";
 			mes "¡Hagas lo que digas, estoy en contra!";
@@ -5227,7 +5227,7 @@ rebel_in,122,71,3	script	Líder Rebelión#162gmb	4_M_RUPERT,{
 		cutin "ep162_dn03.bmp",2;
 		next;
 		mes "[Rebelión senior Dien]";
-		mes "Ya que obtuviste la aprobación de Rupert," + strcharinfo(0) + "¿Por qué no vuelves para el informe?";
+		mes "Ya que obtuviste la aprobación de Rupert,' + strcharinfo(0) + '¿Por qué no vuelves para el informe?";
 		npctalk "Dien : The man who came with you.. Is his name Lazy?", "Dien#162gmbs2", bc_self;
 		cutin "ep162_dn01.bmp",2;
 		next;
@@ -5265,7 +5265,7 @@ OnInit:
 	end;
 }
 
-rebel_in,119,68,7	script	Líder guardia Rebel.#4	4_M_REBELLION,{
+rebel_in,119,68,7	script	Líder guardia Rebel.#4::Rebellion Guard leader#4	4_M_REBELLION,{
 	if (terra_gloria_lady_part == 6 || terra_gloria_lady_part == 7) {
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "Yo también lo leí. Lo que acabas de decir estaba escrito allí.";
@@ -5396,7 +5396,7 @@ OnInit:
 	end;
 }
 
-rebel_in,118,70,3	script	Rebelión joven#162gmbs1	4_F_GUNSLINGER,{
+rebel_in,118,70,3	script	Rebelión joven#162gmbs1::Young Rebellion#162gmbs1	4_F_GUNSLINGER,{
 	mes "[Joven Rebelión]";
 	mes "Me uní a la Rebelión, porque sus disparos me parecían tan geniales. Pero ahora estoy tan ocupado manejando los documentos que no tengo tiempo de tomar un arma.";
 	next;
@@ -5405,7 +5405,7 @@ rebel_in,118,70,3	script	Rebelión joven#162gmbs1	4_F_GUNSLINGER,{
 	close;
 }
 
-rebel_in,114,75,5	script	Rebelión joven#162gmbs2	4_F_REBELLION,{
+rebel_in,114,75,5	script	Rebelión joven#162gmbs2::Young Rebellion#162gmbs2	4_F_REBELLION,{
 	mes "[Joven Rebelión]";
 	mes "Cuando tengo suerte, puedo conseguir algunos bocadillos de los mayores.";
 	next;
@@ -5415,10 +5415,10 @@ rebel_in,114,75,5	script	Rebelión joven#162gmbs2	4_F_REBELLION,{
 	close;
 }
 // Main story
-rebel_in,91,60,3	duplicate(dummy_cloaked_npc)	Veterano#16nego01	4_M_EINOLD
-rebel_in,84,60,7	duplicate(dummy_cloaked_npc)	Veterano#16nego02	4_M_HUGRANFA
-rebel_in,87,58,8	duplicate(dummy_cloaked_npc)	Veterano#16nego03	4_M_HUOLDARMY
-rebel_in,88,58,1	duplicate(dummy_cloaked_npc)	Veterano#16nego04	4_M_SEAMAN
+rebel_in,91,60,3	duplicate(dummy_cloaked_npc)	Veterano#16nego01::Senior#16nego01	4_M_EINOLD
+rebel_in,84,60,7	duplicate(dummy_cloaked_npc)	Veterano#16nego02::Senior#16nego02	4_M_HUGRANFA
+rebel_in,87,58,8	duplicate(dummy_cloaked_npc)	Veterano#16nego03::Senior#16nego03	4_M_HUOLDARMY
+rebel_in,88,58,1	duplicate(dummy_cloaked_npc)	Veterano#16nego04::Senior#16nego04	4_M_SEAMAN
 
 rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 	if (checkweight(501,1) == 0) {
@@ -5437,7 +5437,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Oh~ Es maravilloso aquí. Es tan acogedor. ^0000cd¿Para qué es este lugar^000000? Quiero quedarme aquí por un día.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Nunca imaginé que habría un lugar como este detrás de la tienda... ¿Qué es esto?";
 		npctalk "Exactly. I told you there would be a space behind the pillar. Didn't I?", "", bc_self;
 		next;
@@ -5450,7 +5450,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "Eres demasiado tacaño. ¿Cómo puedes hacerme esto después de que le salvé la vida?";
 		next;
 		cutin "16loo_03.bmp",0;
-		emotion ET_QUESTION, getnpcid(0, "Novato#16nego02");
+		emotion ET_QUESTION, getnpcid(0, "Rookie#16nego02");
 		mes "[Afortunado]";
 		mes "Te di una taza de té y te prometí compensarte. ¿Qué más necesitas?";
 		npctalk "If you wish too much, you may get bold.", "Rookie#16nego02", bc_self;
@@ -5560,7 +5560,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		sleep2 300;
 		npctalk "You always give a lesson from your teeth outward.", "Senior#16nego03", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Te atribuyes demasiado mérito después de ayudar a alguien.";
 		npctalk "And who are they?", "Senior#16nego01", bc_self;
 		npctalk "They don't seem to be our kids.", "Senior#16nego04", bc_self;
@@ -5586,7 +5586,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		npctalk "What?", "Senior#16nego03", bc_self;
 		next;
 		emotion ET_HUK, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Oye! ¿Por qué les dijiste quién eres de repente? Me seguías diciendo que ni siquiera lo mencionara. ¡Y lo revelaste oficialmente!";
 		npctalk "I think I misheard something now.", "Senior#16nego04", bc_self;
 		next;
@@ -5595,7 +5595,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "Está bien. Este es nuestro destino. ^0000cdClana Nemieri^000000, el bastión de las Rebeliones.";
 		npctalk "He said he is an agent of Secret Wings, an institution directly responsible to the President of Schwaltzvalt! I heard everything!", "Senior#16nego01", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Entonces, la tienda fuera de la puerta era un ^0000cdengaño^000000. El hombre derribado es un miembro de ^0000cdRebelión^000000... Por eso...";
 		npctalk "You mean, the crows?", "Senior#16nego02", bc_self;
 		next;
@@ -5669,7 +5669,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		cutin "16loo_03.bmp",0;
 		mes "[Principiante]";
 		mes "¡Te lo dije! ¡Hombres mayores, ¿están sordos ahora?! ¡No sabía quiénes eran! ¡Esto es injusto!";
-		emotion ET_CRY, getnpcid(0, "Novato#16nego02");
+		emotion ET_CRY, getnpcid(0, "Rookie#16nego02");
 		npctalk "He says he didn't know.", "Senior#16nego04", bc_self;
 		sleep2 300;
 		npctalk "Then why did you bring them in?", "Senior#16nego02", bc_self;
@@ -5684,7 +5684,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		cutin "16loo_02.bmp",0;
 		mes "[Principiante]";
 		mes "Hagan lo que hagan, ustedes los van a manejar. ¿No es así? Ustedes son leyendas de la Rebelión.";
-		emotion ET_SMILE, getnpcid(0, "Novato#16nego02");
+		emotion ET_SMILE, getnpcid(0, "Rookie#16nego02");
 		npctalk "Well.. It's true.", "Senior#16nego03", bc_self;
 		sleep2 300;
 		npctalk "That's why we are doing this now.", "Senior#16nego02", bc_self;
@@ -5706,7 +5706,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		npctalk "You don't need to talk to us!", "Senior#16nego01", bc_self;
 		next;
 		mes "[Perezoso]";
-		mes "Esta persona es un aventurero que resolvió varios problemas del continente, incluyendo Schwaltzvalt. El aventurero está actualmente bajo la protección del Reino de Rune Midgarts." + strcharinfo(0) + "";
+		mes "Esta persona es un aventurero que resolvió varios problemas del continente, incluyendo Schwaltzvalt. El aventurero está actualmente bajo la protección del Reino de Rune Midgarts.' + strcharinfo(0) + '";
 		emotion ET_BEST;
 		npctalk " Adventurer " + strcharinfo(0) + "? You must be that person in the royal palace in Rune Midgarts...", "Senior#16nego02", bc_self;
 		next;
@@ -5793,7 +5793,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "Y si nos sentimos incómodos, también se sienten incómodos. Así que no es una mala condición. Vamos. Beber una taza de té no es algo difícil que hacer.";
 		npctalk "Come to think of it, you're right.", "Senior#16nego03", bc_self;
 		next;
-		emotion ET_SWEAT, getnpcid(0, "Veterano#16nego01");
+		emotion ET_SWEAT, getnpcid(0, "Senior#16nego01");
 		mes "[Veterano]";
 		mes "Quiero decir, el cuervo malcriado del Presidente-";
 		npctalk "The crow is sorry to hear that.", "", bc_self;
@@ -5865,17 +5865,17 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		next;
 		mes "[Veterano]";
 		mes "Ya veo. Pero es tu asunto y no entiendo por qué deberíamos ayudarte. ¿Verdad?";
-		emotion ET_ANGER, getnpcid(0, "Veterano#16nego01");
+		emotion ET_ANGER, getnpcid(0, "Senior#16nego01");
 		npctalk "I don't get why we should help you. Do I?", "Senior#16nego01", bc_self;
 		next;
 		mes "[Veterano]";
 		mes "Nos ignoraste cuando estábamos en problemas. ¿Y ahora pides ayuda? ¿Cómo puedes hacer eso?";
-		emotion ET_FRET, getnpcid(0, "Veterano#16nego02");
+		emotion ET_FRET, getnpcid(0, "Senior#16nego02");
 		npctalk "You used to ignore us and you are asking for help now? How can you do that?", "Senior#16nego02", bc_self;
 		next;
 		mes "[Veterano]";
 		mes "Suena como un montón de tonterías. No quiero escuchar más.";
-		emotion ET_ANGER, getnpcid(0, "Veterano#16nego03");
+		emotion ET_ANGER, getnpcid(0, "Senior#16nego03");
 		npctalk "We don't need to listen any more.", "Senior#16nego03", bc_self;
 		next;
 		cutin "16lei_03.bmp",2;
@@ -5916,7 +5916,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		npctalk "Have a sense!", "", bc_self;
 		next;
 		cutin "",255;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Así es! Si necesitas mi ayuda, te apoyaré activamente.";
 		emotion ET_OK, playerattached();
 		unittalk getcharid(3), "" + strcharinfo(0) + " : You can utilize everything I have!", bc_self;
@@ -5946,7 +5946,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		cutin "16loo_03.bmp",0;
 		mes "[Principiante]";
 		mes "Uf. Estos hombres viejos nunca cambiarán.";
-		emotion ET_HNG, getnpcid(0, "Novato#16nego02");
+		emotion ET_HNG, getnpcid(0, "Rookie#16nego02");
 		npctalk "Perhaps an inconvenience is their motto.", "Rookie#16nego02", bc_self;
 		next;
 		cutin "16lei_01.bmp",2;
@@ -5962,7 +5962,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Lo siento. Supongo que hice un juicio equivocado. Debería haber recopilado información más precisa.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué te pasa? Me pones nervioso.";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Where's your confidence!", bc_self;
 		next;
@@ -6093,7 +6093,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Adventurer, es hora de que hagas una acción. Por favor convéncelos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Debería?";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -6113,7 +6113,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "Aventurero. Eres un símbolo de fe. Por favor, ve a mostrarles tu fe. Eso se encargará de todo. ¿Viste lo que hice hace un momento? Haz lo que hice.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno, tal vez...";
 		next;
 		cutin "16loo_01.bmp",0;
@@ -6129,7 +6129,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		next;
 		cutin "16loo_03.bmp",0;
 		mes "[Principiante]";
-		mes "Por cierto, nunca llames a Elena \"hunting dog\" delante de ella. Te va a desintegrar.";
+		mes "Por cierto, nunca llames a Elena \'hunting dog\' delante de ella. Te va a desintegrar.";
 		next;
 		cutin "16loo_01.bmp",0;
 		mes "[Principiante]";
@@ -6169,7 +6169,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "[Perezoso]";
 		mes "¡Has vuelto! Entonces, ¿los has conocido? ¿Nos van a ayudar?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí... Sucedieron varias cosas, pero no fueron malas.";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -6255,22 +6255,22 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		cloakoffnpcself( "Senior#16nego04" );
 		mes "[Veterano]";
 		mes "Oye, novato. ¿Por qué trajiste a esos idiotas aquí? ¡Están deambulando y humillándonos! Novato, ¿eres un espía del gobierno?";
-		emotion ET_FRET, getnpcid(0, "Veterano#16nego01");
+		emotion ET_FRET, getnpcid(0, "Senior#16nego01");
 		npctalk "They've been everywhere!", "Senior#16nego01", bc_self;
 		next;
 		mes "[Veterano]";
 		mes "¡El gobierno nos ignoró cuando estábamos muriendo! ¡Nunca podemos ayudarlos!";
-		emotion ET_ANGER, getnpcid(0, "Veterano#16nego02");
+		emotion ET_ANGER, getnpcid(0, "Senior#16nego02");
 		npctalk "Over my dead body!", "Senior#16nego02", bc_self;
 		next;
 		mes "[Veterano]";
 		mes "¿Has olvidado por qué estamos escondidos aquí?";
-		emotion ET_FRET, getnpcid(0, "Veterano#16nego03");
+		emotion ET_FRET, getnpcid(0, "Senior#16nego03");
 		npctalk "I can never forget that day!", "Senior#16nego03", bc_self;
 		next;
 		mes "[Veterano]";
 		mes "¡El gobierno causó esta tragedia!";
-		emotion ET_FRET, getnpcid(0, "Veterano#16nego04");
+		emotion ET_FRET, getnpcid(0, "Senior#16nego04");
 		npctalk "The government caused this tragedy!", "Senior#16nego04", bc_self;
 		next;
 		cutin "16loo_01.bmp",0;
@@ -6279,7 +6279,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		next;
 		mes "[Veterano]";
 		mes "¡Oye niño! ¿Sabes cuánto dolor tuvimos ese día?";
-		emotion ET_ANGER, getnpcid(0, "Veterano#16nego04");
+		emotion ET_ANGER, getnpcid(0, "Senior#16nego04");
 		npctalk "Even children must know the truth!", "Senior#16nego04", bc_self;
 		next;
 		mes "[Principiante]";
@@ -6339,7 +6339,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "¿Has oído eso? Está en medio de una meditación silenciosa. ¡Qué asco!";
 		npctalk "Ha... This place is full of monsters.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Cállate. Lo escucho todo.";
 		next;
 		cutin "16loo_01.bmp",0;
@@ -6361,7 +6361,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		mes "¿Has oído eso? Son geniales.";
 		npctalk "I like them!", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Lo escucho todo.";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : And it's not like that.", bc_self;
 		next;
@@ -6450,7 +6450,7 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		sleep2 300;
 		npctalk "Curious? Are you really curious?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Debería ir solo? ¿No tienes que enviar el mensaje directamente?";
 		next;
 		cutin "16lei_01.bmp",2;
@@ -6520,10 +6520,10 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		cutin "16loo_02.bmp",0;
 		mes "[Principiante]";
 		mes "Ahora estamos cooperando, ¿verdad?";
-		emotion ET_BEST, getnpcid(0, "Novato#16nego02");
+		emotion ET_BEST, getnpcid(0, "Rookie#16nego02");
 		npctalk "We? Did you say 'we'? You people are so cool.", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿No crees que lo estás vigilando demasiado en casa de alguien más?";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -6554,20 +6554,20 @@ rebel_in,86,61,5	script	Lazy#16nego05	4_M_LAZY,{
 		npctalk "Thanks.", "Rookie#16nego02", bc_self;
 		cloakonnpcself( "Gonie#16nego04" );
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Sí. Me reuniré con esa persona y escucharé.";
 		next;
 		cutin "16lei_01.bmp",2;
 		mes "[Perezoso]";
 		mes "Adventurer, necesito hablar desde ahora. Cuento contigo. Cuando vayas, no olvides usar ese lugar. Me refiero a ese lugar.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Perdón? Ya veo... Hasta luego.";
 		next;
 		mes "[Perezoso]";
 		mes "¡Vaya! ¡Espera un minuto! Casi lo olvido. Esta es la recompensa especialmente preparada para esta misión. Te estoy dando todas ellas. Puedes intercambiar esto por algo útil.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Símbolo de honor?";
 		next;
 		mes "[Perezoso]";
@@ -6597,7 +6597,7 @@ OnInit:
 	end;
 }
 // Old Lady Room - Outside
-rebel_in,121,43,5	duplicate(dummy_cloaked_npc)	Líder guardia Rebel.#1	4_M_REBELLION
+rebel_in,121,43,5	duplicate(dummy_cloaked_npc)	Líder guardia Rebel.#1::Rebellion Guard leader#1	4_M_REBELLION
 
 function	script	F_TerraGloria_Lady	{
 	if (terra_gloria_main < 16 || terra_gloria_lady_part == 0) {
@@ -6626,7 +6626,7 @@ function	script	F_TerraGloria_Lady	{
 		mes "[Líder de la Guardia Rebelde]";
 		mes "¿Por qué hay tanto ruido aquí?";
 		npctalk "Rebellion Guard leader : Be quiet!", "Rebellion Guard leader#1", bc_self;
-		emotion ET_FRET, getnpcid(0, "Líder guardia Rebel.#1");
+		emotion ET_FRET, getnpcid(0, "Rebellion Guard leader#1");
 		next;
 		mes "[Guardia de la rebelión]";
 		mes "¡Lo siento!!!!";
@@ -6676,7 +6676,7 @@ function	script	F_TerraGloria_Lady	{
 		mes "[???]";
 		mes "...... Afuera hay mucho ruido.";
 		mes "¿Qué está pasando? Larcis.";
-		emotion ET_HUK, getnpcid(0, "Líder guardia Rebel.#1");
+		emotion ET_HUK, getnpcid(0, "Rebellion Guard leader#1");
 		next;
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "Nada.";
@@ -6684,7 +6684,7 @@ function	script	F_TerraGloria_Lady	{
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "Oye, vete ahora.";
 		mes "Estarás en problemas si sigues haciendo un escándalo.";
-		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Líder guardia Rebel.#1");
+		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Rebellion Guard leader#1");
 		next;
 		if (select( "Shout at him.", "Go back." ) == 2) {
 			mes "[Líder de la Guardia Rebelde Larcis]";
@@ -6698,7 +6698,7 @@ function	script	F_TerraGloria_Lady	{
 		mes "¡Qué demonios fue eso!";
 		mes "¡Eres tan grosero!";
 		mes "¿Quieres morir ahora?";
-		emotion ET_HUK, getnpcid(0, "Líder guardia Rebel.#1");
+		emotion ET_HUK, getnpcid(0, "Rebellion Guard leader#1");
 		npctalk "Rebellion Guard leader : Hey!! Pipe down!!!!!", "Rebellion Guard leader#1", bc_self;
 		next;
 		mes "[???]";
@@ -6736,11 +6736,11 @@ function	script	F_TerraGloria_Lady	{
 	return;
 }
 
-rebel_in,125,44,3	script	Guardia Rebelión#162gmbs1	4_F_REBELLION3,{
+rebel_in,125,44,3	script	Guardia Rebelión#162gmbs1::Rebellion guard#162gmbs1	4_F_REBELLION3,{
 	callfunc("F_TerraGloria_Lady");
 	end;
 }
-rebel_in,125,39,3	duplicate(Rebellion guard#162gmbs1)	Guardia Rebelión#162gmbs2	4_M_REBELLION3
+rebel_in,125,39,3	duplicate(Rebellion guard#162gmbs1)	Guardia Rebelión#162gmbs2::Rebellion guard#162gmbs2	4_M_REBELLION3
 
 rebel_in,126,41,0	script	#162gmroom_2	WARPNPC,1,1,{
 	end;
@@ -7038,11 +7038,11 @@ rebel_in,164,88,5	script	Dien#162gmbs	4_F_DIENE,4,4,{
 		cutin "",255;
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "Sí, lo haré.";
-		emotion ET_OK, getnpcid(0, "Líder guardia Rebel.#2");
+		emotion ET_OK, getnpcid(0, "Rebellion Guard leader#2");
 		next;
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "Sígueme. Primero vamos al comandante Erst.";
-		emotion ET_GO, getnpcid(0, "Líder guardia Rebel.#2");
+		emotion ET_GO, getnpcid(0, "Rebellion Guard leader#2");
 		npctalk "Rebellion Guard leader : To find commander Erst's room, go out of this room and walk through the left corridor.", "Rebellion Guard leader#2", bc_self;
 		erasequest 11456;// Doubt
 		setquest 11457;// Doubt
@@ -7069,7 +7069,7 @@ rebel_in,164,88,5	script	Dien#162gmbs	4_F_DIENE,4,4,{
 		cutin "",255;
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "Sí, lo haré.";
-		emotion ET_OK, getnpcid(0, "Líder guardia Rebel.#2");
+		emotion ET_OK, getnpcid(0, "Rebellion Guard leader#2");
 		next;
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "Sígueme. Primero vamos al comandante Erst.";
@@ -7357,7 +7357,7 @@ OnTouch:
 	end;
 }
 
-rebel_in,162,87,5	script	Líder guardia Rebel.#2	4_M_REBELLION,{
+rebel_in,162,87,5	script	Líder guardia Rebel.#2::Rebellion Guard leader#2	4_M_REBELLION,{
 	if (checkweight(501,1) == 0 || (MaxWeight - Weight) < 1000) {
 		mes "- Tienes demasiados artículos en tu inventario.";
 		mes "Por favor, arregle su inventario y vuelva a intentarlo.";
@@ -7457,12 +7457,12 @@ rebel_in,162,87,5	script	Líder guardia Rebel.#2	4_M_REBELLION,{
 			else
 				setarray .@string$[0], "Cotnes", "Very Shining Ring", "five Heart Hunter Guards and bring four Very Shining Rings";
 			mes "[Líder de la Guardia Rebelde Larcis]";
-			mes "Esto es"+ .@string$[1] + " "+ .@string$[0] + "te pedí.";
+			mes "Esto es"+ .@string$[1] + ' "+ .@string$[0] + 'te pedí.";
 			mes "Si te encuentras con Julián en la esquina noreste del campo norte en Einbroch, él te dejará entrar.";
 			next;
 			mes "[Líder de la Guardia Rebelde Larcis]";
-			mes "Justo ahí, derrota" + .@string$[2] + ".";
-			mes "No sé qué está pasando. Pero dado que es orden de"+ .@string$[0] + ", tenemos que hacerlo.";
+			mes "Justo ahí, derrota' + .@string$[2] + '.";
+			mes "No sé qué está pasando. Pero dado que es orden de"+ .@string$[0] + ', tenemos que hacerlo.";
 			next;
 			if (select( "Accept.", "Look at other requests." ) == 1) {
 				mes "[Líder de la Guardia Rebelde Larcis]";
@@ -7540,7 +7540,7 @@ OnInit:
 }
 
 // Room Commander
-rebel_in,210,89,5	script	Cmdte. fuer. esp.	4_F_ESTLOVELOY,{
+rebel_in,210,89,5	script	Cmdte. fuer. esp.::Special Force commander	4_F_ESTLOVELOY,{
 	if (terra_gloria_lady_part < 4) {
 		cutin "ep162_est01.bmp",2;
 		mes "[Comandante de la Fuerza Especial Rebelde]";
@@ -7569,7 +7569,7 @@ rebel_in,210,89,5	script	Cmdte. fuer. esp.	4_F_ESTLOVELOY,{
 		cutin "",255;
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "Eso es...";
-		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Líder guardia Rebel.#3");
+		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Rebellion Guard leader#3");
 		next;
 		mes "[Comandante de la Fuerza Especial Erst]";
 		mes "¡Shhh!";
@@ -7586,7 +7586,7 @@ rebel_in,210,89,5	script	Cmdte. fuer. esp.	4_F_ESTLOVELOY,{
 		mes "[Líder de la Guardia Rebelde Larcis]";
 		mes "¡Lo siento!";
 		mes "¡Dien te envió una carta!";
-		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Líder guardia Rebel.#3");
+		emotion ET_PROFUSELY_SWAT, getnpcid(0, "Rebellion Guard leader#3");
 		next;
 		mes "[Comandante de la Fuerza Especial Erst]";
 		mes "¿Qué?";
@@ -7627,7 +7627,7 @@ rebel_in,210,89,5	script	Cmdte. fuer. esp.	4_F_ESTLOVELOY,{
 		mes "Larcis.";
 		mes "¿Seguro que escribió esto?";
 		cutin "ep162_est03.bmp",2;
-		emotion ET_HUK, getnpcid(0, "Líder guardia Rebel.#3");
+		emotion ET_HUK, getnpcid(0, "Rebellion Guard leader#3");
 		next;
 		mes "[Comandante de la Fuerza Especial Erst]";
 		mes "Independientemente de las ancianas, la zorra no se callará.";
@@ -7685,9 +7685,9 @@ rebel_in,210,89,5	script	Cmdte. fuer. esp.	4_F_ESTLOVELOY,{
 	end;
 }
 
-rebel_in,207,84,7	duplicate(dummy_cloaked_npc)	Líder guardia Rebel.#3	4_M_REBELLION
+rebel_in,207,84,7	duplicate(dummy_cloaked_npc)	Líder guardia Rebel.#3::Rebellion Guard leader#3	4_M_REBELLION
 
-rebel_in,213,81,3	script	Rebelión#162gmbs2	4_F_REBELLION2,{
+rebel_in,213,81,3	script	Rebelión#162gmbs2::Rebellion#162gmbs2	4_F_REBELLION2,{
 	mes "[Rebelión]";
 	mes "¡Nuestro comandante es una gran persona!";
 	mes "No hay palabras para describir... ¡lo increíble que es!";
@@ -7695,15 +7695,15 @@ rebel_in,213,81,3	script	Rebelión#162gmbs2	4_F_REBELLION2,{
 	close;
 }
 
-rebel_in,213,83,7	script	Rebelión#162gmbs1	4_M_REBELLION2,{
+rebel_in,213,83,7	script	Rebelión#162gmbs1::Rebellion#162gmbs1	4_M_REBELLION2,{
 	mes "[Rebelión]";
 	mes "Asegúrate de mantener correctamente tus armas.";
-	mes "Aunque hay polvo en tus zapatos, tu arma siempre debe ser brillante... ¡Eso es lo que llaman \"boilados duros\"!";
+	mes "Aunque hay polvo en tus zapatos, tu arma siempre debe ser brillante... ¡Eso es lo que llaman \'boilados duros\'!";
 	npctalk "Rebellion : Gasp...", "", bc_self;
 	close;
 }
 
-rebel_in,205,89,3	script	Rebelión#162gmbs4	4_M_REBELLION3,{
+rebel_in,205,89,3	script	Rebelión#162gmbs4::Rebellion#162gmbs4	4_M_REBELLION3,{
 	mes "[Rebelión]";
 	mes "¿Conoces el significado de esta posición?";
 	mes "Jajajajaja";
@@ -7711,7 +7711,7 @@ rebel_in,205,89,3	script	Rebelión#162gmbs4	4_M_REBELLION3,{
 	close;
 }
 
-rebel_in,212,90,5	script	Rebelión#162gmbs3	4_M_REBELLION2,{
+rebel_in,212,90,5	script	Rebelión#162gmbs3::Rebellion#162gmbs3	4_M_REBELLION2,{
 	mes "[Rebelión]";
 	mes "Para volverse fuerte, necesitas una oportunidad.";
 	mes "Si tu determinación no es lo suficientemente fuerte, siempre estarás en el mismo lugar.";
@@ -7740,7 +7740,7 @@ rebel_in,82,68,2	script	Arinoa Yurhik#TFQ01	4_F_GUNSLINGER,{
 			mes "[Hombre extraño]";
 			mes "¿La semana pasada?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "???";
 			next;
 			mes "Escuchaste la voz del hombre que apareció de repente. ¿De dónde diablos apareció?";
@@ -7830,8 +7830,8 @@ rebel_in,82,68,2	script	Arinoa Yurhik#TFQ01	4_F_GUNSLINGER,{
 		next;
 		input .@string$;
 		unittalk getcharid(3), "" + strcharinfo(0) + " : " + .@string$, bc_self;
-		mes "[" + strcharinfo(0) + "]";
-		mes "" + .@string$ + "";
+		mes "[' + strcharinfo(0) + ']";
+		mes "' + .@string$ + '";
 		next;
 		mes "La muchacha pistolera con cara inexpresiva me lanzó una mirada y volvió a rebuscar entre libros y documentos.";
 		close;
@@ -7869,7 +7869,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 			mes "Y la señora que está apasionadamente interesada en ti es mi hermana mayor, Arinoa Yurhik. Puedes verlo desde el nombre. ¡Somos hermanos!";
 			next;
 			emotion ET_QUESTION, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Interesado en mí?";
 			next;
 			mes "Es extraño. La señora ha estado mirando los documentos, sin mostrar ningún interés en mí.";
@@ -7896,12 +7896,12 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 			mes "Cuando te vi por primera vez, supe que eras fiel. ¡Oh! Claro.";
 			mes "¿Cómo te llamas?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
-			mes "" + strcharinfo(0) + "es mi nombre.";
+			mes "[' + strcharinfo(0) + ']";
+			mes "' + strcharinfo(0) + 'es mi nombre.";
 			next;
 			emotion ET_SCRATCH;
 			mes "[Arivero Yurhik]";
-			mes "" + strcharinfo(0) + "?";
+			mes "' + strcharinfo(0) + '?";
 			mes "Hmm, qué nombre tan arrogante. Pero es un nombre que merece ser popular. Ahora tengo que reconocerte..";
 			next;
 			mes "[Arivero Yurhik]";
@@ -7950,7 +7950,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 			mes "Al observar la serie de incidentes que ocurrieron después de que se instaló el equipo, nuestra convicción se ha fortalecido.";
 			next;
 			emotion ET_QUESTION, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Serie de incidentes?";
 			next;
 			emotion ET_QUESTION;
@@ -7964,7 +7964,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 			mes "En cualquier caso, destruiremos todo el 'equipo de prohibición de teletransporte' instalado en Schwaltzvalt.";
 			next;
 			emotion ET_HUM, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Conoce su ubicación?";
 			next;
 			emotion ET_HUK;
@@ -7979,7 +7979,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 			mes "[Arivero Yurhik]";
 			mes "Jajajaja. Pero no tienes que preocuparte.";
 			mes "Al menos, conozco la ubicación de una parte del equipo.";
-			mes "¿Conoces \"Einbech, el pueblo minero\"?";
+			mes "¿Conoces \'Einbech, el pueblo minero\'?";
 			next;
 			emotion ET_SMILE;
 			mes "[Arivero Yurhik]";
@@ -7997,7 +7997,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 			mes "Tal vez podamos encontrar algo que nos hayamos perdido.";
 			next;
 			emotion ET_OK, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Estás de acuerdo?";
 			next;
 			erasequest 5727;	// Suddenly in charge
@@ -8066,7 +8066,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 		mes "Jajajajaja. Eres un genio. Gracias a tu apoyo, el rompecabezas está resuelto. Ahora tenemos una teoría confiable y vamos a probarla.";
 		next;
 		emotion ET_QUESTION, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué tipo de teoría es?";
 		next;
 		mes "[Arivero Yurhik]";
@@ -8090,7 +8090,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 		mes "¿Qué piensas sobre mi teoría? ¿No vale la pena intentarlo?";
 		next;
 		emotion ET_SCRATCH, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Pareces tan emocionado y realmente no entiendo lo que estás diciendo. Pero si estás tan seguro de ello, intentémoslo. Intentar no hará daño. ¿Verdad?";
 		next;
 		emotion ET_SMILE;
@@ -8169,14 +8169,14 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 		mes "Nos vemos en Lighthalzen.";
 		next;
 		emotion ET_QUESTION, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Es extraño. ¿Por qué tienes tanta prisa?";
 		mes "¿Hay algo urgente?";
 		next;
 		mes "[Arivero Yurhik]";
 		mes "Oh, ¿me veía así? Ya tenemos la información y estaba tratando de destruir el equipo rápidamente antes de que se dieran cuenta de ello.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Ah! Veo.";
 		mes "Es una gran idea.";
 		next;
@@ -8202,7 +8202,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 		mes "Bajo cualquier consideración, creo que Vero está malinterpretando algo. La mujer de rostro impasible a la que él llama su hermana todavía está buscando entre libros y documentos. ¿Y por qué dice que ella está contenta? ¿Por qué lo dice?";
 		next;
 		emotion ET_QUESTION, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Quería preguntarte sobre esto. ¿Está ella realmente contenta?";
 		mes "Mírala. Ni siquiera está mirando aquí.";
 		next;
@@ -8223,7 +8223,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 		mes "¿Conoces eso? Eso ahora está desordenado.";
 		mes "Así que tenemos que arreglarlo antes de irnos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Estás postergando... Tienes algo que pedirme, ¿verdad?";
 		next;
 		emotion ET_SMILE;
@@ -8267,7 +8267,7 @@ rebel_in,78,66,6	script	Arivero Yurhik#TFQ02	4_M_GUNSLINGER,{
 			mes "Uf... Mejor nos reímos de eso. Justo es justo, después de todo.";
 		else {
 			emotion ET_STARE, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Esto es sospechoso. Dime honestamente.";
 			mes "No me enojaré. Todo lo que necesitabas era la Migaja Estelar desde el principio, ¿verdad?";
 			next;
@@ -8306,16 +8306,16 @@ OnInit:
 	end;
 }
 
-rebel_in,78,63,6	script	Líder Rebelión#TFQ15	4_M_RUPERT,{
+rebel_in,78,63,6	script	Líder Rebelión#TFQ15::Rebellion leader#TFQ15	4_M_RUPERT,{
 	if (yurhik_quest == 10) {
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Ah! Señor, eso no es de lo que estoy hablando .. Tú informó brevemente al líder de Rebelión sobre lo que hizo con Vero.";
 		next;
 		mes "[Líder de la rebelión]";
 		mes "¿Has estado llevando a cabo una misión tan grandiosa?";
 		mes "Pero es extraño. Nunca me han informado de que ha habido una misión así últimamente.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿No hay misión? Entonces, ¿qué pasó con la misión que hice?";
 		next;
 		mes "[Líder de la rebelión]";
@@ -8329,7 +8329,7 @@ rebel_in,78,63,6	script	Líder Rebelión#TFQ15	4_M_RUPERT,{
 		mes "[Líder de la rebelión]";
 		mes "Pero por lo que puedo recordar, no hay Gunslinger llamado Arivero Yurhik en Clana Nemieri..";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Ups?! No lo entiendo... Aunque desapareció de repente en Einbroch, ciertamente estaba haciendo la misión conmigo...";
 		next;
 		mes "[Líder de la rebelión]";
@@ -8341,7 +8341,7 @@ rebel_in,78,63,6	script	Líder Rebelión#TFQ15	4_M_RUPERT,{
 		mes "[Líder de la rebelión]";
 		mes "Tengo un presentimiento muy fuerte de que ese tipo Arivero que conociste es el hermano de Noa, incluso si el hermano menor de Noa murió en un accidente cuando era joven.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿En serio?! ¿Dijiste que él murió..?";
 		next;
 		mes "[Líder de la rebelión]";
@@ -8432,7 +8432,7 @@ einbech,212,212,6	script	Arivero Yurhik#TFQ04	4_M_GUNSLINGER,{
 		mes "[Arivero Yurhik]";
 		mes "¡Oh! ¿Quizás..? Hola, amigo. Este equipo tiene un atributo de Fuego. ¿Cuál es el atributo opuesto al Fuego?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Agua.";
 		next;
 		mes "[Arivero Yurhik]";
@@ -8770,7 +8770,7 @@ einbroch,262,42,4	script	Arivero Yurhik#TFQ13	4_M_GUNSLINGER,{
 		mes "Gracias por ayudarme. Este era mi deseo.";
 		next;
 		emotion ET_QUESTION, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué... por qué estás diciendo eso?";
 		mes "¿Como si fueras lejos?";
 		next;
@@ -8849,7 +8849,7 @@ rebel_in,91,67,3	script	Ericsson Adler#16.2rm	4_MAL_CAPTAIN,{
 		mes "Déjame darte esto. Cómetelos junto con los gemelos. Y diles que confíen en mí y te cuenten sus problemas.";
 		mes "Olvida los consejos o recomendaciones y simplemente escúchalos por un tiempo. Son buenos chicos y definitivamente te entenderán. ¿Entendido?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "(......Galletas...?)";
 		erasequest 16016;// Borrowing wisdom of the experts
 		setquest 16033;// Bring dessert and listen the story
@@ -8916,7 +8916,7 @@ rebel_in,91,67,3	script	Ericsson Adler#16.2rm	4_MAL_CAPTAIN,{
 			mes "Eres el aventurero que hizo un gran ruido en nuestro escondite.";
 			mes "Por cierto,... no. No importa.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "(... Parece que quiere decir algo.)";
 			next;
 			if (select( "Would you like to say anything?", "See you." ) == 2) {
@@ -8963,7 +8963,7 @@ rebel_in,91,67,3	script	Ericsson Adler#16.2rm	4_MAL_CAPTAIN,{
 			mes "[Comandante de la Fuerza Destacada Ericsson]";
 			mes "Ah, eres tú.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "He hablado con Lucy.";
 			next;
 			mes "[Comandante de la Fuerza Destacada Ericsson]";
@@ -9063,12 +9063,12 @@ OnInit:
 	end;
 }
 
-einbroch,167,160,3	script	Florista#16.2rm	1_M_SIZ,{
+einbroch,167,160,3	script	Florista#16.2rm::Flower Girl#16.2rm	1_M_SIZ,{
 	if (isbegin_quest(16045) == 1) {
 		mes "[Niña de las flores]";
 		mes "Hola. ¿Qué tal una flor?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Por favor, tráeme un ramo.";
 		next;
 		mes "[Niña de las flores]";
@@ -9118,7 +9118,7 @@ einbroch,167,160,3	script	Florista#16.2rm	1_M_SIZ,{
 			mes "[Niña de las flores]";
 			mes "Hola, bienvenido de nuevo. ¿Qué flor necesitas?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Podrías hacerme un montón de flores con carnaciones?";
 			next;
 			mes "[Niña de las flores]";
@@ -9149,7 +9149,7 @@ einbroch,167,160,3	script	Florista#16.2rm	1_M_SIZ,{
 		mes "[Niña de las flores]";
 		mes "Hola, estás aquí de nuevo. ¿Qué flores necesitas?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Puedes hacer un ramo de carnaciones?";
 		next;
 		mes "[Niña de las flores]";
@@ -9171,12 +9171,12 @@ OnInit:
 	end;
 }
 
-einbroch,162,153,3	script	Árbol enorme#16.2rm	4_BULLETIN_BOARD2,{
+einbroch,162,153,3	script	Árbol enorme#16.2rm::Huge Tree#16.2rm	4_BULLETIN_BOARD2,{
 	if (isbegin_quest(16047) == 1) {
 		if (countitem(25152) < 1) {
 			mes "Buscaste por tu espalda.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Dónde puse la flor...?";
 			mes "No está allí. Tal vez debería comprar otro...";
 			close;
@@ -9184,7 +9184,7 @@ einbroch,162,153,3	script	Árbol enorme#16.2rm	4_BULLETIN_BOARD2,{
 		mes "[Voz Extraña]";
 		mes "Hay un pequeño cartel frente al árbol.";
 		mes " ";
-		mes "- Aquí yace una especie" + (Sex ? "boy" : "girl") + " -";
+		mes "- Aquí yace una especie' + (Sex ? 'boy' : 'girl') + ' -";
 		mes " ";
 		mes "¿Debería poner el ramo abajo?";
 		next;
@@ -9203,7 +9203,7 @@ einbroch,162,153,3	script	Árbol enorme#16.2rm	4_BULLETIN_BOARD2,{
 		mes "¿Sabes quién es? ¿Conoces a Irene?";
 		mes "Mirando la ropa, creo que eres un viajero. Mi memoria está desvaneciéndose.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Vine aquí por un favor.";
 		next;
 		mes "[Abuela]";
@@ -9224,7 +9224,7 @@ einbroch,162,153,3	script	Árbol enorme#16.2rm	4_BULLETIN_BOARD2,{
 			delitem 25152,1;// Cherish_Bouquet
 			close;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Cómo conocía el comandante Adler a Irene?";
 		next;
 		mes "[Abuela Lucy]";
@@ -9249,14 +9249,14 @@ einbroch,162,153,3	script	Árbol enorme#16.2rm	4_BULLETIN_BOARD2,{
 		mes "Ella iba a la mina todos los días a vender algo de comida. Y ese día, le dije que no fuera allí.";
 		mes "Pero dijo que estaría bien y fue a la mina...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "(La abuela Lucy empezó a derramar lágrimas y le entregaste tu pañuelo)";
 		next;
 		mes "[Abuela Lucy]";
 		mes "Gracias... Hubo un accidente ese día... Uno de los túneles se derrumbó y algunas personas nunca regresaron.";
 		mes "Irene era una de ellas...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Debes de haber estado devastado...";
 		next;
 		mes "[Abuela Lucy]";
@@ -9288,7 +9288,7 @@ einbroch,162,153,3	script	Árbol enorme#16.2rm	4_BULLETIN_BOARD2,{
 		mes "Cada vez que me daba flores o dinero, siempre me negaba. Pero insistió en dármelas...";
 		mes "Me preguntaba por qué estaba haciendo esto. Sin embargo, él era un soldado de alto rango...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes ".........";
 		mes "Muchas gracias por contarme la historia difícil.";
 		next;
@@ -9306,14 +9306,14 @@ einbroch,162,153,3	script	Árbol enorme#16.2rm	4_BULLETIN_BOARD2,{
 		if (countitem(25152) < 1) {
 			mes "Buscaste por tu espalda.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Dónde puse la flor...?";
 			mes "No está allí. Tal vez debería comprar otro...";
 			close;
 		}
 		mes "Dedicaste el ramo de flores y rendiste un breve tributo en silencio.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Descansa en paz, Irene...";
 		next;
 		mes "[Abuela Lucy]";
@@ -9339,7 +9339,7 @@ OnInit:
 
 
 // Daily Quest - Mason Bender Business
-rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
+rebel_in,19,48,5	script	Albañil Bender#16.2rm::Mason Bender#16.2rm	4_M_KHMAN,{
 	if (terra_gloria_main < 17) {
 		mes "[Mason Bender]";
 		mes "Bienvenido. Esta es una tienda de armas, Clana Nemieri.";
@@ -9347,7 +9347,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 		mes "[Mason Bender]";
 		mes "Tenemos diversas armas, incluyendo armas de fuego, pólvora, cañón, mortero y cócteles Molotov. Por favor, visítenos con frecuencia.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "... ¡Oh, sólo tienes armas de fuego!";
 		next;
 		mes "[Mason Bender]";
@@ -9447,7 +9447,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 			mes "[Mason Bender]";
 			mes "Te daré la oportunidad de estar a cargo de una sección de mi talentoso trabajo.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "... ¿Trabajo talentoso?";
 			next;
 			mes "[Mason Bender]";
@@ -9465,7 +9465,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 				mes "[Mason Bender]";
 				mes "Por favor, cálmate y vuelve a hablar conmigo. Huhu...";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "... ¡Ni siquiera cerca!";
 				close;
 			}
@@ -9480,7 +9480,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 			mes "Cualquiera que lea esto definitivamente vendrá a esta tienda y comprar mortero de 81mm.";
 			npctalk "Mason Bender: Talented business sense and talented marketing skill~ Hoho~", "", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "(¡¿Quién va a comprar algo así?!)";
 			next;
 			mes "[Mason Bender]";
@@ -9525,7 +9525,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 			mes "[Mason Bender]";
 			mes "¡Bienvenido de nuevo! ¿Cómo respondieron?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Bueno... más o menos...";
 			next;
 			mes "[Mason Bender]";
@@ -9565,7 +9565,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 		mes "¡Bienvenido! ¡Encantado de conocerte! ¿Has venido a comprar el mortero... oh?";
 		mes "... Eres tú, aventurero. Bienvenido.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Espera. ¡¿Estabas decepcionado?! ¡Lo estabas!";
 		mes "Parece que tu negocio está en problemas.";
 		next;
@@ -9575,7 +9575,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 		mes "[Mason Bender]";
 		mes "Pronto se darán cuenta de que comprar este mortero les traerá grandes beneficios y correrán a Clana Nemieri. ¡Vamos, si no vas a comprar nada, por favor vete! ¡Vuelve más tarde!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¡Cuántos de ellos vendiste!";
 		next;
 		emotion ET_SWEAT;
@@ -9607,9 +9607,9 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 		mes "¡Bienvenido! Clana Nemieri... ¿Oh?";
 		next;
 		mes "[Mason Bender]";
-		mes "...Oh, ¿qué es?" + strcharinfo(0) + ", eras tú. Pensé que era un cliente...";
+		mes "...Oh, ¿qué es?' + strcharinfo(0) + ', eras tú. Pensé que era un cliente...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Vendiste tus cañones?";
 		next;
 		mes "[Mason Bender]";
@@ -9621,7 +9621,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 		next;
 		mes "[Mason Bender]";
 		mes "No sé por qué. Hmm..";
-		mes "Mientras analizo el fenómeno," + strcharinfo(0) + "¿Podrías repartir los folletos a los aldeanos una vez más, por favor?";
+		mes "Mientras analizo el fenómeno,' + strcharinfo(0) + '¿Podrías repartir los folletos a los aldeanos una vez más, por favor?";
 		next;
 		mes "[Mason Bender]";
 		mes "Ve al pueblo y encuentra a tres personas que parezcan necesitar el mortero sinceramente. Y dales estos folletos.";
@@ -9630,7 +9630,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 			mes "[Mason Bender]";
 			mes "Vamos... ¿Por qué no me ayudas?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Bueno, aquí nadie necesita un mortero.";
 			next;
 			mes "[Mason Bender]";
@@ -9647,7 +9647,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 		mes "Mis células cerebrales ya sabían que lo aceptarías.";
 		mes "Tres hojas de folletos. Contaré contigo.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "(No creo que haya nadie que parezca necesitar seriamente el mortero)";
 		setquest 16059;	// Differentiated advertising strategy
 		setquest 16055;	// Advertising: Dou you want a clean city?
@@ -9679,7 +9679,7 @@ rebel_in,19,48,5	script	Albañil Bender#16.2rm	4_M_KHMAN,{
 	mes "[Mason Bender]";
 	mes "¡Bienvenido de nuevo! ¿Cómo respondieron?";
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "Bueno... más o menos...";
 	next;
 	mes "[Mason Bender]";
@@ -9712,7 +9712,7 @@ OnInit:
 	end;
 }
 
-einbech,71,168,1	script	Hombre cansado#16.2r	4_M_SEAMAN,{
+einbech,71,168,1	script	Hombre cansado#16.2r::Tired Looking Man#16.2r	4_M_SEAMAN,{
 	switch( isbegin_quest(16055) ) {
 	case 0:
 		mes "[Hombre con aspecto cansado]";
@@ -9751,7 +9751,7 @@ OnInit:
 	end;
 }
 
-einbech,79,100,3	script	Anciano cansado#1	4_M_BARYO_OLD,{
+einbech,79,100,3	script	Anciano cansado#1::Tired Looking Old man#1	4_M_BARYO_OLD,{
 	switch( isbegin_quest(16056) ) {
 	case 0:
 		mes "[Hombre Viejo con Aspecto Cansado]";
@@ -9790,7 +9790,7 @@ OnInit:
 	end;
 }
 
-einbech,170,143,3	script	Anciana somnolienta	4_F_BARYO_OLD,{
+einbech,170,143,3	script	Anciana somnolienta::Sleepy Looking Old woman	4_F_BARYO_OLD,{
 	switch( isbegin_quest(16057) ) {
 	case 0:
 		mes "[Mujer mayor con aspecto somnoliento]";
@@ -9877,7 +9877,7 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 			lebedev_quest_16_2++;
 			questinfo_refresh();
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "(Escuché una historia similar de otros...";
 			mes "Tal vez la palabra clave sea el incidente que ocurrió en la misión real.";
 			mes "Debería volver con los gemelos y preguntarles sobre eso.)";
@@ -10208,7 +10208,7 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 				npctalk "No, fool! She must have looked at the water!", "Morana Rudel#16.2rm", bc_self;
 				sleep2 1000;
 				npctalk "No! She did look at me with her brilliant and shiny eyes!", "Nice Looking Gun#16.2rm", bc_self;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Soy yo quien la trajo y a él no parece importarle nada de mí...";
 				next;
 				emotion ET_BIGTHROB;
@@ -10218,7 +10218,7 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 				sleep2 1000;
 				npctalk "Let me pet Charity... Oh, I can't stand it any more!", "Morana Rudel#16.2rm", bc_self;
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿Están haciendo esto a propósito?";
 				sleep2 1000;
 				npctalk "I love you Charity! Beautiful Charity!", "Morana Rudel#16.2rm", bc_self;
@@ -10247,7 +10247,7 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 				npctalk "No!! My hands may be dirty. But my mind for Charity is so clean!";
 				sleep2 1000;
 				npctalk "Anyway, you will be touching her with your hand!";
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Soy yo quien la trajo y a él no parece importarle nada de mí...";
 				next;
 				emotion ET_BIGTHROB;
@@ -10257,7 +10257,7 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 				sleep2 1000;
 				npctalk "Please... Let me pet you, Charity.";
 				next;
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Bueno, supongo que así es como viven.";
 				npctalk "Unless I see Miss Charity everyday, there will be cat hairs growing in my eyes!";
 				sleep2 1000;
@@ -10294,12 +10294,12 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 
 S_Item:
 	mes "[Río Milo]";
-	mes "¡Lo trajiste como prometiste! A" + getarg(1) + " of " + getitemname(getarg(0)) + "¿Me lo darás ahora?";
+	mes "¡Lo trajiste como prometiste! A' + getarg(1) + ' of ' + getitemname(getarg(0)) + '¿Me lo darás ahora?";
 	next;
 	if (select( "Give it to him.", "Do not give it to him." ) == 2) {
 		mes "[Río Milo]";
 		mes "Bueno, ya veo. Aunque eres un aventurero, no son fáciles de conseguir. ¿Verdad?";
-		mes "Todo lo que puedo conseguir en este lugar" + getarg(2) + ". No puedo hacer nada bonito con ellos.";
+		mes "Todo lo que puedo conseguir en este lugar' + getarg(2) + '. No puedo hacer nada bonito con ellos.";
 		mes "¡Es solo una falta de mi habilidad, jaja!";
 		close;
 	}
@@ -10335,11 +10335,11 @@ OnInit:
 
 // Milo River - Cat Event
 rebel_in,105,28,5	duplicate(dummy_cloaked_npc)	Morana Rudel#16.2rm	4_F_REBELLION2
-rebel_in,104,24,7	duplicate(dummy_cloaked_npc)	Arma vistosa#16.2rm	4_M_REBELLION3
-rebel_in,106,25,3	duplicate(dummy_cloaked_npc)	Caridad#16.2rm	4_CAT
+rebel_in,104,24,7	duplicate(dummy_cloaked_npc)	Arma vistosa#16.2rm::Nice Looking Gun#16.2rm	4_M_REBELLION3
+rebel_in,106,25,3	duplicate(dummy_cloaked_npc)	Caridad#16.2rm::Charity#16.2rm	4_CAT
 
 // Milo - Cat
-einbech,34,209,3	script	Banca vacía#16.2rm2	HIDDEN_NPC,{
+einbech,34,209,3	script	Banca vacía#16.2rm2::Empty bench#16.2rm2	HIDDEN_NPC,{
 	if (isbegin_quest(16041) == 1 || isbegin_quest(16043) == 1) {
 		if (countitem(25162) < 1) {
 			mes "No más galleta de anchoa. Volvamos a Milo y consigamos más.";
@@ -10348,7 +10348,7 @@ einbech,34,209,3	script	Banca vacía#16.2rm2	HIDDEN_NPC,{
 		mes "Es un banco vacío. Saca varias galletas de anchoa y...";
 		next;
 		if (select( "Put them on the bench.", "Eat them." ) == 2) {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¡Puaj! Esto es tan sospechoso. ¿Qué tipo de comida es esta...!!";
 			close;
 		}
@@ -10388,10 +10388,10 @@ OnTimer30000:
 	enablenpc();
 	end;
 }
-einbech,144,98,3	duplicate(Empty bench#16.2rm2)	Banca vacía#16.2rm3	HIDDEN_NPC
+einbech,144,98,3	duplicate(Empty bench#16.2rm2)	Banca vacía#16.2rm3::Empty bench#16.2rm3	HIDDEN_NPC
 
-einbech,34,203,7	duplicate(dummy_cloaked_npc)	Caridad#16.2rmb2	4_CAT
-einbech,141,98,5	duplicate(dummy_cloaked_npc)	Caridad#16.2rmb3	4_CAT
+einbech,34,203,7	duplicate(dummy_cloaked_npc)	Caridad#16.2rmb2::Charity#16.2rmb2	4_CAT
+einbech,141,98,5	duplicate(dummy_cloaked_npc)	Caridad#16.2rmb3::Charity#16.2rmb3	4_CAT
 
 rebel_in,90,51,5	script	Rachel Smith#16.2rm	4_F_GUNSLINGER2,{
 	if (terra_gloria_main < 17) {
@@ -10626,7 +10626,7 @@ S_Quest:
 		break;
 	}
 	mes "[Rachel Smith]";
-	mes "Has traído" + .@count_req_string$ + " " + getitemname(.@item_req) + "¿que te pedí? ¡Muchas gracias!";
+	mes "Has traído' + .@count_req_string$ + ' ' + getitemname(.@item_req) + '¿que te pedí? ¡Muchas gracias!";
 	mes "¿Seguro que me las estás dando?";
 	next;
 	if (select( "Of course.", "Sorry. I need it." ) == 2) {
@@ -10660,7 +10660,7 @@ OnInit:
 	end;
 }
 
-ein_in01,38,21,3	script	Herrero Jack#16.2rm	4_M_MIDDLE1,{
+ein_in01,38,21,3	script	Herrero Jack#16.2rm::Blacksmith Jack#16.2rm	4_M_MIDDLE1,{
 	if (rachel_quest_16_2 == 1) {
 		mes "[Herrero Jack]";
 		mes "Parece que estás buscando a alguien. ¿Qué es?";
@@ -10727,7 +10727,7 @@ rebel_in,72,32,7	script	Danae#16nego01	4_F_REBELLION2,{
 	close;
 }
 
-rebel_in,72,29,5	script	Molino#16nego01	4_M_REBELLION,{
+rebel_in,72,29,5	script	Molino#16nego01::Grinder#16nego01	4_M_REBELLION,{
 	mes "[Molino]";
 	mes "Oh, fue tan difícil. ¿No fue así?";
 	next;
@@ -10926,7 +10926,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 		}
 		if (countitem(25155) < 20) {
 			mes "[Hogar]";
-			mes "Escucha, amigo. Si no tienes ninguno" + getitemname(25155) + ", no puedes comerciar conmigo.";
+			mes "Escucha, amigo. Si no tienes ninguno' + getitemname(25155) + ', no puedes comerciar conmigo.";
 			close;
 		}
 
@@ -11000,7 +11000,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 		}
 		if (countitem(25155) < 5) {
 			mes "[Hogar]";
-			mes "Escucha, amigo. Si no tienes ninguno" + getitemname(25155) + ", no puedes comerciar conmigo.";
+			mes "Escucha, amigo. Si no tienes ninguno' + getitemname(25155) + ', no puedes comerciar conmigo.";
 			close;
 		}
 
@@ -11069,7 +11069,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 		}
 		if (countitem(25155) < 10) {
 			mes "[Hogar]";
-			mes "Escucha, amigo. Si no tienes ninguno" + getitemname(25155) + ", no puedes comerciar conmigo.";
+			mes "Escucha, amigo. Si no tienes ninguno' + getitemname(25155) + ', no puedes comerciar conmigo.";
 			close;
 		}
 		delitem 25155,10;	// Swz_Honor_Token
@@ -11126,7 +11126,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 		}
 		if (countitem(25155) < 10) {
 			mes "[Hogar]";
-			mes "Escucha, amigo. Si no tienes ninguno" + getitemname(25155) + ", no puedes comerciar conmigo.";
+			mes "Escucha, amigo. Si no tienes ninguno' + getitemname(25155) + ', no puedes comerciar conmigo.";
 			close;
 		}
 		delitem 25155,10;	// Swz_Honor_Token
@@ -11146,7 +11146,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 }
 
 // Exchanges
-rebel_in,100,40,4	script	Merc. mariposas#rebel_in	4_M_ORIENT02,{
+rebel_in,100,40,4	script	Merc. mariposas#rebel_in::Butterfly Merchant#rebel_in	4_M_ORIENT02,{
 	mes "[Comerciante de mariposas]";
 	mes "... ... ... ... ...";
 	mes "¿Necesitas" + getitemname(100904) + "?";	// Teleport_Ep16_01
@@ -11155,10 +11155,10 @@ rebel_in,100,40,4	script	Merc. mariposas#rebel_in	4_M_ORIENT02,{
 	end;
 }
 
-rebel_in,99,51,3	script	Operador imperial#ext162	4_M_REPAIR,{
+rebel_in,99,51,3	script	Operador imperial#ext162::Imperial Operator#ext162	4_M_REPAIR,{
 	mes "[Operador Imperial]";
 	mes "Hola.";
-	mes "Tenemos equipo ^4d4dffImperial^000000 que se puede intercambiar por" + mesitemlink( 25155, false ) + ".";
+	mes "Tenemos equipo ^4d4dffImperial^000000 que se puede intercambiar por' + mesitemlink( 25155, false ) + '.";
 	mes "Te guiaré para intercambiar artículos según tu trabajo.";
 	close2;
 	switch( eaclass() & EAJ_THIRDMASK ) {
@@ -11291,7 +11291,7 @@ rebel_in,74,67,5	script	Strasse#rebel_in	4_M_TATIO,{
 	.@s = (select( "Agenda Robe", "Consultation Robe", "Costume Combat Vestige", "Hat of Republic", "Mercenary Ring A type", "Mercenary Ring B type" ) - 1) * 2;
 	mes "[Calle]";
 	mes mesitemlink( .@item[.@s], false ) + "¿Lo tengo?";
-	mes "Necesitas" + .@item[.@s+1] + "Fichas de Honor Schwartz.";
+	mes "Necesitas' + .@item[.@s+1] + 'Fichas de Honor Schwartz.";
 	mes "¿Seguro que quieres esto?";
 	next;
 	if (select( "Yes", "No" ) == 2) {
@@ -11307,23 +11307,23 @@ rebel_in,74,67,5	script	Strasse#rebel_in	4_M_TATIO,{
 	}
 	// custom text
 	mes "[Calle]";
-	mes "Aquí está tu" + mesitemlink( .@item[.@s], false ) + ".";
+	mes "Aquí está tu' + mesitemlink( .@item[.@s], false ) + '.";
 	delitem 25155, .@item[.@s+1];
 	getitem .@item[.@s],1;
 	close;
 }
 
-rebel_in,89,46,3	script	Podrido#16nego01	4_M_SITDOWN,{
+rebel_in,89,46,3	script	Podrido#16nego01::Rotten#16nego01	4_M_SITDOWN,{
 	mes "[Podrido]";
 	mes "Odio la limpieza. ¿Por qué no desarrollan una máquina que hace la limpieza automáticamente?";
 	close;
 }
 
 rebel_in,104,37,5	duplicate(dummy_cloaked_npc)	Daryl#16nego01	4_M_REBELLION2
-rebel_in,103,37,7	duplicate(dummy_cloaked_npc)	Aprendiz#16nego01	4_F_GUNSLINGER3
-rebel_in,104,39,5	duplicate(dummy_cloaked_npc)	Aprendiz#16nego02	4_M_GUNSLINGER3
+rebel_in,103,37,7	duplicate(dummy_cloaked_npc)	Aprendiz#16nego01::Trainee#16nego01	4_F_GUNSLINGER3
+rebel_in,104,39,5	duplicate(dummy_cloaked_npc)	Aprendiz#16nego02::Trainee#16nego02	4_M_GUNSLINGER3
 
-rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
+rebel_in,108,36,3	script	Maestro#16nego02::Master#16nego02	4_F_HUWOMAN,{
 	if (checkweight(25155,3) == 0 || (MaxWeight - Weight) < 1000) {
 		emotion ET_OHNO;
 		mes "[Maestro]";
@@ -11369,7 +11369,7 @@ rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
 		mes "Ha........... Hay tantos chicos que no devolvieron sus armas.";
 		next;
 		emotion ET_OHNO;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bien...";
 		next;
 		mes "[Maestro]";
@@ -11421,32 +11421,32 @@ rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
 	// first time
 	switch( isbegin_quest(14610) ) {
 	case 0:
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Hola? ¿Puedo echar un vistazo alrededor?";
 		next;
 		mes "[Maestro]";
 		mes "Oh, tú eres el famoso aventurero.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Por qué soy famoso?";
 		next;
 		mes "[Maestro]";
 		mes "Dicen que tuvimos un extranjero después de mucho tiempo. Y el extranjero nos persuadió para cooperar con el gobierno.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "No he hecho tanto.";
 		next;
 		mes "[Maestro]";
 		mes "Pero eso es lo que escuché.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Por cierto, ¿qué es este lugar? Como hay tantas armas, supongo que esto es una armería.";
 		next;
 		mes "[Maestro]";
 		mes "Más o menos. Prestamos armas para rebeliones aquí.";
 		next;
 		emotion ET_QUESTION, playerattached();
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tienen sus propias armas. ¿Y les prestas más?";
 		next;
 		mes "[Maestro]";
@@ -11455,13 +11455,13 @@ rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
 		mes "[Maestro]";
 		mes "Y para los novatos, no sabemos qué arma es adecuada para cada uno de ellos. Así que tienen que probar muchas armas diferentes.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Así que pueden pedirlos prestados aquí.";
 		next;
 		mes "[Maestro]";
 		mes "Sí. Deben escribir el período, los nombres y el propósito en el libro mayor. Al devolverlos, solo tienen que firmar.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Es inconveniente. Pensé que simplemente los prestarías sin ningún trámite.";
 		next;
 		mes "[Maestro]";
@@ -11470,7 +11470,7 @@ rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
 		mes "[Maestro]";
 		mes "Así es como desarrollamos un sistema como este. Se debe a los chicos que viven aquí.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Este es el libro mayor...";
 		next;
 		mes "[Maestro]";
@@ -11479,7 +11479,7 @@ rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
 		mes "[Maestro]";
 		mes "Por favor, tenga en cuenta que últimamente hemos sido la organización más misteriosa y exclusiva en Schwaltzvalt.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Es asombroso. ¿Qué son estas líneas rojas?";
 		next;
 		mes "[Maestro]";
@@ -11489,7 +11489,7 @@ rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
 		mes "[Maestro]";
 		mes "Aquellos que no devolvieron las armas.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tantos de ellos... ¿Incluso si lo manejas a fondo?";
 		next;
 		mes "[Maestro]";
@@ -11502,17 +11502,17 @@ rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
 		mes "¡Oh! ¡Genial! Aventurero, si tienes tiempo, ¿podrías ayudarnos?";
 		next;
 		if (select( "I always like working.", "Sorry. I can't" ) == 2) {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿De repente? Tal vez no ahora...";
 			next;
 			mes "[Maestro]";
 			mes "Bueno, no es urgente. Por favor encuéntralos cuando tengas tiempo.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Sí. Lo haré.";
 			close;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿De repente? Bueno, siempre me gusta trabajar.";
 		next;
 		mes "[Maestro]";
@@ -11527,7 +11527,7 @@ rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
 		mes "[Maestro]";
 		mes "Y una vez que tocas los restos...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Qué pasa?";
 		next;
 		emotion ET_KEK;
@@ -11616,7 +11616,7 @@ rebel_in,108,36,3	script	Maestro#16nego02	4_F_HUWOMAN,{
 		mes "¡No! ¡Nunca! ¡No me toques! ¡Uy!";
 		emotion ET_HELP, getnpcid(0, "Daryl#16nego01");
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Bueno... ¿Puedo irme ahora?";
 		next;
 		mes "[Daryl]";
@@ -11699,11 +11699,11 @@ OnInit:
 	end;
 }
 
-ein_fild09,70,175,5	script	Montículo sospech.#1	4_SOIL,{
+ein_fild09,70,175,5	script	Montículo sospech.#1::Suspicious Heap of Earth#1	4_SOIL,{
 	if (isbegin_quest(14610) == 0 && isbegin_quest(14611) == 0)
 		end;
 	if (countitem(25153) >= 3) {	// what if true but hunting not completed?
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Has recuperado suficientes de ellos. Volvamos con el Maestro.";
 		close;
 	}
@@ -11732,19 +11732,19 @@ OnTimer300000:
 	enablenpc();
 	end;
 }
-ein_fild09,136,157,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#2	4_SOIL
-ein_fild09,87,192,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#3	4_SOIL
-ein_fild09,95,234,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#4	4_SOIL
-ein_fild09,179,248,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#5	4_SOIL
-ein_fild09,127,276,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#6	4_SOIL
-ein_fild09,89,289,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#7	4_SOIL
-ein_fild09,103,352,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#8	4_SOIL
-ein_fild09,164,290,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#9	4_SOIL
-ein_fild09,256,320,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#10	4_SOIL
-ein_fild09,256,282,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#11	4_SOIL
-ein_fild09,335,239,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#12	4_SOIL
-ein_fild09,332,216,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#13	4_SOIL
-ein_fild09,135,305,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#14	4_SOIL
+ein_fild09,136,157,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#2::Suspicious Heap of Earth#2	4_SOIL
+ein_fild09,87,192,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#3::Suspicious Heap of Earth#3	4_SOIL
+ein_fild09,95,234,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#4::Suspicious Heap of Earth#4	4_SOIL
+ein_fild09,179,248,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#5::Suspicious Heap of Earth#5	4_SOIL
+ein_fild09,127,276,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#6::Suspicious Heap of Earth#6	4_SOIL
+ein_fild09,89,289,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#7::Suspicious Heap of Earth#7	4_SOIL
+ein_fild09,103,352,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#8::Suspicious Heap of Earth#8	4_SOIL
+ein_fild09,164,290,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#9::Suspicious Heap of Earth#9	4_SOIL
+ein_fild09,256,320,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#10::Suspicious Heap of Earth#10	4_SOIL
+ein_fild09,256,282,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#11::Suspicious Heap of Earth#11	4_SOIL
+ein_fild09,335,239,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#12::Suspicious Heap of Earth#12	4_SOIL
+ein_fild09,332,216,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#13::Suspicious Heap of Earth#13	4_SOIL
+ein_fild09,135,305,5	duplicate(Suspicious Heap of Earth#1)	Montículo sospech.#14::Suspicious Heap of Earth#14	4_SOIL
 
 rebel_in,90,60,3	duplicate(dummy_cloaked_npc)	Magenta#16nego01	4_M_GUNSLINGER2
 rebel_in,90,62,3	duplicate(dummy_cloaked_npc)	Gonie#16nego04	4_M_GONY
@@ -11756,7 +11756,7 @@ rebel_in,90,59,3	duplicate(dummy_cloaked_npc)	Cyan#16nego02	4_F_REBELLION3
 
 rebel_in,87,68,5	duplicate(dummy_cloaked_npc)	#16negofire	CLEAR_NPC
 
-rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
+rebel_in,88,61,5	script	Novato#16nego02::Rookie#16nego02	4_M_ROOKIE,{
 	if (checkweight(501,1) == 0) {
 		mes "[Principiante]";
 		mes "¿Por qué llevas tantas cosas? A menos que quieras regalarlas, aligera tu bolsa y regresa.";
@@ -11811,7 +11811,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 		if (.@i != .@size)
 			.@quest_id = .@quest_list[.@i];
 		else {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Novato, ¿cómo has estado?";
 			next;
 			cutin "16loo_02.bmp",2;
@@ -11824,7 +11824,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "Todos nosotros también estamos ansiosos y preparando muchas cosas. No debemos decepcionar a esa persona.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Haré lo mejor que pueda. Novato, ¿qué has estado haciendo últimamente? ¿Cómo fue tu conversación con Lazy?";
 			next;
 			cutin "16lei_01.bmp",0;
@@ -11867,7 +11867,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "Aunque no tenías que venir aquí, tomaste el problema. Quiero decir... Gracias.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "...Me dijiste que tenía que venir aquí, ¿no?";
 			next;
 			cloakoffnpcself( "Denny#16nego01" );
@@ -11933,7 +11933,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "¡Oye!!! ¿Estás diciendo que soy un pervertido? Sigues caminando por la tubería todos los días con ese enorme cuerpo. ¡Como resultado, esta tubería delgada se daña! ¡Allí! ¡Y allí! ¿Puedes ver la fuga de agua?";
 			next;
-			emotion ET_ANGER, getnpcid(0, "Novato#16nego02");
+			emotion ET_ANGER, getnpcid(0, "Rookie#16nego02");
 			mes "[]";
 			mes "Oh, es cierto.";
 			next;
@@ -12030,7 +12030,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "¿Es eso... cierto?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No, nunca traigo tantos.";
 			next;
 			cutin "16loo_01.bmp",2;
@@ -12044,7 +12044,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "¿Es eso... cierto?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No, no lo es...";
 			next;
 			mes "[]";
@@ -12075,7 +12075,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[]";
 			mes "No...";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Ahora que lo mencionas... iré. ¿Qué necesitas?";
 			next;
 			mes "[Principiante]";
@@ -12085,7 +12085,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "Y por favor ^0000cdderrota a los Calentadores de Chatarra^000000. ¡Unos 10 de ellos! ¡Esta es mi solicitud personal!";
 			next;
 			if (select( "Accept.", "Reject." ) == 1) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Me será difícil. Lamento que tengas que buscar a otra persona.";
 				next;
 				mes "[]";
@@ -12100,7 +12100,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 				mes "Uf, es tan grosero. No tenemos otra opción. Buscaré a otra persona para que lo haga. No tienes que preocuparte por esto.";
 				close3;
 			}
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Puedo hacer eso.";
 			next;
 			mes "[]";
@@ -12110,7 +12110,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "Oye, ¿lo rechazarías delante de alguien? ¿Aventurero? No tienes que hacer esto.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Bienvenido. Nos vemos pronto.";
 			next;
 			mes "[]";
@@ -12212,7 +12212,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "Aunque no tenías que venir aquí, tomaste el problema. Quiero decir... Gracias.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "...Me dijiste que tenía que venir aquí, ¿no?";
 			next;
 			cloakoffnpcself( "Cyan#16nego02" );
@@ -12284,7 +12284,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Cian]";
 			mes "¿No hace frío ahora?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Bueno. No realmente...";
 			next;
 			mes "[Cian]";
@@ -12319,7 +12319,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "Bueno, los distingo demasiado bien. ¡Más que vivir en esta fría habitación de piedra, me gustaría saltar al río!";
 			next;
 			if (select( "Do you need the fuel?", "I have to leave now." ) == 2) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¿Puedo irme ahora?";
 				next;
 				mes "[Cian]";
@@ -12333,11 +12333,11 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 				mes "Mi querido, ¡vuelve si me extrañas!";
 				next;
 				cloakonnpcself( "Cyan#16nego02" );
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Sí. Lo haré.";
 				close3;
 			}
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¡Ya veo! ¡Lo entendí! Entonces, ¿no te suicidarías si traigo el combustible?";
 			next;
 			mes "[Cian]";
@@ -12358,7 +12358,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Cian]";
 			mes "¡Para mí, la eficiencia es lo más importante! ¡El más cálido es el mejor!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Ya veo. Por favor, deja de pelear. Los traeré. 10 Árboles Quemados y tres carbones. ¿Correcto?";
 			next;
 			mes "[Cian]";
@@ -12459,7 +12459,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Cian]";
 			mes "Estos son suficientes solo para hoy. ¡Por supuesto, debemos hacer un fuego todos los días!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Oh, ya veo. Deja de pelear. Volveré mañana si lo recuerdo.";
 			next;
 			mes "[Cian]";
@@ -12497,7 +12497,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "Aunque no tenías que venir aquí, tomaste el problema. Quiero decir... Gracias.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "... Me dijiste que tenía que venir aquí, ¿no?";
 			next;
 			cloakoffnpcself( "Magenta#16nego01" );
@@ -12593,25 +12593,25 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Magenta]";
 			mes "No. Tengo tantas cosas que cuidar. Además, no tengo suficiente tiempo. ¡Oh, aventurero! ¡Espera por favor! ¡Habla conmigo por un minuto!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Yo?";
 			next;
 			mes "[Magenta]";
 			mes "¡Sí! ¡Sí! ¡Realmente necesito tu ayuda ahora! Me alegra que estés aquí para poder pedirte un favor.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Puedo preguntarte qué es...?";
 			next;
 			mes "[Magenta]";
 			mes "¿Tienes alguna piedra dura y brillante?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No tengo ninguno.";
 			next;
 			mes "[Magenta]";
 			mes "Así que era un rumor falso que los aventureros traen alrededor de 30,000 gemas en sus bolsas.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No sé de dónde oíste ese rumor.";
 			next;
 			mes "[Magenta]";
@@ -12622,7 +12622,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "Oh, no deberías estar preguntando tal cosa. El aventurero es nuestro invitado.";
 			next;
 			if (select( "What is it?", "I'm quite busy..." ) == 2) {
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "Estoy bastante ocupado...";
 				next;
 				cutin "16loo_01.bmp",2;
@@ -12637,7 +12637,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 				mes "Nos vemos más tarde. Ten cuidado.";
 				close3;
 			}
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Está bien. ¿Qué te gustaría solicitar?";
 			next;
 			mes "[Magenta]";
@@ -12722,7 +12722,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Magenta]";
 			mes "Lo siento. Lucky tiene tantas cosas que hacer... Pido disculpas en su nombre.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No. Está bien.";
 			next;
 			mes "[Magenta]";
@@ -12735,13 +12735,13 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "El aventurero está ocupado.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Volveré si lo recuerdo.";
 			next;
 			mes "[Magenta]";
 			mes "¡Estoy tan feliz!!! Pero podría estar afuera en una misión. En ese caso, no te preocupes y vuelve la próxima vez.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Lo haré.";
 			next;
 			mes "[Magenta]";
@@ -12770,7 +12770,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "Aunque no tenías que venir aquí, tomaste el problema. Quiero decir... Gracias.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "...Me dijiste que tenía que venir aquí, ¿no?";
 			next;
 			cloakoffnpcself( "Denny#16nego01" );
@@ -12893,7 +12893,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "Aunque no tenías que venir aquí, tomaste el problema. Quiero decir... Gracias.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "...Me dijiste que tenía que venir aquí, ¿no?";
 			next;
 			cloakoffnpcself( "Cyan#16nego02" );
@@ -12965,7 +12965,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Cian]";
 			mes "¿No hace frío ahora?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Bueno. No realmente...";
 			next;
 			mes "[Cian]";
@@ -12997,7 +12997,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Cian]";
 			mes "Bueno, los distingo demasiado bien. ¡Más que vivir en esta fría habitación de piedra, me gustaría saltar al río!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¡Ya veo! ¡Lo entendí! Entonces, ¿no te suicidarías si traigo el combustible?";
 			next;
 			mes "[Cian]";
@@ -13018,7 +13018,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Cian]";
 			mes "¡Para mí, la eficiencia es lo más importante! ¡El más cálido es el mejor!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Entiendo. Por favor, deja de pelear. Los traeré. ^0000cd10 Árboles quemados y tres carbones^000000. ¿Correcto?";
 			next;
 			mes "[Cian]";
@@ -13136,7 +13136,7 @@ rebel_in,88,61,5	script	Novato#16nego02	4_M_ROOKIE,{
 			mes "[Principiante]";
 			mes "Aunque no tenías que venir aquí, tomaste el problema. Quiero decir... Gracias.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "...Me dijiste que tenía que venir aquí, ¿no?";
 			next;
 			cloakoffnpcself( "Magenta#16nego01" );
@@ -13295,27 +13295,27 @@ OnInit:
 	end;
 }
 
-slabw01,254,131,3	duplicate(Suspicious cabinet#hide01)	Gabinete sospech.#hide02	4_ENERGY_WHITE
-slabw01,254,131,3	duplicate(Hiding researcher#hide01)	Inv. oculto#hide02	4_M_ALCHE_A
+slabw01,254,131,3	duplicate(Gabinete sospech.#hide01)	Gabinete sospech.#hide02	4_ENERGY_WHITE
+slabw01,254,131,3	duplicate(Inv. oculto#hide01)	Inv. oculto#hide02	4_M_ALCHE_A
 
-slabw01,247,111,3	duplicate(Suspicious cabinet#hide01)	Hueco sospechoso#hide03	4_ENERGY_WHITE
-slabw01,247,111,3	duplicate(Hiding researcher#hide01)	Inv. oculto#hide03	4_M_ALCHE_A
+slabw01,247,111,3	duplicate(Gabinete sospech.#hide01)	Hueco sospechoso#hide03	4_ENERGY_WHITE
+slabw01,247,111,3	duplicate(Inv. oculto#hide01)	Inv. oculto#hide03	4_M_ALCHE_A
 
-slabw01,255,63,3	duplicate(Suspicious cabinet#hide01)	Hueco sospechoso#hide04	4_ENERGY_WHITE
-slabw01,255,63,3	duplicate(Hiding researcher#hide01)	Inv. oculto#hide04	4_M_ALCHE_A
+slabw01,255,63,3	duplicate(Gabinete sospech.#hide01)	Hueco sospechoso#hide04	4_ENERGY_WHITE
+slabw01,255,63,3	duplicate(Inv. oculto#hide01)	Inv. oculto#hide04	4_M_ALCHE_A
 
-slabw01,179,58,3	duplicate(Suspicious cabinet#hide01)	Escritorio sospech.#hide05	4_ENERGY_WHITE
-slabw01,180,57,3	duplicate(Hiding researcher#hide01)	Inv. oculto#hide05	4_M_ALCHE_A
+slabw01,179,58,3	duplicate(Gabinete sospech.#hide01)	Escritorio sospech.#hide05::Suspicious desk#hide05	4_ENERGY_WHITE
+slabw01,180,57,3	duplicate(Inv. oculto#hide01)	Inv. oculto#hide05::Hiding researcher#hide05	4_M_ALCHE_A
 
-slabw01,143,100,3	duplicate(Suspicious cabinet#hide01)	Tubo sospechoso#hide06	4_ENERGY_WHITE
-slabw01,143,100,3	duplicate(Hiding researcher#hide01)	Inv. oculto#hide06	4_M_ALCHE_A
-// slabw01,143,100,3	duplicate(Hiding researcher#hide01)	Researcher inside a test#hide06	4_M_ALCHE_A
+slabw01,143,100,3	duplicate(Gabinete sospech.#hide01)	Tubo sospechoso#hide06	4_ENERGY_WHITE
+slabw01,143,100,3	duplicate(Inv. oculto#hide01)	Inv. oculto#hide06	4_M_ALCHE_A
+// slabw01,143,100,3	duplicate(Inv. oculto#hide01)	Researcher inside a test#hide06	4_M_ALCHE_A
 
-slabw01,247,34,3	duplicate(Suspicious cabinet#hide01)	Estantería sospech.#hide07	4_ENERGY_WHITE
-slabw01,247,34,3	duplicate(Hiding researcher#hide01)	Inv. oculto#hide07	4_M_ALCHE_A
+slabw01,247,34,3	duplicate(Gabinete sospech.#hide01)	Estantería sospech.#hide07	4_ENERGY_WHITE
+slabw01,247,34,3	duplicate(Inv. oculto#hide01)	Inv. oculto#hide07	4_M_ALCHE_A
 
-slabw01,231,125,3	duplicate(Suspicious cabinet#hide01)	Basurero sospech.#hide08	4_ENERGY_WHITE
-slabw01,231,124,3	duplicate(Hiding researcher#hide01)	Inv. oculto#hide08	4_M_ALCHE_A
+slabw01,231,125,3	duplicate(Gabinete sospech.#hide01)	Basurero sospech.#hide08::Suspicious trash can#hide08	4_ENERGY_WHITE
+slabw01,231,124,3	duplicate(Inv. oculto#hide01)	Inv. oculto#hide08::Hiding researcher#hide08	4_M_ALCHE_A
 
 
 slabw01,103,66,3	script	Ben#16nego02	4_M_REBELLION,5,5,{
@@ -13330,7 +13330,7 @@ slabw01,79,97,3	script	Maymay#16nego02	4_F_REBELLION3,{
 	end;
 }
 
-slabw01,143,138,7	script	Molino#16nego02	4_M_REBELLION,{
+slabw01,143,138,7	script	Molino#16nego02::Grinder#16nego02	4_M_REBELLION,{
 	npctalk "Look at this mark. What happened?";
 	sleep2 2000;
 	npctalk "Don't think about it.", "Fang#16nego02";
@@ -13467,7 +13467,7 @@ rebel_in,105,54,5	script	Ilya Lebedev#16.2rm	4_M_ILYA,{
 		mes "A veces desearía que ella me llamara 'hermano'...";
 		next;
 		mes "[Ilya Lebedev]";
-		mes "Jana te llama Mayor" + ( Sex ? "brother" : "sister" ) + ". ¿Y por qué me llama Ilya...?!";
+		mes "Jana te llama Mayor' + ( Sex ? 'brother' : 'sister' ) + '. ¿Y por qué me llama Ilya...?!";
 		close;
 	case 3:
 		mes "[Ilya Lebedev]";
@@ -13497,7 +13497,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "......¿Quién eres?";
 		mes "No pareces la Rebelión.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Tienes razón. Soy un aventurero.";
 		next;
 		mes "[Ilya Lebedev]";
@@ -13520,7 +13520,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "¿Has traído alguna historia llena de pólvora?";
 		mes "...Bueno, de todos modos no podemos participar en la misión.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Todavía eres joven.";
 		next;
 		emotion ET_FRET;
@@ -13541,7 +13541,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "Por favor vete.";
 		mes "No queremos hablar contigo más.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "(Así que empezaron a odiarme bastante pronto... ¿Qué debo hacer?";
 		mes "Tal vez tenga que escuchar ^0000CDRebeliones a su alrededor^000000.)";
 		erasequest 16012;// Troublesome twin
@@ -13565,11 +13565,11 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "¿Estás aquí de nuevo?";
 		mes "No queremos hablar.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "(Pregúnteles sobre el incidente que ocurrió en el pasado...)";
 		next;
 		if (select( "Ask them directly.", "Beat around the bush." ) == 1) {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Lanzaste una granada a la zona civil durante tu misión?";
 			mes "¿Por qué hiciste eso?";
 			next;
@@ -13589,25 +13589,25 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 			npctalk "Jana Levedeva: I, I...";
 			npctalk "Ilya Lebedev: Don't listen, Jaja...!!", "Ilya Lebedev#16.2rm", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "(......Parece un gran error. Volvamos a ^0000CDElena Volkova^000000.)";
 		}
 		else {
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Hay algo que me gustaría preguntarte.";
 			mes "Pregunté a otros y dicen que tú estabas...";
 			next;
 			mes "[Jana Levedeva]";
 			mes "...¿Por qué te entrometes en nuestros asuntos privados?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "No me entrometí en nada. Quiero decir, me dijeron que te ves muy cansado estos días...";
 			next;
 			mes "[Jana Levedeva]";
 			mes "Estamos cansados porque alguien nos está molestando.";
 			npctalk "Ilya Lebedev: ......", "Ilya Lebedev#16.2rm", bc_self;
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "(......Esto se está poniendo difícil. Volvamos a ^0000CDElena Volkova^000000.)";
 		}
 		setquest 16015;// The cause of failure is a careless attempt
@@ -13619,7 +13619,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "[Jana Levedeva]";
 		mes "No queremos hablar contigo. Simplemente vete.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "(...Supongo que ahora realmente me odian.)";
 		close;
 	}
@@ -13628,12 +13628,12 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 			mes "[Jana Levedeva]";
 			mes "¿Estás aquí de nuevo?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "(Tomé la galleta... ¿Dónde está?";
 			mes "Volvamos con Ericsson y hablemos con él.)";
 			close;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Hola, chicos?";
 		next;
 		mes "[Jana Levedeva]";
@@ -13650,13 +13650,13 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "...Espera, ¿de dónde sacaste esta galleta?";
 		npctalk "Jana Levedeva: This cookie basket, grandma Lucy...?", "", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Alguien que conoces bien me dijo que te diera esto.";
 		next;
 		mes "[Ilya Lebedev]";
 		mes "...... ¿Comandante Adler?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Y también dijo esto.";
 		mes "Confía en mí. Y dile al aventurero si tienes algún problema.";
 		mes "Esta es mi solicitud. ¿Podrías decirme, por favor?";
@@ -13667,7 +13667,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		npctalk "Jana Levedeva: Do you think you can lure us with a cookie?", "", bc_self;
 		npctalk "Ilya Lebedev: Jana...", "Ilya Lebedev#16.2rm", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Como te dije antes, por favor piensa en el comandante Adler.";
 		mes "Él está tan preocupado por ti. Yo también lo estoy, y la comandante Volkova también.";
 		next;
@@ -13675,7 +13675,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "Nosotros...";
 		mes "No. No te lo diremos.";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Por favor, dime una cosa.";
 		mes "Escuché que no te arruinaste así antes.";
 		mes "¿Por qué sigues lastimándote?";
@@ -13689,7 +13689,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "...yo estaba tan..";
 		mes "asustado...... tan...";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "¿Asustado...?";
 		next;
 		mes "[Jana Levedeva]";
@@ -13739,14 +13739,14 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "Yo... también lo siento...";
 		npctalk "Ilya Lebedev: And thank you....", "Ilya Lebedev#16.2rm", bc_self;
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Eso es lo que pasó... Ahora sé que sufriste mucho.";
 		mes "¿Puedo decirle esto a su comandante?";
 		mes "Por supuesto que no se lo diré a nadie más.";
 		next;
 		npctalk "Ilya Lebedev: Yes. please.", "Ilya Lebedev#16.2rm", bc_self;
 		npctalk "Jana Levedeva: Yes...", "", bc_self;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "(Ya escuchaste su historia. Vayamos con ^0000CDElena Volkova^000000 y contámosle).";
 		lebedev_quest_16_2 = 8;
 		delitem 25161,1;// Handmade_cookie2
@@ -13771,7 +13771,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "[Jana Levedeva]";
 		mes "¿Nos van a echar...?";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "Voy contigo. Te defenderé.";
 		next;
 		mes "[Ilya Lebedev]";
@@ -13799,7 +13799,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 	case 0:
 	case 1:
 		mes "[Jana Levedeva]";
-		mes "Oh, es más antiguo" + .@genre$ + " " + strcharinfo(0) + " !";
+		mes "Oh, es más antiguo' + .@genre$ + ' ' + strcharinfo(0) + ' !";
 		mes "Por cierto, ahora estamos bastante dormidos después de pasear todo el día...";
 		mes "Me pregunto si ya es hora de que tengamos sueño. Juguemos juntos mañana... Zzz";
 		close;
@@ -13815,7 +13815,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		continue;
 	if (.@i == .@size_quest_list) {
 		mes "[Jana Levedeva]";
-		mes "Oh, es más antiguo" + .@genre$ + " " + strcharinfo(0) + " !";
+		mes "Oh, es más antiguo' + .@genre$ + ' ' + strcharinfo(0) + ' !";
 		mes "¿Has venido a jugar con nosotros? ¿O por otro asunto?";
 		next;
 		if (select( "I have come to play with you!", "I have come for another business. But I wanted to say hello." ) == 2) {
@@ -13827,7 +13827,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		emotion ET_SMILE;
 		mes "[Jana Levedeva]";
 		mes "¡Guau! ¿De verdad?";
-		mes "Pero más viejo" + .@genre$ + "la verdad es que no estás jugando con nosotros. Mayor" + .@genre$ + "Estamos jugando contigo. ¡Ja ja!";
+		mes "Pero más viejo' + .@genre$ + 'la verdad es que no estás jugando con nosotros. Mayor' + .@genre$ + 'Estamos jugando contigo. ¡Ja ja!";
 		mes "Hmm... ¿Qué vamos a hacer?";
 		next;
 		.@r = rand( getarraysize( .@quest_id ) );
@@ -13878,7 +13878,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 			mes "[Jana Levedeva]";
 			mes "Hoy, nos gustaría ir a la mina de Einbech para investigar explosivos. Pero supongo que sería peligroso si solo nosotros dos vamos allí.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Quieres decir que eres peligroso para la mina? ¿Verdad?";
 			next;
 			mes "[Ilya Lebedev]";
@@ -13886,9 +13886,9 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 			mes "Y Jana dice que tiene curiosidad por ver si hay materiales adecuados para nuestra investigación...";
 			next;
 			mes "[Ilya Lebedev]";
-			mes "Por lo tanto, mayor" + .@genre$ + "por favor, implemente una exploración previa para nosotros.";
+			mes "Por lo tanto, mayor' + .@genre$ + 'por favor, implemente una exploración previa para nosotros.";
 			mes "Por favor derrota a 30 Pitman en la mina de Einbech y tráenos una pólvora.";
-			mes "Older " + .@genre$ + "Estoy seguro de que esto es pan comido para ti. ¡Contaremos contigo!";
+			mes "Older ' + .@genre$ + 'Estoy seguro de que esto es pan comido para ti. ¡Contaremos contigo!";
 			npctalk "Ilya Lebedev: We will count on you!", "Ilya Lebedev#16.2rm", bc_self;
 			setquest 16026;// Service: Exploring the Mine Dungeon
 			close;
@@ -13896,7 +13896,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 			mes "[Jana Levedeva]";
 			mes "Hoy, nos gustaría ir a la mina de Einbech para investigar explosivos. Pero supongo que sería peligroso si solo nosotros dos vamos allí.";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "¿Quieres decir que eres peligroso para la mina? ¿Verdad?";
 			next;
 			mes "[Ilya Lebedev]";
@@ -13913,7 +13913,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		case 16027:
 			emotion ET_DELIGHT;
 			mes "[Jana Levedeva]";
-			mes "Older " + .@genre$ + ", Older " + .@genre$ + "¡Hicimos algunas galletas!";
+			mes "Older ' + .@genre$ + ', Older ' + .@genre$ + '¡Hicimos algunas galletas!";
 			mes "Por supuesto, no hicimos toda la cocina... Milo preparó los ingredientes y el espacio de cocina.";
 			next;
 			mes "[Jana Levedeva]";
@@ -13921,7 +13921,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 			next;
 			npctalk "I prefer the cookies of Lucy, but I should start eating these.";
 			mes "[Jana Levedeva]";
-			mes "Older " + .@genre$ + "¡Por favor, toma un poco! Más viejo" + .@genre$ + "Esto es para ti... ¿Y podrías dar estos cinco paquetes a las personas a tu alrededor, por favor?";
+			mes "Older ' + .@genre$ + '¡Por favor, toma un poco! Más viejo' + .@genre$ + 'Esto es para ti... ¿Y podrías dar estos cinco paquetes a las personas a tu alrededor, por favor?";
 			next;
 			mes "[Jana Levedeva]";
 			mes "Para Milo, Mason y Rachel.";
@@ -13970,15 +13970,15 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 			mes "Si lo perdiste... Tienes que ir a la biblioteca y reportar la pérdida de ese libro.";
 			close;
 		}
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "He vuelto. Aquí está el libro.";
 		mes "¿Así que lo devolverás tú mismo?";
 		next;
 		mes "[Jana Levedeva]";
 		mes "¡Guau! ¡Quería leer esto!";
-		mes "Gracias, Mayor" + .@genre$ + "! Older " + .@genre$ + "¿Quieres que lea este libro por ti? ¡Esto debe ser emocionante!";
+		mes "Gracias, Mayor' + .@genre$ + '! Older ' + .@genre$ + '¿Quieres que lea este libro por ti? ¡Esto debe ser emocionante!";
 		next;
-		mes "[" + strcharinfo(0) + "]";
+		mes "[' + strcharinfo(0) + ']";
 		mes "(Hmm, ella no menciona nada sobre devolverlo).";
 		erasequest 16024;// Service: Loaned book delivery
 		setquest 16020;// Daily babysitting
@@ -14042,7 +14042,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 				next;
 				mes "[Jana Levedeva]";
 				mes "Te daremos un poco más. Por favor, asegúrate de llevárselos a esas cinco personas.";
-				mes "Glutton " + strcharinfo(0) + " Older " + .@genre$ + "¡Haremos más galletas para ti la próxima vez!";
+				mes "Glutton ' + strcharinfo(0) + ' Older ' + .@genre$ + '¡Haremos más galletas para ti la próxima vez!";
 				getitem 25161, .@cookie;// Handmade_cookie2
 			}
 			close;
@@ -14141,14 +14141,14 @@ prt_in,165,89,1	script	Librarian in charge of juveniles 	1_F_LIBRARYGIRL,{
 	}
 	if (.@s != .@right_answer) {
 		mes "[Bibliotecario encargado de juveniles]";
-		mes "" + .@menu$[.@s] + ", ¿Ese libro? Por favor, espera un minuto.";
+		mes "' + .@menu$[.@s] + ', ¿Ese libro? Por favor, espera un minuto.";
 		next;
 		mes "[Bibliotecario encargado de juveniles]";
 		mes "El libro que querías está prestado ahora. Por favor, usa otro libro.";
 		close;
 	}
 	mes "[Bibliotecario encargado de juveniles]";
-	mes "" + .@menu$[.@right_answer] + "¿? Por favor, espere un minuto.";
+	mes "' + .@menu$[.@right_answer] + '¿? Por favor, espere un minuto.";
 	next;
 	mes "[Bibliotecario encargado de juveniles]";
 	mes "Sí. Aquí está. Por favor, cumpla con la fecha límite.";
@@ -14244,7 +14244,7 @@ prt_in,177,26,6	script	Knight Windsor#ep162	4_M_JOB_KNIGHT1,{
 	end;
 }
 
-prt_monk,93,254,3	script	Hermana Margaret#ep162	1_F_PRIEST,{
+prt_monk,93,254,3	script	Hermana Margaret#ep162::Sister Margaret#ep162	1_F_PRIEST,{
 	switch( isbegin_quest(7748) ) {
 	case 0:
 		if (countitem(25181) < 1) {
@@ -14306,7 +14306,7 @@ prt_monk,93,254,3	script	Hermana Margaret#ep162	1_F_PRIEST,{
 	}
 }
 
-yuno_in01,163,31,3	script	Herrero Cleaver#ep16	4_TOWER_17,{
+yuno_in01,163,31,3	script	Herrero Cleaver#ep16::Blacksmith Cleaver#ep16	4_TOWER_17,{
 	switch( isbegin_quest(7749) ) {
 	case 0:
 		if (countitem(25183) < 1) {
@@ -14430,7 +14430,7 @@ que_job01,89,91,1	script	Guile Marovitz#ep162	1_M_JOBTESTER,{
 	}
 }
 
-payon_in03,194,39,3	script	Cazadora Sherine#ep162	4_F_JOB_HUNTER,{
+payon_in03,194,39,3	script	Cazadora Sherine#ep162::Hunter Sherine#ep162	4_F_JOB_HUNTER,{
 	switch( isbegin_quest(7751) ) {
 	case 0:
 		if (countitem(25184) < 1) {

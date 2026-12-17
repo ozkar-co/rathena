@@ -423,7 +423,7 @@ prt_fild01,196,47,3	script	Roskva	703,{
 	}
 }
 
-mjolnir_11,149,247,5	script	Enano Herrero#east	826,{
+mjolnir_11,149,247,5	script	Enano Herrero#east::Dwarf Blacksmith#east	826,{
 	if ($God3 < $@god_check1) {
 		mes "[Austríaco]";
 		mes "Algo está pasando en algún lugar de este continente. Puede que no me creas, pero sigo recibiendo visiones del Fenrir-Wolf.";
@@ -983,7 +983,7 @@ mjolnir_11,149,247,5	script	Enano Herrero#east	826,{
 	}
 }
 
-mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
+mjolnir_09,209,341,3	script	Enano Herrero#south::Dwarf Blacksmith#south	826,{
 	if ($God3 < $@god_check1) {
 		mes "[Sudri]";
 		mes "quiero competir";
@@ -1063,10 +1063,10 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 				set .@n_vit,200;
 				set .@p_vit,100;
 				while(1) {
-					mes "Sudri :" + .@n_vit + " HP";
-					mes "" + strcharinfo(0) + " : " + .@p_vit + " HP";
+					mes "Sudri :' + .@n_vit + ' HP";
+					mes "' + strcharinfo(0) + ' : ' + .@p_vit + ' HP";
 					mes "--------------------";
-					mes "" + strcharinfo(0) + "";
+					mes "' + strcharinfo(0) + '";
 					mes "iniciado";
 					mes "¡un ataque!";
 					next;
@@ -1090,23 +1090,23 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 					set .@n_def,rand(1,3);
 					set .@damage,rand(15,25);
 					if (.@p_atk == 1) {
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡ataca la cabeza de Sudri!";
 					}
 					else if (.@p_atk == 2) {
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡golpea el pecho de Sudri!";
 					}
 					else if (.@p_atk == 3) {
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡apunta a las piernas de Sudri!";
 					}
 					else if (.@p_atk == 4) {
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡pide un descanso!";
 					}
 					else {
-						mes "" + strcharinfo(0) + "'s";
+						mes "' + strcharinfo(0) + ''s";
 						mes "¡punto débil revelado!";
 					}
 					if (.@p_atk == .@n_def) {
@@ -1117,7 +1117,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "tu ataque al girar";
 							mes "su cuerpo pequeño, pero esbelto.";
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "falla!";
+							mes "' + strcharinfo(0) + 'falla!";
 						}
 						else if (.@n_def == 2) {
 							mes "--------------------";
@@ -1125,7 +1125,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "ataque cruzando";
 							mes "sus robustos brazos.";
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "¡El ataque está bloqueado!";
+							mes "' + strcharinfo(0) + '¡El ataque está bloqueado!";
 						}
 						else if (.@n_def == 3) {
 							mes "--------------------";
@@ -1133,14 +1133,14 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "atacar con gracia";
 							mes "saltar a los cielos.";
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "falla!";
+							mes "' + strcharinfo(0) + 'falla!";
 						}
 					}
 					else if (.@p_atk == 4) {
 						specialeffect2 EF_HEAL;
 						set .@p_vit,.@p_vit + 10;
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡ha ganado 10 puntos de salud!";
 					}
 					else if (.@p_atk == 1) {
@@ -1150,7 +1150,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "Has golpeado con éxito";
 						mes "¡Sudri en la cabeza!";
 						mes "--------------------";
-						mes "Sudri ha perdido" + .@damage + " HP!";
+						mes "Sudri ha perdido' + .@damage + ' HP!";
 					}
 					else if (.@p_atk == 2) {
 						specialeffect EF_HIT2;
@@ -1160,7 +1160,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "¡Sudri en el pecho!";
 						mes "--------------------";
 						mes "Sudri tiene";
-						mes "perdido" + .@damage + " HP!";
+						mes "perdido' + .@damage + ' HP!";
 					}
 					else if (.@p_atk == 3) {
 						specialeffect EF_HIT4;
@@ -1170,7 +1170,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "¡Sudri en las piernas!";
 						mes "--------------------";
 						mes "Sudri tiene";
-						mes "perdido" + .@damage + " HP!";
+						mes "perdido' + .@damage + ' HP!";
 					}
 					else if (.@p_atk == 0) {
 						specialeffect2 EF_HIT5;
@@ -1179,7 +1179,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "Fuiste golpeado por";
 						mes "¡El ataque de Sudri!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "¡Ha perdido 10 HP!";
+						mes "' + strcharinfo(0) + '¡Ha perdido 10 HP!";
 						if (.@p_vit < 1) {
 							mes "Derrotado...";
 							next;
@@ -1193,13 +1193,13 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						close;
 					}
 					if (.@n_vit < 1) {
-						mes "" + strcharinfo(0) + "gana!";
+						mes "' + strcharinfo(0) + 'gana!";
 						next;
 						break;
 					}
 					next;
-					mes "Sudri :" + .@n_vit + " HP";
-					mes "" + strcharinfo(0) + " : " + .@p_vit + " HP";
+					mes "Sudri :' + .@n_vit + ' HP";
+					mes "' + strcharinfo(0) + ' : ' + .@p_vit + ' HP";
 					mes "--------------------";
 					mes "¡Ataques Sudri...!";
 					next;
@@ -1235,7 +1235,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						specialeffect2 EF_GUARD;
 						if (.@p_def == 1) {
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "";
+							mes "' + strcharinfo(0) + '";
 							mes "¡esquivado rápidamente!";
 							mes "Los brazos de Sudri eran";
 							mes "¡demasiado corto y fallado!";
@@ -1244,7 +1244,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						}
 						else if (.@p_def == 2) {
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "";
+							mes "' + strcharinfo(0) + '";
 							mes "apenas bloqueado";
 							mes "El ataque de Sudri.";
 							mes "--------------------";
@@ -1252,7 +1252,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						}
 						else if (.@p_def == 3) {
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "saltó,";
+							mes "' + strcharinfo(0) + 'saltó,";
 							mes "esquivó el ataque de Sudri con facilidad.";
 							mes "--------------------";
 							mes "Sudri no ha atacado.";
@@ -1261,7 +1261,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 					else if (.@p_def == 4) {
 						set .@count,rand(1,4);
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡contadores!";
 						if (.@count == 1) {
 							specialeffect2 EF_AUTOCOUNTER;
@@ -1272,7 +1272,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "--------------------";
 							mes "¡Sudri ha perdido 20 HP!";
 							if (.@n_vit < 1) {
-								mes "" + strcharinfo(0) + "¡ganado!";
+								mes "' + strcharinfo(0) + '¡ganado!";
 								next;
 								break;
 							}
@@ -1284,7 +1284,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "daño crítico";
 							mes "¡en tu punto débil!";
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "¡Ha perdido 30 HP!";
+							mes "' + strcharinfo(0) + '¡Ha perdido 30 HP!";
 						}
 					}
 					else if (.@n_atk == 1) {
@@ -1292,30 +1292,30 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						set .@p_vit,.@p_vit - .@damage;
 						mes "--------------------";
 						mes "Sudri con éxito";
-						mes "golpear" + strcharinfo(0) + "";
+						mes "golpear' + strcharinfo(0) + '";
 						mes "¡en la cabeza!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "ha perdido" + .@damage + " HP!";
+						mes "' + strcharinfo(0) + 'ha perdido' + .@damage + ' HP!";
 					}
 					else if (.@n_atk == 2) {
 						specialeffect2 EF_HIT2;
 						set .@p_vit,.@p_vit - .@damage;
 						mes "--------------------";
 						mes "Sudri con éxito";
-						mes "golpear" + strcharinfo(0) + "";
+						mes "golpear' + strcharinfo(0) + '";
 						mes "¡en el pecho!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "ha perdido" + .@damage + " HP!";
+						mes "' + strcharinfo(0) + 'ha perdido' + .@damage + ' HP!";
 					}
 					else if (.@n_atk == 3) {
 						specialeffect2 EF_HIT4;
 						set .@p_vit,.@p_vit - .@damage;
 						mes "--------------------";
 						mes "Sudri con éxito";
-						mes "golpear" + strcharinfo(0) + "";
+						mes "golpear' + strcharinfo(0) + '";
 						mes "¡en las piernas!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "ha perdido" + .@damage + " HP!";
+						mes "' + strcharinfo(0) + 'ha perdido' + .@damage + ' HP!";
 					}
 					else if (.@n_atk == 0) {
 						specialeffect2 EF_HIT5;
@@ -1326,7 +1326,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "durante un momento de";
 						mes "¡distraído!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "ha perdido" + .@damage + " HP!";
+						mes "' + strcharinfo(0) + 'ha perdido' + .@damage + ' HP!";
 					}
 					else {
 						mes "--------------------";
@@ -1471,10 +1471,10 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 				set .@n_vit,200;
 				set .@p_vit,100;
 				while(1) {
-					mes "Sudri :" + .@n_vit + " HP";
-					mes "" + strcharinfo(0) + " : " + .@p_vit + " HP";
+					mes "Sudri :' + .@n_vit + ' HP";
+					mes "' + strcharinfo(0) + ' : ' + .@p_vit + ' HP";
 					mes "--------------------";
-					mes "" + strcharinfo(0) + "";
+					mes "' + strcharinfo(0) + '";
 					mes "iniciado";
 					mes "¡un ataque!";
 					next;
@@ -1498,23 +1498,23 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 					set .@n_def,rand(1,3);
 					set .@damage,rand(15,25);
 					if (.@p_atk == 1) {
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡ataca la cabeza de Sudri!";
 					}
 					else if (.@p_atk == 2) {
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡golpea el pecho de Sudri!";
 					}
 					else if (.@p_atk == 3) {
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡apunta a las piernas de Sudri!";
 					}
 					else if (.@p_atk == 4) {
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡pide un descanso!";
 					}
 					else {
-						mes "" + strcharinfo(0) + "'s";
+						mes "' + strcharinfo(0) + ''s";
 						mes "¡punto débil revelado!";
 					}
 					if (.@p_atk == .@n_def) {
@@ -1525,7 +1525,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "tu ataque al girar";
 							mes "su cuerpo pequeño, pero esbelto.";
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "falla!";
+							mes "' + strcharinfo(0) + 'falla!";
 						}
 						else if (.@n_def == 2) {
 							mes "--------------------";
@@ -1533,7 +1533,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "ataque cruzando";
 							mes "sus robustos brazos.";
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "¡El ataque está bloqueado!";
+							mes "' + strcharinfo(0) + '¡El ataque está bloqueado!";
 						}
 						else if (.@n_def == 3) {
 							mes "--------------------";
@@ -1541,14 +1541,14 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "atacar con gracia";
 							mes "saltar a los cielos.";
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "falla!";
+							mes "' + strcharinfo(0) + 'falla!";
 						}
 					}
 					else if (.@p_atk == 4) {
 						specialeffect2 EF_HEAL;
 						set .@p_vit,.@p_vit + 10;
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡ha ganado 10 puntos de salud!";
 					}
 					else if (.@p_atk == 1) {
@@ -1558,7 +1558,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "Has golpeado con éxito";
 						mes "¡Sudri en la cabeza!";
 						mes "--------------------";
-						mes "Sudri ha perdido" + .@damage + " HP!";
+						mes "Sudri ha perdido' + .@damage + ' HP!";
 					}
 					else if (.@p_atk == 2) {
 						specialeffect EF_HIT2;
@@ -1568,7 +1568,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "¡Sudri en el pecho!";
 						mes "--------------------";
 						mes "Sudri tiene";
-						mes "perdido" + .@damage + " HP!";
+						mes "perdido' + .@damage + ' HP!";
 					}
 					else if (.@p_atk == 3) {
 						specialeffect EF_HIT4;
@@ -1578,7 +1578,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "¡Sudri en las piernas!";
 						mes "--------------------";
 						mes "Sudri tiene";
-						mes "perdido" + .@damage + " HP!";
+						mes "perdido' + .@damage + ' HP!";
 					}
 					else if (.@p_atk == 0) {
 						specialeffect2 EF_HIT5;
@@ -1587,7 +1587,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "Fuiste golpeado por";
 						mes "¡El ataque de Sudri!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "¡Ha perdido 10 HP!";
+						mes "' + strcharinfo(0) + '¡Ha perdido 10 HP!";
 						if (.@p_vit < 1) {
 							mes "Derrotado...";
 							next;
@@ -1601,13 +1601,13 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						close;
 					}
 					if (.@n_vit < 1) {
-						mes "" + strcharinfo(0) + "gana!";
+						mes "' + strcharinfo(0) + 'gana!";
 						next;
 						break;
 					}
 					next;
-					mes "Sudri :" + .@n_vit + " HP";
-					mes "" + strcharinfo(0) + " : " + .@p_vit + " HP";
+					mes "Sudri :' + .@n_vit + ' HP";
+					mes "' + strcharinfo(0) + ' : ' + .@p_vit + ' HP";
 					mes "--------------------";
 					mes "¡Ataques Sudri...!";
 					next;
@@ -1643,7 +1643,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						specialeffect2 EF_GUARD;
 						if (.@p_def == 1) {
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "rápidamente esquivado,";
+							mes "' + strcharinfo(0) + 'rápidamente esquivado,";
 							mes "Los brazos de Sudri eran demasiado";
 							mes "breve para alcanzarte.";
 							mes "--------------------";
@@ -1651,7 +1651,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						}
 						else if (.@p_def == 2) {
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "";
+							mes "' + strcharinfo(0) + '";
 							mes "apenas bloqueado";
 							mes "El ataque de Sudri.";
 							mes "--------------------";
@@ -1659,7 +1659,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						}
 						else if (.@p_def == 3) {
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "saltó,";
+							mes "' + strcharinfo(0) + 'saltó,";
 							mes "esquivó el ataque de Sudri con facilidad.";
 							mes "--------------------";
 							mes "Sudri no ha atacado.";
@@ -1668,7 +1668,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 					else if (.@p_def == 4) {
 						set .@count,rand(1,4);
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "";
+						mes "' + strcharinfo(0) + '";
 						mes "¡contadores!";
 						if (.@count == 1) {
 							specialeffect2 EF_AUTOCOUNTER;
@@ -1679,7 +1679,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "--------------------";
 							mes "¡Sudri ha perdido 20 HP!";
 							if (.@n_vit < 1) {
-								mes "" + strcharinfo(0) + "¡ganado!";
+								mes "' + strcharinfo(0) + '¡ganado!";
 								next;
 								break;
 							}
@@ -1691,7 +1691,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 							mes "daño crítico";
 							mes "¡en tu punto débil!";
 							mes "--------------------";
-							mes "" + strcharinfo(0) + "¡Ha perdido 30 HP!";
+							mes "' + strcharinfo(0) + '¡Ha perdido 30 HP!";
 						}
 					}
 					else if (.@n_atk == 1) {
@@ -1699,30 +1699,30 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						set .@p_vit,.@p_vit - .@damage;
 						mes "--------------------";
 						mes "Sudri con éxito";
-						mes "golpear" + strcharinfo(0) + "";
+						mes "golpear' + strcharinfo(0) + '";
 						mes "¡en la cabeza!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "ha perdido" + .@damage + " HP!";
+						mes "' + strcharinfo(0) + 'ha perdido' + .@damage + ' HP!";
 					}
 					else if (.@n_atk == 2) {
 						specialeffect2 EF_HIT2;
 						set .@p_vit,.@p_vit - .@damage;
 						mes "--------------------";
 						mes "Sudri con éxito";
-						mes "golpear" + strcharinfo(0) + "";
+						mes "golpear' + strcharinfo(0) + '";
 						mes "¡en el pecho!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "ha perdido" + .@damage + " HP!";
+						mes "' + strcharinfo(0) + 'ha perdido' + .@damage + ' HP!";
 					}
 					else if (.@n_atk == 3) {
 						specialeffect2 EF_HIT4;
 						set .@p_vit,.@p_vit - .@damage;
 						mes "--------------------";
 						mes "Sudri con éxito";
-						mes "golpear" + strcharinfo(0) + "";
+						mes "golpear' + strcharinfo(0) + '";
 						mes "¡en las piernas!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "ha perdido" + .@damage + " HP!";
+						mes "' + strcharinfo(0) + 'ha perdido' + .@damage + ' HP!";
 					}
 					else if (.@n_atk == 0) {
 						specialeffect2 EF_HIT5;
@@ -1733,7 +1733,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 						mes "durante un momento de";
 						mes "¡distraído!";
 						mes "--------------------";
-						mes "" + strcharinfo(0) + "ha perdido" + .@damage + " HP!";
+						mes "' + strcharinfo(0) + 'ha perdido' + .@damage + ' HP!";
 					}
 					else {
 						mes "--------------------";
@@ -1850,7 +1850,7 @@ mjolnir_09,209,341,3	script	Enano Herrero#south	826,{
 	}
 }
 
-mjolnir_01,35,136,7	script	Enano Herrero#west	826,{
+mjolnir_01,35,136,7	script	Enano Herrero#west::Dwarf Blacksmith#west	826,{
 	if ($God3 < $@god_check1) {
 		mes "[Vestri]";
 		mes "Si quieres algo, debes ganártelo con tus propios esfuerzos.";
@@ -2359,7 +2359,7 @@ mjolnir_01,35,136,7	script	Enano Herrero#west	826,{
 	}
 }
 
-mjolnir_12,18,18,7	script	Enano Herrero#north	826,{
+mjolnir_12,18,18,7	script	Enano Herrero#north::Dwarf Blacksmith#north	826,{
 	if ($God3 < $@god_check1) {
 		mes "[Nordri]";
 		mes "¿Qué...?";
@@ -2676,7 +2676,7 @@ mjolnir_12,18,18,7	script	Enano Herrero#north	826,{
 						}
 						else if (.@talk_to == 2) {
 							mes "[Nordri]";
-							mes "Eso es, \"Casa Alta\". Como los gigantes son tan enormes, podría haber mirado así a ellos.";
+							mes "Eso es, \'Casa Alta\'. Como los gigantes son tan enormes, podría haber mirado así a ellos.";
 							next;
 							mes "[Nordri]";
 							mes "Así que Thor le hizo otra pregunta. ¿Cuál es el término para la pelota que se levanta en el cielo de noche, como lo usan los dioses?";

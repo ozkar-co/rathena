@@ -172,14 +172,14 @@ OnTimer480000:
 	initnpctimer;
 }
 
-airplane,240,64,5	script	Salida#airplane1a::ExitAirplane	857,{
+airplane,240,64,5	script	Salida#airplane1a::Exit#airplane1a	857,{
 	end;
 }
-airplane,247,64,5	duplicate(ExitAirplane)	Salida#airplane1b	857
-airplane,240,40,1	duplicate(ExitAirplane)	Salida#airplane2a	857
-airplane,247,40,1	duplicate(ExitAirplane)	Salida#airplane2b	857
+airplane,247,64,5	duplicate(ExitAirplane)	Salida#airplane1b::Exit#airplane1b	857
+airplane,240,40,1	duplicate(ExitAirplane)	Salida#airplane2a::Exit#airplane2a	857
+airplane,247,40,1	duplicate(ExitAirplane)	Salida#airplane2b::Exit#airplane2b	857
 
-airplane,100,69,3	script	Tripulación Aeronave#ein-1	852,{
+airplane,100,69,3	script	Tripulación Aeronave#ein-1::Airship Crew#ein-1	852,{
 	mes "[Tripulación Aeronave]";
 	mes "Si ya aterrizamos en";
 	mes "tu destino y";
@@ -190,7 +190,7 @@ airplane,100,69,3	script	Tripulación Aeronave#ein-1	852,{
 	close;
 }
 
-airplane,64,94,1	script	Niño Umbala#ein_p	787,{
+airplane,64,94,1	script	Niño Umbala#ein_p::Umbala Kid#ein_p	787,{
 	emotion ET_PROFUSELY_SWEAT;
 	mes "[Niño]";
 	if (event_umbala >= 3) {
@@ -208,7 +208,7 @@ airplane,64,94,1	script	Niño Umbala#ein_p	787,{
 	close;
 }
 
-airplane,66,93,3	script	Señora Umbala#ein_p	783,{
+airplane,66,93,3	script	Señora Umbala#ein_p::Umbala Lady#ein_p	783,{
 	emotion ET_THINK;
 	mes "[Señora]";
 	if (event_umbala >= 3) {
@@ -227,7 +227,7 @@ airplane,66,93,3	script	Señora Umbala#ein_p	783,{
 	close;
 }
 
-airplane,71,91,7	script	Hombre Umbala#ein_p	789,{
+airplane,71,91,7	script	Hombre Umbala#ein_p::Umbala Man#ein_p	789,{
 	if (event_umbala >= 3) {
 		mes "[Chrmlim]";
 		mes "Hola~";
@@ -270,7 +270,7 @@ airplane,71,91,7	script	Hombre Umbala#ein_p	789,{
 	close;
 }
 
-airplane,250,58,2	script	Personal Aeronave#airplane	67,{
+airplane,250,58,2	script	Personal Aeronave#airplane::Airship Staff#airplane	67,{
 	// Hugel quest addition
 	if (hg_ma1 == 3) {
 		mes "[Personal Aeronave]";
@@ -363,7 +363,7 @@ airplane,72,34,6	script	Aanos#01airplane	702,{
 	close;
 }
 
-airplane,221,158,2	script	Piloto#airplane	852,{
+airplane,221,158,2	script	Piloto#airplane::Pilot#airplane	852,{
 	// Hugel quest addition
 	if (hg_ma1 == 3) {
 		mes "[Piloto]";
@@ -462,7 +462,7 @@ airplane,221,158,2	script	Piloto#airplane	852,{
 	}
 }
 
-airplane,50,66,5	script	Mercader Manzanas#airplane	86,{
+airplane,50,66,5	script	Mercader Manzanas#airplane::Apple Merchant#airplane	86,{
 	mes "[Fruitz]";
 	mes "Bienvenido a la Tienda";
 	mes "de Fruitz, donde puedes";
@@ -502,8 +502,8 @@ airplane,50,66,5	script	Mercader Manzanas#airplane	86,{
 			}
 			else {
 				mes "[Fruitz]";
-				mes "A total of ^FF0000" + .@input + "^000000 Apples";
-				mes "te costará ^FF0000" + .@pay + "^000000 zeny.";
+				mes "A total of ^FF0000' + .@input + '^000000 Apples";
+				mes "te costará ^FF0000' + .@pay + '^000000 zeny.";
 				mes "¿Quieres continuar?";
 				next;
 				if (select("Sí:No") == 2) {
@@ -797,9 +797,9 @@ function	script	applegamble	{
 	set .@tablesub, .@table1 + .@table2;
 	set .@tabletotal, .@tablesub;
 	mes "["+ .@npc_name$ +"]";
-	mes "Saqué un ^0000FF" + .@table1 + "^000000 and a ^0000FF" + .@table2 + "^000000.";
-	mes "That's a total of ^0000FF" + .@tablesub + "^000000.";
-	mes "^FF0000" + strcharinfo(0) + "^000000, now it's your turn.";
+	mes "Saqué un ^0000FF' + .@table1 + '^000000 and a ^0000FF' + .@table2 + '^000000.";
+	mes "That's a total of ^0000FF' + .@tablesub + '^000000.";
+	mes "^FF0000' + strcharinfo(0) + '^000000, now it's your turn.";
 	next;
 	select("Lanzar Dados.");
 	mes "^3355FF*Rolling and rumbling*^000000";
@@ -814,15 +814,15 @@ function	script	applegamble	{
 	set .@playertotal, .@playersub;
 	next;
 	mes "["+ .@npc_name$ +"]";
-	mes "^FF0000" + strcharinfo(0) + "^000000, you have ^FF0000" + .@player1 + "^000000 and ^FF0000" + .@player2 + "^000000. The total is ^FF0000" + .@playersub + "^000000 .";
+	mes "^FF0000' + strcharinfo(0) + '^000000, you have ^FF0000' + .@player1 + '^000000 and ^FF0000' + .@player2 + '^000000. The total is ^FF0000' + .@playersub + '^000000 .";
 	next;
 	mes "["+ .@npc_name$ +"]";
 	if(.@playersub == .@tablesub) {
-		mes "Currently my total is ^0000FF" + .@tablesub + "^000000 and ^FF0000" + strcharinfo(0) + "^000000, your total is ^FF0000" + .@playersub + "^000000. We are empatando el juego. ¿Quieres lanzar los dados de nuevo?";
+		mes "Currently my total is ^0000FF' + .@tablesub + '^000000 and ^FF0000' + strcharinfo(0) + '^000000, your total is ^FF0000' + .@playersub + '^000000. We are empatando el juego. ¿Quieres lanzar los dados de nuevo?";
 	} else if (.@playersub > .@tablesub) {
-		mes "Currently my total is ^0000FF" + .@tablesub + "^000000 and ^FF0000" + strcharinfo(0) + "^000000, your total is ^FF0000" + .@playersub + "^000000. ^FF0000" + strcharinfo(0) + "^000000, you are currently ganando este juego. ¿Quieres lanzar los dados de nuevo?";
+		mes "Currently my total is ^0000FF' + .@tablesub + '^000000 and ^FF0000' + strcharinfo(0) + '^000000, your total is ^FF0000' + .@playersub + '^000000. ^FF0000' + strcharinfo(0) + '^000000, you are currently ganando este juego. ¿Quieres lanzar los dados de nuevo?";
 	} else if(.@tablesub > .@playersub) {
-		mes "Currently my total is ^0000FF" + .@tablesub + "^000000 and ^FF0000" + strcharinfo(0) + "^000000, your total is ^FF0000" + .@playersub + "^000000. I am ganando este juego. ¿Quieres lanzar los dados de nuevo?";
+		mes "Currently my total is ^0000FF' + .@tablesub + '^000000 and ^FF0000' + strcharinfo(0) + '^000000, your total is ^FF0000' + .@playersub + '^000000. I am ganando este juego. ¿Quieres lanzar los dados de nuevo?";
 	}
 	next;
 	switch (select("Lanzar dados.:Cancelar.")) {
@@ -833,16 +833,16 @@ function	script	applegamble	{
 		next;
 		mes "["+ .@npc_name$ +"]";
 		if (.@playertotal > 12) {
-			mes "^FF0000" + strcharinfo(0) + "^000000, you got ^FF0000" + .@player3 + "^000000 and the total is now ^FF0000" + .@playertotal + "^000000. You lost this game. I am sorry but please try again.";
+			mes "^FF0000' + strcharinfo(0) + '^000000, you got ^FF0000' + .@player3 + '^000000 and the total is now ^FF0000' + .@playertotal + '^000000. You lost this game. I am sorry but please try again.";
 			close;
 		}
 		else if (.@playertotal < .@tablesub) {
-			mes "^FF0000" + strcharinfo(0) + "^000000, you got ^FF0000" + .@player3 + "^000000 and the total is now ^FF0000" + .@playertotal + "^000000. Even though you casted dice again, still your total is smaller than mine. You lost the game. I am sorry and please try again.";
+			mes "^FF0000' + strcharinfo(0) + '^000000, you got ^FF0000' + .@player3 + '^000000 and the total is now ^FF0000' + .@playertotal + '^000000. Even though you casted dice again, still your total is smaller than mine. You lost the game. I am sorry and please try again.";
 			close;
 		}
 		else if (.@playertotal == .@tablesub) {
 			if (.@tablesub > 8) {
-				mes "^FF0000" + strcharinfo(0) + "^000000, you got ^FF0000" + .@player3 + "^000000 and the total is now ^FF0000" + .@playertotal + "^000000. I don't want to take any risk, let's end this game in a draw. Let's play again some other time~";
+				mes "^FF0000' + strcharinfo(0) + '^000000, you got ^FF0000' + .@player3 + '^000000 and the total is now ^FF0000' + .@playertotal + '^000000. I don't want to take any risk, let's end this game in a draw. Let's play again some other time~";
 				close2;
 				getitem 512,.@amount; //Apple
 				end;
@@ -851,7 +851,7 @@ function	script	applegamble	{
 			mes "Déjame lanzar los dados de nuevo.";
 		}
 		else {
-			mes "^FF0000" + strcharinfo(0) + "^000000, you got ^FF0000" + .@player3 + "^000000 and the total is now ^FF0000" + .@playertotal + "^000000. Now it is my turn.";
+			mes "^FF0000' + strcharinfo(0) + '^000000, you got ^FF0000' + .@player3 + '^000000 and the total is now ^FF0000' + .@playertotal + '^000000. Now it is my turn.";
 		}
 		break;
 	case 2:
@@ -885,25 +885,25 @@ function	script	applegamble	{
 	next;
 	mes "["+ .@npc_name$ +"]";
 	if (.@tabletotal > 12) {
-		mes "Saqué ^0000FF" + .@table3 + "^000000 and the total is now ^0000FF" + .@tabletotal + "^000000. I lost this game since my total exceeded 12. Let me give you my apples. Congratulations, that was a great game.";
+		mes "Saqué ^0000FF' + .@table3 + '^000000 and the total is now ^0000FF' + .@tabletotal + '^000000. I lost this game since my total exceeded 12. Let me give you my apples. Congratulations, that was a great game.";
 		close2;
 		getitem 512,.@giveapple; //Apple
 		end;
 	}
 	else if (.@playertotal > .@tabletotal) {
-		mes "Saqué ^0000FF" + .@table3 + "^000000 and the total is now ^0000FF" + .@tabletotal + "^000000. With total ^FF0000" + .@playertotal + "^000000 you won this game, ^FF0000" + strcharinfo(0) + "^000000. Let me give you my apples. It was a great game and I hope we will play again some other time.";
+		mes "Saqué ^0000FF' + .@table3 + '^000000 and the total is now ^0000FF' + .@tabletotal + '^000000. With total ^FF0000' + .@playertotal + '^000000 you won this game, ^FF0000' + strcharinfo(0) + '^000000. Let me give you my apples. It was a great game and I hope we will play again some other time.";
 		close2;
 		getitem 512,.@giveapple; //Apple
 		end;
 	}
 	else if (.@playertotal == .@tabletotal) {
-		mes "Saqué ^0000FF" + .@table3 + "^000000 and the total is now ^0000FF" + .@tabletotal + "^000000. With total ^FF0000" + .@playertotal + "^000000 this game came out even, ^FF0000" + strcharinfo(0) + "^000000. Let me give you your apple back. It was a great game and I hope we will play again some other time.";
+		mes "Saqué ^0000FF' + .@table3 + '^000000 and the total is now ^0000FF' + .@tabletotal + '^000000. With total ^FF0000' + .@playertotal + '^000000 this game came out even, ^FF0000' + strcharinfo(0) + '^000000. Let me give you your apple back. It was a great game and I hope we will play again some other time.";
 		close2;
 		getitem 512,.@amount; //Apple
 		end;
 	}
 	else if (.@playertotal < .@tabletotal) {
-		mes "Saqué ^0000FF" + .@table3 + "^000000 and the total is now ^0000FF" + .@tabletotal + "^000000. With total ^FF0000" + .@playertotal + "^000000 you lost this game, ^FF0000" + strcharinfo(0) + "^000000. I am sorry but please try again.";
+		mes "Saqué ^0000FF' + .@table3 + '^000000 and the total is now ^0000FF' + .@tabletotal + '^000000. With total ^FF0000' + .@playertotal + '^000000 you lost this game, ^FF0000' + strcharinfo(0) + '^000000. I am sorry but please try again.";
 		close;
 	}
 }
@@ -1016,17 +1016,17 @@ OnTimer240000:
 	end;
 }
 
-airplane_01,240,64,5	script	Salida#airplane_011a::ExitAirplane01	857,{
+airplane_01,240,64,5	script	Salida#airplane_011a::Exit#airplane_011a	857,{
 	end;
 }
 
-airplane_01,247,64,5	duplicate(ExitAirplane01)	Salida#airplane_011b	857
+airplane_01,247,64,5	duplicate(ExitAirplane01)	Salida#airplane_011b::Exit#airplane_011b	857
 
-airplane_01,240,40,1	duplicate(ExitAirplane01)	Salida#airplane_012a	857
+airplane_01,240,40,1	duplicate(ExitAirplane01)	Salida#airplane_012a::Exit#airplane_012a	857
 
-airplane_01,247,40,1	duplicate(ExitAirplane01)	Salida#airplane_012b	857
+airplane_01,247,40,1	duplicate(ExitAirplane01)	Salida#airplane_012b::Exit#airplane_012b	857
 
-airplane_01,250,58,2	script	Personal Aeronave#airplane01	67,{
+airplane_01,250,58,2	script	Personal Aeronave#airplane01::Airship Staff#airplane01	67,{
 	mes "[Personal Aeronave]";
 	mes "Bienvenido";
 	mes "a la Aeronave.";
@@ -1077,7 +1077,7 @@ airplane_01,250,58,2	script	Personal Aeronave#airplane01	67,{
 	}
 }
 
-airplane_01,50,66,5	script	Mercader Manzanas#air01	86,{
+airplane_01,50,66,5	script	Mercader Manzanas#air01::Apple Merchant#air01	86,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
 		mes "- Ahora mismo llevas -";
@@ -1125,8 +1125,8 @@ airplane_01,50,66,5	script	Mercader Manzanas#air01	86,{
 			}
 			else {
 				mes "[Meltz]";
-				mes "A total of ^FF0000" + .@input + "^000000 Apples";
-				mes "te costará ^FF0000" + .@pay + "^000000 zeny.";
+				mes "A total of ^FF0000' + .@input + '^000000 Apples";
+				mes "te costará ^FF0000' + .@pay + '^000000 zeny.";
 				mes "¿Quieres continuar?";
 				next;
 				if (select("Sí:No") == 2) {
@@ -1221,7 +1221,7 @@ airplane_01,50,66,5	script	Mercader Manzanas#air01	86,{
 	}
 }
 
-airplane_01,221,158,2	script	Piloto#airplane_01	852,{
+airplane_01,221,158,2	script	Piloto#airplane_01::Pilot#airplane_01	852,{
 	switch (rand(1,4)) {
 	case 1:
 		mes "[Piloto]";
@@ -1412,8 +1412,8 @@ airplane_01,32,61,4	script	Nils#ein	49,1,1,{
 		set .@tasoo, (.@letters[.@wordtest] / ( .@total_time > 0 ?  .@total_time : 1)) * 6;
 		if ((.@save1$ == .@word1$[.@wordtest]) && (.@save2$ == .@word2$[.@wordtest])) {
 			mes "[Nils]";
-			mes "Tu récord es ^ff0000" + .@total_time + " seconds^000000 and";
-			mes "the total letters are " + .@tasoo + ".";
+			mes "Tu récord es ^ff0000' + .@total_time + ' seconds^000000 and";
+			mes "the total letters are ' + .@tasoo + '.";
 			next;
 			if (.@tasoo >= 1300) {
 				mes "[Nils]";
@@ -1427,9 +1427,9 @@ airplane_01,32,61,4	script	Nils#ein	49,1,1,{
 			if (.@tasoo >= $050320_ein_typing) {
 				mes "[Nils]";
 				mes "El récord anterior era";
-				mes "made by ^0000ff" + $050320_minus1_typing$ + "^000000";
-				mes "with the total ^0000ff" + $050320_ein_typing + "^000000 letters.";
-				mes "However, ^ff0000" + strcharinfo(0) + "^000000,";
+				mes "made by ^0000ff' + $050320_minus1_typing$ + '^000000";
+				mes "with the total ^0000ff' + $050320_ein_typing + '^000000 letters.";
+				mes "However, ^ff0000' + strcharinfo(0) + '^000000,";
 				mes "hiciste el nuevo récord";
 				mes "esta vez. ¡Felicitaciones!";
 				set $050320_minus1_typing$, strcharinfo(0);
@@ -1438,10 +1438,10 @@ airplane_01,32,61,4	script	Nils#ein	49,1,1,{
 			}
 			else {
 				mes "[Nils]";
-				mes "^0000ff" + $050320_minus1_typing$ + "^000000";
+				mes "^0000ff' + $050320_minus1_typing$ + '^000000";
 				mes "es el";
 				mes "poseedor del récord con";
-				mes "a letter total of ^0000ff" + $050320_ein_typing + "^000000";
+				mes "a letter total of ^0000ff' + $050320_ein_typing + '^000000";
 				mes "characters. Try to beat";
 				mes "ese récord la próxima~";
 				close;
@@ -1474,10 +1474,10 @@ airplane_01,32,61,4	script	Nils#ein	49,1,1,{
 		close;
 	case 3:
 		mes "[Nils]";
-		mes "^0000ff" + $050320_minus1_typing$ + "^000000";
+		mes "^0000ff' + $050320_minus1_typing$ + '^000000";
 		mes "es el";
 		mes "poseedor del récord con";
-		mes "a letter total of ^0000ff" + $050320_ein_typing + "^000000";
+		mes "a letter total of ^0000ff' + $050320_ein_typing + '^000000";
 		mes "characters. Try to beat";
 		mes "ese récord la próxima~";
 		close;

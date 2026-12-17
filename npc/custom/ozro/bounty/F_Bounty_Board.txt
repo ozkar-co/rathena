@@ -74,12 +74,12 @@ function	script	F_Bounty_Board	{
 				.@HuntAllList$ = .@HuntAllList$ + (.@i+4 > getargcount()?" y ":(.@i > 5?", ":"")) + getmonsterinfo(getarg(.@i-1),MOB_NAME);
 			}
 			mes "[Tablón de Recompensas]";
-			mes "Hay una recompensa por cazar 150 " + .@HuntAllList$ + " cazarlos a todos.";
+			mes "Hay una recompensa por cazar 150 ' + .@HuntAllList$ + ' cazarlos a todos.";
 			close;
 		}
 		.@monster$ = getmonsterinfo(getarg(.@bounty-1),MOB_NAME);
 		mes "[Tablón de Recompensas]";
-		mes "Hay una recompensa por cazar 150 " + .@monster$ + "";
+		mes "Hay una recompensa por cazar 150 ' + .@monster$ + '";
 		next;
 		if (select("Lo haré.", "Uhh, en realidad déjalo.") == 1){
 			if (checkquest(getarg(.@bounty),HUNTING) == -1)
@@ -139,11 +139,11 @@ function	script	F_Bounty_Board	{
 		close;
 	case 4:	// Search for other bounty hunters.
 		mes "[Tablón de Recompensas]";
-		mes "Para encontrar jugadores con quienes formar grupo, haz clic en el botón [Booking] de tu menú de usuario o escribe \"/booking\" en el cuadro de chat para abrir la ventana.";
+		mes "Para encontrar jugadores con quienes formar grupo, haz clic en el botón [Booking] de tu menú de usuario o escribe \'/booking\' en el cuadro de chat para abrir la ventana.";
 		next;
 		mes "[Tablón de Recompensas]";
-		mes "Luego haz clic en \"Search\" para ver todos los anuncios de grupos.";
-		mes "Para publicar un anuncio de búsqueda de grupo, escribe \"/recruit\" en el cuadro de chat.";
+		mes "Luego haz clic en \'Search\' para ver todos los anuncios de grupos.";
+		mes "Para publicar un anuncio de búsqueda de grupo, escribe \'/recruit\' en el cuadro de chat.";
 		close;
 	case 5:	// I want to QUIT hunting
 		goto L_BountyDel;
@@ -254,7 +254,7 @@ L_BountyDel:
 		if (checkquest(getarg(.@i),HUNTING) == 1){
 			.@monster$ = getmonsterinfo(getarg(.@i-1),MOB_NAME);
 			mes "[Tablón de Recompensas]";
-			mes "NO has completado la " + .@monster$ + " misión de caza.";
+			mes "NO has completado la ' + .@monster$ + ' misión de caza.";
 			mes "¿Quieres continuar o abandonar?";
 			next;
 			if (select("Sigue cazando "+.@monster$, "^FF0000Deshazte de mi misión^000000") == 2){

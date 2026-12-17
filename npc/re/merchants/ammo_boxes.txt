@@ -16,7 +16,7 @@
 //= 2.2 Updated to new bullets. [Aleos]
 //============================================================
 
-que_ng,187,149,3	script	Kenny Municiones::mdk	4_M_01,{
+que_ng,187,149,3	script	Kenny Municiones::Magazine Dealer Kenny	4_M_01,{
 	mes "[Kenny]";
 	mes "Las bolsas de balas te ayudarán a cargar munición con más facilidad.";
 	mes "Ven a echar un vistazo~";
@@ -82,13 +82,13 @@ S_Casing:
 	if (.@bullet_count < 500 || getequipid(EQI_AMMO) != -1 || BaseClass != Job_Gunslinger) {
 		mes "[Kenny]";
 		mes "Oye~ Necesitas la cantidad exacta de objetos para el cambio. Ve a conseguir más.";
-		mes "Debes tener 500 o más de ^FF0000" + .@bullet_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
+		mes "Debes tener 500 o más de ^FF0000' + .@bullet_str$ + '^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
 		close;
 	}
 
 	mes "[Kenny]";
-	mes "Elegiste ^FF0000" + .@pack_str$ + "^000000.";
-	mes "Necesitas 500 ^3131FF" + .@bullet_str$ + "^000000 to make 1 ^3131FF" + .@bullet_str$ + "^000000 item, and it will cost ^3131FF500^000000 zeny.";
+	mes "Elegiste ^FF0000' + .@pack_str$ + '^000000.";
+	mes "Necesitas 500 ^3131FF' + .@bullet_str$ + '^000000 to make 1 ^3131FF' + .@bullet_str$ + '^000000 item, and it will cost ^3131FF500^000000 zeny.";
 	mes "¿Cuántos quieres cambiar?";
 	next;
 	switch(select("Cambiar todo:Hacer solo 1:Cancelarar")) {
@@ -105,7 +105,7 @@ S_Casing:
 					if (Zeny < .@pack_count * 500) {
 						mes "[Kenny]";
 						mes "Oye~ Necesitas la cantidad exacta de Zeny para el cambio. Ve a conseguir más.";
-						mes "Debes tener ^FF0000" + .@pack_count * 500 + "^000000, ok?";
+						mes "Debes tener ^FF0000' + .@pack_count * 500 + '^000000, ok?";
 						close;
 					}
 					mes "[Kenny]";
@@ -147,13 +147,13 @@ S_Sphere_Cambio:
 	if (.@old_count < 10 || getequipid(EQI_AMMO) != -1 || BaseClass != Job_Gunslinger) {
 		mes "[Kenny]";
 		mes "Oye~ Necesitas la cantidad exacta de objetos para el cambio. Ve a conseguir más.";
-		mes "Debes tener 10 o más de ^FF0000" + .@old_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
+		mes "Debes tener 10 o más de ^FF0000' + .@old_str$ + '^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
 		close;
 	}
 
 	mes "[Kenny]";
-	mes "Elegiste ^FF0000" + .@old_str$ + "^000000.";
-	mes "Necesitas 10 ^3131FF" + .@old_str$ + "^000000 to make 1 ^3131FF" + .@new_str$ + "^000000 item.";
+	mes "Elegiste ^FF0000' + .@old_str$ + '^000000.";
+	mes "Necesitas 10 ^3131FF' + .@old_str$ + '^000000 to make 1 ^3131FF' + .@new_str$ + '^000000 item.";
 	mes "¿Cuántos quieres cambiar?";
 	next;
 	switch(select("Cambiar todo:Hacer solo 1:Cancelarar")) {
@@ -194,13 +194,13 @@ S_Old_Sphere_Cambio:
 	if (.@old_count < 1 || getequipid(EQI_AMMO) != -1 || BaseClass != Job_Gunslinger) {
 		mes "[Kenny]";
 		mes "Oye~ Necesitas la cantidad exacta de objetos para el cambio. Ve a conseguir más.";
-		mes "Debes tener 1 o más de ^FF0000" + .@old_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
+		mes "Debes tener 1 o más de ^FF0000' + .@old_str$ + '^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
 		close;
 	}
 
 	mes "[Kenny]";
-	mes "Elegiste ^FF0000" + .@old_str$ + "^000000.";
-	mes "Necesitas 1 ^3131FF" + .@old_str$ + "^000000 to make 1 ^3131FF" + .@new_str$ + "^000000 item.";
+	mes "Elegiste ^FF0000' + .@old_str$ + '^000000.";
+	mes "Necesitas 1 ^3131FF' + .@old_str$ + '^000000 to make 1 ^3131FF' + .@new_str$ + '^000000 item.";
 	mes "¿Cuántos quieres cambiar?";
 	next;
 	switch(select("Cambiar todo:Hacer solo 1:Cancelarar")) {
@@ -242,13 +242,13 @@ S_Slug_Cambio:
 	if (.@count < .@req_count || getequipid(EQI_AMMO) != -1 || BaseClass != Job_Gunslinger) {
 		mes "[Kenny]";
 		mes "Oye~ Necesitas la cantidad exacta de objetos para el cambio. Ve a conseguir más.";
-		mes "You must have " + .@req_count + " or more of ^FF0000" + .@slug_str$ + "^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
+		mes "You must have ' + .@req_count + ' or more of ^FF0000' + .@slug_str$ + '^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.";
 		close;
 	}
 
 	mes "[Kenny]";
-	mes "Elegiste ^FF0000" + .@slug_str$ + "^000000.";
-	mes "Necesitas" + .@req_count + " ^3131FF" + .@slug_str$ + "^000000 to make 1 ^3131FF" + .@new_slug_str$ + "^000000 item.";
+	mes "Elegiste ^FF0000' + .@slug_str$ + '^000000.";
+	mes "Necesitas' + .@req_count + ' ^3131FF' + .@slug_str$ + '^000000 to make 1 ^3131FF' + .@new_slug_str$ + '^000000 item.";
 	mes "¿Cuántos quieres cambiar?";
 	next;
 	switch(select("Cambiar todo:Hacer solo 1:Cancelarar")) {
@@ -287,5 +287,5 @@ S_Close:
 	close;
 }
 
-alberta,118,157,3	duplicate(mdk)	Kenny Municiones#al	4_M_01
-izlude_in,74,104,5	duplicate(mdk)	Kenny Municiones#iz	4_M_01
+alberta,118,157,3	duplicate(mdk)	Kenny Municiones#al::Magazine Dealer Kenny#al	4_M_01
+izlude_in,74,104,5	duplicate(mdk)	Kenny Municiones#iz::Magazine Dealer Kenny#iz	4_M_01

@@ -28,7 +28,7 @@
 
 // Utility NPCs :: cat_merchant
 //============================================================
-mal_in02,134,31,5	script	Ayuda inversión	505,{
+mal_in02,134,31,5	script	Ayuda inversión::Investment Cat Helper	505,{
 	if (MaxWeight - Weight < 100 || checkweight(1201,1) == 0) {
 		mes "[Asistente de Categoría de Inversión]";
 		mes "Tienes una carga pesada. ¿Quizás eres un vendedor ambulante? No hay vendedores ambulantes en esta área.";
@@ -182,7 +182,7 @@ mal_in02,134,31,5	script	Ayuda inversión	505,{
 			}
 			set .@required, .@input*.@cans;
 			mes "[Asistente de Categoría de Inversión]";
-			mes "Total" + .@input + " accounts, right?";
+			mes "Total' + .@input + ' accounts, right?";
 			mes "El número de latas que necesitas es"+.@required+" pieces.";
 			mes "¿Quieres seguir adelante con esto?";
 			next;
@@ -310,7 +310,7 @@ mal_in02,134,31,5	script	Ayuda inversión	505,{
 	}
 }
 
-malangdo,184,139,4	script	Almacenista#mal	560,{
+malangdo,184,139,4	script	Almacenista#mal::Storekeeper#mal	560,{
 	mes "[Administrador de tienda]";
 	mes "Oye, parece que estás buscando descargar algunas de tus cosas de tu mochila.";
 	mes "¿Quieres abrir almacenamiento? ¿Gratis?";
@@ -632,7 +632,7 @@ mal_in02,22,62,3	script	Tomas#mal	556,{
 	end;
 }
 
-mal_in02,182,61,3	script	Presidente reunión#mal	421,{
+mal_in02,182,61,3	script	Presidente reunión#mal::President of Meeting#mal	421,{
 	if (ma_tomas == 0) {
 		mes "[Presidente de la Reunión]";
 		mes "Por favor guarden silencio, la reunión regular comenzará un momento después ~";
@@ -671,12 +671,12 @@ mal_in02,182,61,3	script	Presidente reunión#mal	421,{
 	} else if (ma_tomas == 4) {
 		mes "[Presidente de la Reunión]";
 		mes "Habrá una presentación del Dr. Devore sobre su estudio de manera continua.";
-		emotion ET_WRAP, getnpcid(0, "Lingüista Devore#mal");
+		emotion ET_WRAP, getnpcid(0, "Linguist Devore#mal");
 		close;
 	} else if (ma_tomas == 5) {
 		mes "[Presidente de la Reunión]";
 		mes "Por favor hable a continuación, Dr. Mali.";
-		emotion ET_WRAP, getnpcid(0, "Geóloga Mali#mal");
+		emotion ET_WRAP, getnpcid(0, "Geologist Mali#mal");
 		close;
 	} else if (ma_tomas == 6) {
 		mes "[Presidente de la Reunión]";
@@ -765,7 +765,7 @@ mal_in02,177,58,7	script	Koon#mal	546,{
 		mes "Sí. Continúe, por favor.";
 		set ma_tomas,4;
 		changequest 11211,11212;
-		emotion ET_WRAP, getnpcid(0, "Lingüista Devore#mal");
+		emotion ET_WRAP, getnpcid(0, "Linguist Devore#mal");
 		close;
 	}
 	mes "[Koon]";
@@ -774,7 +774,7 @@ mal_in02,177,58,7	script	Koon#mal	546,{
 	close;
 }
 
-mal_in02,174,64,5	script	Lingüista Devore#mal	549,{
+mal_in02,174,64,5	script	Lingüista Devore#mal::Linguist Devore#mal	549,{
 	if (ma_tomas < 4) {
 		mes "[Lingüista Devore]";
 		mes "La mayoría de nuestros gatos tienen un talento especial para el lenguaje.";
@@ -824,7 +824,7 @@ mal_in02,174,64,5	script	Lingüista Devore#mal	549,{
 		mes "Entonces, resumamos el progreso del estudio del idioma, y escuchemos al geólogo, Dr. Mali.";
 		set ma_tomas,5;
 		changequest 11212,11213;
-		emotion ET_WRAP, getnpcid(0, "Geóloga Mali#mal");
+		emotion ET_WRAP, getnpcid(0, "Geologist Mali#mal");
 		close;
 	} else if (ma_tomas < 18) {
 		mes "[Lingüista Devore]";
@@ -850,7 +850,7 @@ mal_in02,174,64,5	script	Lingüista Devore#mal	549,{
 		mes "[Lingüista Devore]";
 		mes "Pero esta estrella de mar es simplemente misteriosa.";
 		mes "No puedo entenderlo en absoluto.";
-		mes "Dudo bastante decir que sea un \\"lenguaje\\" real.";
+		mes "Dudo bastante decir que sea un 'lenguaje' real.";
 		emotion ET_PROFUSELY_SWEAT;
 		next;
 		mes "[Lingüista Devore]";
@@ -948,7 +948,7 @@ mal_in02,174,64,5	script	Lingüista Devore#mal	549,{
 	close;
 }
 
-mal_in02,179,57,1	script	Geóloga Mali#mal	559,{
+mal_in02,179,57,1	script	Geóloga Mali#mal::Geologist Mali#mal	559,{
 	if (ma_tomas < 5) {
 		mes "[Geólogo Mali]";
 		mes "Malangdo se llama así porque el suelo aquí es muy blando, maullido~";
@@ -1085,7 +1085,7 @@ mal_in02,179,57,1	script	Geóloga Mali#mal	559,{
 		mes "[Lingüista Devore]";
 		mes "¡Hice esto porque el estudio de Starfish estaba bien terminado y no era necesario hacer un trabajo tan duro como este!";
 		mes "¡¡¡Sollozo!!!";
-		emotion ET_CRY, getnpcid(0, "Lingüista Devore#mal");
+		emotion ET_CRY, getnpcid(0, "Linguist Devore#mal");
 		next;
 		mes "[Geólogo Mali]";
 		mes "¡Oh! ¡¡¡De qué estás hablando Dr. Devore, miau~!!!!";
@@ -1863,7 +1863,7 @@ mal_in01,114,169,5	script	Rican#mal	547,{
 	close;
 }
 
-mal_in01,116,168,0	script	Máquina seca#mal	563,{
+mal_in01,116,168,0	script	Máquina seca#mal::Dry Machine#mal	563,{
 	if (ma_tomas == 10) {
 		if (countitem(6435) < 30) {
 			mes "[Puertorriqueño]";
@@ -1892,7 +1892,7 @@ mal_in01,116,168,0	script	Máquina seca#mal	563,{
 	close;
 }
 
--	script	Montón sospechoso#0	-1,{
+-	script	Montón sospechoso#0::Suspicious Sand Pile#0	-1,{
 	if (.off) end;	// Official script uses a 1-second timer to disable sand piles. Added to prevent abuse.
 	if (MaxWeight - Weight < 1000) {
 		mes "Tu inventario es demasiado pesado para continuar. Vuelve después de aligerar tu carga.";
@@ -1929,16 +1929,16 @@ OnDisable:
 	disablenpc();
 	end;
 }
-malangdo,221,139,0	duplicate(Montón sospechoso#0)	Montón sospechoso#1	557
-malangdo,208,174,0	duplicate(Montón sospechoso#0)	Montón sospechoso#2	557
-malangdo,191,223,0	duplicate(Montón sospechoso#0)	Montón sospechoso#3	557
-malangdo,150,195,0	duplicate(Montón sospechoso#0)	Montón sospechoso#4	557
-malangdo,116,196,0	duplicate(Montón sospechoso#0)	Montón sospechoso#5	557
-malangdo,178,145,0	duplicate(Montón sospechoso#0)	Montón sospechoso#6	557
-malangdo,142,120,0	duplicate(Montón sospechoso#0)	Montón sospechoso#7	557
-malangdo,136,122,0	duplicate(Montón sospechoso#0)	Montón sospechoso#8	557
-malangdo,152,143,0	duplicate(Montón sospechoso#0)	Montón sospechoso#9	557
-malangdo,242,175,0	duplicate(Montón sospechoso#0)	Montón sospechoso#10	557
+malangdo,221,139,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#1::Suspicious Sand Pile#1	557
+malangdo,208,174,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#2::Suspicious Sand Pile#2	557
+malangdo,191,223,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#3::Suspicious Sand Pile#3	557
+malangdo,150,195,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#4::Suspicious Sand Pile#4	557
+malangdo,116,196,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#5::Suspicious Sand Pile#5	557
+malangdo,178,145,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#6::Suspicious Sand Pile#6	557
+malangdo,142,120,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#7::Suspicious Sand Pile#7	557
+malangdo,136,122,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#8::Suspicious Sand Pile#8	557
+malangdo,152,143,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#9::Suspicious Sand Pile#9	557
+malangdo,242,175,0	duplicate(Suspicious Sand Pile#0)	Montón sospechoso#10::Suspicious Sand Pile#10	557
 
 -	script	Water Sand0#mal	-1,{
 OnInit:
@@ -1971,21 +1971,21 @@ OnTimer30000:
 -	duplicate(Water Sand0#mal)	Water Sand9#mal	-1
 -	duplicate(Water Sand0#mal)	Water Sand10#mal	-1
 
-mal_dun01,136,120,6	script	Lingüista Devore#mald	549,{
+mal_dun01,136,120,6	script	Lingüista Devore#mald::Linguist Devore#mald	549,{
 	end;
 OnInit:
-	disablenpc "Lingüista Devore#mald";
+	disablenpc "Linguist Devore#mald";
 	end;
 OnEnable:
-	enablenpc "Lingüista Devore#mald";
+	enablenpc "Linguist Devore#mald";
 	initnpctimer;
 	end;
 OnDisable:
 	stopnpctimer;
-	disablenpc "Lingüista Devore#mald";
+	disablenpc "Linguist Devore#mald";
 	end;
 OnTimer100000:
-	donpcevent "Lingüista Devore#mald::OnDisable";
+	donpcevent "Linguist Devore#mald::OnDisable";
 	end;
 }
 
@@ -2022,20 +2022,20 @@ mal_dun01,136,122,3	script	Biscuit#mal	551,{
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "¿Escuchaste? ¿Doctor Devore?";
-		donpcevent "Lingüista Devore#mald::OnEnable";
+		donpcevent "Linguist Devore#mald::OnEnable";
 		next;
 		mes "[Lingüista Devore]";
 		mes "¿Mmm? ¿Qué quieres decir?";
 		mes "No puedo oír nada.";
-		emotion ET_QUESTION, getnpcid(0, "Lingüista Devore#mald");
+		emotion ET_QUESTION, getnpcid(0, "Linguist Devore#mald");
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "¿Eh? Biscuit dijo: \\"Bueno, ese tipo es a menudo el que ignora mis palabras\\". Duda en cuanto a las palabras que decir y me hace sentir incómodo.'?";
+		mes "¿Eh? Biscuit dijo: 'Bueno, ese tipo es a menudo el que ignora mis palabras'. Duda en cuanto a las palabras que decir y me hace sentir incómodo.'?";
 		next;
 		mes "[Lingüista Devore]";
 		mes "¿Qué? ¿De qué estás hablando?";
 		mes "No puedo oír nada.";
-		emotion ET_QUESTION, getnpcid(0, "Lingüista Devore#mald");
+		emotion ET_QUESTION, getnpcid(0, "Linguist Devore#mald");
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "¿Eh?";
@@ -2045,19 +2045,19 @@ mal_dun01,136,122,3	script	Biscuit#mal	551,{
 		mes "¡¿Ah?!";
 		mes "Ah?!?!?!?!?!?";
 		mes "Ah!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
-		emotion ET_HUK, getnpcid(0, "Lingüista Devore#mald");
+		emotion ET_HUK, getnpcid(0, "Linguist Devore#mald");
 		next;
 		mes "[Lingüista Devore]";
 		mes "Si... si esa es la causa!";
 		mes "¡Podríamos haber entendido completamente mal!";
-		emotion ET_HUK, getnpcid(0, "Lingüista Devore#mald");
+		emotion ET_HUK, getnpcid(0, "Linguist Devore#mald");
 		next;
 		mes "[Lingüista Devore]";
 		mes "Oh Dios, no podríamos haberlo sabido, ya que vivimos aquí sólo con nosotros mismos.";
 		next;
 		mes "[Lingüista Devore]";
 		mes "Cada ser vivo tiene su propia área de audibilidad y vocalización. ¡Pero nosotros y Biscuit estábamos en áreas ligeramente diferentes!";
-		emotion ET_HUK, getnpcid(0, "Lingüista Devore#mald");
+		emotion ET_HUK, getnpcid(0, "Linguist Devore#mald");
 		next;
 		mes "[Lingüista Devore]";
 		mes "¡En tales condiciones, no podemos oír ningún idioma correctamente!";
@@ -2086,7 +2086,7 @@ mal_dun01,136,122,3	script	Biscuit#mal	551,{
 		mes "[Galleta]";
 		mes "Oye... ¡No me menosprecies!";
 		emotion ET_ANGER;
-		donpcevent "Lingüista Devore#mald::OnDisable";
+		donpcevent "Linguist Devore#mald::OnDisable";
 		set ma_tomas,22;
 		completequest 11228;
 		setquest 11229;
@@ -2422,7 +2422,7 @@ mal_dun01,136,122,3	script	Biscuit#mal	551,{
 	close;
 }
 
-mal_in02,102,94,3	script	Personal limpieza#mal	544,2,2,{
+mal_in02,102,94,3	script	Personal limpieza#mal::Cleaning Staff#mal	544,2,2,{
 OnTouch:
 	if (checkweight(1201,1) == 0) {
 		mes "- Aviso !! -";
@@ -2472,7 +2472,7 @@ OnTouch:
 	close;
 }
 
-malangdo,246,184,0	script	Punto 1.ª Clase	111,{
+malangdo,246,184,0	script	Punto 1.ª Clase::1st Rate Point	111,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Aviso !! -";
 		mes "- Ya que tienes demasiados artículos -";
@@ -2510,7 +2510,7 @@ malangdo,246,184,0	script	Punto 1.ª Clase	111,{
 	}
 }
 
-mal_dun01,133,125,5	script	Dulce estrella#mal	552,{
+mal_dun01,133,125,5	script	Dulce estrella#mal::Star Candy#mal	552,{
 	if (ma_tomas == 19) {
 		mes "[Caramelo Estrella]";
 		mes "....";
@@ -2677,10 +2677,10 @@ mal_dun01,133,125,5	script	Dulce estrella#mal	552,{
 		close;
 	}
 }
-mal_dun01,143,137,0	duplicate(#skin_mal)	Piel seca#29	111
-mal_dun01,131,150,0	duplicate(#skin_mal)	Piel áspera#30	111
-mal_dun01,116,144,0	duplicate(#skin_mal)	Piel agrietada#31	111
-mal_dun01,120,129,0	duplicate(#skin_mal)	Piel dura#32	111
+mal_dun01,143,137,0	duplicate(#skin_mal)	Piel seca#29::Dry Skin#29	111
+mal_dun01,131,150,0	duplicate(#skin_mal)	Piel áspera#30::Prickly Skin#30	111
+mal_dun01,116,144,0	duplicate(#skin_mal)	Piel agrietada#31::Chapped Skin#31	111
+mal_dun01,120,129,0	duplicate(#skin_mal)	Piel dura#32::Hard Skin#32	111
 
 malangdo,190,167,7	script	Portali#mal	546,{
 	if (ma_tomas < 100) {
@@ -2956,7 +2956,7 @@ malangdo,175,206,3	script	Gobonge#ml	561,{
 				next;
 				switch(select("¡No, no quiero!:¡Sí, lo haré!")) {
 				case 1:
-					mes "[" + strcharinfo(0) + "]";
+					mes "[' + strcharinfo(0) + ']";
 					mes "Por la paz en Malangdo,";
 					mes "Simplemente tumbarse en la cama para siempre.";
 					next;
@@ -3132,7 +3132,7 @@ malangdo,183,202,3	script	Godoree#ml3	547,{
 	close;
 }
 
-malangdo,203,116,5	script	Tratante sospechoso#ml	543,{
+malangdo,203,116,5	script	Tratante sospechoso#ml::Suspious Dealer#ml	543,{
 	mes "Parece estar escuchando atentamente.";
 	mes "Al oír que te acercas, finge estar completamente ajeno.";
 	next;
@@ -3141,7 +3141,7 @@ malangdo,203,116,5	script	Tratante sospechoso#ml	543,{
 	close;
 }
 
-malangdo,205,116,3	script	Tratante muy raro#ml1	543,{
+malangdo,205,116,3	script	Tratante muy raro#ml1::Very Suspious Dealer#ml1	543,{
 	mes "Al escuchar la historia por";
 	mes "por un tiempo, finge estar indiferente al escuchar el ruido de alguien.";
 	next;
@@ -3150,7 +3150,7 @@ malangdo,205,116,3	script	Tratante muy raro#ml1	543,{
 	close;
 }
 
-malangdo,197,120,5	script	Gato tonto#ml	546,{
+malangdo,197,120,5	script	Gato tonto#ml::A Foolish Cat#ml	546,{
 	mes "[Un Gato Tonto]";
 	mes "Si te quedas aquí,";
 	mes "puedo escuchar todo lo que están diciendo.";
@@ -3238,7 +3238,7 @@ OnTouch:
 	end;
 }
 
-malangdo,171,163,3	script	Tratante muy sospechoso	543,{
+malangdo,171,163,3	script	Tratante muy sospechoso::Awfully Suspious Dealer	543,{
 	if (malang_bad_guys < 4) {
 		mes "[Vendedor Terriblemente Sospechoso]";
 		mes "Dejamos de venderlos, ¡busca otro comerciante!";
@@ -3411,7 +3411,7 @@ OnTouch:
 	end;
 }
 
-malangdo,125,147,3	script	Jefe de patrulla#ml	545,{
+malangdo,125,147,3	script	Jefe de patrulla#ml::Patrol Leader#ml	545,{
 	if (checkweight(1201,1) == 0) {
 		mes "- No puedo pasar al siguiente paso debido a que hay demasiados elementos. -";
 		close;
@@ -3461,14 +3461,14 @@ malangdo,125,147,3	script	Jefe de patrulla#ml	545,{
 			mes "[Personal de Prevención del Crimen]";
 			mes "Capitán, tenemos trabajo otra vez, ¿verdad?";
 			emotion ET_CRY;
-			emotion ET_CRY, getnpcid(0, "Prevención crimen#ml");
+			emotion ET_CRY, getnpcid(0, "Crime Prevention Staff#ml");
 			next;
 			mes "[Líder de Patrulla]";
 			mes "¡Esconde tus lágrimas y guarda tus lágrimas!";
 			mes "Deberías llorar cuando tengas una pista de una actividad mala";
 			mes "¡en el lugar del crimen!";
 			emotion ET_CRY;
-			emotion ET_CRY, getnpcid(0, "Prevención crimen#ml");
+			emotion ET_CRY, getnpcid(0, "Crime Prevention Staff#ml");
 			next;
 			mes "[Líder de Patrulla]";
 			mes "¡Te regañaré una vez que termine la investigación!";
@@ -3492,7 +3492,7 @@ malangdo,125,147,3	script	Jefe de patrulla#ml	545,{
 	close;
 }
 
-malangdo,129,146,3	script	Prevención crimen#ml	545,{
+malangdo,129,146,3	script	Prevención crimen#ml::Crime Prevention Staff#ml	545,{
 	if (malang_bad_guys > 11) {
 		mes "[Personal de Prevención del Crimen]";
 		mes "¡Un trabajo por hacer significa cosas felices!";
@@ -3515,7 +3515,7 @@ malangdo,129,146,3	script	Prevención crimen#ml	545,{
 	close;
 }
 
-malangdo,3,1,3	script	Guía de misión#ml	543,{
+malangdo,3,1,3	script	Guía de misión#ml::Guidance for quest#ml	543,{
 	if (callfunc("F_GM_NPC",1854,0) < 1) {
 		mes "[Ayudante]";
 		mes "¿Cuál es este código de seguridad?";
@@ -4157,20 +4157,20 @@ malangdo,141,178,0	script	#Darkweed6	844,{
 	close;
 }
 
-malangdo,133,134,0	script	Montículo extraño#7	557,{
+malangdo,133,134,0	script	Montículo extraño#7::Strange Pile of Sand#7	557,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Tienes demasiados elementos para que no puedas continuar la misión. -";
 		close;
 	}
 	if (checkquest(7268) != -1) {
-		set .@quest, (strnpcinfo(0) == "Montículo extraño#7")?7270:7275;
+		set .@quest, (strnpcinfo(0) == "Strange Pile of Sand#7")?7270:7275;
 		if (checkquest(.@quest) == -1) {
 			mes "El montón de arena se hincha como una tumba. Debería haber algo allí.";
 			mes "Según los rumores, los gatos tienen la costumbre de enterrar con arena después de defecar...";
 			next;
 			switch(select("Evita este lugar sucio.:¡Maldita sea!")) {
 			case 1:
-				mes "[" + strcharinfo(0) + "]";
+				mes "[' + strcharinfo(0) + ']";
 				mes "¡Bien!";
 				mes "Puede que sea la tumba de un gato... ¡No los toques!";
 				mes "Evitar, evitar ~";
@@ -4199,7 +4199,7 @@ malangdo,133,134,0	script	Montículo extraño#7	557,{
 	mes "- Eso es todo... -";
 	close;
 }
-malangdo,197,237,0	duplicate(Montículo extraño#7)	Montículo extraño#12	557
+malangdo,197,237,0	duplicate(Strange Pile of Sand#7)	Montículo extraño#12::Strange Pile of Sand#12	557
 
 malangdo,232,131,0	script	#UnderStairs8	844,{
 	if (checkweight(1201,1) == 0) {
@@ -4646,7 +4646,7 @@ mal_in02,187,58,3	script	Chef Nyas	548,{
 
 // Play with Baby Cats :: mal_nyadventurer
 //============================================================
-malangdo,165,223,4	script	Gato experto#nya_01	561,{
+malangdo,165,223,4	script	Gato experto#nya_01::Expert Cat#nya_01	561,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 4000) {
 		mes "- Tienes demasiados elementos para continuar en esta misión. -";
 		close;
@@ -4806,7 +4806,7 @@ malangdo,165,223,4	script	Gato experto#nya_01	561,{
 	}
 }
 
-malangdo,211,203,4	script	[Equipo Miau] Charo#nya_11	560,{
+malangdo,211,203,4	script	[Equipo Miau] Charo#nya_11::[Meow Team] Charo#nya_11	560,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 4000) {
 		mes "- Tienes demasiados elementos para continuar en esta misión. -";
 		close;
@@ -5160,7 +5160,7 @@ malangdo,211,203,4	script	[Equipo Miau] Charo#nya_11	560,{
 	}
 }
 
-malangdo,214,204,3	script	[Equipo Miau] Rosy#nya_09	559,{
+malangdo,214,204,3	script	[Equipo Miau] Rosy#nya_09::[Meow Team] Rosy#nya_09	559,{
 	if (nyadven < 2) {
 		mes "Un gato joven de pelaje blanco se esfuerza mucho con la extraña máquina.";
 		mes "La máquina podría estar rota.";
@@ -5205,7 +5205,7 @@ malangdo,214,204,3	script	[Equipo Miau] Rosy#nya_09	559,{
 	}
 }
 
-malangdo,215,201,3	script	[Equipo Miau] Roku#nya_10	553,{
+malangdo,215,201,3	script	[Equipo Miau] Roku#nya_10::[Meow Team] Roku#nya_10	553,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 4000) {
 		mes "- Tienes demasiados elementos para continuar en esta misión. -";
 		close;
@@ -5388,7 +5388,7 @@ malangdo,215,201,3	script	[Equipo Miau] Roku#nya_10	553,{
 	}
 }
 
-malangdo,212,204,0	script	Brújula inicio#nya_02	844,{
+malangdo,212,204,0	script	Brújula inicio#nya_02::Beginning Compass#nya_02	844,{
 	if (countitem(6428) == 0) {
 		mes "Hay una máquina extraña.";
 		mes "Los niños dijeron que este era el paseo llamado Duruduru compás del Equipo de Valentía Miau.";
@@ -5581,11 +5581,11 @@ L_Viewpoint:
 	}
 	close;
 }
-malangdo,213,89,0	duplicate(#malangdo_compass)	Brújula llama roja#1	844
-malangdo,128,103,0	duplicate(#malangdo_compass)	Brújula llama azul#2	844
-malangdo,73,253,0	duplicate(#malangdo_compass)	Brújula llama oro#3	844
-malangdo,153,146,0	duplicate(#malangdo_compass)	Brújula bosque#4	844
-malangdo,111,178,0	duplicate(#malangdo_compass)	Brújula nube#5	844
+malangdo,213,89,0	duplicate(#malangdo_compass)	Brújula llama roja#1::Red Flame Compass#1	844
+malangdo,128,103,0	duplicate(#malangdo_compass)	Brújula llama azul#2::Blue Flame Compass#2	844
+malangdo,73,253,0	duplicate(#malangdo_compass)	Brújula llama oro#3::Gold Flame Compass#3	844
+malangdo,153,146,0	duplicate(#malangdo_compass)	Brújula bosque#4::Forest Compass#4	844
+malangdo,111,178,0	duplicate(#malangdo_compass)	Brújula nube#5::Cloud Compass#5	844
 
 malangdo,175,163,0	script	Meowbell#nya_12	844,{
 	if (countitem(6428) == 0) {
@@ -5662,7 +5662,7 @@ malangdo,175,163,0	script	Meowbell#nya_12	844,{
 	}
 }
 
-malangdo,176,165,3	script	Marinero Bubi#nya_16	544,{
+malangdo,176,165,3	script	Marinero Bubi#nya_16::Deckhand Bubi#nya_16	544,{
 	mes "[Bubi]";
 	mes "Oye, aventurero humano, ¿para qué estás aquí?";
 	mes "Sí~ esta es una vista hermosa.";
@@ -5678,7 +5678,7 @@ malangdo,176,165,3	script	Marinero Bubi#nya_16	544,{
 	close;
 }
 
-malangdo,172,178,7	script	Detective gato#nya_14	560,{
+malangdo,172,178,7	script	Detective gato#nya_14::Cat Detective#nya_14	560,{
 	cutin "mal_homnya_n",2;
 	if (nyadven < 6) {
 		mes "[Detective Gato]";
@@ -6082,7 +6082,7 @@ malangdo,172,178,7	script	Detective gato#nya_14	560,{
 	end;
 }
 
-malangdo,173,177,7	script	Amigo del detective#mal	559,{
+malangdo,173,177,7	script	Amigo del detective#mal::Friend of Detective#mal	559,{
 	cutin "mal_homnya_n",2;
 	mes "[Nyangson]";
 	mes "Soy amigo del detective Homnya, Nyangson.";
@@ -6096,7 +6096,7 @@ malangdo,173,177,7	script	Amigo del detective#mal	559,{
 	end;
 }
 
-malangdo,174,175,0	script	Máquina ruidosa#nya_13	844,{
+malangdo,174,175,0	script	Máquina ruidosa#nya_13::Noisy Machine#nya_13	844,{
 	if (nyadven < 7) {
 		mes "Hay una máquina extraña.";
 		mes "Tiene un cuerpo luminoso Rojo, Azul, Amarillo y Verde con botones para reaccionar,";
@@ -6261,8 +6261,8 @@ L_ShowLights:
 		mes "La velocidad de giro está aumentando después de presionar los botones.";
 		mes "Después de todo...";
 		specialeffect EF_BEGINSPELL6;
-		emotion ET_SURPRISE, getnpcid(0, "Detective gato#nya_14");
-		emotion ET_SURPRISE, getnpcid(0, "Amigo del detective#mal");
+		emotion ET_SURPRISE, getnpcid(0, "Cat Detective#nya_14");
+		emotion ET_SURPRISE, getnpcid(0, "Friend of Detective#mal");
 		next;
 		cutin "mal_homnya_s",2;
 		mes "[Homnya]";
@@ -6335,7 +6335,7 @@ function	script	F_Mal_Picture	{
 	}
 }
 
-mal_in02,187,45,0	script	Caja#nya01	844,{
+mal_in02,187,45,0	script	Caja#nya01::Box#nya01	844,{
 	switch(callfunc(
 		"F_Mal_Imagen",
 		7251,1,
@@ -6361,7 +6361,7 @@ mal_in02,187,45,0	script	Caja#nya01	844,{
 	}
 }
 
-mal_in02,170,75,0	script	Libro#nya02	844,{
+mal_in02,170,75,0	script	Libro#nya02::Book#nya02	844,{
 	switch(callfunc(
 		"F_Mal_Imagen",
 		7252,1,
@@ -6386,7 +6386,7 @@ mal_in02,170,75,0	script	Libro#nya02	844,{
 	}
 }
 
-mal_in02,133,98,0	script	Cama sucia#nya03	844,{
+mal_in02,133,98,0	script	Cama sucia#nya03::Dirty Bed#nya03	844,{
 	switch(callfunc(
 		"F_Mal_Imagen",
 		7253,1,
@@ -6413,7 +6413,7 @@ mal_in02,133,98,0	script	Cama sucia#nya03	844,{
 	}
 }
 
-mal_in02,31,57,0	script	Concha#nya04	844,{
+mal_in02,31,57,0	script	Concha#nya04::Seashell#nya04	844,{
 	switch(callfunc(
 		"F_Mal_Imagen",
 		7254,0,
@@ -6430,7 +6430,7 @@ mal_in02,31,57,0	script	Concha#nya04	844,{
 	}
 }
 
-mal_in02,114,56,0	script	Pilar del barco#nya05	844,{
+mal_in02,114,56,0	script	Pilar del barco#nya05::Ship Pillar#nya05	844,{
 	switch(callfunc(
 		"F_Mal_Imagen",
 		7255,1,
@@ -6456,7 +6456,7 @@ mal_in02,114,56,0	script	Pilar del barco#nya05	844,{
 	}
 }
 
-mal_in02,139,30,0	script	Ventana ventilación#nya06	844,{
+mal_in02,139,30,0	script	Ventana ventilación#nya06::Ventilation Window#nya06	844,{
 	switch(callfunc(
 		"F_Mal_Imagen",
 		7256,0,
@@ -6477,7 +6477,7 @@ mal_in02,139,30,0	script	Ventana ventilación#nya06	844,{
 	}
 }
 
-mal_in02,166,74,4	script	Tripulación limpia#nyaong01	555,{
+mal_in02,166,74,4	script	Tripulación limpia#nyaong01::Neat Crew#nyaong01	555,{
 	mes "[Tripulación Ordenada]";
 	mes "Por favor, limpia tus cosas tú mismo.";
 	mes "¡Especialmente ustedes, ensuciándose después de que vinimos a esta isla!";
@@ -6494,7 +6494,7 @@ mal_in02,166,74,4	script	Tripulación limpia#nyaong01	555,{
 	close;
 }
 
-mal_in02,132,95,5	script	Tripulación temible#nyaong02	561,{
+mal_in02,132,95,5	script	Tripulación temible#nyaong02::Scary Crew#nyaong02	561,{
 	mes "[Tripulación Asustadiza]";
 	mes "Intento ser amable estos días y los niños se toman libertades conmigo.";
 	mes "¿Tú también?";
@@ -6505,7 +6505,7 @@ mal_in02,132,95,5	script	Tripulación temible#nyaong02	561,{
 	close;
 }
 
-mal_in02,109,62,4	script	Tripulación exigente#nyaong03	545,{
+mal_in02,109,62,4	script	Tripulación exigente#nyaong03::Picky Crew#nyaong03	545,{
 	mes "[Tripulación Exigente]";
 	mes "¡No corras por el pasillo!";
 	mes "Se me cae el pelaje por culpa de alguien que";
@@ -6515,7 +6515,7 @@ mal_in02,109,62,4	script	Tripulación exigente#nyaong03	545,{
 
 // Cat Gamers :: mal_gamer
 //============================================================
-mal_in01,31,210,2	script	Dir. Gatos Gamers	549,{
+mal_in01,31,210,2	script	Dir. Gatos Gamers::Cat Gamers Director	549,{
 	if (MaxWeight - Weight < 1000) {
 		mes "Tu inventario es demasiado pesado para continuar. Vuelve después de aligerar tu carga.";
 		close;
@@ -7309,7 +7309,7 @@ L_CompleteQuest:
 	close;
 }
 
-malangdo,127,111,4	script	Gato extraño#gamer	547,{
+malangdo,127,111,4	script	Gato extraño#gamer::Strange Cat#gamer	547,{
 	if (MaxWeight - Weight < 1000) {
 		mes "Tu inventario es demasiado pesado para continuar. Vuelve después de aligerar tu carga.";
 		close;
@@ -8802,7 +8802,7 @@ mal_in01,91,216,4	script	Ser#gamer	544,{
 		mes "Pero no es divertido simplemente caminar por el pueblo. Mmmm... ¡¡Cierto!! ¿Por qué no sigues adelante y conoces a un gato llamado Eryu?";
 		next;
 		mes "[Ser]";
-		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decirle \\"Vuelve\\". Esa es la contraseña. ¡¡Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo!!";
+		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decirle 'Vuelve'. Esa es la contraseña. ¡¡Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo!!";
 		close;
 	case 11:
 		setquest 5085;
@@ -8813,7 +8813,7 @@ mal_in01,91,216,4	script	Ser#gamer	544,{
 		mes "Pero no es divertido simplemente caminar por el pueblo. Mmmm... ¡¡Cierto!! ¿Por qué no sigues adelante y conoces a un gato llamado Stew?";
 		next;
 		mes "[Ser]";
-		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decirle \\"Vuelve\\". Esa es la contraseña. ¡¡Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo!!";
+		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decirle 'Vuelve'. Esa es la contraseña. ¡¡Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo!!";
 		close;
 	case 12:
 		setquest 5087;
@@ -8824,7 +8824,7 @@ mal_in01,91,216,4	script	Ser#gamer	544,{
 		mes "Pero no es divertido simplemente caminar por el pueblo. Mmmm... ¡¡Cierto!! ¿Por qué no sigues adelante y conoces a un gato llamado Ketchup?";
 		next;
 		mes "[Ser]";
-		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decirle \\"Vuelve\\". Esa es la contraseña. ¡¡Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo!!";
+		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decirle 'Vuelve'. Esa es la contraseña. ¡¡Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo!!";
 		close;
 	case 13:
 		setquest 5089;
@@ -8835,7 +8835,7 @@ mal_in01,91,216,4	script	Ser#gamer	544,{
 		mes "Pero no es divertido simplemente caminar por el pueblo. Mmmm... ¡¡Cierto!! ¿Por qué no sigues adelante y conoces a un gato llamado Eff?";
 		next;
 		mes "[Ser]";
-		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decirle \\"Vuelve\\". Esa es la contraseña. ¡¡Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo!!";
+		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decirle 'Vuelve'. Esa es la contraseña. ¡¡Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo!!";
 		close;
 	}
 }
@@ -9134,7 +9134,7 @@ mal_in01,86,222,4	script	Paa#gamer	544,{
 		mes "Pero no es divertido simplemente caminar por el maullido del pueblo. Hmm... ¡¡Cierto, miau!! ¿Por qué no sigues adelante y conoces a un gato llamado Eryu meow?";
 		next;
 		mes "[Paa]";
-		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decir \\"Vuelve\\", maullido. Esa es la contraseña miau. Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo ¡¡miau!!";
+		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decir 'Vuelve', maullido. Esa es la contraseña miau. Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo ¡¡miau!!";
 		close;
 	case 11:
 		setquest 5085;
@@ -9145,7 +9145,7 @@ mal_in01,86,222,4	script	Paa#gamer	544,{
 		mes "Pero no es divertido simplemente caminar por el maullido del pueblo. Hmm... ¡¡Cierto, miau!! ¿Por qué no sigues adelante y conoces a un gato llamado Stew meow?";
 		next;
 		mes "[Paa]";
-		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decir \\"Vuelve\\", maullido. Esa es la contraseña miau. Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo ¡¡miau!!";
+		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decir 'Vuelve', maullido. Esa es la contraseña miau. Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo ¡¡miau!!";
 		close;
 	case 12:
 		mes "[Paa]";
@@ -9155,7 +9155,7 @@ mal_in01,86,222,4	script	Paa#gamer	544,{
 		mes "Pero no es divertido simplemente caminar por el maullido del pueblo. Hmm... ¡¡Cierto, miau!! ¿Por qué no sigues adelante y conoces a un gato llamado Ketchup meow?";
 		next;
 		mes "[Paa]";
-		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decir \\"Vuelve\\", maullido. Esa es la contraseña miau. Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo ¡¡miau!!";
+		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decir 'Vuelve', maullido. Esa es la contraseña miau. Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo ¡¡miau!!";
 		close;
 	case 13:
 		mes "[Paa]";
@@ -9165,7 +9165,7 @@ mal_in01,86,222,4	script	Paa#gamer	544,{
 		mes "Pero no es divertido simplemente caminar por el maullido del pueblo. Hmm... ¡¡Cierto, miau!! ¿Por qué no sigues adelante y conoces a un gato llamado Eff meow?";
 		next;
 		mes "[Paa]";
-		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decir \\"Vuelve\\", maullido. Esa es la contraseña miau. Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo ¡¡miau!!";
+		mes "¡Oh! Y cuando te encuentres con el gato, asegúrate de decir 'Vuelve', maullido. Esa es la contraseña miau. Y no olvides decirle a nuestro Director que estuve contigo todo el tiempo ¡¡miau!!";
 		close;
 	}
 }
@@ -9866,7 +9866,7 @@ mal_in01,134,221,4	script	KungKung#gamer	422,{
 		mes "Nuestro director de Cat Gamers preguntó esto. Debería obligarte a hacer este recado.";
 		next;
 		mes "[KungKung]";
-		mes "Encuentra a Eryu, el gato de Malangdo, y di \\"Vuelve\\" alto y claro.";
+		mes "Encuentra a Eryu, el gato de Malangdo, y di 'Vuelve' alto y claro.";
 		next;
 		mes "[KungKung]";
 		mes "Luego, puedes informar a nuestro Director de Cat Gamers. ¡¡Vámonos!!";
@@ -9877,7 +9877,7 @@ mal_in01,134,221,4	script	KungKung#gamer	422,{
 		mes "Nuestro director de Cat Gamers preguntó esto. Debería obligarte a hacer este recado.";
 		next;
 		mes "[KungKung]";
-		mes "Encuentra a Stew, el gato de Malangdo, y di \\"Vuelve\\" alto y claro.";
+		mes "Encuentra a Stew, el gato de Malangdo, y di 'Vuelve' alto y claro.";
 		next;
 		mes "[KungKung]";
 		mes "Luego, puedes informar a nuestro Director de Cat Gamers. ¡¡Vámonos!!";
@@ -9888,7 +9888,7 @@ mal_in01,134,221,4	script	KungKung#gamer	422,{
 		mes "Nuestro director de Cat Gamers preguntó esto. Debería obligarte a hacer este recado.";
 		next;
 		mes "[KungKung]";
-		mes "Encuentra a Ketchup, el gato de Malangdo, y di \\"Vuelve\\" alto y claro.";
+		mes "Encuentra a Ketchup, el gato de Malangdo, y di 'Vuelve' alto y claro.";
 		next;
 		mes "[KungKung]";
 		mes "Luego, puedes informar a nuestro Director de Cat Gamers. ¡¡Vámonos!!";
@@ -9899,7 +9899,7 @@ mal_in01,134,221,4	script	KungKung#gamer	422,{
 		mes "Nuestro director de Cat Gamers preguntó esto. Debería obligarte a hacer este recado.";
 		next;
 		mes "[KungKung]";
-		mes "Encuentra a Eff, el gato de Malangdo, y di \\"Vuelve\\" alto y claro.";
+		mes "Encuentra a Eff, el gato de Malangdo, y di 'Vuelve' alto y claro.";
 		next;
 		mes "[KungKung]";
 		mes "Luego, puedes informar a nuestro Director de Cat Gamers. ¡¡Vámonos!!";
@@ -9910,7 +9910,7 @@ mal_in01,134,221,4	script	KungKung#gamer	422,{
 	end;
 }
 
-mal_in01,133,214,6	script	Líder#gamer	546,{
+mal_in01,133,214,6	script	Líder#gamer::Leader#gamer	546,{
 	if (MaxWeight - Weight < 1000) {
 		mes "Tu inventario es demasiado pesado para continuar. Vuelve después de aligerar tu carga.";
 		close;
@@ -10488,7 +10488,7 @@ mal_in01,155,222,2	script	Uneet#gamer	890,{
 	end;
 }
 
-mal_in01,30,222,4	script	Gato entrevista#gamer	560,{
+mal_in01,30,222,4	script	Gato entrevista#gamer::Interview Cat#gamer	560,{
 	mes "[Gato Entrevistado]";
 	mes "Quiero unirme a 'Cat Gamers'.";
 	mes "Pero parece que el director de Cat Gamers está ocupado ahora. ¿Debería simplemente irme?";
@@ -10498,7 +10498,7 @@ mal_in01,30,222,4	script	Gato entrevista#gamer	560,{
 	close;
 }
 
-mal_in01,19,213,1	script	Gato en espera#gamer	555,{
+mal_in01,19,213,1	script	Gato en espera#gamer::Waiting Cat#gamer	555,{
 	mes "[Gato Esperando]";
 	mes "¿Por qué alguien puso ese jarrón dentro de un vaso?";
 	mes "¿El director de Cat Gamers hizo eso?";
@@ -10511,14 +10511,14 @@ mal_in01,19,213,1	script	Gato en espera#gamer	555,{
 
 // Archangel Wing Enchants :: 2011_enc_angel02
 //============================================================
-malangdo,234,153,6	script	Tablón de avisos#mal	837,{
+malangdo,234,153,6	script	Tablón de avisos#mal::Notice Board#mal	837,{
 	mes "Hay un mensaje escrito apresuradamente en este tablón de anuncios.";
 	next;
 	mes "Un ángel caído en su interior desbloqueará un encantamiento oculto para las Alas de Arcángel.";
 	close;
 }
 
-mal_in01,15,16,3	script	Ángel caído#mal	403,{
+mal_in01,15,16,3	script	Ángel caído#mal::Fallen Angel#mal	403,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
 		mes "¡Estás llevando demasiados objetos, por favor reduce la cantidad y vuelve!";

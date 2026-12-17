@@ -16,7 +16,7 @@
 //= 2.0 Updated using Aegis files [Capuche]
 //============================================================
 
-prontera,121,77,3	script	Portavoz Fantasma#prt::spokesperson	4_F_ZONDAGIRL,4,4,{
+prontera,121,77,3	script	Portavoz Fantasma#prt::Phantasmagorika Spokesperson#prt	4_F_ZONDAGIRL,4,4,{
 	mes "[Portavoz]";
 	mes "Buen día.";
 	mes "Rekenber está reclutando aventureros para un proyecto de excavación que se lleva a cabo en Phantasmagorika, las recién descubiertas ruinas en Juperos.";
@@ -87,10 +87,10 @@ OnInit:
 	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 140 && isbegin_quest(7610) == 0" );
 	end;
 }
-morocc,208,287,3	duplicate(spokesperson)	Portavoz Fantasma#moc	4_F_ZONDAGIRL,4,4
-payon,174,113,3	duplicate(spokesperson)	Portavoz Fantasma#pay	4_F_ZONDAGIRL,4,4
-geffen,135,64,3	duplicate(spokesperson)	Portavoz Fantasma#gef	4_F_ZONDAGIRL,4,4
-alberta,119,65,3	duplicate(spokesperson)	Portavoz Fantasma#alb	4_F_ZONDAGIRL,4,2
+morocc,208,287,3	duplicate(spokesperson)	Portavoz Fantasma#moc::Phantasmagorika Spokesperson#moc	4_F_ZONDAGIRL,4,4
+payon,174,113,3	duplicate(spokesperson)	Portavoz Fantasma#pay::Phantasmagorika Spokesperson#pay	4_F_ZONDAGIRL,4,4
+geffen,135,64,3	duplicate(spokesperson)	Portavoz Fantasma#gef::Phantasmagorika Spokesperson#gef	4_F_ZONDAGIRL,4,4
+alberta,119,65,3	duplicate(spokesperson)	Portavoz Fantasma#alb::Phantasmagorika Spokesperson#alb	4_F_ZONDAGIRL,4,2
 
 moc_para01,31,14,0	script	#atnevt01	HIDDEN_WARP_NPC,1,1,{
 	end;
@@ -101,7 +101,7 @@ OnTouch:
 		cutin "laime_evenor01.bmp",2;
 		mes "[Secretario Lime Evenor]";
 		mes "Bienvenido de nuevo,";
-		mes "" + strcharinfo(0) + ". No sé cómo podemos sobrevivir sin ti.";
+		mes "' + strcharinfo(0) + '. No sé cómo podemos sobrevivir sin ti.";
 		next;
 		mes "[Secretario Lime Evenor]";
 		mes "¿Has oído?";
@@ -128,7 +128,7 @@ OnTouch:
 	end;
 }
 
-moc_para01,38,175,5	script	Secr. Lime Evenor#evtat01	4_F_EDEN_OFFICER,{
+moc_para01,38,175,5	script	Secr. Lime Evenor#evtat01::Secretary Lime Evenor#evtat01	4_F_EDEN_OFFICER,{
 	if (checkweight(1301,3) == 0) {
 		mes "- Llevas demasiados objetos para continuar con la misión. -";
 		close;
@@ -149,7 +149,7 @@ moc_para01,38,175,5	script	Secr. Lime Evenor#evtat01	4_F_EDEN_OFFICER,{
 	case 0:
 		cutin "laime_evenor01.bmp",2;
 		mes "Bienvenido de nuevo,";
-		mes "" + strcharinfo(0) + ". No sé cómo podemos sobrevivir sin ti.";
+		mes "' + strcharinfo(0) + '. No sé cómo podemos sobrevivir sin ti.";
 		next;
 		mes "[Secretario Lime Evenor]";
 		mes "¿Has oído?";
@@ -229,12 +229,12 @@ moc_para01,174,165,3	script	Lime Evenor#atnd02	4_F_EDEN_OFFICER,{
 		break;
 	case 3:
 		cutin "laime_evenor01.bmp",2;
-		mes "" + strcharinfo(0) + ". Por favor, venga por aquí.";
+		mes "' + strcharinfo(0) + '. Por favor, venga por aquí.";
 		mes "Déjame presentarte a";
 		mes "Arqueólogo Aures del Equipo de Excavación Atnad.";
 		next;
 		mes "[Lima]";
-		mes "Dr. Aures, esto es" + strcharinfo(0) + ", quien te asistirá en Phantasmagorika.";
+		mes "Dr. Aures, esto es' + strcharinfo(0) + ', quien te asistirá en Phantasmagorika.";
 		next;
 		cutin "verus_aures.bmp",0;
 		mes "[Aures]";
@@ -334,7 +334,7 @@ moc_para01,174,165,3	script	Lime Evenor#atnd02	4_F_EDEN_OFFICER,{
 		cutin "laime_evenor03.bmp",2;
 		mes "[Lima]";
 		mes "Aures, Luke vendrá contigo.";
-		mes "" + strcharinfo(0) + ", puedes ir a Phantasmagorika cuando estés listo.";
+		mes "' + strcharinfo(0) + ', puedes ir a Phantasmagorika cuando estés listo.";
 		next;
 		mes "[Lima]";
 		mes "Es accesible a través de Juperos,";
@@ -375,7 +375,7 @@ moc_para01,174,165,3	script	Lime Evenor#atnd02	4_F_EDEN_OFFICER,{
 	close3;
 }
 
-moc_para01,172,164,5	script	Arqueól. Aures#atnd02	4_M_OLDSCHOLAR,{
+moc_para01,172,164,5	script	Arqueól. Aures#atnd02::Archaeologist Aures#atnd02	4_M_OLDSCHOLAR,{
 	if (ep15_1_atnad < 4) {
 		cutin "laime_evenor01.bmp",2;
 		mes "[Lima]";
@@ -425,7 +425,7 @@ moc_para01,178,167,3	script	Luke Lapez#atnd03	4_M_EDEN_GUARDER,{
 	close3;
 }
 
-ver_eju,114,40,4	script	Gerente Michelle#atnd05	4_M_LGTGUARD,{
+ver_eju,114,40,4	script	Gerente Michelle#atnd05::Manager Michelle#atnd05	4_M_LGTGUARD,{
 	if (checkweight(1301,3) == 0) {
 		mes "- Llevas demasiados objetos para continuar con la misión. -";
 		close;
@@ -457,7 +457,7 @@ ver_eju,114,40,4	script	Gerente Michelle#atnd05	4_M_LGTGUARD,{
 			select("Sí.");
 			mes "[Gerente Michelle]";
 			mes "Déjame revisar la lista.";
-			mes "Tu nombre es..." + strcharinfo(0) + ". Ah, ahí estás.";
+			mes "Tu nombre es...' + strcharinfo(0) + '. Ah, ahí estás.";
 			mes "Eres del Grupo Edén, ¿verdad?";
 			next;
 			mes "[Gerente Michelle]";
@@ -538,7 +538,7 @@ OnInit:
 	end;
 }
 
-verus04,182,168,5	script	Recep. Nara#atnd06	4_F_HUWOMAN,{
+verus04,182,168,5	script	Recep. Nara#atnd06::Receptionist Nara#atnd06	4_F_HUWOMAN,{
 	mes "[Nara]";
 	if (ep15_1_atnad < 4) {
 		mes "Hola.";
@@ -591,7 +591,7 @@ verus04,182,168,5	script	Recep. Nara#atnd06	4_F_HUWOMAN,{
 		select("Soy del Grupo Edén.");
 		mes "[Nara]";
 		mes "Del Grupo Edén, entendido.";
-		mes "¿Puedo saber su nombre?" + strcharinfo(0) + "...";
+		mes "¿Puedo saber su nombre?' + strcharinfo(0) + '...";
 		mes "Ah, ahí estás.";
 		next;
 		mes "[Nara]";
@@ -601,7 +601,7 @@ verus04,182,168,5	script	Recep. Nara#atnd06	4_F_HUWOMAN,{
 		input .@string$;
 		mes "[Nara]";
 		if (.@string$ != "Atnad" && .@string$ != "Atnad Excavation" && .@string$ != "Atnad Excavation Team") {
-			mes "..." + .@string$ + "...?";
+			mes "...' + .@string$ + '...?";
 			mes "¿Eso es correcto?";
 			mes "Porque no puedo encontrar ese nombre en la lista.";
 			next;
@@ -611,7 +611,7 @@ verus04,182,168,5	script	Recep. Nara#atnd06	4_F_HUWOMAN,{
 		}
 		mes "Atnad... Atnad...";
 		mes "Oh, lo he encontrado.";
-		mes "Contigo" + strcharinfo(0) + ", el equipo apenas cumplió con el requisito mínimo de miembros.";
+		mes "Contigo' + strcharinfo(0) + ', el equipo apenas cumplió con el requisito mínimo de miembros.";
 		mes "Oh, no discriminamos contra los grupos pequeños. No te preocupes.";
 		next;
 		mes "[Nara]";
@@ -654,7 +654,7 @@ OnInit:
 	end;
 }
 
-verus04,179,165,5	script	Cmdte. Louis#atnd07	4_M_LGTGUARD,{
+verus04,179,165,5	script	Cmdte. Louis#atnd07::Commander Louis#atnd07	4_M_LGTGUARD,{
 	if (checkweight(1301,3) == 0) {
 		mes "- Llevas demasiados objetos para continuar con la misión. -";
 		close;
@@ -889,7 +889,7 @@ OnInit:
 	end;
 }
 
-verus04,176,161,5	script	Sanadora Miyo#atnd08	4_F_ACOLYTE,{
+verus04,176,161,5	script	Sanadora Miyo#atnd08::Healer Miyo#atnd08	4_F_ACOLYTE,{
 	mes "[Miyo]";
 	mes "Por favor, pase.";
 	mes "¿Dónde te duele?";
@@ -910,13 +910,13 @@ verus04,176,161,5	script	Sanadora Miyo#atnd08	4_F_ACOLYTE,{
 	percentheal (100 / .@s), (100 / .@s);
 	mes "[Miyo]";
 	mes "Oh, estás agotado.";
-	mes "Déjame restaurar" + ( .@s == 1 ? "tu completo" : "algunos de tus" ) + " energy.";
+	mes "Déjame restaurar' + ( .@s == 1 ? 'tu completo' : 'algunos de tus' ) + ' energy.";
 	mes "Estoy ofreciendo un descuento del 10% a los excavadores oficiales.";
 	mes "Sonríe, y te sentirás mejor.";
 	close;
 }
 
-verus04,141,193,5	script	Arqueól. Aures#atnd09	4_M_OLDSCHOLAR,{
+verus04,141,193,5	script	Arqueól. Aures#atnd09::Archaeologist Aures#atnd09	4_M_OLDSCHOLAR,{
 	if (checkweight(1301,3) == 0) {
 		mes "- Llevas demasiados objetos para continuar con la misión. -";
 		close;
@@ -2051,7 +2051,7 @@ OnInit:
 }
 
 //- Wandering Bard Quest
-verus03,129,21,5	script	Bardo errante#ep15	1_M_BARD,{
+verus03,129,21,5	script	Bardo errante#ep15::Wandering Bard#ep15	1_M_BARD,{
 function checkstatusquest;
 
 	if (BaseLevel < 99) {
@@ -2429,7 +2429,7 @@ function checkstatusquest {
 }
 
 //- Police Quests
-verus04,133,212,4	script	Jefe pol. Kesler#EP15_1	2_M_SWORDMASTER,{
+verus04,133,212,4	script	Jefe pol. Kesler#EP15_1::Police Chief Kesler#EP15_1	2_M_SWORDMASTER,{
 	if (checkweight(1301,1) == 0) {
 		mes "- Llevas demasiados artículos para continuar. -";
 		close;
@@ -2614,7 +2614,7 @@ verus04,133,212,4	script	Jefe pol. Kesler#EP15_1	2_M_SWORDMASTER,{
 					delitem 6753, .@amount;
 					getitem 22611, .@reward_amount;// Packed_Envelope
 					mes "[Jefe de Policía Kesler]";
-					mes "Has traído" + .@amount + "Fichas de Perdición. Puedo darte" + .@reward_amount + "Empacando sobres.";
+					mes "Has traído' + .@amount + 'Fichas de Perdición. Puedo darte' + .@reward_amount + 'Empacando sobres.";
 					next;
 					mes "[Jefe de Policía Kesler]";
 					mes "Gracias, y sigue con el buen trabajo.";
@@ -2668,7 +2668,7 @@ verus04,133,212,4	script	Jefe pol. Kesler#EP15_1	2_M_SWORDMASTER,{
 			delitem 6753, .@amount;
 			getitem 22611, .@amount;// Packing_Envelope
 			mes "[Jefe de Policía Kesler]";
-			mes "A cambio de tu" + .@amount + "Fichas de Perdición, os he dado" + .@amount + "Empacando sobres.";
+			mes "A cambio de tu' + .@amount + 'Fichas de Perdición, os he dado' + .@amount + 'Empacando sobres.";
 		}
 		setquest 5304;// Police Chief Kesler
 		completequest 5304;
@@ -2688,7 +2688,7 @@ verus04,133,212,4	script	Jefe pol. Kesler#EP15_1	2_M_SWORDMASTER,{
 	}
 }
 
-verus03,36,113,4	script	Oficial Salgran#EP15	2_M_THIEFMASTER,{
+verus03,36,113,4	script	Oficial Salgran#EP15::Police Officer Salgran#EP15	2_M_THIEFMASTER,{
 	if (checkweight(1301,1) == 0) {
 		mes "- Llevas demasiados artículos para continuar. -";
 		close;
@@ -2762,7 +2762,7 @@ verus03,36,113,4	script	Oficial Salgran#EP15	2_M_THIEFMASTER,{
 			mes "[Oficial de Policía Salgran]";
 			mes "Uf, no eres el Jefe. ¿Quién eres?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Tu jefe en medio de Phantasmagorika me envió.";
 			next;
 			emotion ET_SEXY;
@@ -2878,7 +2878,7 @@ verus03,36,113,4	script	Oficial Salgran#EP15	2_M_THIEFMASTER,{
 	close;
 }
 
-verus03,116,36,6	script	Oficial Gerev#EP15_1D	4_M_ALCHE_A,{
+verus03,116,36,6	script	Oficial Gerev#EP15_1D::Police Officer Gerev#EP15_1D	4_M_ALCHE_A,{
 	if (checkweight(1301,1) == 0) {
 		mes "- Llevas demasiados artículos para continuar. -";
 		close;
@@ -2933,7 +2933,7 @@ verus03,116,36,6	script	Oficial Gerev#EP15_1D	4_M_ALCHE_A,{
 			emotion ET_CONFUSE;
 			mes "Argh, ¿dónde está mi pluma? Lo tenía cuando salí de la estación. ¿Esos robots me lo robaron?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Mira detrás de tu oído.";
 			next;
 			emotion ET_HUK;
@@ -2944,7 +2944,7 @@ verus03,116,36,6	script	Oficial Gerev#EP15_1D	4_M_ALCHE_A,{
 			mes "[Oficial de Policía Gerev]";
 			mes "Ups, lo siento. ¿Cómo puedo ayudarte?";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Tu jefe en medio de Phantasmagorika me envió.";
 			next;
 			emotion ET_FRET;
@@ -3076,7 +3076,7 @@ verus03,116,36,6	script	Oficial Gerev#EP15_1D	4_M_ALCHE_A,{
 	}
 }
 
-verus03,81,241,6	script	Oficial Seiden#EP15_1	4_M_ORIENT02,{
+verus03,81,241,6	script	Oficial Seiden#EP15_1::Police Officer Seiden#EP15_1	4_M_ORIENT02,{
 	if (checkweight(1301,1) == 0) {
 		mes "- Llevas demasiados artículos para continuar. -";
 		close;
@@ -3136,7 +3136,7 @@ verus03,81,241,6	script	Oficial Seiden#EP15_1	4_M_ORIENT02,{
 			mes "*Risas* El Jefe te envió. Lo sé porque he estado esperando.";
 			next;
 			emotion ET_SURPRISE, playerattached();
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "?!";
 			next;
 			mes "[Oficial de Policía Seiden]";
@@ -3356,7 +3356,7 @@ verus03,166,32,4	duplicate(???#EP15_1D_01)	???#EP15_1D_23	4_CRACK
 verus03,121,42,4	duplicate(???#EP15_1D_01)	???#EP15_1D_24	4_CRACK
 verus03,141,36,4	duplicate(???#EP15_1D_01)	???#EP15_1D_25	4_CRACK
 
-verus04,202,258,4	script	Oficial Piffs#EP15_1	4_M_SAGE_C,{
+verus04,202,258,4	script	Oficial Piffs#EP15_1::Police Officer Piffs#EP15_1	4_M_SAGE_C,{
 	if (checkweight(1301,1) == 0) {
 		mes "- Llevas demasiados artículos para continuar. -";
 		close;
@@ -3413,7 +3413,7 @@ verus04,202,258,4	script	Oficial Piffs#EP15_1	4_M_SAGE_C,{
 			emotion ET_HUNGRY;
 			mes "*Yum Yum* ¡Delicioso!";
 			next;
-			mes "[" + strcharinfo(0) + "]";
+			mes "[' + strcharinfo(0) + ']";
 			mes "Disculpa.";
 			next;
 			emotion ET_HUK;
@@ -3535,7 +3535,7 @@ verus04,202,258,4	script	Oficial Piffs#EP15_1	4_M_SAGE_C,{
 	}
 }
 
-verus04,187,219,4	script	Matorral#EP15_1D_01	4_CREEPER,{
+verus04,187,219,4	script	Matorral#EP15_1D_01::Thicket#EP15_1D_01	4_CREEPER,{
 	if (checkweight(1301,1) == 0) {
 		mes "- Llevas demasiados objetos para continuar con la misión. -";
 		close;
@@ -3576,25 +3576,25 @@ OnTimer300000:
 	stopnpctimer;
 	end;
 }
-verus04,167,206,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_02	4_CREEPER
-verus04,198,198,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_03	4_CREEPER
-verus04,143,205,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_04	4_CREEPER
-verus04,125,265,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_05	4_CREEPER
-verus04,92,203,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_06	4_CREEPER
-verus04,97,204,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_07	4_CREEPER
-verus04,85,189,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_08	4_CREEPER
-verus04,64,191,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_09	4_CREEPER
-verus04,55,185,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_10	4_CREEPER
-verus04,42,185,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_11	4_CREEPER
-verus04,29,189,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_12	4_CREEPER
-verus04,40,223,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_13	4_CREEPER
-verus04,32,240,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_14	4_CREEPER
-verus04,27,243,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_15	4_CREEPER
-verus04,34,248,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_16	4_CREEPER
-verus04,52,251,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_17	4_CREEPER
-verus04,72,247,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_18	4_CREEPER
-verus04,75,243,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_19	4_CREEPER
-verus04,81,252,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_20	4_CREEPER
+verus04,167,206,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_02::Thicket#EP15_1D_02	4_CREEPER
+verus04,198,198,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_03::Thicket#EP15_1D_03	4_CREEPER
+verus04,143,205,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_04::Thicket#EP15_1D_04	4_CREEPER
+verus04,125,265,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_05::Thicket#EP15_1D_05	4_CREEPER
+verus04,92,203,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_06::Thicket#EP15_1D_06	4_CREEPER
+verus04,97,204,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_07::Thicket#EP15_1D_07	4_CREEPER
+verus04,85,189,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_08::Thicket#EP15_1D_08	4_CREEPER
+verus04,64,191,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_09::Thicket#EP15_1D_09	4_CREEPER
+verus04,55,185,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_10::Thicket#EP15_1D_10	4_CREEPER
+verus04,42,185,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_11::Thicket#EP15_1D_11	4_CREEPER
+verus04,29,189,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_12::Thicket#EP15_1D_12	4_CREEPER
+verus04,40,223,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_13::Thicket#EP15_1D_13	4_CREEPER
+verus04,32,240,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_14::Thicket#EP15_1D_14	4_CREEPER
+verus04,27,243,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_15::Thicket#EP15_1D_15	4_CREEPER
+verus04,34,248,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_16::Thicket#EP15_1D_16	4_CREEPER
+verus04,52,251,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_17::Thicket#EP15_1D_17	4_CREEPER
+verus04,72,247,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_18::Thicket#EP15_1D_18	4_CREEPER
+verus04,75,243,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_19::Thicket#EP15_1D_19	4_CREEPER
+verus04,81,252,4	duplicate(Thicket#EP15_1D_01)	Matorral#EP15_1D_20::Thicket#EP15_1D_20	4_CREEPER
 
 //- New Power Source
 verus03,107,177,3	script	Luke Lapez#atnd09	4_M_EDEN_GUARDER,{
@@ -3700,7 +3700,7 @@ verus03,107,177,3	script	Luke Lapez#atnd09	4_M_EDEN_GUARDER,{
 	close3;
 }
 
-verus03,103,177,5	script	Maquinista Lloyd#atnd09	4_M_BOSSCAT,{
+verus03,103,177,5	script	Maquinista Lloyd#atnd09::Machinist Lloyd#atnd09	4_M_BOSSCAT,{
 	if (checkweight(1301,3) == 0) {
 		mes "- Llevas demasiados objetos para continuar con la misión. -";
 		close;
@@ -3893,7 +3893,7 @@ verus03,103,177,5	script	Maquinista Lloyd#atnd09	4_M_BOSSCAT,{
 		close;
 	}
 }
-verus03,127,145,0	script	Remanente máquina#atnd01	4_ENERGY_RED,3,3,{
+verus03,127,145,0	script	Remanente máquina#atnd01::Machine Remnant#atnd01	4_ENERGY_RED,3,3,{
 	if (checkweight(1301,3) == 0) {
 		mes "- Llevas demasiados objetos para continuar con la misión. -";
 		close;
@@ -3929,22 +3929,22 @@ OnTouch_:
 		specialeffect EF_LEVEL99_4;
 	end;
 }
-verus03,84,152,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd02	4_ENERGY_RED,3,3
-verus03,104,181,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd03	4_ENERGY_RED,3,3
-verus03,204,202,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd04	4_ENERGY_RED,3,3
-verus03,219,199,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd05	4_ENERGY_RED,3,3
-verus03,260,194,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd06	4_ENERGY_RED,3,3
-verus03,198,181,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd07	4_ENERGY_RED,3,3
-verus03,207,115,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd08	4_ENERGY_RED,3,3
-verus03,54,78,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd09	4_ENERGY_RED,3,3
-verus03,24,74,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd10	4_ENERGY_RED,3,3
-verus03,41,121,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd11	4_ENERGY_RED,3,3
-verus03,62,120,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd12	4_ENERGY_RED,3,3
-verus03,44,195,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd13	4_ENERGY_RED,3,3
-verus03,124,61,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd14	4_ENERGY_RED,3,3
-verus03,168,229,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd15	4_ENERGY_RED,3,3
+verus03,84,152,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd02::Machine Remnant#atnd02	4_ENERGY_RED,3,3
+verus03,104,181,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd03::Machine Remnant#atnd03	4_ENERGY_RED,3,3
+verus03,204,202,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd04::Machine Remnant#atnd04	4_ENERGY_RED,3,3
+verus03,219,199,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd05::Machine Remnant#atnd05	4_ENERGY_RED,3,3
+verus03,260,194,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd06::Machine Remnant#atnd06	4_ENERGY_RED,3,3
+verus03,198,181,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd07::Machine Remnant#atnd07	4_ENERGY_RED,3,3
+verus03,207,115,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd08::Machine Remnant#atnd08	4_ENERGY_RED,3,3
+verus03,54,78,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd09::Machine Remnant#atnd09	4_ENERGY_RED,3,3
+verus03,24,74,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd10::Machine Remnant#atnd10	4_ENERGY_RED,3,3
+verus03,41,121,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd11::Machine Remnant#atnd11	4_ENERGY_RED,3,3
+verus03,62,120,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd12::Machine Remnant#atnd12	4_ENERGY_RED,3,3
+verus03,44,195,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd13::Machine Remnant#atnd13	4_ENERGY_RED,3,3
+verus03,124,61,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd14::Machine Remnant#atnd14	4_ENERGY_RED,3,3
+verus03,168,229,3	duplicate(Machine Remnant#atnd01)	Remanente máquina#atnd15::Machine Remnant#atnd15	4_ENERGY_RED,3,3
 
-ver_eju,116,43,5	script	Merc. Rekenber#atd01	4_GEFFEN_09,{
+ver_eju,116,43,5	script	Merc. Rekenber#atd01::Rekenber Mercenary#atd01	4_GEFFEN_09,{
 	switch( rand(0,2) ) {
 		case 0: npctalk "They don't stop coming."; end;
 		case 1: npctalk "Please be careful."; end;
@@ -3952,7 +3952,7 @@ ver_eju,116,43,5	script	Merc. Rekenber#atd01	4_GEFFEN_09,{
 	}
 }
 
-ver_eju,125,40,1	script	Merc. Rekenber#atd02	4_GEFFEN_03,{
+ver_eju,125,40,1	script	Merc. Rekenber#atd02::Rekenber Mercenary#atd02	4_GEFFEN_03,{
 	switch( rand(0,2) ) {
 		case 0: npctalk "Where are reinforcements?"; end;
 		case 1: npctalk "Ugh, I really need a break."; end;
@@ -3960,7 +3960,7 @@ ver_eju,125,40,1	script	Merc. Rekenber#atd02	4_GEFFEN_03,{
 	}
 }
 
-ver_eju,117,35,7	script	Merc. Rekenber#atd03	4_GEFFEN_08,{
+ver_eju,117,35,7	script	Merc. Rekenber#atd03::Rekenber Mercenary#atd03	4_GEFFEN_08,{
 	switch( rand(0,2) ) {
 		case 0: npctalk "This is boring."; end;
 		case 1: npctalk "If you're an excavator, move through the tunnel."; end;
@@ -3968,7 +3968,7 @@ ver_eju,117,35,7	script	Merc. Rekenber#atd03	4_GEFFEN_08,{
 	}
 }
 
-ver_eju,15,151,3	script	Guardia Rekenber#atd04	4_M_LGTGUARD,{
+ver_eju,15,151,3	script	Guardia Rekenber#atd04::Rekenber Guard#atd04	4_M_LGTGUARD,{
 	mes "[Guardia Rekenber]";
 	mes "¿Te diriges a Phantasmagorika?";
 	mes "Puede ser difícil de encontrar. Déjame darte algunas indicaciones.";
@@ -3984,7 +3984,7 @@ ver_eju,15,151,3	script	Guardia Rekenber#atd04	4_M_LGTGUARD,{
 	close;
 }
 
-juperos_01,48,243,5	script	Guardia Rekenber#atd05	4_M_LGTGUARD,{
+juperos_01,48,243,5	script	Guardia Rekenber#atd05::Rekenber Guard#atd05	4_M_LGTGUARD,{
 	mes "[Guardia Rekenber]";
 	mes "¿Te diriges a Phantasmagorika?";
 	mes "Puede ser difícil de encontrar. Déjame darte algunas indicaciones.";
@@ -4000,7 +4000,7 @@ juperos_01,48,243,5	script	Guardia Rekenber#atd05	4_M_LGTGUARD,{
 	close;
 }
 
-juperos_01,242,91,3	script	Guardia Rekenber#atd06	4_M_LGTGUARD,{
+juperos_01,242,91,3	script	Guardia Rekenber#atd06::Rekenber Guard#atd06	4_M_LGTGUARD,{
 	mes "[Guardia Rekenber]";
 	mes "¿Es tú un participante del proyecto Phantasmagorika?";
 	mes "Esta es la entrada a las ruinas recién descubiertas en el este.";
@@ -4019,7 +4019,7 @@ OnInit:
 	end;
 }
 
-yuno_fild07,211,179,5	script	Guía excavador#atd07	4_M_LGTGUARD,{
+yuno_fild07,211,179,5	script	Guía excavador#atd07::Excavator Guide#atd07	4_M_LGTGUARD,{
 	mes "[Guía del Excavador]";
 	mes "¿Es tú un participante del proyecto Phantasmagorika?";
 	mes "Como sabes, estás en la entrada de Juperos.";
@@ -4040,19 +4040,19 @@ OnInit:
 	end;
 }
 
-verus04,194,165,5	script	Guardia Rekenber#ver01	4_M_LGTGUARD,{
+verus04,194,165,5	script	Guardia Rekenber#ver01::Rekenber Guard#ver01	4_M_LGTGUARD,{
 	mes "[Guardia Rekenber]";
 	mes "¿Es miembro del Grupo de Excavación?";
 	mes "Nuestro presidente nos ha ordenado personalmente que nos ocupemos de su seguridad para que tú pueda concentrarse en su trabajo de excavación.";
 	close;
 }
-verus04,203,171,3	script	Guardia Rekenber#ver02	4_M_LGTGUARD,{
+verus04,203,171,3	script	Guardia Rekenber#ver02::Rekenber Guard#ver02	4_M_LGTGUARD,{
 	mes "[Guardia Rekenber]";
 	mes "Estamos aquí para apoyar su excavación de la Ciudad Verus.";
 	mes "Háganos saber si experimenta algún problema.";
 	close;
 }
-verus04,171,267,3	script	Guardia Rekenber#ver03	4_M_LGTGUARD2,{
+verus04,171,267,3	script	Guardia Rekenber#ver03::Rekenber Guard#ver03	4_M_LGTGUARD2,{
 	mes "[Guardia Rekenber]";
 	if (Sex == SEX_MALE)
 		mes "Odio usar baños portátiles, pero mi vejiga no parece poder contener mucho. ¿Y tú?";
@@ -4060,7 +4060,7 @@ verus04,171,267,3	script	Guardia Rekenber#ver03	4_M_LGTGUARD2,{
 		mes "¡Ack! ¡ Shoo! ¡No te acerques! ¡Me estoy salvando para mi futura novia!";
 	close;
 }
-verus04,218,217,5	script	Geólogo#ver04	4_M_HUGRANFA,{
+verus04,218,217,5	script	Geólogo#ver04::Geologist#ver04	4_M_HUGRANFA,{
 	mes "[Geólogo]";
 	mes "Hm, el edificio fue aplastado por la pared de piedra.";
 	mes "El resto está casi pulverizado hasta polvo.";
@@ -4094,9 +4094,9 @@ verus04,218,217,5	script	Geólogo#ver04	4_M_HUGRANFA,{
 	mes "¡Sí, profesor!";
 	close;
 }
-verus04,217,216,5	duplicate(Geologist#ver04)	Estudiante#ver05	4_M_HUMAN_01
+verus04,217,216,5	duplicate(Geologist#ver04)	Estudiante#ver05::Student#ver05	4_M_HUMAN_01
 
-verus04,50,193,3	script	Erudito#ver06	4_M_HUMERCHANT,{
+verus04,50,193,3	script	Erudito#ver06::Scholar#ver06	4_M_HUMERCHANT,{
 	mes "[Erudito]";
 	mes "Schwarzwald puede ser el más avanzado científicamente entre los tres estados de Midgard, pero aún así no se compara con este lugar.";
 	next;
@@ -4156,7 +4156,7 @@ verus04,127,243,3	script	Pierrot#ver07	4_M_PIERROT,{
 	close;
 }
 
-verus04,180,209,3	script	Excavador#tre01	4_M_HUMAN_01,{
+verus04,180,209,3	script	Excavador#tre01::Excavator#tre01	4_M_HUMAN_01,{
 	mes "[Excavadora]";
 	mes "El dueño de esta casa debe haber sido una figura importante en la ciudad de Verus.";
 	mes "Se descubren montones de documentos oficiales en esta habitación.";
@@ -4171,7 +4171,7 @@ verus04,202,181,3	script	#tre02	CLEAR_NPC,{
 	close;
 }
 // tre03 ?
-verus04,121,188,3	script	Excavador#tre04	4_M_HUMAN_01,{
+verus04,121,188,3	script	Excavador#tre04::Excavator#tre04	4_M_HUMAN_01,{
 	mes "[Excavadora]";
 	mes "Este edificio está completamente amueblado, sin embargo no hay señales de habitabilidad.";
 	mes "Tal vez el dueño vivía en otro lugar, como en una casa de verano o algo así.";
@@ -4185,7 +4185,7 @@ verus04,85,145,3	script	#tre06	CLEAR_NPC,{
 	mes "- +1 está escrito en la puerta. ¿Qué podría significar? -";
 	close;
 }
-verus04,83,131,3	script	Excavador#tre07	4_M_HUMAN_01,{
+verus04,83,131,3	script	Excavador#tre07::Excavator#tre07	4_M_HUMAN_01,{
 	mes "[Excavadora]";
 	mes "El dueño de esta casa debe haber sido un bailarín. Su armario está lleno de ropa escénica brillante.";
 	mes "A juzgar por su tamaño, ella debía ser muy alta para una mujer. Me pregunto cómo era su apariencia.";
@@ -4211,13 +4211,13 @@ verus04,17,145,3	script	#tre12	CLEAR_NPC,{
 	mes "- LOS SOLES está escrito en la puerta. -";
 	close;
 }
-verus04,16,166,5	script	Excavador#tre13	4_M_HUMAN_01,{
+verus04,16,166,5	script	Excavador#tre13::Excavator#tre13	4_M_HUMAN_01,{
 	mes "[Excavadora]";
 	mes "*Tos, tos* El dueño de esta casa era un acaparador.";
 	mes "Muchos libros. Muchas bolas de pelo de gato. Muchas fotos de Asesinos. *Tos Tos*";
 	close;
 }
-verus04,118,159,5	script	Excavador#tre14	4_M_HUMAN_01,{
+verus04,118,159,5	script	Excavador#tre14::Excavator#tre14	4_M_HUMAN_01,{
 	mes "[Excavadora]";
 	mes "Esta casa está llena de hongos rojos. ¿Son comestibles? ¿Por qué solo se encuentran dentro de esta casa? ¿Estaba el dueño cultivándolos?";
 	close;
@@ -4234,7 +4234,7 @@ verus04,91,168,3	script	#tre17	CLEAR_NPC,{
 	mes "- MISA está escrito en la puerta. Varias armas de juguete están esparcidas por el edificio. -";
 	close;
 }
-verus04,50,197,3	script	Excavador#tre18	4_M_HUMAN_01,{
+verus04,50,197,3	script	Excavador#tre18::Excavator#tre18	4_M_HUMAN_01,{
 	mes "[Excavadora]";
 	mes "...";
 	next;
@@ -4263,7 +4263,7 @@ verus04,54,256,3	script	#tre23	CLEAR_NPC,{
 	mes "- LA CASA DEL AMOR DE BIBIC Y MORZIP está escrito en la puerta. En esta casa debió vivir una pareja. -";
 	close;
 }
-verus04,31,236,3	script	Excavador#tre24	4_M_HUMAN_01,{
+verus04,31,236,3	script	Excavador#tre24::Excavator#tre24	4_M_HUMAN_01,{
 	mes "[Excavadora]";
 	mes "El propietario de esta casa debe haber sido algún tipo de coleccionista. Hay muchas fotos de mujeres con vestidos de aspecto extraño.";
 	next;
@@ -4288,7 +4288,7 @@ verus04,96,267,3	script	#tre28	CLEAR_NPC,{
 	mes "- En la puerta está escrito YAOB, junto con dibujos de animales peludos y redondos. -";
 	close;
 }
-verus04,133,267,3	script	Excavador#tre29	4_M_HUMAN_01,{
+verus04,133,267,3	script	Excavador#tre29::Excavator#tre29	4_M_HUMAN_01,{
 	mes "[Excavadora]";
 	mes "Se sospecha que esta casa pertenece a una pareja llamada SSUL y SINYC.";
 	mes "La casa está llena de cosas increíbles. Todo en ella es simplemente precioso.";
@@ -4315,7 +4315,7 @@ verus04,204,235,3	script	#tre33	CLEAR_NPC,{
 	close;
 }
 
-verus04,91,252,5	script	Arqueólogo#tevt01	4_M_6THPRIN1,10,10,{
+verus04,91,252,5	script	Arqueólogo#tevt01::Archaeologist#tevt01	4_M_6THPRIN1,10,10,{
 	mes "[Arqueólogo]";
 	mes "A veces, nos reunimos para hablar.";
 	mes "Compartir información es parte del trabajo.";
@@ -4403,7 +4403,7 @@ OnTouch_:
 	end;
 }
 
-verus04,89,251,5	script	Historiador#tevt02	4_TOWER_07,{
+verus04,89,251,5	script	Historiador#tevt02::Historian#tevt02	4_TOWER_07,{
 	mes "[Historiador]";
 	mes "¿Cuál es la cosa más difícil de mi trabajo?";
 	mes "Cuando me veo obligado a comer un almuerzo terrible proporcionado por mi patrocinador.";
@@ -4414,7 +4414,7 @@ verus04,89,251,5	script	Historiador#tevt02	4_TOWER_07,{
 	close;
 }
 
-verus04,91,248,7	script	Nuevo excavador#tevt03	4_TOWER_04,{
+verus04,91,248,7	script	Nuevo excavador#tevt03::New Excavator#tevt03	4_TOWER_04,{
 	mes "[Nueva Excavadora]";
 	mes "Tengo mucho que aprender, y aprendo rápido.";
 	mes "Por ahora, estoy haciendo principalmente tareas físicas.";
@@ -4424,7 +4424,7 @@ verus04,91,248,7	script	Nuevo excavador#tevt03	4_TOWER_04,{
 	close;
 }
 
-verus04,94,251,3	script	Inv. civilización#tevt04	4_TOWER_16,{
+verus04,94,251,3	script	Inv. civilización#tevt04::Civilization Researcher#tevt04	4_TOWER_16,{
 	mes "[Investigador de Civilización]";
 	mes "Pensé que esto era parte de Juperos.";
 	mes "Ahora estoy reconsiderando esa teoría.";
@@ -4435,7 +4435,7 @@ verus04,94,251,3	script	Inv. civilización#tevt04	4_TOWER_16,{
 	close;
 }
 
-verus04,94,248,1	script	Científico#tevt05	4_M_SAGE_C,{
+verus04,94,248,1	script	Científico#tevt05::Scientist#tevt05	4_M_SAGE_C,{
 	mes "[Científico]";
 	mes "El nivel de ingeniería mecánica de esta ciudad es asombroso.";
 	mes "No hay rastro de magia.";
@@ -4455,14 +4455,14 @@ verus04,116,220,0	script	#ep15_1elb	PORTAL,{
 	close;
 }
 
-verus04,153,193,8	script	Mercader#ep15_1el10	4_F_CAPEGIRL,{
+verus04,153,193,8	script	Mercader#ep15_1el10::Merchant#ep15_1el10	4_F_CAPEGIRL,{
 	mes "[Comerciante]";
 	mes "¡Jo, jo, jo!";
 	mes "¡Llegué primero, así que tomé el mejor lugar!";
 	close;
 }
 
-verus04,155,197,5	script	Aventurero ?#ep15_1el11	4_M_LGTPOOR,{
+verus04,155,197,5	script	Aventurero ?#ep15_1el11::Adventurer ?#ep15_1el11	4_M_LGTPOOR,{
 	mes "[¿Aventurero?]";
 	mes "*El estomago ruge*";
 	mes "Tengo hambre...";
@@ -4472,20 +4472,20 @@ verus04,155,197,5	script	Aventurero ?#ep15_1el11	4_M_LGTPOOR,{
 	close;
 }
 
-verus04,150,193,3	script	Aventurero#ep15_1el12	4_M_DIEMAN,{
+verus04,150,193,3	script	Aventurero#ep15_1el12::Adventurer#ep15_1el12	4_M_DIEMAN,{
 	mes "[Jean Valjean]";
 	mes "Uf, me golpearon 19 veces por un pedazo de pan.";
 	close;
 }
 
-verus04,102,246,3	script	Aventurero#ep15_1el13	4_M_RACHMAN2,{
+verus04,102,246,3	script	Aventurero#ep15_1el13::Adventurer#ep15_1el13	4_M_RACHMAN2,{
 	mes "[Aventurero]";
 	mes "Hongos creciendo de las rocas.";
 	mes "¡Qué resistente!";
 	close;
 }
 
-verus04,16,157,3	script	Aventurero#ep15_1el14	4_M_MIDDLE1,{
+verus04,16,157,3	script	Aventurero#ep15_1el14::Adventurer#ep15_1el14	4_M_MIDDLE1,{
 	mes "[Aventurero]";
 	mes "¡Argh!";
 	mes "¡Tantos caminos están bloqueados!";
@@ -4493,39 +4493,39 @@ verus04,16,157,3	script	Aventurero#ep15_1el14	4_M_MIDDLE1,{
 }
 
 // missing #ep15_1el15 - 18
-verus04,104,120,3	script	Vaca#ep15_1el19	4_BULL,{
+verus04,104,120,3	script	Vaca#ep15_1el19::Cow#ep15_1el19	4_BULL,{
 	mes "[Vaca]";
 	mes "*Mugir*";
 	close;
 }
 
-verus04,111,215,5	script	Aventurero#ep15_1el20	4_F_SHABBY,{
+verus04,111,215,5	script	Aventurero#ep15_1el20::Adventurer#ep15_1el20	4_F_SHABBY,{
 	mes "[Aventurero]";
 	mes "Je. *Babeo*";
 	mes "¡Este lugar es increíble!";
 	close;
 }
 
-verus04,111,211,3	script	Aventurero#ep15_1el21	4_F_KHGIRL,{
+verus04,111,211,3	script	Aventurero#ep15_1el21::Adventurer#ep15_1el21	4_F_KHGIRL,{
 	mes "[Aventurero]";
 	mes "Este sitio es increíble.";
 	mes "No es de extrañar que Rekenber lo haya reservado.";
 	close;
 }
 
-verus04,113,235,5	script	Aventurero#ep15_1el22	4_M_PECOKNIGHT,{
+verus04,113,235,5	script	Aventurero#ep15_1el22::Adventurer#ep15_1el22	4_M_PECOKNIGHT,{
 	mes "[Aventurero]";
 	mes "¡Quiero encontrar algo increíble!";
 	close;
 }
 
-verus04,124,220,8	script	Aventurero#ep15_1el23	4_M_HUMERCHANT,{
+verus04,124,220,8	script	Aventurero#ep15_1el23::Adventurer#ep15_1el23	4_M_HUMERCHANT,{
 	mes "[Aventurero]";
 	mes "La era venidera será tuya.";
 	close;
 }
 
-verus04,135,213,4	script	Letrero#EP15_1DCenter	4_BOARD3,{
+verus04,135,213,4	script	Letrero#EP15_1DCenter::Sign#EP15_1DCenter	4_BOARD3,{
 	mes "[Advertencia]";
 	mes "Atención visitantes de Phantasmagorika,";
 	next;
@@ -4537,45 +4537,45 @@ verus04,135,213,4	script	Letrero#EP15_1DCenter	4_BOARD3,{
 	mes "-Jefe de Policía Fantasmagorika-";
 	close;
 }
-verus04,204,260,4	duplicate(Sign#EP15_1DCenter)	Letrero#EP15_1DNorth	4_BOARD3
-verus03,83,241,4	duplicate(Sign#EP15_1DCenter)	Letrero#EP15_1DSouth	4_BOARD3
-verus03,38,114,4	duplicate(Sign#EP15_1DCenter)	Letrero#EP15_1DEast	4_BOARD3
-verus03,116,39,4	duplicate(Sign#EP15_1DCenter)	Letrero#EP15_1DWest	4_BOARD3
+verus04,204,260,4	duplicate(Sign#EP15_1DCenter)	Letrero#EP15_1DNorth::Sign#EP15_1DNorth	4_BOARD3
+verus03,83,241,4	duplicate(Sign#EP15_1DCenter)	Letrero#EP15_1DSouth::Sign#EP15_1DSouth	4_BOARD3
+verus03,38,114,4	duplicate(Sign#EP15_1DCenter)	Letrero#EP15_1DEast::Sign#EP15_1DEast	4_BOARD3
+verus03,116,39,4	duplicate(Sign#EP15_1DCenter)	Letrero#EP15_1DWest::Sign#EP15_1DWest	4_BOARD3
 
 
-verus04,96,195,5	script	Gato aventurero#ep15_1el18	4_CAT_REST,{
+verus04,96,195,5	script	Gato aventurero#ep15_1el18::Adventurer Cat#ep15_1el18	4_CAT_REST,{
 	mes "[Gato Aventurero]";
 	mes "Debo inve... stigar...";
 	mes "Zzz... Zzz...";
 	close;
 }
-verus04,96,194,5	script	Gato aventurero#ep15_1el17	4_CAT_REST,{
+verus04,96,194,5	script	Gato aventurero#ep15_1el17::Adventurer Cat#ep15_1el17	4_CAT_REST,{
 	mes "[Gato Aventurero]";
 	mes "*Ronroneo*";
 	mes "*Maullido*";
 	close;
 }
-verus04,96,193,5	script	Gato aventurero#ep15_1el16	4_CAT_REST,{
+verus04,96,193,5	script	Gato aventurero#ep15_1el16::Adventurer Cat#ep15_1el16	4_CAT_REST,{
 	mes "[Gato Aventurero]";
 	mes "Por alguna razón, no puedo ponerme de pie.";
 	mes "*Maullido*";
 	close;
 }
-verus04,96,192,5	script	Gato aventurero#ep15_1el15	4_CAT_REST,{
+verus04,96,192,5	script	Gato aventurero#ep15_1el15::Adventurer Cat#ep15_1el15	4_CAT_REST,{
 	mes "[Gato Aventurero]";
 	mes "Tengo un buen lugar.";
 	mes "*Ronroneo*";
 	close;
 }
 
-yuno_fild07,218,154,3	script	Aventurero#ep15_1el01	4_M_ARUNA_NFM1,{
+yuno_fild07,218,154,3	script	Aventurero#ep15_1el01::Adventurer#ep15_1el01	4_M_ARUNA_NFM1,{
 	mes "[Aventurero]";
 	mes "¡Ah!";
 	mes "¡Quiero ver!";
 	mes "¿Por qué no puedo entrar?!";
 	close;
 }
-yuno_fild07,218,159,5	script	Aventurero#ep15_1el02	4_M_KHBOY,{
+yuno_fild07,218,159,5	script	Aventurero#ep15_1el02::Adventurer#ep15_1el02	4_M_KHBOY,{
 	mes "[Aventurero]";
 	mes "¡Está bien!";
 	mes "Esta vez, voy a escribir un informe sobre una excursión a Phantasmagorika.";
@@ -4584,35 +4584,35 @@ yuno_fild07,218,159,5	script	Aventurero#ep15_1el02	4_M_KHBOY,{
 	mes "El profesor Jones estará tan impresionado que me dará un A+. *Risita*";
 	close;
 }
-yuno_fild07,221,157,3	script	Aventurero#ep15_1el03	4_M_CHN8GUEK,{
+yuno_fild07,221,157,3	script	Aventurero#ep15_1el03::Adventurer#ep15_1el03	4_M_CHN8GUEK,{
 	mes "[Aventurero]";
 	mes "¡Ah!";
 	mes "¡Mente sana, cuerpo sano!";
 	close;
 }
-yuno_fild07,221,155,8	script	Aventurero#ep15_1el04	4_M_ALCHE_B,{
+yuno_fild07,221,155,8	script	Aventurero#ep15_1el04::Adventurer#ep15_1el04	4_M_ALCHE_B,{
 	mes "[Aventurero]";
 	mes "Será mejor que empaque suficientes pociones para el viaje a Fantasmagorika.";
 	close;
 }
-yuno_fild07,217,155,5	script	Aventurero#ep15_1el05	4_F_ROGUE,{
+yuno_fild07,217,155,5	script	Aventurero#ep15_1el05::Adventurer#ep15_1el05	4_F_ROGUE,{
 	mes "[Aventurero]";
 	mes "Estoy impresionado por el apoyo de Rekenber.";
 	mes "Eh...";
 	close;
 }
-yuno_fild07,225,166,3	script	Mercader#ep15_1el06	4_CAT_DOWN,{
+yuno_fild07,225,166,3	script	Mercader#ep15_1el06::Merchant#ep15_1el06	4_CAT_DOWN,{
 	mes "[Comerciante]";
 	mes "¡Ooooh!";
 	mes "¡He encontrado un lugar perfecto para mi negocio!";
 	close;
 }
-yuno_fild07,225,144,1	script	Aventurero#ep15_1el07	1_M_ORIENT01,{
+yuno_fild07,225,144,1	script	Aventurero#ep15_1el07::Adventurer#ep15_1el07	1_M_ORIENT01,{
 	mes "[Aventurero]";
 	mes "¿El ascensor? ¡El avance científico de Schwarzwald es asombroso!";
 	close;
 }
-yuno_fild07,217,149,3	script	Aventurero#ep15_1el08	4_F_JOB_BLACKSMITH,{
+yuno_fild07,217,149,3	script	Aventurero#ep15_1el08::Adventurer#ep15_1el08	4_F_JOB_BLACKSMITH,{
 	mes "[Aventurero]";
 	mes "Una civilización antigua. ¿No suena increíble?";
 	mes "Siento que puedo escuchar máquinas antiguas moviéndose con fuertes ruidos de choque.";
@@ -4622,7 +4622,7 @@ yuno_fild07,217,149,3	script	Aventurero#ep15_1el08	4_F_JOB_BLACKSMITH,{
 	mes "*Boca abierta*";
 	close;
 }
-yuno_fild07,224,152,3	script	Aventurero#ep15_1el09	4_M_SITDOWN,{
+yuno_fild07,224,152,3	script	Aventurero#ep15_1el09::Adventurer#ep15_1el09	4_M_SITDOWN,{
 	mes "[Aventurero]";
 	mes "¡Caray, este lugar ya está lleno hasta el tope!";
 	mes "Solo mirar a estas personas me cansa.";
@@ -4630,7 +4630,7 @@ yuno_fild07,224,152,3	script	Aventurero#ep15_1el09	4_M_SITDOWN,{
 }
 
 // ep15_1_elbs - To Phantasmagorika!
-yuno_fild07,216,157,5	script	Guía Elisha#ep15_1bs2	4_F_ZONDAGIRL,{
+yuno_fild07,216,157,5	script	Guía Elisha#ep15_1bs2::Guide Elisha#ep15_1bs2	4_F_ZONDAGIRL,{
 	mes "[Eliseo]";
 	mes "Estaba funcionando bien hace solo un momento.";
 	mes "Lo lamento.";
@@ -4643,7 +4643,7 @@ yuno_fild07,216,157,5	script	Guía Elisha#ep15_1bs2	4_F_ZONDAGIRL,{
 	mes "Hay puertas de ascensor cerca de la fuente en el centro del lugar. ¿Podrías revisar qué pasó con el ascensor?";
 	close;
 OnInit:
-	disablenpc "Guía Elisha#ep15_1bs2";
+	disablenpc "Guide Elisha#ep15_1bs2";
 	end;
 }
 
@@ -4670,25 +4670,25 @@ verus04,115,221,5	script	Hombre caído#ep15_1_elyo	4_M_DIEMAN,{
 	next;
 	mes "- Desafortunadamente, la persona que murió quedó atrapada en la puerta del ascensor, y el ascensor que abría y cerraba constantemente se le pegaba.. -";
 	next;
-	mes "[" + .@name$ + "]";
+	mes "[' + .@name$ + ']";
 	mes "¿Estás bien?";
 	next;
 	mes "[Hombre caído]";
 	mes "......";
 	next;
-	mes "[" + .@name$ + "]";
+	mes "[' + .@name$ + ']";
 	mes "¿Puedes oírme?";
 	next;
 	mes "[Hombre caído]";
 	mes "...Déjame en paz...";
 	next;
-	mes "[" + .@name$ + "]";
+	mes "[' + .@name$ + ']";
 	mes "¿Qué?";
 	next;
 	mes "[Hombre caído]";
 	mes "Estoy bien, déjame ir..";
 	next;
-	mes "[" + .@name$ + "]";
+	mes "[' + .@name$ + ']";
 	mes "Pero no parece que sea nada...";
 	mes "Espera aquí";
 	mes "Yo te ayudaré.";
@@ -4696,10 +4696,10 @@ verus04,115,221,5	script	Hombre caído#ep15_1_elyo	4_M_DIEMAN,{
 	mes "[Hombre caído]";
 	mes "Solo te digo que no lo hago... ¡Oye! ¡Mi cintura!!!";
 	next;
-	mes "[" + .@name$ + "]";
+	mes "[' + .@name$ + ']";
 	mes "......";
 	next;
-	mes "[" + .@name$ + "]";
+	mes "[' + .@name$ + ']";
 	mes "¡Te ayudaré a encontrar un médico!";
 	next;
 	mes "[Hombre caído]";
@@ -4731,10 +4731,10 @@ verus04,115,221,5	script	Hombre caído#ep15_1_elyo	4_M_DIEMAN,{
 
 OnDisable:
 	disablenpc "Hombre caído#ep15_1_elyo";
-	disablenpc "Guía Elisha#ep15_1bs2";
+	disablenpc "Guide Elisha#ep15_1bs2";
 
  	enablenpc "Guía Elisha#ep15_1bs";
-	enablenpc "Guía Scarlet#ep15_1bs";
+	enablenpc "Guide Scarlet#ep15_1bs";
 	enablenpc "Du#ep15_1elb";
 	enablenpc "Mark#ep15_1elb";
 	enablenpc "Tamarin#ep15_1elb";
@@ -4745,10 +4745,10 @@ OnDisable:
 	end;
 OnEnable:
 	enablenpc "Hombre caído#ep15_1_elyo";
-	enablenpc "Guía Elisha#ep15_1bs2";
+	enablenpc "Guide Elisha#ep15_1bs2";
 
 	disablenpc "Guía Elisha#ep15_1bs";
-	disablenpc "Guía Scarlet#ep15_1bs";
+	disablenpc "Guide Scarlet#ep15_1bs";
 	disablenpc "Du#ep15_1elb";
 	disablenpc "Mark#ep15_1elb";
 	disablenpc "Tamarin#ep15_1elb";
@@ -4861,7 +4861,7 @@ yuno_fild07,216,157,5	script	Guía Elisha#ep15_1bs	4_F_ZONDAGIRL,{
 			emotion ET_HUK, playerattached();
 			next;
 			mes "[Eliseo]";
-			mes "Lo siento," + .@name$ + ".";
+			mes "Lo siento,' + .@name$ + '.";
 			mes "Sé que estás registrado en el servicio, pero está fuera de servicio en este momento.";
 			mes "Lamento este inconveniente.";
 			emotion ET_PROFUSELY_SWEAT;
@@ -4919,7 +4919,7 @@ yuno_fild07,216,157,5	script	Guía Elisha#ep15_1bs	4_F_ZONDAGIRL,{
 		emotion ET_PROFUSELY_SWEAT;
 		next;
 		mes "[Eliseo]";
-		mes "" + .@name$ + ", su registro ha sido confirmado.";
+		mes "' + .@name$ + ', su registro ha sido confirmado.";
 		mes "¿Te gustaría mudarte a Phantasmagorika?";
 		emotion ET_THROB;
 		next;
@@ -5060,7 +5060,7 @@ lhz_in01,75,209,3	script	Leitner#ep15_1bs	4_LGTSCIENCE,{
 	}
 }
 
-verus04,119,220,3	script	Guía Scarlet#ep15_1bs	4_M_TELEPORTER,{
+verus04,119,220,3	script	Guía Scarlet#ep15_1bs::Guide Scarlet#ep15_1bs	4_M_TELEPORTER,{
 	if (isbegin_quest(11376) > 0) {
 		mes "[Escarlata]";
 		mes "¡Hola! ¡Eso se ha resuelto!";
@@ -5251,7 +5251,7 @@ verus04,119,220,3	script	Guía Scarlet#ep15_1bs	4_M_TELEPORTER,{
 		cutin "",255;
 		next;
 		mes "[Escarlata]";
-		mes "And " + .@name$ + ", muchas gracias.";
+		mes "And ' + .@name$ + ', muchas gracias.";
 		mes "Podríamos haber estado en grandes problemas si no fuera por ti.";
 		emotion ET_THANKS;
 		next;
@@ -5264,7 +5264,7 @@ verus04,119,220,3	script	Guía Scarlet#ep15_1bs	4_M_TELEPORTER,{
 		mes "El ascensor vuelve a estar en funcionamiento ahora. Avísame si quieres subir.";
 		next;
 		mes "[Marcos]";
-		mes "Whew! " + .@name$ + ", nos has salvado.";
+		mes "Whew! ' + .@name$ + ', nos has salvado.";
 		mes "Suspiro, no sé cuándo va a madurar.";
 		emotion ET_THANKS, getnpcid(0, "Mark#ep15_1elb");
 		cutin "bu_mark2.bmp",0;
@@ -5282,7 +5282,7 @@ verus04,119,220,3	script	Guía Scarlet#ep15_1bs	4_M_TELEPORTER,{
 		next;
 		mes "[Tamarino]";
 		mes "Gracias.";
-		mes "Suspiro, no quiero imaginar lo que podría haber pasado si tú," + .@name$ + ", no pasó por allí en ese momento.";
+		mes "Suspiro, no quiero imaginar lo que podría haber pasado si tú,' + .@name$ + ', no pasó por allí en ese momento.";
 		emotion ET_THANKS, getnpcid(0, "Tamarin#ep15_1elb");
 		cutin "ep143_tasmi.bmp",2;
 		next;
@@ -5333,7 +5333,7 @@ verus04,119,220,3	script	Guía Scarlet#ep15_1bs	4_M_TELEPORTER,{
 		}
 		mes "[Escarlata]";
 		mes "Hmm...";
-		mes "Yes, " + .@name$ + ", su registro ha sido confirmado.";
+		mes "Yes, ' + .@name$ + ', su registro ha sido confirmado.";
 		mes "¿Te gustaría moverte a la entrada de Juperos?";
 		next;
 		if (select( "No", "Yes" ) == 1) {
@@ -5381,7 +5381,7 @@ function	script	excavator_part2	{
 	mes "[Du]";
 	mes "¡Guau!";
 	mes "¡Chicos, vengan a ver esta fuente!";
-	emotion ET_HUK, getnpcid(0, "Fuente#ep15_1elb");
+	emotion ET_HUK, getnpcid(0, "Fountain#ep15_1elb");
 	cutin "bu_du2.bmp",2;
 	setquest 11367;// Looking for the Traces
 	ep15_1_elb = 6;
@@ -5413,7 +5413,7 @@ verus04,117,219,0	script	Alph#ep15_1elb	4_M_BLACKMAN,{
 		mes "[Escarlata]";
 		mes "¿Qué hiciste en el ascensor?";
 		mes "¡Te dije que no corrieras ni saltaras dentro del ascensor!";
-		emotion ET_HUK, getnpcid(0, "Guía Scarlet#ep15_1bs");
+		emotion ET_HUK, getnpcid(0, "Guide Scarlet#ep15_1bs");
 		cutin "",255;
 		close;
 	case 4:
@@ -5429,7 +5429,7 @@ verus04,117,219,0	script	Alph#ep15_1elb	4_M_BLACKMAN,{
 	case 6:
 		mes "[Alph]";
 		mes "¿Qué hay de la fuente?";
-		emotion ET_HUK, getnpcid(0, "Fuente#ep15_1elb");
+		emotion ET_HUK, getnpcid(0, "Fountain#ep15_1elb");
 		cutin "bu_alp1.bmp",2;
 		close3;
 	default:
@@ -5462,7 +5462,7 @@ verus04,115,220,5	script	Du#ep15_1elb	4_M_REDMAN,{
 		mes "[Escarlata]";
 		mes "¿Qué hiciste en el ascensor?";
 		mes "¡Te dije que no corrieras ni saltaras dentro del ascensor!";
-		emotion ET_HUK, getnpcid(0, "Guía Scarlet#ep15_1bs");
+		emotion ET_HUK, getnpcid(0, "Guide Scarlet#ep15_1bs");
 		cutin "",255;
 		close;
 	case 4:
@@ -5481,7 +5481,7 @@ verus04,115,220,5	script	Du#ep15_1elb	4_M_REDMAN,{
 		mes "[Escarlata]";
 		mes "¡Silencio, los dos!";
 		mes "¡Si te mueves una pulgada, todos vamos a morir!";
-		emotion ET_HUK, getnpcid(0, "Guía Scarlet#ep15_1bs");
+		emotion ET_HUK, getnpcid(0, "Guide Scarlet#ep15_1bs");
 		cutin "",255;
 		close;
 	case 5:
@@ -5491,7 +5491,7 @@ verus04,115,220,5	script	Du#ep15_1elb	4_M_REDMAN,{
 		mes "[Du]";
 		mes "¡Guau!";
 		mes "¡Chicos, vengan a ver esta fuente!";
-		emotion ET_HUK, getnpcid(0, "Fuente#ep15_1elb");
+		emotion ET_HUK, getnpcid(0, "Fountain#ep15_1elb");
 		cutin "bu_du2.bmp",2;
 		close3;
 	default:
@@ -5525,7 +5525,7 @@ verus04,117,220,3	script	Maggi#ep15_1elb	4_F_PINKWOMAN,{
 		mes "[Escarlata]";
 		mes "¿Qué hiciste en el ascensor?";
 		mes "¡Te dije que no corrieras ni saltaras dentro del ascensor!";
-		emotion ET_HUK, getnpcid(0, "Guía Scarlet#ep15_1bs");
+		emotion ET_HUK, getnpcid(0, "Guide Scarlet#ep15_1bs");
 		cutin "",255;
 		close;
 	case 4:
@@ -5541,7 +5541,7 @@ verus04,117,220,3	script	Maggi#ep15_1elb	4_F_PINKWOMAN,{
 		mes "[Maggi]";
 		mes "Du está lleno de bilis y vinagre.";
 		mes "¿Qué tiene de interesante la fuente?";
-		emotion ET_HUK, getnpcid(0, "Fuente#ep15_1elb");
+		emotion ET_HUK, getnpcid(0, "Fountain#ep15_1elb");
 		cutin "bu_maggi1.bmp",2;
 		close3;
 	default:
@@ -5583,7 +5583,7 @@ verus04,115,221,5	script	Mark#ep15_1elb	4_M_BLUEMAN,{
 		mes "[Escarlata]";
 		mes "¿Qué hiciste en el ascensor?";
 		mes "¡Te dije que no corrieras ni saltaras dentro del ascensor!";
-		emotion ET_HUK, getnpcid(0, "Guía Scarlet#ep15_1bs");
+		emotion ET_HUK, getnpcid(0, "Guide Scarlet#ep15_1bs");
 		cutin "",255;
 		close;
 	case 4:
@@ -5599,12 +5599,12 @@ verus04,115,221,5	script	Mark#ep15_1elb	4_M_BLUEMAN,{
 	case 6:
 		mes "[Marcos]";
 		mes "¿Qué hay de la fuente?";
-		emotion ET_HUK, getnpcid(0, "Fuente#ep15_1elb");
+		emotion ET_HUK, getnpcid(0, "Fountain#ep15_1elb");
 		cutin "bu_mark3.bmp",0;
 		close3;
 	default:
 		mes "[Marcos]";
-		mes "Whew! " + strcharinfo(0) + ", nos has salvado.";
+		mes "Whew! ' + strcharinfo(0) + ', nos has salvado.";
 		mes "Suspiro, no sé cuándo va a madurar.";
 		cutin "bu_mark3.bmp",0;
 		close3;
@@ -5634,7 +5634,7 @@ verus04,116,219,5	script	Tamarin#ep15_1elb	4_M_TAMARIN,{
 		mes "[Escarlata]";
 		mes "¿Qué hiciste en el ascensor?";
 		mes "¡Te dije que no corrieras ni saltaras dentro del ascensor!";
-		emotion ET_HUK, getnpcid(0, "Guía Scarlet#ep15_1bs");
+		emotion ET_HUK, getnpcid(0, "Guide Scarlet#ep15_1bs");
 		cutin "",255;
 		close;
 	case 4:
@@ -5650,19 +5650,19 @@ verus04,116,219,5	script	Tamarin#ep15_1elb	4_M_TAMARIN,{
 	case 6:
 		mes "[Tamarino]";
 		mes "Hm, ¿encontró Du algo en la fuente?";
-		emotion ET_HUK, getnpcid(0, "Fuente#ep15_1elb");
+		emotion ET_HUK, getnpcid(0, "Fountain#ep15_1elb");
 		cutin "ep143_tasmi.bmp",2;
 		close3;
 	default:
 		mes "[Tamarino]";
 		mes "Gracias.";
-		mes "Suspiro, no quiero imaginar lo que podría haber pasado si tú," + strcharinfo(0) + ", no pasó por allí en ese momento.";
+		mes "Suspiro, no quiero imaginar lo que podría haber pasado si tú,' + strcharinfo(0) + ', no pasó por allí en ese momento.";
 		cutin "ep143_tasmi.bmp",2;
 		close3;
 	}
 }
 
-verus04,116,226,0	script	Fuente#ep15_1elb	HIDDEN_NPC,{
+verus04,116,226,0	script	Fuente#ep15_1elb::Fountain#ep15_1elb	HIDDEN_NPC,{
 	if (ep15_1_elb == 6) {
 		mes "[Du]";
 		mes "¡Mira, lo limpié y brilla!";
@@ -5746,7 +5746,7 @@ verus04,95,238,0	script	Sundries#ep15_1elb	HIDDEN_NPC,{
 		next;
 		mes "[Alph]";
 		mes "¿Cuál es el problema?";
-		emotion ET_HUK, getnpcid(0, "Árbol#ep15_1elb");
+		emotion ET_HUK, getnpcid(0, "Tree#ep15_1elb");
 		ep15_1_elb = 8;
 		completequest 11368;
 		setquest 11369;// Looking for the Traces
@@ -5756,14 +5756,14 @@ verus04,95,238,0	script	Sundries#ep15_1elb	HIDDEN_NPC,{
 		mes "[Alph]";
 		mes "Mira el árbol en el lado izquierdo.";
 		cutin "bu_alp1.bmp",2;
-		emotion ET_HUK, getnpcid(0, "Árbol#ep15_1elb");
+		emotion ET_HUK, getnpcid(0, "Tree#ep15_1elb");
 		close3;
 	}
 	mes "- El suelo está lleno de artículos diversos. -";
 	close;
 }
 
-verus04,79,249,0	script	Árbol#ep15_1elb	HIDDEN_NPC,{
+verus04,79,249,0	script	Árbol#ep15_1elb::Tree#ep15_1elb	HIDDEN_NPC,{
 	if (ep15_1_elb == 8) {
 		mes "[Du]";
 		mes "Me he estado preguntando desde que llegamos: ¿no necesitan los árboles la luz del sol para crecer?";
@@ -5790,7 +5790,7 @@ verus04,79,249,0	script	Árbol#ep15_1elb	HIDDEN_NPC,{
 		mes "[Du]";
 		mes "¡Oh, mira aquí!";
 		mes "¡Algo extraño está parado frente a la puerta!";
-		emotion ET_HUK, getnpcid(0, "Letrero#ep15_1elb");
+		emotion ET_HUK, getnpcid(0, "Signboard#ep15_1elb");
 		cutin "bu_du2.bmp",2;
 		ep15_1_elb = 9;
 		completequest 11369;
@@ -5801,7 +5801,7 @@ verus04,79,249,0	script	Árbol#ep15_1elb	HIDDEN_NPC,{
 		mes "[Du]";
 		mes "¡Oh, mira aquí!";
 		mes "¡Algo extraño está parado frente a la puerta!";
-		emotion ET_HUK, getnpcid(0, "Letrero#ep15_1elb");
+		emotion ET_HUK, getnpcid(0, "Signboard#ep15_1elb");
 		cutin "bu_du2.bmp",2;
 		close3;
 	}
@@ -5810,7 +5810,7 @@ verus04,79,249,0	script	Árbol#ep15_1elb	HIDDEN_NPC,{
 	close;
 }
 
-verus04,62,255,0	script	Letrero#ep15_1elb	HIDDEN_NPC,{
+verus04,62,255,0	script	Letrero#ep15_1elb::Signboard#ep15_1elb	HIDDEN_NPC,{
 	if (ep15_1_elb == 9) {
 		mes "[Marcos]";
 		mes "¡Oye!";
@@ -5957,7 +5957,7 @@ verus03,46,23,3	script	Du#ep15_1elb03	4_M_REDMAN,{
 	close;
 }
 
-verus03,44,65,0	script	Fuente#ep15_1elb03	HIDDEN_NPC,{
+verus03,44,65,0	script	Fuente#ep15_1elb03::Fountain#ep15_1elb03	HIDDEN_NPC,{
 	if (ep15_1_elb == 11) {
 		mes "[Alph]";
 		mes "Hmm...";
@@ -6176,7 +6176,7 @@ verus03,35,254,3	script	Maggi#ep15_1elb03	4_F_PINKWOMAN,{
 verus04,144,239,3	shop	Tool Merchant#verus	4_M_DEWMAN,611:-1,504:-1,656:-1,601:-1,602:-1,610:-1
 
 // ep15_1_moc_nk - Reward Coordinator
-morocc,54,190,5	script	Coord. recompensas	4_M_SAGE_C,{
+morocc,54,190,5	script	Coord. recompensas::Reward Coordinator	4_M_SAGE_C,{
 	for ( .@i = 5252; .@i <= 5264; .@i += 2 ) {
 		if (isbegin_quest(.@i) == 1)
 			erasequest .@i;
@@ -6255,20 +6255,20 @@ morocc,54,190,5	script	Coord. recompensas	4_M_SAGE_C,{
 	}
 }
 
-morocc,43,191,5	script	Anuncio#moc_re	4_BOARD3,{
+morocc,43,191,5	script	Anuncio#moc_re::Announcement#moc_re	4_BOARD3,{
 	if (ep14_3_mocrank > $@2012_ep14_moc_most) {
 		$@2012_ep14_moc_most = ep14_3_mocrank;
 		$@2012_ep14_moc_mostname$ = strcharinfo(0);
 	}
 	mes "[Director del Proyecto de Restauración de Morroc Paek]";
 	mes "Actualmente el mayor contribuyente es";
-	mes "Gran Aventurero" + $@2012_ep14_moc_mostname$ + ",";
-	mes "quien ha hecho un total de" + $@2012_ep14_moc_most + "contribuciones hasta ahora.";
+	mes "Gran Aventurero' + $@2012_ep14_moc_mostname$ + ',";
+	mes "quien ha hecho un total de' + $@2012_ep14_moc_most + 'contribuciones hasta ahora.";
 	mes "Me gustaría dar las gracias a este aventurero en nombre de toda la ciudad.";
 	close;
 }
 
-morocc,52,197,6	script	Máq. certificados#ep14_3	2_VENDING_MACHINE1,{
+morocc,52,197,6	script	Máq. certificados#ep14_3::Contribution Certificate Vending Machine#ep14_3	2_VENDING_MACHINE1,{
 	if (checkweight(1301,1) == 0) {
 		mes "- Llevas demasiados objetos para continuar con el diálogo -";
 		close;
@@ -6280,7 +6280,7 @@ morocc,52,197,6	script	Máq. certificados#ep14_3	2_VENDING_MACHINE1,{
 	}
 	mes "[Máquina Expendedora de Certificados de Contribución]";
 	mes "- Seleccione el elemento que desee. -";
-	mes "Certificados de contribución actuales:" + countitem(6685) + "";
+	mes "Certificados de contribución actuales:' + countitem(6685) + '";
 	next;
 	switch( select(
 		"Do not exchange.",
@@ -6404,7 +6404,7 @@ morocc,52,197,6	script	Máq. certificados#ep14_3	2_VENDING_MACHINE1,{
 S_Exchange:
 	.@item_id = getarg(1);
 	mes "[Máquina Expendedora de Certificados de Contribución]";
-	mes "Quieres" + getitemname(.@item_id) + "?";
+	mes "Quieres' + getitemname(.@item_id) + '?";
 	next;
 	while(1) {
 		if (select("Yes.", "No.") == 2) {
@@ -6443,7 +6443,7 @@ OnInit:
 	end;
 }
 
-verus04,3,3,4	script	Soc. Bendición#EP15_1D	CLEAR_NPC,{
+verus04,3,3,4	script	Soc. Bendición#EP15_1D::Perishing blessing society#EP15_1D	CLEAR_NPC,{
 	if (callfunc("F_GM_NPC",1854,0,0,9999) < 1)
 		end;
 	mes "[Pequeño Ayudante]";
@@ -6453,14 +6453,14 @@ verus04,3,3,4	script	Soc. Bendición#EP15_1D	CLEAR_NPC,{
 	while(1) {
 		switch( select( "View role status", "Task setting", "Active operation", "End NPC" ) ) {
 		case 1:
-			mes "5304(N)" + isbegin_quest(5304) + " / 5312(N)" + isbegin_quest(5312) + "";
-			mes "5305(N)" + isbegin_quest(5305) + " / 5313(N)" + isbegin_quest(5313) + "";
-			mes "5306(N)" + isbegin_quest(5306) + " / 5314(H)" + checkquest(5314,HUNTING) + "";
-			mes "5307(N)" + isbegin_quest(5307) + " / 5315(N)" + isbegin_quest(5315) + "";
-			mes "5308(N)" + isbegin_quest(5308) + " / 5316(N)" + isbegin_quest(5316) + "";
-			mes "5309(N)" + isbegin_quest(5309) + " / 5317(N)" + isbegin_quest(5317) + "";
-			mes "5310(N)" + isbegin_quest(5310) + " / 5318(T)" + checkquest(5318,PLAYTIME) + "";
-			mes "5311(N)" + isbegin_quest(5311) + "/ (N)ormal (H)ora de (C)aza";
+			mes "5304(N)' + isbegin_quest(5304) + ' / 5312(N)' + isbegin_quest(5312) + '";
+			mes "5305(N)' + isbegin_quest(5305) + ' / 5313(N)' + isbegin_quest(5313) + '";
+			mes "5306(N)' + isbegin_quest(5306) + ' / 5314(H)' + checkquest(5314,HUNTING) + '";
+			mes "5307(N)' + isbegin_quest(5307) + ' / 5315(N)' + isbegin_quest(5315) + '";
+			mes "5308(N)' + isbegin_quest(5308) + ' / 5316(N)' + isbegin_quest(5316) + '";
+			mes "5309(N)' + isbegin_quest(5309) + ' / 5317(N)' + isbegin_quest(5317) + '";
+			mes "5310(N)' + isbegin_quest(5310) + ' / 5318(T)' + checkquest(5318,PLAYTIME) + '";
+			mes "5311(N)' + isbegin_quest(5311) + '/ (N)ormal (H)ora de (C)aza";
 			next;
 			continue;
 		case 2:
@@ -6568,7 +6568,7 @@ verus04,3,3,4	script	Soc. Bendición#EP15_1D	CLEAR_NPC,{
 			switch( select( "Activity begins", "Activity ends", "Control timer starts", "Control timer ends" ) ) {
 			case 1:
 				mes "[Pequeño Ayudante]";
-				mes "Inicio de actividad repentina, el número de mapa actual tiene" + getmapusers("verus04") + "personas, y los monstruos liberados tienen 15 +" + getmapusers("verus04") + " only.";
+				mes "Inicio de actividad repentina, el número de mapa actual tiene' + getmapusers('verus04') + 'personas, y los monstruos liberados tienen 15 +" + getmapusers('verus04') + ' only.";
 				next;
 				select("Comenzar");
 				initnpctimer "Perishing blessing society#EP15_1D";
@@ -6581,7 +6581,7 @@ verus04,3,3,4	script	Soc. Bendición#EP15_1D	CLEAR_NPC,{
 				mes "La tarea repentina Terminar, una vez seleccionada, forzará la finalización incluso si en realidad está en curso.";
 				next;
 				select("Final");
-				donpcevent "Soc. Bendición#EP15_1D::OnStop";
+				donpcevent "Perishing blessing society#EP15_1D::OnStop";
 				mes "[Pequeño Ayudante]";
 				mes "Fin súbito de la tarea.";
 				next;
@@ -6677,7 +6677,7 @@ OnStop:
 OnMyMobDead:
 	if (mobcount( "verus04", "Perishing blessing society#EP15_1D::OnMyMobDead" ) < 1) {
 		mapannounce "verus04", "Doom Prayers Executive: Damn! This time can only be a temporarily retreat!!!", bc_map,0xFFFF00;
-		donpcevent "Soc. Bendición#EP15_1D::OnStop";
+		donpcevent "Perishing blessing society#EP15_1D::OnStop";
 	}
 	end;
 S_String:

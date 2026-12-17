@@ -27,7 +27,7 @@
 
 // Priest Praupin
 //============================================================
-prt_church,179,15,1	script	Sac. Praupin	4_M_MINISTER,{
+prt_church,179,15,1	script	Sac. Praupin::Priest Praupin	4_M_MINISTER,{
 	mes "[Sacerdote Praupin]";
 	if(BaseJob != Job_Acolyte){
 		if(tu_acolyte01 == 25){
@@ -444,7 +444,7 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 		mes "edificio cercano.";
 		close;
 	case 9:
-		mes "Fuiste a"+(checkre(0)?"Prontera":"Payon")+"¿En nombre del convento para el sacerdote Gardron? Eso debe haber sido difícil...";
+		mes "Fuiste a"+(checkre(0)?'Prontera':'Payon')+"¿En nombre del convento para el sacerdote Gardron? Eso debe haber sido difícil...";
 		next;
 		mes "[Como el]";
 		mes "¡Bendición!";
@@ -789,7 +789,7 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 
 // Priest Gardron
 //============================================================
-monk_in,18,38,6	script	Sac. Gardron#tu	4_M_MINISTER,{
+monk_in,18,38,6	script	Sac. Gardron#tu::Priest Gardron#tu	4_M_MINISTER,{
 	mes "[Sacerdote Gardron]";
 	if(tu_acolyte01 == 7){
 		if(countitem(7148) >= 1){// Mother_Letter
@@ -833,7 +833,7 @@ monk_in,18,38,6	script	Sac. Gardron#tu	4_M_MINISTER,{
 			mes "en nombre del convento,";
 			mes "sin mencionar el hecho de que";
 			mes "has protegido a los ciudadanos";
-			mes "of "+(checkre(0)?"Prontera":"Payon")+"del peligro.";
+			mes "of "+(checkre(0)?'Prontera':'Payon')+"del peligro.";
 			next;
 			mes "[Sacerdote Gardron]";
 			mes "Que siempre tú";
@@ -940,7 +940,7 @@ monk_in,18,38,6	script	Sac. Gardron#tu	4_M_MINISTER,{
 
 // Dog
 //============================================================
-prt_monk,235,245,5	script	Perro#tu	4_DOG01,{
+prt_monk,235,245,5	script	Perro#tu::Dog#tu	4_DOG01,{
 	mes "Perro";
 	mes "^CDB79E¡Guau guau!";
 	mes "¡Guau guau!^000000";
@@ -984,7 +984,7 @@ prt_monk,235,245,5	script	Perro#tu	4_DOG01,{
 
 // Boy
 //============================================================
-prt_monk,243,238,5	script	Niño#boy_voi	HIDDEN_WARP_NPC,5,5,{
+prt_monk,243,238,5	script	Niño#boy_voi::Boy#boy_voi	HIDDEN_WARP_NPC,5,5,{
 OnTouch_:
 	if(tu_acolyte01 != 10) end;
 	mes "[??]";
@@ -995,7 +995,7 @@ OnTouch_:
 
 // Ill Girl
 //============================================================
-prt_monk,226,257,6	script	Niña enferma#tu	4_F_04,{
+prt_monk,226,257,6	script	Niña enferma#tu::Ill Girl#tu	4_F_04,{
 	mes "[Angélico]";
 	if(tu_acolyte01 > 12){
 		mes "Gracias por ayudarme.";
@@ -1275,7 +1275,7 @@ prt_monk,28,260,5	script	Hedrick	1_M_04,{
 
 // Weapon Merchant
 //============================================================
-prt_monk,136,261,0	script	Merc. de armas#tu	HIDDEN_WARP_NPC,9,9,{
+prt_monk,136,261,0	script	Merc. de armas#tu::Weapon Merchant#tu	HIDDEN_WARP_NPC,9,9,{
 OnTouch_:
 	if(tu_acolyte01 != 20 || countitem(1081) == 0) end;// Merchant_Box_1
 	mes "[Comerciante de Armas]";
@@ -1595,7 +1595,7 @@ OnTouch_:
 
 // Eavesdrop
 //============================================================
-prt_monk,223,123,3	script	Escuchar#tu	HIDDEN_NPC,{
+prt_monk,223,123,3	script	Escuchar#tu::Eavesdrop#tu	HIDDEN_NPC,{
 	if(BaseJob != Job_Acolyte){
 		mes "^3355FFNo hay nada aquí.^000000";
 		close;
@@ -1761,7 +1761,7 @@ prt_monk,223,123,3	script	Escuchar#tu	HIDDEN_NPC,{
 	close;
 }
 
-sec_in02,17,156,3	script	Reset quest 1er job	4_F_JOB_BLACKSMITH,{
+sec_in02,17,156,3	script	Reset quest 1er job::1st Job Quest Reset	4_F_JOB_BLACKSMITH,{
 	callfunc "F_GM_NPC";
 	mes "[Primera Misión de Trabajo]";
 	mes "¿Cuál te gustaría restablecer?";

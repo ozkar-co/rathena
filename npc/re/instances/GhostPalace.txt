@@ -8,7 +8,7 @@
 //= 1.1 Fixed NPC names. [zackdreaver]
 //============================================================
 
-dali02,43,129,5	script	Unpleasant Royal Guardia#	4_M_SAKRAYROYAL,{
+dali02,43,129,5	script	Unpleasant Royal Guardia#::Unpleasant Royal Guard#	4_M_SAKRAYROYAL,{
 	if (BaseLevel < 120) {
 		mes "[Guardia Real Desagradable]";
 		mes "Aunque necesito ayuda con una tarea, no eres lo suficientemente fuerte para asistirme, ¡novato~!";
@@ -114,7 +114,7 @@ dali02,40,134,5	script	Interdimensional Device#dk	PORTAL,{
 		mes "^ff0000Dentro de los dispositivos ves un agujero oscuro. Si deseas entrar, primero debes hablar con el Desagradable Guardia Real.^000000";
 		close;
 	case IE_NOMEMBER:
-		mes "Solo los miembros registrados pueden entrar" + .@md_name$ + "instancia.";
+		mes "Solo los miembros registrados pueden entrar' + .@md_name$ + 'instancia.";
 		close;
 	case IE_OK:
 		mapannounce "dali", "" + strcharinfo(0) + "del grupo," + getpartyname(.@party_id) + ", está entrando en el Palacio Fantasma.", bc_map, 0x00ff99;
@@ -132,7 +132,7 @@ dali02,40,134,5	script	Interdimensional Device#dk	PORTAL,{
 	next;
 	mes "[Guardia Real Lúgubre]";
 	mes "Protegeré a la princesa con mi vida.";
-	npctalk "Guardia Real Escandalosa: Protegeré a la princesa con mi vida.", instance_npcname("Guardia Real#dk");
+	npctalk "Guardia Real Escandalosa: Protegeré a la princesa con mi vida.", instance_npcname("Lurid Royal Guard#dk");
 	next;
 	mes "[Rey]";
 	mes "Los arreglos matrimoniales están yendo según lo planeado. El príncipe está aquí para reunirse con la princesa.";
@@ -140,7 +140,7 @@ dali02,40,134,5	script	Interdimensional Device#dk	PORTAL,{
 	next;
 	mes "[Guardia Real Lúgubre]";
 	mes "...Sí, Su Majestad.";
-	npctalk "Guardia Real Lúgubre: ...Sí, Su Majestad.", instance_npcname("Guardia Real#dk");
+	npctalk "Guardia Real Lúgubre: ...Sí, Su Majestad.", instance_npcname("Lurid Royal Guard#dk");
 	next;
 	mes "[Rey]";
 	mes "¡Mis dioses, hay monstruos en el castillo! ¡Deshazte de ellos ahora!";
@@ -166,18 +166,18 @@ OnInstanceInit:
 	disablenpc instance_npcname("#gp_control_1");
 
 	// second floor
-	disablenpc instance_npcname("Guardia Real#dk1");
+	disablenpc instance_npcname("Lurid Royal Guard#dk1");
 	disablenpc instance_npcname("Princess Tiara#dk");
 	disablenpc instance_npcname("#gp_control_2");
 
 	// 3rd floor
 	disablenpc instance_npcname("King#dk1");
-	disablenpc instance_npcname("Guardia Real#dk2");
-	disablenpc instance_npcname("Captain of the Guardia#dk");
+	disablenpc instance_npcname("Lurid Royal Guard#dk2");
+	disablenpc instance_npcname("Captain of the Guard#dk");
 	disablenpc instance_npcname("Soldier#dk1");
 	disablenpc instance_npcname("Soldier#dk2");
 	disablenpc instance_npcname("Soldier#dk3");
-	disablenpc instance_npcname("Guardia Real#dk3");
+	disablenpc instance_npcname("Lurid Royal Guard#dk3");
 	disablenpc instance_npcname("Magic Sword Tartanos#dk1");
 	disablenpc instance_npcname("#gp_control_3");
 
@@ -185,8 +185,8 @@ OnInstanceInit:
 	disablenpc instance_npcname("#gp_control_4");
 	disablenpc instance_npcname("#gp_control_5");
 	disablenpc instance_npcname("Magic Sword Tartanos#dk2");
-	disablenpc instance_npcname("Principe Visitante#dk");
-	disablenpc instance_npcname("Guardia Real#dk4");
+	disablenpc instance_npcname("Visiting Prince#dk");
+	disablenpc instance_npcname("Lurid Royal Guard#dk4");
 	disablenpc instance_npcname("King's Corpse#dk");
 	disablenpc instance_npcname("Captain's Corpse#dk");
 	disablenpc instance_npcname("Soldier's Corpse#dk");
@@ -198,7 +198,7 @@ OnInstanceInit:
 	// 5th floor
 	disablenpc instance_npcname("#gp_control_6");
 	disablenpc instance_npcname("Princess Tiara#dk1");
-	disablenpc instance_npcname("Guardia Real#dk5");
+	disablenpc instance_npcname("Lurid Royal Guard#dk5");
 	disablenpc instance_npcname("King#dk11");
 	disablenpc instance_npcname("Sakray#dk");
 	disablenpc instance_npcname("Magic Sword Tartanos#dk3");
@@ -208,14 +208,14 @@ OnInstanceInit:
 	end;
 }
 
-1@spa,42,201,1	script	Guardia Real#dk	4_M_SAKRAYROYAL,{ end; }
+1@spa,42,201,1	script	Guardia Real#dk::Lurid Royal Guard#dk	4_M_SAKRAYROYAL,{ end; }
 
 1@spa,1,1,1	script	#gp_control_1	HIDDEN_WARP_NPC,{
 	end;
 OnStart:
 	enablenpc instance_npcname("#gp_control_1");
 	disablenpc instance_npcname("King#dk");
-	disablenpc instance_npcname("Guardia Real#dk");
+	disablenpc instance_npcname("Lurid Royal Guard#dk");
 	initnpctimer;
 	end;
 OnTimer2000:
@@ -254,14 +254,14 @@ OnMyMobDead3:
 	if (mobcount('map_spa$, instance_npcname("#gp_control_1") + "::OnMyMobDead3") < 1) {
 		mapannounce 'map_spa$, "El pasillo en el segundo piso del palacio de los fantasmas está abierto.", bc_map,0xFFFF00;
 		enablenpc instance_npcname("The second floor of Palace");
-		enablenpc instance_npcname("Guardia Real#dk1");
+		enablenpc instance_npcname("Lurid Royal Guard#dk1");
 		enablenpc instance_npcname("Princess Tiara#dk");
 	}
 	end;
 }
 
 // 2nd floor
-1@spa,132,122,7	script	Guardia Real#dk1	4_M_SAKRAYROYAL,{
+1@spa,132,122,7	script	Guardia Real#dk1::Lurid Royal Guard#dk1	4_M_SAKRAYROYAL,{
 	.@tiara$ = instance_npcname("Princess Tiara#dk");
 	cutin "npc-tiara.bmp",3;
 	mes "[Guardia Real Lúgubre]";
@@ -305,13 +305,13 @@ OnMyMobDead3:
 	end;
 }
 
-1@spa,135,125,3	duplicate(Guardia Real#dk)	Princess Tiara#dk	4_F_MAYSEL
+1@spa,135,125,3	duplicate(Lurid Royal Guard#dk)	Princess Tiara#dk	4_F_MAYSEL
 
 1@spa,1,1,1	script	#gp_control_2	HIDDEN_WARP_NPC,{
 	end;
 OnStart:
 	enablenpc instance_npcname("#gp_control_2");
-	disablenpc instance_npcname("Guardia Real#dk1");
+	disablenpc instance_npcname("Lurid Royal Guard#dk1");
 	disablenpc instance_npcname("Princess Tiara#dk");
 	disablenpc instance_npcname("The second floor of Palace");
 
@@ -352,8 +352,8 @@ OnMyMobDead3:
 		mapannounce 'map_spa$, "El pasillo en el tercer piso del palacio está abierto.", bc_map,0xFFFF00;
 		enablenpc instance_npcname("3rd floor in the palace");
 		enablenpc instance_npcname("King#dk1");
-		enablenpc instance_npcname("Guardia Real#dk2");
-		enablenpc instance_npcname("Captain of the Guardia#dk");
+		enablenpc instance_npcname("Lurid Royal Guard#dk2");
+		enablenpc instance_npcname("Captain of the Guard#dk");
 		enablenpc instance_npcname("Soldier#dk1");
 		enablenpc instance_npcname("Soldier#dk2");
 		enablenpc instance_npcname("Soldier#dk3");
@@ -370,7 +370,7 @@ OnMyMobDead3:
 	next;
 	mes "[Guardia Real Lúgubre]";
 	mes "¡Es una trampa, Su Majestad! ¡Debe confiar en mí!";
-	npctalk "Guardia Real Escalofriante: ¡Es una trampa, Su Majestad! ¡Debe confiar en mí!", instance_npcname("Guardia Real#dk2");
+	npctalk "Guardia Real Escalofriante: ¡Es una trampa, Su Majestad! ¡Debe confiar en mí!", instance_npcname("Lurid Royal Guard#dk2");
 	next;
 	mes "[Rey]";
 	mes "¡Cállate! ¡Me has traicionado! Confié en ti... debes pagar por tu deshonra.";
@@ -382,11 +382,11 @@ OnMyMobDead3:
 	close2;
 	disablenpc instance_npcname("3rd floor in the palace");
 	disablenpc instance_npcname("King#dk1");
-	disablenpc instance_npcname("Captain of the Guardia#dk");
+	disablenpc instance_npcname("Captain of the Guard#dk");
 	disablenpc instance_npcname("Soldier#dk1");
 	disablenpc instance_npcname("Soldier#dk2");
 	disablenpc instance_npcname("Soldier#dk3");
-	disablenpc instance_npcname("Guardia Real#dk2");
+	disablenpc instance_npcname("Lurid Royal Guard#dk2");
 	donpcevent instance_npcname("Magic Sword Tartanos#dk1") + "::OnStart";
 	end;
 }
@@ -395,7 +395,7 @@ OnMyMobDead3:
 	end;
 OnStart:
 	enablenpc instance_npcname("Magic Sword Tartanos#dk1");
-	enablenpc instance_npcname("Guardia Real#dk3");
+	enablenpc instance_npcname("Lurid Royal Guard#dk3");
 	initnpctimer;
 	end;
 OnTimer5000:
@@ -405,19 +405,19 @@ OnTimer8000:
 	npctalk "Voz ominosa: La conspiración en el palacio tiene a tu princesa en grave peligro...";
 	end;
 OnTimer12000:
-	npctalk "Guardia Real Escabrosa: ¿Quién eres? ¡Muéstrate!", instance_npcname("Guardia Real#dk3");
+	npctalk "Guardia Real Escabrosa: ¿Quién eres? ¡Muéstrate!", instance_npcname("Lurid Royal Guard#dk3");
 	end;
 OnTimer15000:
 	npctalk "Voz ominosa: Ah... ¿así que me escuchas?";
 	end;
 OnTimer20000:
-	npctalk "Guardia Real Lúgubre: ...?", instance_npcname("Guardia Real#dk3");
+	npctalk "Guardia Real Lúgubre: ...?", instance_npcname("Lurid Royal Guard#dk3");
 	end;
 OnTimer23000:
 	npctalk "Voz ominosa: Puedo darte poder ilimitado. Si haces un pacto conmigo.";
 	end;
 OnTimer28000:
-	npctalk "Guardia Real Escabroso: Y...yo...", instance_npcname("Guardia Real#dk3");
+	npctalk "Guardia Real Escabroso: Y...yo...", instance_npcname("Lurid Royal Guard#dk3");
 	end;
 OnTimer33000:
 	npctalk "Espada Mágica Tartanos: Kukuku... ¿Qué quieres, chico?";
@@ -425,17 +425,17 @@ OnTimer33000:
 OnTimer34000:
 	stopnpctimer;
 	disablenpc instance_npcname("Magic Sword Tartanos#dk1");
-	disablenpc instance_npcname("Guardia Real#dk3");
+	disablenpc instance_npcname("Lurid Royal Guard#dk3");
 	donpcevent instance_npcname("#gp_control_3") + "::OnStart";
 	end;
 }
 
-1@spa,28,52,7	duplicate(Guardia Real#dk)	Captain of the Guardia#dk	4_M_KY_KNT
-1@spa,25,53,7	duplicate(Guardia Real#dk)	Soldier#dk1	4_M_CRU_SOLD
-1@spa,34,53,1	duplicate(Guardia Real#dk)	Soldier#dk2	4_M_CRU_SOLD
-1@spa,30,52,7	duplicate(Guardia Real#dk)	Soldier#dk3	4_M_KY_SOLD
-1@spa,30,58,5	duplicate(Guardia Real#dk)	Guardia Real#dk2	4_M_SAKRAY_TIED
-1@spa,31,57,5	duplicate(Guardia Real#dk)	Guardia Real#dk3	4_M_SAKRAY_TIED
+1@spa,28,52,7	duplicate(Lurid Royal Guard#dk)	Captain of the Guardia#dk::Captain of the Guard#dk	4_M_KY_KNT
+1@spa,25,53,7	duplicate(Lurid Royal Guard#dk)	Soldier#dk1	4_M_CRU_SOLD
+1@spa,34,53,1	duplicate(Lurid Royal Guard#dk)	Soldier#dk2	4_M_CRU_SOLD
+1@spa,30,52,7	duplicate(Lurid Royal Guard#dk)	Soldier#dk3	4_M_KY_SOLD
+1@spa,30,58,5	duplicate(Lurid Royal Guard#dk)	Guardia Real#dk2::Lurid Royal Guard#dk2	4_M_SAKRAY_TIED
+1@spa,31,57,5	duplicate(Lurid Royal Guard#dk)	Guardia Real#dk3::Lurid Royal Guard#dk3	4_M_SAKRAY_TIED
 
 1@spa,1,1,1	script	#gp_control_3	HIDDEN_WARP_NPC,{
 	end;
@@ -575,8 +575,8 @@ OnSpawn1:
 OnMyMobDead2:
 	if (mobcount('map_spa$, instance_npcname("#gp_control_4") + "::OnMyMobDead2") < 1) {
 		enablenpc instance_npcname("Magic Sword Tartanos#dk2");
-		enablenpc instance_npcname("Principe Visitante#dk");
-		enablenpc instance_npcname("Guardia Real#dk4");
+		enablenpc instance_npcname("Visiting Prince#dk");
+		enablenpc instance_npcname("Lurid Royal Guard#dk4");
 		enablenpc instance_npcname("King's Corpse#dk");
 		enablenpc instance_npcname("Captain's Corpse#dk");
 		enablenpc instance_npcname("Soldier's Corpse#dk");
@@ -588,8 +588,8 @@ OnMyMobDead2:
 	end;
 }
 
-1@spa,199,214,1	script	Guardia Real#dk4	4_M_SAKRAYROYAL,{
-	.@prince$ = instance_npcname("Principe Visitante#dk");
+1@spa,199,214,1	script	Guardia Real#dk4::Lurid Royal Guard#dk4	4_M_SAKRAYROYAL,{
+	.@prince$ = instance_npcname("Visiting Prince#dk");
 	mes "[Guardia Real Lúgubre]";
 	mes "¿Dónde está la Princesa Tiara?";
 	npctalk "Guardia Real Lúgubre: ¿Dónde está la Princesa Tiara?";
@@ -615,23 +615,23 @@ OnMyMobDead2:
 	cutin "",255;
 	end;
 }
-1@spa,201,214,1	duplicate(Guardia Real#dk)	Magic Sword Tartanos#dk2	CLEAR_NPC
-1@spa,197,218,5	duplicate(Guardia Real#dk)	Principe Visitante#dk	4_M_KNIGHT_SILVER
-1@spa,194,214,5	duplicate(Guardia Real#dk)	King's Corpse#dk	4_M_TRISTAN
-1@spa,211,194,3	duplicate(Guardia Real#dk)	Captain's Corpse#dk	4_M_LIEMAN
-1@spa,201,198,1	duplicate(Guardia Real#dk)	Soldier's Corpse#dk	4_M_DIEMAN
-1@spa,197,190,1	duplicate(Guardia Real#dk)	Soldier's Corpse#dk1	4_M_DIEMAN
-1@spa,191,207,7	duplicate(Guardia Real#dk)	Soldier's Corpse#dk2	4_M_DIEMAN
-1@spa,206,209,7	duplicate(Guardia Real#dk)	Soldier's Corpse#dk3	4_M_DIEMAN
-1@spa,189,195,1	duplicate(Guardia Real#dk)	Soldier's Corpse#dk4	4_M_DIEMAN
+1@spa,201,214,1	duplicate(Lurid Royal Guard#dk)	Magic Sword Tartanos#dk2	CLEAR_NPC
+1@spa,197,218,5	duplicate(Lurid Royal Guard#dk)	Principe Visitante#dk::Visiting Prince#dk	4_M_KNIGHT_SILVER
+1@spa,194,214,5	duplicate(Lurid Royal Guard#dk)	King's Corpse#dk	4_M_TRISTAN
+1@spa,211,194,3	duplicate(Lurid Royal Guard#dk)	Captain's Corpse#dk	4_M_LIEMAN
+1@spa,201,198,1	duplicate(Lurid Royal Guard#dk)	Soldier's Corpse#dk	4_M_DIEMAN
+1@spa,197,190,1	duplicate(Lurid Royal Guard#dk)	Soldier's Corpse#dk1	4_M_DIEMAN
+1@spa,191,207,7	duplicate(Lurid Royal Guard#dk)	Soldier's Corpse#dk2	4_M_DIEMAN
+1@spa,206,209,7	duplicate(Lurid Royal Guard#dk)	Soldier's Corpse#dk3	4_M_DIEMAN
+1@spa,189,195,1	duplicate(Lurid Royal Guard#dk)	Soldier's Corpse#dk4	4_M_DIEMAN
 
 1@spa,1,1,1	script	#gp_control_5	HIDDEN_WARP_NPC,{
 	end;
 OnStart:
 	enablenpc instance_npcname("#gp_control_5");
 	disablenpc instance_npcname("Magic Sword Tartanos#dk2");
-	disablenpc instance_npcname("Principe Visitante#dk");
-	disablenpc instance_npcname("Guardia Real#dk4");
+	disablenpc instance_npcname("Visiting Prince#dk");
+	disablenpc instance_npcname("Lurid Royal Guard#dk4");
 	disablenpc instance_npcname("King's Corpse#dk");
 	disablenpc instance_npcname("Captain's Corpse#dk");
 	disablenpc instance_npcname("Soldier's Corpse#dk");
@@ -651,7 +651,7 @@ OnMyMobDead:
 		disablenpc instance_npcname("4th floor in the palace");
 		enablenpc instance_npcname("5th floor of Palace");
 		enablenpc instance_npcname("Princess Tiara#dk1");
-		enablenpc instance_npcname("Guardia Real#dk5");
+		enablenpc instance_npcname("Lurid Royal Guard#dk5");
 
 		killmonster 'map_spa$, instance_npcname("#gp_control_3") + "::OnMyMobDead2";
 		killmonster 'map_spa$, instance_npcname("#gp_control_3") + "::OnMyMobDead3";
@@ -662,7 +662,7 @@ OnMyMobDead:
 
 // 5th floor
 1@spa,216,43,3	script	Princess Tiara#dk1	4_F_MAYSEL,{
-	.@guard$ = instance_npcname("Guardia Real#dk5");
+	.@guard$ = instance_npcname("Lurid Royal Guard#dk5");
 	mes "[Princesa Tiara]";
 	mes "Cumpliste tu promesa.";
 	npctalk "Princesa Tiara: Cumpliste tu promesa.";
@@ -698,14 +698,14 @@ OnMyMobDead:
 	end;
 }
 
-1@spa,213,42,7	duplicate(Guardia Real#dk)	Guardia Real#dk5	4_M_SAKRAYROYAL
+1@spa,213,42,7	duplicate(Lurid Royal Guard#dk)	Guardia Real#dk5::Lurid Royal Guard#dk5	4_M_SAKRAYROYAL
 
 1@spa,1,1,1	script	#gp_control_6	HIDDEN_WARP_NPC,{
 	end;
 OnStart:
 	enablenpc instance_npcname("#gp_control_6");
 	disablenpc instance_npcname("Princess Tiara#dk1");
-	disablenpc instance_npcname("Guardia Real#dk5");
+	disablenpc instance_npcname("Lurid Royal Guard#dk5");
 
 	killmonster 'map_spa$, instance_npcname("#gp_control_4") + "::OnMyMobDead1";
 	killmonster 'map_spa$, instance_npcname("#gp_control_4") + "::OnMyMobDead2";
@@ -781,7 +781,7 @@ OnMyMobDead4:
 	mes "Está bien, eso es bueno. Un viajero. ¿Viste?";
 	npctalk "Sakray: Está bien, eso es bueno. Un viajero. ¿Viste?";
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "Sakray, ¿qué quieres? ¿Simpatía? ¿O es una trampa?";
 	unittalk getcharid(3), "" + strcharinfo(0) + ": Sakray, ¿qué quieres? ¿Simpatía? ¿O es una trampa?";
 	next;
@@ -789,7 +789,7 @@ OnMyMobDead4:
 	mes "No... no necesito hacer ningún esfuerzo para atrapar a un novato.";
 	npctalk "Sakray: No... no necesito hacer ningún esfuerzo para atrapar a un novato.";
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "Si es así... entonces, ¿por qué...?";
 	unittalk getcharid(3), "" + strcharinfo(0) + ": Si es así... entonces, ¿por qué...?";
 	next;
@@ -814,7 +814,7 @@ OnMyMobDead4:
 	mes "¿Puedes liberarte de esta maldición?";
 	npctalk "Sakray: ¿Puedes liberarte de esta maldición?";
 	next;
-	mes "[" + strcharinfo(0) + "]";
+	mes "[' + strcharinfo(0) + ']";
 	mes "...";
 	unittalk getcharid(3), "" + strcharinfo(0) + " : ...";
 	next;
@@ -873,9 +873,9 @@ OnTimer28500:
 	end;
 }
 
-1@spa,195,41,1	duplicate(Guardia Real#dk)	Magic Sword Tartanos#dk3	CLEAR_NPC
-1@spa,198,43,1	duplicate(Guardia Real#dk)	#sv	CLEAR_NPC
-1@spa,196,41,1	duplicate(Guardia Real#dk)	#tv	CLEAR_NPC
+1@spa,195,41,1	duplicate(Lurid Royal Guard#dk)	Magic Sword Tartanos#dk3	CLEAR_NPC
+1@spa,198,43,1	duplicate(Lurid Royal Guard#dk)	#sv	CLEAR_NPC
+1@spa,196,41,1	duplicate(Lurid Royal Guard#dk)	#tv	CLEAR_NPC
 
 1@spa,204,29,1	script	King#dk11	4_M_RUSKING,{
 	disable_items;
@@ -885,14 +885,14 @@ OnTimer28500:
 	next;
 	.@item_name_req$ = getitemname(6672);// Gray_Shard
 	mes "[Rey]";
-	mes "¿Posiblemente tienes el ^006400?" + .@item_name_req$ + "^000000?";
+	mes "¿Posiblemente tienes el ^006400?' + .@item_name_req$ + '^000000?";
 	mes "¿Puedes dármelo?";
 	mes "Los recuerdos del fiel guardia real";
 	mes "y los recuerdos de todos los que amó";
 	mes "están contenidos dentro de estos fragmentos.";
 	next;
 	mes "[Rey]";
-	mes "¿Me darás el ^006400?" + .@item_name_req$ + "^000000 para mí?";
+	mes "¿Me darás el ^006400?' + .@item_name_req$ + '^000000 para mí?";
 	mes "La culpa me está consumiendo el alma.";
 	mes "Mi alma está atrapada dentro del Palacio Fantasma.";
 	next;
@@ -900,7 +900,7 @@ OnTimer28500:
 	mes "Estoy recolectando los recuerdos abandonados de Sakray de estos fragmentos.";
 	next;
 	mes "[Rey]";
-	mes "Si das cualquier ^006400" + .@item_name_req$ + "^000000s para mí, puedo hacer equipo para ti.";
+	mes "Si das cualquier ^006400' + .@item_name_req$ + '^000000s para mí, puedo hacer equipo para ti.";
 	next;
 	mes "[Rey]";
 	mes "El caballero maldito...";
@@ -924,14 +924,14 @@ OnTimer28500:
 			mes "Algún día, Sakray lo hará";
 			mes "sal de esta maldición con seguridad.";
 			mes "Yo creo";
-			mes "^006400" + .@item_name_req$ + "^000000s son el único método";
+			mes "^006400' + .@item_name_req$ + '^000000s son el único método";
 			mes "para salvarlo....";
 			close;
 		}
 		.@cost = ( .@s > 13 ? 100 : 200 );
 		mes "[Rey]";
-		mes "Para hacer un ^FF0000" + .@item_name$[.@s] + "^000000";
-		mes "Necesito" + .@cost + " ^006400" + .@item_name_req$ + "^000000.";
+		mes "Para hacer un ^FF0000' + .@item_name$[.@s] + '^000000";
+		mes "Necesito' + .@cost + ' ^006400' + .@item_name_req$ + '^000000.";
 		next;
 		if (select( "Cancelar", "Entregar" + .@cost + " " + .@item_name_req$ + "." ) == 1) {
 			mes "[Rey]";
@@ -942,21 +942,21 @@ OnTimer28500:
 		}
 		if (countitem(6672) < .@cost) {
 			mes "[Rey]";
-			mes "No tienes suficiente ^006400" + .@item_name_req$ + "^000000";
-			mes "hacer un ^FF0000" + .@item_name$[.@s] + "^000000.";
-			mes "Necesito" + .@cost + " ^006400" + .@item_name_req$ + "^000000.";
+			mes "No tienes suficiente ^006400' + .@item_name_req$ + '^000000";
+			mes "hacer un ^FF0000' + .@item_name$[.@s] + '^000000.";
+			mes "Necesito' + .@cost + ' ^006400' + .@item_name_req$ + '^000000.";
 			next;
 			continue;
 		}
 		mes "[Rey]";
-		mes "Haré un ^FF0000" + .@item_name$[.@s] + "^000000";
-		mes "con" + .@cost + " ^006400" + .@item_name_req$ + "^000000.";
+		mes "Haré un ^FF0000' + .@item_name$[.@s] + '^000000";
+		mes "con' + .@cost + ' ^006400' + .@item_name_req$ + '^000000.";
 		next;
 		mes "Ves una luz a través de las manos entrelazadas del rey y gradualmente adquiere una forma.";
 		next;
 		mes "[Rey]";
 		mes "Está bien, está hecho.";
-		mes "Toma esto ^FF0000" + .@item_name$[.@s] + "^000000";
+		mes "Toma esto ^FF0000' + .@item_name$[.@s] + '^000000";
 		mes "enfrentar a Sakray y Tartanos.";
 		next;
 		mes "[Rey]";
@@ -968,7 +968,7 @@ OnTimer28500:
 	}
 }
 
-1@spa,210,28,0	script	Salida del Palacio	WARPNPC,2,2,{
+1@spa,210,28,0	script	Salida del Palacio::Way out of Palace	WARPNPC,2,2,{
 	end;
 OnTouch_:
 	mes "Es hora de salir del Palacio Fantasma.";
