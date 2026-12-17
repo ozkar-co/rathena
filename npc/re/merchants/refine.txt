@@ -1,3 +1,4 @@
+//===== Traduccion ES neutro LATAM (tuteo), Latin-1.
 //===== rAthena Script ======================================= 
 //= Renewal Refining NPCs
 //===== By: ==================================================
@@ -25,7 +26,7 @@
 prt_in,90,72,5	script	Vestri#prt	4_M_DWARF,{
 	if( getbattleflag( "feature.refineui" ) ){
 		mes "[Vestri]";
-		mes "I'm the most skillful blacksmith!";
+		mes "¡Soy el herrero más hábil!";
 		close2;
 		refineui();
 		end;
@@ -53,13 +54,13 @@ function	script	refinenew	{
 	.@npc_name$ = getarg(0);
 	disable_items;
 	mes "["+ .@npc_name$ +"]";
-	mes "I am the best Armsmith ever!";
-	mes "I don't refine normal, boring items.";
-	mes "I only refine items that are Level 10 or higher.";
+	mes "¡Soy el mejor Armsmith!";
+	mes "No refinaré artículos normales y aburridos.";
+	mes "Sólo refinaré los artículos que son de nivel 10 o superior.";
 	next;
 	mes "["+ .@npc_name$ +"]";
-	mes "Anyway, you may use my services if your item is Level 10 or higher.";
-	mes "What do you want me to refine?";
+	mes "De todos modos, puede utilizar mis servicios si su artículo es Nivel 10 o superior.";
+	mes "¿Qué?";
 	next;
 
 	setarray .@indices[1], EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R, EQI_HEAD_MID, EQI_HEAD_LOW;
@@ -72,36 +73,36 @@ function	script	refinenew	{
 	}
 	if (.@equipped == 0) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I don't think I can refine any items you have...";
+		mes "No creo que pueda refinar cualquier artículo que tenga...";
 		close;
 	}
 	.@part = .@indices[ select(.@menu$) ];
 
 	if (!getequipisequiped(.@part)) { //custom check
 		mes "["+ .@npc_name$ +"]";
-		mes "You're not wearing";
-		mes "anything there that";
-		mes "I can refine.";
+		mes "No llevas puesto.";
+		mes "cualquier cosa allí que";
+		mes "Refinador.";
 		emotion ET_FRET;
 		close;
 	}
 	if (!getequipisenableref(.@part)) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I don't think I can";
-		mes "refine this item at all...";
+		mes "No creo que pueda";
+		mes "refinar este artículo en absoluto ...";
 		close;
 	}
 	.@refinerycnt = getequiprefinerycnt(.@part); //save refinery count
 	if (.@refinerycnt < 10) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I said I don't work with items that are lower than Level 10.";
+		mes "Dije que no trabajo con artículos que son inferiores al nivel 10.";
 		close;
 	}
 	if (.@refinerycnt >= 20) { //custom check
 		mes "["+ .@npc_name$ +"]";
-		mes "I can't refine this";
-		mes "any more. This is as";
-		mes "refined as it gets!";
+		mes "No puedo refinar esto";
+		mes "Sí Esto es como";
+		mes "¡Arriba como se hace!";
 		close;
 	}
 	.@refineitemid = getequipid(.@part); // save id of the item
@@ -123,42 +124,42 @@ function	script	refinenew	{
 	}
 
 	mes "["+ .@npc_name$ +"]";
-	mes "Hmm " + .@article$ + " " + .@type$ + ", is that ok?";
-	mes "If you want to refine this " + .@type$ + ",";
-	mes "I will need 1 ^003366" + getitemname(.@material) + "^000000 and " + callfunc("F_InsertComma",.@price) + " zeny.";
-	mes "Are you sure you want to continue?";
+	mes "Hmm" + .@article$ + " " + .@type$ + ", is that ok?";
+	mes "Si quieres refinar esto" + .@type$ + ",";
+	mes "Necesitaré 1 ^003366" + getitemname(.@material) + "^000000 and " + callfunc("F_InsertComma",.@price) + " zeny.";
+	mes "¿Seguro que quieres continuar?";
 	next;
-	if (select("Yes:No") == 2) {
+	if (select("Sí:No") == 2) {
 		mes "["+ .@npc_name$ +"]";
-		mes "Hm... if you mind... never mind...";
+		mes "Si te importa... no importa...";
 		close;
 	}
 	if (getarg(1) != 1) {
 		if (getequippercentrefinery(.@part) < 100) {
 			mes "["+ .@npc_name$ +"]";
-			mes "This "+.@type$+" already has been refined several times.";
-			mes "It could be destroyed if I try again.";
-			mes "It won't break for sure, but there is has a small chance.";
+			mes "Esto"+.@type$+" already has been refined several times.";
+			mes "Podría ser destruido si lo intento de nuevo.";
+			mes "No se romperá seguro, pero hay una pequeña oportunidad.";
 			next;
 			mes "["+ .@npc_name$ +"]";
-			mes "You could be ^FF0000lowering the upgrade level^000000 of the "+.@type$+",";
+			mes "Tú podría estar ^FF0000lowering el nivel de actualización ^000000"+.@type$+",";
 			mes "or if it breaks, you will lose ^FF0000any cards^000000 or special properties added to it.";
 			next;
 			mes "["+ .@npc_name$ +"]";
-			mes "Do you still want me to refine it?";
-			mes "I think I have given you enough warning.";
+			mes "¿Aún quieres que lo refina?";
+			mes "Creo que te he dado suficiente advertencia.";
 			next;
-			if(select("Yes.:No.") == 2) {
+			if(select("Sí:No.") == 2) {
 				mes "["+ .@npc_name$ +"]";
-				mes "Well, no challenge is one way to go...";
-				mes "No risk... that could be wise.";
+				mes "Bueno, ningún reto es una forma de ir...";
+				mes "Sin riesgo... eso podría ser prudente.";
 				close;
 			}
 		}
 		if (countitem(.@material) < 1 || Zeny < .@price) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Hm. You don't seem to have enough money or "+getitemname(.@material)+".";
-			mes "Please come back when you have them.";
+			mes "Hm. No parece tener suficiente dinero o"+getitemname(.@material)+".";
+			mes "Por favor, vuelve cuando los tengas.";
 			close;
 		}
 		Zeny = Zeny - .@price;
@@ -169,37 +170,37 @@ function	script	refinenew	{
 		    callfunc("F_IsEquipRefineHack", .@part, .@refinerycnt)) {
 			mes "["+ .@npc_name$ +"]";
 			emotion ET_FRET;
-			mes "Wait a second...";
-			mes "Do you think I'm stupid?!";
-			mes "You switched the item while I wasn't looking! Get out of here!";
+			mes "Espera un segundo...";
+			mes "¿Crees que soy estúpido?";
+			mes "¡Has cambiado el artículo mientras yo no estaba mirando! ¡Fuera de aquí!";
 			close;
 		}
 
 		if (getequippercentrefinery(.@part) > rand(100)) {
-			mes "Clang! Clang! Clang! Clang!";
+			mes "¡Clang! ¡Clang! ¡Clang! Clang!";
 			successrefitem .@part;
 			next;
 			emotion ET_BEST;
 			mes "["+ .@npc_name$ +"]";
-			mes "Good! Succes!!!";
-			mes "I am the best Armsmith.";
+			mes "¡Bien! ¡El éxito!";
+			mes "Soy el mejor Armsmith.";
 			close;
 		} else {
 			if (rand(100) < 80) {
 				mes "["+ .@npc_name$ +"]";
-				mes "Clang! Clang! Clang! Clang!";
+				mes "¡Clang! ¡Clang! ¡Clang! Clang!";
 				downrefitem .@part,3; // Failed refine attempts decrease the item's refine level by 3
 				next;
 				emotion (!rand(5))?ET_MONEY:ET_HUK;
 				mes "["+ .@npc_name$ +"]";
-				mes "Ahhh!!!";
+				mes "¡Ahhh!";
 				next;
 				mes "["+ .@npc_name$ +"]";
-				mes "Oh my god!";
-				mes "The upgrade level has dropped...";
+				mes "¡Dios mío!";
+				mes "El nivel de actualización ha bajado...";
 			} else {
 				mes "["+ .@npc_name$ +"]";
-				mes "Clang! Clang! Clang!";
+				mes "¡Clang! ¡Clang! ¡Clang!";
 				failedrefitem .@part;
 				next;
 				emotion (!rand(5))?ET_MONEY:ET_HUK;
@@ -207,23 +208,23 @@ function	script	refinenew	{
 				mes "Hmmm!";
 				next;
 				mes "["+ .@npc_name$ +"]";
-				mes "Oh my! I've failed to refine stuff...";
-				mes "I didn't mean it!";
+				mes "¡Dios mío! He fallado en refinar cosas...";
+				mes "¡No lo dije en serio!";
 			}
-			mes "I could have made a mistake even though I am the best Armsmith ever.";
-			mes "It just wasn't meant to be.";
+			mes "Podría haber cometido un error a pesar de que soy el mejor Armsmith.";
+			mes "No estaba destinado a un serlo.";
 			next;
 			mes "["+ .@npc_name$ +"]";
-			mes "I will do a better job next time! Don't worry!";
+			mes "¡Haré un mejor trabajo la próxima vez! ¡No te preocupes!";
 			close;
 		}
 	}
 // New +11 and above Refining Functions ========================
 	if (.@refinerycnt < .@safe) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I can refine this to the safe limit or a desired number of times. It's your choice.";
+		mes "Puedo refinar esto al límite seguro o un número deseado de veces. Es tu elección.";
 		next;
-		.@menu2 = select("To the safe limit, please.","I'll decide how many times.","I've changed my mind...");
+		.@menu2 = select("Al límite de seguridad, por favor.","I'll decide how many times.","I've changed my mind...");
 	} else
 		.@menu2 = 2;
 	switch(.@menu2){
@@ -232,45 +233,45 @@ function	script	refinenew	{
 		break;
 	case 2:
 		mes "["+ .@npc_name$ +"]";
-		mes "How many times would you like me to refine your item?";
+		mes "¿Cuántas veces te gustaría que refinara tu artículo?";
 		next;
 		input .@refinecnt;
 		.@refinecheck = .@refinecnt + .@refinerycnt;
 		if (.@refinecnt < 1 || .@refinecheck > 20) {
 			mes "["+ .@npc_name$ +"]";
-			mes "I can't refine this item that many times.";
+			mes "No puedo refinar este artículo muchas veces.";
 			close;
 		}
 		if (.@refinecheck > .@safe) {
 			.@refinecheck = .@refinecheck - .@safe;
 			mes "["+ .@npc_name$ +"]";
-			mes "This will try to refine the equipment " + .@refinecheck + " times past the safe limit. Your equipment may be destroyed... is that ok?";
+			mes "Esto intentará refinar el equipo" + .@refinecheck + " times past the safe limit. Tu equipo may be destroyed... is that ok?";
 			next;
-			if(select("Yes...","No...") == 2){
+			if(select("Sí","No...") == 2){
 				mes "["+ .@npc_name$ +"]";
-				mes "You said so... So be it.";
+				mes "Dijiste que... Así sea.";
 				close;
 			}
 		}
 		break;
 	case 3:
 		mes "["+ .@npc_name$ +"]";
-		mes "You said so... So be it.";
+		mes "Dijiste que... Así sea.";
 		close;
 	}
 	.@fullprice = .@price * .@refinecnt;
 	mes "["+ .@npc_name$ +"]";
-	mes "That will cost you " + .@refinecnt + " " + getitemname(.@material) + " and " + .@fullprice + " Zeny. Is that ok?";
+	mes "Eso te costará." + .@refinecnt + " " + getitemname(.@material) + " and " + .@fullprice + " Zeny. Is that ok?";
 	next;
-	if(select("Yes:No...") == 2){
+	if(select("Sí:No...") == 2){
 		mes "["+ .@npc_name$ +"]";
-		mes "You said so... So be it.";
+		mes "Dijiste que... Así sea.";
 		close;
 	}
 	if (countitem(.@material) < .@refinecnt || Zeny < .@fullprice) {
 		mes "["+ .@npc_name$ +"]";
-		mes "Hm. You don't seem to have enough money or "+getitemname(.@material)+".";
-		mes "Please come back when you have them.";
+		mes "Hm. No parece tener suficiente dinero o"+getitemname(.@material)+".";
+		mes "Por favor, vuelve cuando los tengas.";
 		close;
 	}
 	Zeny = Zeny - .@fullprice;
@@ -278,7 +279,7 @@ function	script	refinenew	{
 	while(.@refinecnt){
 		if (getequipisequiped(.@part) == 0) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Look here... you don't have any items on...";
+			mes "Mira aquí... no tienes ningún artículo en...";
 			close;
 		}
 		// anti-hack
@@ -288,32 +289,32 @@ function	script	refinenew	{
 
 		if (getequipid(.@part) != .@refineitemid || (.@menu2 == 1 && getequippercentrefinery(.@part) < 100)) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Clang... No, but did you imagine I could be so stupid?!";
-			mes "You changed it...";
-			mes "Get out before I stun you with my Hammer!!";
+			mes "Clang... No, pero ¿te imaginaste que podría ser tan estúpido?!";
+			mes "Lo cambiaste...";
+			mes "¡Sal antes de que te apague con mi martillo!";
 			close;
 		}
 		if (getequippercentrefinery(.@part) > rand(100)) {
-			mes "Clang! Clang! Clang! Clang!";
+			mes "¡Clang! ¡Clang! ¡Clang! Clang!";
 			successrefitem .@part;
 			.@refinecnt = .@refinecnt - 1;
 			next;
 		} else {
 			if (rand(100) < 80) {
 				mes "["+ .@npc_name$ +"]";
-				mes "Clang! Clang! Clang! Clang!";
+				mes "¡Clang! ¡Clang! ¡Clang! Clang!";
 				downrefitem .@part,3; // Failed refine attempts decrease the item's refine level by 3
 				next;
 				emotion (!rand(5))?ET_MONEY:ET_HUK;
 				mes "["+ .@npc_name$ +"]";
-				mes "Ahhh!!!";
+				mes "¡Ahhh!";
 				next;
 				mes "["+ .@npc_name$ +"]";
-				mes "Oh my god!";
-				mes "The upgrade level has dropped...";
+				mes "¡Dios mío!";
+				mes "El nivel de actualización ha bajado...";
 			} else {
 				mes "["+ .@npc_name$ +"]";
-				mes "Clang! Clang! Clang!";
+				mes "¡Clang! ¡Clang! ¡Clang!";
 				failedrefitem .@part;
 				next;
 				emotion (!rand(5))?ET_MONEY:ET_HUK;
@@ -321,22 +322,22 @@ function	script	refinenew	{
 				mes "Hmmm!";
 				next;
 				mes "["+ .@npc_name$ +"]";
-				mes "Oh my! I've failed to refine stuff...";
-				mes "I didn't mean it!";
+				mes "¡Dios mío! He fallado en refinar cosas...";
+				mes "¡No lo dije en serio!";
 			}
-			mes "I could have made a mistake even though I am the best Armsmith ever.";
-			mes "It just wasn't meant to be.";
+			mes "Podría haber cometido un error a pesar de que soy el mejor Armsmith.";
+			mes "No estaba destinado a un serlo.";
 			next;
 			mes "["+ .@npc_name$ +"]";
-			mes "I will do a better job next time! Don't worry!";
+			mes "¡Haré un mejor trabajo la próxima vez! ¡No te preocupes!";
 			close;
 		}
 		.@refinerycnt = getequiprefinerycnt(.@part);
 	}
 	emotion ET_BEST;
 	mes "["+ .@npc_name$ +"]";
-	mes "Good! Succes!!!";
-	mes "I am the best Blacksmith.";
+	mes "¡Bien! ¡El éxito!";
+	mes "Soy el mejor herrero.";
 	close;
 }
 
@@ -344,21 +345,21 @@ function	script	refinenew	{
 //============================================================
 -	script	Austri#ref	-1,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "- ¡Un momento!";
+		mes "- Actualmente llevas -";
+		mes "- demasiados artículos contigo.";
+		mes "- Inténtalo de nuevo -";
+		mes "- después de perder peso.";
 		close;
 	}
 	mes "[Austri]";
-	mes "If you bring me 3";
-	mes "Oridecon or Elunium";
-	mes "I can exchange them for";
-	mes "Bradium or Carnium.";
-	mes "Just give me 50,000z.";
+	mes "Si me trae 3";
+	mes "Oridecon o Elunium";
+	mes "Puedo cambiarlos por";
+	mes "Bradium o Carnium.";
+	mes "Dame 50.000z.";
 	next;
-	switch(select("Oridecon to Bradium.:Elunium to Carnium.:Purified Bradium to Carnium.:No thanks.")) {
+	switch(select("Oridecon a Bradium.:Elunium a Carnium.:Bradium purificado a Carnium.:No, gracias.")) {
 	case 1:
 		setarray .@i[0],984,3,6224;  //Oridecon -> Bradium
 		break;
@@ -379,18 +380,18 @@ function	script	refinenew	{
 		getitem .@i[2],1;
 		mes "[Austri]";
 		if (.@i[0] == 6090) {
-			mes "Refining with Refined Bradium";
-			mes "can be a little expensive.";
-			mes "I can exchange it for some Carnium.";
+			mes "Refiniendo a Bradium Refinado";
+			mes "puede ser un poco caro.";
+			mes "Puedo cambiarlo por un poco de Carnium.";
 		} else
-			mes "Ok! Here's your "+getitemname(.@i[2])+".";
-		mes "Take it and use it well.";
+			mes "¡Está bien! Aquí está tu"+getitemname(.@i[2])+".";
+		mes "Tómalo y utilízalo bien.";
 		close;
 	}
 	mes "[Austri]";
-	mes "You better not be trying";
-	mes "to cheat me because you";
-	mes "don't have enough money";
+	mes "No quiero que te entiendas.";
+	mes "para engañarme porque tú";
+	mes "No tienes suficiente dinero";
 	mes "or "+getitemname(.@i[0])+".";
 	close;
 }
@@ -403,56 +404,56 @@ morocc_in,60,38,5	duplicate(Austri#ref)	Austri#moc	826
 malangdo,224,172,6	script	Clink#mal_normal	544,{
 	disable_items;
 	mes "[Clink]";
-	mes "My cool dad Holink said I have the world's greatest refine hammer!!";
-	mes "Meow Meow~";
-	mes "Who do you think I am?";
-	mes "Yes!!! You!! You want to refine?";
+	mes "¡Mi buen padre Holink dijo que tengo el mejor martillo del mundo!";
+	mes "Meow Meow";
+	mes "¿Quién crees que soy?";
+	mes "¡Sí!!! You!! You want to refine?";
 	next;
 	setarray .@indices[1], EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R, EQI_HEAD_MID, EQI_HEAD_LOW;
 	for(.@i = 1; .@i<=10; set .@i,.@i+1)
-		.@menu$ = .@menu$ + ( getequipisequiped(.@indices[.@i]) ? getequipname(.@indices[.@i]) : F_getpositionname(.@indices[.@i]) +"-[Empty]" ) +":";
+		.@menu$ = .@menu$ + ( getequipisequiped(.@indices[.@i]) ? getequipname(.@indices[.@i]) : F_getpositionname(.@indices[.@i]) +"-[Vacío]" ) +":";
 	.@part = .@indices[ select(.@menu$) ];
 	if (!getequipisequiped(.@part)) {
 		mes "[Clink]";
 		switch(.@part) {
 		case EQI_HEAD_TOP:
-			mes "Dad said. There's no cure for stupidity...";
+			mes "Papá dijo. No hay cura para la estupidez...";
 			break;
 		case EQI_ARMOR:
-			mes "There's nothing to see here!!";
+			mes "¡No hay nada que ver aquí!";
 			break;
 		case EQI_HAND_L:
-			mes "What an arrogant left hand this is!";
+			mes "¡Qué mano izquierda arrogante es esto!";
 			break;
 		case EQI_HAND_R:
-			mes "What an arrogant right hand this is!";
+			mes "¡Qué mano derecha arrogante es esto!";
 			break;
 		case EQI_GARMENT:
-			mes "Get that dirty thing off my face!!";
+			mes "¡Quítame esa cosa sucia de la cara!";
 			break;
 		case EQI_SHOES:
-			mes "Kyaong~! Do not provoke me.";
+			mes "¡Kyaong! No me provoques.";
 			break;
 		case EQI_ACC_L:
 		case EQI_ACC_R:
-			mes "Where is the accessory?";
+			mes "¿Dónde está el accesorio?";
 			break;
 		case EQI_HEAD_MID:
 		case EQI_HEAD_LOW:
-			mes "Are you talking about the other head part?";
+			mes "¿Estás hablando de la otra parte de la cabeza?";
 			break;
 		}
 		close;
 	}
 	if (!getequipisenableref(.@part)) {
 		mes "[Clink]";
-		mes "This can't be refined!!";
+		mes "¡Esto no puede ser refinado!";
 		close;
 	}
 	.@refinerycnt = getequiprefinerycnt(.@part); //save refinery count
 	if (.@refinerycnt >= 10) {
 		mes "[Clink]";
-		mes "Perfect refining. Did I do this for you?";
+		mes "Refinación perfecta. ¿He hecho esto por ti?";
 		close;
 	}
 	
@@ -464,9 +465,9 @@ malangdo,224,172,6	script	Clink#mal_normal	544,{
 	mes "[Clink]";
 	if( .@itemtype == IT_ARMOR ){
 		switch( getequiparmorlv( .@part ) ){
-			case 1: // Armor
+			case 1: // Armadura
 				.@type$ = "armor";
-				mes "Hmm, an armor refine? Someone like you?";
+				mes "¿Un refinamiento de armadura? ¿Alguien como tú?";
 				break;
 			default:
 				// TODO:
@@ -476,20 +477,20 @@ malangdo,224,172,6	script	Clink#mal_normal	544,{
 		switch( getequipweaponlv( .@part ) ){
 			case 1: // Level 1 Weapon
 				.@type$ = "weapon";
-				mes "A level 1 weapon?";
-				mes "Urr... Annoying... Okay, let's try...";
+				mes "¿Un arma de nivel 1?";
+				mes "Urr... molesto... Bueno, intentemos...";
 				break;
 			case 2: // Level 2 Weapon
 				.@type$ = "weapon";
-				mes "A level 2 weapon?";
+				mes "¿Un arma?";
 				break;
 			case 3: // Level 3 Weapon
 				.@type$ = "weapon";
-				mes "Woot!! A level 3 weapon? Impressive~";
+				mes "¡Guau! ¿Un arma de nivel 3? Impresionante";
 				break;
 			case 4: // Level 4 Weapon
 				.@type$ = "weapon";
-				mes "Wow!... A level 4 weapon~!!";
+				mes "¡Vaya! ¡Un arma de nivel 4!";
 				break;
 			default:
 				// TODO:
@@ -499,37 +500,37 @@ malangdo,224,172,6	script	Clink#mal_normal	544,{
 		// TODO:
 		close;
 	}
-	mes "You need ^ff9999"+getitemname(.@material)+"^000000 and ^ff9999"+.@price+"^000000 Zeny. Do you have them?";
+	mes "Necesidades del ^999999"+getitemname(.@material)+"^000000 and ^ff9999"+.@price+"^000000 Zeny. ¿Tienes?them?";
 	next;
-	if(select("Yes, I do!!:Forget about it!!") == 2) {
+	if(select("¡Sí!:¡Olvídalo!") == 2) {
 		mes "[Clink]";
-		mes "I knew it!!";
-		mes "I knew you were not worth trying my magical refining hammer for.";
+		mes "¡Lo sabía!";
+		mes "Sabía que no valías la pena probar mi mágico martillo de refinación.";
 		close;
 	}
 	if (getequippercentrefinery(.@part) < 100) {
 		mes "[Clink]";
-		mes "Wow!!";
-		mes "This "+.@type$+" has been refined quite a bit, huh?";
-		mes "You do know that this might break, right?";
+		mes "¡Wow!";
+		mes "Esto"+.@type$+" has been refined quite a bit, huh?";
+		mes "Sabes que esto puede romperse, ¿verdad?";
 		next;
 		mes "[Clink]";
-		mes "If you break the "+.@type$+", you can never use it again.";
-		mes "Cards and enchant effects...";
-		mes "the ^ff0000whole thing will disappear^000000.";
-		mes "You still up for this~?";
+		mes "Si rompe el"+.@type$+", you can never use it again.";
+		mes "Tarjetas y efectos encantadores...";
+		mes "la cosa ^ff0000 todo desaparecerá ^000.";
+		mes "¿Aún estás preparado para esto?";
 		next;
-		if(select("Yes, I am!!:Forget about it!!") == 2) {
+		if(select("¡Sí, lo soy!:¡Olvídalo!") == 2) {
 			mes "[Clink]";
-			mes "I knew it!!";
-			mes "You can't even take this big step. Don't think about refining...";
+			mes "¡Lo sabía!";
+			mes "Ni siquiera puedes dar este gran paso. No pienses en refinar...";
 			close;
 		}
 	}
 	if (countitem(.@material) == 0 || Zeny < .@price) {
 		mes "[Clink]";
-		mes "Hey you!! Didn't I tell you";
-		mes "that you need ^ff9999"+getitemname(.@material)+"^000000 and ^ff9999"+.@price+"^000000 Zeny??!!";
+		mes "¡Oye! No te lo dije.";
+		mes "que necesitan"+getitemname(.@material)+"^000000 and ^ff9999"+.@price+"^000000 Zeny??!!";
 		close;
 	}
 	delitem .@material,1;
@@ -540,16 +541,16 @@ malangdo,224,172,6	script	Clink#mal_normal	544,{
 		callfunc("F_IsEquipRefineHack", .@part, .@refinerycnt)) {
 		mes "[Clink]";
 		emotion ET_FRET;
-		mes "Wait a second...";
-		mes "Do you think I'm stupid?!";
-		mes "You switched the item while I wasn't looking! Get out of here!";
+		mes "Espera un segundo...";
+		mes "¿Crees que soy estúpido?";
+		mes "¡Has cambiado el artículo mientras yo no estaba mirando! ¡Fuera de aquí!";
 		close;
 	}
 
 	if (getequippercentrefinery(.@part) <= rand(100)) {
 		failedrefitem .@part;
 		mes "[Clink]";
-		mes "Cry Hammer!! Cry!!!";
+		mes "¡Cry Hammer! Cry!!!";
 		next;
 		switch(rand(1,5)) {
 			case 1: emotion ET_CRY; break;
@@ -559,28 +560,28 @@ malangdo,224,172,6	script	Clink#mal_normal	544,{
 			case 5: emotion ET_BIGTHROB; break;
 		}
 		mes "[Clink]";
-		mes "Huh?! I failed?!";
+		mes "¿Eh? ¡He fallado!";
 		next;
 		mes "[Clink]";
-		mes "Arrgg~ It's all~ Broken...? What a pity~";
+		mes "Arrgg... ¿Todo está roto? Qué lástima.";
 		next;
 		mes "[Clink]";
-		mes "Hey...!! Get me another one.";
-		mes "This is not possible.";
-		mes "How can my hammer fail from refining?";
+		mes "¡Oye! Tráeme otro.";
+		mes "Esto no es posible.";
+		mes "¿Cómo puede mi martillo dejar de refinar?";
 		close;
 	}
 	successrefitem .@part;
 	mes "[Clink]";
-	mes "Cry Hammer!! Cry!!!";
+	mes "¡Cry Hammer! Cry!!!";
 	next;
 	emotion ET_CHUP;
 	mes "[Clink]";
-	mes "Ok!! Perfect!!";
-	mes "There's nothing I can't refine";
-	mes "with this special hammer.";
-	mes "You can praise me!!";
-	mes "What a day!!";
+	mes "¡Ok! ¡Perfecto!";
+	mes "No hay nada que no pueda refinar";
+	mes "con este martillo especial.";
+	mes "¡Puedes alabarme!";
+	mes "¡Qué día!";
 	close;
 }
 
@@ -645,18 +646,18 @@ OnInit:
 
 prt_in,63,69,3	script	Dietrich#ns_prt	4_M_02,{
 	mes "[" + strnpcinfo(1) + "]";
-	mes "We sell and exchange various ores used in smelting.";
+	mes "Vendemos y vendemos varios tipos de productos que se usan en la fundición.";
 	next;
-	switch( select( "View basic smelting ores", "View advanced smelting ores", "View Ether smelting ores", "Cancel" ) ) {
+	switch( select( "Ver los ores básicos de fundición", "View advanced smelting ores", "View Ether smelting ores", "Cancelarar" ) ) {
 	case 1:
 		mes "[" + strnpcinfo(1) + "]";
-		mes "Phracon and Emveretarcon are available for use in smelting low-level weapons.";
+		mes "Phracon y Emveretarcon están disponibles para su uso en la fundición de armas de bajo nivel.";
 		close2;
 		callshop "market_refine_" + strnpcinfo(4);
 		end;
 	case 2:
 		mes "[" + strnpcinfo(1) + "]";
-		mes "We are purifying Elunium Stone or Oridecon Stone, or exchanging them with Bradium or Carnium.";
+		mes "We are purifying Elunium Stone or Oridecon Stone, or exchanging them with Bradium o Carnium.";
 		close2;
 		callshop "barter_refine_1";
 		end;
@@ -668,7 +669,7 @@ prt_in,63,69,3	script	Dietrich#ns_prt	4_M_02,{
 		end;
 	case 4:
 		mes "[" + strnpcinfo(1) + "]";
-		mes "If you lack the materials used for smelting, come anytime.";
+		mes "Si te faltan los materiales utilizados para fundir, ven en cualquier momento.";
 		close;
 	}
 	end;
@@ -687,8 +688,8 @@ lhz_in02,281,24,5	duplicate(Dietrich#ns_prt)	Fruel#2	4_M_02
 // Shadowdecon/Zelunium exchange npcs
 prt_in,64,57,3	script	Pauline	4_M_02,{
 	mes "[" + strnpcinfo(1) + "]";
-	mes "Do you have " + mesitemlink( 25728 ) + " or " + mesitemlink( 25730 ) + "?";
-	mes "We will exchange them for refined products for use as smelting goods.";
+	mes "¿Tienes?" + mesitemlink( 25728 ) + " or " + mesitemlink( 25730 ) + "?";
+	mes "Los intercambiaremos por productos refinados para su uso como fundición de bienes.";
 	close2;
 	callshop "barter_refine_3";
 	end;

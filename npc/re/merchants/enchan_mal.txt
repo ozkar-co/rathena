@@ -1,3 +1,4 @@
+//===== Traduccion ES neutro LATAM (tuteo), Latin-1.
 //===== rAthena Script ======================================= 
 //= Malangdo Enchants
 //===== By: ================================================== 
@@ -22,37 +23,37 @@
 malangdo,213,167,4	script	Mayomayo#mal	555,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "You have too many kinds of objects. Let's try to continue after reducing those objects.";
+		mes "Tienes demasiadoskinds of objects. Let's try to continue after reducing those objects.";
 		close;
 	}
 	if (MaxWeight - Weight < 10000) {
-		mes "Can't continue because you have too many heavy objects. Let's try to continue after reducing the weight.";
+		mes "No puedo continuar porque tienes demasiados objetos pesados. Intentemos continuar después de reducir el peso.";
 		close;
 	}
 	mes "[Mayomayo]";
-	mes "Wow welcome. It is new Mayomayo refinement store~ I enchant some luxury weapons including level 4 weapons.";
+	mes "Vaya bienvenida. Es la nueva tienda de refinería Mayomayomayomayo~ Me encantan algunas armas de lujo incluyendo armas de nivel 4.";
 	next;
-	switch( select( "Any store policy changes?", "Enchant High Ranked Weapon", "Initialize Enchant (Need Silvervine Fruit)" ) ) {
+	switch( select( "¿Alguna política de la tienda cambia?", "Enchant High Ranked Weapon", "Initialize Enchant (Need Silvervine Fruit)" ) ) {
 	case 1:
 		mes "[Mayomayo]";
-		mes "When I enchant weapons, the slotted cards or refined level are dissipated sometimes. I hated it. However, one day I found how to do it without any extinction.";
+		mes "Cuando me encantan las armas, las tarjetas ranuradas o el nivel refinado se disipan a veces. Lo odiaba. Sin embargo, un día encontré cómo hacerlo sin ninguna extinción.";
 		next;
 		mes "[Mayomayo]";
 		mes "Have you ever seen a building of person of reinforcement capacity association?";
 		next;
-		if (select( "I've seen it before.", "I haven't seen it before." ) == 2) {
+		if (select( "Lo que vio antes.", "I haven't seen it before." ) == 2) {
 			mes "[Mayomayo]";
-			mes "That builiding is located to the southeast of where I am. Why don't you go on a field trip there?";
+			mes "That builiding is located to the southeast of where I am. ¿Por qué no vas? on a field trip there?";
 			close;
 		}
 		mes "[Mayomayo]";
-		mes "If you go to the place, there is someone who enchants the Archangel Wing. At that time that was amazing, because that was impossible ability by my own skill.";
+		mes "Si vas al lugar, hay alguien que encadena el Ala de Arcángel. En ese momento eso era increíble, porque esa era habilidad imposible por mi propia habilidad.";
 		next;
 		mes "[Mayomayo]";
-		mes "Every night I became his butler and did odd jobs. That is how I learned to enchant.";
+		mes "Cada noche me convertí en su mayordomo y hice trabajos extraños. Así aprendí a encantar.";
 		next;
 		mes "[Mayomayo]";
-		mes "Several rules are changed. Well, you better have experience.";
+		mes "Se cambian varias reglas. Bueno, será mejor que tengas experiencia.";
 		close;
 	case 2:
 		@mal_enchant_select = 1;
@@ -64,7 +65,7 @@ malangdo,213,167,4	script	Mayomayo#mal	555,{
 
 	if (!getequipisequiped(EQI_HAND_R)) {
 		mes "[Mayomayo]";
-		mes "Did you take off your equipment?";
+		mes "¿Te quitaste el equipo?";
 		@mal_enchant_select = 0;
 		close;
 	}
@@ -266,7 +267,7 @@ malangdo,213,167,4	script	Mayomayo#mal	555,{
 			case 1559: callsub L_Socket,1,2;	// Legacy_Of_Dragon
 			case 1561: callsub L_Socket,1,2;	// Hardback
 			case 1562: callsub L_Socket,1,2;	// Bible_Of_Battlefield
-			case 1565: callsub L_Socket,4,2;	// Death_Note
+			case 1565: callsub L_Socket,4,2;	// Death_Nota
 		}
 		break;
 	case 12:	// Knuckles
@@ -322,7 +323,7 @@ malangdo,213,167,4	script	Mayomayo#mal	555,{
 	case 17:	// Revolvers
 	case 18:	// Rifles
 	case 19:	// Gatling guns
-	case 20:	// Shotguns
+	case 20:	// Escopetas
 	case 21:	// Grenade launchers
 		// switch(@mal_equip_id) {
 		// 	case 13138: callsub L_Socket,4,2;	// Dark_Rose
@@ -335,9 +336,9 @@ malangdo,213,167,4	script	Mayomayo#mal	555,{
 	}
 	mes "[Mayomayo]";
 	if (@mal_enchant_select == 1)
-		mes "This is not a suitable equipment for the enchant. Don't forget we only take care of high class weapons, including level 4 weapons~";
+		mes "Esto no es un equipo adecuado para el encantador. No olvides que sólo nos ocupamos de armas de alta clase, incluyendo armas de nivel 4~";
 	else
-		mes "This equipment can not be initialized. Don't forget we only handle some luxury weapons, including level 4 weapons~";
+		mes "Este equipo no se puede inicializar. No olvides que solo manejamos armas de lujo, incluyendo armas de nivel 4~";
 	@mal_equip_id = 0;
 	@mal_enchant_select = 0;
 	close;
@@ -353,7 +354,7 @@ L_Socket:
 
 	if (.@select == 1) {
 		mes "[Mayomayo]";
-		mes "^0000ff" + .@equip_name$ + "^000000! Do you want to enchant this equipment? How will you pay for this?";
+		mes "^0000ff" + .@equip_name$ + "^000000! ¿Quieres encantar este equipo? ¿Cómo pagarás?";
 		next;
 
 		.@enccost = getarg(0);
@@ -361,7 +362,7 @@ L_Socket:
 		setarray .@coin[0],6422,6421,6420,6419,6418,6423;	//  Payment ID
 		setarray .@cost[0],  15,  10,   6,   3,   2,   1;	//  Payment multiplier
 
-		.@menu$ = "Stop:";
+		.@menu$ = "Párrafo:";
 		.@size_coin = getarraysize(.@coin);
 		for ( .@i = 0; .@i < .@size_coin; ++.@i) {
 			.@count[.@i] = countitem(.@coin[.@i]);
@@ -374,11 +375,11 @@ L_Socket:
 		.@coin_select = select(.@menu$) - 2;
 		if (.@coin_select == -1) {
 			mes "[Mayomayo]";
-			mes "Come back again if you change your mind.";
+			mes "Vuelve de nuevo si cambias de opinión.";
 			close;
 		} else if (.@count[.@coin_select] < .@total[.@coin_select]) {
 			mes "[Mayomayo]";
-			mes "You don't have enough coins. Do you want to check again?";
+			mes "No tienes suficientes monedas. ¿Quieres revisar de nuevo?";
 			close;
 		}
 		switch(.@coin_select) {
@@ -397,12 +398,12 @@ L_Socket:
 		case 4:	// Agrade_Coin
 		case 5:	// Anger_Seagod
 			mes "[Mayomayo]";
-			mes "When you use the " + getitemname(.@coin[.@coin_select]) + ", you can choose the enchant type.";
+			mes "Cuando usas el" + getitemname(.@coin[.@coin_select]) + ", you can choose the enchant type.";
 			next;
-			switch( select( "Stop", "Short Range Type", "Long Range Type", "Caster Type") ) {
+			switch( select( "Para.", "Short Rango Type", "Long Rango Type", "Caster Type") ) {
 			case 1:
 				mes "[Mayomayo]";
-				mes "Ok. If you change your mind, let me know.";
+				mes "Vale. Si cambias de opinión, házmelo saber.";
 				close;
 			case 2:
 				.@enchant_type = ((.@coin_select == 4) ? 4 : 1);
@@ -424,15 +425,15 @@ L_Socket:
 			.@str$ = "2nd";
 		} else {
 			mes "[Mayomayo]";
-			mes "This equipment is at the end of enchant. Please initialize the enchant and you will be able to enchant it again, or bring another weapon.";
+			mes "Este equipo está al final del encanto. Por favor, inicialice el encantamiento y tú será capaz de encantarlo de nuevo, o traer otro arma.";
 			close;
 		}
 		mes "[Mayomayo]";
-		mes "I'm trying for the " + .@str$ + " enchant. ^ff0000It will not touch previous refinement and cards. Also, the equipment will not be destroyed.^000000 Can I continue?";
+		mes "Estoy tratando de..." + .@str$ + " enchant. ^ff0000It will not touch previous refinement and cards. Also, the equipment will not be destroyed.^000000 Can I continue?";
 		next;
-		if (select( "I'll come back later.", "Please, continue." ) == 1) {
+		if (select( "Volveré más tarde.", "Por favor, continúa." ) == 1) {
 			mes "[Mayomayo]";
-			mes "Ok. If you change your mind, come back again.";
+			mes "Vale. Si cambias de opinión, vuelve de nuevo.";
 			close;
 		}
 		switch(.@enchant_type) {
@@ -516,7 +517,7 @@ L_Socket:
 			else if (.@i < 556) .@enchant = 4761;	// Matk2
 			else .@enchant = 9;
 			break;
-		case 5:	// Agrade_Coin - Long Range
+		case 5:	// Agrade_Coin - Long Rango
 			.@i = rand(1,555);
 			     if (.@i < 81)  .@enchant = 4731;	// Agility2
 			else if (.@i < 161) .@enchant = 4833;	// Expert_Archer2
@@ -532,7 +533,7 @@ L_Socket:
 			else if (.@i < 556) .@enchant = 4807;	// Atk_Speed1
 			else .@enchant = 9;
 			break;
-		case 4:	// Agrade_Coin - Short Range
+		case 4:	// Agrade_Coin - Short Rango
 			.@i = rand(1,555);
 			     if (.@i < 81)  .@enchant = 4731;	// Agility2
 			else if (.@i < 161) .@enchant = 4808;	// Fighting_Spirit4
@@ -564,7 +565,7 @@ L_Socket:
 			else if (.@i < 556) .@enchant = 4761;	// Matk2
 			else .@enchant = 9;
 			break;
-		case 2:	// Anger_Seagod - Long Range
+		case 2:	// Anger_Seagod - Long Rango
 			.@i = rand(1,555);
 			     if (.@i < 81)  .@enchant = 4732;	// Agility3
 			else if (.@i < 161) .@enchant = 4834;	// Expert_Archer3
@@ -580,7 +581,7 @@ L_Socket:
 			else if (.@i < 556) .@enchant = 4807;	// Atk_Speed1
 			else .@enchant = 9;
 			break;
-		case 1:	// Anger_Seagod - Short Range
+		case 1:	// Anger_Seagod - Short Rango
 			.@i = rand(1,555);
 			     if (.@i < 81)  .@enchant = 4732;	// Agility3
 			else if (.@i < 161) .@enchant = 4820;	// Fighting_Spirit5
@@ -598,7 +599,7 @@ L_Socket:
 			break;
 		default:
 			mes "[Mayomayo]";
-			mes "There is something wrong. Please try again.";
+			mes "Hay algo mal. Por favor, inténtalo de nuevo.";
 			close;
 		}
 
@@ -613,24 +614,24 @@ L_Socket:
 		else if (.@equip_card[0] == 0 && .@enclimit < 1) .@equip_card[0] = .@enchant;
 		else {
 			mes "[Mayomayo]";
-			mes "This equipment is at the end of enchant. I provide enchant for two times maximum.";
+			mes "Este equipo está al final del encanto. Proporciono encanto por dos veces máximo.";
 			next;
 			mes "[Mayomayo]";
-			mes "Surely I don't enchant at card socket, therefore weapons that have 3 slots can be enchanted only 1 time. Don't forget this~";
+			mes "Seguro que no me encanta en la toma de tarjetas, por lo tanto las armas que tienen 3 ranuras pueden ser encantadas sólo una vez. No olvides esto.";
 			close;
 		}
 		if (.@enchant == 9) {	//  Should never happen.
 			specialeffect2 EF_SUI_EXPLOSION;
 			mes "[Mayomayo]";
-			mes "Oh my god!";
-			mes "This equipment is destroyed because it could not endure powerful ability. I'm so sorry.";
+			mes "¡Dios mío!";
+			mes "Este equipo es destruido porque no podía soportar una habilidad poderosa. Lo siento mucho.";
 			delitem .@coin[.@coin_select],.@total[.@coin_select];
 			delequip EQI_HAND_R;
 			close;
 		}
 		specialeffect2 EF_REPAIRWEAPON;
 		mes "[Mayomayo]";
-		mes "I have enchanted ^990000slot " + .@socket + "^000000 of this equipment.";
+		mes "Le encanta ^990000slot" + .@socket + "^000000 of this equipment.";
 		delitem .@coin[.@coin_select], .@total[.@coin_select];
 		delequip EQI_HAND_R;
 
@@ -640,31 +641,31 @@ L_Socket:
 		close;
 	} else if (.@select == 2) {
 		mes "[Mayomayo]";
-		mes "I will only initialize the enchant effect without touching previous refined level and cards.";
+		mes "Sólo inicializaré el efecto encantador sin tocar el nivel refinado anterior y las tarjetas.";
 		next;
-		if (select( "Stop", "Continue" ) == 1) {
+		if (select( "Para.", "Continue" ) == 1) {
 			mes "[Mayomayo]";
-			mes "If you change your mind, come back anytime.";
+			mes "Si cambias de opinión, vuelve en cualquier momento.";
 			close;
 		}
 		if (countitem(6417) == 0) {
 			mes "[Mayomayo]";
-			mes "I'm sorry. You don't have Silvervine Fruit. Please check your inventory again?";
+			mes "Lo siento. No tienes Fruto de Silvervine. ¿Revisas tu inventario de nuevo?";
 			close;
 		}
 		if (!getequipisequiped(EQI_HAND_R)) {
 			mes "[Mayomayo]";
-			mes "Did you take off the equipment?";
+			mes "¿Te quitaste el equipo?";
 			close;
 		}
 		if (.@equip_card[3] == 0) {
 			mes "[Mayomayo]";
-			mes "This equipment has nothing to initialize. Please check again.";
+			mes "Este equipo no tiene nada que inicializar. Por favor, compruébalo de nuevo.";
 			close;
 		}
 		specialeffect2 EF_REPAIRWEAPON;
 		mes "[Mayomayo]";
-		mes "Initialize the enchant effect from the equipment.";
+		mes "Inicia el efecto encantador del equipo.";
 		delitem 6417,1;	// Silvervine
 
 		// anti-hack
@@ -677,7 +678,7 @@ L_Socket:
 		// GetNonSlotItemSock2 .@equip_refine .@equip_id .@equip_card[0] .@equip_card[1] .@equip_card[2] .@equip_card[3]
 		for ( .@i = getiteminfo(.@equip_id, ITEMINFO_SLOT); .@i < MAX_SLOTS; .@i++ ) {
 			if (getiteminfo(.@equip_card[.@i], ITEMINFO_SUBTYPE) == CARD_ENCHANT)
-				.@equip_card[.@i] = 0;// Armor Enchant System
+				.@equip_card[.@i] = 0;// Armadura Enchant System
 		}
 		getitem2 .@equip_id,1,1,.@equip_refine,0,.@equip_card[0],.@equip_card[1],.@equip_card[2],.@equip_card[3];
 

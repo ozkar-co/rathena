@@ -1,126 +1,127 @@
+//===== Traduccion ES neutro LATAM (tuteo), Latin-1.
 //===== rAthena Script =======================================
 //= Enchants NPCs.
 //===== Description: =========================================
 //= [Official Conversion]
-//= Hero Ring enchants NPCs
+//= Anillo de Héroe enchants NPCs
 //===== Changelogs: ==========================================
 //= 1.0 First Version. [Capuche]
 //= 1.1 Slight change to match official script. [Capuche]
 //============================================================
 
-moro_cav,32,73,5	script	Hero Token Exchanger#1	4_F_SHADOWCHASER,{
+moro_cav,32,73,5	script	Cambiador Ficha Héroe#1	4_F_SHADOWCHASER,{
 	disable_items;
-	mes "[Hero Token Exchanger]";
-	mes "If you fought Morocc";
-	mes "and collected";
-	mes "Hero Tokens,";
-	mes "I can exchange them with a special ring for you.";
-	mes "Do you want to take a look at my ring?";
+	mes "[Cambiador Ficha Héroe]";
+	mes "Si luchaste contra Morocc";
+	mes "y reuniste";
+	mes "Fichas de Héroe,";
+	mes "puedo cambiártelas por un anillo especial.";
+	mes "¿Quieres echar un vistazo a mi anillo?";
 	while(true) {
 		next;
 		if (checkweight(2163,2) == 0) {
-			mes "[Hero Token Exchanger]";
-			mes "Your pack has a lot of items,";
-			mes "Please come again after arrange it!";
+			mes "[Cambiador Ficha Héroe]";
+			mes "Tu inventario tiene muchos objetos,";
+			mes "¡Vuelve cuando lo organices!";
 			close;
 		}
-		switch( select( "Ring description", "Exchange with the ring.", "End conversation." ) ) {
+		switch( select( "Descripción del anillo", "Cambiar por el anillo.", "Terminar conversación." ) ) {
 		case 1:
-			mes "[Hero Token Exchanger]";
-			mes "This Hero Ring";
-			mes "may not";
-			mes "look";
-			mes "impressive,";
+			mes "[Cambiador Ficha Héroe]";
+			mes "Este Anillo de Héroe";
+			mes "puede que no";
+			mes "se vea";
+			mes "impresionante,";
 			next;
-			mes "[Hero Token Exchanger]";
-			mes "but take it to";
-			mes "Expert Enchanter Byrnes,";
-			mes "and he can Enchant";
-			mes "all 4 sockets in it";
-			mes "and bring out";
-			mes "its latent abilities.";
+			mes "[Cambiador Ficha Héroe]";
+			mes "pero llévaselo a";
+			mes "Byrnes, el Encantador Experto,";
+			mes "y él puede Encantar";
+			mes "las 4 ranuras";
+			mes "y sacar a la luz";
+			mes "sus habilidades latentes.";
 			next;
-			mes "[Hero Token Exchanger]";
-			mes "Hero Ring";
-			mes "can aid you";
-			mes "in subjugating";
+			mes "[Cambiador Ficha Héroe]";
+			mes "Anillo de Héroe";
+			mes "puede ayudarte";
+			mes "a someter a";
 			mes "Morocc.";
-			mes "Any more questions?";
+			mes "¿Alguna otra pregunta?";
 			continue;
 		case 2:
-			mes "- Hero Ring -";
-			mes "^006400A ring made for warriors^000000";
-			mes "^006400on the quest to defeat Morocc..^000000";
-			mes "^006400When Enchanted,^000000";
-			mes "^006400it lends its owner^000000";
-			mes "^006400the power to confront Morocc.^000000";
-			mes "^006400Clas: Accessory/DEF: 0^000000";
-			mes "^006400Weight: 20/Required Level: 160^000000";
-			mes "^006400Slot: 0/Equip To: All Jobs^000000";
+			mes "- Anillo de Héroe -";
+			mes "^006400Un anillo hecho para guerreros^000000";
+			mes "^006400en la misión de derrotar a Morocc..^000000";
+			mes "^006400Al Encantarlo,^000000";
+			mes "^006400le presta a su dueño^000000";
+			mes "^006400el poder para enfrentar a Morocc.^000000";
+			mes "^006400Clase: Accesorio/DEF: 0^000000";
+			mes "^006400Peso: 20/Nivel requerido: 160^000000";
+			mes "^006400Ranura: 0/Equipable: Todas las clases^000000";
 			next;
-			mes "[Hero Token Exchanger]";
-			mes "Hero Ring requires";
-			mes "30 Hero Tokens";
-			mes "for the exchange.";
-			mes "Do you want to exchange?";
+			mes "[Cambiador Ficha Héroe]";
+			mes "El Anillo de Héroe requiere";
+			mes "30 Fichas de Héroe";
+			mes "para el cambio.";
+			mes "¿Quieres hacer el cambio?";
 			next;
-			if (select( "Previous menu.", "Exchange 30 Hero Tokens." ) == 1) {
-				mes "[Hero Token Exchanger]";
-				mes "Think";
-				mes "again.";
+			if (select( "Menú anterior.", "Cambiar 30 Fichas de Héroe." ) == 1) {
+				mes "[Cambiador Ficha Héroe]";
+				mes "Piénsalo";
+				mes "de nuevo.";
 				continue;
 			}
 			if (countitem(6684) < 30) {
-				mes "[Hero Token Exchanger]";
-				mes "^006400Hero Token^000000";
-				mes "is given to";
-				mes "those who bravely fought Morocc.";
-				mes "You don't have";
-				mes "30 ^006400Hero Tokens^000000,";
-				mes "and therefore I can't assist you.";
+				mes "[Cambiador Ficha Héroe]";
+				mes "^006400Ficha de Héroe^000000";
+				mes "se otorga a";
+				mes "quienes lucharon valientemente contra Morocc.";
+				mes "No tienes";
+				mes "30 ^006400Fichas de Héroe^000000,";
+				mes "y por eso no te puedo ayudar.";
 				continue;
 			}
-			mes "[Hero Token Exchanger]";
-			mes "I'll exchange";
-			mes "30 ^006400Hero Tokens^000000";
-			mes "with 1 ^006400Hero Ring^000000.";
-			mes "Anything else?";
+			mes "[Cambiador Ficha Héroe]";
+			mes "Cambiaré";
+			mes "30 ^006400Fichas de Héroe^000000";
+			mes "por 1 ^006400Anillo de Héroe^000000.";
+			mes "¿Algo más?";
 			delitem 6684,30;	// TokenOfHero
-			getitem 2981,1;		// RingOfHero
+			getitem 2981,1;		// AnilloOfHero
 			continue;
 		case 3:
-			mes "[Hero Token Exchanger]";
-			mes "One day";
-			mes "you'll find yourself";
-			mes "in need of Hero Ring.";
+			mes "[Cambiador Ficha Héroe]";
+			mes "Algún día";
+			mes "te encontrarás";
+			mes "necesitándolo.";
 			close;
 		}
 	}
 }
 
-moro_cav,34,65,5	script	Expert Enchanter Byrnes	1_M_03,{
+moro_cav,34,65,5	script	Encantador Byrnes	1_M_03,{
 	disable_items;
 	mes "[Byrnes]";
-	mes "Have you heard of Hero Ring? Only true heroes deserve to possess that magnificent ring, and I've been waiting for one.";
-	mes "What can I do for you?";
+	mes "¿Has oído del Anillo de Héroe? Solo los verdaderos héroes merecen poseer ese magnífico anillo, y he estado esperando a uno.";
+	mes "¿Qué puedo hacer por ti?";
 	next;
-	switch( select( "Enchant Hero Ring.", "Reset Enchantments on Hero Ring.", "Cancel." ) ) {
+	switch( select( "Encantar Anillo de Héroe.", "Reiniciar encantamientos del Anillo de Héroe.", "Cancelarar." ) ) {
 	case 1:
 		mes "[Byrnes]";
-		mes "I can Enchant only equipped rings. Which one of the equipped rings do you want to Enchant?";
+		mes "Solo puedo Encantar anillos equipados. ¿Cuál de los anillos equipados quieres Encantar?";
 		next;
 		setarray .@eqi_slot[0], EQI_ACC_L, EQI_ACC_R;
-		.@s = select( "Left", "Right" ) - 1;
+		.@s = select( "Izquierdo", "Derecho" ) - 1;
 		switch( getequipid(.@eqi_slot[.@s]) ) {
 		case -1:
 			mes "[Byrnes]";
-			mes "Please equip the Hero Ring that you want to enchant.";
+			mes "Equipa el Anillo de Héroe que quieres encantar.";
 			close;
 		case 2981:
 			break;
 		default:
 			mes "[Byrnes]";
-			mes "Please equip your Hero Ring. I can't Enchant anything else.";
+			mes "Equipa tu Anillo de Héroe. No puedo Encantar nada más.";
 			close;
 		}
 		// custom at this point
@@ -132,7 +133,7 @@ moro_cav,34,65,5	script	Expert Enchanter Byrnes	1_M_03,{
 
 		if (.@card[0] > 0) {
 			mes "[Byrnes]";
-			mes "A fully enchanted Hero Ring cannot be enchanted any further.";
+			mes "Un Anillo de Héroe completamente encantado no se puede encantar más.";
 			close;
 		}
 		if (.@card[3] == 0) {
@@ -152,7 +153,7 @@ moro_cav,34,65,5	script	Expert Enchanter Byrnes	1_M_03,{
 			.@slot = 1;
 		}
 		mes "[Byrnes]";
-		mes "Which ability do you want as an enchantment on slot " + .@slot + "?";
+		mes "¿Qué habilidad quieres como encantamiento en la ranura " + .@slot + "?";
 		next;
 		.@enchant_list_size = getarraysize(.@enchant_list$);
 		for ( .@i = 0; .@i < .@enchant_list_size; ++.@i )
@@ -222,40 +223,40 @@ moro_cav,34,65,5	script	Expert Enchanter Byrnes	1_M_03,{
 		.@card[.@slot-1] = .@bonus[ rand(.@bonus_size) ];	// unknown rates
 		specialeffect2 EF_ANGEL2;
 		mes "[Byrnes]";
-		mes "Enchantment completed!";
+		mes "¡Encantamiento completado!";
 		delequip .@eqi_slot[.@s];
 		getitem2 2981,1,1,0,0,.@card[0],.@card[1],.@card[2],.@card[3];
 		close;
 	case 2:
 		mes "[Byrnes]";
-		mes "To reset Enchantments on your Hero Ring, I need 3 Hero Tokens.";
+		mes "Para reiniciar los Encantamientos de tu Anillo de Héroe, necesito 3 Fichas de Héroe.";
 		next;
 		if (countitem(6684) < 3) {
 			mes "[Byrnes]";
-			mes "You don't have enough Hero Tokens. I can't reset your Hero Ring.";
+			mes "No tienes suficientes Fichas de Héroe. No puedo reiniciar tu Anillo de Héroe.";
 			close;
 		}
 		mes "[Byrnes]";
-		mes "I can reset only equipped rings. Which one of the equipped rings do you want to reset?";
+		mes "Solo puedo reiniciar anillos equipados. ¿Cuál de los anillos equipados quieres reiniciar?";
 		next;
 		setarray .@eqi_slot[0], EQI_ACC_L, EQI_ACC_R;
-		.@s = select( "Left", "Right" ) - 1;
+		.@s = select( "Izquierdo", "Derecho" ) - 1;
 		switch( getequipid(.@eqi_slot[.@s]) ) {
 		case -1:
 			mes "[Byrnes]";
-			mes "You first have to equip the item to reset its Enchantment status.";
+			mes "Primero debes equipar el objeto para reiniciar su estado de Encantamiento.";
 			close;
 		case 2981:
 			break;
 		default:
 			mes "[Byrnes]";
-			mes "Please equip your Hero Ring. I can't reset anything else.";
+			mes "Equipa tu Anillo de Héroe. No puedo reiniciar nada más.";
 			close;
 		}
 		// custom at this point
 		if (countitem(6684) < 3) {
 			mes "[Byrnes]";
-			mes "You don't have enough Hero Tokens. I can't reset your Hero Ring.";
+			mes "No tienes suficientes Fichas de Héroe. No puedo reiniciar tu Anillo de Héroe.";
 			close;
 		}
 		setarray .@card[0],
@@ -266,7 +267,7 @@ moro_cav,34,65,5	script	Expert Enchanter Byrnes	1_M_03,{
 
 		if (.@card[3] == 0) {
 			mes "[Byrnes]";
-			mes "Your Hero Ring is currently in a state without enchantment.";
+			mes "Tu Anillo de Héroe actualmente no tiene encantamiento.";
 			close;
 		}
 
@@ -276,7 +277,7 @@ moro_cav,34,65,5	script	Expert Enchanter Byrnes	1_M_03,{
 
 		specialeffect2 EF_ANGEL2;
 		mes "[Byrnes]";
-		mes "Initialization completed.";
+		mes "Inicialización completada.";
 		delitem 6684,3;
 		delequip .@eqi_slot[.@s];
 		getitem 2981,1;

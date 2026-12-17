@@ -1,64 +1,66 @@
 //===== rAthena Script ======================================= 
 //= Alchemist Shop
+//= Traduccion ES neutro LATAM (tuteo)
 //===== By: ================================================== 
 //= rAthena Dev Team
 //===== Current Version: ===================================== 
 //= 1.0
 //===== Compatible With: ===================================== 
 //= rAthena Project
-//===== Description: ========================================= 
+//= Description: ========================================= 
 //= [Official Conversion]
 //= Merchants for Alchemist Materials and Manuals.
-//===== Additional Comments: ================================= 
+//= Additional Comments: ================================= 
 //= 1.0 Split Geneticist shop from main file. [Euphy]
 //=     Updated dialogue to match the official script.
+//= 1.1 ES LATAM (tuteo), Latin-1.
 //============================================================ 
 
 // Main NPC :: craft_book_alche_skill_npc
 //============================================================
-alde_alche,31,186,3	script	Craft Book Merchant#alde	883,{
-	mes "[Craft Book Merchant]";
-	mes "Welcome.";
-	mes "I'm here to sell";
-	mes "^0000FFspecial craft books^000000 for Geneticists.";
+alde_alche,31,186,3	script	Mercader de Manuales#alde	883,{
+	mes "[Mercader de Manuales]";
+	mes "Bienvenido.";
+	mes "Estoy aquí para vender";
+	mes "^0000FFmanuales de fabricación especiales^000000 para Geneticistas.";
 	next;
-	mes "[Craft Book Merchant]";
-	mes "Geneticists have some skills";
-	mes "that require craft books to activate.";
+	mes "[Mercader de Manuales]";
+	mes "Los Geneticistas tienen algunas habilidades";
+	mes "que requieren manuales de fabricación para activarse.";
 	next;
-	mes "[Craft Book Merchant]";
-	mes "The more craft books you have,";
-	mes "the more skills you can use.";
+	mes "[Mercader de Manuales]";
+	mes "Cuantos más manuales tengas,";
+	mes "más habilidades podrás usar.";
 	next;
-	mes "[Craft Book Merchant]";
-	mes "Please understand that";
-	mes "I specialize in the sale of these special books and";
-	mes "I ^FF0000don't sell other items^000000.";
+	mes "[Mercader de Manuales]";
+	mes "Por favor, entiende que";
+	mes "me especializo en la venta de estos libros especiales y";
+	mes "^FF0000no vendo otros objetos^000000.";
 	next;
-	mes "[Craft Book Merchant]";
-	mes "Would you like to take a look at my craft books?";
+	mes "[Mercader de Manuales]";
+	mes "¿Te gustaría echar un vistazo a mis manuales?";
 	next;
-	if(select("Sure.:No.") == 2) {
-		mes "[Craft Book Merchant]";
-		mes "Thank you for visiting my shop.";
-		mes "Please be safe on your travels.";
+	if(select("Claro.:No.") == 2) {
+		mes "[Mercader de Manuales]";
+		mes "Gracias por visitar mi tienda.";
+		mes "Que te vaya bien en tus viajes.";
 		close;
 	}
 	if (checkweight(1201,1) == 0) {
-		mes "[Craft Book Merchant]";
-		mes "I'm sorry, but your inventory is almost full.";
-		mes "Please empty your inventory first.";
+		mes "[Mercader de Manuales]";
+		mes "Lo siento, pero tu inventario está casi lleno.";
+		mes "Vacía un poco tu inventario primero.";
 		close;
 	}
 	if (MaxWeight - Weight < 2500) {
-		mes "[Craft Book Merchant]";
-		mes "Please empty your inventory first.";
+		mes "[Mercader de Manuales]";
+		mes "Vacía un poco tu inventario primero.";
 		close;
 	}
-	mes "[Craft Book Merchant]";
-	mes "Okay then, here's the list of available craft books.";
+	mes "[Mercader de Manuales]";
+	mes "Bien, aquí está la lista de manuales disponibles.";
 	next;
-	switch(select("[Apple Bomb Craft Book] 100,000 zeny:[Pineapple Bomb Craft Book] 100,000 zeny:[Coconut Bomb Craft Book] 100,000 zeny:[Melon Bomb Craft Book] 100,000 zeny:[Banana Bomb Craft Book] 100,000 zeny:[Plant Gene Cultivation Method] 100,000 zeny:[Superior Potion Craft Manual] 100,000 zeny:[Mix Cooking Book] 100,000 zeny:[Health Improvement Research Book] 100,000 zeny:[Vigor Drink Recipe] 100,000 zeny:Close")){
+	switch(select("[Manual Bomba de Manzana] 100,000 zeny:[Manual Bomba de Piña] 100,000 zeny:[Manual Bomba de Coco] 100,000 zeny:[Manual Bomba de Melón] 100,000 zeny:[Manual Bomba de Banano] 100,000 zeny:[Método Cultivo Genes Vegetales] 100,000 zeny:[Manual Poción Superior] 100,000 zeny:[Libro Cocina Mixta] 100,000 zeny:[Libro Mejora de Salud] 100,000 zeny:[Receta Bebida de Vigor] 100,000 zeny:Cerrar")){
 	case 1: set .@item,6279; break;
 	case 2: set .@item,6280; break;
 	case 3: set .@item,6281; break;
@@ -70,52 +72,52 @@ alde_alche,31,186,3	script	Craft Book Merchant#alde	883,{
 	case 9: set .@item,11023; break;
 	case 10: set .@item,11024; break;
 	case 11:
-		mes "[Craft Book Merchant]";
-		mes "Thank you for your patronage.";
-		mes "Please come again.";
+		mes "[Mercader de Manuales]";
+		mes "Gracias por tu visita.";
+		mes "Vuelve pronto.";
 		close;
 	}
-	mes "[Craft Book Merchant]";
-	mes "^0000FF["+getitemname(.@item)+"] costs";
+	mes "[Mercader de Manuales]";
+	mes "^0000FF["+getitemname(.@item)+"] cuesta";
 	mes "100,000 zeny.";
-	mes "How many would you like to purchase?";
+	mes "¿Cuántos quieres comprar?";
 	next;
 	input .@amount;
 	if (.@amount == 0) {
-		mes "[Craft Book Merchant]";
-		mes "Would you like to see some different books?";
+		mes "[Mercader de Manuales]";
+		mes "¿Quieres ver otros libros?";
 		close;
 	}
 	if (.@amount < 1 || .@amount > 99 ){
-		mes "[Craft Book Merchant]";
-		mes "You cannot purchase more than 100 at a time.";
+		mes "[Mercader de Manuales]";
+		mes "No puedes comprar más de 100 a la vez.";
 		close;
 	}
-	mes "[Craft Book Merchant]";
-	mes "You've entered "+.@amount+"x ^0000FF["+getitemname(.@item)+"]^000000 to be purchased.";
-	mes "Would you like to continue?";
+	mes "[Mercader de Manuales]";
+	mes "Ingresaste "+.@amount+"x ^0000FF["+getitemname(.@item)+"]^000000 para comprar.";
+	mes "¿Quieres continuar?";
 	next;
-	if (select("Yes:No") == 1) {
+	if (select("Sí:No") == 1) {
 		set .@total, .@amount * 100000;
 		if (Zeny < .@total) {
-			mes "[Craft Book Merchant]";
-			mes "I'm sorry, but you don't have enough money.";
+			mes "[Mercader de Manuales]";
+			mes "Lo siento, pero no tienes suficiente dinero.";
 			close;
 		}
 		if (checkweight(.@item,.@amount) == 0){
-			mes "[Craft Book Merchant]";
-			mes "It doesn't seem like you can carry everything.";
-			mes "Please check the space in your inventory.";
+			mes "[Mercader de Manuales]";
+			mes "No parece que puedas cargar todo.";
+			mes "Revisa el espacio de tu inventario.";
 			close;
 		}
-		mes "[Craft Book Merchant]";
-		mes "Thank you for your patronage.";
+		mes "[Mercader de Manuales]";
+		mes "Gracias por tu compra.";
 		set Zeny,Zeny - .@total;
 		getitem .@item,.@amount;
 		close;
 	}
-	mes "[Craft Book Merchant]";
-	mes "Please take your time";
-	mes "before you make your decision.";
+	mes "[Mercader de Manuales]";
+	mes "Tómate tu tiempo";
+	mes "antes de decidir.";
 	close;
 }

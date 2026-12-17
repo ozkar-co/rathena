@@ -1,85 +1,81 @@
 //===== rAthena Script =======================================
 //= Arrow Quivers
-//===== By: ==================================================
+//= Traduccion ES neutro LATAM (tuteo)
+//= By: ==================================================
 //= Muad_Dib (Prometheus Project); L0ne_W0lf
-//===== Current Version: =====================================
+//= Current Version: =====================================
 //= 1.1
-//===== Compatible With: =====================================
+//= Compatible With: =====================================
 //= rAthena Project
-//===== Description: =========================================
+//= Description: =========================================
 //= [Official Conversion]
 //= Turns arrows into Arrow Quivers.
-//= Breakdown of Subroutine "S_BuyQuiver"
-//= arg(0): Type of Arrow to be packaged (item ID).
-//= arg(1): How many of each 'getarg(0)' arrow per quiver.
-//= arg(2): The cost of making a 'getarg(0)' quiver.
-//= arg(3): The quiver given by the NPC (item ID).
-//===== Additional Comments: =================================
+//= Additional Comments: =================================
 //= 1.0 Added Mora NPC. [Euphy]
-//= 1.1 Updated to match the official scripts. [Euphy]
 //= 1.2 Update regarding the Barter Shop [JohnnyPlayy, Capuche]
+//= 1.3 ES LATAM (tuteo), Latin-1.
 //============================================================
 
 // Mora :: ep14_1_tre
 //============================================================
-mora,106,117,3	script	Quiver Maker#mora	4_M_RAFLE_GR,{
+mora,106,117,3	script	Hacedor de Carcajes#mora	4_M_RAFLE_GR,{
 	if (checkweight(1201,1) == 0) {
-		mes "[Quiver Maker]";
-		mes "You have too many things with you.";
-		mes "Make some space in your inventory and come back. I'll tell you something interesting.";
+		mes "[Hacedor de Carcajes]";
+		mes "Llevas demasiadas cosas.";
+		mes "Haz espacio en tu inventario y vuelve. Te contaré algo interesante.";
 		close;
 	}
 	if (MaxWeight - Weight < 2000) {
-		mes "[Quiver Maker]";
-		mes "You seem worn out with all that stuff.";
-		mes "Make some space in your inventory and come back. I'll tell you something interesting.";
+		mes "[Hacedor de Carcajes]";
+		mes "Pareces agotado con tanto peso.";
+		mes "Haz espacio en tu inventario y vuelve. Te contaré algo interesante.";
 		close;
 	}
-	mes "[Quiver Maker]";
-	mes "Mora villagers ask what good quivers are. They just don't know how the world works.";
-	mes "No wonder they don't know a thing about quivers - spreading jam over leaves all day long.";
+	mes "[Hacedor de Carcajes]";
+	mes "La gente de Mora pregunta para qué sirven los carcajes. Simplemente no saben cómo funciona el mundo.";
+	mes "No es de extrañar que no sepan nada de carcajes: se pasan el día untando mermelada en hojas.";
 	next;
 	if (getbattleflag("feature.barter")) {
-		.@menu$ = "I want arrows";
+		.@menu$ = "Quiero flechas";
 	}
-	switch( select("Please make me a quiver.", .@menu$, "What's a quiver?") ) {
+	switch( select("Por favor, hazme un carcaj.", .@menu$, "¿Qué es un carcaj?") ) {
 	case 1:
 		if (getbattleflag("feature.barter")) {
-			mes "[Quiver Maker]";
-			mes "Finally, someone has appeared who knows the true value of a quiver. I will do it for those who know its worth.";
+			mes "[Hacedor de Carcajes]";
+			mes "Por fin alguien que conoce el verdadero valor de un carcaj. Lo haré por quienes saben apreciarlo.";
 			close2;
 			callshop "Quiver_Archer", 1;
 			end;
 		}
-		mes "[Quiver Maker]";
-		mes "At last someone appreciates a quiver!";
-		mes "I can make Elven Quivers and Hunting Quivers.";
-		mes "Which do you need?";
+		mes "[Hacedor de Carcajes]";
+		mes "¡Por fin alguien aprecia un carcaj!";
+		mes "Puedo hacer Carcajes Élficos y Carcajes de Caza.";
+		mes "¿Cuál necesitas?";
 		next;
-		switch(select("An Elven Quiver:A Hunting Quiver:I don't need a quiver.")) {
+		switch(select("Un Carcaj Élfico:Un Carcaj de Caza:No necesito un carcaj.")) {
 		case 1: callsub S_BuyQuiver,1773,500,500,12575; //Arrow_Of_Elf_Cntr
 		case 2: callsub S_BuyQuiver,1774,500,500,12576; //Hunting_Arrow_Cntr
 		case 3:
-			mes "[Quiver Maker]";
-			mes "You can buy arrows off the tool merchant next to me.";
+			mes "[Hacedor de Carcajes]";
+			mes "Puedes comprar flechas al mercader de herramientas a mi lado.";
 			close;
 		}
 		end;
 	case 2:
 		if (getbattleflag("feature.barter")) {
-			mes "[Quiver Maker]";
-			mes "I don't sell ordinary arrows. These are artisan arrows that can only be purchased here. Would you really recognize its worth, right?";
+			mes "[Hacedor de Carcajes]";
+			mes "No vendo flechas comunes. Estas son flechas de artesano que solo se pueden comprar aquí. ¿Reconocerías su valor, verdad?";
 			close2;
 			callshop "Catch_Arrows", 1;
 		}
 		end;
 	case 3:
-		mes "[Quiver Maker]";
-		mes "An arrow may be thin and light, but carrying hundreds and thousands of arrows is like carrying a whole log.";
+		mes "[Hacedor de Carcajes]";
+		mes "Una flecha puede ser delgada y ligera, pero cargar cientos y miles de flechas es como cargar un tronco entero.";
 		next;
-		mes "[Quiver Maker]";
-		mes "But when you have quivers, you can put arrows in them and save weight and space.";
-		mes "If you're interested in one, I'll stitch one up for you.";
+		mes "[Hacedor de Carcajes]";
+		mes "Pero con carcajes puedes guardar las flechas y ahorrar peso y espacio.";
+		mes "Si te interesa uno, te coseré uno.";
 		close;
 	}
 	end;
@@ -88,30 +84,30 @@ S_BuyQuiver:
 	.@item_req = getarg(0);
 	.@req_amount = getarg(1);
 	if (countitem(getarg(0)) < .@req_amount) {
-		mes "[Quiver Maker]";
-		mes "Bring more than "+ .@req_amount +" "+ getitemname(.@item_req) +" and I'll make you a quiver.";
+		mes "[Hacedor de Carcajes]";
+		mes "Trae más de "+ .@req_amount +" "+ getitemname(.@item_req) +" y te haré un carcaj.";
 		close;
 	}
-	mes "[Quiver Maker]";
-	mes "Oh, I see you have "+ getitemname(.@item_req) +" in your hand!";
-	mes "Are you interested in using a quiver? It's really convenient!";
-	mes "If you're interested, I can trade "+ .@req_amount +" of those arrows for one of these quivers for ^FF3131"+getarg(2)+" zeny^000000.";
+	mes "[Hacedor de Carcajes]";
+	mes "¡Oh, veo que tienes "+ getitemname(.@item_req) +" en la mano!";
+	mes "¿Te interesa usar un carcaj? ¡Es muy práctico!";
+	mes "Si te interesa, puedo cambiar "+ .@req_amount +" de esas flechas por uno de estos carcajes por ^FF3131"+getarg(2)+" zeny^000000.";
 	next;
-	switch(select("Trade all the arrows you have:Get only one quiver:Don't trade")) {
+	switch(select("Cambiar todas las flechas que tienes:Obtener solo un carcaj:No cambiar")) {
 	case 1:
 		set .@arrows, countitem(.@item_req);
 		set .@quiver, .@arrows / .@req_amount;
 		set .@arrows_used, .@quiver * .@req_amount;
 		set .@arrow_zeny01, .@quiver * getarg(2);
-		mes "The number of arrows you have : ^3131FF"+.@arrows+"^000000";
-		mes "The number of quivers available : ^3131FF"+.@quiver+"^000000";
-		mes "Zeny needed for trade : ^3131FF"+.@arrow_zeny01+" zeny^000000";
+		mes "Cantidad de flechas que tienes : ^3131FF"+.@arrows+"^000000";
+		mes "Cantidad de carcajes disponibles : ^3131FF"+.@quiver+"^000000";
+		mes "Zeny necesario para el cambio : ^3131FF"+.@arrow_zeny01+" zeny^000000";
 		next;
-		mes "Trade?";
+		mes "¿Cambiar?";
 		next;
-		if(select("Trade:Don't trade") == 2) {
-			mes "[Quiver Maker]";
-			mes "Hey, you don't doubt my skills, do you?";
+		if(select("Cambiar:No cambiar") == 2) {
+			mes "[Hacedor de Carcajes]";
+			mes "Oye, no dudes de mi habilidad, ¿verdad?";
 			close;
 		}
 		break;
@@ -122,23 +118,23 @@ S_BuyQuiver:
 		set .@zeny_mes,1;
 		break;
 	case 3:
-		mes "[Quiver Maker]";
-		mes "Hey, you don't doubt my skills, do you?";
+		mes "[Hacedor de Carcajes]";
+		mes "Oye, no dudes de mi habilidad, ¿verdad?";
 		close;
 	}
 	if (Zeny < .@arrow_zeny01) {
-		mes "[Quiver Maker]";
+		mes "[Hacedor de Carcajes]";
 		if (.@zeny_mes == 1)
-			mes "I said I'd accept human coins just for you, and you still don't want to spend the money?";
+			mes "Dije que aceptaría monedas humanas solo por ti, ¿y todavía no quieres gastar el dinero?";
 		else
-			mes "You really don't expect to get your hands on a masterpiece for nothing, do you?";
+			mes "No esperabas conseguir una obra maestra gratis, ¿verdad?";
 		close;
 	}
-	mes "[Quiver Maker]";
-	mes "Hey, here you are.";
-	mes "There is ^3131FFsomething you need to know^000000 - try to remember it.";
-	mes "^FF0000You can't use quivers when your encumbrance is over 70%.^000000";
-	mes "You'd better keep that in mind, or you might be in trouble later.";
+	mes "[Hacedor de Carcajes]";
+	mes "Oye, aquí tienes.";
+	mes "Hay ^3131FFalgo que necesitas saber^000000: trata de recordarlo.";
+	mes "^FF0000No puedes usar carcajes cuando tu sobrecarga supera el 70%.^000000";
+	mes "Más te vale tenerlo en mente, o podrías meterte en problemas después.";
 	set Zeny, Zeny-.@arrow_zeny01;
 	delitem .@item_req,.@arrows_used;
 	getitem getarg(3),.@quiver;

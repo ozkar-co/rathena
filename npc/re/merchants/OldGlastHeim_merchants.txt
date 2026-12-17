@@ -1,3 +1,4 @@
+//===== Traduccion ES neutro LATAM (tuteo), Latin-1.
 //===== rAthena Script =======================================
 //= Enchants NPCs.
 //===== Description: =========================================
@@ -9,30 +10,30 @@
 
 // Merchant
 //============================================================
-glast_01,210,273,5	script	Hugin's Butler#pa0829	1_F_04,{
+glast_01,210,273,5	script	Mayordomo de Hugin#pa0829	1_F_04,{
 	disable_items;
 	if (MaxWeight - Weight < 1000) {
-		mes "Your bag is too heavy. Reduce some weight and come back.";
+		mes "Tubag es demasiado pesado. Reducir algo de peso y volver.";
 		close;
 	}
-	mes "[Hugin's Butler]";
+	mes "[El mayordomo de Hugin]";
 	mes "Bring Temporal Crystal items for various Temporal boots items. Pick something you want.";
 	next;
-	switch( select( "Cancel", "Buy Temporal Boots (Need 1 Temporal Crystal)", "Upgrade Temporal Boots (Need 5 Temporal Crystals)", "Upgrade Modified Boots (Need 5 Temporal Crystals)" ) ) {
+	switch( select( "Cancelarar", "Buy Temporal Boots (Need 1 Temporal Crystal)", "Upgrade Temporal Boots (Need 5 Temporal Crystals)", "Upgrade Modified Boots (Need 5 Temporal Crystals)" ) ) {
 	case 1:
-		mes "[Hugin's Butler]";
-		mes "Come back whenever you want.";
+		mes "[El mayordomo de Hugin]";
+		mes "Vuelve cuando quieras.";
 		close;
 	case 2:
 		if (countitem(6607) > 0) {
-			mes "[Hugin's Butler]";
-			mes "Take these Temporal Boots. We can upgrade your Temporal Boots with 5 Temporal Crystals.";
+			mes "[El mayordomo de Hugin]";
+			mes "Toma estas Botas Temporales. Podemos mejorar sus Botas Temporales con 5 Cristales Temporales.";
 			delitem 6607,1;// Temporal_Crystal
 			getitem 2499,1;// Temporal_Boots
 			close;
 		}
-		mes "[Hugin's Butler]";
-		mes "You need more Temporal Crystals. Come back when you get some more Temporal Crystals during your travel through Old Glast Heim.";
+		mes "[El mayordomo de Hugin]";
+		mes "Necesitasmore Cristales Temporales. Vuelve cuando consigas más Cristales Temporales durante tu viaje por Old Glast Heim.";
 		close;
 	case 3:
 		setarray .@equip_type[0],
@@ -54,41 +55,41 @@ glast_01,210,273,5	script	Hugin's Butler#pa0829	1_F_04,{
 		break;
 	}
 	if (!getequipisequiped(EQI_SHOES)) {
-		mes "[Hugin's Butler]";
-		mes "Only the item you are wearing can be upgraded.";
-		mes "Wear the ^0000FFTemporal Boots^000000 you want to upgrade, and then talk to me once again.";
+		mes "[El mayordomo de Hugin]";
+		mes "Sólo el elemento que llevas se puede actualizar.";
+		mes "Usar las botas temporales seleccionadas 14 de confianza que quieres actualizar, y luego hablar conmigo una vez más.";
 		close;
 	}
 	if (getequipid(EQI_SHOES) != 2499) {
-		mes "[Hugin's Butler]";
-		mes "You are not wearing the Temporal Boots. Talk to me once you're wearing them.";
+		mes "[El mayordomo de Hugin]";
+		mes "No estás usando las Botas Temporales. Háblame una vez que los lleves.";
 		close;
 	}
 	if (countitem(6607) < 5) {
-		mes "[Hugin's Butler]";
-		mes "Not enough Temporal Crystals. You need 5 Temporal Crystals to upgrade your item.";
+		mes "[El mayordomo de Hugin]";
+		mes "Not enough Temporal Crystals. Necesitas5 Temporal Crystals to upgrade your item.";
 		close;
 	}
-	mes "[Hugin's Butler]";
-	mes "You can trade ^0000FF1 Temporal Boots and 5 Temporal Crystals^000000 for 1 of the following items. ^FF0000Previous refine rate will not be retained with these new ones^000000.";
+	mes "[El mayordomo de Hugin]";
+	mes "Puede cambiar ^0000FF1 Botas Temporales y 5 Cristales Temporales^000000 para 1 de los siguientes elementos.  La tasa de refinamiento anterior no se mantendrá con estos nuevos ^000000.";
 	next;
-	.@s = select( "Cancel", "Str Boots", "Int Boots", "Agi Boots", "Vit Boots", "Dex Boots", "Luk Boots" ) - 2;
+	.@s = select( "Cancelarar", "Str Boots", "Int Boots", "Agi Boots", "Vit Boots", "Dex Boots", "Luk Boots" ) - 2;
 	if (.@s == -1) {
-		mes "[Hugin's Butler]";
-		mes "Come back anytime you want.";
+		mes "[El mayordomo de Hugin]";
+		mes "Vuelve cuando quieras. quieres.";
 		close;
 	}
 	setarray .@type$[0], "Strength", "Intelligence", "Agility", "Vitality", "Dexterity", "Lucky";
-	mes "[Hugin's Butler]";
-	mes "Are you sure about buying Temporal ^FF0000" + .@type$[.@s] + "^000000 Boots? There's no refunds.";
+	mes "[El mayordomo de Hugin]";
+	mes "¿Estás seguro de comprar Temporal ^FF0000" + .@type$[.@s] + "^000000 Boots? There's no refunds.";
 	next;
-	if (select( "Think again", "Yes, I am sure." ) == 1) {
-		mes "[Hugin's Butler]";
-		mes "Ok, come back again when you are sure.";
+	if (select( "Piensa de nuevo", "Sí, I am sure." ) == 1) {
+		mes "[El mayordomo de Hugin]";
+		mes "Vuelve cuando estés seguro.";
 		close;
 	}
-	mes "[Hugin's Butler]";
-	mes "The boots have been upgraded as you want.";
+	mes "[El mayordomo de Hugin]";
+	mes "Las botas han sido actualizadas como quieras.";
 	if (getequipid(EQI_SHOES) == 2499) {
 		delequip EQI_SHOES;
 		delitem 6607,5;// Temporal_Crystal
@@ -99,48 +100,48 @@ glast_01,210,273,5	script	Hugin's Butler#pa0829	1_F_04,{
 
 // Enchant and Socket NPC
 //============================================================
-glast_01,212,273,4	script	Hugin's Magician#pa0829	1_F_01,{
+glast_01,212,273,4	script	Mago de Hugin#pa0829	1_F_01,{
 	disable_items;
 	if (MaxWeight - Weight < 1000) {
-		mes "Your bag is too heavy. Reduce some weight and come back.";
+		mes "Tubag es demasiado pesado. Reducir algo de peso y volver.";
 		close;
 	}
-	mes "[Hugin's Magician]";
-	mes "So you came to enchant the Temporal Boots. Be aware that Boots with sockets cannot be enchanted, and this upgrade is only possible for the boots you are wearing.";
+	mes "[El Mago de Hugin]";
+	mes "Así que viniste a encantar las Botas Temporales. Tenga en cuenta que las Botas con sockets no pueden ser encantadas, y esta actualización sólo es posible para las botas que está usando.";
 	next;
-	if (select( "How does the enchanting work?", "Give effect to my Temporal Boots" ) == 1) {
-		mes "[Hugin's Magician]";
-		mes "You can keep obtain ^0000FFCoagulated Spell^000000 through your travel times.";
+	if (select( "¿Cómo funciona el encantador?", "Give effect to my Temporal Boots" ) == 1) {
+		mes "[El Mago de Hugin]";
+		mes "Tú puede mantener la obtención de los títulos seleccionados.";
 		next;
-		mes "[Hugin's Magician]";
-		mes "I can enchant your Temporal Boots items depands on the amount of that item. ^0000FFNot normal type boots^000000. Only possible for those 6 expanded version boots.";
+		mes "[El Mago de Hugin]";
+		mes "Puedo encantar sus botas temporales artículos depandillas en la cantidad de ese artículo. ^0000FFNo las botas normales^000000. Sólo es posible para las 6 botas de versión ampliadas.";
 		next;
-		mes "[Hugin's Magician]";
-		mes "But, once you put a socket into the item, you cannot enchant it. Make sure to remember that.";
+		mes "[El Mago de Hugin]";
+		mes "Pero, una vez que pones una toma en el elemento, no puedes encantarla. Asegúrate de recordar eso.";
 		next;
-		mes "[Hugin's Magician]";
-		mes "I don't give out effect randomly. You can pick which effect you want for the item.";
+		mes "[El Mago de Hugin]";
+		mes "No doy efecto al azar. Puedes elegir el efecto que quieras para el artículo.";
 		next;
-		mes "[Hugin's Magician]";
-		mes "Of course it is for 4th slot only. You can have small effect at the start, and then the effect gets stronger.";
+		mes "[El Mago de Hugin]";
+		mes "Por supuesto que es para la cuarta ranura solamente. Tú puede tener un efecto pequeño al principio, y luego el efecto se fortalece.";
 		next;
-		mes "[Hugin's Magician]";
-		mes "To get to the final option upgrade, it will require way more Coagulated Spell items. Don't forget that.";
+		mes "[El Mago de Hugin]";
+		mes "Para llegar a la actualización de la opción final, necesitará mucho más artículos Coagulated Spell. No olvides eso.";
 		next;
-		mes "[Hugin's Magician]";
-		mes "Once the 4th slot completes the best option, you get to have a random bonus effect to the 3rd slot. With.. certain payment~";
+		mes "[El Mago de Hugin]";
+		mes "Una vez que la cuarta ranura completa la mejor opción, tú consigue tener un efecto de bonificación aleatoria a la tercera ranura. Con... cierto pago";
 		next;
-		mes "[Hugin's Magician]";
-		mes "Also, you don't lose the item even if the enchant fails, we also guarantee keeping card and refine rate. But we can't initialize enchanting.";
+		mes "[El Mago de Hugin]";
+		mes "Además, tú no pierde el artículo incluso si el encantador falla, también garantizamos la tarjeta de mantenimiento y la tasa de refinación. Pero no podemos inicializar encantador.";
 		next;
-		mes "[Hugin's Magician]";
+		mes "[El Mago de Hugin]";
 		mes "Phew...";
-		mes "Anyways, that's all for basic enchant information. Now you should see for yourself.";
+		mes "De todos modos, eso es todo para información básica encantada. Ahora deberías ver por ti mismo.";
 		close;
 	}
 	if (!getequipisequiped(EQI_SHOES)) {
-		mes "[Hugin's Magician]";
-		mes "Are you wearing the item?";
+		mes "[El Mago de Hugin]";
+		mes "¿Estás usando el artículo?";
 		close;
 	}
 	.@equip_id = getequipid(EQI_SHOES);
@@ -175,20 +176,20 @@ glast_01,212,273,4	script	Hugin's Magician#pa0829	1_F_01,{
 		.@equip_refine = getequiprefinerycnt(EQI_SHOES);
 
 		if (.@card[2] > 0) {
-			mes "[Hugin's Magician]";
-			mes "These boots have already passed the enchanting limit. We can't enchant them any more.";
+			mes "[El Mago de Hugin]";
+			mes "Estas botas ya han pasado el límite encantador. Ya no podemos encantarlos.";
 			close;
 		}
 		if (.@card[3] == 0) {// 4th slot 1st try enchanting
 			.@cost = .@enchant_cost[0];
-			mes "[Hugin's Magician]";
-			mes "Want to enchant ^0000FF" + .@equip_name$ + "^000000?";
-			mes "For the 1st enchanting, you need ^0000FF" + .@cost + "^000000 Coagulated Spell items.";
+			mes "[El Mago de Hugin]";
+			mes "Quieres encantar ^0000FF" + .@equip_name$ + "^000000?";
+			mes "Para el primer encantador, necesitas ^0000FF" + .@cost + "^000000 Coagulated Spell items.";
 			next;
 			.@s = select( "Quit", "Fighting Spirit", "Archery", "Spell", "Vitality", "Attack Speed", "Lucky" ) - 2;
 			if (.@s == -1) {
-				mes "[Hugin's Magician]";
-				mes "Ok, come back when you are ready.";
+				mes "[El Mago de Hugin]";
+				mes "Ok, vuelve cuando estés listo.";
 				close;
 			}
 			.@card[3] = .@enchant_1[.@s];
@@ -202,34 +203,34 @@ glast_01,212,273,4	script	Hugin's Magician#pa0829	1_F_01,{
 					break;
 			}
 			if (.@enchant_num == 5) {
-				mes "[Hugin's Magician]";
-				mes "Something wrong happened.";
+				mes "[El Mago de Hugin]";
+				mes "Ha pasado algo malo.";
 				close;
 			}
 			.@cost = .@enchant_cost[.@enchant_num];
 
-			mes "[Hugin's Magician]";
+			mes "[El Mago de Hugin]";
 			if (.@enchant_num == 4) {
 				.@card[2] = callfunc("F_Rand",4875,4876,4877,4878,4879,4880);// Bear's_Power, Runaway_Magic, Speed_Of_Light, Muscle_Fool, Hawkeye, Lucky_Day
 				.@string$ = "^990000Bonus effect ^000000 upgrade.";
-				mes "4th slot is already upgraded to the final option. Would you like a random bonus effect for the 3rd slot? You need ^0000ff" + .@cost + "^000000 Coagulated Spell items.";
+				mes "4a ranura ya se actualiza a la opción final. ¿Te gustaría un efecto de bonificación al azar para la tercera ranura? Necesitas ^0000ff" + .@cost + "^000000 Coagulated Spell items.";
 			}
 			else {
 				.@number = .@enchant_num + 1;
 				.@card[3] = getd( ".@enchant_" + (.@enchant_num+1) + "[" + .@enchant_type + "]" );
 				.@string$ = "enchant number ^630000" + .@number + "^000000.";
-				mes "Enchanting ^0000FF" + .@equip_name$ + "^000000's 4th slot as ^0000FF" + .@number + "^000000 level effect. Requires ^0000FF" + .@cost + "^000000 Coagulated Spell items.";
+				mes "Encantador" + .@equip_name$ + "^000000's 4th slot as ^0000FF" + .@number + "^000000 level effect. Requires ^0000FF" + .@cost + "^000000 Coagulated Spell items.";
 			}
 			next;
 			if (select("Quit","Effect Upgrade!") == 1) {
-				mes "[Hugin's Magician]";
-				mes "Ok, come back when you are ready.";
+				mes "[El Mago de Hugin]";
+				mes "Ok, vuelve cuando estés listo.";
 				close;
 			}
 		}
 		if (countitem(6608) < .@cost) {
-			mes "[Hugin's Magician]";
-			mes "Hmm, you are missing " + (.@cost - countitem(6608)) + " Coagulated Spell items. Go get more, and then we can talk about more enchants.";
+			mes "[El Mago de Hugin]";
+			mes "Hmm, te estás perdiendo" + (.@cost - countitem(6608)) + " Coagulated Spell items. Go get more, and then we can talk about more enchants.";
 			close;
 		}
 		specialeffect2 EF_REPAIRWEAPON;
@@ -240,41 +241,41 @@ glast_01,212,273,4	script	Hugin's Magician#pa0829	1_F_01,{
 			close;
 
 		delequip EQI_SHOES;
-		mes "[Hugin's Magician]";
-		mes "Trying for " + .@string$;
+		mes "[El Mago de Hugin]";
+		mes "Intentando" + .@string$;
 		getitem2 .@equip_id,1,1,.@equip_refine,0,0,0,.@card[2],.@card[3];
 		close;
 	default:
-		mes "[Hugin's Magician]";
-		mes "This is not the right item for this enchant.";
+		mes "[El Mago de Hugin]";
+		mes "Esto no es el elemento adecuado para este encantador.";
 		mes "Remember, only those 6 types of Temporal Boots are available for enchanting.";
 		close;
 	}
 }
 
-glast_01,210,270,0	script	Hugin's Craftsman#pa0829	4_F_JOB_BLACKSMITH,{
+glast_01,210,270,0	script	Artesano de Hugin#pa0829	4_F_JOB_BLACKSMITH,{
 	disable_items;
 	if (MaxWeight - Weight < 1000) {
-		mes "Your bag is too heavy. Reduce some weight and come back.";
+		mes "Tubag es demasiado pesado. Reducir algo de peso y volver.";
 		close;
 	}
-	mes "[Hugin's Craftsman]";
-	mes "That Magician always says that enchanting Temporal Boots is the best. But, I think quite different.";
+	mes "[El artesano de Hugin]";
+	mes "Ese mago siempre dice que las botas temporales encantadoras son las mejores. Pero, creo que es muy diferente.";
 	next;
-	mes "[Hugin's Craftsman]";
-	mes "I think putting a slot into the item would be the best. Even with some risk of failing.";
+	mes "[El artesano de Hugin]";
+	mes "Creo que poner una ranura en el artículo sería el mejor. Incluso con algún riesgo de fracasar.";
 	next;
-	mes "[Hugin's Craftsman]";
-	mes "Bring me ^0000FF5 Temporal Crystals^000000, and I will try to put a slot into your advanced Temporal Boots. But, it's possible to ^FF0000fail and break the item^000000. Is that ok?";
+	mes "[El artesano de Hugin]";
+	mes "Tráeme ^0000FF5 Cristales Temporales^000000, y trataré de poner una ranura en sus Botas Temporales avanzadas. Pero, es posible ^FF0000fail y romper el ^000000. ¿Está bien?";
 	next;
-	if (select( "Cancel", "Take the risk and try to add a slot" ) == 1) {
-		mes "[Hugin's Craftsman]";
-		mes "Ok, come back anytime you want.";
+	if (select( "Cancelarar", "Take the risk and try to add a slot" ) == 1) {
+		mes "[El artesano de Hugin]";
+		mes "Ok, vuelve cuando quieras.";
 		close;
 	}
 	if (!getequipisequiped(EQI_SHOES)) {
-		mes "[Hugin's Craftsman]";
-		mes "Are you sure you are wearing the item?";
+		mes "[El artesano de Hugin]";
+		mes "¿Seguro que llevas el artículo?";
 		close;
 	}
 	.@equip_id = getequipid(EQI_SHOES);
@@ -293,33 +294,33 @@ glast_01,210,270,0	script	Hugin's Craftsman#pa0829	4_F_JOB_BLACKSMITH,{
 	case 22111:	callsub( S_Slot,22117 );	// Modified_DEX_Boots
 	case 22112:	callsub( S_Slot,22118 );	// Modified_LUK_Boots
 	default:
-		mes "[Hugin's Craftsman]";
-		mes "This is not it! We need ^0000FFAdvanced Temporal Boots^000000 items! The item ^0000FFwith a stat effect and without a slot^000000!";
+		mes "[El artesano de Hugin]";
+		mes "¡Esto no es! ¡Necesitamos ^0000FF Botas Temporales Avanzadas^000000 artículos! El artículo ^0000FFcon un efecto stat y sin una ranura^000000!";
 		close;
 	}
 
 S_Slot:
 	.@equip_id = getequipid(EQI_SHOES);
-	mes "[Hugin's Craftsman]";
-	mes "And ^FF0000all enchant or refine rates will be lost if you fail this.^000000";
-	mes "Still want to risk it?";
+	mes "[El artesano de Hugin]";
+	mes "Y ^FF0000 todas las tarifas encantadoras o refinadas se perderán si fallas esto. ^000000";
+	mes "¿Aún quieres arriesgarte?";
 	next;
-	if (select( "Cancel", "I am ok with it!" ) == 1) {
-		mes "[Hugin's Craftsman]";
-		mes "Ok, come back anytime you want.";
+	if (select( "Cancelarar", "I am ok with it!" ) == 1) {
+		mes "[El artesano de Hugin]";
+		mes "Ok, vuelve cuando quieras.";
 		close;
 	}
-	mes "[Hugin's Craftsman]";
+	mes "[El artesano de Hugin]";
 	mes "Once again, ^FF0000That Magician won't enchant any item with a slot.^000000";
-	mes "Still want to proceed?";
+	mes "¿Todavía quieres proceder?";
 	next;
-	if (select( "Cancel", "I understand. Try to slot it." ) == 1) {
-		mes "[Hugin's Craftsman]";
-		mes "Ok, come back anytime you want.";
+	if (select( "Cancelarar", "I understand. Try to slot it." ) == 1) {
+		mes "[El artesano de Hugin]";
+		mes "Ok, vuelve cuando quieras.";
 		close;
 	}
 	if (countitem(6607) < 5) {
-		mes "[Hugin's Craftsman]";
+		mes "[El artesano de Hugin]";
 		mes "You must bring ^0000FF5 Temporal Crystal items^000000. Nothing is free you know...";
 		close;
 	}
@@ -327,13 +328,13 @@ S_Slot:
 	if (getequipid(EQI_SHOES) == .@equip_id) {
 		delequip EQI_SHOES;
 		if (rand(1,100) < 50) {
-			mes "[Hugin's Craftsman]";
-			mes "Arrggg, we failed. Better luck next time.";
+			mes "[El artesano de Hugin]";
+			mes "Arrggg, fallamos. Mejor suerte la próxima vez.";
 			specialeffect2 EF_PHARMACY_FAIL;
 			close;
 		}
-		mes "[Hugin's Craftsman]";
-		mes "Successful! Here you go.";
+		mes "[El artesano de Hugin]";
+		mes "¡Con éxito! Aquí tienes.";
 		specialeffect2 EF_MAXPOWER;
 		getitem getarg(0),1;
 	}
@@ -341,10 +342,10 @@ S_Slot:
 }
 
 // Temporal shoes slotted - npc enchant
-glast_01,184,283,4	script	Dark magic master#pa082	1_F_01,{
+glast_01,184,283,4	script	Maestro magia oscura#pa082	1_F_01,{
 	disable_items;
 	if ((MaxWeight - Weight) < 1000) {
-		mes "Your bag is too heavy. Reduce some weight and come back.";
+		mes "Tubag es demasiado pesado. Reducir algo de peso y volver.";
 		close;
 	}
 	if (checkweight(1201,1) == 0) {
@@ -356,24 +357,24 @@ glast_01,184,283,4	script	Dark magic master#pa082	1_F_01,{
 	.@polluted_id = 6755;// Polluted_Spell
 	.@cost_zeny = 100000;
 
-	mes "[Dark magic master]";
-	mes "I deal with the Temporal Boots with socket only.";
+	mes "[Maestro mágico oscuro]";
+	mes "Yo me encargo de las Botas Temporales con sólo socket.";
 	next;
-	if (select( "How does the enchanting work?", "Give effect to my Temporal Boots" ) == 1) {
-		mes "[Dark magic master]";
-		mes "You should ask Hugin's magic master all the basic things. I want deeper conversation about enchating work.";
+	if (select( "¿Cómo funciona el encantador?", "Give effect to my Temporal Boots" ) == 1) {
+		mes "[Maestro mágico oscuro]";
+		mes "Deberías preguntarle al maestro mágico de Hugin todas las cosas básicas. Quiero una conversación más profunda sobre el trabajo.";
 		next;
-		mes "[Dark magic master]";
-		mes "I need 4 items. ^0000ff" + callfunc("F_InsertComma",.@cost_zeny) + ", " + getitemname(.@polluted_id) + ", " + getitemname(.@coagulated_id) + ", Temporal Boots(Socket) Series^000000. If you don't have any of these, I cannot help you.";
+		mes "[Maestro mágico oscuro]";
+		mes "Necesito 4 artículos. ^0000ff" + callfunc("F_InsertComma",.@cost_zeny) + ", " + getitemname(.@polluted_id) + ", " + getitemname(.@coagulated_id) + ", Temporal Boots(Socket) Series^000000. If you don't have any of these, I cannot help you.";
 		next;
-		mes "[Dark magic master]";
+		mes "[Maestro mágico oscuro]";
 		mes "It's my small hobby.. To enchant Socketed Temporal Boots using polluted and coagulated spell.";
 		next;
-		mes "[Dark magic master]";
-		mes "Of course, you must cope with bigger risk of destruction whenever you'd like to enchant again and again.";
+		mes "[Maestro mágico oscuro]";
+		mes "Por supuesto, tú debe hacer frente al mayor riesgo de destrucción cuando quiera encantar una y otra vez.";
 		next;
-		mes "[Dark magic master]";
-		mes "The enchant order is same as Hugin's magic master's enchantment. Please refer to his explanation.";
+		mes "[Maestro mágico oscuro]";
+		mes "El orden de encantamiento es el mismo que el del maestro de magia de Hugin. Consulta su explicación.";
 		close;
 	}
 	.@equip_id = getequipid(EQI_SHOES);
@@ -393,12 +394,12 @@ glast_01,184,283,4	script	Dark magic master#pa082	1_F_01,{
 	case 22118:	// Modified_Luk_Boots_
 		break;
 	case -1:
-		mes "[Dark magic master]";
-		mes "Are you wearing the item?";
+		mes "[Maestro mágico oscuro]";
+		mes "¿Estás usando el artículo?";
 		close;
 	default:
-		mes "[Dark magic master]";
-		mes "This is not the right item for this enchant. Remember, only those 6 types of Temporal Boots with socket are available for hidden enchanting..";
+		mes "[Maestro mágico oscuro]";
+		mes "Esto no es el elemento adecuado para este encantador. Recuerde, sólo los 6 tipos de Botas Temporales con socket están disponibles para el encantamiento oculto..";
 		close;
 	}
 	// enchants ID
@@ -425,22 +426,22 @@ glast_01,184,283,4	script	Dark magic master#pa082	1_F_01,{
 	.@equip_refine = getequiprefinerycnt(EQI_SHOES);
 
 	if (.@card[2] > 0) {
-		mes "[Dark magic master]";
-		mes "These boots have already passed the enchanting limit. We can't enchant them any more.";
+		mes "[Maestro mágico oscuro]";
+		mes "Estas botas ya han pasado el límite encantador. Ya no podemos encantarlos.";
 		close;
 	}
 	if (.@card[3] == 0) {// 4th slot 1st try enchanting
 		.@amount_coag = .@en_amount_coag[0];
 		.@amount_poll = .@en_amount_polluted[0];
 
-		mes "[Dark magic master]";
-		mes "Want to enchant ^0000ff" + .@equip_name$ + " (Socket)^000000? For the 1st enchanting, you need ^0000ff" + .@amount_poll + " " + getitemname(.@polluted_id) + ", " + .@amount_coag + " " + getitemname(.@coagulated_id) + ", and " + callfunc("F_InsertComma",.@cost_zeny) + " zeny^000000.";
-		mes "It has some risk of failing..";
+		mes "[Maestro mágico oscuro]";
+		mes "Quieres encantar ^0000ff" + .@equip_name$ + " (Socket)^000000? For the 1st enchanting, you need ^0000ff" + .@amount_poll + " " + getitemname(.@polluted_id) + ", " + .@amount_coag + " " + getitemname(.@coagulated_id) + ", and " + callfunc("F_InsertComma",.@cost_zeny) + " zeny^000000.";
+		mes "Tiene algún riesgo de fallar ..";
 		next;
 		.@s = select( "Quit", "Fighting Spirit", "Archery", "Spell", "Vitality", "Attack Speed", "Lucky" ) - 2;
 		if (.@s == -1) {
-			mes "[Dark magic master]";
-			mes "Ok, come back when you are ready.";
+			mes "[Maestro mágico oscuro]";
+			mes "Ok, vuelve cuando estés listo.";
 			close;
 		}
 		.@card[3] = .@enchant_1[.@s];
@@ -455,45 +456,45 @@ glast_01,184,283,4	script	Dark magic master#pa082	1_F_01,{
 				break;
 		}
 		if (.@num == 5) {
-			mes "[Dark magic master]";
-			mes "Something wrong happened.";
+			mes "[Maestro mágico oscuro]";
+			mes "Ha pasado algo malo.";
 			close;
 		}
 		.@amount_coag = .@en_amount_coag[.@num];
 		.@amount_poll = .@en_amount_polluted[.@num];
 
-		mes "[Dark magic master]";
+		mes "[Maestro mágico oscuro]";
 		if (.@num == 4) {
 			.@card[2] = callfunc("F_Rand",4875,4876,4877,4878,4879,4880);// Bear's_Power, Runaway_Magic, Speed_Of_Light, Muscle_Fool, Hawkeye, Lucky_Day
 			.@string$ = "^990000 Bonus effect ^000000 upgrade.";
-			mes "Would you like a random bonus effect for the 3rd slot? You need ^0000ff" + .@amount_poll + " " + getitemname(.@polluted_id) + ", " + .@amount_coag + " " + getitemname(.@coagulated_id) + ", and " + callfunc("F_InsertComma",.@cost_zeny) + " zeny^000000. But it has high risk of failing..";
+			mes "¿Quieres un efecto bonus aleatorio para la 3.ª ranura? Necesitas ^0000ff" + .@amount_poll + " " + getitemname(.@polluted_id) + ", " + .@amount_coag + " " + getitemname(.@coagulated_id) + ", and " + callfunc("F_InsertComma",.@cost_zeny) + " zeny^000000. But it has high risk of failing..";
 		}
 		else {
 			.@level = .@num + 1;
 			.@card[3] = getd( ".@enchant_" + (.@num+1) + "[" + .@type + "]" );
 			.@string$ = "enchant number ^990000" + .@level + "^000000.";
-			mes "Enchanting ^0000ff" + .@equip_name$ + " (Socket)^000000's 4th slot as ^0000ff" + .@level + "^000000 level effect. Requires ^0000ff" + .@amount_poll + " " + getitemname(.@polluted_id) + ", " + .@amount_coag + " " + getitemname(.@coagulated_id) + ", and " + callfunc("F_InsertComma",.@cost_zeny) + " z^000000. It has some risk of failing..";
+			mes "Encantador 0ff" + .@equip_name$ + " (Socket)^000000's 4th slot as ^0000ff" + .@level + "^000000 level effect. Requires ^0000ff" + .@amount_poll + " " + getitemname(.@polluted_id) + ", " + .@amount_coag + " " + getitemname(.@coagulated_id) + ", and " + callfunc("F_InsertComma",.@cost_zeny) + " z^000000. Tiene algún riesgo de fallar ..";
 		}
 		next;
 		if (select( "Quit", "Effect Upgrade!" ) == 1) {
-			mes "[Dark magic master]";
-			mes "Ok, come back when you are ready.";
+			mes "[Maestro mágico oscuro]";
+			mes "Ok, vuelve cuando estés listo.";
 			close;
 		}
 	}
 	if (countitem(.@coagulated_id) < .@amount_coag) {
-		mes "[Dark magic master]";
-		mes "Hmm, you are missing " + (.@amount_coag - countitem(.@coagulated_id)) + " " + getitemname(.@coagulated_id) + " items. Go get more, and then we can talk about more enchants.";
+		mes "[Maestro mágico oscuro]";
+		mes "Hmm, te estás perdiendo" + (.@amount_coag - countitem(.@coagulated_id)) + " " + getitemname(.@coagulated_id) + " items. Go get more, and then we can talk about more enchants.";
 		close;
 	}
 	if (countitem(.@polluted_id) < .@amount_poll) {
-		mes "[Dark magic master]";
-		mes "Hmm, you are missing " + (.@amount_poll - countitem(.@polluted_id)) + " " + getitemname(.@polluted_id) + " items. Go get more, and then we can talk about more enchants.";
+		mes "[Maestro mágico oscuro]";
+		mes "Hmm, te estás perdiendo" + (.@amount_poll - countitem(.@polluted_id)) + " " + getitemname(.@polluted_id) + " items. Go get more, and then we can talk about more enchants.";
 		close;
 	}
 	if (Zeny < .@cost_zeny) {
-		mes "[Dark magic master]";
-		mes "You must bring ^0000ff" + callfunc("F_InsertComma",.@cost_zeny) + " zeny^000000. Nothing is free you know...";
+		mes "[Maestro mágico oscuro]";
+		mes "Debes traer" + callfunc("F_InsertComma",.@cost_zeny) + " zeny^000000. Nothing is free you know...";
 		close;
 	}
 	delitem .@coagulated_id, .@amount_coag;
@@ -507,13 +508,13 @@ glast_01,184,283,4	script	Dark magic master#pa082	1_F_01,{
 	delequip EQI_SHOES;
 	if (.@chances[.@num] < rand(1,100)) {
 		specialeffect2 EF_LORD;
-		mes "[Dark magic master]";
-		mes "Arrggg, we failed. Better luck next time.";
+		mes "[Maestro mágico oscuro]";
+		mes "Arrggg, fallamos. Mejor suerte la próxima vez.";
 		close;
 	}
 	specialeffect2 EF_REPAIRWEAPON;
-	mes "[Hugin's Magician]";
-	mes "Trying for " + .@string$;
+	mes "[El Mago de Hugin]";
+	mes "Intentando" + .@string$;
 	getitem2 .@equip_id,1,1,.@equip_refine,0,0,0,.@card[2],.@card[3];
 	close;
 }
@@ -522,7 +523,7 @@ glast_01,184,283,4	script	Dark magic master#pa082	1_F_01,{
 glast_01,216,292,5	script	Portrait collector#0002	4_M_OILMAN,{
 	disable_items;
 	if ((MaxWeight - Weight) < 1000) {
-		mes "Your bag is too heavy. Reduce some weight and come back.";
+		mes "Tubag es demasiado pesado. Reducir algo de peso y volver.";
 		close;
 	}
 	if (checkweight(1201,1) == 0) {
@@ -534,16 +535,16 @@ glast_01,216,292,5	script	Portrait collector#0002	4_M_OILMAN,{
 	.@white_card = 4608;		// White_Knightage_Card
 	.@khalitzburg_card = 4609;	// Khaliz_Knightage_Card
 
-	mes "[Portrait collector]";
-	mes "I have been collecting portraits for an year already. Now it's time to show people my collection.";
+	mes "[Colector de retratos]";
+	mes "Llevo un año recogiendo retratos. Ahora es el momento de mostrar a la gente mi colección.";
 	next;
-	mes "[Portrait collector]";
-	mes "Hey, do you have a lot of " + getitemname(.@polluted_id) + " or " + getitemname(.@coagulated_id) + "? If so, why don't you trade a nice portrait that I have?";
+	mes "[Colector de retratos]";
+	mes "Hey, tienes un montón de" + getitemname(.@polluted_id) + " or " + getitemname(.@coagulated_id) + "? If so, why don't you trade a nice portrait that I have?";
 	next;
-	switch( select( "Cancel", "Exchange for " + getitemname(.@white_card), "Exchange for " + getitemname(.@khalitzburg_card) ) ) {
+	switch( select( "Cancelarar", "Cambio for " + getitemname(.@white_card), "Cambio for " + getitemname(.@khalitzburg_card) ) ) {
 	case 1:
-		mes "[Portrait collector]";
-		mes "Well, OK. Come back when you are ready.";
+		mes "[Colector de retratos]";
+		mes "Bueno, está bien. Vuelve cuando estés listo.";
 		close;
 	case 2:
 		.@reward_id = .@white_card;
@@ -556,17 +557,17 @@ glast_01,216,292,5	script	Portrait collector#0002	4_M_OILMAN,{
 		.@amount_polluted = 100;
 		break;
 	}
-	mes "[Portrait collector]";
-	mes "What would you like in exchange for the " + getitemname(.@reward_id) + "?";
+	mes "[Colector de retratos]";
+	mes "¿Qué te gustaría a cambio de la" + getitemname(.@reward_id) + "?";
 	next;
 	if (countitem(.@coagulated_id) < .@amount_coag)
 		.@color$[0] = "^666666";
 	if (countitem(.@polluted_id) < .@amount_polluted)
 		.@color$[1] = "^666666";
-	switch( select( "Cancel", sprintf("%s%s %s^000000", .@color$[0], callfunc("F_InsertComma",.@amount_coag), getitemname(.@coagulated_id)), sprintf("%s%s %s^000000", .@color$[1], callfunc("F_InsertComma",.@amount_polluted), getitemname(.@polluted_id)) ) ) {
+	switch( select( "Cancelarar", sprintf("%s%s %s^000000", .@color$[0], callfunc("F_InsertComma",.@amount_coag), getitemname(.@coagulated_id)), sprintf("%s%s %s^000000", .@color$[1], callfunc("F_InsertComma",.@amount_polluted), getitemname(.@polluted_id)) ) ) {
 	case 1:
-		mes "[Portrait collector]";
-		mes "Well, OK. Come back when you are ready.";
+		mes "[Colector de retratos]";
+		mes "Bueno, está bien. Vuelve cuando estés listo.";
 		close;
 	case 2:
 		.@id = .@coagulated_id;
@@ -578,20 +579,20 @@ glast_01,216,292,5	script	Portrait collector#0002	4_M_OILMAN,{
 		break;
 	}
 	if (countitem(.@id) < .@amount) {
-		mes "[Portrait collector]";
-		mes "Hmm, you don't have enough Spell now. Go get more.";
+		mes "[Colector de retratos]";
+		mes "No tienes suficiente Spell ahora. Ve a buscar más.";
 		close;
 	}
-	mes "[Portrait collector]";
-	mes "Are you sure that you won't regret it?";
+	mes "[Colector de retratos]";
+	mes "¿Seguro que no te arrepentirás?";
 	next;
-	if (select( "Cancel", "Sure" ) == 1) {
-		mes "[Portrait collector]";
-		mes "Well, OK. Come back when you are ready.";
+	if (select( "Cancelarar", "Sure" ) == 1) {
+		mes "[Colector de retratos]";
+		mes "Bueno, está bien. Vuelve cuando estés listo.";
 		close;
 	}
-	mes "[Portrait collector]";
-	mes "Cool, let's make a deal.";
+	mes "[Colector de retratos]";
+	mes "Genial, tenemos un trato.";
 	delitem .@id, .@amount;
 	getitem .@reward_id,1;
 	close;

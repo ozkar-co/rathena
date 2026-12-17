@@ -1,3 +1,4 @@
+//===== Traduccion ES neutro LATAM (tuteo), Latin-1.
 //===== rAthena Script =======================================
 //= HD Refiners
 //===== Description: =========================================
@@ -6,66 +7,66 @@
 //= failure, the equipment is not destroyed; rather, its
 //= refine level decreases by 1. The success rate is identical
 //= to that for Enriched ores.
-//= - "Blacksmith Mighty Hammer" only refines from +7~9.
+//= - "Blacksmith Martillo Poderoso" only refines from +7~9.
 //= - "Basta" only refines from +10 and up.
 //===== Changelog: ===========================================
 //= 1.0 First version. [Euphy]
 //= 1.1 Removed re-roll behavior. [Secret]
 //============================================================
 
-// Blacksmith Mighty Hammer (+7~9) :: cash_smelting79
+// Blacksmith Martillo Poderoso (+7~9) :: cash_smelting79
 //============================================================
 -	script	::MightyHammer	-1,{
 	disable_items;
-	mes "[Blacksmith Mighty Hammer]";
-	mes "Unlike others, I am a blacksmith who refines a very limited number of items.";
-	mes "I refine only items that are ^CC0000+7 to +9^000000.";
+	mes "[Herrero Martillo Poderoso]";
+	mes "A diferencia de otros, soy un herrero que refina una cantidad muy limitada de objetos.";
+	mes "Solo refino objetos que estén entre ^CC0000+7 y +9^000000.";
 	next;
-	mes "[Blacksmith Mighty Hammer]";
-	mes "My specialty is that even if my refining fails, the refine level decreases by 1 without losing the gear. Isn't it great?";
+	mes "[Herrero Martillo Poderoso]";
+	mes "Mi especialidad es que, aunque falle el refinamiento, el nivel de refine baja 1 sin perder el equipo. ¿No es genial?";
 	next;
-	mes "[Blacksmith Mighty Hammer]";
-	mes "So lets kick this into overdrive, what d' ya say? What item do you want to refine?";
+	mes "[Herrero Martillo Poderoso]";
+	mes "Así que vamos a darle con todo, ¿qué dices? ¿Qué objeto quieres refinar?";
 	next;
 	setarray .@indices[1], EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R, EQI_HEAD_MID, EQI_HEAD_LOW;
 	for ( .@i = 1; .@i <= 10; ++.@i )
 		.@menu$ = .@menu$ + ( getequipisequiped(.@indices[.@i]) ? getequipname(.@indices[.@i]) : F_getpositionname(.@indices[.@i]) + "-[Not equipped]" ) + ":";
 	.@part = .@indices[ select(.@menu$) ];
 	if (!getequipisequiped(.@part)) {
-		mes "[Blacksmith Mighty Hammer]";
+		mes "[Herrero Martillo Poderoso]";
 		switch(.@part) {
 		case EQI_HEAD_TOP:
-			mes "I'm a blacksmith, not a hairstylist.";
+			mes "Soy herrero, pecado peluquero.";
 			break;
 		case EQI_ARMOR:
-			mes "With my hammer, I will make you a star of the sky.";
+			mes "Con mi martillo, te haré una estrella del cielo.";
 			break;
 		case EQI_HAND_L:
 		case EQI_HAND_R:
-			mes "Making artificial hands is not my specialty.";
+			mes "Hacer manos artificiales no es mi especialidad.";
 			break;
 		case EQI_GARMENT:
-			mes "Bring out the item so I can refine it!";
+			mes "¡Saca el objeto para que pueda refinarlo!";
 			break;
 		case EQI_SHOES:
-			mes "Where is this foot odor coming from?";
+			mes "¿De dónde viene este olor a pies?";
 			break;
 		case EQI_ACC_L:
 		case EQI_ACC_R:
-			mes "Where is the accessory?";
+			mes "¿Dónde está el accesorio?";
 			break;
 		case EQI_HEAD_MID:
-			mes "What do you want me to refine?";
+			mes "¿Qué quieres que refine?";
 			break;
 		case EQI_HEAD_LOW:
-			mes "Huh? What do you want me to do?";
+			mes "¿Eh? ¿Qué quieres que haga?";
 			break;
 		}
 		close;
 	}
 	if (!getequipisenableref(.@part)) {
-		mes "[Blacksmith Mighty Hammer]";
-		mes "This item can't be refined.";
+		mes "[Herrero Martillo Poderoso]";
+		mes "Este objeto no se puede refinar.";
 		close;
 	}
 	switch( getequiprefinerycnt(.@part) ) {
@@ -79,8 +80,8 @@
 		.@blacksmith_blessing_count = 4;
 		break;
 	default:
-		mes "[Blacksmith Mighty Hammer]";
-		mes "I only handle items with refine levels from +7 to +9.";
+		mes "[Herrero Martillo Poderoso]";
+		mes "Solo objetos con niveles de refine de +7 a +9.";
 		close;
 	}
 
@@ -91,33 +92,33 @@
 	.@price = getequiprefinecost(.@part, REFINE_COST_HD, REFINE_ZENY_COST);
 	.@material = getequiprefinecost(.@part, REFINE_COST_HD, REFINE_MATERIAL_ID);
 
-	mes "[Blacksmith Mighty Hammer]";
-	mes "In order to refine the gear you selected you need ^ff9999" + getitemname(.@material) + "^000000 and 20,000 zeny as a fee.";
-	mes "Do you have them ready?";
+	mes "[Herrero Martillo Poderoso]";
+	mes "Para refinar el equipo que elegiste necesitas ^ff9999" + getitemname(.@material) + "^000000 and 20,000 zeny as a fee.";
+	mes "¿Los tienes listos?";
 	next;
-	if (select("Yes:No") == 2) {
-		mes "[Blacksmith Mighty Hammer]";
-		mes "I will wait until you are ready.";
+	if (select("Sí:No") == 2) {
+		mes "[Herrero Martillo Poderoso]";
+		mes "Esperaré hasta que estés listo.";
 		close;
 	}
 	if (getequippercentrefinery(.@part) < 100) {
-		mes "[Blacksmith Mighty Hammer]";
-		mes "It looks like this item will likely fail to be refined.";
-		mes "Well, even if it fails, it only decreases by 1 refine level.";
-		mes "Would you like to continue refining?";
+		mes "[Herrero Martillo Poderoso]";
+		mes "Parece que este objeto probablemente caee al refinarse.";
+		mes "Bueno, aunque falle, solo baja 1 nivel de refine.";
+		mes "¿Quieres continuar refinando?";
 		next;
 		if (countitem(6635) < .@blacksmith_blessing_count)
-			setarray .@menu$[0], "", "Yes", "Not yet";
+			setarray .@menu$[0], "", "Sí", "Not yet";
 		else {
-			mes "[Blacksmith Mighty Hammer]";
-			mes "Ah! Is it the ^0000ffBlacksmith Blessing^000000?";
-			mes "With the Blacksmith Blessing, the equipment won't vanish if the refine fails!";
+			mes "[Herrero Martillo Poderoso]";
+			mes "¡Ah! ¿Es la ^0000ffBendición del Herrero^000000?";
+			mes "¡Con la Bendición del Herrero, el equipo no desaparecerá si falla el refine!";
 			next;
-			mes "[Blacksmith Mighty Hammer]";
+			mes "[Herrero Martillo Poderoso]";
 			if ( .@itemtype != IT_WEAPON )
-				mes "For +" + getequiprefinerycnt(.@part) + " equipment, refine with^316AC5 " + .@blacksmith_blessing_count + " unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. Do you want use it to refine?";
+				mes "Para +" + getequiprefinerycnt(.@part) + " equipment, refine with^316AC5 " + .@blacksmith_blessing_count + " unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. ¿Quieres usarlo para refinar?";
 			else
-				mes "For +" + getequiprefinerycnt(.@part) + " weapon, refine with^316AC5 " + .@blacksmith_blessing_count + " unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. Do you want use it to refine?";
+				mes "Para +" + getequiprefinerycnt(.@part) + " weapon, refine with^316AC5 " + .@blacksmith_blessing_count + " unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. ¿Quieres usarlo para refinar?";
 			next;
 			setarray .@menu$[0], "Use it to refine", "Refine directly without it", "Don't refine yet";
 		}
@@ -128,14 +129,14 @@
 		case 2:
 			break;
 		case 3:
-			mes "[Blacksmith Mighty Hammer]";
-			mes "Only those who overcome fear of failure will obtain a masterpiece.";
+			mes "[Herrero Martillo Poderoso]";
+			mes "Solo quienes superan el miedo al fracaso obtienen una obra maestra.";
 			close;
 		}
 	}
 	if ((.@bless_who && countitem(6635) < .@blacksmith_blessing_count) || countitem(.@material) == 0 || Zeny < .@price) {
-		mes "[Blacksmith Mighty Hammer]";
-		mes "Didn't you just say you had everything ready?";
+		mes "[Herrero Martillo Poderoso]";
+		mes "¿No acabas de decir que lo tenías todo listo?";
 		close;
 	}
 	if (.@bless_who)
@@ -146,114 +147,114 @@
 	// anti-hack
 	if (callfunc("F_IsEquipIDHack", .@part, .@refineitemid) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]) ||
 		callfunc("F_IsEquipRefineHack", .@part, .@refinerycnt)) {
-		mes "[Blacksmith Mighty Hammer]";
+		mes "[Herrero Martillo Poderoso]";
 		emotion ET_FRET;
-		mes "Wait a second...";
-		mes "Do you think I'm stupid?!";
-		mes "You switched the item while I wasn't looking! Get out of here!";
+		mes "Espera un segundo...";
+		mes "¿¡Crees que soy estúpido?!";
+		mes "¡Cambiaste el objeto mientras no miraba! ¡Fuera de aquí!";
 		close;
 	}
 
-	mes "[Blacksmith Mighty Hammer]";
-	mes "Tac! Tac! Tac!";
+	mes "[Herrero Martillo Poderoso]";
+	mes "¡Tac! ¡Tac! ¡Tac!";
 	if (getequippercentrefinery(.@part, true) > rand(100)) {
 		successrefitem .@part;
 		next;
 		emotion ET_BEST;
-		mes "[Blacksmith Mighty Hammer]";
-		mes "The sound refreshes my mind every time I hear it.";
-		mes "Here, have it. Refine succeeded flawlessly!";
+		mes "[Herrero Martillo Poderoso]";
+		mes "Ese sonido me refresca la mente cada vez que lo oigo.";
+		mes "Toma. ¡El refine tuvo éxito sin fallas!";
 		close;
 	}
 	if (.@bless_who == 1) {
 		specialeffect EF_HOLYHIT;
 		next;
 		emotion ET_HUK;
-		mes "[Blacksmith Mighty Hammer]";
-		mes "What?!!";
+		mes "[Herrero Martillo Poderoso]";
+		mes "¿¡Qué?!!";
 		next;
-		mes "[Blacksmith Mighty Hammer]";
-		mes "Aiya! I am faceless now. HmHm.";
+		mes "[Herrero Martillo Poderoso]";
+		mes "¡Aiya! Ahora estoy sin cara. HmHm.";
 		close;
 	}
 	downrefitem .@part;
 	next;
 	emotion ET_HUK;
-	mes "[Blacksmith Mighty Hammer]";
-	mes "Oops!!";
+	mes "[Herrero Martillo Poderoso]";
+	mes "¡¡Ups!!";
 	next;
-	mes "[Blacksmith Mighty Hammer]";
-	mes "I am sure a person like you would never blame me for a decrease in refine level by 1. Hmm.";
+	mes "[Herrero Martillo Poderoso]";
+	mes "Estoy seguro de que alguien como tú nunca me culparía por bajar 1 nivel de refine. Hmm.";
 	close;
 }
-prt_in,59,54,3	duplicate(MightyHammer)	Mighty Hammer#prt	4_M_DWARF
-morocc_in,65,30,3	duplicate(MightyHammer)	Mighty Hammer#morocc	4_M_DWARF
-payon,148,176,3	duplicate(MightyHammer)	Mighty Hammer#pay	4_M_DWARF
-alberta_in,16,56,3	duplicate(MightyHammer)	Mighty Hammer#alb	4_M_DWARF
-yuno_in01,171,18,3	duplicate(MightyHammer)	Mighty Hammer#yuno	4_M_DWARF
-ein_in01,22,82,3	duplicate(MightyHammer)	Mighty Hammer#ein	4_M_DWARF
-lhz_in02,280,19,3	duplicate(MightyHammer)	Mighty Hammer#lhz	4_M_DWARF
+prt_in,59,54,3	duplicate(MightyHammer)	Martillo Poderoso#prt	4_M_DWARF
+morocc_in,65,30,3	duplicate(MightyHammer)	Martillo Poderoso#morocc	4_M_DWARF
+payon,148,176,3	duplicate(MightyHammer)	Martillo Poderoso#pay	4_M_DWARF
+alberta_in,16,56,3	duplicate(MightyHammer)	Martillo Poderoso#alb	4_M_DWARF
+yuno_in01,171,18,3	duplicate(MightyHammer)	Martillo Poderoso#yuno	4_M_DWARF
+ein_in01,22,82,3	duplicate(MightyHammer)	Martillo Poderoso#ein	4_M_DWARF
+lhz_in02,280,19,3	duplicate(MightyHammer)	Martillo Poderoso#lhz	4_M_DWARF
 
 // iRO NPC locations:
-// payon,174,133,4	duplicate(MightyHammer)	Mighty Hammer#im	4_M_DWARF
+// payon,174,133,4	duplicate(MightyHammer)	Martillo Poderoso#im	4_M_DWARF
 
 // Basta (+10 and up) :: cash_smelting
 //============================================================
 -	script	::Basta	-1,{
 	disable_items;
-	mes "[Basta]";
-	mes "I'm the best Blacksmith in the whole world, Basta.";
-	mes "But I don't provide a normal refine service.";
-	mes "I only refine equipment ^CC0000over +10^000000.";
+	mes "[Bastardo]";
+	mes "Soy el mejor Herrero del mundo entero, Basta.";
+	mes "Pero no ofrezco un servicio de refine normal.";
+	mes "Solo refino equipo ^CC0000sobre +10^000000.";
 	next;
-	mes "[Basta]";
-	mes "Which equipment do you want to refine?";
+	mes "[Bastardo]";
+	mes "¿Qué equipo quieres refinar?";
 	next;
 	setarray .@indices[1], EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R, EQI_HEAD_MID, EQI_HEAD_LOW;
 	for ( .@i = 1; .@i <= 10; ++.@i )
 		.@menu$ = .@menu$ + ( getequipisequiped(.@indices[.@i]) ? getequipname(.@indices[.@i]) : F_getpositionname(.@indices[.@i]) + "-[Unequipped]" ) + ":";
 	.@part = .@indices[ select(.@menu$) ];
 	if (!getequipisequiped(.@part)) {
-		mes "[Basta]";
+		mes "[Bastardo]";
 		switch(.@part) {
 		case EQI_HEAD_TOP:
-			mes "Is your head an equipment?";
+			mes "¿Tu cabeza es un equipo?";
 			break;
 		case EQI_ARMOR:
-			mes "What do you want me to do?";
+			mes "¿Qué quieres que haga?";
 			break;
 		case EQI_HAND_L:
 		case EQI_HAND_R:
-			mes "Making artificial hands is not my specialty.";
+			mes "Hacer manos artificiales no es mi especialidad.";
 			break;
 		case EQI_GARMENT:
-			mes "Do you even know what a robe is?";
+			mes "¿Acaso sabes qué es una túnica?";
 			break;
 		case EQI_SHOES:
-			mes "If you want to refine your feet, don't come to me, try running a marathon.";
+			mes "Si quieres refinar tus pies, no vengas a mí: intenta correr un maratón.";
 			break;
 		case EQI_ACC_L:
 		case EQI_ACC_R:
-			mes "Where is the accessory?";
+			mes "¿Dónde está el accesorio?";
 			break;
 		case EQI_HEAD_MID:
-			mes "Well... I don't see any equipment worth refining.";
+			mes "Bueno... no veo ningún equipo que valga la pena refinar.";
 			break;
 		case EQI_HEAD_LOW:
-			mes "I can't make you smart. Go see a school teacher for that.";
+			mes "No te puedo hacer inteligente. Ve a ver a un maestro de escuela para eso.";
 			break;
 		}
 		close;
 	}
 	if (!getequipisenableref(.@part)) {
-		mes "[Basta]";
-		mes "Even I cannot refine this item. There's no way.";
+		mes "[Bastardo]";
+		mes "Ni siquiera yo puedo refinar este objeto. Sin forma de heno.";
 		close;
 	}
 	.@refine_count = getequiprefinerycnt(.@part);
 	if (.@refine_count < 10) {
-		mes "[Basta]";
-		mes "Haven't I told you? I only refine equipment that are +10 and above.";
+		mes "[Bastardo]";
+		mes "¿No te lo dije? Solo refino equipo de +10 en adelante.";
 		close;
 	}
 	else if (.@refine_count == 10)
@@ -261,8 +262,8 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Mighty Hammer#lhz	4_M_DWARF
 	else if (.@refine_count == 11)
 		.@blacksmith_blessing_count = 11;
 	else if (.@refine_count == 20) {
-		mes "[Basta]";
-		mes "This weapon is perfect, no need to refine it anymore~";
+		mes "[Bastardo]";
+		mes "Esta arma es perfecta, no necesita más refine~";
 		close;
 	}
 	.@refineitemid = getequipid(.@part); // save id of the item
@@ -276,39 +277,39 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Mighty Hammer#lhz	4_M_DWARF
 		.@type$ = "armor";
 	else
 		.@type$ = "weapon";
-	mes "[Basta]";
-	mes "Hmm... is this the one you want to refine?";
-	mes "To refine this equipment, I need 1 ^ff9999" + getitemname(.@material) + "^000000 and " + callfunc("F_InsertComma",.@price) + " zeny as a fee.";
-	mes "Do you really want to refine this?";
+	mes "[Bastardo]";
+	mes "Hmm... ¿este es el que quieres refinar?";
+	mes "Para refinar este equipo, necesario 1 ^ff9999" + getitemname(.@material) + "^000000 and " + callfunc("F_InsertComma",.@price) + " zeny as a fee.";
+	mes "¿De verdad quieres refinar esto?";
 	next;
-	if (select("Yes:No") == 2) {
-		mes "[Basta]";
-		mes "Okay. If that's what you want...";
+	if (select("Sí:No") == 2) {
+		mes "[Bastardo]";
+		mes "Está bien. Si eso es lo que quieres...";
 		close;
 	}
 	if (getequippercentrefinery(.@part, true) < 100) {
-		mes "[Basta]";
-		mes "This " + .@type$ + " has already been refined pretty high.";
-		mes "If you try to refine it more, the refine level could decrease.";
+		mes "[Bastardo]";
+		mes "Esto" + .@type$ + " has already been refined pretty high.";
+		mes "Si intentas refinarlo más, el nivel de refine podría bajar.";
 		next;
-		mes "[Basta]";
-		mes "I am different from the blacksmiths in others places.";
-		mes "It is impossible that the refine level will drop by, say, 3 or 4... that sounds scary.";
-		mes "Here it can only decrease by 1 level.";
+		mes "[Bastardo]";
+		mes "Soy diferente de los herreros de otros lugares.";
+		mes "Es imposible que el nivel de refine baje, digamos, 3 o 4... eso suena aterrador.";
+		mes "Aquí solo puede bajar 1 nivel.";
 		next;
 		if (.@blacksmith_blessing_count == 0 || countitem(6635) < .@blacksmith_blessing_count) {
-			mes "[Basta]";
-			mes "Compared to other blacksmiths, the risk is smaller.";
-			mes "I've given all precautions. Do you want to try it?";
+			mes "[Bastardo]";
+			mes "Comparado con otros herreros, el riesgo es menor.";
+			mes "Ya di todas las precauciones. ¿Quieres intentarlo?";
 			next;
-			setarray .@menu$[0], "", "Yes", "No";
+			setarray .@menu$[0], "", "Sí", "No";
 		}
 		else {
-			mes "[Basta]";
-			mes "Woah~ Is it the ^316AC5Blacksmith Blessing^000000? It is difficult to get~ But, you have it!";
+			mes "[Bastardo]";
+			mes "¡Guau~ Es la ^316AC5Bendición del Herrero^000000? Es difícil de conseguir~ ¡Pero la tienes!";
 			next;
-			mes "[Basta]";
-			mes "For +" + .@refine_count + " " + .@type$ + " need ^316AC5" + .@blacksmith_blessing_count + " unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. Do you want to refine with Blacksmith Blessing?";
+			mes "[Bastardo]";
+			mes "Para +" + .@refine_count + " " + .@type$ + " need ^316AC5" + .@blacksmith_blessing_count + " unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. ¿Quieres refinar con Bendición del Herrero?";
 			next;
 			setarray .@menu$[0], "Refine with Blacksmith Blessing", "Refine without Blacksmith Blessing", "Don't refine yet";
 		}
@@ -319,16 +320,16 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Mighty Hammer#lhz	4_M_DWARF
 		case 2:
 			break;
 		case 3:
-			mes "[Basta]";
-			mes "Well~";
-			mes "Not challenging at all could also be a kind of wisdom in life.";
+			mes "[Bastardo]";
+			mes "Bueno...";
+			mes "No retarse en absoluto también puede ser una forma de sabiduría en la vida.";
 			close;
 		}
 	}
 	if ((.@bless_who && countitem(6635) < .@blacksmith_blessing_count) || countitem(.@material) == 0 || Zeny < .@price) {
-		mes "[Basta]";
-		mes "Hmm... You didn't bring all the materials needed.";
-		mes "Come back when you have them all.";
+		mes "[Bastardo]";
+		mes "Hmm... No trajiste todos los materiales necesarios.";
+		mes "Vuelve cuando los tengas todos.";
 		close;
 	}
 	if (.@bless_who)
@@ -339,52 +340,52 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Mighty Hammer#lhz	4_M_DWARF
 	// anti-hack
 	if (callfunc("F_IsEquipIDHack", .@part, .@refineitemid) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]) ||
 		callfunc("F_IsEquipRefineHack", .@part, .@refinerycnt)) {
-		mes "[Basta]";
+		mes "[Bastardo]";
 		emotion ET_FRET;
-		mes "Wait a second...";
-		mes "Do you think I'm stupid?!";
-		mes "You switched the item while I wasn't looking! Get out of here!";
+		mes "Espera un segundo...";
+		mes "¿¡Crees que soy estúpido?!";
+		mes "¡Cambiaste el objeto mientras no miraba! ¡Fuera de aquí!";
 		close;
 	}
 
-	mes "Pow! Pow! Pow! Pow!";
+	mes "¡Pow! ¡Pow! ¡Pow! ¡Pow!";
 	if (getequippercentrefinery(.@part, true) > rand(100)) {
 		successrefitem .@part;
 		next;
 		emotion ET_BEST;
-		mes "[Basta]";
-		mes "Great! Nicely done!!";
-		mes "I really am the best blacksmith in the whole wide world!";
+		mes "[Bastardo]";
+		mes "¡Genial! ¡¡Bien hecho!!";
+		mes "¡De verdad soy el mejor herrero del mundo entero!";
 		close;
 	}
 	if (.@bless_who == 1) {
 		specialeffect EF_HOLYHIT;
 		next;
 		emotion (!rand(5))?ET_MONEY:ET_HUK;
-		mes "[Basta]";
-		mes "Aaaaaaaaaaak!!!";
+		mes "[Bastardo]";
+		mes "¡¡¡Aaaaaaaaaaak!!!";
 		next;
-		mes "[Basta]";
-		mes "Refining has failed!";
-		mes "The best blacksmith in the world like me...";
-		mes "doesn't guarantee 100% success~";
+		mes "[Bastardo]";
+		mes "¡El refinamiento falló!";
+		mes "El mejor herrero del mundo como yo...";
+		mes "no garantiza el 100% de éxito~";
 	}
 	else {
 		downrefitem .@part;
 		next;
 		emotion (!rand(5))?ET_MONEY:ET_HUK;
-		mes "[Basta]";
-		mes "Aaaaaaaaaaak!!!";
+		mes "[Bastardo]";
+		mes "¡¡¡Aaaaaaaaaaak!!!";
 		next;
-		mes "[Basta]";
-		mes "Damn it!";
-		mes "Refining has failed and refine level has decreased!";
-		mes "Even the best blacksmith in the world doesn't guarantee 100% success!";
+		mes "[Bastardo]";
+		mes "¡Maldición!";
+		mes "¡El refinamiento falló y el nivel de refine bajó!";
+		mes "¡Ni el mejor herrero del mundo garantiza el 100% de éxito!";
 	}
-	mes "Too bad.";
+	mes "Qué lástima.";
 	next;
-	mes "[Basta]";
-	mes "I'll do better next time! Don't worry!";
+	mes "[Bastardo]";
+	mes "¡La próxima lo haré mejor! ¡No te preocupes!";
 	close;
 }
 
