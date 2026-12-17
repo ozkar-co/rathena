@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Hunter Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= EREMES THE CANIVALIZER (Aegis)Translated by yoshiki (Aegis)
 //= Converted by kobra_k88
@@ -49,7 +50,7 @@
 //=     test to freeze. (bugreport:1099)
 //= 3.3 Added missing next. [L0ne_W0lf]
 //= 3.4 Corrected some Issues with the Waiting Room. (bugreport:1890) [Samuray22]
-//=     Deleted a Unnecesary Next; on Hunter Guildsman#hnt. (bugreports:1665,2239,2179)
+//=     Deleted a Unnecesary Next; on Hunter Guild sman#hnt. (bugreports:1665,2239,2179)
 //= 3.5 Added Quest Log commands. [Kisuka]
 //= 3.6 Removed the need for use of 'goto.' [L0ne_W0lf]
 //= 3.7 Modified the quest to renewal. [Vali] (Thanks to Muad_Dib for the necessary info).
@@ -57,136 +58,136 @@
 
 // Notices in the old Hunter Guild.
 //============================================================
-in_hunter,99,99,4	script	Hunter Info#hnt::HntNotice	727,{
-	mes "============ Notice ============";
-	mes "We would like to inform that the Hunter Job Change Location";
-	mes "has been moved to ^ff0000Hugel^000000 in the Schwarzwald Republic.";
+in_hunter,99,99,4	script	Info cazador#hnt::HntNotice	727,{
+	mes "============ Aviso ============";
+	mes "Nos gustaría informar que el HunterJob Change Location";
+	mes "ha sido trasladado a^ff0000Hugel^000000en la República Schwarzwald.";
 	next;
-	mes "You can now use the Hugel airline, so please use the airship to visit Hugel.";
+	mes "Ahora puede utilizar la aerolínea Hugel, así que por favor utilice la aerolínea para visitar Hugel.";
 	next;
-	mes "You will find the new Job Change Location at ^ff0000 Hugel 208 222 ^000000.";
+	mes "Tú encontrará la nueva ubicación de cambio de empleo en^ff0000Hugel 208 222^000000.";
 	next;
-	mes "^804000(You found a tiny line written at the end of the notice.)^000000";
+	mes "^804000 (Encontraste una pequeña línea escrita al final del aviso.) ^000000";
 	mes " ";
 	mes " ";
 	mes " ";
-	mes "I, the Falcon breeder have moved out as well.";
+	mes "Yo, el criador de Falcon se han mudado también.";
 	close;
 }
 
-pay_fild10,148,252,3	duplicate(HntNotice)	Job Change Location#hu	857
+pay_fild10,148,252,3	duplicate(HntNotice)	Lugar cambio job#hu	857
 
 // Actual Job quest start
 //============================================================
-hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
+hu_in01,386,373,4	script	Gremio cazadores#hnt	727,{
 	if (Upper == 1) {
-		mes "[Hunter Sherin]";
-		mes "Oh, how have you been? It's been a long time, hasn't it?";
+		mes "[Cazador a Sherin]";
+		mes "¿Cómo has estado? Ha pasado mucho tiempo, ¿verdad?";
 		next;
-		mes "[Hunter Sherin]";
-		mes "...Wait.";
-		mes "Oops! I'm sorry, I could have sworn that we've met before. Huh. How weird.";
+		mes "[Cazador a Sherin]";
+		mes "...Esperar.";
+		mes "¡Oops! Lo siento, podría haber jurado que nos conocimos antes. Huh. Qué raro.";
 		close;
 	}
 	if (BaseJob == Job_Archer && JobLevel < 40) {
-		mes "[Hunter Guildsman]";
-		mes "Eh? You haven't had enough training as an Archer yet. To become a Hunter, you must gain a certain level of experience as an Archer first.";
+		mes "[Gremio de Cazador es]";
+		mes "¿Eh? Aún no has recibido suficiente entrenamiento como arquero. Para convertirte en cazador, primero debes adquirir un cierto nivel de experiencia como arquero.";
 		next;
-		mes "[Hunter Guildsman]";
-		mes "Go out and train yourself a bit more. You'll need to be at least Job Level 40 before you'll be ready to become a Hunter. Of course, you can train more than that if you want.";
+		mes "[Gremio de Cazador es]";
+		mes "Sal y entrena un poco más. Deberás tener al menos el nivel de trabajo 40 antes de estar listo para convertirte en cazador. Por supuesto, puedes entrenar más que eso si quieres.";
 		next;
-		mes "[Hunter Guildsman]";
-		mes "See you next time~";
+		mes "[Gremio de Cazador es]";
+		mes "Nos vemos la próxima vez";
 		close;
 	}
 	if (SkillPoint) {
-		mes "[Hunter Sherin]";
-		mes "You can't change jobs without using all your skill points. Please use all of your skill points before applying to change jobs~";
+		mes "[Cazador a Sherin]";
+		mes "No puedes cambiar de trabajo sin usar todos tus puntos de habilidad. Por favor, utilice todos sus puntos de habilidad antes de aplicar para cambiar de trabajo~";
 		close;
 	}
 	if (BaseClass == Job_Novice) {
-		mes "[Hunter Guildsman]";
-		mes "You must be...";
-		mes "a Novice? Wow, you've got a long way ahead of you. I don't think there's much you can do here.";
+		mes "[Gremio de Cazador es]";
+		mes "Debes ser...";
+		mes "a Novice? Vaya, tienes un largo camino por delante. No creo que haya mucho que puedas hacer aquí.";
 		close;
 	}
 	else if (BaseClass == Job_Swordman) {
-		mes "[Hunter Guildsman]";
-		mes "You have chosen the path of the sword. I can respect the strength of your blade. Of course, from far away, you can't really afford to throw your sword at enemies, can you?";
+		mes "[Gremio de Cazador es]";
+		mes "Has elegido el camino de la espada. Puedo respetar la fuerza de tu espada. Por supuesto, desde lejos, no puedes permitirte tirar tu espada a los enemigos, ¿verdad?";
 		close;
 	}
 	else if (BaseClass == Job_Mage) {
-		mes "[Hunter Guildsman]";
-		mes "You deal with magic? It must feel great to be able to wield mystic power.";
+		mes "[Gremio de Cazador es]";
+		mes "¿Tratas con la magia? Debe sentirse bien ser capaz de controlar el poder místico.";
 		close;
 	}
 	else if (BaseClass == Job_Acolyte) {
-		mes "[Hunter Guildsman]";
-		mes "Oh, a person who serves God! Nice to meet you. There aren't many people like you that visit this place~ Hehe.";
+		mes "[Gremio de Cazador es]";
+		mes "¡Una persona que sirve a Dios! Encantado. No hay mucha gente como tú que visita este lugar Hehe.";
 		close;
 	}
 	else if (BaseClass == Job_Merchant) {
-		mes "[Hunter Guildsman]";
+		mes "[Gremio de Cazador es]";
 		mes "Oh...";
-		mes "How's your business coming along?";
+		mes "¿Cómo va su negocio?";
 		close;
 	}
 	else if (BaseClass == Job_Thief) {
-		mes "[Hunter Guildsman]";
-		mes "Agh?!";
-		mes "This place doesn't have anything worth stealing or anyone worth killing!!";
+		mes "[Gremio de Cazador es]";
+		mes "¡¿Agh?!";
+		mes "¡Nos vemos!";
 		close;
 	}
 	else if (BaseJob == Job_Dancer || BaseJob == Job_Bard) {
-		mes "[Hunter Guildsman]";
-		mes "Phew...sometimes it is really hard for being a hunter, you know...";
-		mes "So how do you like your bohemian life? Yeah, I am envious of you for having so much freedom...";
+		mes "[Gremio de Cazador es]";
+		mes "Pío... A veces es muy difícil ser cazador, ya sabes...";
+		mes "¿Te gusta tu vida bohemia? Sí, soy envidioso de ti por tener tanta libertad...";
 		close;
 	}
 	else if (BaseJob == Job_Hunter) {
-		mes "[Hunter Sherin]";
-		mes "Oh~ " + strcharinfo(0) + "!!";
-		mes "Long time no see~ What brings you here? Did your Falcon run away or something?";
+		mes "[Cazador a Sherin]";
+		mes "Oh ~" + strcharinfo(0) + "!!";
+		mes "Mucho tiempo sin ver ¿Qué te trae aquí? ¿Tu Falcon escapó o algo así?";
 		next;
-		mes "[Hunter Sherin]";
-		mes "I don't really have any official notices from the guild at the moment, so I hope you didn't come here just for that...";
+		mes "[Cazador a Sherin]";
+		mes "Realmente no tengo ningún aviso oficial del gremio en este momento, así que espero que no haya venido aquí sólo por eso...";
 		close;
 	}
 	else if (BaseJob == Job_Archer) {
 		if (HNTR_Q == 17 && countitem(1007) == 0) {
-			mes "[Hunter Sherin]";
-			mes "Hmm... I've been informed that you passed the test. But you don't have the necessary 'Necklace of Wisdom (Penetration)' that proves your accomplishment.";
+			mes "[Cazador a Sherin]";
+			mes "Hmm... Me han informado que pasaste la prueba. Pero no tienes el 'Collar de Sabiduría (Penetración)' necesario que demuestre tu logro.";
 			next;
-			mes "[Hunter Sherin]";
-			mes "I'll let you change your job, but you must bring back a 'Necklace of Wisdom (Penetration),' no matter what it takes.";
+			mes "[Cazador a Sherin]";
+			mes "Te dejaré cambiar tu trabajo, pero debes traer de vuelta un 'Necklace of Wisdom (Penetration),' sin importar lo que sea necesario.";
 			close;
 		}
 		else if (HNTR_Q == 17 && countitem(1007) > 0) {
-			mes "[Hunter Sherin]";
+			mes "[Cazador a Sherin]";
 			mes "Oh...?";
-			mes "You passed";
-			mes "the job test?!";
-			mes "Congratulations~!!";
+			mes "Has pasado";
+			mes "la prueba de trabajo.";
+			mes "¡¡Felicitaciones~!!";
 			next;
-			mes "[Hunter Sherin]";
-			mes "Well then,";
-			mes "I will now change";
-			mes "your job to a Hunter~";
+			mes "[Cazador a Sherin]";
+			mes "Pues bien,";
+			mes "Ahora cambiaré";
+			mes "tu trabajo a un Hunter~";
 			next;
 			delitem 1007,1; // Penetration
-			mes "[Hunter Sherin]";
-			mes "Tada~ Congratulations!";
-			mes "You look great as a Hunter!!";
+			mes "[Cazador a Sherin]";
+			mes "Tada~ ¡Felicitaciones!";
+			mes "¡Te ves genial como un Cazador!";
 			.@joblvl = JobLevel;
 			completequest 4013;
 			callfunc "Job_Change",Job_Hunter;
 			callfunc "F_ClearJobVar";		// clears all job variables for the current player
 			next;
-			mes "[Hunter Sherin]";
-			mes "Become a noble person and become a worthy representative of our Hunter Guild. Show your love of nature as a Hunter~";
+			mes "[Cazador a Sherin]";
+			mes "Conviértete en una persona noble y conviértete en un digno representante de nuestro Cazador Guild. Muestra tu amor por la naturaleza como cazador ~";
 			next;
-			mes "[Hunter Sherin]";
-			mes "And also, here is a little reward for all the effort you put in. It's from me, of course~";
+			mes "[Cazador a Sherin]";
+			mes "Y además, aquí tienes una pequeña recompensa por todo el esfuerzo que has puesto. Es de mi parte, por supuesto~";
 			if (.@joblvl > 49)
 				getitem 1718,1; //Hunter_Bow
 			else
@@ -195,286 +196,286 @@ hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 		}
 		else if (HNTR_Q == 0 || HNTR_Q == 1) {
 			if (HNTR_Q == 0) {
-				mes "[Hunter Guildsman]";
-				mes "Oh, you're an Archer! It seems as if you've trained enough as an Archer... You came here to become a Hunter, right?";
+				mes "[Gremio de Cazador es]";
+				mes "¡Oh, eres un Arquero! Parece como si hubieras entrenado lo suficiente como un Arquero... Tú vino aquí para convertirse en un Hunter, ¿verdad?";
 				next;
-				switch( select( "Yes. That's what I'm here for.", "What are the requirements to change jobs?", "....I don't want to change yet." ) ) {
+				switch( select( "Sí. Para eso estoy aquí.", "¿Cuáles son los requisitos para cambiar de trabajo?", "....No quiero cambiar todavía." ) ) {
 				case 1:
-					mes "[Hunter Guildsman]";
-					mes "Hehe~";
-					mes "I was right! Let me put you on the candidate list. Let's see~*";
+					mes "[Gremio de Cazador es]";
+					mes "Jeje~";
+					mes "tenía razón! Déjame ponerte en la lista de candidatos. Veamos.";
 					next;
-					mes "[Hunter Guildsman]";
-					mes "Hmm... Let's start with the interview. Wait and relax a moment. No need to worry, I'll prepare everything~";
+					mes "[Gremio de Cazador es]";
+					mes "Hmm... Empecemos con la entrevista. Espera y relájate un momento. No te preocupes, lo prepararé todo~";
 					next;
-					mes "^3355FF*Gathers and flips through papers*^000000";
+					mes "^3355FF *Recoge y voltea a través de papeles* ^000000";
 					next;
-					mes "^3355FF*Rummage rummage*^000000";
+					mes "^3355FF * Rummage rummage* ^000000";
 					next;
-					mes "[Hunter Guildsman]";
-					mes "Ah!";
-					mes "Here they are: the interview questions~ First of all, my name is 'Sherin.' Nice to meet you!";
+					mes "[Gremio de Cazador es]";
+					mes "¡Ah!";
+					mes "Aquí están: las preguntas de la entrevista~ Primero que nada, mi nombre es 'Sherin'. ¡Encantado de conocerlo!";
 					next;
-					mes "[Hunter Sherin]";
-					mes "Well then,";
-					mes "shall we begin?";
+					mes "[Cazador a Sherin]";
+					mes "Pues bien,";
+					mes "¿Comenzamos?";
 					next;
-					if (select( "Yes~ Let's start now.", "No, I'll be back later.") == 2) {
-						mes "[Hunter Sherin]";
-						mes "Okay...";
-						mes "Come back";
-						mes "when you're ready~";
+					if (select( "Empecemos ahora.", "No, volveré más tarde.") == 2) {
+						mes "[Cazador a Sherin]";
+						mes "Vale...";
+						mes "Regresar";
+						mes "cuando estás listo";
 						close;
 					}
 					if (isbegin_quest(4000) == 0)
 						setquest 4000;
-					mes "[Hunter Sherin]";
-					mes "Listen carefully to the scenarios I describe. When I ask a question, you choose an answer. Pretty simple, don't you think?";
+					mes "[Cazador a Sherin]";
+					mes "Escucha cuidadosamente los escenarios que describo. Cuando hago una pregunta, eliges una respuesta. Bastante simple, ¿no crees?";
 					next;
-					mes "[Hunter Sherin]";
-					mes "I just want to know how you think about life, and why you want to become a Hunter, so there's no need to be nervous.";
+					mes "[Cazador a Sherin]";
+					mes "Sólo quiero saber cómo piensas de la vida, y por qué quieres convertirte en un Cazador, así que no hay necesidad de estar nervioso.";
 					break;
 				case 2:
-					mes "[Hunter Guildsman]";
-					mes "Job change";
-					mes "requirements?";
-					mes "First...";
-					mes "You must be an Archer.";
+					mes "[Gremio de Cazador es]";
+					mes "Cambio de trabajo";
+					mes "requerimientos?";
+					mes "Primero...";
+					mes "Debes ser un Arquero.";
 					next;
-					mes "[Hunter Guildsman]";
-					mes "Second...";
-					mes "You must be";
-					mes "at least Job Level 40.";
+					mes "[Gremio de Cazador es]";
+					mes "Segundo...";
+					mes "Debes ser";
+					mes "por lo menos Job Nivel 40.";
 					next;
-					mes "[Hunter Guildsman]";
-					mes "Third...";
-					mes "You must bring all of the items that will be requested by the guild. You can worry about that later.";
+					mes "[Gremio de Cazador es]";
+					mes "Tercero...";
+					mes "Debes traer todos los elementos que será solicitado por el gremio. Puedes preocuparte por eso más tarde.";
 					next;
-					mes "[Hunter Guildsman]";
-					mes "Fourth...";
-					mes "You've gotta pass the test administered by the guild. If you have had enough training as an Archer, you should be able to pass the test~";
+					mes "[Gremio de Cazador es]";
+					mes "Cuatro...";
+					mes "Tienes que pasar la prueba administrada por el gremio. Si tú ha tenido suficiente entrenamiento como un Arquero, tú debe ser capaz de pasar la prueba~";
 					close;
 				case 3:
-					mes "[Hunter Guildsman]";
-					mes "Okay then,";
-					mes "see you next time~";
+					mes "[Gremio de Cazador es]";
+					mes "Vale entonces,";
+					mes "te ve la próxima vez~";
 					close;
 				}
 			}
 			else if (HNTR_Q == 1) {
-				mes "[Hunter Sherin]";
-				mes "Welcome back...!";
-				mes "Well, let's start with the interview. This time, carefully think about the answers to each question.";
+				mes "[Cazador a Sherin]";
+				mes "¡Bienvenido de nuevo!";
+				mes "Empecemos con la entrevista. Esta vez, piense cuidadosamente en las respuestas a cada pregunta.";
 			}
 			next;
-			mes "[Hunter Sherin]";
-			mes "Well then,";
-			mes "let's begin.";
+			mes "[Cazador a Sherin]";
+			mes "Pues bien,";
+			mes "Empecemos.";
 			next;
-			mes "[Hunter Sherin]";
-			mes "You are an Archer, and you don't know where you should go to hunt. What do you do?";
+			mes "[Cazador a Sherin]";
+			mes "Eres un Arquero, y no sabes a dónde debes ir a la caza. ¿Qué haces?";
 			next;
-			switch( select( "Scream out loud asking where you should go.", "Quietly ask a person passing by.", "Wander around alone and search for a place." ) ) {
+			switch( select( "Grita en voz alta preguntando a dónde debes ir.", "Pide tranquilamente a una persona que pasa.", "Deambula solo y busca un lugar." ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
 			default:
 				break;
 			}
-			mes "[Hunter Sherin]";
-			mes "So you've decided on a place to hunt. You're going to hunt the monsters known as Hodes in the Sograt Desert.";
+			mes "[Cazador a Sherin]";
+			mes "Así que has decidido en un lugar para cazar. Vas a cazar a los monstruos conocidos como Hodes en el desierto de Sograt.";
 			next;
-			mes "[Hunter Sherin]";
-			mes "But you are in Payon!!";
-			mes "How do you go to the desert?";
+			mes "[Cazador a Sherin]";
+			mes "¡¡Pero estás en Payón!!";
+			mes "¿Cómo vas al desierto?";
 			next;
-			switch( select( "Ask a Priest to open a free warp portal.", "Use the Kafra service.", "Walk with a friend." ) ) {
+			switch( select( "Pídele a un sacerdote que abra un portal warp gratuito.", "Use el servicio Kafra.", "Camina con un amigo." ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
 			default:
 				break;
 			}
-			mes "[Hunter Sherin]";
-			mes "There is no Priest to ask for a warp, and no friend is around to walk with you. You must use the Kafra service, but you have no Zeny!";
+			mes "[Cazador a Sherin]";
+			mes "No hay Priest para pedir una urdimbre, y ningún amigo está por aquí para caminar contigo. Debes utilizar el servicio Kafra, pero no tiene Zeny!";
 			next;
-			mes "[Hunter Sherin]";
-			mes "How would you go";
-			mes "about to make the";
-			mes "Zeny that you need?";
+			mes "[Cazador a Sherin]";
+			mes "¿Cómo vas";
+			mes "a punto de hacer el";
+			mes "Zeny que necesitas?";
 			next;
-			switch( select( "Beg here and there.", "Sell items I do not need.", "Hunt at a nearby field." ) ) {
+			switch( select( "Ruega aquí y allá.", "Vender artículos que no necesito.", "en un campo cercano." ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
 			default:
 				break;
 			}
-			mes "[Hunter Sherin]";
-			mes "So you finally arrive at the Sograt Desert. But you realize that Hodes are a bit too strong for you to hunt alone.";
+			mes "[Cazador a Sherin]";
+			mes "Así que finalmente llegas al desierto de Sograt. Pero te das cuenta de que Hodes es un poco demasiado fuerte para cazar solo.";
 			next;
-			mes "[Hunter Sherin]";
-			mes "What is your";
-			mes "solution to this";
-			mes "situation?";
+			mes "[Cazador a Sherin]";
+			mes "¿Cuál es su";
+			mes "solución a esta";
+			mes "situación?";
 			next;
-			if (select( "Attack a Hode from the top of a hill.", "Go back to town.", "Attack someone else's Hode." ) == 2)
+			if (select( "Ataca a un Hode desde lo alto de una colina.", "Vuelve a la ciudad.", "Ataca el Hode de otra persona." ) == 2)
 				.@hunter_t += 10;
-			mes "[Hunter Sherin]";
-			mes "Let's say you were having too much trouble hunting Hodes and returned to town. Now you are out of HP and a Priest happens to be around. How would you ask for a Heal?";
+			mes "[Cazador a Sherin]";
+			mes "Digamos que estabas teniendo demasiados problemas para cazar Hodes y volver a la ciudad. Ahora estás fuera de HP y un Priest pasa por aquí. ¿Cómo pedirías una cura?";
 			next;
-			if (select( "Would it be possible to get a Heal, please?", "Heal, please.", "Heal me." ) == 1)
+			if (select( "¿Sería posible obtener una cura, por favor?", "Cúrate, por favor.", "Cúrame." ) == 1)
 				.@hunter_t += 10;
-			mes "[Hunter Sherin]";
-			mes "This time, you found a rare item while you were going through your inventory. You go out to sell the item, and there are many people with stores and chatrooms open.";
+			mes "[Cazador a Sherin]";
+			mes "Esta vez, encontraste un artículo raro mientras estabas revisando tu inventario. Sal a vender el artículo, y hay mucha gente con tiendas y chatrooms abiertos.";
 			next;
-			mes "[Hunter Sherin]";
-			mes "What is the";
-			mes "best way to";
-			mes "sell your item?";
+			mes "[Cazador a Sherin]";
+			mes "¿Cuál es la";
+			mes "mejor manera de";
+			mes "vende tu artículo?";
 			next;
-			switch( select( "Scream out loud to everyone in sight.", "Open a chatroom and wait.", "Look to see if anyone already wants it." ) ) {
+			switch( select( "Grita fuerte a todos a la vista.", "Abre un chatroom y espera.", "Mira a ver si alguien ya lo quiere." ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
 			default:
 				break;
 			}
-			mes "[Hunter Sherin]";
-			mes "While you are waiting, someone is begging for items and Zeny. What should you do?";
+			mes "[Cazador a Sherin]";
+			mes "Mientras estás esperando, alguien está pidiendo artículos y Zeny. ¿Qué debes hacer?";
 			next;
-			if (select("Give some of my items and Zeny.", "Ignore and walk away.", "Tell the person about a good place to hunt.") == 1)
+			if (select("Dale algunos de mis artículos y a Zeny.", "Ignorar y alejarse.", "Dígale a la persona un buen lugar para cazar.") == 1)
 				.@hunter_t += 10;
-			mes "[Hunter Sherin]";
-			mes "By now, you decide to go to the Maze by yourself.";
+			mes "[Cazador a Sherin]";
+			mes "Ahora decides ir solo al Laberinto.";
 			next;
-			mes "[Hunter Sherin]";
-			mes "But on your way, you run";
-			mes "into someone that is lost.";
-			mes "What should you do?";
+			mes "[Cazador a Sherin]";
+			mes "Pero en tu camino, corres";
+			mes "a alguien que se pierde.";
+			mes "¿Qué debes hacer?";
 			next;
-			switch( select( "Tell them which way to go.", "Guide them to their destination.", "Ignore." ) ) {
+			switch( select( "Dígales qué manera de ir.", "Guíalos a su destino.", "Ignora." ) ) {
 			case 1:
 			case 2:
 				.@hunter_t += 10;
 			default:
 				break;
 			}
-			mes "[Hunter Sherin]";
-			mes "After meeting this lost person, you decide to get back to hunting. Just then, you find that someone is attacking a boss!";
+			mes "[Cazador a Sherin]";
+			mes "Después de conocer a esta persona perdida, decides volver a cazar. ¡En ese momento, descubres que alguien está atacando a un jefe!";
 			next;
-			mes "[Hunter Sherin]";
-			mes "What should you do?";
+			mes "[Cazador a Sherin]";
+			mes "¿Qué debes hacer?";
 			next;
-			if (select( "Watch, then attack when asked for help.", "Attack and see what happens.", "Just go back to town." ) == 1)
+			if (select( "Mira, entonces ataca cuando se le pide ayuda.", "Ataca y mira qué pasa.", "Volver a la ciudad." ) == 1)
 				.@hunter_t += 10;
-			mes "[Hunter Sherin]";
-			mes "You are now very exhausted after your day of hunting. It's time to go back to town.";
+			mes "[Cazador a Sherin]";
+			mes "Ahora estás muy agotado después de tu día de caza. Es hora de volver a la ciudad.";
 			next;
-			mes "[Hunter Sherin]";
-			mes "But what's this!? You find an expensive item lying on the floor! What should you do with it?";
+			mes "[Cazador a Sherin]";
+			mes "¿¡Pero qué es esto!? ¡Encuentras un artículo caro tirado en el suelo! ¿Qué deberías hacer con él?";
 			next;
-			switch( select( "Pick it up and keep it.", "Try to find the owner.", "Just walk by." ) ) {
+			switch( select( "Cógelo y quédatelo.", "Trate de encontrar al propietario.", "Sólo pasa." ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
 			default:
 				break;
 			}
-			mes "[Hunter Sherin]";
-			mes "Okay, this is the end of the test!";
+			mes "[Cazador a Sherin]";
+			mes "Ok, este es el final de la prueba!";
 			next;
 			if (.@hunter_t == 100) {
 				HNTR_Q = 2;
 				changequest 4000,4001;
-				mes "[Hunter Sherin]";
-				mes "Well done! Your answers show you've got the right outlook on life. You definitely have the right qualities to become a Hunter~";
+				mes "[Cazador a Sherin]";
+				mes "¡Bien hecho! Tus respuestas muestran que tienes la perspectiva correcta de la vida. Definitivamente tienes las cualidades adecuadas para convertirse en un Hunter~";
 				next;
-				mes "[Hunter Sherin]";
-				mes "I'm glad to say you've passed the interview~ Now, go to that person in the corner and confirm which item is necessary for your job change test~";
+				mes "[Cazador a Sherin]";
+				mes "Me alegra decir que has pasado la entrevista~ Ahora, vaya a esa persona en la esquina y confirme qué artículo es necesario para su prueba de cambio de trabajo~";
 				close;
 			}
 			else if (.@hunter_t == 90) {
 				HNTR_Q = 2;
 				changequest 4000,4001;
-				mes "[Hunter Sherin]";
-				mes "Well, I'm looking at your answers and your score isn't perfect. But I'll let you pass anyway. I don't know what our Guildmaster will think, though.";
+				mes "[Cazador a Sherin]";
+				mes "Bueno, estoy viendo tus respuestas y tu puntuación no es perfecta. Pero te dejaré pasar de todos modos. No sé qué pensará nuestro Guild master.";
 				next;
-				mes "[Hunter Sherin]";
-				mes "Just remember to always keep basic etiquette in mind. Try harder in the following tests and make me happy, okay?";
+				mes "[Cazador a Sherin]";
+				mes "Sólo recuerda siempre tener en cuenta la etiqueta básica. Pruebe más duro en las siguientes pruebas y hazme feliz, ¿de acuerdo?";
 				close;
 			}
 			HNTR_Q = 1;
-			mes "[Hunter Sherin]";
-			mes "Hmm... I don't think this'll work out. You can't become a Hunter without knowing basic etiquette.";
+			mes "[Cazador a Sherin]";
+			mes "Hmm... No creo que esto funcione. No puedes convertirte en cazador sin conocer la etiqueta básica.";
 			next;
-			mes "[Hunter Sherin]";
-			mes "Think about how you answered the questions one more time. In order to value nature, you must first value your relationship with others.";
+			mes "[Cazador a Sherin]";
+			mes "Piense en cómo contestó las preguntas una vez más. Para valorar la naturaleza, debe valorar primero su relación con otros.";
 			next;
-			mes "[Hunter Sherin]";
-			mes "Then, you'll be more in tune with nature and with other people. It's this kind of harmony that makes the best Hunters.";
+			mes "[Cazador a Sherin]";
+			mes "Entonces, estarás más en sintonía con la naturaleza y con otras personas. Es este tipo de armonía que hace el mejor Hunter s.";
 			close;
 		}
 		else if (HNTR_Q > 2 && HNTR_Q < 10) {
-			mes "[Hunter Sherin]";
-			mes "Just give the item to the Demon Hunter, the guy who's all the way to the left in this area~";
+			mes "[Cazador a Sherin]";
+			mes "Sólo da el artículo al Demonio Cazador, el tipo que está todo el camino a la izquierda en este área~";
 			next;
-			mes "[Hunter Sherin]";
+			mes "[Cazador a Sherin]";
 			if (Sex == SEX_MALE)
-				mes "If you decide to become a Hunter, promise to come visit me. I want to see you as a Hunter. You would look great!!";
+				mes "Si decides convertirte en Cazador, promete venir a visitarme. Quiero verte como un Cazador. ¡Te verías genial!";
 			else
-				mes "If you decide to become a Hunter, come and visit me, okay? You're pretty, but... You'd be even prettier as a Hunter. Hehe~";
+				mes "Si decides convertirte en Cazador, ven a visitarme, ¿de acuerdo? Eres bonita, pero... Serías más bonita como un Cazador. Hehe~";
 			close;
 		}
 		else if (HNTR_Q == 2) {
-			mes "[Hunter Sherin]";
+			mes "[Cazador a Sherin]";
 			mes "????";
 			next;
-			mes "[Hunter Sherin]";
-			mes "You weren't able to find the Demon Hunter? That guy is just to the left! Hehe~";
+			mes "[Cazador a Sherin]";
+			mes "¿No pudiste encontrar el Demon Cazador? ¡Ese tipo está a la izquierda! Hehe...";
 			next;
-			mes "[Hunter Sherin]";
-			mes "I want to see you become a Hunter...! Waaah~ I think you'd look great, so please hurry!";
+			mes "[Cazador a Sherin]";
+			mes "Quiero ver que te conviertes en un Hunter...! Waaah ~ Creo que te verías genial, así que por favor date prisa!";
 			close;
 		}
-		mes "[Hunter Sherin]";
-		mes "Hmm, I think you're supposed to visit someone else, not me. Like our Guildmaster who's out for business, you know?";
+		mes "[Cazador a Sherin]";
+		mes "Hmm, creo que se supone que debes visitar a otra persona, no a mí. Como nuestro Guild master que está trabajando, ¿sabes?";
 		next;
-		mes "[Hunter Sherin]";
-		mes "I heard he's at the Payon Central Palace... Or in the Archer Village, one of those two places. Try visiting those places and find him, okay?";
+		mes "[Cazador a Sherin]";
+		mes "He oído que está en elPayonPalacio Central... O en el pueblo Arquero, uno de esos dos lugares. Trate de visitar esos lugares y encontrarlo, ¿de acuerdo?";
 		close;
 	}
-	mes "[Hunter Guildsman]";
-	mes "Eh? You haven't trained enough as an Archer. To become a Hunter, you need to gain more experience as an Archer first.";
+	mes "[Gremio de Cazador es]";
+	mes "¿Eh? No has entrenado lo suficiente como arquero. Para convertirte en cazador, primero debes adquirir más experiencia como arquero.";
 	next;
-	mes "[Hunter Guildsman]";
-	mes "Well then, go train some more. You must be at least Job Level 40 to be exact. Of course, you can always go higher. See you next time~";
+	mes "[Gremio de Cazador es]";
+	mes "Vayan a entrenar un poco más. Debes ser al menos Job Nivel 40 para ser exacto. Por supuesto, siempre puedes ir más alto. Nos vemos la próxima vez~";
 	close;
 }
 
-hu_in01,382,382,4	script	Guild Receptionist#hnt	732,{
+hu_in01,382,382,4	script	Recepcionista gremio#hnt	732,{
 	if (HNTR_Q == 2) {
-		mes "[Guild Receptionist]";
-		mes "Greetings. They call me... ^660000The Demon Hunter^000000. I am the one in charge of processing applications. Your name is ... " + strcharinfo(0) + ", correct?";
+		mes "[Recepcionista del Gremio]";
+		mes "Saludos. Me llaman... ^660000The Demon Cazador^000000. Soy el encargado de procesar las solicitudes. Tu nombre es..." + strcharinfo(0) + ", ¿correcto?";
 		next;
-		if (select( "Yes, that is correct.", "Nope~~(heeheehee)" ) == 2) {
-			mes "[Demon Hunter]";
-			mes "Hey, stop messing around.";
-			mes "Your name is " + strcharinfo(0) + ", right?";
+		if (select( "Sí, eso es correcto.", "Nope~~(heeheehee)" ) == 2) {
+			mes "[Demonio Hunter]";
+			mes "Oye, deja de hacer tonterías.";
+			mes "Tu nombre es" + strcharinfo(0) + ", ¿bien?";
 			next;
-			if (select("Yes...", "Hehehe. I keep telling you, it's not~~") == 2) {
-				mes "[Demon Hunter]";
-				mes "Leave if you plan to trifle me your petty tricks. Do you not realize that you are toying with ^660000The Demon Hunter^000000?!'";
+			if (select("Sí...", "Jejeje. Te sigo diciendo que no lo es~~") == 2) {
+				mes "[Demonio Hunter]";
+				mes "Deja si planeas recortar tus trucos. ¿No te das cuenta de que estás jugando con^660000El Demonio Cazador^000000?!";
 				close2;
 				warp "hugel",208,223;
 				end;
 			}
 		}
-		mes "[Demon Hunter]";
-		mes "Okay. These are the items you need for the test. Since we provide all the arrows you will be using for this test, we need you to get the materials to make them.";
+		mes "[Demonio Hunter]";
+		mes "Vale. Estos son los elementos que necesitas para la prueba. Ya que proporcionamos todas las flechas que utilizará para esta prueba, necesitamos que tú consiga los materiales para hacerlas.";
 		next;
-		mes "[Demon Hunter]";
-		mes "You see, we're having some financial problems. Let's see, we're short on these items...";
+		mes "[Demonio Hunter]";
+		mes "Verás, tenemos algunos problemas financieros. Veamos, somos cortos en estos artículos...";
 		next;
 		if (checkre(0) == true)
 			.@i = 1;
@@ -515,20 +516,20 @@ hu_in01,382,382,4	script	Guild Receptionist#hnt	732,{
 			changequest 4001,4008;
 			break;
 		}
-		mes "[Demon Hunter]";
-		mes "Hmm. ^660000" + .@items[1] + " " + getitemname(.@items[0]) + "^000000 to use for arrow tips. ^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000 to use here and there. And ^660000" + .@items[5] + " " + getitemname(.@items[4]) + "^000000 please.";
+		mes "[Demonio Hunter]";
+		mes "Mmm. ^660000" + .@items[1] + " " + getitemname(.@items[0]) + "^000000 para usar para puntas de flecha. ^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000 para usar aquí y allá. Y ^660000" + .@items[5] + " " + getitemname(.@items[4]) + "^000000 por favor.";
 		HNTR_Q = .@items[6];
 		next;
-		mes "[Demon Hunter]";
+		mes "[Demonio Hunter]";
 		if (HNTR_Q >= 5)
-			mes "By the way, a member of our Hunter Guild is at the Archer Guild on official business. I believe you have to go visit this person since he is in charge of the testing.";
+			mes "Por cierto, un miembro de nuestro Cazador Guild está en el Arquero Guild por asuntos oficiales. Creo que tienes que visitar a esta persona ya que está a cargo de las pruebas.";
 		else {
-			mes "Oh right. Our Guildmaster has gone on an official trip to the Payon Central Palace. You have to go visit him because the one that administers the test.";
-			mes "You can find him in a building east of the Payon Central Palace.";
+			mes "Claro. Nuestro Guild master ha ido en un viaje oficial al Palacio Central Payon. Tienes que visitarlo porque el que administra la prueba.";
+			mes "Puedes encontrarlo en un edificio al este del Palacio Central Payon.";
 		}
 		next;
-		mes "[Demon Hunter]";
-		mes "Alright then, come back to me when you have everything ready~";
+		mes "[Demonio Hunter]";
+		mes "Muy bien entonces, vuelve conmigo cuando tengas todo listo~";
 		close;
 	}
 	else if (HNTR_Q >= 3 && HNTR_Q <= 9) {
@@ -564,8 +565,8 @@ hu_in01,382,382,4	script	Guild Receptionist#hnt	732,{
 			setarray .@items[0], 1027,2, 942,1, 1026,1, 11;
 			break;
 		}
-		mes "[Demon Hunter]";
-		mes "Hmm?";
+		mes "[Demonio Hunter]";
+		mes "¿Mmm?";
 		next;
 		if (countitem(.@items[0]) >= .@items[1] && countitem(.@items[2]) >= .@items[3] && countitem(.@items[4]) >= .@items[5]) {
 			HNTR_Q = .@items[6];
@@ -586,90 +587,90 @@ hu_in01,382,382,4	script	Guild Receptionist#hnt	732,{
 			delitem .@items[0],.@items[1];
 			delitem .@items[2],.@items[3];
 			delitem .@items[4],.@items[5];
-			mes "[Demon Hunter]";
+			mes "[Demonio Hunter]";
 			if (HNTR_Q == 10)
-				mes "You brought all of the necessary materials... You can get directions to the testing area from our Guildmaster who is currently in the Payon Central Palace.";
+				mes "Trajiste todos los materiales necesarios... Tú puede obtener direcciones a la zona de pruebas de nuestro Guild master que está actualmente en el Palacio Central Payon.";
 			else
-				mes "You brought all of the necessary materials... To get directions to the testing area, go talk to our Guildmaster who is at the Archer Guild.";
+				mes "Trajiste todos los materiales necesarios... Para llegar a la zona de pruebas, vaya a hablar con nuestro Guild master que está en el Archer Guild.";
 			close;
 		}
-		mes "[Demon Hunter]";
-		mes "You don't have all";
-		mes "of the required materials...";
+		mes "[Demonio Hunter]";
+		mes "No tienes todo";
+		mes "de los materiales requeridos...";
 		next;
-		mes "[Demon Hunter]";
-		mes "The items you need are";
+		mes "[Demonio Hunter]";
+		mes "Los elementos que necesitas son";
 		mes "^660000" + .@items[1] + " " + getitemname(.@items[0]) + "^000000,";
-		mes "^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000 and";
+		mes "^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000 y";
 		mes "^660000" + .@items[5] + " " + getitemname(.@items[4]) + "^000000.";
-		mes "Come back once you have";
-		mes "gathered all the items.";
+		mes "Vuelve una vez que hayas";
+		mes "recogido todos los elementos.";
 		close;
 	}
 	else if (HNTR_Q > 9 && HNTR_Q < 17) {
-		mes "[Demon Hunter]";
-		mes "Hmm? You didn't go to the Guildmaster either in Payon Central Palace or at the Archer Guild? He should be at one of the two places, so go look for him.";
+		mes "[Demonio Hunter]";
+		mes "¿Mmm? ¿No fuiste al Guild master ni en el Palacio Central de Payon ni en el Arquero Guild? Debería estar en uno de los dos lugares, así que ve a buscarlo.";
 		close;
 	}
 	else if (HNTR_Q == 17) {
-		mes "[Demon Hunter]";
-		mes "Ooh. You passed the test. Congratulations~ You should go talk to Sherin now.";
+		mes "[Demonio Hunter]";
+		mes "Ooh. Pasaste la prueba. Felicidades. Deberías ir a hablar con Sherin ahora.";
 		close;
 	}
 	else {
-		mes "[Guild Receptionist]";
-		mes "If you wish to change your job to a Hunter, you must register first.";
+		mes "[Recepcionista del Gremio]";
+		mes "Si desea cambiar su trabajo a un Cazador, debe registrarse primero.";
 		close;
 	}
 }
 
-payon_in03,131,7,3	script	Hunter#htnGM	59,{
+payon_in03,131,7,3	script	Cazador#htnGM	59,{
 	if (HNTR_Q == 10) {
-		mes "[Hunter Guildmaster]";
-		mes "Hmpf. You must be here for the Hunter job test. Let me tell you about the testing process. What would you like to know?";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Hmpf. Debes estar aquí para la prueba de trabajo Cazador. Déjame hablarte del proceso de pruebas. ¿Qué quieres saber?";
 		next;
-		switch( select( "What is the test?", "What are the passing requirements?", "Any warnings?", "Begin test." ) ) {
+		switch( select( "¿Cuál es la prueba?", "¿Cuáles son los requisitos de paso?", "¿Alguna advertencia?", "Comience la prueba." ) ) {
 		case 1:
-			mes "[Hunter Guildmaster]";
-			mes "You have to hunt down certain monsters with a particular name. But you must avoid all the traps while you're at it.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Tienes que cazar a ciertos monstruos con un nombre particular. Pero debes evitar todas las trampas mientras estás en ello.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "This is to test your ability to move swiftly and locate targets in various situations.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Esto es para probar su capacidad de moverse rápidamente y localizar objetivos en varias situaciones.";
 			close;
 		case 2:
-			mes "[Hunter Guildmaster]";
-			mes "Within the time limit, starting in the 6 o'clock direction of the map, you must hunt the target monsters and then hit the escape switch that will appear in the center of the map.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Dentro del límite de tiempo, comenzando en la dirección de las 6 en punto del mapa, tú debe cazar los monstruos objetivo y luego golpear el interruptor de escape que aparecerá en el centro del mapa.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "You will pass if you are able to escape in the 12 o'clock direction of the map after you hit the switch.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Pasarás si eres capaz de escapar en la dirección de 12 en punto del mapa después de golpear el interruptor.";
 			close;
 		case 3:
-			mes "[Hunter Guildmaster]";
-			mes "Hmm. Warnings... Well, if you fall into a trap, you have to start from the beginning. Also, only one person can take the test at a time.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Mmm. Advertencias... Bueno, si caes en una trampa, tienes que empezar desde el principio. Además, sólo una persona a la vez puede realizar la prueba.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "I will send you to the testing place. There will be a waiting room, but if someone else is taking the test, you must wait in the chatroom.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Te enviaré al lugar de prueba. Habrá una sala de espera, pero si alguien más está tomando la prueba, debes esperar en la sala de chat.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "If the person in front succeeds, resigns or fails, the next person waiting in the chatroom is sent to the testing area. If nobody is waiting, the test will begin as soon as you enter the chatroom.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Si la persona en frente tiene éxito, renuncia o falla, la siguiente persona que espera en el chatroom se envía al área de pruebas. Si nadie está esperando, la prueba comenzará tan pronto como entre en la sala de chat.";
 			close;
 		case 4:
 			// Note: aegis typo
 			// if (.@a0) {
-			// 	mes "[Hunter Guildmaster]";
+			// 	mes "[Hunter Guild master]";
 			// 	mes "Okay. I'll send you to the testing area right now. Don't blame me if you get lost or confused because you didn't listen to my explanation.";
 			// }
 			// else {
-			// 	mes "[Hunter Guildmaster]";
+			// 	mes "[Hunter Guild master]";
 			// 	mes "Okay. Best of luck.";
 			// 	mes "I'll send you right now.";
 			// }
-			mes "[Hunter Guildmaster]";
-			mes "Okay. I'll send you to the testing area right now. Don't blame me if you get lost or confused because you didn't listen to my explanation.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Vale. Te enviaré al área de pruebas ahora mismo. No me culpes si te pierdes o te confundes porque no escuchaste mi explicación.";
 			next;
 		}
-		mes "[Hunter Guildmaster]";
-		mes "Well, then. Your arrows are probably still being made, so you can use mine to take the test.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Bueno, entonces. Tus flechas probablemente todavía están siendo hechas, así que puedes usar las mías para tomar la prueba.";
 		HNTR_Q = 12;
 		changequest 4009,4011;
 		getitem 1751,200; // Silver_Arrow
@@ -678,330 +679,330 @@ payon_in03,131,7,3	script	Hunter#htnGM	59,{
 		end;
 	}
 	else if (HNTR_Q > 1 && HNTR_Q < 10) {
-		mes "[Hunter Guildmaster]";
-		mes "Mmm...?";
-		mes "What is an Archer";
-		mes "visiting me for?";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "¿Mmm?";
+		mes "¿Qué es un Arquero";
+		mes "visitarme?";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "I wasn't notified about anything in particular from the Hunter Guild. You're not trying to skip the middle part of the Hunter test, are you?";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "No fui notificado sobre nada en particular del Hunter Guild. Tú no está tratando de saltar la parte media de la prueba Cazador, ¿verdad?";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "Go gather the items for the test, and come back after you've visited the Hunter Guild.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Ve a retomar los elementos para la prueba y regresa después de haber visitado el Cazador Guild.";
 		close;
 	}
 	else if (HNTR_Q == 11) {
-		mes "[Hunter]";
-		mes "Hmm? Can I help you? If you wish to change jobs, you should visit the person at the Archer Guild, not me.";
+		mes "[Cazador]";
+		mes "¿Mmm? ¿Puedo ayudarle? Si deseas cambiar de trabajo, debes visitar a la persona del Arquero Guild, no a mí.";
 		close;
 	}
 	else if (HNTR_Q > 11 && HNTR_Q < 16) {
-		mes "[Hunter Guildmaster]";
-		mes "Hmm. You're the Archer that almost gave up on changing jobs. You do have everything ready, right? Then I'll send you to take the test right away.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Mmm. Eres el Arquero que casi renuncia a cambiar de trabajo. Tienes todo listo, ¿verdad? Entonces te enviaré a hacer la prueba de inmediato.";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "If you have any";
-		mes "questions, ask now.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Si tienes alguna";
+		mes ".";
 		next;
-		switch( select( "What is the test?", "What are the passing requirements?", "Any warnings?", "Begin test." ) ) {
+		switch( select( "¿Cuál es la prueba?", "¿Cuáles son los requisitos de paso?", "¿Alguna advertencia?", "Comience la prueba." ) ) {
 		case 1:
-			mes "[Hunter Guildmaster]";
-			mes "You have to hunt down certain monsters with a particular name, but you also avoid all the traps at the same time. This is to test your ability to move swiftly and locate targets in various situations.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Tienes que cazar a ciertos monstruos con un nombre particular, pero también evitas todas las trampas al mismo tiempo. os seo también, se o coa, La verdad es que os afecto os os os os o os aseguro que os se os que os seáis más os se oscureceréis, os se os o se os o se os o se os o se os os o os os os os os os os os os os os os os se os os os os os os os os os os os os os os os os os os os os os os os os os os os se os os o un os o se cromáis, os os os os os ataréis ata os os os os os os os os os os os os os os os os os os os cono o, os os os os os os os os os os os os o";
 			close;
 		case 2:
-			mes "[Hunter Guildmaster]";
-			mes "Within the given time, you will start at the 6 o'clock direction of the map, hunt the target monsters, and then hit the escape switch that will appear in the center of the map.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Dentro del tiempo dado, tú comenzará en la dirección de las 6 en punto del mapa, cazar los monstruos objetivo, y luego golpear el interruptor de escape que aparecerá en el centro del mapa.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "You will pass if you are able to escape in the 12 o'clock direction of the map after you hit the switch.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Pasarás si eres capaz de escapar en la dirección de 12 en punto del mapa después de golpear el interruptor.";
 			close;
 		case 3:
-			mes "[Hunter Guildmaster]";
-			mes "Hmm. Warnings... Well, if you fall into a trap, you have to start from the beginning. Also, only one person can take the test at a time.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Mmm. Advertencias... Bueno, si caes en una trampa, tienes que empezar desde el principio. Además, sólo una persona a la vez puede realizar la prueba.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "I'll send you to the testing place. There is a waiting room, but if someone else is taking the test, you must wait in the chatroom.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Te enviaré al lugar de prueba. Hay una sala de espera, pero si alguien más está tomando el examen, debe esperar en la sala de chat.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "If the person in front succeeds, resigns or fails, the next person waiting in the chatroom is sent to the testing area. If nobody is waiting, the test will begin as soon as you enter the chatroom.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Si la persona en frente tiene éxito, renuncia o falla, la siguiente persona que espera en el chatroom se envía al área de pruebas. Si nadie está esperando, la prueba comenzará tan pronto como entre en la sala de chat.";
 			close;
 		case 4:
-			mes "[Hunter Guildmaster]";
-			mes "Okay. Good luck.";
-			mes "I'll send you right now.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Vale. Buena suerte.";
+			mes "Te enviaré ahora mismo.";
 			next;
 		}
-		mes "[Hunter Guildmaster]";
-		mes "Eh? Why won't I give you Silver Arrows? Don't expect anything when you don't bring any materials.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "¿Eh? ¿Por qué no te daré Flechas de Plata? No esperes nada si no traes ningún material.";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "Anyway, I believe you've prepared it yourself. Let's begin now.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "De todos modos, creo que lo has preparado tú mismo. Empecemos ahora.";
 		next;
-		if (select( "Okay. Let's start...", "Ah, wait a sec." ) == 1) {
-			mes "[Hunter Guildmaster]";
-			mes "Okay!! I hope";
-			mes "you will pass this time!";
+		if (select( "Vale. Empecemos...", "Ah, espera un segundo." ) == 1) {
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "¡Bien! Espero";
+			mes "¡pasarás este tiempo!";
 			close2;
 			HNTR_Q = 12;
 			warp "job_hunte",176,22;
 			end;
 		}
-		mes "[Hunter Guildmaster]";
-		mes "Then hurry and finish";
-		mes "all of your preparations.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Entonces date prisa y termina";
+		mes "todos tus preparativos.";
 		close;
 	}
 	else if (HNTR_Q == 16) {
-		mes "[Hunter Guildmaster]";
-		mes "Wow, you came back in one piece!";
-		mes "I mean, good job. I'll give you the item which proves that you have passed the test.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "¡Guau, regresaste en una sola pieza!";
+		mes "Quiero decir, buen trabajo. Te daré el artículo que prueba que has pasado la prueba.";
 		HNTR_Q = 17;
 		savepoint "payon",104,99,1,1;
 		getitem 1007,1; // Penetration
 		changequest 4012,4013;
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "Okay, here it is. Now, go back to the Hunter Guild. I have some more business left to do here, but I hope you can become a Hunter soon.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Bien, aquí está. Ahora, vuelve al Hunter Guild. Tengo algo más que hacer aquí, pero espero que pueda convertirse en un Hunter pronto.";
 		close;
 	}
 	else if (HNTR_Q == 17) {
-		mes "[Hunter Guildmaster]";
-		mes "I see you aren't in a hurry to become a Hunter? When I first became a Hunter, I ran around for a month wildly brandishing my bow because I was so happy. Hehe~";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Veo que no tiene prisa para convertirse en un Hunter? Cuando me convertí en Cazador, corrí por un mes sacudiendo salvajemente mi arco porque estaba tan feliz. Hehe...";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "Now, you should go back to the Hunter Guild~";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Ahora, tú debe volver al Hunter Guild~";
 		close;
 	}
 	else {
-		mes "[Hunter]";
-		mes "...Can I help you?";
-		mes "I'm here for official business and am busy at the moment. If you'll excuse me...";
+		mes "[Cazador]";
+		mes "...¿Puedo ayudarle?";
+		mes "Estoy aquí por negocios oficiales y estoy ocupado en este momento. Si me disculpan...";
 		close;
 	}
 }
 
-payon_in02,21,31,1	script	Hunter#htnGM2	59,{
+payon_in02,21,31,1	script	Cazador#htnGM2	59,{
 	cutin "job_huntermaster",2;
 	if (HNTR_Q == 11) {
-		mes "[Hunter Guildmaster]";
-		mes "Mmm. I see you're here for the Hunter job test. Let me explain the testing process. What would you like to know?";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Mmm. Veo que estás aquí para la prueba de trabajo Cazador. Permítanme explicar el proceso de pruebas. ¿Qué quieres saber?";
 		next;
-		switch( select( "What is the test?", "What are the passing requirements?", "Any warnings?", "Begin test." ) ) {
+		switch( select( "¿Cuál es la prueba?", "¿Cuáles son los requisitos de paso?", "¿Alguna advertencia?", "Comience la prueba." ) ) {
 		case 1:
-			mes "[Hunter Guildmaster]";
-			mes "You have to hunt down certain monsters with a particular name, but you must avoid all of the traps here at the same time.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Tienes que cazar a ciertos monstruos con un nombre particular, pero debes evitar todas las trampas aquí al mismo tiempo.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "This is to test your ability to move swiftly and locate targets in various situations.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Esto es para probar su capacidad de moverse rápidamente y localizar objetivos en varias situaciones.";
 			close3;
 		case 2:
-			mes "[Hunter Guildmaster]";
-			mes "Within the given time, you will start in the 6 o'clock direction of the map, hunt the target monsters, and hit the escape switch that will appear in the center of the map.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Dentro del tiempo dado, empezarás en la dirección de las 6 en punto del mapa, cazar los monstruos objetivo, y golpear el interruptor de escape que aparecerá en el centro del mapa.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "You will pass if you are able to escape in the 12 o'clock direction of the map when the switch is activated.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Tú pasará si tú es capaz de escapar en la dirección de las 12 en punto del mapa cuando el interruptor se activa.";
 			close3;
 		case 3:
-			mes "[Hunter Guildmaster]";
-			mes "Mmm. Warnings... Well, if you fall into a trap, you have to start the test over from the beginning. And only one person can take the test at a time.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Mmm. Advertencias... Bueno, si caes en una trampa, tienes que empezar la prueba desde el principio. Y sólo una persona puede tomar la prueba a la vez.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "I'll send you to the testing place. There is a waiting room, but if someone else is taking the test, you must wait in the chatroom.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Te enviaré al lugar de prueba. Hay una sala de espera, pero si alguien más está tomando el examen, debe esperar en la sala de chat.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "If the person currently taking the test passes or fails, the next person waiting in the chatroom is sent to the testing area. If nobody is waiting, the test will begin as soon as you enter the chatroom.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Si la persona que actualmente está tomando el examen pasa o falla, la siguiente persona que espera en el chatroom se envía al área de pruebas. Si nadie está esperando, la prueba comenzará tan pronto como entre en la sala de chat.";
 			close3;
 		case 4:
 			// Note: aegis typo
 			// if (.@a0) {
-			// 	mes "[Hunter Guildmaster]";
+			// 	mes "[Hunter Guild master]";
 			// 	mes "...Okay. I'll send you to the testing area right now. Don't blame me if you get lost or confused because you didn't listen to the explanation.";
 			// 	next;
 			// }
 			// else {
-			// 	mes "[Hunter Guildmaster]";
+			// 	mes "[Hunter Guild master]";
 			// 	mes "Okay, best of luck.";
 			// 	mes "I'll send you right now.";
 			// }
 			// next;
-			mes "[Hunter Guildmaster]";
-			mes "...Okay. I'll send you to the testing area right now. Don't blame me if you get lost or confused because you didn't listen to the explanation.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "...Bueno. Te enviaré al área de pruebas ahora mismo. No me culpes si te pierdes o te confundes porque no escuchaste la explicación.";
 			next;
 		}
-		mes "[Hunter Guildmaster]";
-		mes "Well, your arrows are probably still being made, so you can use mine to take the test.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Bueno, tus flechas probablemente todavía están siendo hechas, así que puedes usar las mías para tomar la prueba.";
 		getitem 1751,200; // Silver_Arrow
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "Good luck.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Buena suerte.";
 		HNTR_Q = 12;
 		changequest 4010,4011;
 		warp "job_hunte",176,22;
 		end;
 	}
 	else if (HNTR_Q > 1 && HNTR_Q < 10) {
-		mes "[Hunter Guildmaster]";
-		mes "Mmm...?";
-		mes "Why is an Archer";
-		mes "visiting me?";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "¿Mmm?";
+		mes "¿Por qué es un Arquero";
+		mes "que me visita?";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "I wasn't notified by the Hunter Guild about anything. You're not trying to skip the middle part of the Hunter test, are you?";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "No fui notificado por el Hunter Guild sobre nada. No estás tratando de saltar la parte media de la prueba Cazador, ¿verdad?";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "Stop by once you have gathered all the items needed for the test.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Deténgase una vez que haya recogido todos los elementos necesarios para la prueba.";
 		close3;
 	}
 	else if (HNTR_Q == 10) {
-		mes "[Hunter]";
-		mes "Mmm?";
-		mes "Can I help you";
-		mes "with something?";
-		mes "Oh, you must be";
-		mes "a Hunter applicant.";
+		mes "[Cazador]";
+		mes "¿Mmm?";
+		mes "Puedo ayudarle";
+		mes "con algo?";
+		mes "Oh, debes estar";
+		mes "un solicitante Cazador.";
 		next;
-		mes "[Hunter]";
-		mes "If you wish to change jobs, I think you need to go visit the person at Payon Central Palace.";
+		mes "[Cazador]";
+		mes "Si deseas cambiar de trabajo, creo que necesitas ir a visitar a la persona en elPayonCentral Palace.";
 		close3;
 	}
 	else if (HNTR_Q > 11 && HNTR_Q < 16) {
-		mes "[Hunter Guildmaster]";
-		mes "Mmm? Aren't you the Archer who gave up last time? Now you're ready, right? Then I'll send you to the job change area right now.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "¿Mmm? ¿No eres el Archer que abandonó la última vez? Ahora estás listo, ¿verdad? Luego te enviaré al área de cambio de trabajo ahora mismo.";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "If you still";
-		mes "have questions,";
-		mes "feel free to ask.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Si sigues";
+		mes "tienen preguntas,";
+		mes "sintiéndote libre de preguntar.";
 		next;
-		switch( select( "What is the test?", "What are the requirements to pass the test?", "Any warnings?", "Begin test." ) ) {
+		switch( select( "¿Cuál es la prueba?", "¿Cuáles son los requisitos para pasar la prueba?", "¿Alguna advertencia?", "Comience la prueba." ) ) {
 		case 1:
-			mes "[Hunter Guildmaster]";
-			mes "You have to hunt down certain monsters with a particular name, but you must avoid all of the traps here at the same time.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Tienes que cazar a ciertos monstruos con un nombre particular, pero debes evitar todas las trampas aquí al mismo tiempo.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "This is to test your ability to move swiftly and locate targets in various situations.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Esto es para probar su capacidad de moverse rápidamente y localizar objetivos en varias situaciones.";
 			close3;
 		case 2:
-			mes "[Hunter Guildmaster]";
-			mes "Within the given time, you will start in the 6 o'clock direction of the map, hunt the target monsters, and hit the escape switch that will appear in the center of the map.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Dentro del tiempo dado, empezarás en la dirección de las 6 en punto del mapa, cazar los monstruos objetivo, y golpear el interruptor de escape que aparecerá en el centro del mapa.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "You will pass if you are able to escape in the 12 o'clock direction of the map when the switch is activated.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Tú pasará si tú es capaz de escapar en la dirección de las 12 en punto del mapa cuando el interruptor se activa.";
 			close3;
 		case 3:
-			mes "[Hunter Guildmaster]";
-			mes "Mmm. Warnings... Well, if you fall into a trap, you have to start the test over from the beginning. And only one person can take the test at a time.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Mmm. Advertencias... Bueno, si caes en una trampa, tienes que empezar la prueba desde el principio. Y sólo una persona puede tomar la prueba a la vez.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "I'll send you to the testing place. There is a waiting room, but if someone else is taking the test, you must wait in the chatroom.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Te enviaré al lugar de prueba. Hay una sala de espera, pero si alguien más está tomando el examen, debe esperar en la sala de chat.";
 			next;
-			mes "[Hunter Guildmaster]";
-			mes "If the person currently taking the test passes or fails, the next person waiting in the chatroom is sent to the testing area. If nobody is waiting, the test will begin as soon as you enter the chatroom.";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Si la persona que actualmente está tomando el examen pasa o falla, la siguiente persona que espera en el chatroom se envía al área de pruebas. Si nadie está esperando, la prueba comenzará tan pronto como entre en la sala de chat.";
 			close3;
 		case 4:
-			mes "[Hunter Guildmaster]";
-			mes "Okay, good luck.";
-			mes "I'll send you right now...";
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "Ok, buena suerte.";
+			mes "Te enviaré ahora mismo...";
 			next;
 		}
-		mes "[Hunter Guildmaster]";
-		mes "Eh? Why don't I give you any Silver Arrows? Well, you shouldn't expect to get anything when you didn't even bring the materials.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "¿Eh? ¿Por qué no te doy ninguna Flecha de Plata? Bueno, no deberías esperar recibir nada si ni siquiera trajiste los materiales.";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "Well...";
-		mes "I believe";
-		mes "you're ready.";
-		mes "Let's begin.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Bueno...";
+		mes "Creo";
+		mes "estás listo.";
+		mes "Empecemos.";
 		next;
-		if (select( "Yes, let's start.", "Ah, wait a moment." ) == 1) {
-			mes "[Hunter Guildmaster]";
-			mes "Okay!! Now...";
-			mes "Pass this time!";
+		if (select( "Sí, empecemos.", "Ah, espera un momento." ) == 1) {
+			mes "[Maestro del Gremio de Cazador es]";
+			mes "¡Bien! Ahora...";
+			mes "Pase esta vez!";
 			close2;
 			cutin "",255;
 			HNTR_Q = 12;
 			warp "job_hunte",176,22;
 			end;
 		}
-		mes "[Hunter Guildmaster]";
-		mes "*Sigh...*";
-		mes "Come back when";
-		mes "you're done with";
-		mes "your preparations.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "*Suspiro...*";
+		mes "Vuelve cuando";
+		mes "que se hace con";
+		mes "sus preparaciones.";
 		close3;
 	}
 	else if (HNTR_Q == 16) {
-		mes "[Hunter Guildmaster]";
-		mes "Wow. You're back in one piece!";
-		mes "I mean, good job. Well then, I'll give you the item which serves as proof that you passed the test.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Vaya. ¡Estás de vuelta en una pieza!";
+		mes "Quiero decir, buen trabajo. Bueno, entonces, te daré el artículo que sirve como prueba de que pasaste la prueba.";
 		HNTR_Q = 17;
 		savepoint "payon",104,99,1,1;
 		getitem 1007,1; //Penetration
 		changequest 4012,4013;
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "Well...";
-		mes "There you go.";
-		mes "Now hurry back to the Hunter Guild, and join us~";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Bueno...";
+		mes "Ahí tienes.";
+		mes "Ahora apresúrate al Gremio Cazador, y únete a nosotros";
 		close3;
 	}
 	else if (HNTR_Q == 17) {
-		mes "[Hunter Guildmaster]";
-		mes "I see you're not in a hurry to become a Hunter. I was running around with joy, wildly brandishing my bow the first month I became a Hunter. Hehe~";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "Veo que no tiene prisa para convertirse en un Cazador. Estaba corriendo con alegría, sacudiendo salvajemente mi arco el primer mes me convertí en un Cazador. Hehe~";
 		next;
-		mes "[Hunter Guildmaster]";
-		mes "Now hurry~";
-		mes "They're waiting";
-		mes "for you back";
-		mes "at the Hunter Guild.";
+		mes "[Maestro del Gremio de Cazador es]";
+		mes "";
+		mes "Están esperando";
+		mes "para ti";
+		mes "en el Hunter Guild.";
 		close3;
 	}
 	else {
-		mes "[Hunter]";
-		mes "What do you want? I'm on an official trip and am busy at the moment. Now if you'll excuse me.";
+		mes "[Cazador]";
+		mes "¿Qué quieres? Estoy en un viaje oficial y estoy ocupado en este momento. Ahora si me disculpan.";
 		close3;
 	}
 }
 
-job_hunte,178,32,1	script	Guide#hnt	107,5,2,{
+job_hunte,178,32,1	script	Guía#hnt	107,5,2,{
 OnTouch_:
 	if (HNTR_Q == 12) {
-		mes "[Guide]";
-		mes "Good day. Welcome to the Hunter testing site. The test begins when you enter the next room.";
+		mes "[Guía]";
+		mes "Buen día. Bienvenido al sitio de pruebas de Cazador. La prueba comienza cuando ingresas a la siguiente habitación.";
 		next;
-		mes "[Guide]";
-		mes "As explained before, hunt 4 or more of the monsters named ^3355FFJob change monster^000000. Upon doing so, a switch in the center of the map will then appear.";
+		mes "[Guía]";
+		mes "Como se explicó anteriormente, caza 4 o más de los monstruos llamados ^3355FFJob change monster^000000. Al hacerlo, aparecerá un interruptor en el centro del mapa.";
 		next;
-		mes "[Guide]";
-		mes "When you destroy the switch, the exit will appear in the 12 o'clock direction of the map. Complete everything within the given time and escape.";
+		mes "[Guía]";
+		mes "Cuando destruya el interruptor, la salida aparecerá en la dirección de las 12 en punto del mapa. Completar todo dentro del tiempo dado y escapar.";
 		next;
-		mes "[Guide]";
-		mes "If you faint in the middle, fall into a trap, or go over the time limit, you'll fail. Then you must then retake the test.";
+		mes "[Guía]";
+		mes "Si te desmayas en el medio, caerás en una trampa, o pasarás el límite de tiempo, fallarás. Entonces debes retomar la prueba.";
 		next;
-		mes "[Guide]";
-		mes "We will provide the arrows, so just make sure that you bring a bow. Well, then. Please enter when you are ready.";
+		mes "[Guía]";
+		mes "Nosotros proporcionaremos las flechas, así que asegúrate de que traigas un arco. Bueno, entonces. Por favor, entre cuando esté listo.";
 		savepoint "job_hunte",176,22,1,1;
 		close;
 	}
 	else if (HNTR_Q > 12 && HNTR_Q < 16) {
-		mes "[Guide]";
-		mes "Hmm...";
-		mes "Did you mess up?";
-		mes "I'll recover some";
-		mes "of your HP and SP for now.";
+		mes "[Guía]";
+		mes "Mmm...";
+		mes "¿Te equivocaste?";
+		mes "recuperaré algunos";
+		mes "de su HP y SP por ahora.";
 		percentheal 100,100;
 		next;
-		mes "[Guide]";
-		mes "If it's too hard, it wouldn't hurt to try again next time. Would you like to resign for now?";
+		mes "[Guía]";
+		mes "Si es demasiado difícil, no haría daño intentarlo de nuevo la próxima vez. ¿Te gustaría renunciar por ahora?";
 		next;
-		if (select( "Keep trying.", "Resign." ) == 1) {
-			mes "[Guide]";
-			mes "Okay. Do your best and become a great Hunter. Please enter the waiting room. If someone is already taking the test, you must wait until that person is done.";
+		if (select( "Sigue intentando.", "Renuncia." ) == 1) {
+			mes "[Guía]";
+			mes "Vale. Haz lo mejor y hazte un gran Cazador. Por favor, entre en la sala de espera. Si alguien ya está tomando la prueba, debe esperar hasta que esa persona se haga.";
 			close;
 		}
-		mapannounce "job_hunte",strcharinfo(0)+ " has resigned. Next person, please enter.",bc_map;
-		mes "[Guide]";
-		mes "Very well. I'll send you to Payon. Hope to see you next time. Don't forget to save when you leave.";
+		mapannounce "job hunte",strcharinfo(0)+ "ha dimitido. La siguiente persona, por favor ingrese.",bc_map;
+		mes "[Guía]";
+		mes "Muy bien. Te enviaré a Payon. Espero verte la próxima vez. No olvides salvarte cuando te vayas.";
 		// donpcevent "Waiting Room#hnt::OnStart";
 		close2;
 		HNTR_Q = 13;
@@ -1009,8 +1010,8 @@ OnTouch_:
 		warp "payon_in02",21,27;
 	}
 	else if (HNTR_Q > 15) {
-		mes "[Guide]";
-		mes "You shouldn't be here. How about finding the required job change item first?";
+		mes "[Guía]";
+		mes "No deberías estar aquí. ¿Qué tal encontrar el artículo de cambio de trabajo requerido primero?";
 		close2;
 		savepoint "payon",104,99,1,1;
 		warp "payon_in02",21,27;
@@ -1018,11 +1019,11 @@ OnTouch_:
 	end;
 }
 
-job_hunte,178,38,1	script	Waiting Room#hnt	66,{
+job_hunte,178,38,1	script	Sala espera#hnt	66,{
 	end;
 
 OnInit:
-	waitingroom "Waiting Room", 10,"Waiting Room#hnt::OnStartArena",1;
+	waitingroom "Sala de espera", 10,"Sala de espera#hnt::OnStartArena",1;
 	enablewaitingroomevent;
 	end;
 
@@ -1037,7 +1038,7 @@ OnStart:
 	end;
 }
 
-job_hunte,1,1,1	script	Manager#hnt	66,{
+job_hunte,1,1,1	script	Gerente#hnt	66,{
 OnInit:
 	disablenpc "Manager#hnt";
 	end;
@@ -1090,18 +1091,18 @@ OnEnable:
 OnMyMobDead:
 	.MyMobs--;
 	if (.MyMobs < 3) {
-		mapannounce "job_hunte","Okay, good job... Now, find the switch in the center of the map!! Be careful of the traps!!",bc_map;
+		mapannounce "job hunte","Bien, buen trabajo... ¡Ahora, encuentra el interruptor en el centro del mapa! ¡Ten cuidado con las trampas!",bc_map;
 		HNTR_Q = 14;
 		donpcevent "switch#hnt::OnEnable";
 		donpcevent "Manager#hnt::OnDisable";
 	}
 	else {
-		mapannounce "job_hunte","Okay~ You're almost there!!",bc_map;
+		mapannounce "job hunte","Vale~ ¡Ya casi estás!",bc_map;
 	}
 	end;
 
 OnMyMobDead2:
-	mapannounce "job_hunte",strcharinfo(0)+ "!! You made a mistake...Please try again.",bc_map;
+	mapannounce "job hunte",strcharinfo(0)+ "!! Cometiste un error... Inténtalo de nuevo.",bc_map;
 	HNTR_Q = 13;
 	warp "job_hunte",176,22;
 	donpcevent "Manager#hnt::OnReset";
@@ -1117,75 +1118,75 @@ OnDisable:
 	end;
 
 OnTimer1000:
-	mapannounce "job_hunte","The test shall now begin.",bc_map;
+	mapannounce "job hunte","La prueba comenzará ahora.",bc_map;
 	end;
 
 OnTimer3000:
-	mapannounce "job_hunte","As mentioned before, only hunt the monsters labeled 'Job change monster'.",bc_map;
+	mapannounce "job hunte","Como se mencionó anteriormente, solo caza los monstruos etiquetados como 'Monstruo de cambio de trabajo'.",bc_map;
 	end;
 
 OnTimer5000:
-	mapannounce "job_hunte","***** Be careful of the traps when hunting. *****",bc_map;
+	mapannounce "job hunte","***** Ten cuidado con las trampas cuando caces. *****",bc_map;
 	end;
 
 OnTimer7000:
-	mapannounce "job_hunte","Once you hunt 4 'Job change monster' the switch in the center will begin to operate.",bc_map;
+	mapannounce "job hunte","Una vez que tú caza 4 'Job cambio monstruo' el interruptor en el centro comenzará a funcionar.",bc_map;
 	end;
 
 OnTimer9000:
-	mapannounce "job_hunte","When you activate the escape switch, exit the testing area through the warp portal in the 12 o'clock direction.",bc_map;
+	mapannounce "job hunte","Cuando active el interruptor de escape, salga de la zona de pruebas a través del portal warp en la dirección de las 12 en punto.",bc_map;
 	end;
 
 OnTimer11000:
-	mapannounce "job_hunte","Everything must be completed within 3 minutes.",bc_map;
+	mapannounce "job hunte","Todo debe completarse en 3 minutos.",bc_map;
 	end;
 
 OnTimer13000:
-	mapannounce "job_hunte","You will have 3 minutes from now on. You will be notified after each minute passes.",bc_map;
+	mapannounce "job hunte","Tendrás 3 minutos a partir de ahora. Tú será notificado después de cada minuto pasa.",bc_map;
 	end;
 
 OnTimer14000:
-	mapannounce "job_hunte"," ****** 3 minutes remaining. ****** ",bc_map;
+	mapannounce "job hunte","******Quedan 3 minutos. ******",bc_map;
 	end;
 
 OnTimer74000:
-	mapannounce "job_hunte"," ****** 2 minutes remaining. ****** ",bc_map;
+	mapannounce "job hunte","******Quedan 2 minutos. ******",bc_map;
 	end;
 
 OnTimer134000:
-	mapannounce "job_hunte"," ****** 1 minute remaining. ****** ",bc_map;
+	mapannounce "job hunte","****** Queda 1 minuto. ******",bc_map;
 	end;
 
 OnTimer164000:
-	mapannounce "job_hunte"," ****** 30 seconds remaining. ****** ",bc_map;
+	mapannounce "job hunte","****** Quedan 30 segundos. ******",bc_map;
 	end;
 
 OnTimer187000:
-	mapannounce "job_hunte"," Test ends in 5 seconds...",bc_map;
+	mapannounce "job hunte","La prueba termina en 5 segundos...",bc_map;
 	end;
 
 OnTimer188000:
-	mapannounce "job_hunte"," Test ends in 4 seconds...",bc_map;
+	mapannounce "job hunte","La prueba termina en 4 segundos...",bc_map;
 	end;
 
 OnTimer189000:
-	mapannounce "job_hunte"," Test ends in 3 seconds...",bc_map;
+	mapannounce "job hunte","La prueba termina en 3 segundos...",bc_map;
 	end;
 
 OnTimer191000:
-	mapannounce "job_hunte"," Test ends in 2 seconds...",bc_map;
+	mapannounce "job hunte","La prueba termina en 2 segundos...",bc_map;
 	end;
 
 OnTimer192000:
-	mapannounce "job_hunte"," Test ends in 1 second.",bc_map;
+	mapannounce "job hunte","La prueba finaliza en 1 segundo.",bc_map;
 	end;
 
 OnTimer193000:
-	mapannounce "job_hunte"," 0 ",bc_map;
+	mapannounce "job hunte"," 0 ",bc_map;
 	end;
 
 OnTimer194000:
-	mapannounce "job_hunte"," Time's up. Please try again.",bc_map;
+	mapannounce "job hunte","Se acabó el tiempo. Por favor inténtalo de nuevo.",bc_map;
 	end;
 
 OnTimer195000:
@@ -1200,29 +1201,29 @@ OnTimer197000:
 
 job_hunte,93,101,1	script	Switch#hnt	723,1,1,{
 OnTouch_:
-	mes "^3355FFThere are 3 buttons";
-	mes "on the escape switch.^000000";
+	mes "^3355FF Hay 3 botones";
+	mes "en el interruptor de escape. ^000000";
 	HNTR_Q = 15;
 	next;
-	switch( select( "Escape", "Cancel", "Re-test" ) ) {
+	switch( select( "Escapar", "Cancelar", "Retest" ) ) {
 	case 1:
-		mes "^3355FFThe Escape Warp Portal";
-		mes "has now been activated.^000000";
+		mes "^3355FF El Portal de Escape Warp";
+		mes ". ^000000";
 		close2;
-		mapannounce "job_hunte"," !! Escape Warp Portal activation complete. !! ",bc_map;
+		mapannounce "job hunte","!! Activación del Portal Warp de Escape completada. !!",bc_map;
 		enablenpc "exit#hnttest";
 		end;
 	case 2:
-		mes "^3355FFCanceling";
-		mes "Operation.^000000";
+		mes "^3355FF Cancelar";
+		mes "Operación. ^000000";
 		close2;
-		mapannounce "job_hunte"," !! Operation has been cancelled. !! ",bc_map;
+		mapannounce "job hunte","!! La operación ha sido cancelada. !!",bc_map;
 		end;
 	case 3:
-		mapannounce "job_hunte"," !! Cancellation warp activating... !! ",bc_map;
-		mes "^3355FFYou will soon be";
-		mes "returned to the";
-		mes "waiting room.^000000";
+		mapannounce "job hunte","!! Cancelación warp activando...!!",bc_map;
+		mes "^3355FF Pronto serás";
+		mes "devuelto a la";
+		mes "sala de espera. ^000000";
 		close2;
 		HNTR_Q = 13;
 		warp "job_hunte",176,22;
@@ -1633,7 +1634,7 @@ job_hunte,65,92,0	duplicate(HntTrap)	57-3	-1,0,0
 
 job_hunte,65,93,0	script	57-4::HntTrap2	-1,{
 OnTouch_:
-	mapannounce "job_hunte",strcharinfo(0) + ", has failed me! Go back to where you started!",bc_map;
+	mapannounce "job hunte",strcharinfo(0) + "¡Me ha fallado! ¡Vuelve al punto de partida!",bc_map;
 	HNTR_Q = 13;
 	warp "job_hunte",176,22;
 	donpcevent "Manager#hnt::OnReset";

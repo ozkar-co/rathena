@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Monk Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Dino9021, Edited / Translated by Celest
 //===== Current Version: ===================================== 
@@ -18,104 +19,104 @@
 //= 2.5 Removed the need for use of 'goto.' [L0ne_W0lf]
 //============================================================ 
 
-prt_monk,59,247,1	script	Guarding Monk#mk	120,6,2,{
+prt_monk,59,247,1	script	Monje guardia#mk	120,6,2,{
 	if (Upper == 1) {
 		mes "[Tohobu]";
-		mes "Hmm? What business do you have here?";
-		mes "If you wish to enter this sacred area,";
-		mes "you must give me your name and job level!";
+		mes "¿Mmm? ¿Qué negocio tienes aquí?";
+		mes "Si deseas entrar en esta zona sagrada,";
+		mes "¡Debes darme tu nombre y nivel de trabajo!";
 		next;
 		mes "[Tohobu]";
-		mes "....Eh?";
-		mes "Oh!^FF0000gosh^000000! I am sorry, I think I misunderstood you from someone I know.";
+		mes "¿Eh?";
+		mes "¡Oh! ¡^FF0000 gosh ^000000! Lo siento, creo que te he entendido mal de alguien que conozco.";
 		next;
 		mes "[Tohobu]";
 		mes ".......";
 		mes "........";
 		next;
 		mes "[Tohobu]";
-		mes "It is odd...I never misunderstand people...oh, well. Have a good day.";
+		mes "Es extraño... nunca malinterpreto a la gente... bueno. Que tengas un buen día.";
 		close;
 	}
 	if (BaseJob == Job_Acolyte && MONK_Q == 0) {
 		mes "[Tohobu]";
-		mes "Hmm? What business do you have here?";
-		mes "If you wish to enter this sacred area,";
-		mes "you must give me your name and job level!";
+		mes "¿Mmm? ¿Qué negocio tienes aquí?";
+		mes "Si deseas entrar en esta zona sagrada,";
+		mes "¡Debes darme tu nombre y nivel de trabajo!";
 		next;
 		mes "[Tohobu]";
-		mes "Now, please tell me your name and job level.";
+		mes "Ahora, por favor dígame su nombre y nivel de trabajo.";
 		next;
-		if (select("Ignore him.:Tell him.") == 1) {
+		if (select("Ignoradle.:Díselo.") == 1) {
 			mes "[Tohobu]";
-			mes "To ignore another is disrespectful, get out!";
+			mes "ignorar a otro es irrespetuoso, salir!";
 			close2;
 			warp "prt_fild03",357,256;
 			end;
 		}
 		mes "[Tohobu]";
-		mes "Hmm... " + strcharinfo(0) + " is your name?";
-		mes "...did I say it right?";
-		mes "Okay, and your job level is " + JobLevel + " correct?";
+		mes "Mmm..." + strcharinfo(0) + "es tu nombre?";
+		mes "...¿lo dije bien?";
+		mes "Ok, y tu nivel de trabajo es" + JobLevel + "¿correcto?";
 		next;
 		mes "[Tohobu]";
-		mes "Very well... why have you come here";
+		mes "Muy bien... ¿por qué has venido aquí";
 		mes "" + strcharinfo(0) + "?";
 		next;
-		switch(select("To visit and learn about monks.:I wish to become a monk...:I'm tired and need to rest...")) {
+		switch(select("Para visitar y aprender acerca de los monjes.:Deseo convertirme en monje...:Estoy cansado y necesito descansar...")) {
 		case 1:
 			mes "[Tohobu]";
-			mes "I see...";
-			mes "We monks live our lives for spiritual enlightenment.";
-			mes "We improve our bodies as well as our minds to reach true inner peace.";
-			mes "May you find your inner peace as well.";
+			mes "Ya veo...";
+			mes "Los monjes vivimos nuestras vidas para la iluminación espiritual.";
+			mes "Mejoramos nuestros cuerpos, así como nuestras mentes para alcanzar la verdadera paz interior.";
+			mes "Que encuentres tu paz interior también.";
 			set MONK_Q,1;
 			close;
 		case 2:
 			if (BaseJob == Job_Acolyte && JobLevel > 39) {
 				mes "[Tohobu]";
-				mes "Hmm you seem as though you have been training for this...";
-				mes "That is good. Go see our sensei Moohae. Speak with him.";
-				mes "He will help you start your training.";
+				mes "Hmm, parece como si hubieras estado entrenando para esto...";
+				mes "Eso es bueno. Ve a ver nuestro sensei Moohae. Habla con él.";
+				mes "Él te ayudará a comenzar tu entrenamiento.";
 				set MONK_Q,2;
 				setquest 3016;
 				close;
 			}
 			else if (BaseJob == Job_Acolyte && JobLevel < 40) {
 				mes "[Tohobu]";
-				mes "Hmm, you do not seem ready to become a monk.";
-				mes "To become a monk you must be,";
-				mes "at least a job level 40 Acolyte.";
-				mes "If not, you are not yet ready to become a monk.";
+				mes "Mmm, no pareces preparado para convertirte en monje.";
+				mes "Para convertirte en monje debes ser,";
+				mes "al menos un nivel de trabajo 40 Acólito.";
+				mes "Si no, aún no estás listo para convertirte en monje.";
 				next;
 				mes "[Tohobu]";
-				mes "Come back to me when you have trained more";
-				mes "and I will let you know if you are ready.";
+				mes "Vuelve conmigo cuando hayas entrenado más.";
+				mes "y te avisaré si estás listo.";
 				next;
 				mes "[Tohobu]";
-				mes "I hope that you will soon join us on our";
-				mes "path of inner peace and enlightenment.";
-				mes "I'll be waiting here for you.";
+				mes "Espero que pronto te unas a nosotros en nuestro";
+				mes "camino de paz interior e iluminación.";
+				mes "Te estaré esperando aquí.";
 				set MONK_Q,1;
 				close;
 			}
 			else {
 				mes "[Tohobu]";
-				mes "Hahahha that was a good joke!";
+				mes "Jajajaja fue un buen chiste!";
 				close;
 			}
 		case 3:
 			mes "[Tohobu]";
-			mes "Yes, we all need to take a rest once in a while...";
-			mes "It is a good idea not to stress your self.";
-			mes "Come in and make yourself comfortable.";
-			mes "Rest as long as you need to.";
+			mes "Sí, todos necesitamos descansar una vez en un tiempo...";
+			mes "Es una buena idea no estresar a uno mismo.";
+			mes "Entra y ponte cómodo.";
+			mes "Descansa mientras necesites.";
 			next;
 			mes "[Tohobu]";
-			mes "I hope that you become energized";
-			mes "when observing our brothers in their";
-			mes "pursuit of spiritual enlightenment.";
-			mes "I hope you reach it too.";
+			mes "Espero que te energices";
+			mes "Al observar a nuestros hermanos en su";
+			mes "búsqueda de la iluminación espiritual.";
+			mes "Espero que lo alcances también.";
 			set MONK_Q,1;
 			close;
 		}
@@ -123,171 +124,171 @@ prt_monk,59,247,1	script	Guarding Monk#mk	120,6,2,{
 	else {
 		if (MONK_Q == 1 && BaseJob == Job_Acolyte) {
 			mes "[Tohobu]";
-			mes "What do you think? Did your visit reveal anything to your spirit?";
+			mes "¿Qué piensas? ¿Tu visita reveló algo a tu espíritu?";
 			next;
-			switch(select("No...:I wish to become a monk.:I need to rest...")) {
+			switch(select("No...:Deseo convertirte en monje.:Necesito descansar...")) {
 			case 1:
 				mes "[Tohobu]";
-				mes "I see, there is no shame in that.";
-				mes "I hope that your experience here with";
-				mes "our brothers has helped you become one";
-				mes "step closer to true enlightenment.";
+				mes "Veo, no hay vergüenza en eso.";
+				mes "Espero que su experiencia aquí con";
+				mes "nuestros hermanos te han ayudado a convertirte en uno";
+				mes "acercarse a la verdadera iluminación.";
 				set MONK_Q,1;
 				close;
 			case 2:
 				if (BaseJob == Job_Acolyte && JobLevel > 39) {
 					mes "[Tohobu]";
-					mes "Hmm you seem as though you have been training for this...";
-					mes "That is good. Go see our sensei Moohae. Speak with him.";
-					mes "He will help you start your training.";
+					mes "Hmm, parece como si hubieras estado entrenando para esto...";
+					mes "Eso es bueno. Ve a ver nuestro sensei Moohae. Habla con él.";
+					mes "Él te ayudará a comenzar tu entrenamiento.";
 					set MONK_Q,2;
 					setquest 3016;
 					close;
 				}
 				else if (BaseJob == Job_Acolyte && JobLevel < 40) {
 					mes "[Tohobu]";
-					mes "Hmm, you do not seem ready to become a monk.";
-					mes "To become a monk you must be,";
-					mes "at least a job level 40 Acolyte.";
-					mes "If not, you are not yet ready to become a monk.";
+					mes "Mmm, no pareces preparado para convertirte en monje.";
+					mes "Para convertirte en monje debes ser,";
+					mes "al menos un nivel de trabajo 40 Acólito.";
+					mes "Si no, aún no estás listo para convertirte en monje.";
 					next;
 					mes "[Tohobu]";
-					mes "Come back to me when you have trained more on your own";
-					mes "and I will let you know if you are ready.";
+					mes "Vuelve a mí cuando hayas entrenado más por tu cuenta.";
+					mes "y te avisaré si estás listo.";
 					next;
 					mes "[Tohobu]";
-					mes "I hope that you will soon join us in our";
-					mes "path to inner peace and enlightenment.";
-					mes "I'll be waiting here for you.";
+					mes "Espero que pronto te unas a nosotros en nuestro";
+					mes "camino hacia la paz interior y la iluminación.";
+					mes "Te estaré esperando aquí.";
 					set MONK_Q,1;
 					close;
 				}
 				else {
 					mes "[Tohobu]";
-					mes "Hahahha that was a good joke!";
+					mes "Jajajaja fue un buen chiste!";
 					close;
 				}
 			case 3:
 				mes "[Tohobu]";
-				mes "Yes, we all need to take a rest once in a while...";
-				mes "It is a good idea not to stress your self.";
-				mes "Come in and make yourself comfortable.";
-				mes "Rest as long as you need to.";
+				mes "Sí, todos necesitamos descansar una vez en un tiempo...";
+				mes "Es una buena idea no estresar a uno mismo.";
+				mes "Entra y ponte cómodo.";
+				mes "Descansa mientras necesites.";
 				next;
 				mes "[Tohobu]";
-				mes "I hope that you become energized";
-				mes "when observing our brothers in their";
-				mes "pursuit of spiritual enlightenment.";
-				mes "I hope you reach it too.";
+				mes "Espero que te energices";
+				mes "Al observar a nuestros hermanos en su";
+				mes "búsqueda de la iluminación espiritual.";
+				mes "Espero que lo alcances también.";
 				set MONK_Q,1;
 				close;
 			}
 		}
 		if (MONK_Q == 0) {
 			mes "[Tohobu]";
-			mes "Hmm? What business do you have here?";
-			mes "If you wish to enter this sacred area,";
-			mes "You must give me your name, job level, and level!";
+			mes "¿Mmm? ¿Qué negocio tienes aquí?";
+			mes "Si deseas entrar en esta zona sagrada,";
+			mes "¡Debes darme tu nombre, nivel de trabajo y nivel!";
 			next;
 			mes "[Tohobu]";
-			mes "Now, please tell me your name as well as your job level!";
+			mes "¡Ahora, por favor, dime tu nombre y tu nivel de trabajo!";
 			next;
-			if (select("Ignore.:Tell him.") == 1) {
+			if (select("Ignora.:Díselo.") == 1) {
 				mes "[Tohobu]";
-				mes "To ignore another is disrespectful, get out!";
+				mes "ignorar a otro es irrespetuoso, salir!";
 				close2;
 				warp "prt_fild03",357,256;
 				end;
 			}
 			mes "[Tohobu]";
-			mes "Hmm... " + strcharinfo(0) + " is your name?";
-			mes "...did I say it right?";
-			mes "Okay, and your job level is " + JobLevel + " correct?";
+			mes "Mmm..." + strcharinfo(0) + "es tu nombre?";
+			mes "...¿lo dije bien?";
+			mes "Ok, y tu nivel de trabajo es" + JobLevel + "¿correcto?";
 			next;
 			mes "[Tohobu]";
-			mes "Okay, Now, why have you come here";
+			mes "Ok, Ahora, ¿por qué has venido aquí";
 			mes "" + strcharinfo(0) + "?";
 			next;
-			switch(select("To visit and learn about monks.:I wish to become a monk...:I'm tired and need to rest...")) {
+			switch(select("Para visitar y aprender acerca de los monjes.:Deseo convertirme en monje...:Estoy cansado y necesito descansar...")) {
 			case 1:
 				mes "[Tohobu]";
-				mes "I see...";
-				mes "We monks live our lives for God and spiritual enlightenment.";
-				mes "We improve our bodies as well as our minds to reach true inner peace.";
-				mes "May you find your inner peace as well.";
+				mes "Ya veo...";
+				mes "Nosotros los monjes vivimos nuestras vidas por Dios y la iluminación espiritual.";
+				mes "Mejoramos nuestros cuerpos, así como nuestras mentes para alcanzar la verdadera paz interior.";
+				mes "Que encuentres tu paz interior también.";
 				set MONK_Q,1;
 				close;
 			case 2:
 				if (BaseJob == Job_Acolyte && JobLevel > 39) {
 					mes "[Tohobu]";
-					mes "Hmm you seem as though you have been training for this...";
-					mes "That is good. Go see our sensei Moohae, speak with him";
-					mes "and he will help you start new training.";
+					mes "Hmm, parece como si hubieras estado entrenando para esto...";
+					mes "Eso es bueno. Ve a ver nuestro sensei Moohae, habla con él";
+					mes "y él te ayude a empezar un nuevo entrenamiento.";
 					set MONK_Q,2;
 					setquest 3016;
 					close;
 				}
 				else if (BaseJob == Job_Acolyte && JobLevel < 40) {
 					mes "[Tohobu]";
-					mes "Hmm, you do not seem ready to become a monk.";
-					mes "To become a monk you must be,";
-					mes "at least a job level 40 Acolyte.";
-					mes "If not, you are not yet ready to become a monk.";
+					mes "Mmm, no pareces preparado para convertirte en monje.";
+					mes "Para convertirte en monje debes ser,";
+					mes "al menos un nivel de trabajo 40 Acólito.";
+					mes "Si no, aún no estás listo para convertirte en monje.";
 					next;
 					mes "[Tohobu]";
-					mes "Come back to me when you have trained more on your own";
-					mes "and I will let you know if you are ready.";
+					mes "Vuelve a mí cuando hayas entrenado más por tu cuenta.";
+					mes "y te avisaré si estás listo.";
 					next;
 					mes "[Tohobu]";
-					mes "I hope that you will soon join us in our";
-					mes "path to inner peace and enlightenment.";
-					mes "I'll be waiting here for you.";
+					mes "Espero que pronto te unas a nosotros en nuestro";
+					mes "camino hacia la paz interior y la iluminación.";
+					mes "Te estaré esperando aquí.";
 					set MONK_Q,1;
 					close;
 				}
 				else {
 					mes "[Tohobu]";
-					mes "Hahahha that was a good joke!";
+					mes "Jajajaja fue un buen chiste!";
 					close;
 				}
 			case 3:
 				mes "[Tohobu]";
-				mes "Yes, we all need to take a rest once in a while...";
-				mes "It is a good idea not to stress your self.";
-				mes "Come in and make yourself comfortable.";
-				mes "Rest as long as you need to.";
+				mes "Sí, todos necesitamos descansar una vez en un tiempo...";
+				mes "Es una buena idea no estresar a uno mismo.";
+				mes "Entra y ponte cómodo.";
+				mes "Descansa mientras necesites.";
 				next;
 				mes "[Tohobu]";
-				mes "I hope that you become energized";
-				mes "when observing our brothers in their";
-				mes "pursuit of spiritual enlightenment.";
-				mes "I hope you reach it too.";
+				mes "Espero que te energices";
+				mes "Al observar a nuestros hermanos en su";
+				mes "búsqueda de la iluminación espiritual.";
+				mes "Espero que lo alcances también.";
 				set MONK_Q,1;
 				close;
 			}
 		}
 		else if (MONK_Q == 1) {
 			mes "[Tohobu]";
-			mes "Listen carefully on your journey.";
-			mes "There is much to learn.";
+			mes "Escucha cuidadosamente en tu viaje.";
+			mes "Hay mucho que aprender.";
 			close;
 		}
 		else if (BaseJob == Job_Acolyte && MONK_Q == 2) {
 			mes "[Tohobu]";
-			mes "Hmm... would you like to meet sensei Moohae?";
-			mes "He is in the south east area in 'The Hall of Monks'.";
+			mes "Hmm... ¿te gustaría conocer al sensei Moohae?";
+			mes "Está en el área sureste en 'El Salón de los Monje s'.";
 			close;
 		}
 		else if (BaseJob == Job_Acolyte && MONK_Q > 2) {
 			mes "[Tohobu]";
-			mes "I hope you do well in your training and I look forward to seeing you again.";
+			mes "Espero que lo hagas bien en tu entrenamiento y espero verte de nuevo.";
 			close;
 		}
 		else {
 			mes "[Tohobu]";
-			mes "Welcome to the central chamber of our Church.";
-			mes "Please, try not to disturb the other monks.";
-			mes "Even if you are a monk yourself.";
+			mes "Bienvenidos a la cámara central de nuestra Iglesia.";
+			mes "Por favor, intenta no molestar a los otros monjes.";
+			mes "Incluso si tú mismo eres un monje.";
 			close;
 		}
 	}
@@ -295,29 +296,29 @@ prt_monk,59,247,1	script	Guarding Monk#mk	120,6,2,{
 OnTouch_:
 	if (MONK_Q == 0) {
 		mes "[Tohobu]";
-		mes "How dare you set foot in";
-		mes "this holy building! ! !";
-		mes "Where is your respect?!";
+		mes "Cómo te atreves a poner un pie en";
+		mes "¡Este edificio santo!";
+		mes "¿Dónde está tu respeto?!";
 		next;
 		mes "[Tohobu]";
-		mes "Leave this place ! ! !";
+		mes "¡Deja este lugar! ! !";
 		close;
 	}
 	if (MONK_Q == 1) {
 		mes "[Tohobu]";
-		mes "Hmmm... come in.";
-		mes "You may learn something...";
+		mes "Hmmm... entra.";
+		mes "Se puede aprender algo...";
 		close;
 	}
 	if (BaseJob == Job_Acolyte && MONK_Q == 2) {
 		mes "[Tohobu]";
-		mes "Hmm.....you wish to see our sensei Moohae?";
-		mes "He is in the south east section of this building.";
+		mes "Hmm... ¿deseas ver a nuestro sensei Moohae?";
+		mes "Está en la sección sureste de este edificio.";
 		close;
 	}
 	if (BaseJob == Job_Acolyte && MONK_Q > 2) {
 		mes "[Tohobu]";
-		mes "I look forward to seeing you become a monk and joining us.";
+		mes "Espero con ansias verte convertido en monje y unirte a nosotros.";
 		close;
 	}
 	end;
@@ -325,59 +326,59 @@ OnTouch_:
 
 monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 	mes "[Sensei Moohae]";
-	mes "Greetings, you seem to be on a pure path.";
-	mes "Come in, come in, what can I do for you today?";
+	mes "Saludos, parece que estás en un camino puro.";
+	mes "Pasa, pasa, ¿qué puedo hacer por ti hoy?";
 	next;
 	if (SkillPoint) {
 		mes "[Sensei Moohae]";
-		mes "If you have free skill points, you will lose them during a job change.";
-		mes "Make sure to use any skill points you have.";
+		mes "Si tienes puntos de habilidad gratis, los perderás durante un cambio de trabajo.";
+		mes "Asegúrate de utilizar cualquier punto de habilidad que tengas.";
 		close;
 	}
 	if (BaseJob == Job_Acolyte && MONK_Q == 2 && JobLevel > 39) {
 		mes "[Sensei Moohae]";
-		mes "I sense a fighting spirit, do you wish to become a monk? ";
+		mes "Siento un espíritu de lucha, ¿quieres convertirte en monje?";
 		next;
-		if (select("Yes.:No.") == 2) {
+		if (select("Sí.:No.") == 2) {
 			mes "[Sensei Moohae]";
-			mes "My apologies... It has been some time since";
-			mes "I have sensed someone with your strength.";
-			mes "I hope you find your path young one.";
+			mes "Mis disculpas... Ha pasado algún tiempo desde entonces.";
+			mes "He sentido a alguien con tu fuerza.";
+			mes "Espero que encuentres tu camino joven.";
 			close;
 		}
 		mes "[Sensei Moohae]";
-		mes "There are still those who wish to follow the old ways.";
+		mes "Todavía hay quienes desean seguir los viejos caminos.";
 		if (Sex == SEX_MALE)
-			mes "A strong young man. I am pleased of your will to join us.";
+			mes "Un joven fuerte. Me complace su voluntad de unirse a nosotros.";
 		else
-			mes "Such a delicate flower. I am pleased to see your will to join us.";
+			mes "Es una flor encantadora. Me complace ver su voluntad de unirse a nosotros.";
 		next;
 		mes "[Sensei Moohae]";
-		mes "Oh, you are the new pupil that wishes to join us...";
-		mes "Well there are a few things that you should know prior to beginning your training.";
+		mes "Oh, eres el nuevo alumno que desea unirse a nosotros...";
+		mes "Bueno, hay algunas cosas que debes saber antes de comenzar tu entrenamiento.";
 		next;
 		mes "[Sensei Moohae]";
-		mes "We monks are on a path of inner peace and enlightenment.";
-		mes "We strive to bring such peace to all others with great care.";
+		mes "Los monjes estamos en un camino de paz interior e iluminación.";
+		mes "Nos esforzamos por traer esa paz a todos los demás con gran cuidado.";
 		next;
 		mes "[Sensei Moohae]";
-		mes "We monks achieve this from mental and physical training.";
-		mes "We search for enlightenment in our surroundings and in nature.";
+		mes "Los monjes lo logramos desde el entrenamiento mental y físico.";
+		mes "Buscamos la iluminación en nuestro entorno y en la naturaleza.";
 		next;
 		mes "[Sensei Moohae]";
-		mes "It is, of course, important to always keep our original faith in God.";
+		mes "Es, por supuesto, importante mantener siempre nuestra fe original en Dios.";
 		next;
 		mes "[Sensei Moohae]";
-		mes "This is not an easy life and the true test of becoming a monk is having the ability to endure all of which I said...";
-		mes "The life of a monk is not for everybody, only those strong enough can become a monk.";
+		mes "Esta no es una vida fácil y la verdadera prueba de convertirse en monje es tener la capacidad de soportar todo lo que dije...";
+		mes "La vida de un monje no es para todos, sólo los suficientemente fuertes pueden convertirse en monje.";
 		next;
 		mes "[Sensei Moohae]";
-		mes "Now, that you understand all of this,";
-		mes "prepare yourself to train";
-		mes "your strength and spirit.";
+		mes "Ahora que tú entiende todo esto,";
+		mes "prepárate para entrenar";
+		mes "tu fuerza y espíritu.";
 		next;
 		mes "[Sensei Moohae]";
-		mes "Let us start with a simple task.";
+		mes "Empecemos con una tarea sencilla.";
 		next;
 		switch(rand(1,7)) {
 		case 1: setarray .@items[0], 938,5, 1055,10, 511,20, 3; changequest 3016,3017; break;
@@ -392,7 +393,7 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 		mes .@items[1]+" "+getitemname(.@items[0])+",";
 		mes .@items[3]+" "+getitemname(.@items[2])+",";
 		mes .@items[5]+" "+getitemname(.@items[4])+".";
-		mes "Find these items and return to me.";
+		mes "Encuentra estos artículos y devuélvemelos.";
 		set MONK_Q,.@items[6];
 		next;
 		mes "[Sensei Moohae]";
@@ -407,19 +408,19 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 		}
 		next;
 		mes "[Sensei Moohae]";
-		mes "If you are unable to return with these items, you are not yet ready to become a monk.";
-		mes "Be sure to collect all the items I listed.";
-		mes "May God be with you.";
+		mes "Si tú no puede regresar con estos elementos, tú todavía no está listo para convertirse en un monje.";
+		mes "Asegúrese de recopilar todos los elementos que enumeré.";
+		mes "Que Dios esté contigo.";
 		close;
 	}
 	else if (MONK_Q == 3) {
 		mes "[Sensei Moohae]";
-		mes "You are back, did you bring what I asked?";
+		mes "Has vuelto, ¿has traído lo que te pedí?";
 		next;
 		if (countitem(938) > 4 && countitem(1055) > 9 && countitem(511) > 19) {
 			mes "[Sensei Moohae]";
-			mes "Well done, you found all the items.";
-			mes "I will tell this to the elders.";
+			mes "Bien hecho, encontraste todos los artículos.";
+			mes "Se lo diré a los ancianos.";
 			set MONK_Q,10;
 			changequest 3017,3024;
 			delitem 938,5; //Sticky_Mucus
@@ -427,30 +428,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 511,20; //Green_Herb
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "Veamos quién va a verte después.";
+			mes "Ah... ve a buscar al anciano Touha.";
+			mes "Él está en el noroeste.";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "5 Sticky Mucus,";
-			mes "10 Earthworm Peeling,";
-			mes "20 Green Herb.";
-			mes "These are the items I require, go find them all.";
+			mes "¿Cómo puedes pensar que se hace?";
+			mes "¡No tienes lo que pedí!";
+			mes "5 mocos pegajosos,";
+			mes "10 Peeling de Lombrices,";
+			mes "20 Hierba Verde.";
+			mes "Estos son los artículos que requiero, ir a buscarlos todos.";
 			close;
 		}
 	}
 	else if (MONK_Q == 4) {
 		mes "[Sensei Moohae]";
-		mes "...eh?";
+		mes "... ¿eh?";
 		next;
 		if (countitem(942) > 19 && countitem(1002) > 4 && countitem(510) > 2) {
 			mes "[Sensei Moohae]";
-			mes "Very good, you found all the items.";
-			mes "I will tell this to the elders.";
+			mes "Muy bien, encontraste todos los artículos.";
+			mes "Se lo diré a los ancianos.";
 			set MONK_Q,10;
 			changequest 3018,3024;
 			delitem 942,20; //Yoyo_Tail
@@ -458,30 +459,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 510,3; //Blue_Herb
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "Veamos quién va a verte después.";
+			mes "Ah... ve a buscar al anciano Touha.";
+			mes "Él está en el noroeste.";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "Why did you return?";
-			mes "You do not have what I asked for!";
-			mes "20 Yoyo Tail,";
-			mes "5 Iron Ore,";
-			mes "3 Blue Herb.";
-			mes "These are the items I require, go find them all.";
+			mes "¿Por qué regresaste?";
+			mes "¡No tienes lo que pedí!";
+			mes "20 cola de yoyo,";
+			mes "5 mineral de hierro,";
+			mes "3 Hierba Azul.";
+			mes "Estos son los artículos que requiero, ir a buscarlos todos.";
 			close;
 		}
 	}
 	else if (MONK_Q == 5) {
 		mes "[Sensei Moohae]";
-		mes "Hmm?";
+		mes "¿Mmm?";
 		next;
 		if (countitem(905) > 29 && countitem(909) > 4 && countitem(955) > 9) {
 			mes "[Sensei Moohae]";
-			mes "See, that wasn't so bad you real found all the items.";
-			mes "I will tell this to the elders.";
+			mes "Mira, eso no fue tan malo que realmente encontraste todos los elementos.";
+			mes "Se lo diré a los ancianos.";
 			set MONK_Q,10;
 			changequest 3019,3024;
 			delitem 905,30; //Stem
@@ -489,30 +490,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 955,10; //Worm_Peelings
 			next;
 			mes "[Sensei Moohae]";
-			mes "The next step will be given";
-			mes "to you by Touha.";
-			mes "He is in the north west.";
+			mes "El siguiente paso será dado";
+			mes "a ti por Touha.";
+			mes "Él está en el noroeste.";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "30 Stem,";
-			mes "5 Jellopy";
-			mes "10 Worm Peelings";
-			mes "These are the items I require, go find them all.";
+			mes "¿Cómo puedes pensar que se hace?";
+			mes "¡No tienes lo que pedí!";
+			mes "30 tallo,";
+			mes "5 gelatina";
+			mes "10 cáscaras de lombriz";
+			mes "Estos son los artículos que requiero, ir a buscarlos todos.";
 			close;
 		}
 	}
 	else if (MONK_Q == 6) {
 		mes "[Sensei Moohae]";
-		mes "I have been waiting for you.";
+		mes "te he estado esperando.";
 		next;
 		if (countitem(943) > 4 && countitem(935) > 19 && countitem(912) > 4) {
 			mes "[Sensei Moohae]";
-			mes "Impressive, you really found all the items.";
-			mes "I will tell this to the elders.";
+			mes "Impresionante, realmente encontró todos los elementos.";
+			mes "Se lo diré a los ancianos.";
 			set MONK_Q,10;
 			changequest 3020,3024;
 			delitem 943,5; //Solid_Shell
@@ -520,30 +521,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 912,5; //Zargon
 			next;
 			mes "[Sensei Moohae]";
-			mes "Your next step will be with..";
-			mes "elder Touha. Go find him.";
-			mes "He is in the north west.";
+			mes "Tu siguiente paso será con..";
+			mes "Elder Touha. Ve a buscarlo.";
+			mes "Él está en el noroeste.";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "5 Solid Shell,";
-			mes "20 Shell,";
-			mes "5 Zargon.";
-			mes "These are the items I require, go find them all.";
+			mes "¿Cómo puedes pensar que se hace?";
+			mes "¡No tienes lo que pedí!";
+			mes "5 carcasa sólida,";
+			mes "20 concha,";
+			mes "5 Zargón.";
+			mes "Estos son los artículos que requiero, ir a buscarlos todos.";
 			close;
 		}
 	}
 	else if (MONK_Q == 7) {
 		mes "[Sensei Moohae]";
-		mes "Hello again. Back so soon?";
+		mes "Hola de nuevo. ¿Volviste tan pronto?";
 		next;
 		if (countitem(7053) > 4 && countitem(509) > 9 && countitem(508) > 9) {
 			mes "[Sensei Moohae]";
-			mes "Very nice, you found all the items.";
-			mes "I will tell this to the elders.";
+			mes "Muy bonito, se encuentran todos los elementos.";
+			mes "Se lo diré a los ancianos.";
 			set MONK_Q,10;
 			changequest 3021,3024;
 			delitem 7053,5; //Cyfar
@@ -551,30 +552,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 508,10; //Yellow_Herb
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "Veamos quién va a verte después.";
+			mes "Ah... ve a buscar al anciano Touha.";
+			mes "Él está en el noroeste.";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "Where are the items...?";
-			mes "You do not have what I asked for!";
-			mes "5 Cyfar,";
-			mes "10 White Herb,";
-			mes "10 Yellow Herb.";
-			mes "These are the items I require, go find them all.";
+			mes "¿Dónde están los elementos?";
+			mes "¡No tienes lo que pedí!";
+			mes "5 Cifar,";
+			mes "10 hierbas blancas,";
+			mes "10 Hierba Amarilla.";
+			mes "Estos son los artículos que requiero, ir a buscarlos todos.";
 			close;
 		}
 	}
 	else if (MONK_Q == 8) {
 		mes "[Sensei Moohae]";
-		mes "Hmm?";
+		mes "¿Mmm?";
 		next;
 		if (countitem(913) > 9 && countitem(948) > 4 && countitem(7033) > 19) {
 			mes "[Sensei Moohae]";
-			mes "Excellent, all the items I asked for.";
-			mes "I will tell this to the elders.";
+			mes "Excelente, todos los artículos que pedí.";
+			mes "Se lo diré a los ancianos.";
 			set MONK_Q,10;
 			changequest 3022,3024;
 			delitem 913,10; //Tooth_Of_Bat
@@ -582,30 +583,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 7033,20; //Poison_Spore
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "Veamos quién va a verte después.";
+			mes "Ah... ve a buscar al anciano Touha.";
+			mes "Él está en el noroeste.";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "10 Tooth of Bat,";
-			mes "5 Bear's Foot skin";
-			mes "20 Poison Spore";
-			mes "These are the items I require, go find them all.";
+			mes "¿Cómo puedes pensar que se hace?";
+			mes "¡No tienes lo que pedí!";
+			mes "10 dientes de murciélago,";
+			mes "5 piel de pie de oso";
+			mes "20 esporas venenosas";
+			mes "Estos son los artículos que requiero, ir a buscarlos todos.";
 			close;
 		}
 	}
 	else if (MONK_Q == 9) {
 		mes "[Sensei Moohae]";
-		mes "Welcome back.";
+		mes "Bienvenido de nuevo.";
 		next;
 		if (countitem(1027) > 4 && countitem(1025) > 19 && countitem(1042) > 9) {
 			mes "[Sensei Moohae]";
-			mes "Wow, you found all the items!!";
-			mes "I will tell this to the elders.";
+			mes "¡Wow, has encontrado todos los artículos!";
+			mes "Se lo diré a los ancianos.";
 			set MONK_Q,10;
 			changequest 3023,3024;
 			delitem 1027,5; //Porcupine_Spike
@@ -613,260 +614,260 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 1042,10; //Short_Leg
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "Veamos quién va a verte después.";
+			mes "Ah... ve a buscar al anciano Touha.";
+			mes "Él está en el noroeste.";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "5 Porcupine Quill,";
-			mes "20 Cobweb,";
-			mes "10 Bug Leg.";
-			mes "These are the items I require, go find them all.";
+			mes "¿Cómo puedes pensar que se hace?";
+			mes "¡No tienes lo que pedí!";
+			mes "5 plumas de puercoespín,";
+			mes "20 telaraña,";
+			mes "10 patas de insecto.";
+			mes "Estos son los artículos que requiero, ir a buscarlos todos.";
 			close;
 		}
 	}
 	else if (MONK_Q > 9 && MONK_Q < 14) {
 		mes "[Sensei Moohae]";
-		mes "I told you already.";
-		mes "Go find ^CC0000Touha^000000.";
-		mes "He is a little north west of here.";
+		mes "Ya te lo dije.";
+		mes "Ve a buscar ^CC0000Touha^000000.";
+		mes "Está un poco al noroeste de aquí.";
 		close;
 	}
 	else if (MONK_Q > 13 && MONK_Q < 26) {
 		mes "[Sensei Moohae]";
-		mes "Oh, are you still in the process of training?";
-		mes "Hurry and finish!";
+		mes "¿Todavía estás en el proceso de entrenamiento?";
+		mes "¡Apúrate y termina!";
 		close;
 	}
 	else if (MONK_Q > 25 && MONK_Q < 27) {
 		mes "[Sensei Moohae]";
-		mes "I hear good things coming from your training.";
-		mes "Good luck and work hard. You will do great things as a monk.";
+		mes "Oigo cosas buenas que vienen de tu entrenamiento.";
+		mes "Buena suerte y trabaja duro. Harás grandes cosas como monje.";
 		close;
 	}
 	else if (MONK_Q == 27 && BaseJob == Job_Acolyte) {
 		mes "[Sensei Moohae]";
-		mes ".......Hmmm.....";
-		mes "Go to Tomoon, get a special potion from him. It will look like a green potion, but it isn't. Bring it to me...";
+		mes ".......Mmm.....";
+		mes "Ve a Tomoon y obtén una poción especial de él. Parecerá una poción verde, pero no lo es. Tráemelo...";
 		close;
 	}
 	else if (MONK_Q == 28 && BaseJob == Job_Acolyte) {
 		if (countitem(506) > 0) {
 			mes "[Sensei Moohae]";
-			mes "Do you still have the medicine you were supposed to bring?";
-			mes "You must drink that green potion to strengthen yourself for becoming a monk.";
+			mes "¿Todavía tienes la medicina que debías traer?";
+			mes "Debes beber esa poción verde para fortalecerse para convertirse en monje.";
 		}
 		else if (countitem(506) == 0) {
 			mes "[Sensei Moohae]";
-			mes "Have you finished the task? Good, so you do have what it takes to become a monk.";
-			mes "You didn't throw away the precious potion did you?";
+			mes "¿Has terminado la tarea? Bien, entonces tienes lo necesario para convertirte en monje.";
+			mes "¿No tiraste la preciosa poción?";
 			next;
 			mes "[Sensei Moohae]";
-			mes "The potion you drank earlier must be taking its effect by now.";
-			mes "Now that you drank the potion your training to become a monk will begin shortly...";
+			mes "La poción que bebiste antes debe estar tomando su efecto ahora.";
+			mes "Ahora que tú bebió la poción que su entrenamiento para convertirse en monje comenzará pronto...";
 			next;
 			mes "[Sensei Moohae]";
-			mes "But first, answer me these questions.";
-			mes "Do you dedicate the remainder of your life to the pursuit of purity?";
+			mes "Pero primero, respóndeme estas preguntas.";
+			mes "¿Dedicas el resto de tu vida a la búsqueda de la pureza?";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("Sí.:No.") == 2) {
 				mes "[Sensei Moohae]";
-				mes "....with that kind of reply...";
-				mes "Have you not enough heart to become a monk?";
-				mes "Do you feel you have not suffered enough?";
+				mes "....con ese tipo de respuesta...";
+				mes "¿No tienes suficiente corazón para convertirte en monje?";
+				mes "¿Sientes que no has sufrido lo suficiente?";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Think about it a little more and return!";
-				mes "We cannot accept a monk who is tainted with doubt...";
+				mes "¡Piensa en ello un poco más y regresa!";
+				mes "No podemos aceptar a un monje que está manchado de duda...";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you take advantage of the abilities gained through our training to use for personal benefit?";
+			mes "¿Se aprovechará de las habilidades obtenidas a través de nuestro entrenamiento para utilizar para beneficio personal?";
 			next;
-			if (select("Yes.:No.") == 1) {
+			if (select("Sí.:No.") == 1) {
 				mes "[Sensei Moohae]";
-				mes "...then we cannot accept you as a monk. We, monks do not practice for personal benefit.";
-				mes "We lead our lives honorably and as holy executioners to the damned.";
+				mes "...entonces no podemos aceptarte como monje. Nosotros, los monjes, no practicamos para beneficio personal.";
+				mes "Llevamos nuestras vidas honorablemente y como verdugos santos a los condenados.";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Go back where you're from and reconsider what it means to be a monk...";
-				mes "How you stand before me now, you will never last as a monk and will be tainted by that which is evil...";
+				mes "Vuelve a tu lugar de origen y reconsidera lo que significa ser monje...";
+				mes "Como te pones delante de mí ahora, nunca durarás como monje y serás manchado por aquello que es malo...";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you punishing those who are against";
-			mes "veritas and aequitas? ^CCCCCC(Truth and Justice)^000000";
+			mes "¿Vas a castigar a los que están en contra?";
+			mes "veritas y aequitas?^CCCCCC(Verdad y Justicia) ^000000";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("Sí.:No.") == 2) {
 				mes "[Sensei Moohae]";
-				mes "Who do you think we, the monks are for!";
-				mes "Any creature that is against the will of such spawns from the dregs of the world!";
-				mes "They are not worthy to exist!";
+				mes "¡Para quién crees que somos los monjes!";
+				mes "¡Cualquier criatura que esté en contra de la voluntad de tales criaturas surge de la escoria del mundo!";
+				mes "¡No son dignos de existir!";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Return when you are ready to face and eliminate that which is evil.";
-				mes "Then you will know what you have to do next without my instructions.";
+				mes "Vuelve cuando esté listo para enfrentar y eliminar aquello que es malo.";
+				mes "Entonces sabrás lo que tienes que hacer después sin mis instrucciones.";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you cooperate with others who have the same goal as yours and sacrifice yourself as a means to an end?";
+			mes "¿Trabajarás con otros que tienen el mismo objetivo que el tuyo y te sacrificarás como un medio para un fin?";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("Sí.:No.") == 2) {
 				mes "[Sensei Moohae]";
-				mes "Did you say no...? This is unacceptable...";
-				mes "If you can help your comrades by sacrificing yourself that is a true display of purity.";
+				mes "¿Dijiste que no...? Esto es inaceptable...";
+				mes "Si tú puede ayudar a sus camaradas al sacrificarse que es una verdadera muestra de pureza.";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Go back and contemplate upon what it means to sacrifice yourself for those you care for.";
-				mes "Sacrificing yourself for others may seem easy, but it's the most difficult thing to do as a human being.";
+				mes "Regrese y reflexione sobre lo que significa sacrificarse por aquellos a quienes ama.";
+				mes "Sacrificarse por otros puede parecer fácil, pero es lo más difícil de hacer como un ser humano.";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you assist your comrades by gathering monsters to follow you?";
+			mes "¿Ayudarás a tus camaradas reuniendo monstruos para seguirte?";
 			next;
-			if (select("Yes.:No.") == 1) {
+			if (select("Sí.:No.") == 1) {
 				mes "[Sensei Moohae]";
-				mes "That is not acceptable. Purposely taunting monsters to follow you can be very dangerous and harmful to others. This is not the way of a monk.";
-				mes "... that behavior is regarded as careless and is not tolerated.";
+				mes "Eso no es aceptable. Provocar monstruos a propósito para que te sigan puede ser muy peligroso y dañino para otros. Este no es el camino de un monje.";
+				mes "... ese comportamiento se considera negligente y no se tolera.";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Even though you may be nearly invincible when hardening your body that skill is meant to be used for emergency situation not to be used for such disrespectful use!";
+				mes "Aunque puedas ser casi invencible al endurecer tu cuerpo, ¡esa habilidad debe usarse en situaciones de emergencia, no para un uso tan irrespetuoso!";
 				next;
 				mes "[Sensei Moohae]";
-				mes "You might feel that's helping others, but it's not true.";
-				mes "Consider what it is you must do as a monk for others again.";
+				mes "Tú puede sentir que está ayudando a otros, pero no es verdad.";
+				mes "Considera qué es lo que debes hacer nuevamente como monje por los demás.";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you yell and shout the same things over and over again in towns or in fields?";
+			mes "¿Tú gritarás y gritarás las mismas cosas una y otra vez en las ciudades o en los campos?";
 			next;
-			if (select("Yes.:No.") == 1) {
+			if (select("Sí.:No.") == 1) {
 				mes "[Sensei Moohae]";
-				mes "You are not allowed to do so. This doesn't apply only to monks but to everyone.";
-				mes "Nobody wants their peace disturbed!";
-				mes "Even if you mean well by it, it is disrespectful and not allowed.";
+				mes "No se te permite hacerlo. Esto no se aplica solamente a los monjes, sino a todos.";
+				mes "¡Nadie quiere su paz perturbada!";
+				mes "Incluso si lo dices con buenas intenciones, es una falta de respeto y no está permitido.";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Are you willing to die for others on your monk's path of being a holy executioner?";
+			mes "¿Estás dispuesto a morir por los demás en el camino de tu monje como santo verdugo?";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("Sí.:No.") == 2) {
 				mes "[Sensei Moohae]";
-				mes "You cannot become a monk with such an attitude!!!";
-				mes "If we can eliminate at least one more enemy of ours by sacrificing ourselves, that's what is expected of you as a holy executioner in whom we are trained to be.";
+				mes "¡No se puede convertir en monje con tal actitud!";
+				mes "Si podemos eliminar al menos un enemigo más del nuestro sacrificandonos a nosotros mismos, eso es lo que se espera de ustedes como un santo verdugo en quien estamos entrenados para ser.";
 				next;
 				mes "[Sensei Moohae]";
-				mes "If you are unwilling to sacrifice yourself for those you care about,";
-				mes "how can you expect to reach true enlightenment?";
-				mes "Ponder upon the real meaning of life and death!!";
+				mes "Si no estás dispuesto a sacrificarte por los que te importan,";
+				mes "¿cómo puedes esperar alcanzar la verdadera iluminación?";
+				mes "¡Ponder sobre el verdadero significado de la vida y la muerte!";
 				close;
 			}
-			mes "Lastly, make your oath that you will keep these vows.";
+			mes "Por último, haz tu juramento de que mantendrás estos votos.";
 			next;
-			if (select(" I vow to keep these oaths.:...eh...no...") == 2) {
+			if (select("Juro guardar estos juramentos.:...eh...no...") == 2) {
 				mes "[Sensei Moohae]";
 				mes "..............";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Then your training isn't completed.";
+				mes "Entonces tu entrenamiento no está terminado.";
 				if (Sex == SEX_MALE)
-					mes "You will not be accepted as a monk my boy.";
+					mes "No serás aceptado como monje mi muchacho.";
 				else
-					mes "You will not be accepted as a monk little girl.";
+					mes "No serás aceptado como una niñita monje.";
 				next;
 				mes "[Sensei Moohae]";
-				mes "In light of this, your training will start again from the beginning....";
+				mes "A la luz de esto, su entrenamiento comenzará de nuevo desde el principio....";
 				next;
-				mes "Calm down yourself... I reconsidered... perhaps you are simply not ready for the commitment yet.";
-				mes "Come back later when you're ready...";
+				mes "Cálmate... Lo reconsideré... quizás simplemente aún no estás preparado para el compromiso.";
+				mes "Vuelve más tarde cuando estés listo...";
 				next;
 				mes "[Sensei Moohae]";
 				if (Sex == SEX_MALE)
-					mes "I hope that you are able to realize what you are to become soon my boy...";
+					mes "Espero que seas capaz de darte cuenta de lo que vas a ser pronto mi hijo...";
 				else
-					mes "I hope that you are able to realize what you are to become soon my girl...";
+					mes "Espero que seas capaz de darse cuenta de lo que vas a ser pronto mi chica...";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Then your training is complete...";
-			mes "Please come closer.";
+			mes "Entonces tu entrenamiento está completo...";
+			mes "Por favor, acércate.";
 			if (Sex == SEX_MALE)
-				mes "We welcome you brother, in our holy battle against evil!";
+				mes "¡Le damos la bienvenida hermano, en nuestra santa batalla contra el mal!";
 			else
-				mes "We welcome you sister, in our holy battle against evil!";
+				mes "¡Le damos la bienvenida hermana, en nuestra santa batalla contra el mal!";
 			next;
 			mes "[Sensei Moohae]";
 			if (Sex == SEX_MALE)
-				mes "My brother, your oath has been heard by all around us.";
+				mes "Mi hermano, tu juramento ha sido escuchado por todos lados.";
 			else
-				mes "My sister, your oath has been heard by all around us.";
+				mes "Mi hermana, tu juramento ha sido escuchado por todos lados.";
 			next;
 			mes "[Sensei Moohae]";
-			mes "I will now perform the ultimate techniques upon your body...";
+			mes "Ahora voy a realizar las últimas técnicas sobre tu cuerpo...";
 			next;
 			mes "[Sensei Moohae]";
-			mes "I will use these ancient techniques to amplify your strength through the use of pressure points on your body.";
+			mes "Usaré estas técnicas antiguas para amplificar tu fuerza a través del uso de puntos de presión en tu cuerpo.";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Close your eyes.........";
+			mes "Cierra los ojos.........";
 			next;
 			mes "[Sensei Moohae]";
-			mes "And relax your body.......";
+			mes "Y relaja tu cuerpo.......";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "^00CCCC- You breathe in deeply -^000000";
+			mes "^00CCCC - Tú respira profundamente - ^000000";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "^CC0000- You feel fingers poking you all over your body with swiftness -^000000";
+			mes "^CC0000 - Te sientes los dedos que te clavan en todo tu cuerpo con rapidez - ^000000";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Kiiii~~~Yahahhhhhhh!!!";
+			mes "list» Kiiii~~~Yahhhhhhh!!!";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Ooooohaaa!!!";
+			mes "¡Ooooohaa!";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Kiii~~~Yahahhhhhhh!!!";
+			mes "Kiii~~~Yahhhhhhh!!!";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Haa~ Haa~ Haa~!!!!!";
+			mes "Jaa~ Jaa~ Jaa~!!!!!";
 			next;
 			mes "[Sensei Moohae]";
-			mes ".... now open your eyes......";
+			mes "....ahora abre los ojos......";
 			next;
 			mes "[Sensei Moohae]";
-			mes "....and see life through the eyes of a monk.";
+			mes "....y ver la vida a través de los ojos de un monje.";
 			next;
 			set .@jlevel,JobLevel;
 			completequest 3032;
 			callfunc "Job_Change",Job_Monk;
 			callfunc "F_ClearJobVar";
 			mes "[Sensei Moohae]";
-			mes "....You are a monk.";
+			mes "....Eres un monje.";
 			next;
 			mes "[Sensei Moohae]";
-			mes "...heh.";
+			mes "... je.";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Well...I guess I am too old to do that anymore...I was better when I was younger...";
+			mes "Bueno... Supongo que ya soy demasiado viejo para hacer eso... Estaba mejor cuando era más joven...";
 			next;
 			mes "[Sensei Moohae]";
-			mes "...anyways, you are a monk now.";
-			mes "Welcome!";
+			mes "...de todos modos, ahora eres un monje.";
+			mes "¡Bienvenido!";
 			next;
 			mes "[Sensei Moohae]";
-			mes "I hope you will keep your vow..";
+			mes "Espero que guardes tu voto..";
 			next;
 			mes "[Sensei Moohae]";
-			mes "continue your training on your path and practice harder.";
+			mes "continuar su entrenamiento en su camino y practicar más duro.";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Now...you may leave where the wind may take you.";
-			mes "Oh and I have a gift for you before you leave.";
+			mes "Ahora...puedes dejar donde el viento te lleve.";
+			mes "Oh y tengo un regalo para ti antes de que te vayas.";
 			if (.@jlevel == 50)
 				getitem 1804,1; //Knuckle_Duster_
 			else
@@ -876,29 +877,29 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 	}
 	else if (BaseJob == Job_Acolyte) {
 		mes "[Sensei Moohae]";
-		mes "You are...an acolyte..?";
-		mes "If you seek consultation, go to the Sanctuary in Prontera. This place is for Monks, not for you.";
-		mes "Unless you intend to become a monk....please leave.";
+		mes "¿Eres... un acólito...?";
+		mes "Si buscas consulta, ve al Santuario en Prontera. Este lugar es para Monk s, no para ti.";
+		mes "A menos que tengas la intención de convertirte en monje... por favor vete.";
 		close;
 	}
 	else if (BaseJob == Job_Monk) {
 		mes "[Sensei Moohae]";
-		mes "How's your practice going?";
-		mes "I hope you are still training and keeping your vows.";
+		mes "¿Cómo va su práctica?";
+		mes "Espero que todavía esté entrenando y manteniendo sus votos.";
 		next;
 		mes "[Sensei Moohae]";
-		mes "We must always continue our training in life and stay true to our path.";
-		mes "Otherwise evil will come and taint our mind with impurities.";
+		mes "Siempre debemos continuar nuestro entrenamiento en la vida y permanecer fiel a nuestro camino.";
+		mes "Si no, el mal vendrá y tocará nuestra mente con impurezas.";
 		next;
 		mes "[Sensei Moohae]";
-		mes "Don't forget your vows, stay on your path and";
-		mes "do not let any evil taint your pure heart.";
+		mes "No olvides tus votos, sigue tu camino y";
+		mes "no deje que ningún mal tainte su corazón puro.";
 		close;
 	}
 	else {
 		mes "[Sensei Moohae]";
-		mes "If you seek consultation, go to the Sanctuary in Prontera.";
-		mes "We do not have anything of interest to you here, please leave and do not disturb the other monks.";
+		mes "Si buscas consulta, ve al Santuario en Prontera.";
+		mes "No tenemos nada de interés para ti aquí, por favor vete y no molestes a los otros monjes.";
 		close;
 	}
 }
@@ -907,134 +908,134 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 	if (MONK_Q >= 10 && MONK_Q < 14) {
 		if (MONK_Q == 10) {
 			mes "[Touha]";
-			mes "What brings you to me.";
-			mes "Do you wish to share a conversation with me?";
+			mes "Lo que me trae a mí.";
+			mes "¿Quieres compartir una conversación conmigo?";
 			next;
 			mes "[Touha]";
-			mes "Oh, I see. You're on the monk in training.";
-			mes "You already possess a similar spirit as a monk's.";
+			mes "Ya veo. Estás en el monje entrenando.";
+			mes "Ya tienes un espíritu similar como el de un monje.";
 			next;
 			mes "[Touha]";
-			mes "By the looks of you, it seems, you";
-			mes "have already visited Sensei Moohae. Good.";
+			mes "Por tu apariencia, parece que";
+			mes "ya has visitado Sensei Moohae. Bien.";
 			next;
 			mes "[Touha]";
-			mes "Let me inform you about certain things you must know as a monk.";
-			mes "Then I will help you to strengthen your body so that you can bear your next training.";
+			mes "Permítanme informarles sobre ciertas cosas que deben saber como monje.";
+			mes "Entonces te ayudaré a fortalecer tu cuerpo para que puedas llevar tu próximo entrenamiento.";
 			next;
 			mes "[Touha]";
-			mes "Calm your mind.";
-			mes "Relax your body...are you ready?";
+			mes "Calma tu mente.";
+			mes "Relaja tu cuerpo...¿estás listo?";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("Sí.:No.") == 2) {
 				mes "[Touha]";
-				mes "Please come back when you're ready.";
+				mes "Vuelve cuando estés listo.";
 				close;
 			}
 			mes "[Touha]";
-			mes "Ok...then.";
+			mes "Ok... entonces.";
 			next;
 			mes "[Touha]";
-			mes "Please repeat after me.";
+			mes "Por favor repita después de mí.";
 			next;
 			changequest 3024,3025;
 		}
 		else {
 			mes "[Touha]";
-			mes "Now, pay attention this time...";
+			mes "Ahora, presta atención esta vez...";
 			next;
 		}
 		mes "[Touha]";
 		set .@rand,rand(1,3);
 		if ((.@rand == 1) || (MONK_Q == 11)) {
 			set MONK_Q,11;
-			mes "I seek the path";
+			mes "Busco el camino";
 			next;
 			mes "[Touha]";
-			mes "of enlightenment.";
+			mes "de la iluminación.";
 			next;
 			mes "[Touha]";
-			mes "We monks";
+			mes "Somos monjes";
 			next;
 			mes "[Touha]";
-			mes "shall hold true";
+			mes "mantendrá verdaderas palabras";
 			next;
 			mes "[Touha]";
-			mes "to what we believe";
+			mes "a lo que creemos";
 			next;
 			mes "[Touha]";
-			mes "and will help protect others";
+			mes "y ayudará a proteger a los demás";
 			next;
 			mes "[Touha]";
-			mes "through the teachings";
+			mes "a través de las enseñanzas";
 			next;
 			mes "[Touha]";
-			mes "we learn through our lives.";
+			mes "aprendemos a través de nuestras vidas.";
 			next;
 			mes "[Touha]";
-			mes "In nomine Patris, et Filii";
+			mes "En nomine Patris, et Filii";
 			next;
 			mes "[Touha]";
 			mes "et Spiritus Sancti.";
 		}
 		else if ((.@rand == 2) || (MONK_Q == 12)) {
 			set MONK_Q,12;
-			mes "I commit myself to";
+			mes "Me comprometo a";
 			next;
 			mes "[Touha]";
-			mes "veritas and aequitas.";
+			mes "veritas y aequitas.";
 			next;
 			mes "[Touha]";
-			mes "I will follow my path";
+			mes "seguiré mi camino";
 			next;
 			mes "[Touha]";
-			mes "to enlightenment and purity.";
+			mes "a la iluminación y la pureza.";
 			next;
 			mes "[Touha]";
-			mes "I will protect my";
+			mes "Protegeré mi";
 			next;
 			mes "[Touha]";
-			mes "brothers with my life.";
+			mes "hermanos con mi vida.";
 			next;
 			mes "[Touha]";
-			mes "Evil shall never be";
+			mes "El mal nunca será";
 			next;
 			mes "[Touha]";
-			mes "victorious while I breathe.";
+			mes "victorioso mientras respiro.";
 			next;
 			mes "[Touha]";
-			mes "In nomine Patris, et Filii";
+			mes "En nomine Patris, et Filii";
 			next;
 			mes "[Touha]";
 			mes "et Spiritus Sancti.";
 		}
 		else if ((.@rand == 3) || (MONK_Q == 13)) {
 			set MONK_Q,13;
-			mes "And shepherds we shall be,";
+			mes "Y pastores seremos,";
 			next;
 			mes "[Touha]";
-			mes "for thee my lord for thee.";
+			mes "para ti mi señor para ti.";
 			next;
 			mes "[Touha]";
-			mes "Power hath descended forth";
+			mes "El poder ha descendido";
 			next;
 			mes "[Touha]";
-			mes "from the hand";
+			mes "de la mano";
 			next;
 			mes "[Touha]";
-			mes "so our feet may swiftly carry";
+			mes "para que nuestros pies puedan llevar rápidamente";
 			next;
 			mes "[Touha]";
-			mes "out thy command. And we shall";
+			mes "fuera de tu orden. Y nosotros";
 			next;
 			mes "[Touha]";
-			mes "flow a river forth to thee and";
+			mes "fluir un río hacia ti y";
 			next;
 			mes "[Touha]";
-			mes "teeming with souls shall it ever be";
+			mes "rebosante de alma será por siempre";
 			next;
 			mes "[Touha]";
-			mes "In nomine Patris, et Filii";
+			mes "En nomine Patris, et Filii";
 			next;
 			mes "[Touha]";
 			mes "et Spiritus Sancti.";
@@ -1042,44 +1043,44 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 		next;
 		if (MONK_Q == 10) {
 			mes "[Touha]";
-			mes "Ok, that is all. Now repeat what I have spoken.";
-			mes "" + strcharinfo(0) + ", your turn.";
+			mes "Ok, eso es todo. Ahora repita lo que he hablado.";
+			mes "" + strcharinfo(0) + ", tu turno.";
 			next;
 		}
 		if (MONK_Q == 11) {
-			switch(select("shall hold true:We monks:and will help protect others:through the teachings:In nomine Patris, et Filii:to what we believe:I seek the path:we learn through our lives.:et Spiritus Sancti.:of enlightenment.")) {
+			switch(select("mantendrá verdaderas palabras:Somos monjes:y ayudará a proteger a los demás:a través de las enseñanzas:En nomine Patris, et Filii:a lo que creemos:Busco el camino:aprendemos a través de nuestras vidas.:et Spiritus Sancti.:de la iluminación.")) {
 			case 1:
 				mes "[" + strcharinfo(0) + "]";
-				mes "shall hold true";
+				mes "mantendrá verdaderas palabras";
 				break;
 			case 2:
 				mes "[" + strcharinfo(0) + "]";
-				mes "We monks";
+				mes "Somos monjes";
 				break;
 			case 3:
 				mes "[" + strcharinfo(0) + "]";
-				mes "and will help protect others";
+				mes "y ayudará a proteger a los demás";
 				break;
 			case 4:
 				mes "[" + strcharinfo(0) + "]";
-				mes "through the teachings";
+				mes "a través de las enseñanzas";
 				break;
 			case 5:
 				mes "[" + strcharinfo(0) + "]";
-				mes "In nomine Patris, et Filii";
+				mes "En nomine Patris, et Filii";
 				break;
 			case 6:
 				mes "[" + strcharinfo(0) + "]";
-				mes "to what we believe";
+				mes "a lo que creemos";
 				break;
 			case 7:
 				set .@monk_t,.@monk_t+10;
 				mes "[" + strcharinfo(0) + "]";
-				mes "I seek the path";
+				mes "Busco el camino";
 				break;
 			case 8:
 				mes "[" + strcharinfo(0) + "]";
-				mes "we learn through our lives.";
+				mes "aprendemos a través de nuestras vidas.";
 				break;
 			case 9:
 				mes "[" + strcharinfo(0) + "]";
@@ -1087,17 +1088,17 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 				break;
 			case 10:
 				mes "[" + strcharinfo(0) + "]";
-				mes "of enlightenment.";
+				mes "de la iluminación.";
 				break;
 			}
-			switch(select("We monks:In nomine Patris, et Filii:I seek the path:shall hold true:of enlightenment.:and will help protect others:we learn through our lives.:through the teachings:to what we believe:et Spiritus Sancti.")) {
+			switch(select("Somos monjes:En nomine Patris, et Filii:Busco el camino:mantendrá verdaderas palabras:de la iluminación.:y ayudará a proteger a los demás:aprendemos a través de nuestras vidas.:a través de las enseñanzas:a lo que creemos:et Spiritus Sancti.")) {
 			case 1: mes "We monks"; break;
 			case 2: mes "In nomine Patris, et Filii"; break;
 			case 3: mes "I seek the path"; break;
 			case 4: mes "shall hold true"; break;
 			case 5:
 				set .@monk_t,.@monk_t+10;
-				mes "of enlightenment.";
+				mes "de la iluminación.";
 				break;
 			case 6: mes "and will help protect others";  break;
 			case 7: mes "we learn through our lives."; break;
@@ -1105,11 +1106,11 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "to what we believe"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("to what we believe:We monks:I seek the path:shall hold true:of enlightenment.:we learn through our lives.:In nomine Patris, et Filii:and will help protect others:through the teachings:et Spiritus Sancti.")) {
+			switch(select("a lo que creemos:Somos monjes:Busco el camino:mantendrá verdaderas palabras:de la iluminación.:aprendemos a través de nuestras vidas.:En nomine Patris, et Filii:y ayudará a proteger a los demás:a través de las enseñanzas:et Spiritus Sancti.")) {
 			case 1: mes "to what we believe"; break;
 			case 2:
 				set .@monk_t,.@monk_t+10;
-				mes "We monks";
+				mes "Somos monjes";
 				break;
 			case 3: mes "I seek the path"; break;
 			case 4: mes "shall hold true"; break;
@@ -1120,10 +1121,10 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "through the teachings"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("shall hold true:I seek the path:We monks:In nomine Patris, et Filii:of enlightenment.:et Spiritus Sancti.:to what we believe:we learn through our lives.:and will help protect others:through the teachings")) {
+			switch(select("mantendrá verdaderas palabras:Busco el camino:Somos monjes:En nomine Patris, et Filii:de la iluminación.:et Spiritus Sancti.:a lo que creemos:aprendemos a través de nuestras vidas.:y ayudará a proteger a los demás:a través de las enseñanzas")) {
 			case 1:
 				set .@monk_t,.@monk_t+10;
-				mes "shall hold true";
+				mes "mantendrá verdaderas palabras";
 				break;
 			case 2: mes "I seek the path"; break;
 			case 3: mes "We monks";
@@ -1136,7 +1137,7 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "and will help protect others"; break;
 			case 10: mes "through the teachings"; break;
 			}
-			switch(select("of enlightenment.:I seek the path:We monks:shall hold true:and will help protect others:through the teachings:we learn through our lives.:In nomine Patris, et Filii:to what we believe:et Spiritus Sancti.")) {
+			switch(select("de la iluminación.:Busco el camino:Somos monjes:mantendrá verdaderas palabras:y ayudará a proteger a los demás:a través de las enseñanzas:aprendemos a través de nuestras vidas.:En nomine Patris, et Filii:a lo que creemos:et Spiritus Sancti.")) {
 			case 1: mes "of enlightenment."; break;
 			case 2: mes "I seek the path"; break;
 			case 3: mes "We monks"; break;
@@ -1147,16 +1148,16 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 8: mes "In nomine Patris, et Filii"; break;
 			case 9:
 				set .@monk_t,.@monk_t+10;
-				mes "to what we believe";
+				mes "a lo que creemos";
 				break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("I seek the path:through the teachings:and will help protect others:of enlightenment.:shall hold true:et Spiritus Sancti.:In nomine Patris, et Filii:to what we believe:We monks:we learn through our lives.")) {
+			switch(select("Busco el camino:a través de las enseñanzas:y ayudará a proteger a los demás:de la iluminación.:mantendrá verdaderas palabras:et Spiritus Sancti.:En nomine Patris, et Filii:a lo que creemos:Somos monjes:aprendemos a través de nuestras vidas.")) {
 			case 1: mes "I seek the path"; break;
 			case 2: mes "through the teachings"; break;
 			case 3:
 				set .@monk_t,.@monk_t+10;
-				mes "and will help protect others";
+				mes "y ayudará a proteger a los demás";
 				break;
 			case 4: mes "of enlightenment."; break;
 			case 5: mes "shall hold true"; break;
@@ -1166,7 +1167,7 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "We monks"; break;
 			case 10: mes "we learn through our lives."; break;
 			}
-			switch(select("we learn through our lives.:In nomine Patris, et Filii:et Spiritus Sancti.:I seek the path:of enlightenment.:to what we believe:We monks:shall hold true:and will help protect others:through the teachings")) {
+			switch(select("aprendemos a través de nuestras vidas.:En nomine Patris, et Filii:et Spiritus Sancti.:Busco el camino:de la iluminación.:a lo que creemos:Somos monjes:mantendrá verdaderas palabras:y ayudará a proteger a los demás:a través de las enseñanzas")) {
 			case 1: mes "we learn through our lives."; break;
 			case 2: mes "In nomine Patris, et Filii"; break;
 			case 3: mes "et Spiritus Sancti."; break;
@@ -1178,13 +1179,13 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "and will help protect others"; break;
 			case 10:
 				set .@monk_t,.@monk_t+10;
-				mes "through the teachings";
+				mes "a través de las enseñanzas";
 				break;
 			}
-			switch(select("we learn through our lives.:In nomine Patris, et Filii:through the teachings:I seek the path:We monks:shall hold true:to what we believe:and will help protect others:of enlightenment.:et Spiritus Sancti.")) {
+			switch(select("aprendemos a través de nuestras vidas.:En nomine Patris, et Filii:a través de las enseñanzas:Busco el camino:Somos monjes:mantendrá verdaderas palabras:a lo que creemos:y ayudará a proteger a los demás:de la iluminación.:et Spiritus Sancti.")) {
 			case 1:
 				set .@monk_t,.@monk_t+10;
-				mes "we learn through our lives.";
+				mes "aprendemos a través de nuestras vidas.";
 				break;
 			case 2: mes "In nomine Patris, et Filii"; break;
 			case 3: mes "through the teachings"; break;
@@ -1196,7 +1197,7 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "of enlightenment."; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("I seek the path:of enlightenment.:We monks:shall hold true:to what we believe:et Spiritus Sancti.:and will help protect others:through the teachings:we learn through our lives.:In nomine Patris, et Filii")) {
+			switch(select("Busco el camino:de la iluminación.:Somos monjes:mantendrá verdaderas palabras:a lo que creemos:et Spiritus Sancti.:y ayudará a proteger a los demás:a través de las enseñanzas:aprendemos a través de nuestras vidas.:En nomine Patris, et Filii")) {
 			case 1: mes "I seek the path"; break;
 			case 2: mes "of enlightenment."; break;
 			case 3: mes "We monks"; break;
@@ -1208,10 +1209,10 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "we learn through our lives."; break;
 			case 10:
 				set .@monk_t,.@monk_t+10;
-				mes "In nomine Patris, et Filii";
+				mes "En nomine Patris, et Filii";
 				break;
 			}
-			switch(select("I seek the path:of enlightenment.:We monks:shall hold true:to what we believe:and will help protect others:through the teachings:we learn through our lives.:In nomine Patris, et Filii:et Spiritus Sancti.")) {
+			switch(select("Busco el camino:de la iluminación.:Somos monjes:mantendrá verdaderas palabras:a lo que creemos:y ayudará a proteger a los demás:a través de las enseñanzas:aprendemos a través de nuestras vidas.:En nomine Patris, et Filii:et Spiritus Sancti.")) {
 			case 1: mes "I seek the path"; break;
 			case 2: mes "of enlightenment."; break;
 			case 3: mes "We monks"; break;
@@ -1228,50 +1229,50 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			}
 		}
 		else if (MONK_Q == 12) {
-			switch(select("I will follow my path:veritas and aequitas.:to enlightenment and purity.:I commit myself to:I will protect my:victorious while I breathe.:brothers with my life.:Evil shall never be:In nomine Patris, et Filii:et Spiritus Sancti.")) {
+			switch(select("seguiré mi camino:veritas y aequitas.:a la iluminación y la pureza.:Me comprometo a:Protegeré mi:victorioso mientras respiro.:hermanos con mi vida.:El mal nunca será:En nomine Patris, et Filii:et Spiritus Sancti.")) {
 			case 1:
 				mes "[" + strcharinfo(0) + "]";
-				mes "I will follow my path";
+				mes "seguiré mi camino";
 				break;
 			case 2:
 				mes "[" + strcharinfo(0) + "]";
-				mes "veritas and aequitas.";
+				mes "veritas y aequitas.";
 				break;
 			case 3:
 				mes "[" + strcharinfo(0) + "]";
-				mes "to enlightenment and purity.";
+				mes "a la iluminación y la pureza.";
 				break;
 			case 4:
 				mes "[" + strcharinfo(0) + "]";
 				set .@monk_t,.@monk_t+10;
-				mes "I commit myself to";
+				mes "Me comprometo a";
 				break;
 			case 5:
 				mes "[" + strcharinfo(0) + "]";
-				mes "I will protect my";
+				mes "Protegeré mi";
 				break;
 			case 6:
 				mes "[" + strcharinfo(0) + "]";
-				mes "victorious while I breathe.";
+				mes "victorioso mientras respiro.";
 				break;
 			case 7:
 				mes "[" + strcharinfo(0) + "]";
-				mes "brothers with my life.";
+				mes "hermanos con mi vida.";
 				break;
 			case 8:
 				mes "[" + strcharinfo(0) + "]";
-				mes "Evil shall never be";
+				mes "El mal nunca será";
 				break;
 			case 9:
 				mes "[" + strcharinfo(0) + "]";
-				mes "In nomine Patris, et Filii";
+				mes "En nomine Patris, et Filii";
 				break;
 			case 10:
 				mes "[" + strcharinfo(0) + "]";
 				mes "et Spiritus Sancti.";
 				break;
 			}
-			switch(select("I will follow my path:I will protect my:brothers with my life.:to enlightenment and purity.:Evil shall never be:victorious while I breathe.:et Spiritus Sancti.:I commit myself to:veritas and aequitas.:In nomine Patris, et Filii")) {
+			switch(select("seguiré mi camino:Protegeré mi:hermanos con mi vida.:a la iluminación y la pureza.:El mal nunca será:victorioso mientras respiro.:et Spiritus Sancti.:Me comprometo a:veritas y aequitas.:En nomine Patris, et Filii")) {
 			case 1: mes "I will follow my path"; break;
 			case 2: mes "I will protect my"; break;
 			case 3: mes "brothers with my life."; break;
@@ -1282,14 +1283,14 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 8: mes "I commit myself to"; break;
 			case 9:
 				set .@monk_t,.@monk_t+10;
-				mes "veritas and aequitas.";
+				mes "veritas y aequitas.";
 				break;
 			case 10: mes "In nomine Patris, et Filii"; break;
 			}
-			switch(select("I will follow my path:veritas and aequitas.:I commit myself to:et Spiritus Sancti.:Evil shall never be:to enlightenment and purity.:In nomine Patris, et Filii:I will protect my:brothers with my life.:victorious while I breathe.")) {
+			switch(select("seguiré mi camino:veritas y aequitas.:Me comprometo a:et Spiritus Sancti.:El mal nunca será:a la iluminación y la pureza.:En nomine Patris, et Filii:Protegeré mi:hermanos con mi vida.:victorioso mientras respiro.")) {
 			case 1:
 				set .@monk_t,.@monk_t+10;
-				mes "I will follow my path";
+				mes "seguiré mi camino";
 				break;
 			case 2: mes "veritas and aequitas."; break;
 			case 3: mes "I commit myself to"; break;
@@ -1301,7 +1302,7 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "brothers with my life."; break;
 			case 10: mes "victorious while I breathe."; break;
 			}
-			switch(select("veritas and aequitas.:Evil shall never be:I will follow my path:I will protect my:victorious while I breathe.:to enlightenment and purity.:brothers with my life.:In nomine Patris, et Filii:et Spiritus Sancti.:I commit myself to")) {
+			switch(select("veritas y aequitas.:El mal nunca será:seguiré mi camino:Protegeré mi:victorioso mientras respiro.:a la iluminación y la pureza.:hermanos con mi vida.:En nomine Patris, et Filii:et Spiritus Sancti.:Me comprometo a")) {
 			case 1: mes "veritas and aequitas."; break;
 			case 2: mes "Evil shall never be"; break;
 			case 3: mes "I will follow my path"; break;
@@ -1309,14 +1310,14 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 5: mes "victorious while I breathe."; break;
 			case 6:
 				set .@monk_t,.@monk_t+10;
-				mes "to enlightenment and purity.";
+				mes "a la iluminación y la pureza.";
 				break;
 			case 7: mes "brothers with my life."; break;
 			case 8: mes "In nomine Patris, et Filii"; break;
 			case 9: mes "et Spiritus Sancti."; break;
 			case 10: mes "I commit myself to"; break;
 			}
-			switch(select("victorious while I breathe.:I commit myself to:to enlightenment and purity.:brothers with my life.:Evil shall never be:In nomine Patris, et Filii:et Spiritus Sancti.:I will follow my path:veritas and aequitas.:I will protect my")) {
+			switch(select("victorioso mientras respiro.:Me comprometo a:a la iluminación y la pureza.:hermanos con mi vida.:El mal nunca será:En nomine Patris, et Filii:et Spiritus Sancti.:seguiré mi camino:veritas y aequitas.:Protegeré mi")) {
 			case 1: mes "victorious while I breathe."; break;
 			case 2: mes "I commit myself to"; break;
 			case 3: mes "to enlightenment and purity."; break;
@@ -1328,17 +1329,17 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "veritas and aequitas."; break;
 			case 10:
 				set .@monk_t,.@monk_t+10;
-				mes "I will protect my";
+				mes "Protegeré mi";
 				break;
 			}
-			switch(select("to enlightenment and purity.:I will follow my path:veritas and aequitas.:I commit myself to:brothers with my life.:I will protect my:victorious while I breathe.:Evil shall never be:et Spiritus Sancti.:In nomine Patris, et Filii")) {
+			switch(select("a la iluminación y la pureza.:seguiré mi camino:veritas y aequitas.:Me comprometo a:hermanos con mi vida.:Protegeré mi:victorioso mientras respiro.:El mal nunca será:et Spiritus Sancti.:En nomine Patris, et Filii")) {
 			case 1: mes "to enlightenment and purity."; break;
 			case 2: mes "I will follow my path"; break;
 			case 3: mes "veritas and aequitas."; break;
 			case 4: mes "I commit myself to"; break;
 			case 5:
 				set .@monk_t,.@monk_t+10;
-				mes "brothers with my life.";
+				mes "hermanos con mi vida.";
 				break;
 			case 6: mes "I will protect my"; break;
 			case 7: mes "victorious while I breathe."; break;
@@ -1346,11 +1347,11 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "et Spiritus Sancti."; break;
 			case 10: mes "In nomine Patris, et Filii"; break;
 			}
-			switch(select("veritas and aequitas.:Evil shall never be:brothers with my life.:victorious while I breathe.:I will follow my path:to enlightenment and purity.:I will protect my:In nomine Patris, et Filii:et Spiritus Sancti.:I commit myself to")) {
+			switch(select("veritas y aequitas.:El mal nunca será:hermanos con mi vida.:victorioso mientras respiro.:seguiré mi camino:a la iluminación y la pureza.:Protegeré mi:En nomine Patris, et Filii:et Spiritus Sancti.:Me comprometo a")) {
 			case 1: mes "veritas and aequitas."; break;
 			case 2:
 				set .@monk_t,.@monk_t+10;
-				mes "Evil shall never be";
+				mes "El mal nunca será";
 				break;
 			case 3: mes "brothers with my life."; break;
 			case 4: mes "victorious while I breathe."; break;
@@ -1361,10 +1362,10 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "et Spiritus Sancti."; break;
 			case 10: mes "I commit myself to"; break;
 			}
-			switch(select("victorious while I breathe.:to enlightenment and purity.:I will protect my:veritas and aequitas.:brothers with my life.:I will follow my path:Evil shall never be:In nomine Patris, et Filii:I commit myself to:et Spiritus Sancti.")) {
+			switch(select("victorioso mientras respiro.:a la iluminación y la pureza.:Protegeré mi:veritas y aequitas.:hermanos con mi vida.:seguiré mi camino:El mal nunca será:En nomine Patris, et Filii:Me comprometo a:et Spiritus Sancti.")) {
 			case 1:
 				set .@monk_t,.@monk_t+10;
-				mes "victorious while I breathe.";
+				mes "victorioso mientras respiro.";
 				break;
 			case 2: mes "to enlightenment and purity."; break;
 			case 3: mes "I will protect my"; break;
@@ -1376,7 +1377,7 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "I commit myself to"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("I commit myself to:I will follow my path:veritas and aequitas.:I will protect my:to enlightenment and purity.:brothers with my life.:Evil shall never be:In nomine Patris, et Filii:victorious while I breathe.:et Spiritus Sancti.")) {
+			switch(select("Me comprometo a:seguiré mi camino:veritas y aequitas.:Protegeré mi:a la iluminación y la pureza.:hermanos con mi vida.:El mal nunca será:En nomine Patris, et Filii:victorioso mientras respiro.:et Spiritus Sancti.")) {
 			case 1: mes "I commit myself to"; break;
 			case 2: mes "I will follow my path"; break;
 			case 3: mes "veritas and aequitas."; break;
@@ -1386,12 +1387,12 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 7: mes "Evil shall never be"; break;
 			case 8:
 				set .@monk_t,.@monk_t+10;
-				mes "In nomine Patris, et Filii";
+				mes "En nomine Patris, et Filii";
 				break;
 			case 9: mes "victorious while I breathe."; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("I commit myself to:veritas and aequitas.:I will follow my path:to enlightenment and purity.:I will protect my:brothers with my life.:Evil shall never be:victorious while I breathe.:In nomine Patris, et Filii:et Spiritus Sancti.")) {
+			switch(select("Me comprometo a:veritas y aequitas.:seguiré mi camino:a la iluminación y la pureza.:Protegeré mi:hermanos con mi vida.:El mal nunca será:victorioso mientras respiro.:En nomine Patris, et Filii:et Spiritus Sancti.")) {
 			case 1: mes "I commit myself to"; break;
 			case 2: mes "veritas and aequitas."; break;
 			case 3: mes "I will follow my path"; break;
@@ -1408,39 +1409,39 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			}
 		}
 		else if (MONK_Q == 13) {
-			switch(select("for thee my lord for thee.:And shepherds we shall be,:Power hath descended forth:out thy command. And we shall:from the hand:flow a river forth to thee and:so our feet may swiftly carry:teeming with souls shall it ever be:et Spiritus Sancti.:In nomine Patris, et Filii")) {
+			switch(select("para ti mi señor para ti.:Y pastores seremos,:El poder ha descendido:fuera de tu orden. Y nosotros:de la mano:fluir un río hacia ti y:para que nuestros pies puedan llevar rápidamente:rebosante de alma será por siempre:et Spiritus Sancti.:En nomine Patris, et Filii")) {
 			case 1:
 				mes "[" + strcharinfo(0) + "]";
-				mes "for thee my lord for thee.";
+				mes "para ti mi señor para ti.";
 				break;
 			case 2:
 				mes "[" + strcharinfo(0) + "]";
 				set .@monk_t,.@monk_t+10;
-				mes "And shepherds we shall be,";
+				mes "Y pastores seremos,";
 				break;
 			case 3:
 				mes "[" + strcharinfo(0) + "]";
-				mes "Power hath descended forth";
+				mes "El poder ha descendido";
 				break;
 			case 4:
 				mes "[" + strcharinfo(0) + "]";
-				mes "out thy command. And we shall";
+				mes "fuera de tu orden. Y nosotros";
 				break;
 			case 5:
 				mes "[" + strcharinfo(0) + "]";
-				mes "from the hand";
+				mes "de la mano";
 				break;
 			case 6:
 				mes "[" + strcharinfo(0) + "]";
-				mes "flow a river forth to thee and";
+				mes "fluir un río hacia ti y";
 				break;
 			case 7:
 				mes "[" + strcharinfo(0) + "]";
-				mes "so our feet may swiftly carry";
+				mes "para que nuestros pies puedan llevar rápidamente";
 				break;
 			case 8:
 				mes "[" + strcharinfo(0) + "]";
-				mes "teeming with souls shall it ever be";
+				mes "rebosante de alma será por siempre";
 				break;
 			case 9:
 				mes "[" + strcharinfo(0) + "]";
@@ -1448,10 +1449,10 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 				break;
 			case 10:
 				mes "[" + strcharinfo(0) + "]";
-				mes "In nomine Patris, et Filii";
+				mes "En nomine Patris, et Filii";
 				break;
 			}
-			switch(select("teeming with souls shall it ever be:flow a river forth to thee and:so our feet may swiftly carry:In nomine Patris, et Filii:et Spiritus Sancti.:Power hath descended forth:And shepherds we shall be,:for thee my lord for thee.:from the hand:out thy command. And we shall")) {
+			switch(select("rebosante de alma será por siempre:fluir un río hacia ti y:para que nuestros pies puedan llevar rápidamente:En nomine Patris, et Filii:et Spiritus Sancti.:El poder ha descendido:Y pastores seremos,:para ti mi señor para ti.:de la mano:fuera de tu orden. Y nosotros")) {
 			case 1: mes "teeming with souls shall it ever be"; break;
 			case 2: mes "flow a river forth to thee and"; break;
 			case 3: mes "so our feet may swiftly carry"; break;
@@ -1461,17 +1462,17 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 7: mes "And shepherds we shall be,"; break;
 			case 8:
 				set .@monk_t,.@monk_t+10;
-				mes "for thee my lord for thee.";
+				mes "para ti mi señor para ti.";
 				break;
 			case 9: mes "from the hand"; break;
 			case 10: mes "out thy command. And we shall"; break;
 			}
-			switch(select("And shepherds we shall be,:for thee my lord for thee.:Power hath descended forth:from the hand:teeming with souls shall it ever be:et Spiritus Sancti.:In nomine Patris, et Filii:so our feet may swiftly carry:out thy command. And we shall:flow a river forth to thee and")) {
+			switch(select("Y pastores seremos,:para ti mi señor para ti.:El poder ha descendido:de la mano:rebosante de alma será por siempre:et Spiritus Sancti.:En nomine Patris, et Filii:para que nuestros pies puedan llevar rápidamente:fuera de tu orden. Y nosotros:fluir un río hacia ti y")) {
 			case 1: mes "And shepherds we shall be,"; break;
 			case 2: mes "for thee my lord for thee."; break;
 			case 3:
 				set .@monk_t,.@monk_t+10;
-				mes "Power hath descended forth";
+				mes "El poder ha descendido";
 				break;
 			case 4: mes "from the hand"; break;
 			case 5: mes "teeming with souls shall it ever be"; break;
@@ -1481,14 +1482,14 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "out thy command. And we shall"; break;
 			case 10: mes "flow a river forth to thee and"; break;
 			}
-			switch(select("for thee my lord for thee.:And shepherds we shall be,:Power hath descended forth:so our feet may swiftly carry:from the hand:flow a river forth to thee and:out thy command. And we shall:In nomine Patris, et Filii:teeming with souls shall it ever be:et Spiritus Sancti.")) {
+			switch(select("para ti mi señor para ti.:Y pastores seremos,:El poder ha descendido:para que nuestros pies puedan llevar rápidamente:de la mano:fluir un río hacia ti y:fuera de tu orden. Y nosotros:En nomine Patris, et Filii:rebosante de alma será por siempre:et Spiritus Sancti.")) {
 			case 1: mes "for thee my lord for thee."; break;
 			case 2: mes "And shepherds we shall be,"; break;
 			case 3: mes "Power hath descended forth"; break;
 			case 4: mes "so our feet may swiftly carry"; break;
 			case 5:
 				set .@monk_t,.@monk_t+10;
-				mes "from the hand";
+				mes "de la mano";
 				break;
 			case 6: mes "flow a river forth to thee and"; break;
 			case 7: mes "out thy command. And we shall"; break;
@@ -1496,13 +1497,13 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "teeming with souls shall it ever be"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("And shepherds we shall be,:for thee my lord for thee.:Power hath descended forth:so our feet may swiftly carry:from the hand:so our feet may swiftly carry:flow a river forth to thee and:In nomine Patris, et Filii:teeming with souls shall it ever be:et Spiritus Sancti.")) {
+			switch(select("Y pastores seremos,:para ti mi señor para ti.:El poder ha descendido:para que nuestros pies puedan llevar rápidamente:de la mano:para que nuestros pies puedan llevar rápidamente:fluir un río hacia ti y:En nomine Patris, et Filii:rebosante de alma será por siempre:et Spiritus Sancti.")) {
 			case 1: mes "And shepherds we shall be,"; break;
 			case 2: mes "for thee my lord for thee."; break;
 			case 3: mes "Power hath descended forth"; break;
 			case 4:
 				set .@monk_t,.@monk_t+10;
-				mes "so our feet may swiftly carry";
+				mes "para que nuestros pies puedan llevar rápidamente";
 				break;
 			case 5: mes "from the hand"; break;
 			case 6: mes "so our feet may swiftly carry"; break;
@@ -1511,7 +1512,7 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "teeming with souls shall it ever be"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("for thee my lord for thee.:Power hath descended forth:And shepherds we shall be,:from the hand:so our feet may swiftly carry:flow a river forth to thee and:out thy command. And we shall:teeming with souls shall it ever be:In nomine Patris, et Filii:et Spiritus Sancti.")) {
+			switch(select("para ti mi señor para ti.:El poder ha descendido:Y pastores seremos,:de la mano:para que nuestros pies puedan llevar rápidamente:fluir un río hacia ti y:fuera de tu orden. Y nosotros:rebosante de alma será por siempre:En nomine Patris, et Filii:et Spiritus Sancti.")) {
 			case 1: mes "for thee my lord for thee."; break;
 			case 2: mes "Power hath descended forth"; break;
 			case 3: mes "And shepherds we shall be,"; break;
@@ -1520,18 +1521,18 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 6: mes "flow a river forth to thee and"; break;
 			case 7:
 				set .@monk_t,.@monk_t+10;
-				mes "out thy command. And we shall";
+				mes "fuera de tu orden. Y nosotros";
 				break;
 			case 8: mes "teeming with souls shall it ever be"; break;
 			case 9: mes "In nomine Patris, et Filii"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("for thee my lord for thee.:teeming with souls shall it ever be:flow a river forth to thee and:In nomine Patris, et Filii:et Spiritus Sancti.:Power hath descended forth:And shepherds we shall be,:so our feet may swiftly carry:from the hand:out thy command. And we shall")) {
+			switch(select("para ti mi señor para ti.:rebosante de alma será por siempre:fluir un río hacia ti y:En nomine Patris, et Filii:et Spiritus Sancti.:El poder ha descendido:Y pastores seremos,:para que nuestros pies puedan llevar rápidamente:de la mano:fuera de tu orden. Y nosotros")) {
 			case 1: mes "for thee my lord for thee."; break;
 			case 2: mes "teeming with souls shall it ever be"; break;
 			case 3:
 				set .@monk_t,.@monk_t+10;
-				mes "flow a river forth to thee and";
+				mes "fluir un río hacia ti y";
 				break;
 			case 4: mes "In nomine Patris, et Filii"; break;
 			case 5: mes "et Spiritus Sancti."; break;
@@ -1541,10 +1542,10 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "from the hand"; break;
 			case 10: mes "out thy command. And we shall"; break;
 			}
-			switch(select("teeming with souls shall it ever be:In nomine Patris, et Filii:And shepherds we shall be,:for thee my lord for thee.:Power hath descended forth:from the hand:so our feet may swiftly carry:out thy command. And we shall:flow a river forth to thee and:et Spiritus Sancti.")) {
+			switch(select("rebosante de alma será por siempre:En nomine Patris, et Filii:Y pastores seremos,:para ti mi señor para ti.:El poder ha descendido:de la mano:para que nuestros pies puedan llevar rápidamente:fuera de tu orden. Y nosotros:fluir un río hacia ti y:et Spiritus Sancti.")) {
 			case 1:
 				set .@monk_t,.@monk_t+10;
-				mes "teeming with souls shall it ever be";
+				mes "rebosante de alma será por siempre";
 				break;
 			case 2: mes "In nomine Patris, et Filii"; break;
 			case 3: mes "And shepherds we shall be,"; break;
@@ -1556,13 +1557,13 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "flow a river forth to thee and"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("Power hath descended forth:for thee my lord for thee.:And shepherds we shall be,:In nomine Patris, et Filii:so our feet may swiftly carry:from the hand:teeming with souls shall it ever be:flow a river forth to thee and:out thy command. And we shall:et Spiritus Sancti.")) {
+			switch(select("El poder ha descendido:para ti mi señor para ti.:Y pastores seremos,:En nomine Patris, et Filii:para que nuestros pies puedan llevar rápidamente:de la mano:rebosante de alma será por siempre:fluir un río hacia ti y:fuera de tu orden. Y nosotros:et Spiritus Sancti.")) {
 			case 1: mes "Power hath descended forth"; break;
 			case 2: mes "for thee my lord for thee."; break;
 			case 3: mes "And shepherds we shall be,"; break;
 			case 4:
 				set .@monk_t,.@monk_t+10;
-				mes "In nomine Patris, et Filii";
+				mes "En nomine Patris, et Filii";
 				break;
 			case 5: mes "so our feet may swiftly carry"; break;
 			case 6: mes "from the hand"; break;
@@ -1571,7 +1572,7 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			case 9: mes "out thy command. And we shall"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("And shepherds we shall be,:for thee my lord for thee.:Power hath descended forth:from the hand:out thy command. And we shall:so our feet may swiftly carry:flow a river forth to thee and:teeming with souls shall it ever be:In nomine Patris, et Filii:et Spiritus Sancti.")) {
+			switch(select("Y pastores seremos,:para ti mi señor para ti.:El poder ha descendido:de la mano:fuera de tu orden. Y nosotros:para que nuestros pies puedan llevar rápidamente:fluir un río hacia ti y:rebosante de alma será por siempre:En nomine Patris, et Filii:et Spiritus Sancti.")) {
 			case 1: mes "And shepherds we shall be,"; break;
 			case 2: mes "for thee my lord for thee."; break;
 			case 3: mes "Power hath descended forth"; break;
@@ -1592,92 +1593,92 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 		mes "...";
 		next;
 		mes "[Touha]";
-		mes "Hmm...";
+		mes "Mmm...";
 		next;
 		if (.@monk_t > 90) {
 			set MONK_Q,14;
 			changequest 3025,3026;
 			mes "[Touha]";
-			mes "...well done, that was perfect. You pay attention well...";
+			mes "...bien hecho, estuvo perfecto. Presta atención bien...";
 			next;
 			mes "[Touha]";
-			mes "However, now is not the time to relax. Your path is still long ahead of you.";
+			mes "Sin embargo, ahora no es el momento de relajarse. Tu camino es todavía largo por delante de ti.";
 			next;
 			mes "[Touha]";
-			mes "Now as I promised, I will help strengthen your body.";
+			mes "Ahora como prometí, ayudaré a fortalecer tu cuerpo.";
 			next;
-			mes "Focus your mind and do not move.";
+			mes "Enfoca tu mente y no te muevas.";
 			next;
-			mes "^33CCFFYou feel wind all around your body.^000000";
+			mes "^33CCFF Te sientes viento alrededor de tu cuerpo. ^000000";
 			next;
-			mes "^33CCFFAn energy within you grows.^000000";
-			next;
-			mes "[Touha]";
-			mes "I feel what grows within you.";
-			mes "You may now continue on...";
+			mes "^33CCFF Una energía dentro de ti crece. ^000000";
 			next;
 			mes "[Touha]";
-			mes "...the next course will be with Boohae.";
+			mes "Siento lo que crece dentro de ti.";
+			mes "Ahora puedes continuar...";
 			next;
 			mes "[Touha]";
-			mes "I wish you well on your journey.";
-			mes "Don't forget, his name is ^CC0000Boohae^000000.";
+			mes "...el próximo curso será con Boohae.";
+			next;
+			mes "[Touha]";
+			mes "Le deseo bien en su viaje.";
+			mes "No lo olvides, su nombre es ^CC0000Boohae^000000.";
 			close;
 		}
 		else {
 			mes "[Touha]";
-			mes "I see you did not pay attention.. If you wish to become a monk, you must take this seriously.";
+			mes "Veo que no prestaste atención.. Si quieres convertirte en monje, debes tomar esto en serio.";
 			next;
 			mes "[Touha]";
-			mes "Perhaps the path of a monk is too difficult for you?";
-			mes "You must take this seriously if you wish to continue...";
+			mes "¿Tal vez el camino de un monje es demasiado difícil para ti?";
+			mes "Debes tomar esto en serio si quieres continuar...";
 			next;
 			mes "[Touha]";
-			mes "I will give you another chance.";
+			mes "Te daré otra oportunidad.";
 			next;
 			mes "[Touha]";
-			mes "If you cannot pay attention and repeat what I ask you to, I will not allow you to continue your training here..";
+			mes "Si no puedes prestar atención y repetir lo que te pido, no te permitiré continuar tu entrenamiento aquí.";
 			close;
 		}
 	}
 	else if (MONK_Q == 14) {
 		mes "[Touha]";
-		mes "Hmm... did you forget who to visit?";
+		mes "Hmm... ¿olvidaste a quién visitar?";
 		next;
 		mes "[Touha]";
-		mes "I wonder about your abilities if you cannot remember such a simple thing.";
+		mes "Me pregunto sobre tus habilidades si no puedes recordar algo tan simple.";
 		next;
 		mes "[Touha]";
-		mes "...are you testing my patience?";
+		mes "...¿estás poniendo a prueba mi paciencia?";
 		next;
 		mes "[Touha]";
-		mes "You wear my patience thin...";
-		mes "... go visit Boohae.";
+		mes "Llevas mi paciencia delgada...";
+		mes "... ve a visitar Boohae.";
 		close;
 	}
 	else if (MONK_Q > 14 && BaseJob == Job_Acolyte) {
 		mes "[Touha]";
-		mes "...do your best for the final test.";
+		mes "...haz lo mejor que puedas para la prueba final.";
 		close;
 	}
 	else {
 		mes "[Touha]";
-		mes "Never shall innocent blood be shed.";
+		mes "Nunca se derramará sangre inocente.";
 		next;
 		mes "[Touha]";
-		mes "Yet the blood of the wicked shall flow like a river.";
+		mes "Pero la sangre de los impíos fluirá como un río.";
 		next;
 		mes "[Touha]";
-		mes "We shall spread our blackened wings and be the vengeful striking hammer of god.";
+		mes "Difundiremos nuestras alas ennegrecidas y seremos el vengeoso martillo de Dios.";
 		next;
 		mes "[Touha]";
-		mes "We shall flow a river forth to thee, and teeming with souls shall it ever be.";
+		mes "Nosotros fluiremos un río hacia ti, y temblando de almas será siempre.";
 		next;
 		mes "[Touha]";
-		mes "In nomine Patris, et Filii, et Spiritus Sancti.";
+		mes "En nomine Patris, et Filii, et Spiritus Sancti.";
 		next;
 		mes "[Touha]";
-		mes "...You don't have to be afraid of me...";
+		mes "...No tienes que tenerme miedo...";
 		close;
 	}
 }
@@ -1696,187 +1697,187 @@ prt_monk,57,179,1	script	Boohae#mk	110,{
 		mes "[Boohae]";
 		mes "............";
 		next;
-		select("...excuse me...?");
+		select("...disculpe...?");
 		mes "[Boohae]";
 		mes "...";
-		mes "You just interrupted my meditation, I should break your legs...";
+		mes "Acabas de interrumpir mi meditación, debería romperte las piernas...";
 		next;
 		mes "[Boohae]";
 		mes "........";
-		mes "I will give you a chance to explain why you interrupted me.";
+		mes "Te daré la oportunidad de explicar por qué me interrumpiste.";
 		next;
 		mes "[Boohae]";
 		mes ".....";
 		next;
 		mes "[Boohae]";
-		mes "Well, start explaining... or you'll be crawling soon...";
+		mes "Bueno, empieza a explicar... o pronto te arrastrarás...";
 		next;
-		if (select("Touha sent me.:Sorry, nothing.") == 2) {
+		if (select("Touha me envió.:Lo sentimos, nada.") == 2) {
 			mes "[Boohae]";
 			mes "........";
-			mes "...you must have a death wish to have interrupted me intentionally...";
+			mes "...debes tener deseos de morir para haberme interrumpido intencionalmente...";
 			close;
 		}
 		mes "[Boohae]";
-		mes "I see...";
-		mes "Well then, let's see....";
+		mes "Ya veo...";
+		mes "Bueno entonces, veamos...";
 		next;
 		mes "[Boohae]";
-		mes "....your body seems..";
-		mes "strengthened. Good...";
+		mes "....tu cuerpo parece..";
+		mes "fortalecido. Bien...";
 		next;
 		mes "[Boohae]";
-		mes "What did you do with Touha?";
+		mes "¿Qué hiciste con Touha?";
 		next;
-		switch(select("Umm... well...ah..:We recited a holy pledge.:He diagnosed my physical status.")) {
+		switch(select("Umm... bueno...ah..:Recitamos una promesa santa.:Me diagnosticó mi estado físico.")) {
 		case 1:
 			mes "[Boohae]";
-			mes "You are not ready if you";
-			mes "cannot answer a simple question.";
-			mes "Leave me to my prayers.";
+			mes "Tú no está listo si tú";
+			mes "no puede responder una simple pregunta.";
+			mes "Déjame a mis oraciones.";
 			close;
 		case 2:
 			mes "[Boohae]";
-			mes "... I see...";
-			mes "Didn't he do anything for you?";
+			mes "... Veo...";
+			mes "¿No hizo nada por ti?";
 			next;
-			switch(select("Umm... well...ah..:He diagnosed my physical status.:He taught me about being a monk.:He modified my body.")) {
+			switch(select("Umm... bueno...ah..:Me diagnosticó mi estado físico.:Él me enseñó sobre ser monje.:Modificó mi cuerpo.")) {
 			case 1:
 				mes "[Boohae]";
-				mes "You are not ready if you";
-				mes "cannot answer a simple question.";
-				mes "Leave me to my prayers.";
+				mes "Tú no está listo si tú";
+				mes "no puede responder una simple pregunta.";
+				mes "Déjame a mis oraciones.";
 				close;
 			case 2:
 				mes "[Boohae]";
-				mes "That is unimportant to me...";
-				mes "Stop disturbing me and go away!";
+				mes "Eso no me importa...";
+				mes "¡Deja de molestarme y desaparece!";
 				close;
 			case 3:
 				mes "[Boohae]";
-				mes "The teachings of becoming a monk are learned after becoming one.";
-				mes "This is not what I am looking for...";
+				mes "Las enseñanzas de convertirse en monje se aprenden después de convertirse en uno.";
+				mes "Esto no es lo que estoy buscando...";
 				close;
 			case 4:
 				mes "[Boohae]";
-				mes "Very well, you seem to realize your body has something new inside.";
-				mes "Well then, we shall move on to the next step...";
+				mes "Muy bien, pareces darte cuenta de que tu cuerpo tiene algo nuevo dentro.";
+				mes "Bueno, entonces, pasaremos al siguiente paso...";
 				next;
 				break;
 			}
 			break;
 		case 3:
 			mes "[Boohae]";
-			mes "...You interrupted me to tell me that...?";
-			mes "Get lost before I break your legs...";
+			mes "...¿Me interrumpiste para decirme que...?";
+			mes "Piérdete antes de que te rompa las piernas...";
 			close;
 		}
 		mes "[Boohae]";
-		mes "Alright... well we have two tests...";
-		mes "Choose which one you want to do...";
+		mes "Muy bien... bueno, tenemos dos pruebas...";
+		mes "Elige cuál quieres hacer...";
 		next;
-		if (select("Gathering mushrooms:Marathon") == 1) {
+		if (select("Recopilar hongos:Marathon") == 1) {
 			set MONK_Q,15;
 			changequest 3026,3027;
 			mes "[Boohae]";
-			mes "Hmm....gathering mushrooms. So you want to test your tolerance huh?";
-			mes "Go prepare and come back later when you're ready.";
+			mes "Hmm... recogiendo setas. Entonces quieres poner a prueba tu tolerancia, ¿eh?";
+			mes "Prepárate y vuelve más tarde cuando estés listo.";
 			close;
 		}
 		set MONK_Q,16;
 		changequest 3026,3028;
 		mes "[Boohae]";
-		mes "Good choice. Forcing your physical limits to their boundaries and grants a higher amount of self control.";
-		mes "Go prepare and come back later when you're ready.";
+		mes "Buena elección. Forzar sus límites físicos a sus límites y otorga una mayor cantidad de autocontrol.";
+		mes "Prepárate y vuelve más tarde cuando estés listo.";
 		close;
 	}
 	if (MONK_Q == 15) {
 		mes "[Boohae]";
-		mes "So, are you ready? You won't need anything but a great deal of determination.";
+		mes "¿Estás listo? No necesitarás nada más que mucha determinación.";
 		next;
 		mes "[Boohae]";
-		mes "The gathering mushroom test is intended,";
-		mes "to test your patience.";
+		mes "La prueba de recolección de hongos está destinada,";
+		mes "para probar su paciencia.";
 		next;
 		mes "[Boohae]";
-		mes "Go inside the building near this abbey.";
+		mes "Entra al edificio cerca de esta abadía.";
 		next;
 		mes "[Boohae]";
-		mes "Other monk candidates will be with you for the same test,";
+		mes "Otros candidatos monjes estarán contigo para la misma prueba,";
 		next;
 		mes "[Boohae]";
-		mes "The more people that are there, the less mushrooms they'll find.";
-		mes "So I hope you will understand that they are testing their patience, just like you.";
+		mes "Cuanto más gente esté allí, menos setas encontrarán.";
+		mes "Así que espero que entiendan que están probando su paciencia, al igual que ustedes.";
 		close;
 	}
 	if (MONK_Q == 16) {
 		mes "[Boohae]";
-		mes "Welcome back, did you prepare? You won't need anything except strong legs.";
+		mes "Bienvenido, ¿te preparaste? No necesitarás nada excepto piernas fuertes.";
 		next;
 		mes "[Boohae]";
-		mes "The marathon is intended,";
-		mes "to test your self-control ability.";
+		mes "El maratón está destinado,";
+		mes "para probar su capacidad de autocontrol.";
 		next;
 		mes "[Boohae]";
-		mes "Go inside the building near this abbey.";
+		mes "Entra al edificio cerca de esta abadía.";
 		next;
 		mes "[Boohae]";
-		mes "All you have to do is run around the building as many times as you're required.";
-		mes "Well... get going.";
+		mes "Lo único que tendrás que hacer será correr alrededor del edificio tantas veces como sea necesario.";
+		mes "";
 		close;
 	}
 	if (MONK_Q == 17) {
 		mes "[Boohae]";
-		mes "Now, go visit 'Tomoon'. How many times should I tell you this?";
-		mes "Now you have a lot of chance to damage your body because you're so exhausted right now.";
-		mes "'Tomoon' is staying in a deepest place inside a building near this abbey.";
+		mes "Ahora, ve a visitar 'Tomoon'. ¿Cuántas veces debo decirte esto?";
+		mes "Ahora tienes mucha oportunidad de dañar tu cuerpo porque estás tan agotada ahora mismo.";
+		mes "'Tomoon' se aloja en un lugar más profundo dentro de un edificio cerca de esta abadía.";
 		close;
 	}
 	if (MONK_Q > 17 && MONK_Q < 24) {
 		mes "[Boohae]";
 		mes "...........";
 		next;
-		mes "-He seems to be in meditation.-";
+		mes "-Parece estar en meditación.-";
 		close;
 	}
 	else {
 		mes "[Boohae]";
-		mes "Hmmmm....!!";
+		mes "Hmmmm....!";
 		next;
-		mes "-He seems to be in meditation.-";
+		mes "-Parece estar en meditación.-";
 		close;
 	}
 }
 
-prt_monk,199,169,3	script	Door Keeper#mk	746,{
-	mes "[Keeper Chorip]";
-	mes "....this place is for those";
-	mes " in testing for becoming a monk.";
+prt_monk,199,169,3	script	Portero#mk	746,{
+	mes "[Guardián Chorip]";
+	mes "....este lugar es para aquellos";
+	mes "en la prueba para convertirse en monje.";
 	next;
 	if (MONK_Q == 14) {
-		mes "[Keeper Chorip]";
-		mes "Huh? Did you just say Boohae?";
+		mes "[Guardián Chorip]";
+		mes "¿Eh? ¿Acabas de decir Boohae?";
 		next;
-		mes "[Keeper Chorip]";
-		mes "Boohae... tends to hide in some quite places, so you might not be able to find him. For instance... a corner...";
+		mes "[Guardián Chorip]";
+		mes "Boohae... tiende a esconderse en algunos lugares tranquilos, por lo que es posible que no puedas encontrarlo. Por ejemplo... una esquina...";
 		close;
 	}
 	else if (MONK_Q > 14 && MONK_Q < 25) {
-		mes "[Keeper Chorip]";
-		mes "Is your name " + strcharinfo(0) + "?";
+		mes "[Guardián Chorip]";
+		mes "Es tu nombre" + strcharinfo(0) + "?";
 		next;
-		if (select("Yes.:No.") == 1) {
-			mes "[Keeper Chorip]";
-			mes "Alright you're cool... go on in. Your test is waiting for you. Good luck.";
+		if (select("Sí.:No.") == 1) {
+			mes "[Guardián Chorip]";
+			mes "Muy bien, estás bien... entra. Tu prueba te está esperando. Buena suerte.";
 			close;
 		}
-		mes "[Keeper Chorip]";
-		mes "Yeah right, I know who you are... get in there... your test is ready.";
+		mes "[Guardián Chorip]";
+		mes "Sí, claro, sé quién eres... entra ahí... tu prueba está lista.";
 		close;
 	}
 	else {
-		mes "[Keeper Chorip]";
-		mes "...please be quiet inside.";
+		mes "[Guardián Chorip]";
+		mes "...por favor, guarda silencio por dentro.";
 		close;
 	}
 }
@@ -1885,84 +1886,84 @@ monk_test,329,61,3	script	Bashu#mk	753,{
 	if (MONK_Q > 14 && MONK_Q < 25) {
 		if (MONK_Q == 15) {
 			mes "[Bashu]";
-			mes "So, which test do you want to do...?";
+			mes "Entonces, ¿qué prueba quieres hacer?";
 			next;
 			mes "[Bashu]";
-			mes "From what I've heard, you chose the mushroom test...";
-			mes "Oh well, it's still your choice.";
+			mes "Por lo que he oído, elegiste la prueba de los hongos...";
+			mes "Oh bien, todavía es tu elección.";
 		}
 		else if (MONK_Q == 16) {
 			mes "[Bashu]";
-			mes "Which test hall do you wish to enter?";
+			mes "¿Qué sala de pruebas desea entrar?";
 			next;
 			mes "[Bashu]";
-			mes "Well, as far as I've been told, you chose the marathon test...";
-			mes "Oh well, it's your choice.";
+			mes "Bueno, por lo que me han dicho, elegiste la prueba de maratón...";
+			mes "Oh bien, es tu elección.";
 		}
 		else {
 			mes "[Bashu]";
-			mes "Which test hall do you wish to enter?";
-			mes "You can choose which one you want.";
+			mes "¿Qué sala de pruebas desea entrar?";
+			mes "Puedes elegir cuál quieres.";
 			next;
 		}
 		next;
-		if (select("Tolerance - Gathering Mushrooms:Self-Control - Marathon") == 1) {
-			mes "You have decided to take the test of tolerance by ^FF0000gathering mushrooms^000000.";
+		if (select("Tolerancia - Recopilar Setas:Autocontrol - Maratón") == 1) {
+			mes "Tú ha decidido tomar la prueba de tolerancia por^FF0000reuniendo hongos^000000.";
 			close2;
 			warp "job_monk",226,175;
 			end;
 		}
-		mes "You have decided to take the test of self control by taking a ^FF0000marathon^000000.";
+		mes "Tú ha decidido tomar la prueba de autocontrol tomando un maratón^FF0000^000000 .";
 		close2;
 		warp "monk_test",386,387;
 		end;
 	}
 	else {
 		mes "[Bashu]";
-		mes "Welcome... this place is a training place for monks, Saint Capitolina Abbey.";
-		mes "When you go inside....you will meet Tomoon the oldest monk who succeeds to the predecessors,";
+		mes "Bienvenido... este lugar es un lugar de entrenamiento para monjes, Santa Capitolina Abbey.";
+		mes "Cuando entres... conocerás a Tomoon el monje más viejo que tiene éxito con los predecesores,";
 		next;
 		mes "[Bashu]";
-		mes "Please be advised and do not touch anything.";
-		mes "And please avoid talking loud in front of Tomoon.";
+		mes "Por favor sea aconsejado y no toque nada.";
+		mes "Y por favor evita hablar en voz alta delante de Tomoon.";
 		next;
 		mes "[Bashu]";
-		mes "I hope you will have a great time in here.";
+		mes "Espero que lo pases bien aquí.";
 		close;
 	}
 }
 
-monk_test,386,388,4	script	Apprentice Monk#mk	110,{
-	mes "[Monk Apprentice]";
-	mes "W... welcome!";
-	mes "Th... this place is for testing the tolerance of monk candidates!";
+monk_test,386,388,4	script	Monje aprendiz#mk	110,{
+	mes "[Monje Aprendiz]";
+	mes "W... ¡Bienvenido!";
+	mes "¡Este lugar es para probar la tolerancia de los candidatos monjes!";
 	next;
-	mes "[Monk Apprentice]";
-	mes "Ju... just run...";
-	mes "until you're told to stop,";
+	mes "[Monje Aprendiz]";
+	mes "Ju... acaba de correr...";
+	mes "hasta que te digan que pares,";
 	mes "Ru...ruu....run!";
 	next;
-	mes "[Monk Apprentice]";
-	mes "M... m... me? I'll run one of these days!";
+	mes "[Monje Aprendiz]";
+	mes "M... m... ¿Yo? ¡Yo correré uno de estos días!";
 	next;
-	mes "[Monk Apprentice]";
-	mes "M... monk... are you going to be... a... m...m...monk??";
+	mes "[Monje Aprendiz]";
+	mes "M... monje... ¿vas a ser... m...monk?";
 	next;
-	mes "[Monk Apprentice]";
-	mes "Ar...are...you...sure you are.. aren't... going to quit?";
+	mes "[Monje Aprendiz]";
+	mes "¿Estás... estás... seguro que estás... no vas... a dejar de fumar?";
 	next;
-	if (select("Quit.:Keep running.") == 1) {
-		mes "[Monk Apprentice]";
-		mes "" + strcharinfo(0) + "...q.q..q. .quit! ...the marathon!! Y...you do not have what it takes to be a m... monk!";
-		mapannounce "monk_test","" + strcharinfo(0) + "...q.q..q. .quit! ...the marathon!! Y...you do not have what it takes to be a m... monk!",bc_map;
+	if (select("Abandonar.:Sigue corriendo.") == 1) {
+		mes "[Monje Aprendiz]";
+		mes "" + strcharinfo(0) + "...q.q..q. .¡abandonar! ...el maratón!! ¡T...tú no tienes lo que se necesita para ser un m...monje!";
+		mapannounce "Mons.","" + strcharinfo(0) + "...q.q..q. .¡abandonar! ...el maratón!! ¡T...tú no tienes lo que se necesita para ser un m...monje!",bc_map;
 		close2;
 		set MONK_Q,15;
 		changequest 3028,3027;
 		warp "prt_monk",194,168;
 		end;
 	}
-	mes "[Monk Apprentice]";
-	mes "Until you're told to stop,";
+	mes "[Monje Aprendiz]";
+	mes "Hasta que se te diga que pares,";
 	mes "Ru...ruu....run!";
 	close;
 }
@@ -1977,15 +1978,15 @@ OnTouch_:
 	else if (MONK_Q == 24) {
 		set MONK_Q,25;
 		changequest 3028,3029;
-		mapannounce "monk_test","Now! This is the last lap!! If you make it you need to go visit Tomoon for the next test!",bc_map;
+		mapannounce "Mons.","¡Ahora! ¡Este es el último regazo! Si lo hace tú necesita ir a visitar Tomoon para la siguiente prueba!",bc_map;
 		warp "monk_test",385,388;
 		end;
 	}
 	else if (MONK_Q == 25) {
 		mes "[Supervisor]";
-		mes "Now...you may go visit Tomoon.";
-		mes "Tomoon is in the deepest room inside a building near this abbey.";
-		mapannounce "monk_test","Congratulations!" + strcharinfo(0) +"!! You completed the marathon!",bc_map;
+		mes "Ahora...puedes ir a visitar Tomoon.";
+		mes "Tomoon está en la habitación más profunda dentro de un edificio cerca de esta abadía.";
+		mapannounce "Mons.","¡Felicidades!" + strcharinfo(0) +"!! ¡Has completado el maratón!",bc_map;
 		close2;
 		warp "prt_monk",194,168;
 		end;
@@ -1994,7 +1995,7 @@ OnTouch_:
 
 monk_test,82,384,0	script	Trap#t_monk1_1::MonkTrap	-1,{
 OnTouch_:
-	mapannounce "monk_test",""+ strcharinfo(0) + ", you're trapped. You will be returned.",bc_map;
+	mapannounce "Mons.",""+ strcharinfo(0) + ", estás atrapado. Serás devuelto.",bc_map;
 	warp "monk_test",387,387;
 	end;
 }
@@ -2028,19 +2029,19 @@ monk_test,389,42,0	duplicate(MonkTrap)	Trap#t_monk7_4	-1
 job_monk,225,180,1	script	Hyunmoo#mk	89,{
 	if ((countitem(1069) > 0 || countitem(1070) > 0) && countitem(1069) < 30 && countitem(1070) < 30) {
 		mes "[Hyunmoo]";
-		mes "You didn't bring enough mushrooms... go get some more.";
+		mes "No trajiste suficientes hongos... ve a buscar más.";
 		next;
 		mes "[Hyunmoo]";
-		mes "Or is it you want to quit... do you want to quit?";
+		mes "¿O quieres dejar de fumar?";
 		next;
-		switch(select("No.:Yes.") == 1) {
+		switch(select("No.:Sí.") == 1) {
 			mes "[Hyunmoo]";
-			mes "Then move!";
+			mes "¡Entonces muévete!";
 			close;
 		}
 		mes "[Hyunmoo]";
-		mes ".....I figured as much....you don't have a spirit.";
-		mapannounce "job_monk","" + strcharinfo(0) + ", has quit his testing to become a monk.",bc_map;
+		mes ".....Me lo imaginé....no tienes espíritu.";
+		mapannounce "job monk","" + strcharinfo(0) + ", ha dejado sus pruebas para convertirse en monje.",bc_map;
 		close2;
 		set MONK_Q,16;
 		changequest 3027,3028;
@@ -2049,45 +2050,45 @@ job_monk,225,180,1	script	Hyunmoo#mk	89,{
 	}
 	else if (MONK_Q > 14 && MONK_Q < 25 && (countitem(1069) == 0 || countitem(1070)  == 0)) {
 		mes "[Hyunmoo]";
-		mes "Nice to meet you. My name is Hyunmoo. I am in charge of the mushroom test.";
+		mes "Encantado de conocerte. Me llamo Hyunmoo. Estoy a cargo de la prueba de hongos.";
 		next;
 		mes "[Hyunmoo]";
-		mes "Your task will be to gather mushrooms.";
-		mes "Understand?";
+		mes "Su tarea será reunir hongos.";
+		mes "¿Entiendes?";
 		next;
 		mes "[Hyunmoo]";
-		mes "Picking the mushrooms is to train your tolerance.";
-		mes "We planted a garden in order to survive as well as to discipline our minds.";
+		mes "Estomar los hongos es entrenar tu tolerancia.";
+		mes "Plantamos un jardín para sobrevivir, así como para disciplinar nuestras mentes.";
 		next;
 		mes "[Hyunmoo]";
-		mes "I believe there is no better way to find true inner peace then to be one with nature.";
-		mes "So we created our garden, however these mushrooms started sprouting up everywhere!";
+		mes "Creo que no hay mejor manera de encontrar la verdadera paz interior entonces ser uno con la naturaleza.";
+		mes "Así que creamos nuestro jardín, sin embargo estos hongos comenzaron a brotar por todas partes!";
 		next;
 		mes "[Hyunmoo]";
-		mes "What we ask of you as part of your training is to remove these mushrooms.";
-		mes "Go help the others remove as many mushrooms as you can and bring me back";
-		mes "enough ^FF0000Orange Net Mushrooms^000000 and ^FF0000Orange Gooey Mushroom^000000 as proof.";
+		mes "Lo que te pedimos como parte de tu entrenamiento es eliminar estos hongos.";
+		mes "Ve a ayudar a los demás a eliminar tantos hongos como puedas y tráeme de vuelta.";
+		mes "suficiente^FF0000Orange Net Mushrooms^000000y^FF0000Orange Gooey Mushroom^000000como prueba.";
 		next;
 		mes "[Hyunmoo]";
-		mes "Now, go get some mushrooms.";
-		mes "Check back with me when you have picked some, I will tell you if it is enough.";
-		mes "And remember, find peace when gardening.";
+		mes "Ahora, ve a buscar algunos hongos.";
+		mes "Vuelve conmigo cuando hayas elegido alguno, te diré si es suficiente.";
+		mes "Y recuerde, encuentre la paz en la jardinería.";
 		next;
 		mes "[Hyunmoo]";
-		mes "...or do you want to quit?";
+		mes "...o quieres dejarlo?";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("No.:Sí.") == 1) {
 			mes "[Hyunmoo]";
-			mes "Alright then, keep going.";
+			mes "Muy bien, continúa.";
 			close;
 		}
 		mes "[Hyunmoo]";
-		mes ".....yeah I thought as much....you don't have the spirit needed to become a monk.";
-		mapannounce "job_monk","" + strcharinfo(0) + ", has quit his testing to become a monk.",bc_map;
+		mes ".....si, lo pensé mucho....no tienes el espíritu necesario para convertirte en monje.";
+		mapannounce "job monk","" + strcharinfo(0) + ", ha dejado sus pruebas para convertirse en monje.",bc_map;
 		delitem 1069,countitem(1069); //Mushroom_Of_Thief_1
 		delitem 1070,countitem(1070); //Mushroom_Of_Thief_2
 		close2;
-		mapannounce "job_monk","" + strcharinfo(0) + ", has quit his training to become a monk.",bc_map;
+		mapannounce "job monk","" + strcharinfo(0) + ", ha abandonado su formación para convertirse en monje.",bc_map;
 		warp "prt_monk",194,168;
 		set MONK_Q,16;
 		changequest 3027,3028;
@@ -2095,12 +2096,12 @@ job_monk,225,180,1	script	Hyunmoo#mk	89,{
 	}
 	else if (MONK_Q > 14 && MONK_Q < 25 && (countitem(1069) > 29 || countitem(1070) > 29)) {
 		mes "[Hyunmoo]";
-		mes "...hmm... not bad.";
-		mes "Ok, you passed.";
+		mes "...mmm...no está mal.";
+		mes "Ok, tú pasa.";
 		next;
 		mes "[Hyunmoo]";
-		mes "Go meet Tomoon for your next test.";
-		mes "Tomoon is staying in the deepest room inside a building near this abbey.";
+		mes "Ve a conocer a Tomoon para tu próxima prueba.";
+		mes "Tomoon se queda en la habitación más profunda dentro de un edificio cerca de esta abadía.";
 		set MONK_Q,25;
 		changequest 3027,3029;
 		delitem 1069,countitem(1069); //Mushroom_Of_Thief_1
@@ -2111,8 +2112,8 @@ job_monk,225,180,1	script	Hyunmoo#mk	89,{
 	}
 	else if (MONK_Q > 24) {
 		mes "[Hyunmoo]";
-		mes "Didn't I tell you to go meet ^FF0000Tomoon^000000? Or do you want to pick some more mushrooms?";
-		mes "Tomoon is staying in the deepest room inside a building near this abbey.";
+		mes "¿No te dije que fuéramos a encontrarnos con ^FF0000Tomoon^000000? ¿O quieres tomar más setas?";
+		mes "Tomoon se queda en la habitación más profunda dentro de un edificio cerca de esta abadía.";
 		close;
 	}
 }
@@ -2120,40 +2121,40 @@ job_monk,225,180,1	script	Hyunmoo#mk	89,{
 prt_monk,225,180,1	script	Hyunmoo#mk2	89,{
 	if (MONK_Q < 25) {
 		mes "[Hyunmoo]";
-		mes "As I see vegetables growing, I feel myself growing within.";
+		mes "Cuando veo crecer las verduras, siento que yo mismo estoy creciendo por dentro.";
 		next;
 		mes "[Hyunmoo]";
-		mes "As I see other monks working hard on growing vegetables,";
-		mes "it warms my heart to see others enjoying gardening as I do.";
+		mes "Mientras veo a otros monjes trabajando duro en el cultivo de hortalizas,";
+		mes "calienta mi corazón ver a otros disfrutando de jardinería como yo.";
 		next;
 		mes "[Hyunmoo]";
-		mes "To be honest with you, I think gardening is the greatest thing ever...";
-		mes "We should give thanks to the brothers who prepare our food for us through their hard work.";
+		mes "Para ser honesto con tú, creo que la jardinería es la cosa más grande jamás...";
+		mes "Debemos dar gracias a los hermanos que preparan nuestra comida para nosotros a través de su duro trabajo.";
 		next;
 		mes "[Hyunmoo]";
-		mes "Don't forget to thank them as you go by for their hard work.";
+		mes "No olvides agradecerles al pasar por su arduo trabajo.";
 		close;
 	}
 	else if (MONK_Q > 24 && BaseJob == Job_Acolyte) {
 		mes "[Hyunmoo]";
-		mes "Didn't I tell you to go meet Tomoon? Or do you want to pick more mushrooms?";
-		mes "Tomoon is staying in the deepest room inside a building near this abbey.";
+		mes "¿No te dije que fueras a encontrarte con Tomoon? ¿O quieres tomar más setas?";
+		mes "Tomoon se queda en la habitación más profunda dentro de un edificio cerca de esta abadía.";
 		close;
 	}
 	else {
 		mes "[Hyunmoo]";
-		mes "As I see vegetables growing, I feel myself growing within.";
+		mes "Cuando veo crecer las verduras, siento que yo mismo estoy creciendo por dentro.";
 		next;
 		mes "[Hyunmoo]";
-		mes "As I see other monks working hard on growing vegetables,";
-		mes "it warms my heart to see others enjoying gardening as I do.";
+		mes "Mientras veo a otros monjes trabajando duro en el cultivo de hortalizas,";
+		mes "calienta mi corazón ver a otros disfrutando de jardinería como yo.";
 		next;
 		mes "[Hyunmoo]";
-		mes "To be honest with you, I think gardening is the greatest thing ever...";
-		mes "We should give thanks to the brothers who prepare our food for us through their hard work.";
+		mes "Para ser honesto con tú, creo que la jardinería es la cosa más grande jamás...";
+		mes "Debemos dar gracias a los hermanos que preparan nuestra comida para nosotros a través de su duro trabajo.";
 		next;
 		mes "[Hyunmoo]";
-		mes "Don't forget to thank them as you go by for their hard work.";
+		mes "No olvides agradecerles al pasar por su arduo trabajo.";
 		close;
 	}
 }
@@ -2161,27 +2162,27 @@ prt_monk,225,180,1	script	Hyunmoo#mk2	89,{
 monk_test,319,139,1	script	Tomoon#mk	52,{
 	if (MONK_Q == 25) {
 		mes "[Tomoon]";
-		mes "Welcome young one.";
-		mes "My name is Tomoon, I am in charge of the last test of spiritual training!";
+		mes "Bienvenida joven.";
+		mes "Mi nombre es Tomoon, ¡estoy a cargo de la última prueba de entrenamiento espiritual!";
 		next;
 		mes "[Tomoon]";
-		mes "Now you don't need to be instructed any more than this:";
-		mes "^990000Terminate every living thing in your way!^000000 That's all!";
+		mes "Ahora no necesitas ser instruido más que esto:";
+		mes "^990000 Termina todo ser viviente en tu camino!^000000¡Eso es todo!";
 		next;
 		mes "[Tomoon]";
-		mes "While you're wandering around within the maze, if you encounter any evil creatures, just kill them! Release their tortured souls!!";
+		mes "Mientras estás vagando por el laberinto, si te encuentras con alguna criatura malvada, ¡sólo los matas! ¡Liberen sus almas torturadas!";
 		next;
 		mes "[Tomoon]";
-		mes "Do not compare us to the weakling priests! We are monks and we will always be the strongest!!";
+		mes "¡No nos compares con los sacerdotes débiles! ¡¡Somos monjes y siempre seremos los más fuertes!!";
 		next;
 		mes "[Tomoon]";
-		mes "We are not like priests who cower behind the strength of others!";
+		mes "¡No somos como sacerdotes que caen detrás de la fuerza de otros!";
 		next;
 		mes "[Tomoon]";
-		mes "Now, focus!! Keep your fists tight and your eyes open! It's time to show me what you got.";
+		mes "¡Ahora, concéntrate! ¡Mantén los puños apretados y los ojos abiertos! Es hora de mostrarme lo que tienes.";
 		next;
 		mes "[Tomoon]";
-		mes "Let's see if you got what it takes to be a true monk!!";
+		mes "Veamos si tienes lo que se necesita para ser un verdadero monje!";
 		close2;
 		set MONK_Q,26;
 		changequest 3029,3031;
@@ -2190,73 +2191,73 @@ monk_test,319,139,1	script	Tomoon#mk	52,{
 	}
 	else if (MONK_Q == 26) {
 		mes "[Tomoon]";
-		mes "Hmm... you failed?";
-		mes "Cheer up! Failure is but a process to success!";
-		mes "Go! Start again! Kill them all!!";
+		mes "Mmm... ¿fallaste?";
+		mes "¡Animar! ¡El fracaso no es más que un proceso hacia el éxito!";
+		mes "¡Ir! ¡Empieza de nuevo! ¡¡Mátalos a todos!!";
 		close2;
 		warp "monk_test",88,74;
 		end;
 	}
 	else if (MONK_Q == 27) {
 		mes "[Tomoon]";
-		mes "Excellent job!!";
-		mes "I knew you'd make it through!";
-		mes "Now...I will give you a secret potion which will double your physical strength.";
+		mes "Excelente trabajo!!";
+		mes "Sabía que lo harías.";
+		mes "Ahora... Te daré una poción secreta que doblará tu fuerza física.";
 		next;
 		getitem 506,1; //Green_Potion
-		mes "Drink this potion and you will be able to become a monk!!!";
-		mes "... now go back to sensei Moohae!!!";
+		mes "¡¡¡Bebe esta poción y podrás convertirte en monje!!!";
+		mes "... ¡¡¡ahora regresa con sensei Moohae!!!";
 		set MONK_Q,28;
 		changequest 3031,3032;
 		close;
 	}
 	else if (MONK_Q == 28) {
 		mes "[Tomoon]";
-		mes "I already told you, go back to sensei Moohae!!!";
+		mes "Ya te lo dije, vuelve a sensei Moohae!!!";
 		close;
 	}
 	else {
 		mes "[Tomoon]";
-		mes "....be quiet.";
+		mes "....tranquilizarse.";
 		mes ".....";
 		next;
 		mes "[Tomoon]";
-		mes "I will not allow anyone to cause any trouble in this abbey.";
+		mes "No permitiré que nadie cause problemas en esta abadía.";
 		next;
 		mes "[Tomoon]";
-		mes "You'd better not be thinking about causing any trouble.";
+		mes "Será mejor que no pienses en causar problemas.";
 		close;
 	}
 }
 
-monk_test,82,85,1	script	Proctor#mk	95,{
-	mes "[Proctor]";
-	mes "So, are you ready to undergo the spiritual training?";
+monk_test,82,85,1	script	Supervisor#mk	95,{
+	mes "[Supervisor]";
+	mes "Entonces, ¿estás listo para someterte al entrenamiento espiritual?";
 	next;
-	switch(select("Yes!:No.:What do I have to do?")) {
+	switch(select("¡Sí!:No.:¿Qué tengo que hacer?")) {
 	case 1:
-		mes "[Proctor]";
-		mes "Alright! I wish you luck. If you get lost and can't find a way out, simply log out and log back in.";
-		mes "Then you will return to your save point. What's that mean? Heck if I know, I'm just told to say that. Oh yes and also, please cooperate with your comrades.";
+		mes "[Supervisor]";
+		mes "¡Está bien! Te deseo suerte. Si te pierdes y no encuentras una salida, simplemente cierra sesión y vuelve a iniciarla.";
+		mes "Entonces volverás a tu punto de ahorro. ¿Qué significa eso? Si lo sé, me dicen que diga eso. Oh sí y también, por favor coopere con sus camaradas.";
 		close2;
 		set MONK_Q,26;
 		warp "monk_test",125,277;
 		end;
 	case 2:
-		mes "[Proctor]";
-		mes "I see. Take your time.";
+		mes "[Supervisor]";
+		mes "veo. Tómate tu tiempo.";
 		close;
 	case 3:
-		mes "[Proctor]";
-		mes "Inside this test hall is the maze of spirits.";
-		mes "There are spirits inside which will block you from moving freely.";
+		mes "[Supervisor]";
+		mes "Dentro de esta sala de pruebas está el laberinto de espíritus.";
+		mes "Hay espíritus dentro que te impedirán moverse libremente.";
 		next;
-		mes "[Proctor]";
-		mes "If you want to exit the test hall, you must make your way to the warp portal located at the opposite side from the start point.";
+		mes "[Supervisor]";
+		mes "Si desea salir de la sala de pruebas, debe hacer su camino al portal warp situado en el lado opuesto desde el punto de partida.";
 		next;
-		mes "[Proctor]";
-		mes "....Oh yes and also there are monsters wandering around in the maze, please clear them.";
-		mes "Good luck.";
+		mes "[Supervisor]";
+		mes "....Oh, sí, y también hay monstruos deambulando por el laberinto, por favor límpialos.";
+		mes "Buena suerte.";
 		close;
 	}
 }
@@ -2323,8 +2324,8 @@ OnDisable:
 
 monk_test,166,278,0	script	exit_monk#1	45,1,1,{
 OnTouch_:
-	mes "[Proctor]";
-	mes "You did well. Please return to Tomoon, he's waiting for you.";
+	mes "[Supervisor]";
+	mes "Lo hiciste bien. Por favor, vuelve a Tomoon, te está esperando.";
 	set MONK_Q,27;
 	donpcevent "mob_monk#1_5::OnDisable";
 	donpcevent "mob_monk#1_4::OnDisable";
@@ -2336,34 +2337,34 @@ OnTouch_:
 	end;
 }
 
-monk_test,88,91,1	script	Proctor#mk2	52,{
-	mes "[Proctor]";
-	mes "So, are you ready to undergo this spiritual training?";
+monk_test,88,91,1	script	Supervisor#mk2	52,{
+	mes "[Supervisor]";
+	mes "Entonces, ¿estás listo para someterte a este entrenamiento espiritual?";
 	next;
-	switch(select("Yes!:No.:Check the caution for the test.")) {
+	switch(select("¡Sí!:No.:Compruebe la precaución para la prueba.")) {
 	case 1:
-		mes "[Proctor]";
-		mes "Alright! I wish you luck. If you get lost and can't find a way out, simply log out and log back in.";
-		mes "Then you will return to your save point. What's that mean? Heck if I know, I'm just told to say that. Oh yes and also, please cooperate with your comrades.";
+		mes "[Supervisor]";
+		mes "¡Está bien! Te deseo suerte. Si te pierdes y no encuentras una salida, simplemente cierra sesión y vuelve a iniciarla.";
+		mes "Entonces volverás a tu punto de ahorro. ¿Qué significa eso? Si lo sé, me dicen que diga eso. Oh sí y también, por favor coopere con sus camaradas.";
 		close2;
 		set MONK_Q,26;
 		warp "monk_test",125,177;
 		end;
 	case 2:
-		mes "[Proctor]";
-		mes "I see. Take your time.";
+		mes "[Supervisor]";
+		mes "veo. Tómate tu tiempo.";
 		close;
 	case 3:
-		mes "[Proctor]";
-		mes "Inside this test hall is the maze of spirits.";
-		mes "There are spirits inside which will block you from moving freely.";
+		mes "[Supervisor]";
+		mes "Dentro de esta sala de pruebas está el laberinto de espíritus.";
+		mes "Hay espíritus dentro que te impedirán moverse libremente.";
 		next;
-		mes "[Proctor]";
-		mes "If you want to exit the test hall, you must make your way to the warp portal located at the opposite side from the start point.";
+		mes "[Supervisor]";
+		mes "Si desea salir de la sala de pruebas, debe hacer su camino al portal warp situado en el lado opuesto desde el punto de partida.";
 		next;
-		mes "[Proctor]";
-		mes "....Oh yes and also there are monsters wandering around in the maze, please clear them.";
-		mes "Good luck.";
+		mes "[Supervisor]";
+		mes "....Oh, sí, y también hay monstruos deambulando por el laberinto, por favor límpialos.";
+		mes "Buena suerte.";
 		close;
 	}
 }
@@ -2430,8 +2431,8 @@ OnDisable:
 
 monk_test,166,178,0	script	exit_monk#2	45,1,1,{
 OnTouch_:
-	mes "[Proctor]";
-	mes "You did well. Please return to Tomoon, he's waiting for you.";
+	mes "[Supervisor]";
+	mes "Lo hiciste bien. Por favor, vuelve a Tomoon, te está esperando.";
 	set MONK_Q,27;
 	donpcevent "mob_monk#2_5::OnDisable";
 	donpcevent "mob_monk#2_4::OnDisable";
@@ -2443,34 +2444,34 @@ OnTouch_:
 	end;
 }
 
-monk_test,95,85,1	script	Proctor#btl#3	79,{
-	mes "[Proctor]";
-	mes "So, are you ready to undergo this spiritual training?";
+monk_test,95,85,1	script	Supervisor#btl#3	79,{
+	mes "[Supervisor]";
+	mes "Entonces, ¿estás listo para someterte a este entrenamiento espiritual?";
 	next;
-	switch(select("Yes!:No.:Check the caution for the test.")) {
+	switch(select("¡Sí!:No.:Compruebe la precaución para la prueba.")) {
 	case 1:
-		mes "[Proctor]";
-		mes "Alright! I wish you luck. If you get lost and can't find a way out, simply log out and log back in.";
-		mes "Then you will return to your save point. What's that mean? Heck if I know, I'm just told to say that. Oh yes and also, please cooperate with your comrades.";
+		mes "[Supervisor]";
+		mes "¡Está bien! Te deseo suerte. Si te pierdes y no encuentras una salida, simplemente cierra sesión y vuelve a iniciarla.";
+		mes "Entonces volverás a tu punto de ahorro. ¿Qué significa eso? Si lo sé, me dicen que diga eso. Oh sí y también, por favor coopere con sus camaradas.";
 		close2;
 		set MONK_Q,26;
 		warp "monk_test",230,277;
 		end;
 	case 2:
-		mes "[Proctor]";
-		mes "I see. Take your time.";
+		mes "[Supervisor]";
+		mes "veo. Tómate tu tiempo.";
 		close;
 	case 3:
-		mes "[Proctor]";
-		mes "Inside this test hall is the maze of spirits.";
-		mes "There are spirits inside which will block you from moving freely.";
+		mes "[Supervisor]";
+		mes "Dentro de esta sala de pruebas está el laberinto de espíritus.";
+		mes "Hay espíritus dentro que te impedirán moverse libremente.";
 		next;
-		mes "[Proctor]";
-		mes "If you want to exit the test hall, you must make your way to the warp portal located at the opposite side from the start point.";
+		mes "[Supervisor]";
+		mes "Si desea salir de la sala de pruebas, debe hacer su camino al portal warp situado en el lado opuesto desde el punto de partida.";
 		next;
-		mes "[Proctor]";
-		mes "....Oh yes and also there are monsters wandering around in the maze, please clear them.";
-		mes "Good luck.";
+		mes "[Supervisor]";
+		mes "....Oh, sí, y también hay monstruos deambulando por el laberinto, por favor límpialos.";
+		mes "Buena suerte.";
 		close;
 	}
 }
@@ -2537,8 +2538,8 @@ OnDisable:
 
 monk_test,270,278,0	script	exit_monk#3	45,1,1,{
 OnTouch_:
-	mes "[Proctor]";
-	mes "You did well. Please return to Tomoon, he's waiting for you.";
+	mes "[Supervisor]";
+	mes "Lo hiciste bien. Por favor, vuelve a Tomoon, te está esperando.";
 	set MONK_Q,27;
 	donpcevent "mob_monk#3_5::OnDisable";
 	donpcevent "mob_monk#3_4::OnDisable";
@@ -2578,9 +2579,9 @@ OnEnable:
 }
 
 monk_test,137,338,1	script	switchreset#monkmonk	79,{
-	mes "Grrrr...";
-	mes "All monsters in the monk job chance place have been reset.";
-	mes "Timer's activated.";
+	mes "Grrr...";
+	mes "Todos los monstruos en el lugar de oportunidad de trabajo de monje se han reiniciado.";
+	mes "El temporizador está activado.";
 	donpcevent "mob_monk#1_1::OnDisable";
 	donpcevent "mob_monk#1_2::OnDisable";
 	donpcevent "mob_monk#1_3::OnDisable";

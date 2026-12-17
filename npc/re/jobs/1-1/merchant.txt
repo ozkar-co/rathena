@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Renewal Merchant Job Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= Kisuka
 //===== Current Version: ===================================== 
@@ -12,112 +13,112 @@
 //= 1.0 First Version. [Kisuka]
 //= 1.1 Added support for Baby classes. [Euphy]
 //============================================================ 
-alberta_in,53,43,6	script	Merchant#mer	86,{
+alberta_in,53,43,6	script	Mercader#mer	86,{
 	if (Upper == 1) {
 		if (Class == Job_Novice_High && (ADVJOB == Job_Whitesmith || ADVJOB == Job_Creator)) {
-			mes "[Chief Mahnsoo]";
-			mes "Long time no see!";
-			mes "Hey, you didn't quit";
-			mes "your business, did you?";
-			mes "What happened?";
+			mes "[Jefe Mahnsoo]";
+			mes "¡Largo tiempo sin ver!";
+			mes "Oye, no renunciaste";
+			mes "tu negocio, ¿verdad?";
+			mes "¿Qué ha pasado?";
 			next;
-			mes "[Chief Mahnsoo]";
+			mes "[Jefe Mahnsoo]";
 			mes "Whoa...";
-			mes "You've actually been to Valhalla?! Wow, you've come a long way...";
+			mes "¿Has estado en Valhalla? Vaya, has recorrido un largo camino...";
 			next;
 			if (!callfunc("F_CanChangeJob")) {
-				mes "[Chief Mahnsoo]";
-				mes "Hmmm...";
-				mes "It seems that you're not ready to become a Merchant again. Go finish learning the Basic Novice Skills first.";
+				mes "[Jefe Mahnsoo]";
+				mes "";
+				mes "Parece que no estás listo para volver a ser Mercader. Ir a terminar de aprender las habilidades básicas Novice primero.";
 				next;
-				mes "[Chief Mahnsoo]";
-				mes "Don't worry, we'll always have a Merchant position open for you. Just come back when you're ready, okay?";
+				mes "[Jefe Mahnsoo]";
+				mes "No se preocupe, siempre tendremos un puesto de Comerciante disponible para tú. Vuelve cuando estés listo, ¿vale?";
 				close;
 			}
-			mes "[Chief Mahnsoo]";
-			mes "I guess it's destiny that we meet like this once more. Alright. Once again, let me change you into a Merchant!";
+			mes "[Jefe Mahnsoo]";
+			mes "Supongo que es el destino que nos encontramos así una vez más. Muy bien. ¡Una vez más, permítanme convertirlos en un Mercader!";
 			next;
 			skill "NV_TRICKDEAD",0,SKILL_PERM;
 			jobchange Job_Merchant_High;
 			skill "MC_CARTREVOLUTION",1,SKILL_PERM;
 			skill "MC_CHANGECART",1,SKILL_PERM;
 			skill "MC_LOUD",1,SKILL_PERM;
-			mes "[Chief Mahnsoo]";
-			mes "Ah~ How nostalgic. Just like old times! Alright, do your best!";
+			mes "[Jefe Mahnsoo]";
+			mes "Ah~ Qué nostálgico. ¡Como en los viejos tiempos! ¡Muy bien, haz tu mejor esfuerzo!";
 			close;
 		}else{
-			mes "[Chief Mahnsoo]";
-			mes "^333333*Sigh*^000000";
-			mes "I'm so bored...";
-			mes "When will I hear from my lovely Blossom?";
+			mes "[Jefe Mahnsoo]";
+			mes "^333333 *Sigh* ^000000";
+			mes "Estoy tan aburrido...";
+			mes "¿Cuándo escucharé de mi hermosa Blossom?";
 			close;
 		}
 	}
-	mes "[Guildsman Mahnsoo]";
-	mes "Hey, why are you here?";
+	mes "[Miembro Mahnsoo]";
+	mes "Oye, ¿por qué estás aquí?";
 	next;
-	switch(select("I want to be a merchant.:I want to know more about merchants.:Ask him the requirements to be a merchant.:Nothing.")) {
+	switch(select("Quiero ser comerciante.:Quiero saber más sobre los comerciantes.:Pregúntale los requisitos para ser comerciante.:Nada.")) {
 	case 1:
-		mes "[Guildsman Mahnsoo]";
+		mes "[Miembro Mahnsoo]";
 		if(BaseJob != Job_Novice) {
 			if(BaseJob == Job_Merchant) {
-				mes ".....? Sorry? What are you saying?";
-				mes "You are already a merchant. Oh my..";
-				mes "Huh?! ...Do I need to laugh right now?!";
+				mes ".....? ¿Lo siento? ¿Qué estás diciendo?";
+				mes "Ya eres un comerciante. Oh mi ..";
+				mes "¿Eh? ¿Necesito reírme ahora mismo?";
 			}else{
-				mes "Ahh? Are you trying to have both ways?";
-				mes "How about just giving yourself over to your original job?";
+				mes "¿Ah? ¿Estás tratando de tener ambas cosas?";
+				mes "¿Qué tal simplemente entregarse a su trabajo original?";
 				next;
-				mes "[Guildsman Mahnsoo]";
-				mes "We have business ethics you know.";
+				mes "[Miembro Mahnsoo]";
+				mes "Tenemos ética empresarial que tú sabe.";
 			}
 			close;
 		}else{
-			mes "Want to be a merchant? Hmm...";
+			mes "¿Quieres ser un comerciante? Hmm...";
 			next;
 			if (!callfunc("F_CanChangeJob")) {
-				mes "[Guildsman Mahnsoo]";
-				mes "But if you want to be a merchant, your basic skill level must reach Level 9 or you must spend all of your skill points.";
+				mes "[Miembro Mahnsoo]";
+				mes "Pero si quieres ser comerciante, tu nivel de habilidad básico debe alcanzar el nivel 9 o debes gastar todos tus puntos de habilidad.";
 				next;
-				mes "[Guildsman Mahnsoo]";
-				mes "Don't you think we need to learn some basic skills although we just deal with money?";
+				mes "[Miembro Mahnsoo]";
+				mes "¿No crees que necesitamos aprender algunas habilidades básicas aunque solo tratemos con dinero?";
 				close;
 			}
-			mes "[Guildsman Mahnsoo]";
-			mes "Good, I think you're fully ready for it seeing that your basic skill level is fulfilled.";
-			mes "Now I allow you to be a merchant.";
+			mes "[Miembro Mahnsoo]";
+			mes "Bien, creo que estás completamente preparado para ello ya que has alcanzado tu nivel de habilidad básico.";
+			mes "Ahora, te permito ser comerciante.";
 			next;
-			mes "[Guildsman Mahnsoo]";
-			mes "Congratulations on becoming a merchant!";
-			mes "Congratulations again for being a member of the merchant guild and one of our colleagues. I expect your active participation from now on!";
+			mes "[Miembro Mahnsoo]";
+			mes "¡Felicitaciones por convertirse en comerciante!";
+			mes "Felicitaciones nuevamente por ser miembro del gremio de comerciantes y uno de nuestros colegas. ¡Espero su participación activa a partir de ahora!";
 			callfunc "Job_Change",Job_Merchant;
 			getitem 1381,1;	// N_Battle_Axe
 			next;
-			mes "[Guildsman Mahnsoo]";
-			mes "Absolutely, we need young people who have passion to achieve our great goal for securing 20% of the worldwide currency volume. You get it? Huh?";
-			mes "Well, I'm just saying... it means let's make lots of money in the end. You guys know that~";
+			mes "[Miembro Mahnsoo]";
+			mes "Por supuesto, necesitamos jóvenes que tengan pasión por lograr nuestro gran objetivo de asegurar el 20% del volumen de divisas mundial. ¿Lo entiendes? ¿Eh?";
+			mes "Bueno, solo digo... que hagamos mucho dinero al final. Ustedes saben que...";
 			close;
 		}
 	case 2:
-		mes "[Guildsman Mahnsoo]";
-		mes "Merchant? To put it simply, the person who sells good and makes money is a merchant.";
-		mes "Not good at fighting and doesn't have special attack/recovery skills... but a merchant can buy things at a low price and then sell them and make money.";
+		mes "[Miembro Mahnsoo]";
+		mes "Mercader ? Para decirlo simplemente, la persona que vende bien y hace dinero es un comerciante.";
+		mes "No es bueno luchar y no tiene habilidades especiales de ataque/recuperación... pero un comerciante puede comprar cosas a un precio bajo y luego venderlas y hacer dinero.";
 		next;
-		mes "[Guildsman Mahnsoo]";
-		mes "Well, a merchant has an ultimate skill called Mammonite which strikes an enemy with his/her money... We can equip everything except Bows, Rods, and Two-Handed Swords. But we can always sell and buy those.";
-		mes "Yes... we merchants always have money on our minds, got it?";
+		mes "[Miembro Mahnsoo]";
+		mes "Bueno, un comerciante tiene una habilidad máxima llamada Mammonite que golpea a un enemigo con su dinero... Podemos equinos, excepto Bows, Rods, y Dos Espadas. Pero siempre podemos vender y comprarlas.";
+		mes "Sí... los comerciantes siempre tenemos dinero en nuestras mentes, ¿entendido?";
 		close;
 	case 3:
-		mes "[Guildsman Mahnsoo]";
-		mes "To become a merchant, although just selling and receiving money is our job, you must reach at least basic skill level 9.";
+		mes "[Miembro Mahnsoo]";
+		mes "Convertirse en comerciante, aunque sólo vender y recibir dinero es nuestro trabajo, debe alcanzar al menos nivel básico de habilidad 9.";
 		next;
-		mes "[Guildsman Mahnsoo]";
-		mes "Well, we used to receive a start-up fee before. Wasn't it hard to make that money?";
-		mes "There were too many people who couldn't gather that money and kept crying.";
+		mes "[Miembro Mahnsoo]";
+		mes "Bueno, solíamos recibir una cuota de puesta en marcha antes. ¿No fue difícil hacer ese dinero?";
+		mes "Había demasiada gente que no podía reunir ese dinero y seguía llorando.";
 		next;
-		mes "[Guildsman Mahnsoo]";
-		mes "So recently, we decided to allow any Novice who wants to be a merchant become one.";
-		mes "Because to be alive or not later is all up to one's ability.";
+		mes "[Miembro Mahnsoo]";
+		mes "Así que recientemente decidimos permitir que cualquier Novice que quiera ser un comerciante se convierta en uno.";
+		mes "Porque estar vivo o no después depende de la capacidad de cada uno.";
 		close;
 	case 4:
 		close;
