@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Advance Class jobchanger after kRO Normals.
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Nana
 //= finished, optimized and tested by Lupus
@@ -15,69 +16,69 @@
 //= 1.3 Now saves/restores all the quest skills [Lupus]
 //============================================================ 
 
-valkyrie,44,55,5	script	Sniper#Valkyrie	727,{
+valkyrie,44,55,5	script	Francotirador#Valkyrie	727,{
 	if (ADVJOB == 0 || Upper != 1) {
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
-			mes "[Sniper]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "[Francotirador]";
+			mes "Felicidades.";
+			mes "¡Honor a los guerreros!";
 			close;
 		}
-		mes "[Sniper]";
-		mes "One shot.";
-		mes "One kill.";
-		mes "It's not so hard";
-		mes "once you develop the";
-		mes "vision for that style";
-		mes "of battling.";
+		mes "[Francotirador]";
+		mes "Un disparo.";
+		mes "Una baja.";
+		mes "No es tan difícil";
+		mes "una vez que desarrollas";
+		mes "la visión para ese estilo";
+		mes "de combate.";
 		close;
 	}
 	else if (ADVJOB == Job_Sniper && Class == Job_Archer_High && JobLevel > 39) {
-		mes "[Sniper]";
-		mes "The world is in";
-		mes "need of mighty Bowmen";
-		mes "like you. Are you ready for";
-		mes "the awesome responsibility?";
+		mes "[Francotirador]";
+		mes "El mundo necesita";
+		mes "arqueros poderosos";
+		mes "como tú. ¿Estás listo para";
+		mes "esa gran responsabilidad?";
 		next;
-		mes "[Sniper]";
-		mes "Are you willing to";
-		mes "take the next step and";
-		mes "become a Sniper?";
+		mes "[Francotirador]";
+		mes "¿Estás dispuesto a";
+		mes "dar el siguiente paso y";
+		mes "convertirte en Francotirador?";
 		next;
-		if (select("No.:Yes.") == 1) {
-			mes "[Sniper]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+		if (select("No.:Sí.") == 1) {
+			mes "[Francotirador]";
+			mes "Cuando estés listo,";
+			mes "vuelve cuando quieras.";
+			mes "¡Honor a los guerreros!";
 			close;
 		}
 		if (SkillPoint) {
-			mes "[Sniper]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "[Francotirador]";
+			mes "Todavía puedes aprender más habilidades. Usa";
+			mes "todos tus Puntos de Habilidad restantes antes de volver.";
 			close;
 		}
 		jobchange Job_Sniper;
 		set ADVJOB,0;
-		mes "[Sniper]";
-		mes "Congratulations!";
-		mes "As a Sniper, I hope";
-		mes "that the minions of evil";
-		mes "will never be safe so";
-		mes "long as they are in";
-		mes "your sight!";
+		mes "[Francotirador]";
+		mes "¡Felicidades!";
+		mes "Como Francotirador, espero";
+		mes "que los esbirros del mal";
+		mes "nunca estén a salvo";
+		mes "mientras estén";
+		mes "en tu mira!";
 		close;
 	}
-	mes "[Sniper]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "[Francotirador]";
+	mes "Bienvenido";
+	mes "a Valhalla,";
+	mes "el Salón de Honor.";
 	next;
-	mes "[Sniper]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors!";
+	mes "[Francotirador]";
+	mes "Ponte";
+	mes "cómodo";
+	mes "mientras estés aquí.";
+	mes "¡Honor a los guerreros!";
 	close;
 }
