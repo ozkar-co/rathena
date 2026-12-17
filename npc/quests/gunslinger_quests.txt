@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Gunslinger quests
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Playtester
 //===== Current Version: =====================================
@@ -29,18 +30,18 @@ que_ng,182,85,3	script	Garrison	109,{
 	if(BaseJob != Job_Gunslinger)
 	{
 		mes "[Garrison]";
-		mes "You're not a gunslinger.";
-		mes "You're distracting me from my work. Go on.";
+		mes "No eres un pistolero.";
+		mes "Me estás distrayendo de mi trabajo. Adelante.";
 		close;
 	}
 	else if(BaseLevel < 55)
 	{
 		mes "[Garrison]";
-		mes "My name is Garrison. I'm a master in crafting guns.";
-		mes "The gun I make is also called the Garrison. I named it that because I think the Garrison is as cool and perfect as myself.";
+		mes "Mi nombre es Garrison. Soy un maestro en la fabricación de armas.";
+		mes "La pistola que hice también se llama el Garrison. La nombré así porque creo que el Garrison es tan genial y perfecto como yo.";
 		next;
 		mes "[Garrison]";
-		mes "Why don't you commission a Garrison from me?";
+		mes "¿Por qué no me encargas un Garrison?";
 		next;
 		callsub SubGarrison;
 	}
@@ -50,78 +51,78 @@ que_ng,182,85,3	script	Garrison	109,{
 			if(countitem(13104) < 1)
 			{
 				mes "[Garrison]";
-				mes "My name is Garrison. I'm a master in crafting guns.";
-				mes "The gun I make is also called the Garrison. I named it that because I think the Garrison is as cool and perfect as myself.";
+				mes "Mi nombre es Garrison. Soy un maestro en la fabricación de armas.";
+				mes "La pistola que hice también se llama el Garrison. La nombré así porque creo que el Garrison es tan genial y perfecto como yo.";
 				next;
 				mes "[Garrison]";
-				mes "Are you here to commission a Garrison from me?";
+				mes "¿Estás aquí para encargarme una guarnición?";
 				next;
 				callsub SubGarrison;
 			}
 			mes "[Garrison]";
-			mes "Hmm~ What's going on?";
-			mes "Are you here because you need a weapon?";
+			mes "Hmm~ ¿Qué pasa?";
+			mes "¿Estás aquí porque necesitas un arma?";
 			next;
-			switch( select( "I need a Garrison.","Not really.","Cancel") )
+			switch( select( "Necesito un Garrison.", "No realmente.", "Cancelar") )
 			{
 				case 1:
 					mes "[Garrison]";
-					mes "Oh~ Welcome";
-					mes "Everyone needs me~!";
-					mes "It just proves that my gun, the Garrison, is the best of the best.";
-					mes "So, are you going to ask me to make one now?";
+					mes "Oh~ Bienvenido";
+					mes "¡Todos me necesitan~!";
+					mes "Solo prueba que mi arma, la Garrison, es la mejor de las mejores.";
+					mes "Entonces, ¿me vas a pedir que haga uno ahora?";
 					next;
 					callsub SubGarrison;
 
 				case 2:
 					mes "[Garrison]";
-					mes "Hmm~ You look like you're wandering around without a mission.";
-					mes "If you've got the time, will you do me a favor?";
+					mes "Hmm~ Pareces que estás deambulando sin un objetivo.";
+					mes "Si tienes tiempo, ¿me harías un favor?";
 					next;
 					mes "["+strcharinfo(0)+"]";
-					mes "What is it?";
+					mes "¿Qué es?";
 					next;
 					mes "[Garrison]";
-					mes "Mmm~ Well, I had actually received a letter recently stating that there are many defective makes of a gun I created called the Six Shooter.";
+					mes "Mmm~ Bueno, en realidad recibí una carta recientemente que decía que hay muchos modelos defectuosos de un arma que creé llamada el Six Shooter.";
 					next;
 					mes "[Garrison]";
-					mes "I'm a perfectionist, but due to my old age, my eyes are growing dark, and I think I may have sold defective Six Shooters.";
+					mes "Soy perfeccionista, pero debido a mi vejez, mis ojos se están oscureciendo, y creo que puede que haya vendido Seis Disparadores defectuosos.";
 					next;
 					mes "[Garrison]";
-					mes "So what I'm trying to say is, I'm hoping someone will find me spare parts which I can use to replace defective parts in the detective Six Shooters.";
+					mes "Entonces lo que estoy tratando de decir es que espero que alguien me encuentre piezas de repuesto que pueda usar para reemplazar las partes defectuosas en los Six Shooters del detective.";
 					next;
 					mes "[Garrison]";
-					mes "If you help me, I'll put a slot in that Garrison you're holding right now.";
-					mes "What do you say?";
+					mes "Si me ayudas, pondré una ranura en esa guarnición que estás sosteniendo ahora mismo.";
+					mes "¿Qué dices?";
 					next;
 					mes "[Garrison]";
-					mes "Just so you know, if I slot your Garrison, any current refine points or slotted cards will disappear. Decide carefully.";
+					mes "Solo para que sepas, si coloco tu Garrison, cualquier punto de refino actual o cartas ubicadas desaparecerán. Decide con cuidado.";
 					next;
-					switch( select( "I don't like the sound of this.","Ok, I'll try it out.") )
+					switch( select( "No me gusta el sonido de esto.", "Está bien, lo voy a probar.") )
 					{
 						case 1:
 							mes "[Garrison]";
-							mes "Hmm, I see.";
-							mes "I understand.";
-							mes "I guess I'll look for a different man.";
+							mes "Ya veo.";
+							mes "Entiendo.";
+							mes "Supongo que buscaré a un hombre diferente.";
 							close;
 
 						case 2:
 							mes "[Garrison]";
-							mes "Oh, would you?";
-							mes "I'm so thankful.";
-							mes "These are the materials I need to make spare parts...";
+							mes "Oh, ¿lo harías?";
+							mes "Estoy tan agradecido.";
+							mes "Estos son los materiales que necesito para hacer repuestos...";
 							next;
 							mes "[Garrison]";
-							mes "10 Steel, 1 Elunium, 10 Emveretarcon, 30 Coal, and 10 Rusty Screws.";
-							mes "I need this exact amount. Don't forget.";
+							mes "10 de acero, 1 de elunium, 10 de emveretarcón, 30 de carbón y 10 de tornillos oxidados.";
+							mes "Necesito esta cantidad exacta. No lo olvides.";
 							set gun_gs,1;
 							close;
 					}
 
 				case 3:
 					mes "[Garrison]";
-					mes "Hmm... Come and see me later.";
+					mes "Hmm... Ven a verme más tarde.";
 					close;
 			}
 
@@ -129,37 +130,37 @@ que_ng,182,85,3	script	Garrison	109,{
 			if((countitem(999) < 10) || (countitem(7317) < 10) || (countitem(1011) < 10) || (countitem(1003) < 30) || (countitem(985) < 1))
 			{
 				mes "[Garrison]";
-				mes "10 Steel, 1 Elunium, 10 Emveretarcon, 30 Coal, and 10 Rusty Screws.";
-				mes "Don't forget -- the amount has to be exact.";
+				mes "10 de acero, 1 de elunium, 10 de emveretarcón, 30 de carbón y 10 de tornillos oxidados.";
+				mes "No olvides -- la cantidad tiene que ser exacta.";
 				close;
 			}
 			mes "[Garrison]";
-			mes "Oh~ You're back with what I need~";
-			mes "I'm so grateful.";
-			mes "Oh.. there's another favor I need to have done. Err...";
+			mes "Oh~ Has vuelto con lo que necesito~";
+			mes "Estoy tan agradecido.";
+			mes "Oh.. hay otro favor que necesito que se haga. Eh...";
 			next;
 			mes "[Garrison]";
-			mes "I need to deliver the spare parts once I make them to another person, but I've got so much work to do around here.";
+			mes "Necesito entregar las piezas de repuesto una vez que las haga a otra persona, pero tengo tanto trabajo que hacer aquí.";
 			next;
 			mes "[Garrison]";
-			mes "Sorry to ask, but I was hoping you can deliver what I make out of these materials to the next person.";
+			mes "Perdona que pregunte, pero esperaba que pudieras entregar lo que hago con estos materiales a la siguiente persona.";
 			next;
 			mes "[Garrison]";
-			mes "While you are on delivery, I will make preparations to slot your Garrison, as promised.";
+			mes "Mientras estás en la entrega, haré preparativos para colocar tu Garrison, como prometí.";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "-Hmm, I don't want to do it, but I'll do it anyway.-";
+			mes "-Hmm, no quiero hacerlo, pero lo haré de todos modos.-";
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes "Ok.";
 			next;
 			mes "[Garrison]";
-			mes "Oh, thanks a lot.";
-			mes "Then deliver this to a person called Ravey. He lives in the slums of Lighthalzen.";
+			mes "Oh, muchas gracias.";
+			mes "Luego entrega esto a una persona llamada Ravey. Vive en los barrios bajos de Lighthalzen.";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "You receive the delivery goods from Garrison.";
-			mes "Let's deliver them to a person named Ravey, who lives in the slums of Lighthalzen.";
+			mes "Recibes los bienes de entrega de Garrison.";
+			mes "Entreguémoslos a una persona llamada Ravey, que vive en los barrios bajos de Lighthalzen.";
 			delitem 999,10;
 			delitem 1011,10;
 			delitem 7317,10;
@@ -170,53 +171,53 @@ que_ng,182,85,3	script	Garrison	109,{
 
 		case 2:
 			mes "["+strcharinfo(0)+"]";
-			mes "You receive the delivery goods from Garrison.";
-			mes "Let's deliver them to a person named Ravey, who lives in the slums of Lighthalzen.";
+			mes "Recibes los bienes de entrega de Garrison.";
+			mes "Entreguémoslos a una persona llamada Ravey, que vive en los barrios bajos de Lighthalzen.";
 			close;
 
 		case 3:
 			mes "[Garrison]";
-			mes "Oh~ How was your trip?";
+			mes "Oh~ ¿Cómo fue tu viaje?";
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes "Gyah~";
-			mes "I nearly died!!!";
-			mes "That man tried to attack me when he saw me. I barely escaped death!";
+			mes "¡Casi muero!!!";
+			mes "Ese hombre trató de atacarme cuando me vio. ¡Por poco muero!";
 			next;
 			mes "[Garrison]";
 			mes "Ahh~ Oh no.";
-			mes "I had no idea the person who sent the letter was actually plotting to assassinate me. He was probably sent by one of our enemy guilds...";
+			mes "No tenía idea de que la persona que envió la carta en realidad estaba planeando asesinarme. Probablemente fue enviado por una de nuestras gremios enemigos...";
 			next;
 			mes "[Garrison]";
-			mes "It looks like I've sent you unintentionally on a very dangerous mission.";
+			mes "Parece que te he enviado involuntariamente a una misión muy peligrosa.";
 			next;
 			mes "[Garrison]";
-			mes "I'm so sorry.";
-			mes "You may also know, but there's bad guys plotting to attack the Professor and the Gunslinger Guild all over the place.";
+			mes "Lo siento mucho.";
+			mes "También puede que sepas, pero hay villanos planeando atacar al Profesor y al Gremio de los Pistoleros por todas partes.";
 			next;
 			mes "[Garrison]";
-			mes "Consider this a part of your training as an Gunslinger.";
+			mes "Considera esto como parte de tu entrenamiento como Pistolero.";
 			next;
 			mes "[Garrison]";
-			mes "I'm sorry about what happened.";
-			mes "But, as promised, I will slot your Garrison ...";
+			mes "Siento lo que pasó.";
+			mes "Pero, como prometí, colocaré tu Garrison...";
 			next;
 			if(countitem(13104) < 1)
 			{
 				mes "[Garrison]";
-				mes "Huh? Sigh.";
-				mes "Did you sell off your gun while you were gone?";
-				mes "I said I'd slot your gun, but I never said I'd slot a gun that isn't here.";
-				mes "Go and get your Garrison and then get back to me.";
+				mes "¿Eh? Suspiro.";
+				mes "¿Vendiste tu arma mientras estabas fuera?";
+				mes "Dije que agujerearía tu arma, pero nunca dije que agujerearía un arma que no está aquí.";
+				mes "Ve a buscar tu guarnición y luego vuelve a contactarme.";
 				set gun_gs,4;
 				close;
 			}
 			mes "[Garrison]";
-			mes "Let's see~";
-			mes "*tonk* *tonk* *thump* *whump*";
-			mes "Here is your modified";
+			mes "Veamos~";
+			mes "*tonk* *tonk* *thump* *thump*";
+			mes "Aquí está tu modificado.";
 			mes "Garrison.";
-			mes "Please use it well.";
+			mes "Por favor, úsalo bien.";
 			delitem 13104,1;
 			getitem 13105,1;
 			set gun_gs, 5;
@@ -225,26 +226,26 @@ que_ng,182,85,3	script	Garrison	109,{
 			if(countitem(13104) < 1)
 			{
 				mes "[Garrison]";
-				mes "Go and get your Garrison and then get back to me.";
+				mes "Ve a buscar tu guarnición y luego vuelve a contactarme.";
 				close;
 			}
 			mes "[Garrison]";
-			mes "Ah, there it is.";
-			mes "Here is your modified";
+			mes "Ah, ahí está.";
+			mes "Aquí está tu modificado.";
 			mes "Garrison.";
-			mes "Do use it well.";
+			mes "Úsalo bien.";
 			delitem 13104, 1;
 			getitem 13105, 1;
 			set gun_gs,5;
 			close;
 		case 5:
 			mes "[Garrison]";
-			mes "Hmm~ You're back again~";
-			mes "What's the matter?";
-			mes "Did you come back because you need a weapon?";
-			mes "What do you need?";
+			mes "Hmm~ Has vuelto otra vez~";
+			mes "¿Qué pasa?";
+			mes "¿Volviste porque necesitas un arma?";
+			mes "¿Qué necesitas?";
 			next;
-			switch( select( "Garrison","Slot a Garrison","Cancel"))
+			switch( select( "Garrison", "Garrison con slot", "Cancelar"))
 			{
 				case 1:
 					callsub SubGarrison;
@@ -252,62 +253,62 @@ que_ng,182,85,3	script	Garrison	109,{
 					callsub SubGarrison_;
 				case 3:
 					mes "[Garrison]";
-					mes "I'll see you when I see you~";
+					mes "Nos vemos cuando nos veamos~";
 					close;
 			}
 	}
 
 SubGarrison:
 	mes "[Garrison]";
-	mes "To create a Garrison, I need...";
-	mes "50 Steel, 3 Eluniums,";
-	mes "1 Oridecon, 50 Coal,";
-	mes "20 Rusty Screws, and";
-	mes "there's a fee of 30,000 Zeny.";
-	mes "Well, do you want one?.";
+	mes "Para crear una Garrison, necesito...";
+	mes "50 acero, 3 elunios,";
+	mes "1 Oridecon, 50 Carbón,";
+	mes "20 tornillos oxidados y";
+	mes "hay una tarifa de 30,000 Zeny.";
+	mes "Bueno, ¿quieres uno?";
 	next;
-	switch( select( "Maybe later.","Yes, make it for me immediately.","Cancel") )
+	switch( select( "Quizás más tarde.", "Sí, hazlo para mí inmediatamente.", "Cancelar") )
 	{
 		case 1:
 			mes "[Garrison]";
-			mes "Hmmm~ I got worked up for nothing~";
-			mes "Think about it. Come see me if you decide.";
+			mes "Hmmm~ Me emocioné por nada~";
+			mes "Piénsalo. Ven a verme si decides.";
 			close;
 
 		case 2:
 			if((countitem(999) < 50) || (countitem(7317) < 20) || (countitem(984) < 1) || (countitem(1003) < 50) ||(countitem(985) < 3) )
 			{
 				mes "[Garrison]";
-				mes "You didn't bring enough materials";
-				mes "To create a Garrison, I need...";
-				mes "50 Steel, 3 Eluniums,";
-				mes "1 Oridecon, 50 Coal,";
-				mes "50 Rusty Screws,";
-				mes "and there's a fee of 30,000 Zeny";
-				mes "Don't forget.";
+				mes "No trajiste suficientes materiales";
+				mes "Para crear una Garrison, necesito...";
+				mes "50 acero, 3 elunios,";
+				mes "1 Oridecon, 50 Carbón,";
+				mes "50 tornillos oxidados,";
+				mes "y hay una tarifa de 30,000 Zeny";
+				mes "No olvides.";
 				close;
 			}
 			else if(Zeny < 30000)
 			{
 				mes "[Garrison]";
-				mes "You need more Zeny~!";
-				mes "More Zeny!!";
+				mes "¡Necesitas más Zeny!";
+				mes "¡Más Zeny!!";
 				close;
 			}
 			else if(checkweight(13104,1) == 0)
 			{
 				mes "[Garrison]";
-				mes "There's no room in your inventory";
-				mes "for my creation.";
-				mes "Make some room";
-				mes "in your inventory, and then";
-				mes "Come and see me.";
+				mes "No hay espacio en tu inventario";
+				mes "para mi creación.";
+				mes "Haz un poco de espacio";
+				mes "en tu inventario, y luego";
+				mes "Ven a verme.";
 				close;
 			}
 			mes "[Garrison]";
-			mes "Hmm, looks like the correct amount of materials and Zeny.";
-			mes "Here's a Garrison~";
-			mes "If you need one again, come and see me~";
+			mes "Hmm, parece la cantidad correcta de materiales y Zeny.";
+			mes "Aquí hay un Garrison~";
+			mes "Si necesitas uno otra vez, ven y mírame~";
 			delitem 984,1; //Oridecon
 			delitem 985,3; //Elunium
 			delitem 999,50; //Steel
@@ -319,54 +320,54 @@ SubGarrison:
 
 		case 3:
 			mes "[Garrison]";
-			mes "I'll see you when I see you~";
+			mes "Nos vemos cuando nos veamos~";
 			close;
 	}
 
 SubGarrison_:
 	mes "[Garrison]";
-	mes "In order to slot a Garrison, I need";
-	mes "10 Steel, 1 Elunium,";
-	mes "10 Emveretarcon, 30 Coal,";
-	mes "10 Rusty Screws, and";
+	mes "Para ranurar un Garrison, necesito";
+	mes "10 acero, 1 elunio,";
+	mes "10 Emveretarcón, 30 Carbón,";
+	mes "10 tornillos oxidados y";
 	mes "1 Garrison.";
-	mes "Well, do you want one?.";
+	mes "Bueno, ¿quieres uno?";
 	next;
-	switch( select( "Maybe later.","Yes, make it for me immediately.","Cancel" ))
+	switch( select( "Quizás más tarde.", "Sí, hazlo para mí inmediatamente.", "Cancelar"))
 	{
 		case 1:
 			mes "[Garrison]";
-			mes "You've got me worked up for nothing~";
-			mes "Get back to me when you've made up your mind.";
+			mes "¡Me has excitado por nada~";
+			mes "Vuelve a mí cuando hayas tomado una decisión.";
 			close;
 
 		case 2:
 			if((countitem(999) < 10) || (countitem(7317) < 10) || (countitem(1011) < 10) || (countitem(1003) < 30) || (countitem(985) < 1) || (countitem(13104) < 1))
 			{
 				mes "[Garrison]";
-				mes "You didn't bring enough materials";
-				mes "In order to slot a Garrison, I need";
-				mes "10 Steel, 1 Elunium,";
-				mes "10 Emveretarcon, 30 Coal,";
-				mes "10 Rusty Screws, and";
+				mes "No trajiste suficientes materiales";
+				mes "Para ranurar un Garrison, necesito";
+				mes "10 acero, 1 elunio,";
+				mes "10 Emveretarcón, 30 Carbón,";
+				mes "10 tornillos oxidados y";
 				mes "1 Garrison.";
-				mes "Don't forget.";
+				mes "No olvides.";
 				close;
 			}
 			else if(checkweight(13105,1) != 1)
 			{
 				mes "[Garrison]";
-				mes "There's no room in your inventory";
-				mes "for my creation.";
-				mes "Make some room";
-				mes "in your inventory, and then";
-				mes "Come and see me.";
+				mes "No hay espacio en tu inventario";
+				mes "para mi creación.";
+				mes "Haz un poco de espacio";
+				mes "en tu inventario, y luego";
+				mes "Ven a verme.";
 				close;
 			}
 			mes "[Garrison]";
-			mes "Hmm, looks like the correct amount of materials and Zeny.";
-			mes "Here's a modified Garrison with a slot.";
-			mes "If you need one again, come and see me~";
+			mes "Hmm, parece la cantidad correcta de materiales y Zeny.";
+			mes "Aquí hay un Garrison modificado con una ranura.";
+			mes "Si necesitas uno otra vez, ven y mírame~";
 			delitem 999, 10;
 			delitem 1011, 10;
 			delitem 7317, 10;
@@ -378,7 +379,7 @@ SubGarrison_:
 		
 		case 3:
 			mes "[Garrison]";
-			mes "I'll see you when I see you~";
+			mes "Nos vemos cuando nos veamos~";
 			close;
 	}
 }
@@ -388,39 +389,39 @@ lighthalzen,322,247,6	script	Ravey	86,{
 	if(gun_gs == 2)
 	{
 		mes "["+strcharinfo(0)+"]";
-		mes "Excuse me. Hello.";
-		mes "I'm here to give you replacement parts for defective Gunslin...";
+		mes "Disculpe. Hola.";
+		mes "Estoy aquí para darte piezas de repuesto para Gunslin defectuosas...";
 		next;
 		mes "[Ravey]";
-		mes "You!!!";
-		mes "Huuut~!!";
-		mes "Die!!!";
+		mes "¡Tú!";
+		mes "¡Huuut~!!";
+		mes "¡¡¡Muere!!!";
 		set gun_gs,3;
 		percentheal 100,0;
 		percentheal -90,0;
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "- The man called Ravey suddenly attacks, as if he was waiting for the word Gunslinger...-";
-		mes "You nearly died.-";
+		mes "- El hombre llamado Ravey ataca de repente, como si estuviera esperando la palabra Gunslinger...-";
+		mes "Casi moriste.-";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "You run away without looking back.";
-		mes "Let's hurry back to Garrison.-";
+		mes "Huyes sin mirar atrás.";
+		mes "Apurémonos a volver a la Garrison.";
 		close;
 	}
 	if(gun_gs == 3)
 	{
 		mes "["+strcharinfo(0)+"]";
-		mes "- The man called Ravey suddenly attacks, as if he was waiting for the word Gunslinger...-";
-		mes "You nearly died.-";
+		mes "- El hombre llamado Ravey ataca de repente, como si estuviera esperando la palabra Gunslinger...-";
+		mes "Casi moriste.-";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Let's hurry back to Garrison.-";
+		mes "Apurémonos a volver a la Garrison.";
 		close;
 	}
 	mes "[Ravey]";
-	mes "Ugh...";
-	mes "Err.. Err..";
+	mes "Uf...";
+	mes "Eh.. Eh..";
 	mes "......";
 	close;
 }
@@ -431,105 +432,105 @@ que_ng,187,163,3	script	Ingrid	744,{
 	if(BaseJob != Job_Gunslinger)
 	{
 		mes "[Ingrid]";
-		mes "How are you!";
-		mes "I've been appointed the new Gunslinger Weapons Creator. The name is Ingrid.";
+		mes "¡Hola!";
+		mes "He sido nombrado el nuevo Creador de Armas de Tirador. El nombre es Ingrid.";
 		next;
 		mes "[Ingrid]";
-		mes "However, you don't seem to be a member of the Gunslinger Guild, so I can't help you with anything. Sorry.";
+		mes "Sin embargo, no pareces ser miembro del Gremio de Pistoleros, así que no puedo ayudarte con nada. Lo siento.";
 		close;
 	}
 	switch(gun_inf)
 	{
 		case 0:
 			mes "[Ingrid]";
-			mes "How are you!";
-			mes "I've been appointed the new Gunslinger";
-			mes "Weapons Creator. The name is Ingrid.";
-			mes "A pleasure to serve you!";
+			mes "¡Hola!";
+			mes "He sido nombrado el nuevo Tirador";
+			mes "Creador de Armas. Se llama Ingrid.";
+			mes "¡Un placer servirle!";
 			next;
 			mes "[Ingrid]";
-			mes "It's only been a short while";
-			mes "since I've started working,";
-			mes "But I'll try my best to";
-			mes "assist you.";
+			mes "Solo ha pasado un corto tiempo";
+			mes "dado que he comenzado a trabajar,";
+			mes "Pero probaré mi mejor esfuerzo";
+			mes "ayudarte.";
 			next;
 			mes "[Ingrid]";
-			mes "Ahh ... I feel so anxious.";
-			mes "As of now, I'm doing the job of creating a weapon called the Inferno for customers.";
+			mes "Ahh... me siento tan ansiosa.";
+			mes "A partir de ahora, estoy haciendo el trabajo de crear un arma llamada Inferno para los clientes.";
 			next;
 			mes "[Ingrid]";
-			mes "The Inferno is the most advanced weapon made in our Guild laboratory.";
+			mes "El Infierno es el arma más avanzada hecha en nuestro laboratorio del Gremio.";
 			next;
 			mes "[Ingrid]";
-			mes "It features incredible power and range, and an ergonomic design so that it can be held well and significantly minimize kickback when fired.";
-			mes "It's a weapon worthy of being called the ultimate weapon for any Gunslinger.";
-			mes "huff huff...";
+			mes "Cuenta con un poder y alcance increíbles, y un diseño ergonómico para que pueda sujetarse bien y minimizar significativamente el retroceso al disparar.";
+			mes "Es un arma digna de llamarse el arma definitiva para cualquier pistolero.";
+			mes "buf buf...";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "You know quite a lot about it";
+			mes "Sabes bastante sobre eso";
 			mes ".....";
 			next;
 			mes "[Ingrid]";
-			mes "Ah. Of course~";
-			mes "I am the person who designed this weapon..";
+			mes "Ah. Por supuesto ~";
+			mes "Soy la persona que diseñó esta arma.";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Wooow~ That's incredible~";
+			mes "¡Wooow~ Eso es increíble~";
 			next;
 			mes "[Ingrid]";
-			mes "Ah Oops...";
-			mes "Did I end up bragging?";
-			mes "I'm still nothing compared to Professor Serena.";
+			mes "Ah Ups...";
+			mes "¿Acabé presumiendo?";
+			mes "Todavía no soy nada comparado con la Profesora Serena.";
 			next;
 			mes "[Ingrid]";
-			mes "Actually, I wanted to become a gunslinger too, but because of my physical shortcomings weak determination, I had to give up.";
+			mes "En realidad, yo también quería convertirme en pistolero, pero debido a mis defectos físicos y mi débil determinación, tuve que rendirme.";
 			next;
 			mes "[Ingrid]";
-			mes "While I was applying to become a gunslinger, I was lucky enough to have Professor Serena see my talents, and with her help, I'm where I am now helping with the manufacturing and sales of Gunslinger Weapons";
+			mes "Mientras estaba solicitando convertirme en pistolero, tuve la suerte de que la profesora Serena viera mis talentos, y con su ayuda, estoy donde estoy ahora ayudando con la fabricación y venta de Armas de Pistolero.";
 			next;
 			mes "[Ingrid]";
-			mes "I'm still remorseful that I wasn't able to become a Gunslinger, but at least my brother, who took the Gunslinger test with me, passed and become one.";
+			mes "Todavía me siento arrepentido de no haber podido convertirme en un Gunslinger, pero al menos mi hermano, que hizo la prueba de Gunslinger conmigo, la aprobó y se convirtió en uno.";
 			next;
 			mes "[Ingrid]";
-			mes "I'm glad that even though I fell, my brother was able to fulfill our dream.";
+			mes "Me alegra que aunque caí, mi hermano pudo cumplir nuestro sueño.";
 			next;
 			mes "[Ingrid]";
-			mes "Haha~ Look at me telling you all these things when you didn't even ask.";
-			mes "Sorry.";
+			mes "Jaja~ Mira cómo te estoy diciendo todas estas cosas cuando ni siquiera preguntaste.";
+			mes "Lo siento.";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "No, it's ok.";
-			mes "You may not have become a Gunslinger, but I think you've become a great person.";
+			mes "No, está bien.";
+			mes "Puede que no te hayas convertido en un Pistolero, pero creo que te has convertido en una gran persona.";
 			next;
 			mes "[Ingrid]";
-			mes "Really? Thank you~";
-			mes "I'll try my best.";
+			mes "¿De verdad? Gracias~";
+			mes "Haré lo mejor que pueda.";
 			next;
 			mes "[Ingrid]";
-			mes "To produce an Inferno,";
-			mes "I need 100 Used Iron Plates, 10 Oridecons, 50 Old Rusty Screws, 100 Burning Hearts, and 200,000 Zeny.";
-			mes "Would you like to produce it for you?";
+			mes "Para producir un Infierno,";
+			mes "Necesito 100 Placas de Hierro Usadas, 10 Oridecons, 50 Tornillos Viejos y Oxidados, 100 Corazones Ardientes, y 200,000 Zeny.";
+			mes "¿Te gustaría producirlo para ti?";
 			next;
-			switch( select( "I'll think about it.", "Yes, please." ) )
+			switch( select( "Lo pensaré.", "Sí, por favor.") )
 			{
 				case 1:
 					mes "[Ingrid]";
-					mes "Ah~ I see.";
-					mes "I understand.";
-					mes "Ok, well, think about it.";
-					mes "Come back when you've made up your mind.";
+					mes "Ah ~ ya veo.";
+					mes "Entiendo.";
+					mes "Ok, bueno, piénsalo.";
+					mes "Vuelve cuando hayas tomado una decisión.";
 					close;
 
 				case 2:
 					mes "[Ingrid]";
-					mes "I understand.";
-					mes "Here are the materials again.";
+					mes "Entiendo.";
+					mes "Aquí están los materiales de nuevo.";
 					next;
-					mes "[Inferno]";
-					mes "To produce an Inferno,";
-					mes "I need 100 Used Iron Plates, 10 Oridecons, 50 Rusty Old Screws, 100 Burning Hearts, and 200,000 Zeny.";
-					mes "You must bring me the correct number of materials.";
-					mes "Please don't forget that.";
+					mes "[Infierno]";
+					mes "Para producir un Infierno,";
+					mes "Necesito 100 Placas de Hierro Usadas, 10 Oridecons, 50 Tornillos Viejos y Oxidados, 100 Corazones Ardientes, y 200,000 Zeny.";
+					mes "Debes traerme la cantidad correcta de materiales.";
+					mes "Por favor, no olvide eso.";
 					set gun_inf,1;
 					close;
 			}
@@ -539,17 +540,17 @@ que_ng,187,163,3	script	Ingrid	744,{
 
 		case 2:
 			mes "[Ingrid]";
-			mes "Hello~ You're back~";
-			mes "Are you back because you need an Inferno?";
+			mes "Hola~ Has vuelto~";
+			mes "¿Has vuelto porque necesitas un infierno?";
 			next;
-			switch( select( "Nah, I'm back just because..","Yes, make me an Inferno." ) )
+			switch( select( "Nah, volví solo porque..", "Sí, hazme un Inferno.") )
 			{
 				case 1:
 					mes "[Ingrid]";
-					mes "Ah~ I see.";
-					mes "I understand.";
-					mes "Ok, well, think about it.";
-					mes "Come back when you've made up your mind.";
+					mes "Ah ~ ya veo.";
+					mes "Entiendo.";
+					mes "Ok, bueno, piénsalo.";
+					mes "Vuelve cuando hayas tomado una decisión.";
 					close;
 
 				case 2:
@@ -561,33 +562,33 @@ SubInferno:
 	if ((countitem(7319) < 100) || (countitem(7317) < 50) || (countitem(984) < 10) || countitem(7097) < 100)
 	{
 		mes "[Ingrid]";
-		mes "Yeah, the required materials are 100 Used Iron Plates, 10 Oridecons, 50 Rusty Old Screws, 100 Burning Hearts, and 200,000 Zeny";
-		mes "You must bring me the correct number of materials.";
-		mes "Please don't forget that.";
+		mes "Sí, los materiales requeridos son 100 Placas de Hierro Usadas, 10 Oridecons, 50 Tornillos Viejos Oxidados, 100 Corazones Ardientes y 200,000 Zeny";
+		mes "Debes traerme la cantidad correcta de materiales.";
+		mes "Por favor, no olvide eso.";
 		close;
 	}
 	else if(Zeny < 200000)
 	{
 		mes "[Ingrid]";
-		mes "You've brought plenty of material,";
-		mes "but did you bring enough Zeny?";
-		mes "The price of creating an Inferno is 200,000 Zeny.";
-		mes "Please don't forget that.";
+		mes "Has traído mucho material,";
+		mes "pero, ¿trajiste suficiente Zeny?";
+		mes "El precio de crear un Infierno es 200,000 Zeny.";
+		mes "Por favor, no olvide eso.";
 		close;
 	}
 	else if(checkweight(13162,1) != 1)
 	{
 		mes "[Ingrid]";
-		mes "It looks like you have too many items to carry my creation, so I can't give it to you.";
-		mes "Why don't you come and see me again when you're ready to receive it?";
+		mes "Parece que tienes demasiados objetos para llevar mi creación, así que no puedo dártela.";
+		mes "¿Por qué no vienes a verme de nuevo cuando estés listo para recibirlo?";
 		close;
 	}
 	else
 	{
 		mes "[Ingrid]";
-		mes "I see you have the proper amount of materials and Zeny.";
-		mes "Here is the Inferno I've created for you.";
-		mes "Use it well.";
+		mes "Veo que tienes la cantidad adecuada de materiales y Zeny.";
+		mes "Aquí está el Infierno que he creado para ti.";
+		mes "Úsala bien.";
 		set Zeny,Zeny-200000;
 		delitem 7319,100;
 		delitem 984,10;
@@ -604,154 +605,154 @@ que_ng,185,180,3	script	Vanessa	726,{
 	if(BaseJob != Job_Gunslinger)
 	{
 		mes "[Vanessa]";
-		mes "Hah !Hah !!";
-		mes "Ballitude! Commander Sambo!";
-		mes "Wrestling!, Muye Tai!";
-		mes "Pancracion!,Lucharibre!";
-		mes "I'm going to master all the bare hand weapons in this world!!";
+		mes "¡Ja! ¡Ja!!";
+		mes "! ¡Sigan!";
+		mes "¡Lucha libre!, ¡Muye Tai!";
+		mes "¡Pancracio!, ¡Luchalibre!";
+		mes "¡Voy a dominar todas las armas de mano de este mundo!!";
 		next;
 		mes "[Vanessa]";
-		mes "Hmm?!";
-		mes "Who are you? You're inturrupting my practice!";
-		mes "Get lost!";
+		mes "¿Eh?!";
+		mes "¿Quién eres? ¡Estás interrumpiendo mi práctica!";
+		mes "¡Piérdase!";
 		close;
 	}
 	switch(gunst)
 	{
 		case 0:
 			mes "[Vanessa]";
-			mes "Ha!Hyaa!!";
-			mes "Vale Tudo!Commando Sambo!";
-			mes "Wrestling!,Muay Thai!";
-			mes "Pankration!,Mucho Libre!";
-			mes "I will master all fighting styles";
-			mes "in this world!!";
+			mes "¡Ja! ¡Hyaa!!";
+			mes "¡Vale Tudo! ¡Commando Sambo!";
+			mes "¡Lucha libre!, ¡Muay Thai!";
+			mes "¡Pankration!, ¡Mucho Libre!";
+			mes "Dominaré todos los estilos de lucha";
+			mes "en este mundo!!";
 			next;
 			mes "[Vanessa]";
 			mes "Mm?";
-			mes "You are a Gunslinger, huh?";
-			mes "Why are you disturbing";
-			mes "my exercises and me";
-			mes "standing beside me?";
+			mes "¿Eres un pistolero, huh?";
+			mes "¿Por qué estás molestando...";
+			mes "mis ejercicios y yo";
+			mes "parado junto a mí?";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "It's just watching exercise";
-			mes "looks good...";
+			mes "Es solo ejercicio de observación";
+			mes "parece bien...";
 			mes ".............";
 			next;
 			mes "[Vanessa]";
-			mes "Oh! You like martial arts?";
-			mes "Come here~ I'll lock";
-			mes "you in an arm-bar~";
+			mes "¡Oh! ¿Te gustan las artes marciales?";
+			mes "¡Ven aquí~ que yo cerraré";
+			mes "tú en un llaveo de brazo~";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "N~ No thanks~";
-			mes "it's okay~";
+			mes "N~ No gracias~";
+			mes "Está bien~";
 			next;
 			mes "[Vanessa]";
-			mes "What's okay~";
-			mes "Come here~!";
-			mes "-Bam!Bam!-";
+			mes "¿Qué está bien~?";
+			mes "¡Ven aquí~!";
+			mes "-¡Bam! ¡Bam!-";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Aah~Ugh~ Don't do that~";
-			mes "Aa..Aaaahhhh~~!!";
-			mes "Argh~";
-			mes "-Sound of something broken-";
+			mes "Aah~Ugh~ No hagas eso~";
+			mes "¡¡Aaaaahhhh~~!!";
+			mes "Arg ~";
+			mes "-Sonido de algo roto-";
 			mes "Owww~~";
-			mes "*Sobs*~~";
+			mes "*Sollozos*~~";
 			next;
 			mes "[Vanessa]";
-			mes "Hmm...Did I do it too strong.";
+			mes "Hmm...¿Lo hice demasiado fuerte?";
 			mes "Mm~";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Well obviously!";
-			mes "Idiot!Idiot!!";
-			mes "*sobs*~";
+			mes "¡Bueno, obviamente!";
+			mes "¡Idiota! ¡¡Idiota!!";
+			mes "*sollozos*~";
 			next;
 			mes "[Vanessa]";
-			mes "Umm~umm~";
-			mes "Sorry~";
-			mes "Okay, okay,";
-			mes "Don't cry.";
+			mes "Hmm~hmm~";
+			mes "Lo siento~";
+			mes "Está bien, está bien,";
+			mes "No llores.";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "*sob*~";
+			mes "*sollozo*~";
 			next;
 			mes "[Vanessa]";
-			mes "Okay~ okay..";
+			mes "¡Está bien~ está bien..";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "*sob*~";
+			mes "*sollozo*~";
 			next;
 			mes "[Vanessa]";
-			mes "Stop! Arrgh!";
+			mes "¡Alto! ¡Arrgh!";
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes "........";
 			next;
 			mes "[Vanessa]";
-			mes "Fine, okay.";
-			mes "I'm sorry what happened";
-			mes "I'll make a weapon for you";
-			mes "if you gather some";
-			mes "materials...";
+			mes "Está bien, okay.";
+			mes "Siento lo que pasó";
+			mes "Te haré un arma";
+			mes "si reúnes algunos";
+			mes "materiales...";
 			next;
 			mes "[Vanessa]";
-			mes "I'm Vanessa Louise.";
-			mes "Originally a Martial Artist Applicant";
-			mes "but I took a wrong turn";
-			mes "and I'm stuck making weapons.";
-			mes "Oh my god~oh my~ my miserable life~";
+			mes "Soy Vanessa Louise.";
+			mes "Originalmente solicitante de artista marcial";
+			mes "pero tomé un camino equivocado";
+			mes "y estoy atrapado haciendo armas.";
+			mes "Oh, dios mío~ oh mi~ mi vida miserable~";
 			next;
 			mes "[Vanessa]";
-			mes "Now onto the subject.";
-			mes "The weapon I can create is";
-			mes "called the Destroyer.";
+			mes "Ahora al tema.";
+			mes "El arma que puedo crear es";
+			mes "llamado el Destructor.";
 			next;
 			mes "[Vanessa]";
-			mes "I especially named it";
-			mes "after a technique I used in an arena";
-			mes "Hehe~";
-			mes "Take this~!Destroyer~";
+			mes "Especialmente lo nombré";
+			mes "después de una técnica que usé en una arena";
+			mes "Jeje~";
+			mes "¡Toma esto~! Destructor~";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "*sob*~ Please~Stop~";
+			mes "*sollozo*~ Por favor~Detente~";
 			next;
 			mes "[Vanessa]";
-			mes "Ah uh..Sorry...";
-			mes "First Destroyer needs";
-			mes "materials before creating it.";
+			mes "Ah, eh... lo siento...";
+			mes "El Primer Destructor necesita";
+			mes "materiales antes de crearlo.";
 			next;
 			mes "[Vanessa]";
-			mes "A considerable amount of items is needed";
-			mes "so think carefully.";
+			mes "Se necesita una cantidad considerable de artículos.";
+			mes "así que piensa cuidadosamente.";
 			next;
 			mes "[Vanessa]";
-			mes "How about it? This kind of";
-			mes "opportunity is not common.";
-			mes "Want to make a request?";
+			mes "¿Qué tal? Este tipo de";
+			mes "la oportunidad no es común.";
+			mes "¿Quieres hacer una solicitud?";
 			next;
-			switch( select( "Maybe next time.","Okay.") )
+			switch( select( "Tal vez la próxima vez.", "Bueno.") )
 			{
 				case 1:
 					mes "[Vanessa]";
-					mes "Mm~ Is that so~";
-					mes "It will be an opportunity for you.";
-					mes "You'll regret it~";
-					mes "Then see you next time~";
-					mes "Bye~Bye~";
+					mes "Mm~ ¿Es así~";
+					mes "Será una oportunidad para ti.";
+					mes "Lo lamentarás~";
+					mes "Luego, nos vemos la próxima vez~";
+					mes "¡Adiós~Adiós~";
 					close;
            
 				case 2:
 					mes "[Vanessa]";
-					mes "Mm, Okay.";
-					mes "To make a Destroyer,";
-					mes "You need 50 Used Iron Plates";
-					mes "5 Oridecons, 70 Rusty Old Screws";
-					mes "and a fee of 100,000 zeny.";
-					mes "You must bring me these exact materials. Understood?";
+					mes "Mm, Está bien.";
+					mes "Para hacer un Destructor,";
+					mes "Necesitas 50 Placas de Hierro Usadas";
+					mes "5 Oridecons, 70 tornillos viejos oxidados";
+					mes "y una tarifa de 100,000 zeny.";
+					mes "Debes traerme estos materiales exactos. ¿Entendido?";
 					set gunst,1;
 					close;
 			}
@@ -761,31 +762,31 @@ que_ng,185,180,3	script	Vanessa	726,{
 			
 		case 2:
 			mes "[Vanessa]";
-			mes "Oh~ You're back.?";
-			mes "How are you nowadays?";
-			mes "There's a new item in the store.";
-			mes "Go ahead and choose.";
+			mes "Oh~ Has vuelto.?";
+			mes "¿Cómo estás hoy en día?";
+			mes "Hay un nuevo artículo en la tienda.";
+			mes "Adelante, elige.";
 			next;
-			switch(select( "Destroyer","Slotted Destroyer","Cancel") )
+			switch(select( "Destroyer", "Destroyer con slot", "Cancelar") )
 			{
 				case 1:
 					mes "[Vanessa]";
-					mes "Yeah, that's nice";
-					mes "That's a normal Destroyer.";
-					mes "It takes 50 Used Iron Plates,";
-					mes "5 Oridecons, 70 Rusty Old Screws,";
-					mes "and 100,000 Zeny to make it.";
-					mes "You have to bring me the correct amount of materials.";
-					mes "Do you want it?";
+					mes "Sí, eso es agradable";
+					mes "Eso es un Destructor normal.";
+					mes "Se necesitan 50 Placas de Hierro Usadas,";
+					mes "5 Oridecons, 70 tornillos viejos oxidados,";
+					mes "y 100,000 Zeny para hacerlo.";
+					mes "Tienes que traerme la cantidad correcta de materiales.";
+					mes "¿Lo quieres?";
 					next;
-					switch( select( "Maybe next time.","Okay.") )
+					switch( select( "Tal vez la próxima vez.", "Bueno.") )
 					{
                					case 1:
 							mes "[Vanessa]";
-							mes "What~ C'mon";
-							mes "What's there to think about?";
-							mes "Ok, well, think about it";
-							mes "and come back...";
+							mes "¿Qué~ Vamos";
+							mes "¿Qué hay que pensar?";
+							mes "Ok, bueno, piénsalo";
+							mes "y vuelve...";
 							close;
 							case 2:
 							callsub SubDestroyer;
@@ -793,25 +794,25 @@ que_ng,185,180,3	script	Vanessa	726,{
 							
 				case 2:
 					mes "[Vanessa]";
-					mes "Oh~ The Slotted Destroyer~";
-					mes "Unlike the normal Destroyer,";
-					mes "I want you to find me one of the rare items I'm collecting.";
-					mes "Then I'll give it to you.";
+					mes "Oh~ El Destructor Ranurado~";
+					mes "A diferencia del Destructor normal,";
+					mes "Quiero que me encuentres uno de los objetos raros que estoy coleccionando.";
+					mes "Luego te lo daré.";
 					next;
 					mes "[Vanessa]";
-					mes "I'm looking for a Finger[2].";
-					mes "I want 5 Oridecons too.";
-					mes "You have to bring me the correct amount of materials.";
-					mes "Do you still want a Slotted Destroyer?";
+					mes "Estoy buscando un Dedo[2].";
+					mes "Quiero 5 Oridecóns también.";
+					mes "Tienes que traerme la cantidad correcta de materiales.";
+					mes "¿Todavía quieres un Destructor Ranurado?";
 					next;
-					switch( select( "I'll think about it.","OK! I do!") )
+					switch( select( "Lo pensaré.", "¡¡OK! ¡Lo hago!") )
 					{
                					case 1:
 							mes "[Vanessa]";
-							mes "What~ C'mon";
-							mes "What's there to think about?";
-							mes "Ok, well, think about it";
-							mes "and come back...";
+							mes "¿Qué~ Vamos";
+							mes "¿Qué hay que pensar?";
+							mes "Ok, bueno, piénsalo";
+							mes "y vuelve...";
 							close;
 			
 						case 2:
@@ -821,9 +822,9 @@ que_ng,185,180,3	script	Vanessa	726,{
            
 				case 3:
 					mes "[Vanessa]";
-					mes "Hmm~ Yeah~";
-					mes "Take your time.";
-					mes "Maybe you'd like to spar with me?";
+					mes "Hmm~ Sí~";
+					mes "Tome su tiempo.";
+					mes "¿Quizás te gustaría entrenar conmigo?";
 					close;
 			}
 	}
@@ -833,34 +834,34 @@ SubDestroyer:
 	if ((countitem(7319) < 50) || (countitem(7317) < 70) || (countitem(984) < 5))
 	{
 		mes "[Vanessa]";
-		mes "Yeah, the required materials are 50 Used Iron Plates,";
-		mes "5 Oridecons, 70 Rusty Old Screws, and 100,000 Zeny.";
-		mes "Keep in mind that you have to bring the correct amount.";
+		mes "Sí, los materiales requeridos son 50 Placas de Hierro Usadas,";
+		mes "5 Oridecons, 70 tornillos viejos oxidados y 100.000 Zeny.";
+		mes "Ten en cuenta que debes traer la cantidad correcta.";
 		close;
 	}
 	else if(Zeny < 100000)
 	{
 		mes "[Vanessa]";
-		mes "You've brought plenty of material,";
-		mes "But the fee is 100,000.";
-		mes "Keep that in mind.";
+		mes "Has traído mucho material,";
+		mes "Pero la tarifa es de 100.000.";
+		mes "Ten eso en mente.";
 		close;
 	}
 	else if(checkweight(13160,1) != 1)
 	{
 		mes "[Vanessa]";
-		mes "It looks like you wouldn't be able to carry my creation with you even if I made it.";
-		mes "Go and empty your inventory a bit.";
+		mes "Parece que no podrías llevarte mi creación contigo incluso si la hiciera.";
+		mes "Ve y vacía un poco tu inventario.";
 		close;
 	}
 	else
 	{
 		mes "[Vanessa]";
-		mes "Okay~ Very well~";
-		mes "All Checked~";
-		mes "You've got the perfect materials and Zeny~";
-		mes "Here's the Destroyer I made ahead of time for you.";
-		mes "Use it well.";
+		mes "¡Está bien~ Muy bien~";
+		mes "Todo marcado ~";
+		mes "¡Tienes los materiales perfectos y Zeny~";
+		mes "Aquí está el Destroyer que preparé para ti de antemano.";
+		mes "Úsala bien.";
 		set Zeny,Zeny-100000;
 		delitem 7319,50;
 		delitem 984,5;
@@ -869,9 +870,9 @@ SubDestroyer:
 		if(gunst == 1) set gunst,2;
 		next;
 		mes "[Vanessa]";
-		mes "If you ever need one again later,";
-		mes "Come and fine me anytime~";
-		mes "Next time I'll cast a different kind of bare hand technique.";
+		mes "Si alguna vez necesitas uno de nuevo más tarde,";
+		mes "Ven y encuéntrame en cualquier momento~";
+		mes "La próxima vez lanzaré un tipo diferente de técnica con las manos vacías.";
 		close;
 	}
 
@@ -880,41 +881,41 @@ SubDestroyer_:
 	if ((countitem(1812) < 1) || (countitem(984) < 5))
 	{
 		mes "[Vanessa]";
-		mes "Yeah, the required materials are 1 Finger[2]";
-		mes "and 5 Oridecons.";
-		mes "Keep in mind that the materials need to be exact.";
+		mes "Sí, los materiales requeridos son 1 Dedo[2]";
+		mes "y 5 Oridecons.";
+		mes "Ten en cuenta que los materiales deben ser exactos.";
 		close;
 	}
 	else if(checkweight(13161,1) != 1)
 	{
 		mes "[Vanessa]";
-		mes "There's no space in your inventory.";
-		mes "Even if I made you one,";
-		mes "You wouldn't be able to carry it";
-		mes "Come back after you've cleared out your inventory.";
+		mes "No hay espacio en tu inventario.";
+		mes "Incluso si te hiciera uno,";
+		mes "No podrías cargarlo";
+		mes "Vuelve después de que hayas vaciado tu inventario.";
 		close;
 	}
 	else
 	{
 		mes "[Vanessa]";
-		mes "Okay~ Very well~";
-		mes "All Checked~";
-		mes "You've got the perfect materials and Zeny~";
-		mes "Here's the Slotted Destroyer I made ahead of time for you.";
-		mes "Use it well.";
+		mes "¡Está bien~ Muy bien~";
+		mes "Todo marcado ~";
+		mes "¡Tienes los materiales perfectos y Zeny~";
+		mes "Aquí está el Destroyer con ranura que preparé para ti de antemano.";
+		mes "Úsala bien.";
 		delitem 1812,1;
 		delitem 984,5;
 		getitem 13161,1;
 		next;
 		mes "[Vanessa]";
-		mes "If you ever need one again later,";
-		mes "Come and fine me anytime~";
-		mes "Next time I'll cast a different kind of bare hand technique.";
+		mes "Si alguna vez necesitas uno de nuevo más tarde,";
+		mes "Ven y encuéntrame en cualquier momento~";
+		mes "La próxima vez lanzaré un tipo diferente de técnica con las manos vacías.";
 		close;
 	}
 }
 
-que_ng,149,178,4	script	Lab Director	744,{
+que_ng,149,178,4	script	Director del lab	744,{
 
 	if(gun_na == 1){
 		if(countitem(1043) > 999 && countitem(932) > 999){
@@ -922,44 +923,44 @@ que_ng,149,178,4	script	Lab Director	744,{
 			delitem 932,1000;
 			set gun_na,2;
 			mes "[N. A]";
-			mes "Ahh, it's all here! Ahh, and I";
-			mes "was worried about that no one";
-			mes "would be able to handle my ^ff0000Butcher^000000";
-			mes "when I've finished creating it!";
+			mes "¡Ahh está todo aquí! Ahh y yo";
+			mes "estaba preocupado porque nadie";
+			mes "sería capaz de manejar mi^ff0000Carnicero^000000";
+			mes "¡cuando haya terminado de crearlo!";
 			next;
 			mes "[N. A]";
-			mes "Alright, I'll give the ^ff0000Butcher^000000 to you.";
-			mes "However, we don't do work for";
-			mes "free, so we need to charge you";
-			mes "for it. Also, you need to obtain";
-			mes "permission to use the Butcher from";
-			mes "Lady Celena.";
+			mes "Muy bien, te daré el^ff0000Carnicero^000000.";
+			mes "Sin embargo, no hacemos trabajos para";
+			mes "libre, así que necesitamos cobrarte";
+			mes "por ello. Además, necesitas obtener";
+			mes "permiso para usar el Carnicero de";
+			mes "La dama Celena.";
 			next;
 			mes "[N. A]";
-			mes "Once you get the permission, I will";
-			mes "give the Butcher to you, after paying";
-			mes "the fee of 100000 zeny.";
+			mes "Una vez que obtengas el permiso, yo";
+			mes "da el Carnicero a ti, después de pagar";
+			mes "la tarifa de 100000 zeny.";
 			close;
 		}else{
 			mes "[N. A]";
-			mes "Have you found ^ff00001000 Orc Claw^000000 and ^ff00001000 Skel Bone^000000 yet?";
-			mes "If you think it's too difficult,";
-			mes "you can choose to give up.";
+			mes "¿Has encontrado ya^ff00001000 Garra de Orco^000000y^ff00001000 Hueso de Esqueleto^000000?";
+			mes "Si piensas que es demasiado difícil,";
+			mes "puedes elegir renunciar.";
 			next;
 			if(select("I'm not giving up!:I give up...") == 1){
 				mes "[N. A]";
-				mes "Alright, I trust you.";
-				mes "Good luck.";
+				mes "Muy bien, confío en ti.";
+				mes "Buena suerte.";
 				close;
 			}else{
 				mes "[N. A]";
-				mes "You're giving up huh?";
-				mes "Well, I'll admit that the";
-				mes "test is quite difficult, but";
-				mes "you can't handle this weapon";
-				mes "if you can't handle the test.";
-				mes "You may come back later to";
-				mes "take the challenge again.";
+				mes "¿Te estás rindiendo, eh?";
+				mes "Bueno, admitiré que el";
+				mes "la prueba es bastante difícil, pero";
+				mes "no puedes manejar esta arma";
+				mes "si no puedes manejar la prueba.";
+				mes "Puede que vuelvas más tarde a";
+				mes "toma el desafío otra vez.";
 				set gun_na,0;
 				close;
 			}
@@ -967,53 +968,53 @@ que_ng,149,178,4	script	Lab Director	744,{
 	}
 	else if(gun_na == 2){
 		mes "[N. A]";
-		mes "I already got Lady Celena's";
-		mes "permission to let you use the";
-		mes "Butcher. You can use it once";
-		mes "you've paid me 100000 zeny.";
-		mes "Do you want to pay now?";
+		mes "Ya conseguí la de Lady Celena";
+		mes "permiso para dejarte usar el";
+		mes "Carnicero. Puedes usarlo una vez";
+		mes "Me has pagado 100000 zeny.";
+		mes "¿Quieres pagar ahora?";
 		next;
 		if(select("Nope.:Yeah.") == 1){
 			mes "[N. A]";
-			mes "Alright. I await you to return";
-			mes "with the money.";
+			mes "Está bien. te espero para regresar";
+			mes "con el dinero.";
 			close;
 		}else{
 			if(Zeny < 100000){
 				mes "[N. A]";
-				mes "Huh, I don't think you have";
-				mes "enough money on you.";
-				mes "Come back with the money,";
-				mes "alright?";
+				mes "Eh, no creo que tengas";
+				mes "dinero suficiente contigo.";
+				mes "Vuelve con el dinero,";
+				mes "¿está bien?";
 				close;
 			}
 			if(checkweight(13158,1) == 0){
 				mes "[N. A]";
-				mes "You are overweight.";
-				mes "Even if I give you the";
-				mes "weapon, you cannot carry it.";
-				mes "Please clear your inventory.";
+				mes "Tienes sobrepeso.";
+				mes "Incluso si te doy el";
+				mes "arma, no puedes llevarla.";
+				mes "Por favor, limpie su inventario.";
 				close;
 			}
 			set Zeny,Zeny-100000;
 			set gun_na,0;
 			getitem 13158,1;
 			mes "[N. A]";
-			mes "One, two, three, four, five,";
-			mes "six... 99997, 99998, 99999...";
-			mes "100000. *ding~!* Very well!";
-			mes "The fee is clear now. You may";
-			mes "take the ^ff0000Butcher^000000 now!";
+			mes "Uno, dos, tres, cuatro, cinco,";
+			mes "seis... 99997, 99998, 99999...";
+			mes "100000. *ding~!* ¡Muy bien!";
+			mes "La tarifa ya está libre. Puede";
+			mes "toma el^ff0000Carnicero^000000¡ahora!";
 			next;
 			mes "[N. A]";
-			mes "Mr. F. Harrison from Lighthalzen";
-			mes "is quite interested in your new";
-			mes "toy there. Show it to him some";
-			mes "time. He'll be glad.";
+			mes "Sr. F. Harrison de Lighthalzen";
+			mes "está bastante interesado en tu nuevo";
+			mes "juguete allí. Muéstraselo alguna vez";
+			mes "tiempo. Él estará contento.";
 			next;
 			mes "[N. A]";
-			mes "Make good use of it!";
-			mes "See ya!";
+			mes "Haz buen uso de esto!";
+			mes "¡Nos vemos!";
 			close;
 		}
 	}
@@ -1027,40 +1028,40 @@ que_ng,149,178,4	script	Lab Director	744,{
 			set Zeny,Zeny-50000;
 			set gun_na,11;
 			mes "[N. A]";
-			mes "Aha, you got me all the";
-			mes "materials. Here, let me get down";
-			mes "to it right away! It'll take";
-			mes "some time, so wait up...";
+			mes "Ajá, me tienes todo";
+			mes "materiales. Déjame bajar";
+			mes "a ello de inmediato! Tomará";
+			mes "algún tiempo, así que espera...";
 			close;
 		}else{
 			mes "[N. A]";
-			mes "Eh? You don't have the materials";
-			mes "with you yet?";
+			mes "¿Eh? No tienes los materiales";
+			mes "¿contigo aún?";
 			next;
 			mes "[N. A]";
-			mes "To make Drifter, I will need";
-			mes "70 Steel, 5 Elunium,";
-			mes "3 Oridecon, 70 Coal, 50 Rusty";
-			mes "Screws, and also a fee of";
-			mes "50000 zeny.";
-			mes "Come back to me once you have";
-			mes "everything ready.";
+			mes "Para hacer un Vagabundo, necesitaré";
+			mes "70 Acero, 5 Elunio,";
+			mes "3 Oridecon, 70 Carbón, 50 Oxidado";
+			mes "Tornillos, y también una tarifa de";
+			mes "50000 zenis.";
+			mes "Vuelve a mí una vez que hayas";
+			mes "todo listo.";
 			next;
 			mes "[N. A]";
-			mes "If you don't want it anymore,";
-			mes "you can cancel the request.";
+			mes "Si ya no lo quieres,";
+			mes "puedes cancelar la solicitud.";
 			next;
 			if(select("Don't cancel.:Cancel it.") == 1){
 				mes "[N. A]";
-				mes "Well, please come back with the";
-				mes "materials. I'll be waiting.";
+				mes "Bueno, por favor vuelve con el";
+				mes "materiales. Estaré esperando.";
 				close;
 			}else{
 				mes "[N. A]";
-				mes "Alright, request to make";
-				mes "a Drifter for you is cancelled.";
-				mes "I wish you good luck";
-				mes "in your future.";
+				mes "Muy bien, solicite hacer";
+				mes "un Vagabundo para ti está cancelado.";
+				mes "Te deseo buena suerte";
+				mes "en tu futuro.";
 				set gun_na,0;
 				close;
 			}
@@ -1069,102 +1070,102 @@ que_ng,149,178,4	script	Lab Director	744,{
 	else if(gun_na == 11){
 		if(checkweight(13157,1) == 0){
 			mes "[N. A]";
-			mes "You are overweight.";
-			mes "Even if I made you the";
-			mes "weapon, you cannot carry it.";
-			mes "Please clear your inventory.";
+			mes "Tienes sobrepeso.";
+			mes "Incluso si te hiciera el";
+			mes "arma, no puedes llevarla.";
+			mes "Por favor, limpie su inventario.";
 			close;
 		}
 		set gun_na,0;
 		getitem 13157,1;
 		mes "[N. A]";
-		mes "Ahh, here's the completed";
-		mes "Drifter for you.";
+		mes "Ahh, aquí está el completo.";
+		mes "Vagabundo para ti.";
 		next;
 		mes "[N. A]";
-		mes "Please learn to use the";
-		mes "Gatlings well. The crazy";
-		mes "destruction will definitely";
-		mes "be mentally helpful to you.";
+		mes "Por favor aprende a usar el";
+		mes "Gatlings bien. El loco";
+		mes "la destrucción definitivamente";
+		mes "estar mentalmente dispuesto a ayudarte.";
 		close;
 	}
 	else if(gun_na == 101){
 		mes "[N. A]";
-		mes "Ah, hello?";
-		mes "I'm the Coordinator of";
-		mes "Einbroch Weapon Development.";
-		mes "My name is 'Lab Director'.";
-		mes "Do you need something?";
+		mes "Ah, hola?";
+		mes "Soy el Coordinador de";
+		mes "Desarrollo de Armas de Einbroch.";
+		mes "Mi nombre es 'Director de Laboratorio'.";
+		mes "¿Necesitas algo?";
 		next;
-		select("I need a Special Metal Rod.");
+		select("Necesito una Varilla de Metal Especial.");
 		mes "[N. A]";
-		mes "Huh...? Hey, weren't you that guy";
-		mes "who walked out of here with a";
-		mes "Butcher a while ago? How was the";
-		mes "Butcher?";
-		next;
-		mes "[N. A]";
-		mes "...... WHAT!? YOU BROKE IT!?";
-		mes "I thought you would be able to";
-		mes "use it well... You disappoint me!!!";
+		mes "Eh...? Oye, ¿no eras ese tipo";
+		mes "quién salió de aquí con un";
+		mes "¿El carnicero hace un rato? ¿Cómo estuvo el";
+		mes "¿Carnicero?";
 		next;
 		mes "[N. A]";
-		mes "You betrayed my faith in you!";
-		mes "You traitor! Traitor!! TRAITOR!!!!";
-		next;
-		select("Explain everything.");
-		mes "[N. A]";
-		mes "...... Whew.";
-		mes "So it was Mr. F. Harrison who";
-		mes "broke it, huh? I'm sorry, I should";
-		mes "not have suspected you.";
+		mes "...... ¿¡QUÉ!? ¿¡LO ROMPISTE!?";
+		mes "Pensé que podrías ser capaz de";
+		mes "úsalo bien... ¡¡¡Me decepcionas!!!";
 		next;
 		mes "[N. A]";
-		mes "Lady Celena has the special metal";
-		mes "rod that you want, but the doc is";
-		mes "not in right now, and no one else";
-		mes "knows where it is...";
+		mes "¡Traicionaste mi fe en ti!";
+		mes "¡Traidor! ¡Traidor!! ¡TRAIDOR!!!!";
+		next;
+		select("Explica todo.");
+		mes "[N. A]";
+		mes "...... Uf.";
+		mes "Entonces fue el Sr. F. Harrison quien...";
+		mes "lo rompió, ¿eh? Lo siento, debería";
+		mes "no te habría sospechado.";
 		next;
 		mes "[N. A]";
-		mes "I have other research right now";
-		mes "so I can't waste my time looking";
-		mes "for that... Grr... I need the";
-		mes "Elemental Spheres to keep going";
-		mes "with my research...";
-		next;
-		select("Make him an offer.");
-		mes "[N. A]";
-		mes "An offer? Like what?";
-		next;
-		select("We find things for each other.");
-		mes "[N. A]";
-		mes "Hmm... That sounds good.";
-		mes "Well, according to the offer,";
-		mes "I'll look for the rod for you,";
-		mes "while you find me those";
-		mes "Elemental Spheres.";
+		mes "La dama Celena tiene el metal especial";
+		mes "vara que quieras, pero el médico está";
+		mes "no ahora mismo, y nadie más";
+		mes "sabe dónde está...";
 		next;
 		mes "[N. A]";
-		mes "30 Poison Sphere, 30 Flare Sphere,";
-		mes "30 Lightning Sphere, 30 Blind";
-		mes "Sphere, or 30 Freezing Sphere.";
-		mes "Find me 30 of each Element.";
+		mes "Tengo otras investigaciones ahora mismo";
+		mes "así que no puedo perder mi tiempo buscando";
+		mes "por eso... Grr... necesito el";
+		mes "Esferas Elementales para seguir";
+		mes "con mi investigación...";
+		next;
+		select("Hazle una oferta.");
+		mes "[N. A]";
+		mes "¿Una oferta? ¿Cómo qué?";
+		next;
+		select("Nos encontramos cosas el uno al otro.");
+		mes "[N. A]";
+		mes "Hmm... Eso suena bien.";
+		mes "Bueno, según la oferta,";
+		mes "Buscaré la vara para ti,";
+		mes "mientras me encuentras esos";
+		mes "Esferas Elementales.";
+		next;
+		mes "[N. A]";
+		mes "30 esferas de veneno, 30 esferas de bengala,";
+		mes "30 Esfera de relámpagos, 30 Ciegos";
+		mes "Esfera, o Esfera Congelante 30.";
+		mes "Encuéntrame 30 de cada Elemento.";
 		set gun_na,102;
 		close;
 	}
 	else if(gun_na == 102){
 		mes "[N. A]";
-		mes "30 Poison Sphere, 30 Flare Sphere,";
-		mes "30 Lightning Sphere, 30 Blind";
-		mes "Sphere, or 30 Freezing Sphere.";
-		mes "Find me 30 of each Element.";
-		mes "Did you find them?";
+		mes "30 esferas de veneno, 30 esferas de bengala,";
+		mes "30 Esfera de relámpagos, 30 Ciegos";
+		mes "Esfera, o Esfera Congelante 30.";
+		mes "Encuéntrame 30 de cada Elemento.";
+		mes "¿Los encontraste?";
 		next;
-		switch(select("Nope.:I found 30 Poison Spheres.:I found 30 Flare Spheres.:I found 30 Lightning Spheres.:I found 30 Blind Spheres.:I found 30 Freezing Spheres.")){
+		switch(select("No.:Encontré 30 Esferas de Veneno.:Encontré 30 Esferas de Llama.:Encontré 30 Esferas Eléctricas.:Encontré 30 Esferas Ciegas.:Encontré 30 Esferas de Hielo.")){
 		case 1:
 			mes "[N. A]";
-			mes "Just bring me whatever type";
-			mes "you could find.";
+			mes "Sólo tráeme cualquier tipo";
+			mes "podrías encontrar.";
 			close;
 		case 2:
 			if(countitem(13205) >= 30){
@@ -1199,186 +1200,186 @@ que_ng,149,178,4	script	Lab Director	744,{
 		}
 		if (gun_na != 103) {
 			mes "[N. A]";
-			mes "Eh? What? Am I the only";
-			mes "person who can't see them?";
-			mes "Bring me more!";
+			mes "¿Eh? ¿Qué? ¿Soy el único";
+			mes "persona que no puede verlos?";
+			mes "Los cambios y los cambios en el proyecto de resolución de la Junta de los Estados Unidos de América";
 			close;
 		}
 		mes "[N. A]";
-		mes "Wow, you found them all for me!";
-		mes "I had to turn Lady Celena's lab";
-		mes "over to find this rod too.";
-		mes "Let's trade then!";
+		mes "¡Guau, los encontraste todos para mí!";
+		mes "Tuve que convertir el laboratorio de Lady Celena";
+		mes "para encontrar también esta vara.";
+		mes "¡Entonces intercambiemos!";
 		next;
-		mes "-You gave the Elemental";
-		mes "Spheres to Research Coordinator and got";
-		mes "the Metal Rod in return.-";
+		mes "-Le diste el Elemental";
+		mes "Esferas al Coordinador de Investigación y obtuve";
+		mes "la Varilla de Metal a cambio.-";
 		next;
 		mes "[N. A]";
-		mes "Mr. F. Harrison is very good.";
-		mes "I'm sure he can fix your";
-		mes "Butcher for you.";
-		mes "Well, see you later!";
+		mes "El Sr. F. Harrison es muy bueno.";
+		mes "Estoy seguro de que él puede arreglar tu";
+		mes "Carnicero para ti.";
+		mes "Bueno, ¡nos vemos luego!";
 		close;
 	}
 	else if(gun_na == 103 || gun_na == 104){
 		mes "[N. A]";
-		mes "Mr. F. Harrison is very good.";
-		mes "I'm sure he can fix your";
-		mes "Butcher for you.";
-		mes "Well, see you later!";
+		mes "El Sr. F. Harrison es muy bueno.";
+		mes "Estoy seguro de que él puede arreglar tu";
+		mes "Carnicero para ti.";
+		mes "Bueno, ¡nos vemos luego!";
 		close;
 	}
 	mes "[N. A]";
-	mes "Ah, hello?";
-	mes "I'm the Coordinator of";
-	mes "Einbroch Weapon Development.";
-	mes "My name is 'Lab Director'.";
-	mes "Do you need something?";
+	mes "Ah, hola?";
+	mes "Soy el Coordinador de";
+	mes "Desarrollo de Armas de Einbroch.";
+	mes "Mi nombre es 'Director de Laboratorio'.";
+	mes "¿Necesitas algo?";
 	next;
 	if (BaseJob != Job_Gunslinger){
-		select("Talk to him.");
+		select("Habla con él.");
 		mes "[N. A]";
-		mes "If you see Gunslingers around,";
-		mes "please tell them that I have";
-		mes "the latest news on weapons.";
-		mes "If necessary, please send them";
-		mes "here. Heheheheh...";
+		mes "Si ves Pistoleros por ahí,";
+		mes "por favor, diles que he";
+		mes "las últimas noticias sobre armas.";
+		mes "Si es necesario, por favor envíelos";
+		mes "aquí. Jejejeje...";
 		close;
 	}
 	if (BaseLevel < 55) {
-		select("Talk.");
+		select("Hablar.");
 		mes "[N. A]";
-		mes "... Destruction... Madness...";
-		mes "Hmm... Attack speed over 180...";
+		mes "... Destrucción... Locura...";
+		mes "Hmm... Velocidad de ataque sobre 180...";
 		next;
 		mes "[N. A]";
-		mes "Ah, sorry, I'm developing some";
-		mes "new weapons. Please don't";
-		mes "disturb me.";
+		mes "Ah, lo siento, estoy desarrollando algunas";
+		mes "nuevas armas. Por favor no";
+		mes "molestarme.";
 		close;
 	}
 	switch(select(((BaseLevel > 67)?"Ask about 'Butcher'.":"")+":Ask about the 'Drifter'.:Cancel")) {
 	case 1:
 		mes "[N. A]";
-		mes "Ah, you heard the news";
-		mes "shortly after the end";
-		mes "of the development eh?";
+		mes "Ah, escuchaste la noticia";
+		mes "poco después del final";
+		mes "del desarrollo eh?";
 		next;
 		mes "[N. A]";
-		mes "^ff0000Butcher^000000 is the newest development";
-		mes "by us, the Einbroch Firearm Lab.";
-		mes "It is the newest type of Gatling";
-		mes "we have developed. While";
-		mes "^ff0000Drifter^000000 is a good weapon";
-		mes "as well, the ^ff0000Butcher^000000 definitely has";
-		mes "a much stronger firepower!";
+		mes "^ff0000Carnicero^000000es el desarrollo más reciente";
+		mes "por nosotros, el Laboratorio de Armas de Fuego Einbroch.";
+		mes "Es el tipo más nuevo de Gatling";
+		mes "hemos desarrollado. Mientras";
+		mes "^ff0000Vagabundo^000000es un buen arma";
+		mes "también, el^ff0000Carnicero^000000definitivamente tiene";
+		mes "¡un poder de fuego mucho más fuerte!";
 		next;
 		mes "[N. A]";
-		mes "Due to its strong firepower,";
-		mes "the Butcher was also dubbed";
-		mes "as the 'Murderer'.";
+		mes "Debido a su fuerte poder de fuego,";
+		mes "el Carnicero también fue apodado";
+		mes "tan el 'Asesino'.";
 		next;
 		mes "[N. A]";
-		mes "However, even Gunslingers could";
-		mes "have troubles controlling such";
-		mes "a powerful weapon.";
+		mes "Sin embargo, incluso los Pistoleeros podrían";
+		mes "tener problemas controlando tales";
+		mes "un arma poderosa.";
 		next;
 		mes "[N. A]";
-		mes "Do you think you can handle it?";
+		mes "¿Crees que puedes manejarlo?";
 		next;
 		if(select("I'm not sure...:Of course I can!!") == 1){
 			mes "[N. A]";
-			mes "The ^ff0000Butcher^000000 is a weapon that you";
-			mes "can't handle without a strong";
-			mes "will. I'll see you again when";
-			mes "you have enough confidence to";
-			mes "handle this monster.";
+			mes "El^ff0000Carnicero^000000es un arma que tú";
+			mes "no puede manejar sin una persona fuerte";
+			mes "Will. Te veré de nuevo cuando";
+			mes "tienes suficiente confianza para";
+			mes "maneja a este monstruo.";
 			close;
 		}else{
 			mes "[N. A]";
-			mes "Aha, how self-confident you";
-			mes "are! However, I see people with";
-			mes "such self-confidence everywhere.";
-			mes "You'll need to prove it...";
-			mes "But how... Hmm...";
+			mes "Ajá que segura de ti misma";
+			mes "¡son! Sin embargo, veo gente con";
+			mes "tanta confianza en sí mismo por todas partes.";
+			mes "Necesitarás probarlo...";
+			mes "Pero cómo... Hmm...";
 			next;
 			mes "[N. A]";
 			mes "Hmmm......";
 			next;
 			mes "[N. A]";
-			mes "Aha! I got it!";
+			mes "¡Ajá! ¡Lo tengo!";
 			next;
 			mes "[N. A]";
-			mes "Here, bring me ^ff00001000 Orc Claws^000000 and ^ff00001000 Skel Bone^000000.";
-			mes "If you can bring me these items,";
-			mes "I'll let you use the Butcher.";
+			mes "Aquí, tráeme^ff00001000 Garras de Orco^000000y^ff00001000 Huesos de Esqueleto^000000.";
+			mes "Si puedes traerme estos objetos,";
+			mes "Te dejaré usar al Carnicero.";
 			next;
 			mes "[N. A]";
-			mes "Easy, ain't it? Go and prove";
-			mes "your ability then! Heheheh...";
+			mes "Fácil, ¿no? Ve y demuestra";
+			mes "¡tu habilidad entonces! Jejeje...";
 			set gun_na,1;
 			close;
 		}
 	case 2:
 		mes "[N. A]";
-		mes "Ah, you're here to learn about";
-		mes "the ^ff0000Drifter^000000 eh?";
+		mes "Ah, estás aquí para aprender sobre";
+		mes "el^ff0000Vagabundo^000000eh?";
 		next;
 		mes "[N. A]";
-		mes "The ^ff0000Drifter^000000 is one of the many";
-		mes "highest-classed weapons developed";
-		mes "by Lady Celena. It's an automatic";
-		mes "Gatling which boasts very high";
-		mes "rate of fire, which is the highest";
-		mes "among all Gunslinger weapons.";
+		mes "El^ff0000Vagabundo^000000es uno de los muchos";
+		mes "armas de clase más alta desarrolladas";
+		mes "por Lady Celena. Es un automático";
+		mes "Gatling que se jacta de muy alta";
+		mes "tasa de fuego, que es la más alta";
+		mes "entre todas las armas de Revolver.";
 		next;
 		mes "[N. A]";
-		mes "Of course, you will need the Skill";
-		mes "to allow you to control Gatlings,";
-		mes "but he who contorls Gatlings well";
-		mes "will receive full aid from the";
-		mes "^ff0000Drifter^000000.";
+		mes "Por supuesto, necesitarás la Habilidad";
+		mes "a permitir que controles Gatlings,";
+		mes "pero quien controla bien los Gatlings";
+		mes "recibirá la ayuda íntegra de la";
+		mes "^ff0000Vagabundo^000000.";
 		next;
 		mes "[N. A]";
-		mes "Do you want to try using the ^ff0000Drifter^000000?";
+		mes "¿Quieres intentar usar el^ff0000Drifter^000000?";
 		next;
 		if(select("Um, no.:Yeah!") == 1){
 			mes "[N. A]";
-			mes "If you want to try it out";
-			mes "some time, come back here.";
+			mes "Si quieres probarlo";
+			mes "algún tiempo, vuelve aquí.";
 			close;
 		}else{
 			set gun_na,10;
 			mes "[N. A]";
-			mes "Since it's really hard to find";
-			mes "the materials for constructing";
-			mes "the ^ff0000Drifter^000000, we only make them";
-			mes "on requests, and we require those";
-			mes "who want to use the ^ff0000Drifter^000000 to bring";
-			mes "us the materials.";
+			mes "Ya que es realmente difícil de encontrar";
+			mes "los materiales para construir";
+			mes "el^ff0000Vagabundo^000000, solo los hacemos";
+			mes "sobre solicitudes, y las requerimos";
+			mes "quién quiere usar el^ff0000Drifter^000000para traer";
+			mes "nos los materiales.";
 			next;
 			mes "[N. A]";
-			mes "I'll tell you the materials";
-			mes "needed, just bring them and";
-			mes "we'll construct it for you.";
+			mes "Te diré los materiales";
+			mes "se necesitaba, solo tráelos y";
+			mes "lo construiremos para ti.";
 			next;
 			mes "[N. A]";
-			mes "To make a Drifter, we need";
-			mes "70 Steel, 5 Eluniums, 3";
-			mes "Oridecons, 70 Coal, 50 Rusty";
-			mes "Screws, and a fee of";
-			mes "50,000 zeny.";
-			mes "Come back after you found";
-			mes "them all.";
+			mes "Para hacer un Vagabundo, necesitamos";
+			mes "70 Acero, 5 Eluniums, 3";
+			mes "Oridecons, 70 Carbón, 50 Oxidado";
+			mes "Tornillos, y una tarifa de";
+			mes "50.000 zenis.";
+			mes "Vuelve después de que hayas encontrado";
+			mes "todos ellos.";
 			close;
 		}
 	case 3:
 		mes "[N. A]";
-		mes "I have news on the latest";
-		mes "weapons but... I guess you're";
-		mes "too busy to hear them.";
-		mes "Maybe next time I guess.";
+		mes "Tengo noticias sobre lo último";
+		mes "armas pero... supongo que tú estás";
+		mes "demasiado ocupado para oírlos.";
+		mes "Supongo que tal vez la próxima vez.";
 		close;
 	}
 }
@@ -1388,98 +1389,98 @@ lighthalzen,205,284,6	script	F. Harrison	85,{
 	if (gun_na == 100){
 		if(checkweight(13102,1) == 0){
 			mes "[F. Harrison]";
-			mes "You are overweight.";
-			mes "Even if I gave you the";
-			mes "weapon, you cannot carry it.";
-			mes "Please clear your inventory.";
+			mes "Tienes sobrepeso.";
+			mes "Incluso si te diera el";
+			mes "arma, no puedes llevarla.";
+			mes "Por favor, limpie su inventario.";
 			close;
 		}
 		mes "[F. Harrison]";
-		mes "Hmm... Oh?";
-		mes "Ahh...... Eh?";
+		mes "Hmm... ¿Ah?";
+		mes "Ah... ¿Eh?";
 		next;
 		mes "[F. Harrison]";
-		mes "Heheh... Hmm... Huh...?";
+		mes "Jejej... Hmm... ¿Eh...?";
 		next;
-		select("May I have my Butcher back now?");
+		select("¿Puedo recuperar a mi Carnicero ahora?");
 		mes "[F. Harrison]";
-		mes "Uh? Oh, umm... Heheh...";
-		next;
-		mes "[F. Harrison]";
-		mes "Th-that, huh? Eh... Heheh...";
+		mes "¿Uh? Oh, umm... Jejeje...";
 		next;
 		mes "[F. Harrison]";
-		mes "Ahahahah! I uh...";
+		mes "E-eso, ¿eh? Eh... Jejeje...";
 		next;
 		mes "[F. Harrison]";
-		mes "That thing! BOOM!";
+		mes "¡Jajajaja! Yo eh...";
 		next;
 		mes "[F. Harrison]";
-		mes "Bam bam! I was gonna fire it!";
-		mes "Yeah!";
+		mes "¡Esa cosa! ¡BOOM!";
 		next;
 		mes "[F. Harrison]";
-		mes "But it resisted! So I went 'BAM!' with";
-		mes "my hand! MUAHAHAHAH!!";
+		mes "¡No! ¡No!";
+		mes "¡Sí!";
 		next;
 		mes "[F. Harrison]";
-		mes "And it broke...... *sob sob*";
+		mes "¡Pero se resistió! Así que fui 'BAM' con";
+		mes "¡mi mano! ¡MUAHAHAHAH!";
 		next;
 		mes "[F. Harrison]";
-		mes "I call myself 'Dr. Everything' and";
-		mes "I wanted to fix it myself, but I";
-		mes "don't seem to have the materials";
-		mes "to fix it... And the materials are";
-		mes "so rare too... *sob sob*";
+		mes "Y se rompió... *sollozo sollozo*";
 		next;
 		mes "[F. Harrison]";
-		mes "Umm... I'm sorry for breaking";
-		mes "it but... Could you get me the";
-		mes "materials I need for fixing it?";
-		mes "Bring me those items, and I can";
-		mes "fix it, plus I'll modify it for";
-		mes "you! I promise!!";
-		next;
-		mes "So please bring me the materials...";
-		mes "*sob sob sob*";
+		mes "Me llamo 'Dr. Todo' y";
+		mes "Quería arreglarlo yo mismo, pero yo";
+		mes "no parecen tener los materiales";
+		mes "arreglarlo... Y los materiales son";
+		mes "tan raro también... *sollozo sollozo*";
 		next;
 		mes "[F. Harrison]";
-		mes "The materials I need are";
-		mes "10 Steel, 2 Eluniums,";
-		mes "1 Oridecon, 20 Coal...";
-		mes "And a Special Metal Rod";
-		mes "used in the Butcher...";
-		mes "I think only Lady Celena can";
-		mes "make those rods......";
+		mes "Umm... Perdón por romper";
+		mes "lo, pero... ¿Podrías traerme el";
+		mes "¿materiales que necesito para arreglarlo?";
+		mes "tráeme -s";
+		mes "arréglalo, además lo modificaré para";
+		mes "¡tú! ¡Te lo prometo!!";
+		next;
+		mes "Así que, por favor tráeme los materiales...";
+		mes "*sollozo sollozo sollozo*";
 		next;
 		mes "[F. Harrison]";
-		mes "But first, you'll need to talk";
-		mes "to Lady Celena's assistant, the 'Lab Director',";
-		mes "and ask for his help.";
-		mes "That kid's a bit hysterical, but";
-		mes "she'll be nice help if you talk";
-		mes "to her nicely...";
+		mes "Los materiales que necesito son";
+		mes "10 acero, 2 elunios,";
+		mes "1 Oridecon, 20 Carbón...";
+		mes "Y una varilla de metal especial";
+		mes "utilizado en el Carnicero...";
+		mes "Creo que solo Lady Celena puede";
+		mes "Haz esas varillas......";
 		next;
 		mes "[F. Harrison]";
-		mes "I'm really sorry... Here, I'll";
-		mes "lend you my prized weapon,";
-		mes "'Crimson Bolt'. But make sure";
-		mes "you bring all those materials";
-		mes "to me once you find them all!";
-		mes "Promise me!!!";
+		mes "Pero primero, tendrás que hablar.";
+		mes "a la asistente de Lady Celena, la 'Directora del Laboratorio',";
+		mes "y pedir su ayuda.";
+		mes "Ese niño está un poco histérico, pero";
+		mes "será de gran ayuda si hablas";
+		mes "a ella amablemente...";
+		next;
+		mes "[F. Harrison]";
+		mes "Lo siento mucho... Aquí, voy a";
+		mes "prestarle mi arma preciada,";
+		mes "'Rayo carmesí'. Pero asegúrate";
+		mes "traes todos esos materiales";
+		mes "a mí cuando los encuentres todos!";
+		mes "¡Prométeme!";
 		set gun_na,101;
 		getitem 13102,1;
 		close;
 	}
 	else if(gun_na == 101 || gun_na == 102){
 		mes "[F. Harrison]";
-		mes "The materials I need are";
-		mes "10 Steel, 2 Eluniums,";
-		mes "1 Oridecon, 20 Coal...";
-		mes "And a Special Metal Rod";
-		mes "used in the Butcher...";
-		mes "Talk to the 'Lab Director' for his";
-		mes "assistance on the Rod.";
+		mes "Los materiales que necesito son";
+		mes "10 acero, 2 elunios,";
+		mes "1 Oridecon, 20 Carbón...";
+		mes "Y una varilla de metal especial";
+		mes "utilizado en el Carnicero...";
+		mes "Habla con el 'Director del Laboratorio'";
+		mes "asistencia sobre la Vara.";
 		close;
 	}
 	else if(gun_na == 103){
@@ -1492,104 +1493,104 @@ lighthalzen,205,284,6	script	F. Harrison	85,{
 				delitem 13102,1;
 				set gun_na,104;
 				mes "[F. Harrison]";
-				mes "Aha! You got all the materials";
-				mes "for me! I'll get to the repair";
-				mes "right away, please hold on...";
+				mes "¡Ajá! Tienes todos los materiales";
+				mes "¡para mí! Iré a la reparación";
+				mes "inmediatamente, por favor espera...";
 				close;
 			}
 			else{
 				mes "[F. Harrison]";
-				mes "Aha! You got all the materials";
-				mes "for me!";
-				mes "... But where's my treasured";
-				mes "'Crimson Bolt'!? I will not fix";
-				mes "your Butcher for you if you don't";
-				mes "bring it back to me!!";
+				mes "¡Ajá! Tienes todos los materiales";
+				mes "¡por mí!";
+				mes "... ¿Pero dónde está mi tesoro?";
+				mes "¿¡'Rayo Carmesí'!? no lo arreglaré";
+				mes "tu carnicero para ti si no";
+				mes "traerlo de vuelta a mí!!";
 				close;
 			}
 		}
 		else{
 			mes "[F. Harrison]";
-			mes "The materials I need are";
-			mes "10 Steel, 2 Eluniums,";
-			mes "1 Oridecon, 20 Coal...";
-			mes "And a Special Metal Rod";
-			mes "used in the Butcher...";
-			mes "Good thing you found the";
-			mes "Special Metal Rod already.";
+			mes "Los materiales que necesito son";
+			mes "10 acero, 2 elunios,";
+			mes "1 Oridecon, 20 Carbón...";
+			mes "Y una varilla de metal especial";
+			mes "utilizado en el Carnicero...";
+			mes "Qué bueno que encontraste el";
+			mes "Varilla de Metal Especial ya.";
 			close;
 		}
 	}
 	else if(gun_na == 104){
 		if(checkweight(13159,1) == 0){
-			mes "-You're overweight already.-";
-			mes "-Come back after dropping some";
-			mes "stuff first.-";
+			mes "-Ya tienes sobrepeso.-";
+			mes "-Vuelve después de dejar caer algunos.";
+			mes "cosas primero.-";
 			close;
 		}
 		set gun_na,0;
 		getitem 13159,1;
 		mes "[F. Harrison]";
-		mes "Whew... Finally it's fixed, thanks";
-		mes "to your effort. I'm very sorry";
-		mes "for breaking it, and thank you";
-		mes "for your effort. I feel guilty";
-		mes "for just fixing it, so I added";
-		mes "some extra power on it. I hope";
-		mes "it'll work nicely for you.";
-		mes "Well, enjoy it.";
+		mes "Uf... Finalmente está arreglado, gracias";
+		mes "a tu esfuerzo. Lo siento mucho";
+		mes "por romperlo, y gracias";
+		mes "por tu esfuerzo. Me siento culpable";
+		mes "por simplemente arreglarlo, así que añadí";
+		mes "un poco de poder extra en ello. Espero";
+		mes "Te irá muy bien.";
+		mes "Bueno, disfrútalo.";
 		close;
 	}
 	else if(gun_na == 0){
 		if(BaseJob != Job_Gunslinger) {
 			mes "[F. Harrison]";
-			mes "Man, I'm so bored...";
-			mes "I wonder if there's anything";
-			mes "interesting...";
+			mes "Hombre, estoy tan aburrido...";
+			mes "Me pregunto si hay algo";
+			mes "interesante...";
 			next;
 			mes "[F. Harrison]";
-			mes "Oh well... I'll just play with my";
-			mes "beautiful 'Crimson Bolt'.";
+			mes "Oh, bueno... solo jugaré con mi";
+			mes "hermosa 'Rayo Carmesí'.";
 			close;
 		}
 		if(BaseLevel > 67 && countitem(13158) > 0){
 			mes "[F. Harrison]";
-			mes "Man, I'm so bored...";
-			mes "I wonder if there's anything";
-			mes "interesting...";
+			mes "Hombre, estoy tan aburrido...";
+			mes "Me pregunto si hay algo";
+			mes "interesante...";
 			next;
 			mes "[F. Harrison]";
-			mes "Eh? Are you a Gunslinger?";
-			mes "I haven't seen that weapon";
-			mes "in your hand before...";
+			mes "¿Eh? ¿Eres un pistolero?";
+			mes "No he visto esa arma";
+			mes "en tu mano antes...";
 			next;
 			mes "[F. Harrison]";
-			mes "May I take a look? Please?";
-			mes "C'mon, let me take a look!";
-			mes "I'm bored out of my mind here!";
-			mes "Pleeeeeeeeeeeease~?";
+			mes "¿Puedo echar un vistazo? ¿Por favor?";
+			mes "¡Vamos, déjame echar un vistazo!";
+			mes "¡Estoy aburrido hasta el infinito aquí!";
+			mes "¿Poool favor~?";
 			next;
 			if(select("No way.:Here...") == 1){
 				mes "[F. Harrison]";
-				mes "Hah! You think you're the only";
-				mes "one with a cool weapon!? Well";
-				mes "I got my beautiful Crimson Bolt!";
-				mes "Hmph!!";
+				mes "¡Ja! ¿Crees que eres el único?";
+				mes "uno con un arma genial!? Bueno";
+				mes "¡Tengo mi hermoso Rayo Carmesí!";
+				mes "¡Hmph!!";
 				close;
 			}
 			mes "[F. Harrison]";
-			mes "Heheh... This is the newest";
-			mes "development by Einbroch Firearms";
-			mes "Lab, the so-called uncontrollable";
-			mes "'Destroyer Butcher', eh?";
-			mes "Interesting... VERY interesting...";
+			mes "Jejej... Este es el más nuevo";
+			mes "desarrollo por Einbroch Firearms";
+			mes "Laboratorio, el llamado incontrolable";
+			mes "'Carnicero Destructor', ¿eh?";
+			mes "Interesante... MUY interesante...";
 			next;
 			mes "[F. Harrison]";
-			mes "Hey, let me try it out for a";
-			mes "bit, alright? Don't worry, I";
-			mes "know how to handle weapons,";
-			mes "I won't break it!";
-			mes "That's that! Let's go~";
+			mes "Oye, déjame probarlo por un";
+			mes "un poco, ¿de acuerdo? No te preocupes, yo";
+			mes "sé cómo manejar armas,";
+			mes "¡No lo romperé!";
+			mes "¡Eso es todo! Vamos~";
 			delitem 13158,1;
 			set gun_na,100;
 			close;
