@@ -165,7 +165,7 @@ function	script	F_Invest_Abyss	{
 			close;
 		}
 		mes .@npc_name$;
-		mes "has invertido"+callfunc("F_InsertPlural",.@units,'unit')+" "+callfunc("F_InsertComa",.@zeny)+"Zeny"+getarg(2,'')+".";
+		mes "has invertido"+callfunc("F_InsertPlural",.@units,"unit")+" "+callfunc("F_InsertComa",.@zeny)+"Zeny"+getarg(2,"")+".";
 		mes "No mucho, pero es un pequeño regalo. Puedes intercambiarlo con artículos en Malangdo.";
 		set Zeny, Zeny-.@zeny;
 		setd getarg(0), getd(getarg(0)) + .@units;
@@ -1660,7 +1660,7 @@ L_Purchase:
 	getitem getarg(1),getarg(2);
 	mes "- ¡Hecho! -";
 	next;
-	mes "El elemento ^0000FF"+((getargcount() > 3)?getarg(3,''):getitemname(getarg(1)))+"Se ha obtenido ^000000.";
+	mes "El elemento ^0000FF"+((getargcount() > 3)?getarg(3,""):getitemname(getarg(1)))+"Se ha obtenido ^000000.";
 	close;
 
 //callsub L_Bag,<reward ID>,<reward amount>{,<reward name>};
@@ -1668,6 +1668,6 @@ L_Bag:
 	getitem getarg(0),getarg(1);
 	mes "- ¡Hecho! -";
 	next;
-	mes "El elemento ^0000FF"+((getargcount() > 2)?getarg(2,''):getitemname(getarg(0)))+"Se ha obtenido ^000000.";
+	mes "El elemento ^0000FF"+((getargcount() > 2)?getarg(2,""):getitemname(getarg(0)))+"Se ha obtenido ^000000.";
 	close;
 }
