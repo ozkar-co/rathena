@@ -156,9 +156,9 @@ verus04,81,112,5	script	Machine#mcd	PORTAL,{
 	switch( select( .@menu$, "Entra en la fábrica de Charleston.", "Cancelar." ) ) {
 	case 1:
 		if (instance_create(.@md_name$) < 0) {
-			mes "Grupo:' + .@p_name$ + '";
-			mes "Líder:' + .@p_leader$ + '";
-			mes "^0000ff' + .@md_name$ + '^000000- Error desconocido";
+			mes "Grupo:" + .@p_name$ + "";
+			mes "Líder:" + .@p_leader$ + "";
+			mes "^0000ff" + .@md_name$ + "^000000- Error desconocido";
 			close;
 		}
 		mes "Preparándose para teletransportarse...";
@@ -1552,7 +1552,7 @@ OnTimer300:
 		mes "[Dr. Ve]";
 		mes "Será mejor que reinicie Charleston 2 y borre los datos. Esta vez estuvo realmente cerca.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¿Esta vez?";
 		next;
 		mes "[Dr. Ve]";
@@ -1564,7 +1564,7 @@ OnTimer300:
 		mes "[Dr. Ve]";
 		mes "Si Charleston 1 se reinicia correctamente, puede reorganizar su sistema operativo, reparar el daño que se le ha hecho y reactivar a otro Charleston 2.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¿Otro Charleston 2?";
 		next;
 		mes "[Dr. Ve]";
@@ -2061,7 +2061,7 @@ OnTouch_:
 1@mcd,10,10,5	script	Asist. Charleston#1::Charleston Assistant#1	CLEAR_NPC,{
 	if (callfunc("F_GM_NPC",1854,0,0,9999) < 1)
 		end;
-	mes "El valor actual es' + 'ep15_1_mcd01 + ',";
+	mes "El valor actual es" + "ep15_1_mcd01 + ",";
 	mes "La dificultad es 0,";
 	mes "¿Quieres tomar un tren directo?";
 	next;

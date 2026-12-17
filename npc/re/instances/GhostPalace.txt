@@ -114,7 +114,7 @@ dali02,40,134,5	script	Interdimensional Device#dk	PORTAL,{
 		mes "^ff0000Dentro de los dispositivos ves un agujero oscuro. Si deseas entrar, primero debes hablar con el Desagradable Guardia Real.^000000";
 		close;
 	case IE_NOMEMBER:
-		mes "Solo los miembros registrados pueden entrar' + .@md_name$ + 'instancia.";
+		mes "Solo los miembros registrados pueden entrar" + .@md_name$ + "instancia.";
 		close;
 	case IE_OK:
 		mapannounce "dali", "" + strcharinfo(0) + "del grupo," + getpartyname(.@party_id) + ", está entrando en el Palacio Fantasma.", bc_map, 0x00ff99;
@@ -781,7 +781,7 @@ OnMyMobDead4:
 	mes "Está bien, eso es bueno. Un viajero. ¿Viste?";
 	npctalk "Sakray: Está bien, eso es bueno. Un viajero. ¿Viste?";
 	next;
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "Sakray, ¿qué quieres? ¿Simpatía? ¿O es una trampa?";
 	unittalk getcharid(3), "" + strcharinfo(0) + ": Sakray, ¿qué quieres? ¿Simpatía? ¿O es una trampa?";
 	next;
@@ -789,7 +789,7 @@ OnMyMobDead4:
 	mes "No... no necesito hacer ningún esfuerzo para atrapar a un novato.";
 	npctalk "Sakray: No... no necesito hacer ningún esfuerzo para atrapar a un novato.";
 	next;
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "Si es así... entonces, ¿por qué...?";
 	unittalk getcharid(3), "" + strcharinfo(0) + ": Si es así... entonces, ¿por qué...?";
 	next;
@@ -814,7 +814,7 @@ OnMyMobDead4:
 	mes "¿Puedes liberarte de esta maldición?";
 	npctalk "Sakray: ¿Puedes liberarte de esta maldición?";
 	next;
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "...";
 	unittalk getcharid(3), "" + strcharinfo(0) + " : ...";
 	next;
@@ -885,14 +885,14 @@ OnTimer28500:
 	next;
 	.@item_name_req$ = getitemname(6672);// Gray_Shard
 	mes "[Rey]";
-	mes "¿Posiblemente tienes el ^006400?' + .@item_name_req$ + '^000000?";
+	mes "¿Posiblemente tienes el ^006400?" + .@item_name_req$ + "^000000?";
 	mes "¿Puedes dármelo?";
 	mes "Los recuerdos del fiel guardia real";
 	mes "y los recuerdos de todos los que amó";
 	mes "están contenidos dentro de estos fragmentos.";
 	next;
 	mes "[Rey]";
-	mes "¿Me darás el ^006400?' + .@item_name_req$ + '^000000 para mí?";
+	mes "¿Me darás el ^006400?" + .@item_name_req$ + "^000000 para mí?";
 	mes "La culpa me está consumiendo el alma.";
 	mes "Mi alma está atrapada dentro del Palacio Fantasma.";
 	next;
@@ -900,7 +900,7 @@ OnTimer28500:
 	mes "Estoy recolectando los recuerdos abandonados de Sakray de estos fragmentos.";
 	next;
 	mes "[Rey]";
-	mes "Si das cualquier ^006400' + .@item_name_req$ + '^000000s para mí, puedo hacer equipo para ti.";
+	mes "Si das cualquier ^006400" + .@item_name_req$ + "^000000s para mí, puedo hacer equipo para ti.";
 	next;
 	mes "[Rey]";
 	mes "El caballero maldito...";
@@ -924,14 +924,14 @@ OnTimer28500:
 			mes "Algún día, Sakray lo hará";
 			mes "sal de esta maldición con seguridad.";
 			mes "Yo creo";
-			mes "^006400' + .@item_name_req$ + '^000000s son el único método";
+			mes "^006400" + .@item_name_req$ + "^000000s son el único método";
 			mes "para salvarlo....";
 			close;
 		}
 		.@cost = ( .@s > 13 ? 100 : 200 );
 		mes "[Rey]";
-		mes "Para hacer un ^FF0000' + .@item_name$[.@s] + '^000000";
-		mes "Necesito' + .@cost + ' ^006400' + .@item_name_req$ + '^000000.";
+		mes "Para hacer un ^FF0000" + .@item_name$[.@s] + "^000000";
+		mes "Necesito" + .@cost + " ^006400" + .@item_name_req$ + "^000000.";
 		next;
 		if (select( "Cancelar", "Entregar" + .@cost + " " + .@item_name_req$ + "." ) == 1) {
 			mes "[Rey]";
@@ -942,21 +942,21 @@ OnTimer28500:
 		}
 		if (countitem(6672) < .@cost) {
 			mes "[Rey]";
-			mes "No tienes suficiente ^006400' + .@item_name_req$ + '^000000";
-			mes "hacer un ^FF0000' + .@item_name$[.@s] + '^000000.";
-			mes "Necesito' + .@cost + ' ^006400' + .@item_name_req$ + '^000000.";
+			mes "No tienes suficiente ^006400" + .@item_name_req$ + "^000000";
+			mes "hacer un ^FF0000" + .@item_name$[.@s] + "^000000.";
+			mes "Necesito" + .@cost + " ^006400" + .@item_name_req$ + "^000000.";
 			next;
 			continue;
 		}
 		mes "[Rey]";
-		mes "Haré un ^FF0000' + .@item_name$[.@s] + '^000000";
-		mes "con' + .@cost + ' ^006400' + .@item_name_req$ + '^000000.";
+		mes "Haré un ^FF0000" + .@item_name$[.@s] + "^000000";
+		mes "con" + .@cost + " ^006400" + .@item_name_req$ + "^000000.";
 		next;
 		mes "Ves una luz a través de las manos entrelazadas del rey y gradualmente adquiere una forma.";
 		next;
 		mes "[Rey]";
 		mes "Está bien, está hecho.";
-		mes "Toma esto ^FF0000' + .@item_name$[.@s] + '^000000";
+		mes "Toma esto ^FF0000" + .@item_name$[.@s] + "^000000";
 		mes "enfrentar a Sakray y Tartanos.";
 		next;
 		mes "[Rey]";

@@ -57,7 +57,7 @@ mal_in01,20,124,5	script	Diseñador Heidam#eventhat::Designer Heidam#eventhat	4_C
 		mes "¡No me compadeces! Estoy muy consciente de mi apariencia, pero me gusta quién soy dentro.";
 		close;
 	}
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "Estoitem is useless to me! ¿Tienes?anything else?";
 	next;
 	mes "[Diseño Heidam]";
@@ -442,7 +442,7 @@ mal_in01,20,124,5	script	Diseñador Heidam#eventhat::Designer Heidam#eventhat	4_C
 				if (countitem(.@id) < 1)
 					continue;
 				mes "[Diseño Heidam]";
-				mes "Veo que tiene un ^31FF' + getitemname(.@id) + '^000000. ¿Quieres cambiar esto por una caja de encantamiento de traje?";
+				mes "Veo que tiene un ^31FF" + getitemname(.@id) + "^000000. ¿Quieres cambiar esto por una caja de encantamiento de traje?";
 				next;
 				switch( select( "Cambio", "Look for something else", "Para. Exchanging" ) ) {
 				case 1:
@@ -1046,7 +1046,7 @@ mal_in01,22,113,3	script	Aver De Dosh#cos_ect	4_WHITETIGER,{
 	setarray .@card[0], getequipcardid(.@part, 0), getequipcardid(.@part, 1), getequipcardid(.@part, 2), getequipcardid(.@part, 3);
 
 	mes "[Aver De Dosh]";
-	mes "Vaya. Este ^0000FF' + getitemname(.@equip_id) + '^000000!!! looks great on you!!";
+	mes "Vaya. Este ^0000FF" + getitemname(.@equip_id) + "^000000!!! looks great on you!!";
 	mes "¿Qué tipo de piedra quieres usar para la actualización?";
 	next;
 	if (.@part == EQI_COSTUME_HEAD_TOP)
@@ -1375,7 +1375,7 @@ mal_in01,20,107,3	script	Lace La Zard#cos_ect	4_FROG,{
 	setarray .@card[0], getequipcardid(.@part, 0), getequipcardid(.@part, 1), getequipcardid(.@part, 2), getequipcardid(.@part, 3);
 
 	mes "[Lace La Zard]";
-	mes "recuperará.' + getitemname(.@equip_id) + '^000000!!! You got some taste right there, don't you?";
+	mes "recuperará." + getitemname(.@equip_id) + "^000000!!! You got some taste right there, don't you?";
 	mes "¡Genial! ¡Estoy completamente listo para esta actualización!";
 	next;
 	setarray .@data$[0],
@@ -1439,7 +1439,7 @@ mal_in01,20,107,3	script	Lace La Zard#cos_ect	4_FROG,{
 	}
 	mes " . Precaución !!!^000000";
 	mes "^ff0000Estoupgrade puede fallar.^000";
-	mes "^ff0000 Si el artículo ya tiene un encanto, se restablecerá y sólo el' + .@data$[.@s+2] + ' will be returned.^000000";
+	mes "^ff0000 Si el artículo ya tiene un encanto, se restablecerá y sólo el" + .@data$[.@s+2] + " will be returned.^000000";
 	mes "^ff0000¿Estás seguro de actualizar este artículo? ^000000";
 	next;
 	if (select( "Sí", "No." ) == 2) {

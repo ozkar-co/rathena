@@ -44,7 +44,7 @@ OnRecvCastle2:
 		monster strnpcinfo(2),0,0,"Tower Keeper",1270,4;
 	}
 	if (getcastledata(strnpcinfo(2),CD_ENABLED_KAFRA) < 1)
-		disablenpc "Empleada Kafra#"+substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
+		disablenpc "Kafra Employee#"+substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
 	end;
 
 OnAgitStart2:
@@ -73,7 +73,7 @@ OnGuildBreak:
 	if (strnpcinfo(2) == "template") end;
 	killmonster strnpcinfo(2),"gard1#"+strnpcinfo(2)+"::OnGuardianDied";
 	killmonster strnpcinfo(2),"gard2#"+strnpcinfo(2)+"::OnGuardianDied";
-	disablenpc "Empleada Kafra#"+substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
+	disablenpc "Kafra Employee#"+substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
 	setcastledata strnpcinfo(2),CD_GUILD_ID,0;
 	sleep 7000;
 	announce "La base del gremio ["+getcastlename(strnpcinfo(2))+"] ha sido abandonada.",0;
@@ -478,7 +478,7 @@ OnTreasureDied:
 				mes "déjala quedarse con nosotros.";
 				close;
 			}
-			disablenpc "Empleada Kafra#"+strnpcinfo(2);
+			disablenpc "Kafra Employee#"+strnpcinfo(2);
 			setcastledata strnpcinfo(4),CD_ENABLED_KAFRA,0;
 			mes "[ Mayordomo ]";
 			mes "Ese Kafra empleado";
@@ -514,7 +514,7 @@ OnTreasureDied:
 					close;
 				}
 				set Zeny, Zeny-10000;
-				enablenpc "Empleada Kafra#"+strnpcinfo(2);
+				enablenpc "Kafra Employee#"+strnpcinfo(2);
 				setcastledata strnpcinfo(4),CD_ENABLED_KAFRA,1;
 				mes "[ Mayordomo ]";
 				mes "Muy bien. hemos formado";
@@ -619,7 +619,7 @@ OnStartArena:
 	for(set .@i,CD_INVESTED_ECONOMY; .@i<CD_ENABLED_GUARDIAN00; set .@i,.@i+1)
 		setcastledata strnpcinfo(4),.@i,0;
 	// Disable Kafra
-	disablenpc "Empleada Kafra#"+strnpcinfo(2);
+	disablenpc "Kafra Employee#"+strnpcinfo(2);
 
 	announce "El castillo ["+getguildname(.@GID)+"] gremio conquistó el ["+.@region$+" "+charat(strnpcinfo(2),3)+"] fortaleza de"+getcastlename(strnpcinfo(4))+"!",bc_all|bc_woe;
 	mapannounce strnpcinfo(4),"¡El Emperium ha sido destruido!",bc_map,"0x00FF00",FW_NORMAL,20,0,40;
@@ -808,11 +808,11 @@ OnStartArena:
 					mes .@n$;
 					mes "Nuestro estado de defensa es...";
 					setarray .@status$[0],"^4D4DFFOperational","^FF0000Destroyed","^008000Repairing";
-					mes "1a Piedra Guardian: "+.@status$[getd('$agit_"+strnpcinfo(2)+"[0]')]+"^000000";
-					mes "2a Piedra Guardian: "+.@status$[getd('$agit_"+strnpcinfo(2)+"[1]')]+"^000000";
-					mes "Primera puerta de la fortaleza:"+.@status$[getd('$agit_"+strnpcinfo(2)+"[2]')]+"^000000";
-					mes "Segunda puerta de la fortaleza:"+.@status$[getd('$agit_"+strnpcinfo(2)+"[3]')]+"^000000";
-					mes "Tercera puerta de la fortaleza:"+.@status$[getd('$agit_"+strnpcinfo(2)+"[4]')]+"^000000";
+					mes "1a Piedra Guardian: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[0]")]+"^000000";
+					mes "2a Piedra Guardian: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[1]")]+"^000000";
+					mes "Primera puerta de la fortaleza:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[2]")]+"^000000";
+					mes "Segunda puerta de la fortaleza:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[3]")]+"^000000";
+					mes "Tercera puerta de la fortaleza:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[4]")]+"^000000";
 					close;
 				case 3:
 					mes .@n$;

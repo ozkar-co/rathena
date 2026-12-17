@@ -728,7 +728,7 @@ OnInit:
 			mes "[Guide]";
 			mes "Sin embargo, no puedes recibir";
 			mes "cualquier punto si supera el";
-			mes "límite de puntos.' + my_point + ' Turbo Track points.";
+			mes "límite de puntos." + my_point + " Turbo Track points.";
 		} 
 		set tt_rank,tt_rank+1;
 		next;
@@ -861,7 +861,7 @@ OnInit:
 			next;
 			mes "[Guide]";
 			mes "¿Qué haces?";
-			mes "Piensa,' + strcharinfo(0) +"?";
+			mes "Piensa," + strcharinfo(0) +"?";
 			mes "Gloria puedes ser tuya si";
 			mes "¡Puedes lograr la victoria!";
 		}
@@ -906,7 +906,7 @@ OnInit:
 				mes "para que pueda decirte";
 				mes "cuántos puntos de pista Turbo";
 				set my_point,tt_point;
-				mes "Tienes un total de' + my_point + ' Turbo Track Points, "+ strcharinfo(0) +".";
+				mes "Tienes un total de" + my_point + " Turbo Track Points, "+ strcharinfo(0) +".";
 			}
 				next;
 				mes "[Guide]";
@@ -1644,10 +1644,10 @@ turbo_room,102,117,3	script	Hall of Honor#tt	857,{
 	mes "^2F4F4FTurbo Track Hall of Honor^000000";
 	mes " ";
 	mes "El primero:";
-	mes "^4d4dff' + $ttnames$[7] + '^000000";
+	mes "^4d4dff" + $ttnames$[7] + "^000000";
 	mes " ";
 	mes "El último:";
-	mes "^4d4dff' + $ttnames$[8] + '^000000";
+	mes "^4d4dff" + $ttnames$[8] + "^000000";
 	close;
 }
 
@@ -1656,40 +1656,40 @@ turbo_room,77,115,5	script	Solo Mode#tt::TurboSoloNames	857,{
 	mes " ";
 	mes "El mejor jugador";
 	mes "in Solo Mode...";
-	mes "^4d4dff' + $ttnames$[0] + '^000000 !";
+	mes "^4d4dff" + $ttnames$[0] + "^000000 !";
 	close;
 }
 
 turbo_room,87,114,5	script	Normal Mode Record#tt::TurboNormalNames	857,{
 	mes "<<Recent Top Players>>";
 	mes "Winners of Normal Mode - 4 Person";
-	mes "^4d4dff' + $ttnames$[1] + '^000000";
+	mes "^4d4dff" + $ttnames$[1] + "^000000";
 	mes "Winners of Normal Mode - 8 Person";
-	mes "^4d4dff' + $ttnames$[2] + '^000000";
+	mes "^4d4dff" + $ttnames$[2] + "^000000";
 	mes "Winners of Normal Mode - 16 Person";
-	mes "^4d4dff' + $ttnames$[3] + '^000000";
+	mes "^4d4dff" + $ttnames$[3] + "^000000";
 	close;
 }
 
 turbo_room,112,114,3	script	Expert Mode Record::TurboExpertNames	857,{
 	mes "<<Recent Top Players>>";
 	mes "Winners of Expert Mode - 4 Person";
-	mes "^4d4dff' + $ttnames$[4] + '^000000";
+	mes "^4d4dff" + $ttnames$[4] + "^000000";
 	mes "Winners of Expert Mode - 8 Person";
-	mes "^4d4dff' + $ttnames$[5] + '^000000";
+	mes "^4d4dff" + $ttnames$[5] + "^000000";
 	mes "Winners of Expert Mode - 16 Person";
-	mes "^4d4dff' + $ttnames$[6] + '^000000";
+	mes "^4d4dff" + $ttnames$[6] + "^000000";
 	close;
 }
 
 turbo_room,97,117,5	script	Hall of Honor#tt2	857,{
 	mes "^2F4F4FTurbo Track Hall of Honor^000000";
 	mes " ";
-	mes "1st: ^4d4dff' + $ttnames$[9] + '^000000";
-	mes "2nd: ^4d4dff' + $ttnames$[10] + '^000000";
-	mes "3rd: ^4d4dff' + $ttnames$[11] + '^000000";
-	mes "4th: ^4d4dff' + $ttnames$[12] + '^000000";
-	mes "5th: ^4d4dff' + $ttnames$[13] + '^000000";
+	mes "1st: ^4d4dff" + $ttnames$[9] + "^000000";
+	mes "2nd: ^4d4dff" + $ttnames$[10] + "^000000";
+	mes "3rd: ^4d4dff" + $ttnames$[11] + "^000000";
+	mes "4th: ^4d4dff" + $ttnames$[12] + "^000000";
+	mes "5th: ^4d4dff" + $ttnames$[13] + "^000000";
 	close;
 }
 
@@ -1710,9 +1710,9 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 	if (tt_point < 10) {
 		mes "[Item Exchange Helper]";
 		mes "Buenos días,";
-		mes "' + strcharinfo(0) + '.";
+		mes "" + strcharinfo(0) + ".";
 		mes "Tienes un total de";
-		mes "' + tt_point + ' Turbo Track Points.";
+		mes "" + tt_point + " Turbo Track Points.";
 		next;
 		mes "[Item Exchange Helper]";
 		mes "Si tienes al menos";
@@ -1750,9 +1750,9 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 	else {
 		mes "[Item Exchange Helper]";
 		mes "Buenos días,";
-		mes "' + strcharinfo(0) + '.";
+		mes "" + strcharinfo(0) + ".";
 		mes "Tienes un total de";
-		mes "' + tt_point + ' Turbo Track Points.";
+		mes "" + tt_point + " Turbo Track Points.";
 		mes "¿Te gustaría cambiar?";
 		mes "¿Estos puntos para los artículos?";
 		next;
@@ -2122,17 +2122,17 @@ turbo_room,106,117,3	script	Point Manager#tt	833,{
 	switch(select("Check Points:Convert Points:^660000Conversion Info^000000")) {
 	case 1:
 		mes "[Turbo Track Point Manager]";
-		mes "' + strcharinfo(0) + ',";
+		mes "" + strcharinfo(0) + ",";
 		mes "Tú tienes actualmente";
-		mes "' + tt_point + ' Turbo Track Points";
-		mes "y' + arena_point + ' Arena Points.";
+		mes "" + tt_point + " Turbo Track Points";
+		mes "y" + arena_point + " Arena Points.";
 		close;
 	case 2:
 		mes "[Turbo Track Point Manager]";
-		mes "' + strcharinfo(0) + ',";
+		mes "" + strcharinfo(0) + ",";
 		mes "Tú tienes actualmente";
-		mes "' + tt_point + ' Turbo Track Points";
-		mes "y' + arena_point + ' Arena Points.";
+		mes "" + tt_point + " Turbo Track Points";
+		mes "y" + arena_point + " Arena Points.";
 		next;
 		mes "[Turbo Track Point Manager]";
 		mes "Seleccione entre las siguientes conversiones Arena Point. Al convertir más que";
@@ -2192,18 +2192,18 @@ turbo_room,106,117,3	script	Point Manager#tt	833,{
 					mes "[Turbo Track Point Manager]";
 					mes "Te has convertido.";
 					mes "10 puntos de Arena en";
-					mes "Turbo Track Points ' + .@input + ' times.";
-					mes "A total of ' + .@want_point1 + ' Arena Points";
+					mes "Turbo Track Points " + .@input + " times.";
+					mes "A total of " + .@want_point1 + " Arena Points";
 					mes "se ha convertido en";
-					mes "' + .@want_point +" Turbo Track Points.";
+					mes "" + .@want_point +" Turbo Track Points.";
 					set arena_point,.@my_arena_all; //arena_point
 					set tt_point,.@my_turbo_all;
 					next;
 					mes "[Turbo Track Point Manager]";
-					mes "' + strcharinfo(0) + ',";
+					mes "" + strcharinfo(0) + ",";
 					mes "Ahora tienes";
-					mes "^00688B' + tt_point + '^000000 Turbo Track Points";
-					mes "^4682B4' + arena_point + '^000000 Arena Points.";
+					mes "^00688B" + tt_point + "^000000 Turbo Track Points";
+					mes "^4682B4" + arena_point + "^000000 Arena Points.";
 					mes "Gracias por tu patrocinio.";
 					close;
 				}
@@ -2240,10 +2240,10 @@ S_ExchangePoints:
 		set tt_point,tt_point+getarg(2);
 		next;
 		mes "[Turbo Track Point Manager]";
-		mes "' + strcharinfo(0) + ',";
+		mes "" + strcharinfo(0) + ",";
 		mes "Ahora tienes";
-		mes "^00688B' + tt_point + '^000000 Turbo Track Points";
-		mes "^4682B4' + arena_point + '^000000 Arena Points.";
+		mes "^00688B" + tt_point + "^000000 Turbo Track Points";
+		mes "^4682B4" + arena_point + "^000000 Arena Points.";
 		mes "Gracias por tu patrocinio.";
 		close;
 	}

@@ -20,12 +20,12 @@ function	script	F_JunoSodaGate	{
 	if (countitem(1000374) < 1) {
 		mes .@npc_name$;
 		mes "Uff... Estoy agotado y tengo una sed horrible.";
-		mes "Si me trajeras una ' + .@item_name$ + ', te estaría muy agradecido.";
+		mes "Si me trajeras una " + .@item_name$ + ", te estaría muy agradecido.";
 		close;
 	}
 	delitem 1000374,1;	// Brilliant_Soda
 	mes .@npc_name$;
-	mes "¡Ah, ' + .@item_name$ + '! Justo lo que necesitaba...";
+	mes "¡Ah, " + .@item_name$ + "! Justo lo que necesitaba...";
 	mes "Ya estoy recuperado. Ahora sí vuelvo al trabajo.";
 	mes "¿Te interesaría ayudarme?";
 	return;
@@ -47,7 +47,7 @@ rachel,142,155,3	script	Máquina de Agua Carbonatada#ra	4_VENDING_MACHINE2,{
 	.@item_name$ = getitemname(1000374);
 
 	mes "[Máquina de Agua Carbonatada]";
-	mes "¿Sed? Un vaso bien frío de ' + .@item_name$ + ' te deja como nuevo.";
+	mes "¿Sed? Un vaso bien frío de " + .@item_name$ + " te deja como nuevo.";
 	mes "También alivia un poco el estómago, de propina.";
 	next;
 	mes "[Máquina de Agua Carbonatada]";
@@ -128,7 +128,7 @@ S_Menu:
 		return;
 	.@s = .@s * 5;
 	if (BaseLevel < getarg(.@s)) {
-		mes " - Disponible solo para niveles superiores a ' + getarg(.@s) + ' - ";
+		mes " - Disponible solo para niveles superiores a " + getarg(.@s) + " - ";
 		close;
 	}
 	if (Zeny < 10000) {
@@ -136,7 +136,7 @@ S_Menu:
 		close;
 	}
 	if (countitem(717) < 1) {
-		mes " - Necesitas 1 ' + getitemname(717) + '. - ";
+		mes " - Necesitas 1 " + getitemname(717) + ". - ";
 		close;
 	}
 	Zeny -= 10000;
@@ -157,7 +157,7 @@ function	script	F_JunoCityAssist	{
 	mes "Hay criaturas más feroces... o simplemente demasiadas.";
 	next;
 	mes .@npc_name$;
-	mes "Soy ' + .@who$ + '. Coordinamos examinadores por toda la República de Schwartzvald.";
+	mes "Soy " + .@who$ + ". Coordinamos examinadores por toda la República de Schwartzvald.";
 	mes "La sede principal está en Juno. Allá te darán más información.";
 	next;
 	switch( select( "Cuéntame más.", "¿Cómo puedo ayudar?", "Hasta luego." ) ) {
@@ -167,13 +167,13 @@ function	script	F_JunoCityAssist	{
 		mes "El trabajo bajo el sol deja sed y cansancio; a veces apenas pueden seguir hablando.";
 		next;
 		mes .@npc_name$;
-		mes "Si te cruzas con uno, una ' + .@item_name$ + ' bien fría les cae del cielo.";
+		mes "Si te cruzas con uno, una " + .@item_name$ + " bien fría les cae del cielo.";
 		mes "Y si quieres el panorama completo, ve a Juno.";
 		close;
 	case 2:
 		mes .@npc_name$;
 		mes "Tu ayuda nos vendría bien.";
-		mes "Pasa por la sede en Juno y, si sales al campo, no olvides llevarles a los examinadores una ' + .@item_name$ + '.";
+		mes "Pasa por la sede en Juno y, si sales al campo, no olvides llevarles a los examinadores una " + .@item_name$ + ".";
 		mes "Pobres: trabajan todo el día con sed.";
 		close;
 	case 3:
@@ -239,7 +239,7 @@ yuno,177,179,3	script	Asistente Avery#yu	4_M_CRU_HEAD,{
 		mes "Ellos viven en la ruta: sol, polvo y mucha sed.";
 		next;
 		mes .@npc_name$;
-		mes "Si sales a echarles una mano, una ' + .@item_name$ + ' bien fría les alegra el día.";
+		mes "Si sales a echarles una mano, una " + .@item_name$ + " bien fría les alegra el día.";
 		mes "Y si llegas cuando ya no dan abasto... unas cuantas más nunca sobran.";
 		close;
 	case 3:
@@ -249,10 +249,10 @@ yuno,177,179,3	script	Asistente Avery#yu	4_M_CRU_HEAD,{
 	}
 	mes .@npc_name$;
 	mes "Puedo acercarte a un examinador según tu nivel.";
-	mes "El viaje pide 1 ' + .@gem_name$ + ' y 10.000 zeny.";
+	mes "El viaje pide 1 " + .@gem_name$ + " y 10.000 zeny.";
 	next;
 	mes .@npc_name$;
-	mes "Y no olvides llevar una ' + .@item_name$ + ' bien fría: nuestros pobres examinadores trabajan todo el día bajo el sol.";
+	mes "Y no olvides llevar una " + .@item_name$ + " bien fría: nuestros pobres examinadores trabajan todo el día bajo el sol.";
 	next;
 	if (select( "Pagar y viajar.", "Ahora no." ) == 2) {
 		mes .@npc_name$;
@@ -266,7 +266,7 @@ yuno,177,179,3	script	Asistente Avery#yu	4_M_CRU_HEAD,{
 	}
 	if (countitem(717) < 1) {
 		mes .@npc_name$;
-		mes "Te falta 1 ' + .@gem_name$ + '.";
+		mes "Te falta 1 " + .@gem_name$ + ".";
 		close;
 	}
 	mes .@npc_name$;
@@ -332,7 +332,7 @@ ein_fild06,257,351,4	script	Examinador de Mapas Bast#yma	4_F_CHNDRESS1,{
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
-				mes "¿Dónde está ' + .@item_name$ + '? Jo, qué bien. Pensé que me darías unos tres.";
+				mes "¿Dónde está " + .@item_name$ + "? Jo, qué bien. Pensé que me darías unos tres.";
 				close;
 			}
 			delitem 1000374,3;	// Brilliant_Soda
@@ -444,13 +444,13 @@ gef_fild06,209,31,6	script	Examinador de Mapas Gefil#yma	4_M_MIDDLE,{
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
-				mes "No tienes ' + .@item_name$ + '. Solo tres bebidas.";
+				mes "No tienes " + .@item_name$ + ". Solo tres bebidas.";
 				close;
 			}
 			delitem 1000374,3;	// Brilliant_Soda
 			erasequest 5921;
 			mes .@npc_name$;
-			mes "¡Ah! ¿Acaso ' + .@item_name$ + ' está de moda estos días? Me lo beberé a gusto.";
+			mes "¡Ah! ¿Acaso " + .@item_name$ + " está de moda estos días? Me lo beberé a gusto.";
 			next;
 			npctalk "glup-glup-", "", bc_self;
 			specialeffect EF_FLASHER;
@@ -661,7 +661,7 @@ mal_dun01,141,126,4	script	Examinador de Mapas Mother One#yma	4_F_TAEKWON,{
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
-				mes "¿Qué? ¿Adónde se fueron mis 3 ' + .@item_name$ + '?";
+				mes "¿Qué? ¿Adónde se fueron mis 3 " + .@item_name$ + "?";
 				close;
 			}
 			delitem 1000374,3;	// Brilliant_Soda
@@ -772,7 +772,7 @@ hu_fild01,133,157,6	script	Examinador de Mapas Huf#yma	4_MAL_CAPTAIN,{
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
-				mes "¿No me vas a dar 3 ' + .@item_name$ + '?";
+				mes "¿No me vas a dar 3 " + .@item_name$ + "?";
 				close;
 			}
 			delitem 1000374,3;	// Brilliant_Soda
@@ -883,13 +883,13 @@ tur_dun01,159,46,4	script	Examinador de Mapas Tural#yma	4_M_BRZ_MAN1,{
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
-				mes "No tienes ' + .@item_name$ + '. Tienes que dar tres para quitar el cansancio.";
+				mes "No tienes " + .@item_name$ + ". Tienes que dar tres para quitar el cansancio.";
 				close;
 			}
 			delitem 1000374,3;	// Brilliant_Soda
 			erasequest 5923;
 			mes .@npc_name$;
-			mes "¡Oh! ' + .@item_name$ + '?! He oído que quien lo hizo ganó mucho dinero; me lo beberé a gusto.";
+			mes "¡Oh! " + .@item_name$ + "?! He oído que quien lo hizo ganó mucho dinero; me lo beberé a gusto.";
 			next;
 			npctalk "Guau.. qué emoción.", "", bc_self;
 			specialeffect EF_FLASHER;
@@ -994,7 +994,7 @@ ein_fild03,135,46,5	script	Examinador de Mapas Tailing#tailing	1_M_YOUNGKNIGHT,{
 			end;
 		}
 		if (countitem(1000374) < 3) {
-			mes " - Se necesitan 3 ' + .@item_name$ + '. - ";
+			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -1117,7 +1117,7 @@ lhz_fild03,167,344,3	script	Examinador de Mapas Modaka#madaka	4_F_JOB_KNIGHT,{
 			end;
 		}
 		if (countitem(1000374) < 3) {
-			mes " - Se necesitan 3 ' + .@item_name$ + '. - ";
+			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -1231,7 +1231,7 @@ tur_dun02,151,256,4	script	Examinador de Mapas Tidun#yma	4_M_NINJA_BLUE,{
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
-				mes "Creo que oí que dan 3 ' + .@item_name$ + ', pero debí oír mal.";
+				mes "Creo que oí que dan 3 " + .@item_name$ + ", pero debí oír mal.";
 				close;
 			}
 			delitem 1000374,3;	// Brilliant_Soda
@@ -1335,7 +1335,7 @@ tur_dun03,125,186,6	script	Examinador de Mapas Tsensor#yma	4_M_SIT_NOVICE,{
 		case 1:
 			if (countitem(1000374) < 3) {
 				mes .@npc_name$;
-				mes "Jaja.. Qué caro es ' + .@item_name$ + ', no puedo darte tres.";
+				mes "Jaja.. Qué caro es " + .@item_name$ + ", no puedo darte tres.";
 				close;
 			}
 			delitem 1000374,3;	// Brilliant_Soda
@@ -1447,7 +1447,7 @@ ra_fild12,50,219,1	script	Examinador de Mapas Chakari#chakari	4_F_JOB_ASSASSIN,{
 			end;
 		}
 		if (countitem(1000374) < 3) {
-			mes " - Se necesitan 3 ' + .@item_name$ + '. - ";
+			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -1568,7 +1568,7 @@ ice_dun01,161,13,3	script	Examinador de Mapas Dove#dove123	8_F_GIRL,{
 			end;
 		}
 		if (countitem(1000374) < 3) {
-			mes " - Se necesitan 3 ' + .@item_name$ + '. - ";
+			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -1691,7 +1691,7 @@ ra_fild08,163,47,5	script	Examinador de Mapas Lucia#rsia	4_F_04,{
 			end;
 		}
 		if (countitem(1000374) < 3) {
-			mes " - Se necesitan 3 ' + .@item_name$ + '. - ";
+			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -1817,13 +1817,13 @@ ra_fild04,274,69,5	script	Examinador de Mapas Sukumari#85	4_M_MOC_SOLDIER,{
 		}
 		if (countitem(1000374) < 3) {
 			mes .@npc_name$;
-			mes "Necesito 3 ' + .@item_name$ + '.";
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
 		erasequest 8667;
 		mes .@npc_name$;
-		mes "¡Oh, mi favorito: ' + .@item_name$ + '!";
+		mes "¡Oh, mi favorito: " + .@item_name$ + "!";
 		mes "¿Puedo quedármelo? ¡Gracias!";
 		mes "Glup, glup, glup...";
 		next;
@@ -1938,7 +1938,7 @@ ve_fild07,158,354,3	script	Examinador de Mapas Shevko#chevco	2_M_DYEINGER,{
 			end;
 		}
 		if (countitem(1000374) < 3) {
-			mes " - Se necesitan 3 ' + .@item_name$ + '. - ";
+			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -2064,13 +2064,13 @@ ra_fild03,368,183,5	script	Examinador de Mapas Lauren#85	4_M_MOC_SOLDIER,{
 		}
 		if (countitem(1000374) < 3) {
 			mes .@npc_name$;
-			mes "Necesito 3 ' + .@item_name$ + '.";
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
 		erasequest 8664;
 		mes .@npc_name$;
-		mes "¡Oh, mi favorito: ' + .@item_name$ + '!";
+		mes "¡Oh, mi favorito: " + .@item_name$ + "!";
 		mes "¿Puedo quedármelo? ¡Gracias!";
 		mes "Glup, glup, glup...";
 		next;
@@ -2183,13 +2183,13 @@ ra_fild05,48,356,5	script	Examinador de Mapas Valenzela#85	4_M_MOC_SOLDIER,{
 		}
 		if (countitem(1000374) < 3) {
 			mes .@npc_name$;
-			mes "Necesito 3 ' + .@item_name$ + '.";
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
 		erasequest 8670;
 		mes .@npc_name$;
-		mes "¡Oh, mi favorito: ' + .@item_name$ + '!";
+		mes "¡Oh, mi favorito: " + .@item_name$ + "!";
 		mes "¿Puedo quedármelo? ¡Gracias!";
 		mes "Glup, glup, glup...";
 		next;
@@ -2302,13 +2302,13 @@ ra_fild01,224,319,5	script	Examinador de Mapas Ciara#85	4_M_MOC_SOLDIER,{
 		}
 		if (countitem(1000374) < 3) {
 			mes .@npc_name$;
-			mes "Necesito 3 ' + .@item_name$ + '.";
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
 		erasequest 8661;
 		mes .@npc_name$;
-		mes "¡Oh, mi favorito: ' + .@item_name$ + '!";
+		mes "¡Oh, mi favorito: " + .@item_name$ + "!";
 		mes "¿Puedo quedármelo? ¡Gracias!";
 		mes "Glup, glup, glup...";
 		next;
@@ -2422,7 +2422,7 @@ ve_fild01,354,280,3	script	Examinador de Mapas Yirun Seo#suiroon	4_F_SISTER,{
 			end;
 		}
 		if (countitem(1000374) < 3) {
-			mes " - Se necesitan 3 ' + .@item_name$ + '. - ";
+			mes " - Se necesitan 3 " + .@item_name$ + ". - ";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
@@ -2549,13 +2549,13 @@ ve_fild04,52,242,5	script	Examinador de Mapas Rana#85	4_M_MOC_SOLDIER,{
 		}
 		if (countitem(1000374) < 3) {
 			mes .@npc_name$;
-			mes "Necesito 3 ' + .@item_name$ + '.";
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
 		erasequest 8676;
 		mes .@npc_name$;
-		mes "¡Oh, mi favorito: ' + .@item_name$ + '!";
+		mes "¡Oh, mi favorito: " + .@item_name$ + "!";
 		mes "¿Puedo quedármelo? ¡Gracias!";
 		mes "Glup, glup, glup...";
 		next;
@@ -2716,13 +2716,13 @@ ra_fild06,292,39,5	script	Examinador de Mapas Kantu#85	4_M_MOC_SOLDIER,{
 		}
 		if (countitem(1000374) < 3) {
 			mes .@npc_name$;
-			mes "Necesito 3 ' + .@item_name$ + '.";
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
 		erasequest 8673;
 		mes .@npc_name$;
-		mes "¡Oh, mi favorito: ' + .@item_name$ + '!";
+		mes "¡Oh, mi favorito: " + .@item_name$ + "!";
 		mes "¿Puedo quedármelo? ¡Gracias!";
 		next;
 		specialeffect EF_FLASHER;
@@ -2856,13 +2856,13 @@ ve_fild03,348,230,5	script	Examinador de Mapas Dew#85	4_M_MOC_SOLDIER,{
 		}
 		if (countitem(1000374) < 3) {
 			mes .@npc_name$;
-			mes "Necesito 3 ' + .@item_name$ + '.";
+			mes "Necesito 3 " + .@item_name$ + ".";
 			close;
 		}
 		delitem 1000374,3;	// Brilliant_Soda
 		erasequest 8679;
 		mes .@npc_name$;
-		mes "¡Oh, mi favorito: ' + .@item_name$ + '!";
+		mes "¡Oh, mi favorito: " + .@item_name$ + "!";
 		mes "¿Puedo quedármelo? ¡Gracias!";
 		mes "Glup, glup, glup...";
 		next;

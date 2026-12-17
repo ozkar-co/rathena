@@ -16,7 +16,7 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 		end;
 	}
 	mes "[Gestor Ítems Templo]";
-	mes "Si tienes 1 cd' + getitemname(28387) + '^000000 and a ^0000cd' + getitemname(25088) + '^000000, I will grant you the power of the Goddess.";
+	mes "Si tienes 1 cd" + getitemname(28387) + "^000000 and a ^0000cd" + getitemname(25088) + "^000000, I will grant you the power of the Goddess.";
 	next;
 	mes "[Gestor Ítems Templo]";
 	mes "Haré un buen trabajo. Vete.";
@@ -70,13 +70,13 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 		mes "[Gestor Ítems Templo]";
 		mes "Y la persuasión fue sorprendentemente convincente.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¿Cuál es el poder de la diosa?";
 		next;
 		mes "[Gestor Ítems Templo]";
 		mes "Cuando entré por primera vez en el sueño del Papa, me sorprendió.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¿Por qué?";
 		next;
 		mes "[Gestor Ítems Templo]";
@@ -102,7 +102,7 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 		mes "[Gestor Ítems Templo]";
 		mes "Por cierto. Cuando me desperté de mi sueño, tuve el collar del sacerdote del santuario y el extraño fragmento aún en mis manos. ¿Qué piensas?";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Increíble.";
 		next;
 		mes "[Gestor Ítems Templo]";
@@ -140,7 +140,7 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 		mes "[Gestor Ítems Templo]";
 		mes "Más que eso, el collar del sacerdote no podía aguantar, así que todos los elementos que he reunido fueron destruidos. Todavía estoy trabajando en ello, así que seguro que algún día tendré éxito.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Entonces, dame un resumen de tres líneas.";
 		next;
 		mes "[Gestor Ítems Templo]";
@@ -155,13 +155,13 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 		mes "[Gestor Ítems Templo]";
 		mes "¡Eso es!";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Gracias.";
 		next;
 		mes "[Gestor Ítems Templo]";
 		mes "¿Te gustaría? hear it one more time?";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Oh no, es suficiente. Está bien.";
 		next;
 		mes "[Gestor Ítems Templo]";
@@ -187,7 +187,7 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 
 		if (.@itemid != 28387) {
 			mes "[Gestor Ítems Templo]";
-			mes "¡Espera! Ese no es el ^0000cd' + mesitemlink(28387, false) + '^000000, is it? Can you check it again?";
+			mes "¡Espera! Ese no es el ^0000cd" + mesitemlink(28387, false) + "^000000, is it? Can you check it again?";
 			close;
 		}
 		.@card = getequipcardid(.@part,3);
@@ -208,10 +208,10 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 			setarray .@enhance_s[0],29122,29124,29126;
 
 			mes "[Gestor Ítems Templo]";
-			mes "Tú ha seleccionado el' + .@enhance_n$[.@s] + ' enchantment.";
+			mes "Tú ha seleccionado el" + .@enhance_n$[.@s] + " enchantment.";
 			mes "Por favor, la clase";
-			mes "' + mesitemlink(.@enhance_a[.@s], false) + '";
-			mes "' + mesitemlink(.@enhance_s[.@s], false) + '";
+			mes "" + mesitemlink(.@enhance_a[.@s], false) + "";
+			mes "" + mesitemlink(.@enhance_s[.@s], false) + "";
 			next;
 			switch( select( "Una clase", "S Class" ) ) {
 			case 1:
@@ -226,7 +226,7 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 				break;
 			}
 			mes "[Gestor Ítems Templo]";
-			mes "El collar se encantará con el' + mesitemlink(.@enchant, false) + '";
+			mes "El collar se encantará con el" + mesitemlink(.@enchant, false) + "";
 			mes "¿Está seguro de proceder con este proceso de encantamiento?";
 			next;
 			if (select( "No, tiempo para considerar.","Sí, please proceed." ) == 1)
@@ -235,19 +235,19 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 
 			mes "[Gestor Ítems Templo]";
 			if (!getequipisequiped(.@part) || isequipped(28387) < 1) {
-				mes "No llevas puesto el' + mesitemlink(28387, false) + '...!";
+				mes "No llevas puesto el" + mesitemlink(28387, false) + "...!";
 				close;
 			}
 			if (.@enchant == .@card) {
-				mes "Tu' + mesitemlink(28387, false) + ' already has an enchant.";
+				mes "Tu" + mesitemlink(28387, false) + " already has an enchant.";
 				close;
 			}
 			if (countitem(25088) < .@cost) {
-				mes "No has traído suficiente.' + mesitemlink(25088, false) + '!";
+				mes "No has traído suficiente." + mesitemlink(25088, false) + "!";
 				close;
 			}
 			if (.@class == 2 && (.@enchant == 29122 && .@card != 29121 || .@enchant == 29124 && .@card != 29123 || .@enchant == 29126 && .@card != 29125)) {
-				mes "Necesitas tener tu collar encantado con' + mesitemlink(.@enhance_a[.@s], false) + ' first.";
+				mes "Necesitas tener tu collar encantado con" + mesitemlink(.@enhance_a[.@s], false) + " first.";
 				close;
 			}
 			specialeffect2 182;
@@ -275,7 +275,7 @@ rachel,177,139,3	script	Gestor Ítems Templo#0hmoon::Temple Item Manager#0hmoon	4
 	mes "[Gestor Ítems Templo]";
 	mes "¿Por qué no tomas el tiempo conmigo para hablar de sueños, ciencia y diosa?";
 	next;
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "Bueno, estoy ocupado así que...";
 	next;
 	mes "[Gestor Ítems Templo]";

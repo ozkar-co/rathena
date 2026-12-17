@@ -638,7 +638,7 @@ prt_in,172,109,0	script	Un Archivo#megin1::A File#megin1	111,{
 	}
 	else if (god_eremes < 7) {
 		mes "[Bibliotecario Jekan]";
-		mes "Lo lamento"+((Sex == SEX_MALE)?'señor':'ma'am')+",";
+		mes "Lo lamento"+((Sex == SEX_MALE)?"señor":"señora")+",";
 		mes "pero se requiere autorización especial para navegar por esa sección. De lo contrario, está fuera de límites.";
 		close;
 	}
@@ -939,11 +939,11 @@ prt_in,172,106,0	script	Bibliotecario#megin::Librarian#megin	833,{
 					mes "[Bibliotecario Jekan]";
 					mes "Mmm. Realmente no tengo permitido revelar ninguna información relacionada con ese archivo. Lo siento por eso.";
 					next;
-					mes "[' + strcharinfo(0) + ']";
+					mes "[" + strcharinfo(0) + "]";
 					mes "pero no es";
 					mes "el archivo sobre...";
 					input @str$;
-					mes "^0000FF' + @str$ + '?";
+					mes "^0000FF" + @str$ + "?";
 					next;
 					if (@str$ == "the 1st squad's final mission") {
 						mes "[Bibliotecario Jekan]";
@@ -993,11 +993,11 @@ prt_in,172,106,0	script	Bibliotecario#megin::Librarian#megin	833,{
 				mes "[Bibliotecario Jekan]";
 				mes "Hmm... Se supone que no debo revelar nada relacionado con el archivo.";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "¿No es el archivo...?";
 				input @str$;
-				mes "[' + strcharinfo(0) + ']";
-				mes "^0000FF' + @str$ + '?";
+				mes "[" + strcharinfo(0) + "]";
+				mes "^0000FF" + @str$ + "?";
 				next;
 				mes "[Bibliotecario Jekan]";
 				mes "Tal vez...";
@@ -1807,8 +1807,8 @@ morocc_in,146,179,0	script	Empleado#megin1::Employee#megin1	66,{
 			next;
 			input @str$;
 			if (@str$ == "Cuaque Donon" || @str$ == "Cuaque" || @str$ == "Donon") {
-				mes "[' + strcharinfo(0) + ']";
-				mes "¿Conoces a una persona llamada' + @str$ + ' ...?";
+				mes "[" + strcharinfo(0) + "]";
+				mes "¿Conoces a una persona llamada" + @str$ + " ...?";
 				if (god_eremes == 18) {
 					mes "[Empleado de la Posada]";
 					mes "no creo";

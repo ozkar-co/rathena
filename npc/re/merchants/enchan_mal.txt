@@ -354,7 +354,7 @@ L_Socket:
 
 	if (.@select == 1) {
 		mes "[Mayomayo]";
-		mes "^0000ff' + .@equip_name$ + '^000000! ¿Quieres encantar este equipo? ¿Cómo pagarás?";
+		mes "^0000ff" + .@equip_name$ + "^000000! ¿Quieres encantar este equipo? ¿Cómo pagarás?";
 		next;
 
 		.@enccost = getarg(0);
@@ -398,7 +398,7 @@ L_Socket:
 		case 4:	// Agrade_Coin
 		case 5:	// Anger_Seagod
 			mes "[Mayomayo]";
-			mes "Cuando usas el' + getitemname(.@coin[.@coin_select]) + ', you can choose the enchant type.";
+			mes "Cuando usas el" + getitemname(.@coin[.@coin_select]) + ", you can choose the enchant type.";
 			next;
 			switch( select( "Para.", "Short Rango Type", "Long Rango Type", "Caster Type") ) {
 			case 1:
@@ -429,7 +429,7 @@ L_Socket:
 			close;
 		}
 		mes "[Mayomayo]";
-		mes "Estoy tratando de...' + .@str$ + ' enchant. ^ff0000It will not touch previous refinement and cards. Also, the equipment will not be destroyed.^000000 Can I continue?";
+		mes "Estoy tratando de..." + .@str$ + " enchant. ^ff0000It will not touch previous refinement and cards. Also, the equipment will not be destroyed.^000000 Can I continue?";
 		next;
 		if (select( "Volveré más tarde.", "Por favor, continúa." ) == 1) {
 			mes "[Mayomayo]";
@@ -631,7 +631,7 @@ L_Socket:
 		}
 		specialeffect2 EF_REPAIRWEAPON;
 		mes "[Mayomayo]";
-		mes "Le encanta ^990000slot' + .@socket + '^000000 of this equipment.";
+		mes "Le encanta ^990000slot" + .@socket + "^000000 of this equipment.";
 		delitem .@coin[.@coin_select], .@total[.@coin_select];
 		delequip EQI_HAND_R;
 

@@ -58,7 +58,7 @@
 
 // Notices in the old Hunter Guild.
 //============================================================
-in_hunter,99,99,4	script	Info cazador#hnt::Hunter Info#hnt	727,{
+in_hunter,99,99,4	script	Info cazador#hnt::HntNotice	727,{
 	mes "============ Aviso ============";
 	mes "Nos gustaría informar que el HunterJob Change Location";
 	mes "ha sido trasladado a^ff0000Hugel^000000en la República Schwarzwald.";
@@ -146,7 +146,7 @@ hu_in01,386,373,4	script	Gremio cazadores#hnt::Hunter Guildsman#hnt	727,{
 	}
 	else if (BaseJob == Job_Hunter) {
 		mes "[Cazador a Sherin]";
-		mes "Oh ~' + strcharinfo(0) + '!!";
+		mes "Oh ~" + strcharinfo(0) + "!!";
 		mes "Mucho tiempo sin ver ¿Qué te trae aquí? ¿Tu Falcon escapó o algo así?";
 		next;
 		mes "[Cazador a Sherin]";
@@ -456,12 +456,12 @@ hu_in01,386,373,4	script	Gremio cazadores#hnt::Hunter Guildsman#hnt	727,{
 hu_in01,382,382,4	script	Recepcionista gremio#hnt::Guild Receptionist#hnt	732,{
 	if (HNTR_Q == 2) {
 		mes "[Recepcionista del Gremio]";
-		mes "Saludos. Me llaman... ^660000The Demon Cazador^000000. Soy el encargado de procesar las solicitudes. Tu nombre es...' + strcharinfo(0) + ', ¿correcto?";
+		mes "Saludos. Me llaman... ^660000The Demon Cazador^000000. Soy el encargado de procesar las solicitudes. Tu nombre es..." + strcharinfo(0) + ", ¿correcto?";
 		next;
 		if (select( "Sí, eso es correcto.", "Nope~~(heeheehee)" ) == 2) {
 			mes "[Demonio Hunter]";
 			mes "Oye, deja de hacer tonterías.";
-			mes "Tu nombre es' + strcharinfo(0) + ', ¿bien?";
+			mes "Tu nombre es" + strcharinfo(0) + ", ¿bien?";
 			next;
 			if (select("Sí...", "Jejeje. Te sigo diciendo que no lo es~~") == 2) {
 				mes "[Demonio Hunter]";
@@ -517,7 +517,7 @@ hu_in01,382,382,4	script	Recepcionista gremio#hnt::Guild Receptionist#hnt	732,{
 			break;
 		}
 		mes "[Demonio Hunter]";
-		mes "Mmm. ^660000' + .@items[1] + ' ' + getitemname(.@items[0]) + '^000000 para usar para puntas de flecha. ^660000' + .@items[3] + ' ' + getitemname(.@items[2]) + '^000000 para usar aquí y allá. Y ^660000' + .@items[5] + ' ' + getitemname(.@items[4]) + '^000000 por favor.";
+		mes "Mmm. ^660000" + .@items[1] + " " + getitemname(.@items[0]) + "^000000 para usar para puntas de flecha. ^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000 para usar aquí y allá. Y ^660000" + .@items[5] + " " + getitemname(.@items[4]) + "^000000 por favor.";
 		HNTR_Q = .@items[6];
 		next;
 		mes "[Demonio Hunter]";
@@ -600,9 +600,9 @@ hu_in01,382,382,4	script	Recepcionista gremio#hnt::Guild Receptionist#hnt	732,{
 		next;
 		mes "[Demonio Hunter]";
 		mes "Los elementos que necesitas son";
-		mes "^660000' + .@items[1] + ' ' + getitemname(.@items[0]) + '^000000,";
-		mes "^660000' + .@items[3] + ' ' + getitemname(.@items[2]) + '^000000 y";
-		mes "^660000' + .@items[5] + ' ' + getitemname(.@items[4]) + '^000000.";
+		mes "^660000" + .@items[1] + " " + getitemname(.@items[0]) + "^000000,";
+		mes "^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000 y";
+		mes "^660000" + .@items[5] + " " + getitemname(.@items[4]) + "^000000.";
 		mes "Vuelve una vez que hayas";
 		mes "recogido todos los elementos.";
 		close;

@@ -93,7 +93,7 @@
 	.@material = getequiprefinecost(.@part, REFINE_COST_HD, REFINE_MATERIAL_ID);
 
 	mes "[Herrero Martillo Poderoso]";
-	mes "Para refinar el equipo que elegiste necesitas ^ff9999' + getitemname(.@material) + '^000000 and 20,000 zeny as a fee.";
+	mes "Para refinar el equipo que elegiste necesitas ^ff9999" + getitemname(.@material) + "^000000 and 20,000 zeny as a fee.";
 	mes "¿Los tienes listos?";
 	next;
 	if (select("Sí:No") == 2) {
@@ -116,9 +116,9 @@
 			next;
 			mes "[Herrero Martillo Poderoso]";
 			if ( .@itemtype != IT_WEAPON )
-				mes "Para +" + getequiprefinerycnt(.@part) + ' equipment, refine with^316AC5 ' + .@blacksmith_blessing_count + ' unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. ¿Quieres usarlo para refinar?";
+				mes "Para +" + getequiprefinerycnt(.@part) + " equipment, refine with^316AC5 " + .@blacksmith_blessing_count + " unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. ¿Quieres usarlo para refinar?";
 			else
-				mes "Para +" + getequiprefinerycnt(.@part) + ' weapon, refine with^316AC5 ' + .@blacksmith_blessing_count + ' unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. ¿Quieres usarlo para refinar?";
+				mes "Para +" + getequiprefinerycnt(.@part) + " weapon, refine with^316AC5 " + .@blacksmith_blessing_count + " unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. ¿Quieres usarlo para refinar?";
 			next;
 			setarray .@menu$[0], "Use it to refine", "Refine directly without it", "Don't refine yet";
 		}
@@ -279,7 +279,7 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Martillo Poderoso#lhz::Mighty Hammer#l
 		.@type$ = "weapon";
 	mes "[Bastardo]";
 	mes "Hmm... ¿este es el que quieres refinar?";
-	mes "Para refinar este equipo, necesario 1 ^ff9999' + getitemname(.@material) + '^000000 and ' + callfunc('F_InsertComma',.@price) + ' zeny as a fee.";
+	mes "Para refinar este equipo, necesario 1 ^ff9999" + getitemname(.@material) + "^000000 and " + callfunc("F_InsertComma",.@price) + " zeny as a fee.";
 	mes "¿De verdad quieres refinar esto?";
 	next;
 	if (select("Sí:No") == 2) {
@@ -289,7 +289,7 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Martillo Poderoso#lhz::Mighty Hammer#l
 	}
 	if (getequippercentrefinery(.@part, true) < 100) {
 		mes "[Bastardo]";
-		mes "Esto' + .@type$ + ' has already been refined pretty high.";
+		mes "Esto" + .@type$ + " has already been refined pretty high.";
 		mes "Si intentas refinarlo más, el nivel de refine podría bajar.";
 		next;
 		mes "[Bastardo]";
@@ -309,7 +309,7 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Martillo Poderoso#lhz::Mighty Hammer#l
 			mes "¡Guau~ Es la ^316AC5Bendición del Herrero^000000? Es difícil de conseguir~ ¡Pero la tienes!";
 			next;
 			mes "[Bastardo]";
-			mes "Para +" + .@refine_count + ' ' + .@type$ + ' need ^316AC5' + .@blacksmith_blessing_count + ' unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. ¿Quieres refinar con Bendición del Herrero?";
+			mes "Para +" + .@refine_count + " " + .@type$ + " need ^316AC5" + .@blacksmith_blessing_count + " unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. ¿Quieres refinar con Bendición del Herrero?";
 			next;
 			setarray .@menu$[0], "Refine with Blacksmith Blessing", "Refine without Blacksmith Blessing", "Don't refine yet";
 		}

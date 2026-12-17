@@ -32,7 +32,7 @@ prontera,173,152,4	script	Tejedora de Ecos	4_F_THAISHAMAN,{
 		.@result = instance_enter("Ecos Tejidos", -1, -1, getcharid(0), .@instance_id);
 		if (.@result != IE_OK) {
 			mes "[ ^0065DFTejedora de Ecos^000000 ]";
-			mes "El sueño no te aceptó (error ' + .@result + ').";
+			mes "El sueño no te aceptó (error " + .@result + ").";
 			mes "Avisa al GM para que lo revise.";
 		}
 		close;
@@ -69,7 +69,7 @@ prontera,173,152,4	script	Tejedora de Ecos	4_F_THAISHAMAN,{
 	.@idx = .@start + .@opt - 1;
 
 	mes "[ ^0065DFTejedora de Ecos^000000 ]";
-	mes "Para llamar al eco de ^0065DF' + .mvp_name$[.@idx] + '^000000 necesitas:";
+	mes "Para llamar al eco de ^0065DF" + .mvp_name$[.@idx] + "^000000 necesitas:";
 	mes .@cost + " Almas de MVP (tienes " + countitem(35005) + ")";
 	next;
 
@@ -113,7 +113,7 @@ prontera,173,152,4	script	Tejedora de Ecos	4_F_THAISHAMAN,{
 	.@instance_id = instance_create("Ecos Tejidos", IM_PARTY);
 	if (.@instance_id < 0) {
 		mes "[ ^0065DFTejedora de Ecos^000000 ]";
-		mes "El telar no respondió (error ' + .@instance_id + ').";
+		mes "El telar no respondió (error " + .@instance_id + ").";
 		mes "Avisa al GM para que lo revise.";
 		close;
 	}
@@ -129,7 +129,7 @@ prontera,173,152,4	script	Tejedora de Ecos	4_F_THAISHAMAN,{
 	.@result = instance_enter("Ecos Tejidos", -1, -1, getcharid(0), .@instance_id);
 	if (.@result != IE_OK) {
 		mes "[ ^0065DFTejedora de Ecos^000000 ]";
-		mes "El sueño se abrió, pero no pudiste entrar (error ' + .@result + ').";
+		mes "El sueño se abrió, pero no pudiste entrar (error " + .@result + ").";
 		mes "Avisa al GM para que lo revise.";
 		close;
 	}

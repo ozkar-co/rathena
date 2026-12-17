@@ -74,12 +74,12 @@ function	script	F_Bounty_Board	{
 				.@HuntAllList$ = .@HuntAllList$ + (.@i+4 > getargcount()?" y ":(.@i > 5?", ":"")) + getmonsterinfo(getarg(.@i-1),MOB_NAME);
 			}
 			mes "[Tablón de Recompensas]";
-			mes "Hay una recompensa por cazar 150 ' + .@HuntAllList$ + ' cazarlos a todos.";
+			mes "Hay una recompensa por cazar 150 " + .@HuntAllList$ + " cazarlos a todos.";
 			close;
 		}
 		.@monster$ = getmonsterinfo(getarg(.@bounty-1),MOB_NAME);
 		mes "[Tablón de Recompensas]";
-		mes "Hay una recompensa por cazar 150 ' + .@monster$ + '";
+		mes "Hay una recompensa por cazar 150 " + .@monster$ + "";
 		next;
 		if (select("Lo haré.", "Uhh, en realidad déjalo.") == 1){
 			if (checkquest(getarg(.@bounty),HUNTING) == -1)
@@ -254,7 +254,7 @@ L_BountyDel:
 		if (checkquest(getarg(.@i),HUNTING) == 1){
 			.@monster$ = getmonsterinfo(getarg(.@i-1),MOB_NAME);
 			mes "[Tablón de Recompensas]";
-			mes "NO has completado la ' + .@monster$ + ' misión de caza.";
+			mes "NO has completado la " + .@monster$ + " misión de caza.";
 			mes "¿Quieres continuar o abandonar?";
 			next;
 			if (select("Sigue cazando "+.@monster$, "^FF0000Deshazte de mi misión^000000") == 2){

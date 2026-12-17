@@ -12,19 +12,19 @@ sec_in02,126,178,3	script	Caja Secreta de Kachua#bm::Kachua's Secret Box#bm	4_TR
 	.@box$ = "Main_Lucky_Box";
 	.@boxname$ = getitemname( .@box$ );
 	mes "Una Caja Secreta de la que nadie sabe qué hay adentro.";
-	mes "^4d4dffPuedes abrir esta caja consumiendo ' + mesitemlink( .@key$ ) + '.^000000";
+	mes "^4d4dffPuedes abrir esta caja consumiendo " + mesitemlink( .@key$ ) + ".^000000";
 	next;
 	switch(select("^4d4dffAbrir la caja 1 vez (1 " + .@keyname$ + ")^000000","^4d4dffAbrir la caja 10 veces (10 " + .@keyname$ + ")^000000")) {
 		case 1:
 			mes "^FF0000[Aviso]^000000";
-			mes "^FF0000Intercambia un objeto aleatorio por una ' + .@keyname$ + '.^000000";
-			mes "^FF0000El objeto intercambiado no se puede retirar ni canjear de nuevo por ' + .@keyname$ + '.^000000";
+			mes "^FF0000Intercambia un objeto aleatorio por una " + .@keyname$ + ".^000000";
+			mes "^FF0000El objeto intercambiado no se puede retirar ni canjear de nuevo por " + .@keyname$ + ".^000000";
 			next;
 			if(select("Seguir.:Detener la conversación.") == 2) {
 				mes "Decidiste no abrir la Caja.";
 				close;
 			} else if (countitem(.@key$) < 1) {
-				mes "No tienes suficientes ' + mesitemlink( .@key$ ) + '.";
+				mes "No tienes suficientes " + mesitemlink( .@key$ ) + ".";
 				close;
 			} else {
 				if (checkweight(1201,1) == 0 || ((MaxWeight - Weight) * 100 / MaxWeight) < 10) {
@@ -33,21 +33,21 @@ sec_in02,126,178,3	script	Caja Secreta de Kachua#bm::Kachua's Secret Box#bm	4_TR
 				}
 				delitem(.@key$, 1);
 				consumeitem(.@box$);
-				mes "¡Se abrió ' + .@boxname$ + '!";
+				mes "¡Se abrió " + .@boxname$ + "!";
 				mes "¿Tuviste suerte?";
 				specialeffect2 EF_VALLENTINE;
 				close;
 			}
 		case 2:
 			mes "^FF0000[Aviso]^000000";
-			mes "^FF0000Intercambia 10 objetos aleatorios por 10 ' + .@keyname$ + '.^000000";
-			mes "^FF0000Los objetos intercambiados no se pueden retirar ni canjear de nuevo por ' + .@keyname$ + '.^000000";
+			mes "^FF0000Intercambia 10 objetos aleatorios por 10 " + .@keyname$ + ".^000000";
+			mes "^FF0000Los objetos intercambiados no se pueden retirar ni canjear de nuevo por " + .@keyname$ + ".^000000";
 			next;
 			if(select("Seguir.:Detener la conversación.") == 2) {
 				mes "Decidiste no abrir la Caja.";
 				close;
 			} else if (countitem(.@key$) < 10) {
-				mes "No tienes suficientes ' + mesitemlink( .@key$ ) + '.";
+				mes "No tienes suficientes " + mesitemlink( .@key$ ) + ".";
 				close;
 			} else {
 				for (.@i = 1; .@i <= 10; ++.@i) {
@@ -64,7 +64,7 @@ sec_in02,126,178,3	script	Caja Secreta de Kachua#bm::Kachua's Secret Box#bm	4_TR
 					dispbottom .@boxname$ + " se abrió " + .@i + " veces. Se está abriendo otra.",0xFFFFFF;
 					specialeffect2 EF_VALLENTINE;
 				}
-				mes "¡' + .@boxname$ + ' se abrió 10 veces!";
+				mes "¡" + .@boxname$ + " se abrió 10 veces!";
 				mes "¿Tuviste suerte?";
 				close;
 			}

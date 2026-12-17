@@ -237,7 +237,7 @@ OnTouch_:
 		mes "a este tipo?";
 		next;
 		if (prt_curse == 24) {
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "¡No me importa lo que digas, voy a entrar!!!";
 			next;
 			mes "[Litheron]";
@@ -357,7 +357,7 @@ que_job01,82,95,3	script	Maestro del Bar#moc_main01::Bar Master#moc_main01	46,{
 		mes "......Huh. ¿Cómo entró un rufián como tú aquí?";
 		mes "Bueno, supongo que Jack no está haciendo su trabajo.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Oye, maestro, no seas tan duro. Nos conocemos, ¿no?";
 		mes "No querrás herir los sentimientos de tu viejo amigo~";
 		next;
@@ -840,7 +840,7 @@ OnDisable:
 */
 
 yuno_in04,180,106,3	script	Yunia#moc_girl1::Reading Girl#moc_girl1	73,{
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "Disculpa, ¿puedo hacerte";
 	mes "una pregunta?";
 	next;
@@ -859,7 +859,7 @@ yuno_in04,180,106,3	script	Yunia#moc_girl1::Reading Girl#moc_girl1	73,{
 	mes "Oh.. No puedo esperar a ver Hoein Special..";
 	mes "Y esto, puedes echarle un vistazo si quieres.";
 	next;
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "Oh, ahora mejor no.";
 	mes "Parece que la portada está rodeada con una cinta roja,";
 	mes "que.. creo de verdad que es solo para adultos.";
@@ -892,7 +892,7 @@ que_job01,70,84,1	script	Chica#moc_ex002::Girl#moc_ex002	882,{
 
 // Resurrection of Satan Morocc
 // ============================================================
-moc_fild20,354,183,3	script	Guardia Continental#01::Continental Guard#01	707,3,3,{
+moc_fild20,354,183,3	script	Guardia Continental#01::MocConGuard	707,3,3,{
 	if ((rebirth_moc_edq == 0) && (rebirth_moc_edq < 4)) {
 		mes "[Guardia Continental]";
 		mes "No se permite el paso de civiles más allá de este punto.";
@@ -1111,7 +1111,7 @@ moc_fild20,200,21,7	duplicate(MocConGuard)	Guardia Continental#06::Continental G
 moc_fild20,203,336,5	duplicate(MocConGuard)	Guardia Continental#07::Continental Guard#07	707,3,3
 moc_fild20,215,336,3	duplicate(MocConGuard)	Guardia Continental#08::Continental Guard#08	707,3,3
 
--	script	Mensajero Continental#00::Continental Messenger#00	997,3,3,{
+-	script	Mensajero Continental#00::ConMessenger	997,3,3,{
 	set .@area$,strnpcinfo(2);
 	if (.@area$ == "01") { set .@area$,"Prontera"; }
 	else if (.@area$ == "02") { set .@area$,"Geffen"; }
@@ -1123,7 +1123,7 @@ moc_fild20,215,336,3	duplicate(MocConGuard)	Guardia Continental#08::Continental 
 		mes "Buen día, "+ strcharinfo(0) +". No tenemos el lujo del tiempo en esta situación tan grave, así que iré al grano.";
 		next;
 		mes "[Mensajero de la Guardia Continental]";
-		mes "Soy un mensajero enviado aquí a ' + .@area$ + ' desde el Cuartel General de la Guardia Continental de Morocc. Mi deber es entregar este mensaje importante a tantos aventureros renombrados como pueda. Me alegra haber podido encontrarte por fin, "+ strcharinfo(0) +".";
+		mes "Soy un mensajero enviado aquí a " + .@area$ + " desde el Cuartel General de la Guardia Continental de Morocc. Mi deber es entregar este mensaje importante a tantos aventureros renombrados como pueda. Me alegra haber podido encontrarte por fin, "+ strcharinfo(0) +".";
 		next;
 		select("¿Cuartel General de la Guardia Continental de Morocc?");
 		mes "[Mensajero de la Guardia Continental]";
@@ -1153,7 +1153,7 @@ moc_fild20,215,336,3	duplicate(MocConGuard)	Guardia Continental#08::Continental 
 	}
 	else {
 		mes "[Mensajero de la Guardia Continental]";
-		mes "Soy un mensajero del Cuartel General de la Guardia Continental de Morocc, y he venido aquí a ' + .@area$ + ' con un mensaje urgente para todos aquí en el Reino de Rune-Midgarts.";
+		mes "Soy un mensajero del Cuartel General de la Guardia Continental de Morocc, y he venido aquí a " + .@area$ + " con un mensaje urgente para todos aquí en el Reino de Rune-Midgarts.";
 		next;
 		select("¿Cuartel General de la Guardia Continental de Morocc?");
 		mes "[Mensajero de la Guardia Continental]";
@@ -1235,7 +1235,7 @@ aldebaran,135,128,3	duplicate(ConMessenger)	Mensajero Continental#05::Continenta
 		case 2:
 			if (BaseLevel > 79) {
 				mes "[Oficial de la Guardia Continental]";
-				mes "Bienvenido, ' + strcharinfo(0) + '. Te estaba esperando. Asumo que nuestro mensajero te informó de nuestra situación.";
+				mes "Bienvenido, " + strcharinfo(0) + ". Te estaba esperando. Asumo que nuestro mensajero te informó de nuestra situación.";
 				next;
 				mes "[Oficial de la Guardia Continental]";
 				mes "Déjame procesar tu solicitud de inmediato. Por favor espera.";
@@ -1319,7 +1319,7 @@ morocc,159,113,3	script	Jefe Balrog::Chief Balrog	752,{
 			next;
 			if (BaseLevel > 79) {
 				mes "[Jefe Balrog]";
-				mes "¿Cómo te llamabas? ' + strcharinfo(0) + '? Oh sí, he oído de ti.";
+				mes "¿Cómo te llamabas? " + strcharinfo(0) + "? Oh sí, he oído de ti.";
 				next;
 				mes "[Jefe Balrog]";
 				mes "Hmm, me parece que no entiendes el peligro de todo esto. ¿Tienes idea de lo poderoso que es Satán Morocc?";
@@ -1366,7 +1366,7 @@ morocc,159,113,3	script	Jefe Balrog::Chief Balrog	752,{
 							mes "[Jefe Balrog]";
 							mes "¿Eh? ¿Quieres una chance de demostrarlo?";
 							next;
-							mes "[' + strcharinfo(0) + ']";
+							mes "[" + strcharinfo(0) + "]";
 							mes "¡Sí, haré lo que sea para unirme a la Guardia Continental!";
 							next;
 							mes "[Jefe Balrog]";
@@ -1432,7 +1432,7 @@ morocc,159,113,3	script	Jefe Balrog::Chief Balrog	752,{
 			mes "[Jefe Balrog]";
 			mes "En fin, gracias por traer los Carbones Vivos. Supongo que eres más fuerte de lo que pensé.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "¿Ahora me dejarás unirme a la Guardia Continental?";
 			next;
 			mes "[Jefe Balrog]";
@@ -1441,7 +1441,7 @@ morocc,159,113,3	script	Jefe Balrog::Chief Balrog	752,{
 			mes "[Jefe Balrog]";
 			mes "Todavía no estoy convencido de que seas lo bastante bueno para unirte. Déjame pensar... Hmm...";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "No pensé que me aceptarías tan fácil. Estoy listo. Pídeme lo que quieras.";
 			next;
 			mes "[Jefe Balrog]";
@@ -1450,7 +1450,7 @@ morocc,159,113,3	script	Jefe Balrog::Chief Balrog	752,{
 			mes "[Jefe Balrog]";
 			mes "Estos mercenarios nunca habían visto el desierto, y les cuesta operar con el calor, el aire seco y las tormentas de arena. No es su culpa, pero les vendría bien un poco de ayuda fuera de su elemento.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "(Este tipo parece amenazante, pero parece tener buen corazón.)";
 			next;
 			mes "[Jefe Balrog]";
@@ -1503,7 +1503,7 @@ morocc,159,113,3	script	Jefe Balrog::Chief Balrog	752,{
 			set rebirth_moc_edq,4;
 			changequest 3052,3053;
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "¿Qué es esto?";
 			next;
 			mes "[Jefe Balrog]";
@@ -1901,7 +1901,7 @@ moc_fild21,178,239,0	script	Grupo del Mal#edq::Group of Evil#edq	844,1,1,{
 		next;
 		mes "Puedes sentir el poder de la oscuridad surgir de la grieta donde se mezclan la luz y la oscuridad.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¡Wah...!";
 		close2;
 		if($@re_moc == 1) {
