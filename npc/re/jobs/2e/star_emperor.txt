@@ -1,0 +1,1460 @@
+//===== OzRo ================================================
+//= Star Emperor job change - pack comunidad (Envoy / iRO-like)
+//= Dialogo ES Latin-1. Instancia SR: Id import 10002.
+//============================================================
+//===== rAthena Script ======================================= 
+//= Star Emperor job change quest
+//= Traducción ES neutro latinoamericano (tuteo) - OzRo
+//===== Current Version: ===================================== 
+//= 1.0 Initial release [Envoy]
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//= Description: ========================================= 
+//= Soul reaper job change quest base on iRo gude
+// https://irowiki.org/wiki/Star_Emperor_Job_Change_Guide
+// https://www.youtube.com/watch?v=aSY7z0C8wvI
+//===== Additional Comments: ================================= 
+// since the guide is summarise and the video doesn't show all the dialogs, some of this is created by me.
+// This is a very raw script and since im not an expert in this, im very sure this can be done better.
+// Feel free to critices and edit this quest to make it better.
+
+payon,171,171,4	script	Man In Star Emperor Uniform	HIDDEN_NPC,{//starting the quest in payon
+
+if (Class != 4047 || BaseLevel != 99 || JobLevel != 50 || SkillPoint != 0){
+	goto L_defaultanswer;
+	close;
+}
+
+if (checkquest(11573) == 1){
+	mes "[Nalson]";
+	mes "Sigue el sendero estrecho al ^FF0000norte de Mjolnir^000000 y llegarás al Bosque del Meteorito.";
+	close;
+}
+
+if (seq == 0){
+mes "[Uniforme Estelar]";
+mes "¡Toh--!";
+mes "...";
+mes "......";
+npctalk "Uniforme Estelar: ¡Toh--!";
+emotion ET_SHY;
+next;
+mes "[Uniforme Estelar]";
+mes "Caray...";
+mes "No puedo evitarlo.";
+mes "Hasta la forma en que grito es";
+mes "perfecta.";
+emotion ET_COOL;
+next;
+classchange(88,"butler01",bc_self);
+mes "[Butler Chung]";
+mes "¡Guau, maestro Nalson! Te ves tan increíble como siempre!";
+npctalk "*Click, Click!","Butler Chung";
+specialeffect 8;	//todo: check the effect number for the correct display.
+sleep2 500;
+npctalk "*Click, Click!","fakenpc1";
+specialeffect 8;
+sleep2 500;
+npctalk "*Click, Click!","fakenpc2";
+specialeffect 8;
+sleep2 500;
+npctalk "*Click, Click!","fakenpc3";
+specialeffect 8;
+emotion ET_SPARK;
+next;
+mes "[Nalson]";
+mes "Hmm, hm.";
+mes "Sí,";
+mes "lo sé.";
+next;
+mes "[Nalson]";
+mes "Por cierto, ¿cuándo volverá el abuelo?";
+mes "Se fue al Bosque del Meteorito hace días.";
+emotion ET_SHY;
+next;
+mes "[Butler Chung]";
+mes "No queda tan lejos. Volverá pronto.";
+next;
+mes "[Nalson]";
+mes "Puede que no quede lejos,";
+mes "pero está en lo profundo de las montañas.";
+mes "¿Por qué el maestro Chosi tiene que vivir en un lugar así?";
+emotion ET_OHNO;
+next;
+mes "[Nalson]";
+mes "Si quisiera, podríamos construirle un dojo justo al lado de nuestro pueblo.";
+mes "Uno mucho más grande que el que tiene ahora. Podría tener más alumnos, más dinero y más fama.";
+next;
+mes "[Butler Chung]";
+mes "Shh.";
+mes "Maestro, la gente te está mirando.";
+emotion ET_COOL;
+next;
+mes "[Nalson]";
+mes "¿Y qué? No dije nada malo.";
+next;
+}
+mes "[Nalson]";
+mes "Soy como un pico de hielo afilado que se yergue solo.";
+mes "La gente no se cansa de mí cada vez que salgo a entrenar.";
+mes "¿Por qué me miras así?";
+
+switch(select("Preguntar por su uniforme.:Preguntar por el Bosque del Meteorito.:Salir.")){
+
+	case 1:
+		if (seq == 1){
+			next;
+			mes "[Nalson]";
+			mes "¿No tenías algo que decirme?";
+			mes "No seas tan tímido conmigo.";
+			close;
+		}
+		next;
+		mes "[Nalson]";
+		mes "Este es el uniforme que nosotros, los Emperadores Estelares, usamos.";
+		mes "Es un símbolo de nuestros logros en el camino del Gladiador Estelar.";
+		set seq,1;
+		close;
+	case 2:
+		if (seq == 1){
+			next;
+			mes "[Nalson]";
+			mes "¿El Bosque del Meteorito?";
+			mes "¿Por qué?";
+			mes "¿También quieres ser un Emperador Estelar?";
+			mes "Claro, te puedo contar si quieres.";
+			set seq,2;
+			next;
+			mes "[Nalson]";
+			mes "Sigue el sendero estrecho al ^FF0000norte de Mjolnir^000000 y llegarás al Bosque del Meteorito.";
+			next;
+			mes "[Nalson]";
+			mes "Está tan adentro de las montañas";
+			mes "que dudo que un debilucho como tú";
+			mes "llegue a salvo.";
+			next;
+			mes "[Nalson]";
+			mes "Incluso a mí me tomó tres días";
+			mes "llegar hasta allá.";
+			navigateto("mjolnir_03",240,187);
+			setquest 11573;
+			set seq,2;
+			close;
+		}
+		next;
+		mes "[Nalson]";
+		mes "¿Hm?";
+		mes "¿Qué fue eso?";
+		end;
+	case 3:
+	next;
+		mes "[Nalson]";
+		mes "¿Hm?";
+		mes "¿Qué fue eso?";
+		end;
+
+L_defaultanswer:
+	mes "[Uniforme Estelar]";
+	mes "Caray...";
+	mes "El abuelo es tan poderoso...";
+	close;
+}
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "seq == 0 && Class == 4047 && BaseLevel == 99 && JobLevel == 50 && SkillPoint == 0" );
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, SEX_MALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, 127;
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, 6;
+	end;
+
+}
+
+payon,174,169,1	script	fakenpc1	HIDDEN_WARP_NPC,{}
+payon,174,175,1	script	fakenpc2	HIDDEN_WARP_NPC,{}
+payon,167,176,1	script	fakenpc3	HIDDEN_WARP_NPC,{}
+
+payon,170,168,7	script	Butler Chung::butler01	HIDDEN_WARP_NPC,{
+}
+
+mjolnir_03,236,185,3	script	Mountain Keeper	59,{
+	mes "[Guardián de la Montaña]";
+	mes "Hola.";
+	mes "Es un día maravilloso, ¿verdad?";
+	if (checkquest(11584)==1){
+		set .@menu$[1],"Investigar.";
+	}
+		switch(select("Hablar del clima.","¿Cómo llego al Bosque del Meteorito?",.@menu$[1],"Salir.")){
+		case 1:
+			next;
+			mes "["+strcharinfo(0)+"]";
+			mes "Qué día tan hermoso, sí.";
+			close;
+		case 2:
+			next;
+			mes "[Guardián de la Montaña]";
+			mes "Oh, ¿quieres ir allá?";
+			next;
+			emotion ET_SMILE;
+			mes "[Guardián de la Montaña]";
+			mes "Bien, vamos.";
+			next;
+			warp "star_frst",89,26;
+		case 3:
+			next;
+			emotion ET_SMILE;
+			mes "[Maestro Chosi]";
+			mes "Ups, me atrapaste.";
+			mes "Eres el primero en pillarme";
+			mes "desde Ilgwang. ¡Bien hecho!";
+			next;
+			switch(select("¿Por qué te escondías?")){}
+			mes "[Maestro Chosi]";
+			mes "Ah,";
+			mes "por favor, no tienes que llamarme";
+			mes "maestro.";
+			mes "Señor está bien.";
+			mes "Planeo pasar mi título a";
+			mes "esos alumnos míos.";
+			next;
+			mes "[Sr. Chosi]";
+			mes "Como has visto, ellos merecen";
+			mes "ser llamados maestros, pero";
+			mes "insisten en seguir como mis";
+			mes "alumnos. Me escondía para poder";
+			mes "observarlos desde aquí.";
+			next;
+			mes "[Sr. Chosi]";
+			mes "Claro, aún son";
+			mes "inexpertos, pero están aprendiendo";
+			mes "y creciendo.";
+			next;
+			mes "[Sr. Chosi]";
+			mes "Chosung es talentoso y diligente.";
+			mes "Su único defecto es que a veces";
+			mes "puede ser demasiado honesto.";
+			next;
+			mes "[Sr. Chosi]";
+			mes "Eunha es tan talentoso que";
+			mes "no entiende por qué a algunas";
+			mes "personas les cuesta tanto.";
+			next;
+			mes "[Sr. Chosi]";
+			mes "Ilgwang solo se interesa en";
+			mes "entrenar.";
+			mes "Pero dejando eso de lado, los tres";
+			mes "me superarán tarde o";
+			mes "temprano.";
+			next;
+			mes "[Sr. Chosi]";
+			mes "También serán buenos maestros.";
+			mes ""+strcharinfo(0)+", ¿tú qué piensas?";
+			mes "¿Con quién quieres crecer?";
+			erasequest 11584;
+			setquest 11585;
+			close;
+		case 4:
+			next;
+			mes "["+strcharinfo(0)+"]";
+			mes "¿Quién es este tipo?";
+			close;
+		}
+	OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11584)==1" );
+	end;
+}
+
+star_frst,88,36,6	script	Chosi's student::student01	914,{
+
+mes "[Estudiante de Chosi]";
+mes "Hola.";
+mes "No creo que seas un aprendiz";
+mes "de aquí. ¿En qué puedo ayudarte?";
+if (checkquest(11573)==1){
+	set .@menu$,"Quiero ser Emperador Estelar.";
+}
+switch(select("Viajero.",.@menu$[0],"No importa.")){
+
+case 1:
+	next;
+	mes "[Estudiante de Chosi]";
+	mes "¿Un viajero?";
+	mes "Qué raro, no vemos viajeros por aquí...";
+	close;
+case 2:
+	next;
+	mes "[Estudiante de Chosi]";
+	mes "Aha,";
+	mes "Quieres ser un Emperador Estelar.";
+	mes "Mm...";
+	next;
+	mes "[Estudiante de Chosi]";
+	mes "Últimamente hemos recibido a muchos aspirantes a Emperador Estelar como tú.";
+	mes "¿Hay alguien allá afuera hablando de nosotros?";
+	next;
+	mes "[Estudiante de Chosi]";
+	mes "Si quieres ser Emperador Estelar, te recomiendo que primero ^FF0000te unas al Bosque del Meteorito^000000.";
+	mes "Todos aprenden a su ritmo, pero si practicas mucho e impresionas al maestro Chosi, él te entrenará.";
+	next;
+	switch(select("Unirme.:Salir.")){
+		case 1:
+			next;
+			mes "[Estudiante de Chosi]";
+			mes "Tenemos los papeles de ingreso adentro. Sígueme a la casa de té.";
+			erasequest 11573;
+			setquest 11574;
+			navigateto("star_frst",61,121);
+			classchange(HIDDEN_WARP_NPC,"student01",bc_self);
+		case 2:
+			next;
+			mes "[Estudiante de Chosi]";
+			mes "El camino del Emperador Estelar no es para todos...";
+			close;
+	}
+
+case 3:
+	next;
+	mes "[Estudiante de Chosi]";
+	mes "Vaya, está bien...";
+	close;
+
+
+}
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11573) == 1" );
+	end;
+}
+
+star_in,177,84,36,2	script	Chosi's Student::student02	HIDDEN_WARP_NPC,14,14,{
+
+mes "[Estudiante de Chosi]";
+mes "Ahora, tómate tu tiempo para llenar tu solicitud aquí.";
+mes "Won, traele una taza de té a este aventurero.";
+next;
+mes "[Won]";
+mes "Entendido, hermano.";
+emotion ET_BEST,(getnpcid(0,"Won"));
+npctalk "Won: Entendido, hermano","Won";
+next;
+mes "[Abuelo Entrometido]";
+mes "Espera un momento.";
+mes "Yo llegué antes que ellos. ¿Por qué los atienden primero?";
+npctalk "Dulson: ¡Espera! ¡Solo espera!","Dulson";
+classchange(866,"Dulson",bc_self);
+emotion ET_FRET,(getnpcid(0,"Dulson"));
+next;
+mes "[Estudiante de Chosi]";
+mes "Dulson, ya te lo dijimos: eso no va a pasar.";
+next;
+mes "[Dulson]";
+mes "No, eso lo dijo Chosung. Yo";
+mes "quiero preguntarle a Chosi.";
+next;
+emotion ET_PROFUSELY_SWEAT;
+mes "[Estudiante de Chosi]";
+mes "El maestro Chosi no está. La palabra";
+mes "del Hermano Mayor tiene la misma";
+mes "autoridad que la suya en su ausencia.";
+mes "Si de verdad debes hablar con él";
+mes "maestro, deja un mensaje. Se lo";
+mes "daremos.";
+next;
+mes "[Dulson]";
+mes "¿Otra vez no está? ¿Alguna vez está?";
+mes "Siempre se va.";
+npctalk "Dulson: ¿Le dan siquiera mi ultimo mensaje?","Dulson";
+next;
+mes "[Dulson]";
+mes "¿Sabes cuántas veces me han";
+mes "dicho que no está? ¿Cuántos";
+mes "mensajes le he dejado?";
+next;
+emotion ET_PROFUSELY_SWEAT;
+mes "[Estudiante de Chosi]";
+mes "Digas lo que digas, no podemos";
+next;
+classchange(10297,"emperor02",bc_self);
+mes "[Emperador Estelar Azul]";
+mes "¿Qué pasa, Rancis?";
+cutin "se_moon01",2;
+next;
+mes "[Estudiante de Chosi]";
+mes "¡Ah, hermano Chosung!";
+mes "Llegaste en el momento justo.";
+mes "Dulson está aquí.";
+npctalk "Rancis: Hermano Chosung. ¡Ayuda!";
+emotion ET_HELP;
+cutin "",255;
+next;
+mes "[Chosung]";
+mes "Señor,";
+mes "este lugar es para entrenar.";
+mes "Cuando regrese el maestro, le";
+mes "avisare. Por favor vuelva y espere.";
+cutin "se_moon01",2;
+next;
+cutin "",255;
+mes "[Dulson]";
+mes "¡Vamos, Chosung!";
+mes "¡Llevas años diciendo eso!";
+mes "Sigues diciéndome que no, pero yo";
+mes "quiero oirlo de Chosi. ¿Cuándo";
+mes "vuelve?";
+emotion ET_PROFUSELY_SWEAT,(getnpcid(0,"Dulson"));
+next;
+cutin "se_moon01",2;
+mes "[Chosung]";
+mes "Solo él puede decirte cuándo";
+mes "volvera.";
+next;
+cutin "",255;
+mes "[Dulson]";
+mes "Pero no podemos esperar para siempre.";
+mes "Mi nieto espera con impaciencia";
+mes "el día en que se convierta en";
+mes "Emperador Estelar.";
+next;
+mes "[Dulson]";
+mes "Chosung, eres el hijo de Chosi y el";
+mes "Hermano Mayor aquí. ¿No puedes";
+mes "decirle ya que es Emperador Estelar?";
+next;
+cutin "se_moon01",2;
+mes "[Chosung]";
+mes "No puedo hacer eso. Ni siquiera se";
+mes "qué tan bueno es.";
+mes "Por favor váyanse.";
+mes "Debería volver con Nalson";
+mes "la próxima vez.";
+mes "Ahora, discúlpenme.";
+next;
+cutin "",255;
+classchange(HIDDEN_WARP_NPC,"emperor02",bc_self);
+mes "[Dulson]";
+mes "¡No, Chosung!";
+mes "¡Por favor no me dejes así!";
+next;
+mes "[Rancis]";
+mes "¡Ah, hermano Chosung!";
+mes "¡Espera!";
+classchange(HIDDEN_WARP_NPC,"Dulson",bc_self);
+erasequest 11574;
+setquest 11575;
+close2;
+classchange(HIDDEN_WARP_NPC,"student02",bc_self);
+end;
+
+OnTouch:
+	if (checkquest(11574)==1){
+		classchange(914,"student02","bc_self");
+		end;
+	}
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11574) == 1" );
+	end;
+
+}
+
+star_frst,69,119,6	script	Chosung::emperor03	HIDDEN_WARP_NPC,14,14,{//Go outside and talk to Chosung
+
+mes "[Rancis]";
+mes "Hermano Chosung,";
+mes "espera.";
+next;
+cutin "se_moon01",2;
+mes "[Chosung]";
+mes "¿Qué pasa, Rancis?";
+next;
+cutin "",255;
+mes "[Rancis]";
+mes "Este aquí es "+strcharinfo(0)+", quien";
+mes "acaba de unirse a nosotros.";
+mes "Pensé que debías verlo.";
+next;
+cutin "se_moon01",2;
+mes "[Chosung]";
+mes "Ah, estabas a nuestro lado";
+mes "hace un momento.";
+mes "Lamento que hayas tenido que ver eso.";
+mes "Ja ja ja.";
+next;
+cutin "se_moon02",2;
+mes "[Chosung]";
+mes "Hm...";
+mes "Hohh...";
+next;
+mes "[Chosung]";
+mes "Qué apariencia tan imponente...";
+mes "Hm...";
+next;
+cutin "",255;
+mes "[Rancis]";
+mes "Ehm, ¿hermano Chosung?";
+mes "Te estás quedando mirando.";
+next;
+cutin "se_moon03",2;
+mes "[Chosung]";
+mes "¡Ups!";
+mes "Mis disculpas.";
+mes "Permitame presentarme.";
+next;
+cutin "se_moon01",2;
+mes "[Chosung]";
+mes "Mi nombre es Chosung";
+mes "y estoy a cargo de la administracion";
+mes "del Bosque del Meteorito en ausencia";
+mes "del maestro Chosi. Si necesitas ayuda,";
+mes "no dudes en venir a";
+mes "mi.";
+next;
+mes "[Chosung]";
+mes ".......";
+mes "Rancis, por favor dale a "+strcharinfo(0)+" un";
+mes "recorrido por el bosque.";
+mes "Yo iré a atender el asunto";
+next;
+cutin "",255;
+mes "[Rancis]";
+mes "Oh, está bien.";
+mes "Entendido,";
+mes "hermano Chosung.";
+erasequest 11575;
+setquest 11576;
+close2;
+classchange(HIDDEN_WARP_NPC,"emperor03",bc_self);
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11575) == 1" );
+	end;
+
+OnTouch:
+	if (checkquest(11575)==1){
+		classchange(10297,"emperor03",bc_self);
+		end;
+
+	}
+}
+
+star_frst,66,119,6	script	Chosi's Student::student03	HIDDEN_WARP_NPC,14,14,{//talk to rancis
+
+mes "[Rancis]";
+mes "Soy Rancis.";
+mes "Estoy a cargo de recibir a los";
+mes "nuevos aprendices.";
+mes "Quizá no sea tan intuitiva como el hermano Chosung, pero sé reconocer a un buen";
+mes "aprendiz cuando lo veo.";
+next;
+mes "[Rancis]";
+mes "Ahora, antes de que empieces a entrenar";
+mes "en serio, deberías leer esta";
+mes "guia primero.";
+next;
+mes "[Rancis]";
+mes "Estamos en la casa de té, y la";
+mes "cafetería está del otro lado.";
+mes "Es el lugar más importante aquí.";
+mes "Más te vale recordar dónde queda.";
+next;
+mes "[Rancis]";
+mes "Y la mayoría de los edificios de atras";
+mes "son solo de almacenamiento. Por ahora";
+mes "no necesitas ir allá.";
+mes "Sigue el camino de aquí y verás";
+mes "donde viven el maestro Chosi y los";
+mes "Hermanos Mayores. A veces vamos";
+mes "allá a pedir consejo.";
+next;
+mes "[Rancis]";
+mes "Y allá adelante estan";
+mes "nuestros aposentos. Tu habitación queda";
+mes "por aquí.";
+erasequest 11576;
+setquest 11577;
+navigateto("star_frst",129,87);
+close;
+
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11576) == 1" );
+	end;
+
+OnTouch:
+	if (checkquest(11575)==1){
+		classchange(914,"student03",bc_self);
+		end;
+	}
+	if (checkquest(11576)==1){
+		classchange(914,"student03",bc_self);
+		end;
+	}
+}
+
+star_frst,129,87,6	script	Rancis::student04	HIDDEN_WARP_NPC,14,14,{//talk to rancis again
+
+mes "[Rancis]";
+mes "No es grande, pero tampoco es";
+mes "demasiado pequeña para una persona.";
+mes "Y si bajas por esta pendiente";
+mes "aquí... ¡Ah!";
+npctalk "Rancis: ¡Ah!";
+next;
+mes "[Rancis]";
+mes "¡Hermano Eunha!";
+npctalk "Rancis: ¡Hermano Eunha!";
+emotion ET_ANGER;
+erasequest 11577;
+setquest 11578;
+navigateto("star_frst",152,42);
+close;
+
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11577) == 1" );
+	end;
+
+OnTouch:
+	if (checkquest(11577)==1){
+		classchange(914,"student04",bc_self);
+		end;
+	}
+
+}
+
+star_frst,157,39,3	script	Eunha::eunha01	10298,{
+
+if(checkquest(11582)==1){
+	cutin "se_star03",2;
+	emotion ET_PROFUSELY_SWEAT;
+	mes "[Eunha]";
+	mes "¿Eh?";
+	mes "¿En serio?";
+	mes "Rancis me acusó, ¿verdad?";
+	mes "¡Bah!";
+	next;
+	emotion ET_GO;
+	mes "[Eunha]";
+	mes "¿Qué haces?";
+	mes "Vamos.";
+	mes "Vamos, sígueme.";
+	erasequest 11582;
+	setquest 11583;
+	navigateto("star_in",98,67);
+	close2;
+	cutin "",255;
+	end;
+
+}
+
+if(checkquest(11579,HUNTING)==2){
+	cutin "se_star01",2;
+	emotion ET_HUK;
+	mes "[Eunha]";
+	mes "¡Guau...!";
+	mes "Eres más determinado de lo que";
+	mes "pensé. Deberías ir con esa";
+	mes "maniática del entrenamiento--digo, Ilgwang,";
+	mes "al norte.";
+	next;
+	cutin "se_star02_2",2;
+	mes "[Eunha]";
+	mes "Ella puede ayudarte mejor que yo.";
+	mes "A mi no me gusta mucho entrenar.";
+	close2;
+	cutin "",255;
+	erasequest 11579;
+	setquest 11580;
+	navigateto("star_frst",151,175);
+	end;
+}
+
+if (checkquest(11578)==1){
+mes "[Rancis]";
+mes "¡Hermano Eunha!";
+mes "No puedo creer que estés holgazaneando";
+mes "aquí";
+mes "en vez de ayudar al hermano";
+mes "Chosung.";
+mes "¡Le voy a contar!";
+emotion ET_ANGER,(getnpcid(0,"student05"));
+next;
+cutin "se_star02_2",2;
+mes "[Eunha]";
+mes "Vamos,";
+mes "no te enojes tanto.";
+mes "El hermano Chosung no confía en mí";
+mes "lo suficiente como para dejarme a cargo";
+mes "de nada, de todos modos.";
+next;
+cutin "",255;
+mes "[Rancis]";
+mes "Es cierto, pero...";
+mes "¡Aún así!";
+mes "Puedes heredar la posicion del";
+mes "maestro Chosi. Al menos deberías";
+mes "entrenar, en vez de holgazanear";
+mes "así todos los días.";
+next;
+emotion ET_SMILE;
+cutin "se_star02_2",2;
+mes "[Eunha]";
+mes "¿Yo? ¿Heredar este puesto?";
+mes "Ja ja. Oh, qué graciosa eres.";
+mes "¿Por qué me iba a molestar con";
+mes "eso?";
+next;
+emotion ET_HNG,(getnpcid(0,"student05"));
+cutin "",255;
+mes "[Rancis]";
+mes "¿Molestarte?";
+mes "Eres tan talentoso y aún así";
+mes "estás desperdiciando tus dones.";
+mes "¡Yo cambiaría de lugar contigo";
+mes "en un instante!";
+next;
+emotion ET_OHNO;
+mes "[Eunha]";
+mes "Esto no me gusta...";
+mes "Pero...";
+cutin "se_star03",2;
+next;
+emotion ET_SPARK;
+cutin "se_star02_1",2;
+mes "[Eunha]";
+mes "Está bien, entonces actuaré como";
+mes "Hermano Mayor por una vez.";
+mes "Oye, lindura de allá.";
+next;
+cutin "",255;
+emotion ET_HUK,(getnpcid(0,"student05"));
+mes "[Rancis]";
+mes "¿L-lindura?";
+mes "¡Llamarme así no te va a";
+mes "llevar a ninguna parte conmigo!";
+next;
+cutin "se_star03",2;
+emotion ET_HNG;
+npctalk "Eunha: No eres tú.";
+mes "[Eunha]";
+mes "No, no eres tú.";
+mes "Le hablaba al recién llegado.";
+next;
+cutin "se_star01",2;
+mes "[Eunha]";
+mes "Hay un pueblo llamado Einbech en";
+mes "Schwaltzvalt.";
+mes "Caza 10 minerales en el piso 2";
+mes "de la mina allá, y te daré";
+mes "información útil para";
+mes "tu entrenamiento.";
+next;
+cutin "",255;
+emotion ET_HUK,(getnpcid(0,"student05"));
+mes "[Rancis]";
+mes "¡Hermano!";
+mes "Einbech queda demasiado lejos de aquí.";
+next;
+emotion ET_DELIGHT;
+cutin "se_star01",2;
+mes "[Eunha]";
+mes "Ir hasta allá es parte de tu";
+mes "entrenamiento.";
+erasequest 11578;
+setquest 11579;
+navigateto("ein_dun02",291,292);
+close2;
+cutin "",255;
+}
+
+if(checkquest(11585) == 1){
+	cutin "se_star03",2;
+	mes "[Eunha]";
+	mes "Bah...";
+	mes "Está bien, si tú lo dices.";
+	next;
+	if(SkillPoint!=0){
+		mes "[Eunha]";
+		mes "Pero primero...";
+		mes "Usa todos tus puntos de habilidad.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	mes "[Eunha]";
+	mes "Aquí,";
+	mes "tengo un uniforme nuevo para ti.";
+	mes "Pruébatelo.";
+	erasequest 11585;
+	jobchange 4239;
+	next;
+	cutin "se_star01",2;
+	mes "[Eunha]";
+	mes "Ser Emperador Estelar no significa";
+	mes "que tengas el poder del universo,";
+	mes "pero puedes llegar a ser uno con él.";
+	mes "No se me da bien explicar las cosas.";
+	mes "Supongo que podemos descubrirlas";
+	mes "juntos.";
+	close2;
+	cutin "",255;
+	end;
+
+}
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11578) == 1 || checkquest(11579,HUNTING) == 2  || checkquest(11582) == 1 || checkquest(11585) == 1");
+	end;
+
+}
+
+star_frst,152,42,6	script	Rancis::student05	HIDDEN_WARP_NPC,14,14,{//follow rancis to Eunha
+
+OnTouch:
+	if (checkquest(11578)==1){
+		classchange(914,"student05",bc_self);
+		end;
+	}
+}
+
+star_in,98,67,3	script	Ilgwang::ilgwang01	10296,{
+
+if(checkquest(11581,HUNTING)==2){
+	cutin "se_sun01",2;
+	mes "[Ilgwang]";
+	mes "No necesito Nine Tails.";
+	mes "Puedes llevárselos a ^FF0000Chosung^000000.";
+	navigateto("star_frst",71,174);
+	close2;
+	cutin"",255;
+	end;
+}
+
+if(checkquest(11585)==1){
+	cutin "se_sun02",2;
+	mes "[Ilgwang]";
+	mes "Si el tío Chosi lo dice";
+	if(SkillPoint!=0){
+		mes "[Ilgwang]";
+		mes "Pero primero...";
+		mes "Usa todos tus puntos de habilidad.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	next;
+	mes "[Ilgwang]";
+	mes "Aquí,";
+	mes "tengo un uniforme nuevo para ti.";
+	mes "Pruébatelo.";
+	erasequest 11585;
+	jobchange 4239;
+	next;
+	mes "[Ilgwang]";
+	mes "La única forma de volverte más fuerte";
+	mes "es entrenar todos los dias hasta";
+	mes "dominar cada habilidad.";
+	close2;
+	cutin "",255;
+	end;
+}
+
+cutin "se_sun03",2;
+npctalk "Ilgwang: Treinta y nueve mil novecientos noventa y dos, treinta y nueve mil novecientos noventa y tres, treinta y nueve mil novecientos noventa y cuatro...";
+mes "[Ilgwang]";
+mes "Treinta y nueve mil novecientos";
+mes "noventa y dos, treinta y nueve mil";
+mes "novecientos noventa y tres,";
+mes "treinta y nueve mil novecientos";
+mes "noventa y cuatro...";
+next;
+npctalk "Ilgwang: Treinta y nueve mil novecientos noventa y cinco, treinta y nueve mil novecientos noventa y seis, treinta y nueve mil novecientos noventa y siete...";
+mes "[Ilgwang]";
+mes "Treinta y nueve mil novecientos";
+mes "noventa y cinco, treinta y nueve mil";
+mes "novecientos noventa y seis,";
+mes "treinta y nueve mil novecientos";
+mes "noventa y siete...";
+if(checkquest(11580)==1){
+next;
+switch(select("Hablarle.")){}
+mes "[Ilgwang]";
+mes "Treinta y nueve mil novecientos";
+mes "noventa y ocho... ¿Qué?";
+mes "Treinta y nueve mil novecientos";
+mes "noventa y seis, treinta y nueve mil";
+mes "novecientos noventa y siete,";
+next;
+switch(select("Preguntar por el entrenamiento.")){}
+mes "[Ilgwang]";
+mes "Uff...";
+mes "¿Entrenamiento?";
+mes "No tengo una respuesta correcta sobre eso.";
+next;
+mes "[Ilgwang]";
+mes "El tío me enseñó esta ^FF0000Blaze Kick^000000";
+mes "el primer día que llegué aquí.";
+mes "La he estado practicando desde entonces,";
+mes "para llegar a ser tan buena como él.";
+next;
+cutin "se_sun01",2;
+mes "[Ilgwang]";
+mes "O...";
+mes "Hm, sí.";
+mes "A ^FF0000Chosung^000000 le gusta cuando ^FF0000entras a la^000000";
+mes "^FF0000mazmorra de Payon y cazas Nine Tails^000000";
+mes "de vez en cuando.";
+erasequest 11580;
+setquest 11581;
+navigateto("pay_dun03",124,62);
+close2;
+cutin "",255;
+end;
+}
+close;
+
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11580) == 1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11581,HUNTING) == 2" );
+	end;
+
+}
+
+star_in,146,48,2	script	Chosung::emperor04	10297,{//Go outside and talk to Chosung
+
+if (checkquest(11585)==1){
+
+cutin "se_moon03",2;
+mes "[Chosung]";
+mes "No puedo creer que no te haya notado";
+mes "hasta que te acercaste tanto. Claramente";
+mes "no soy tan bueno como";
+mes "creía.";
+next;
+mes "[Chosung]";
+mes ""+strcharinfo(0)+", el hecho de que el";
+mes "maestro se te haya mostrado cuando";
+mes "lo conociste por primera vez prueba que";
+mes "te aprueba.";
+next;
+if(SkillPoint!=0){
+		mes "[Chosung]";
+		mes "Pero primero...";
+		mes "Usa todos tus puntos de habilidad.";
+		close2;
+		cutin "",255;
+		end;
+	}
+mes "[Chosung]";
+mes "Tu uniforme, hecho con las Nine";
+mes "Tails que cazaste, está listo. ¿Por qué";
+mes "no te lo pones?";
+mes "Pruébatelo.";
+erasequest 11585;
+jobchange 4239;
+next;
+mes "[Chosung]";
+mes "Ahora que eres Emperador Estelar,";
+mes "estás listo para entender el sol,";
+mes "la luna y las estrellas, y aceptar";
+mes "el universo.";
+next;
+mes "[Chosung]";
+mes "Sigue entrenando bien.";
+close2;
+cutin "",255;
+end;
+}
+
+
+if (checkquest(11581,HUNTING)==2){
+cutin "se_moon02",2;
+emotion ET_QUESTION;
+mes "[Chosung]";
+mes "¿Qué es esto?";
+next;
+switch(select("Ilgwang me dijo que te lo diera.")){}
+cutin "se_moon01",2;
+emotion ET_THANKS;
+mes "[Chosung]";
+mes "Ah...";
+mes "Gracias.";
+mes "Las Nine Tails sirven para muchas";
+mes "cosas.";
+next;
+mes "[Chosung]";
+mes "Ilgwang, cada vez que sale de su";
+mes "habitacion, vuelve con tantas Nine";
+mes "Tails muertas que a veces es";
+mes "alarmante.";
+next;
+mes "[Chosung]";
+mes "Y antes, Rancis dijo que conociste a";
+mes "^FF0000Eunha^000000. ¿Es cierto?";
+next;
+cutin "se_moon02",2;
+emotion ET_OHNO;
+mes "[Chosung]";
+mes "Le pedí que ayudara a sus Hermanos";
+mes "Menores con el entrenamiento. No";
+mes "puedo creer que te haya mandado con";
+mes "^FF0000Ilgwang^000000 en su lugar. ¡Hmpf!";
+next;
+cutin "se_moon01",2;
+mes "[Chosung]";
+mes "Si ves a Eunha, ¿podrías decirle";
+mes "que quiero verlo en";
+mes "la habitacion de Ilgwang?";
+mes "Gracias.";
+erasequest 11581;
+setquest 11582;
+navigateto("star_frst",152,42);
+close2;
+cutin "",255;
+end;
+}
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11581,HUNTING) == 2 || checkquest(11585) == 1" );
+	end;
+
+OnTouch:
+	if (checkquest(11581,HUNTING)==2){
+		classchange(10297,"emperor04",bc_self);
+		end;
+
+	}
+}
+
+
+
+star_in,182,86,2	script	Won	778,{}
+star_in,177,80,4	script	Chosung::emperor02	HIDDEN_WARP_NPC,{}//10297
+star_in,173,82,6	script	Dulson	HIDDEN_WARP_NPC,{}//866
+
+star_frst,152,152,5	script	trainee::trainee01	843,{}
+star_frst,152,154,5	script	trainee::trainee02	841,{}
+star_frst,152,156,5	script	trainee::trainee03	929,{}
+star_frst,152,158,1	script	trainee::trainee04	819,{}
+star_frst,154,152,3	script	trainee::trainee05	644,{}
+star_frst,154,154,3	script	trainee::trainee06	979,{}
+star_frst,154,156,3	script	trainee::trainee07	964,{}
+star_frst,154,158,3	script	trainee::trainee08	934,{}
+
+star_frst,105,150,6	script	trainee::trainee09	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4047;
+	setunitdata .@npc_id, UNPC_SEX, SEX_FEMALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, 2;
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, 6;
+	end;
+}
+star_frst,107,150,6	script	trainee::trainee10	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4047;
+	setunitdata .@npc_id, UNPC_SEX, SEX_FEMALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, 3;
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, 5;
+	end;
+}
+star_frst,109,150,6	script	trainee::trainee11	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4047;
+	setunitdata .@npc_id, UNPC_SEX, SEX_FEMALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, 4;
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, 7;
+	end;
+}
+star_frst,111,150,6	script	trainee::trainee12	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4047;
+	setunitdata .@npc_id, UNPC_SEX, SEX_MALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, 7;
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, 2;
+	end;
+}
+star_frst,113,150,6	script	trainee::trainee13	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4047;
+	setunitdata .@npc_id, UNPC_SEX, SEX_FEMALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, 9;
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, 15;
+	end;
+}
+star_frst,115,150,6	script	trainee::trainee14	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4047;
+	setunitdata .@npc_id, UNPC_SEX, SEX_MALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, 10;
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, 16;
+	end;
+}
+star_frst,86,126,5	script	trainee::trainee15	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4047;
+	setunitdata .@npc_id, UNPC_SEX, SEX_FEMALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, 17;
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, 20;
+	end;
+}
+star_frst,113,99,5	script	trainee::trainee16	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, SEX_MALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, 17;
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, 24;
+	end;
+}
+// 20 afuera de la pieza de Chosung
+/////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////
+star_frst,70,160,8	script	trainee::trainee17	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,68,160,8	script	trainee::trainee18	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,66,160,8	script	trainee::trainee19	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,64,160,8	script	trainee::trainee20	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,70,158,8	script	trainee::trainee21	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,68,158,8	script	trainee::trainee22	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,66,158,8	script	trainee::trainee23	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,64,158,8	script	trainee::trainee24	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,70,156,8	script	trainee::trainee25	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,68,156,8	script	trainee::trainee26	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,66,156,8	script	trainee::trainee27	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,64,156,8	script	trainee::trainee28	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, SEX_MALE;
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,70,154,8	script	trainee::trainee29	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,68,154,8	script	trainee::trainee30	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,66,154,8	script	trainee::trainee31	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,64,154,8	script	trainee::trainee32	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,70,152,8	script	trainee::trainee33	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,68,152,8	script	trainee::trainee34	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,66,152,8	script	trainee::trainee35	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,64,152,8	script	trainee::trainee36	HIDDEN_WARP_NPC,{
+	OnInit:
+	.@npc_id = getnpcid(0);
+	setunitdata .@npc_id, UNPC_CLASS, 4239;
+	setunitdata .@npc_id, UNPC_SEX, rand(0,1);
+	setunitdata .@npc_id, UNPC_HAIRSTYLE, rand(1,30);
+	setunitdata .@npc_id, UNPC_HAIRCOLOR, rand(1,30);
+	end;
+}
+star_frst,89,23,0	warp	frst_out	1,1,mjolnir_03,236,183
+star_frst,57,122,0	warp	frst_in01	1,1,star_in,180,73
+star_in,180,71,0	warp	frst_in02	1,1,star_frst,57,120
+//star_frst,151,175,0	warp	sfrst_01	1,1,star_in,103,72
+star_in,106,72,0	warp	frst_in03	1,1,star_frst,153,175
+star_frst,111,119,0	warp	sfrst_02	1,1,star_in,176,11
+star_in,172,10,0	warp	frst_in04	1,1,star_frst,111,117
+star_frst,68,174,0	warp	sfrst_03	1,1,star_in,143,62
+star_in,146,61,0	warp	frst_in05	1,1,star_frst,70,174
+
+star_frst,150,175,0	script	sfrst_01	45,2,2,{
+	OnTouch:
+		if(checkquest(11584)==1){
+			mes "^FF0000El maestro Chosi está al pie de la^000000";
+			mes "^FF0000montaña^000000. Debería bajar allá.";
+			mes "-";
+			end;
+		}
+		if(checkquest(11583)==1){
+			mes "- Se oyen voces fuertes desde";
+			mes "adentro.-";
+			next;
+			cutin "se_moon01",2;
+			mes "[Chosung]";
+			mes "Tú no entrenas.";
+			mes "Tampoco cuidas de tus Hermanos";
+			mes "Menores.";
+			next;
+			mes "[Chosung]";
+			mes "¿Qué diría el maestro Chosi si";
+			mes "volviera y viera que los tres no";
+			mes "somos lo que deberíamos ser?";
+			next;
+			cutin "se_star03",2;
+			mes "[Eunha]";
+			mes "¿Es que alguna vez va a volver,";
+			mes "de todos modos?";
+			mes "Han pasado años desde que se fue y";
+			mes "no hemos sabido nada de él.";
+			next;
+			cutin "se_sun03",2;
+			mes "[Ilgwang]";
+			mes "Cuarenta mil sesenta y tres";
+			mes "setenta y cinco, cuarenta mil";
+			mes "sesenta y tres setenta y seis...";
+			next;
+			cutin "se_moon01",2;
+			mes "[Chosung]";
+			mes "Más razón para que actuemos";
+			mes "con responsabilidad.";
+			mes "Eres más talentoso que cualquiera";
+			mes "de nosotros. ¿Por qué desperdicias";
+			mes "tus dones así?";
+			next;
+			cutin "se_star01",2;
+			mes "[Eunha]";
+			mes "Solo me estoy divirtiendo un poco.";
+			mes "¿Qué tiene de malo?";
+			next;
+			cutin "se_sun03",2;
+			mes "[Ilgwang]";
+			mes "Cuarenta mil sesenta y tres";
+			mes "noventa y tres, cuarenta mil";
+			mes "sesenta y tres noventa y cuatro...";
+			next;
+			cutin "se_moon01",2;
+			mes "[Chosung]";
+			mes "Eres uno de los tres Hermanos";
+			mes "Mayores. ¿No te preocupa lo que";
+			mes "piensen los menores de ti?";
+			next;
+			cutin "se_star02_1",2;
+			mes "[Eunha]";
+			mes "Hermano Chosung, te preocupas demasiado";
+			mes "por lo que piensan los demás.";
+			next;
+			cutin "se_sun03",2;
+			mes "[Ilgwang]";
+			mes "¡Cuarenta mil sesenta y cuatro cientos!";
+			next;
+			cutin "se_moon02",2;
+			mes "[Chosung]";
+			mes "¡Ilgwang, di algo!";
+			next;
+			cutin "se_sun03",2;
+			mes "[Ilgwang]";
+			mes "...";
+			next;
+			mes "[Ilgwang]";
+			mes "¿Vieron eso?";
+			next;
+			cutin "se_moon01",2;
+			mes "[Eunha]";
+			mes "¿Ver qué?";
+			next;
+			cutin "se_sun01",2;
+			mes "[Ilgwang]";
+			mes "Yo...";
+			mes "Por fin dominé Blaze Kick.";
+			next;
+			cutin "se_sun03",2;
+			mes "[Ilgwang]";
+			mes "No tengo tiempo para esto. Mejor";
+			mes "voy a decírselo al tío.";
+			next;
+			cutin "se_moon01",2;
+			mes "[Chosung]";
+			mes "...¿Tío? ¿Quién?";
+			next;
+			cutin "se_sun02",2;
+			mes "[Ilgwang]";
+			mes "El tío Chosi, claro.";
+			next;
+			cutin "se_moon01",2;
+			mes "[Chosung]";
+			mes "Ilgwang, ¿sabes dónde está el maestro";
+			mes "Chosi?";
+			next;
+			cutin "se_sun03",2;
+			mes "[Ilgwang]";
+			mes "¿Qué quieres decir?";
+			mes "Está al pie de la montaña.";
+			next;
+			cutin "se_moon01",2;
+			mes "[Chosung]";
+			mes "¿Qué?";
+			next;
+			cutin "se_moon03",2;
+			mes "[Eunha]";
+			mes "¿Cómo que?";
+			next;
+			cutin "se_sun02",2;
+			mes "[Ilgwang]";
+			mes "Ha estado al ^FF0000pie de esta^000000";
+			mes "^FF0000montaña^000000, ^FF0000en vez de volver al^000000";
+			mes "^FF0000Bosque del Meteorito^000000.";
+			mes "Le llevaba pastel de arroz";
+			mes "cada vez que iba a Payon.";
+			next;
+			cutin "se_moon02",2;
+			mes "[Chosung]";
+			mes "¿Qué...? ¿Cómo...?";
+			mes "Ilgwang, dinos cómo sabes";
+			mes "esto.";
+			next;
+			cutin "",255;
+			mes "- Ya no se oyen sus voces.";
+			mes "^FF0000El maestro Chosi está al pie de la^000000";
+			mes "^FF0000montaña^000000. Debería bajar allá.";
+			mes "-";
+			erasequest 11583;
+			setquest 11584;
+			navigateto("mjolnir_03",236,185);
+			end;
+		}
+		warp "star_in",103,72;
+
+	OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "checkquest(11583) == 1" );
+	end;
+}
