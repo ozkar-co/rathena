@@ -34,25 +34,25 @@
 niflheim,224,243,3	script	Alreg#nif	795,{
 	if (nif_piano) set nif_piano,0;
 	mes "[Alreg]";
-	mes "Me like meat, muheh.";
-	mes "You! Look tempting.";
+	mes "A mí me gusta la carne, jué.";
+	mes "¡Tú! Te ves tentador.";
 	next;
 	mes "[Alreg]";
-	mes "Me want to taste you.";
+	mes "Yo querer probarte.";
 	next;
-	mes "^FF3355*Crunch* Crunch*^000000";
+	mes "^FF3355*Cruj* Cruj*^000000";
 	if (nif_esc == 0 && (MISC_QUEST & 32) == 0) {
 		percentheal -60,0;
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "NooOOoOOoOoO~!";
+		mes "¡NooOOoOOoOoO~!";
 		next;
 		mes "[Alreg]";
-		mes "It long time since I had meat";
-		mes "so... so good. You taste";
-		mes "good. Alreg give you this";
-		mes "for payback. Present!";
-		mes "*Burrrp*";
+		mes "Hace mucho que no comía carne";
+		mes "tan... tan rica. Tú sabes";
+		mes "bien. Alreg darte esto";
+		mes "como pago. ¡Regalo!";
+		mes "*Errrp*";
 		set nif_esc,rand(1,2);
 		getitem 7184,1; //Piano_Keyboard
 		close;
@@ -60,118 +60,118 @@ niflheim,224,243,3	script	Alreg#nif	795,{
 	percentheal -30,0;
 	next;
 	mes "["+ strcharinfo(0) +"]";
-	mes "Ow~! What are you";
-	mes "trying to do, kill me?!";
+	mes "¡Ay~! ¿Qué estás";
+	mes "intentando hacer, ¡matarme?!";
 	next;
 	mes "[Alreg]";
-	mes "Hm? Oh, no no no.";
-	mes "Me am trying to eat you.";
+	mes "¿Hm? Oh, no no no.";
+	mes "Yo estoy intentando comerte.";
 	close;
 }
 
 nif_in,105,81,3	script	Crayu#nif	794,{
 	mes "[Crayu]";
-	mes "Living one...";
-	mes "Listen to this song...";
-	mes "It's been sung by many for a";
-	mes "long time, but nobody knows";
-	mes "when it was made or who wrote it.";
+	mes "Ser vivo...";
+	mes "Escucha esta canción...";
+	mes "La han cantado muchos durante";
+	mes "mucho tiempo, pero nadie sabe";
+	mes "cuándo se hizo ni quién la escribió.";
 	next;
 	mes "[Crayu]";
-	mes "^FF00001. Mountain sunset to the west";
-	mes "^FF00002. Where the purple dusk falls ";
-	mes "^FF00003. Surrounded by beautiful melody";
-	mes "^FF00004. You become the key that ignores its master^000000";
+	mes "^FF00001. Atardecer de montaña al oeste";
+	mes "^FF00002. Donde cae el crepúsculo púrpura ";
+	mes "^FF00003. Rodeado de una hermosa melodía";
+	mes "^FF00004. Te vuelves la llave que ignora a su dueño^000000";
 	next;
 	if (nif_esc == 1 || nif_esc == 4) {
 		mes "[Crayu]";
-		mes "Okay, wait! Here's a test for you!";
+		mes "¡Okay, espera! ¡Aquí tienes una prueba!";
 		switch(rand(1,4)) {
 		case 1:
-			set .@songline$,"Mountain sunset to the west";
-			mes "Write down the first line of the song.";
+			set .@songline$,"Atardecer de montaña al oeste";
+			mes "Escribe la primera línea de la canción.";
 			break;
 		case 2:
-			set .@songline$,"Where the purple dusk falls";
-			mes "Write down the second line of the song.";
+			set .@songline$,"Donde cae el crepúsculo púrpura";
+			mes "Escribe la segunda línea de la canción.";
 			break;
 		case 3:
-			set .@songline$,"Surrounded by beautiful melody";
-			mes "Write down the third line of the song.";
+			set .@songline$,"Rodeado de una hermosa melodía";
+			mes "Escribe la tercera línea de la canción.";
 			break;
 		case 4:
-			set .@songline$,"You become the key that ignores its master";
-			mes "Write down the fourth line of the song.";
+			set .@songline$,"Te vuelves la llave que ignora a su dueño";
+			mes "Escribe la cuarta línea de la canción.";
 			break;
 		}
 		next;
 		input .@input$;
 		if (.@input$ == .@songline$) {
 			mes "[Crayu]";
-			mes "Excellent...!";
-			mes "So you've been listening~!";
-			mes "That makes you one of my";
-			mes "favorite guests. Here's a";
-			mes "little reward for you.";
+			mes "¡Excelente...!";
+			mes "¡Así que sí estabas escuchando~!";
+			mes "Eso te convierte en uno de mis";
+			mes "invitados favoritos. Aquí tienes";
+			mes "una pequeña recompensa.";
 			next;
 			if (nif_esc == 1) set nif_esc,3;
 			else set nif_esc,6;
 			getitem 7184,1; //Piano_Keyboard
 			mes "[Crayu]";
-			mes "Lastly, I hope you will show your";
-			mes "respect to other Bards, just as";
-			mes "you have done for me.";
+			mes "Por último, espero que muestres tu";
+			mes "respeto a otros Bardos, igual que";
+			mes "lo has hecho conmigo.";
 			close;
 		}
 		else {
 			mes "[Crayu]";
-			mes "*Sigh*... If you had only";
-			mes "listened to me, it would";
-			mes "have been easy to answer.";
-			mes "Try to remember the line";
-			mes "and try again!";
+			mes "*Suspiro*... Si solo me hubieras";
+			mes "escuchado, habría sido";
+			mes "fácil responder.";
+			mes "¡Intenta recordar la línea";
+			mes "e inténtalo de nuevo!";
 			close;
 		}
 	}
 	next;
 	mes "[Crayu]";
-	mes "I wonder what the lyrics mean...";
-	mes "They seem quite profound...";
-	mes "I have the feeling that this song";
-	mes "carries some secret.";
+	mes "Me pregunto qué significan las letras...";
+	mes "Parecen bastante profundas...";
+	mes "Tengo la sensación de que esta canción";
+	mes "guarda algún secreto.";
 	close;
 }
 
 nif_in,31,20,3	script	Kuzkahina#nif	794,{
 	if (nif_esc == 2 || nif_esc == 3) {
 		mes "[Kuzkahina]";
-		mes "I don't understand";
-		mes "why I can't make any";
-		mes "money with this store...";
-		mes "Even when I was alive";
-		mes "I could never make any";
-		mes "money with my businesses...";
+		mes "No entiendo";
+		mes "por qué no puedo ganar nada";
+		mes "de dinero con esta tienda...";
+		mes "Incluso cuando estaba viva";
+		mes "nunca pude ganar dinero";
+		mes "con mis negocios...";
 		next;
 		mes "[Kuzkahina]";
-		mes "Hey you! Make yourself useful";
-		mes "and throw this away when you leave.";
+		mes "¡Oye tú! Hazte útil";
+		mes "y tira esto cuando te vayas.";
 		set nif_esc,nif_esc+2;
 		getitem 7184,1; //Piano_Keyboard
 		next;
 		mes "[Kuzkahina]";
-		mes "Gosh, what's with this store?";
-		mes "How did I end up hiring such useless employees...?";
-		mes "*mumble mumble*";
-		mes "*mumble mumble*";
+		mes "Caray, ¿qué pasa con esta tienda?";
+		mes "¿Cómo terminé contratando empleados tan inútiles...?";
+		mes "*murmura murmura*";
+		mes "*murmura murmura*";
 		close;
 	}
 	mes "[Kuzkahina]";
-	mes "I don't understand";
-	mes "why I can't make any";
-	mes "money with this store...";
-	mes "Even when I was alive";
-	mes "I could never make any";
-	mes "money with my businesses...";
+	mes "No entiendo";
+	mes "por qué no puedo ganar nada";
+	mes "de dinero con esta tienda...";
+	mes "Incluso cuando estaba viva";
+	mes "nunca pude ganar dinero";
+	mes "con mis negocios...";
 	close;
 }
 
@@ -180,12 +180,12 @@ niflheim,208,103,1	script	#Graveyard1	111,1,1,{
 
 OnTouch_:
 	if (nif_esc == 5 || nif_esc == 7 || nif_esc == 8 || nif_esc == 10) {
-		mes "^3355FFYou found something";
-		mes "half-buried near a grave.";
-		mes "It looks very well-shaped.^000000";
+		mes "^3355FFEncontraste algo";
+		mes "a medio enterrar cerca de una tumba.";
+		mes "Se ve de muy buena forma.^000000";
 		next;
-		mes "^3355FFWould you like to pick it up?^000000";
-		if (select("Yes:No") == 1) {
+		mes "^3355FF¿Quieres recogerlo?^000000";
+		if (select("Sí:No") == 1) {
 			if (nif_esc < 10)
 				set nif_esc,nif_esc+2;
 			else if (nif_esc == 10)
@@ -202,12 +202,12 @@ niflheim,169,71,1	script	#Graveyard2	111,1,1,{
 
 OnTouch_:
 	if (nif_esc == 6 || nif_esc == 9) {
-		mes "^3355FFYou found something";
-		mes "half-buried near a grave.";
-		mes "It looks very well-shaped.^000000";
+		mes "^3355FFEncontraste algo";
+		mes "a medio enterrar cerca de una tumba.";
+		mes "Se ve de muy buena forma.^000000";
 		next;
-		mes "^3355FFWould you like to pick it up?^000000";
-		if (select("Yes:No") == 1) {
+		mes "^3355FF¿Quieres recogerlo?^000000";
+		if (select("Sí:No") == 1) {
 			set nif_esc,nif_esc+2;
 			getitem 7184,1; //Piano_Keyboard
 		}
@@ -221,29 +221,29 @@ nif_in,115,181,0	script	#Piano	111,1,1,{
 
 OnTouch_:
 	if (nif_esc == 0 && (MISC_QUEST & 32) == 0) {
-		mes "^3355FFYou see a big, heavy piano.";
-		mes "You get the feeling that";
-		mes "its music would sound magnificient.^000000";
+		mes "^3355FFVes un piano grande y pesado.";
+		mes "Tienes la sensación de que";
+		mes "su música sonaría magnífica.^000000";
 		next;
-		mes "^3355FFAs you examine the piano,";
-		mes "you find that 7 keys";
-		mes "are missing in the";
-		mes "middle of the keyboard.";
-		mes "If you had all the keys,";
-		mes "you could play music...^000000";
+		mes "^3355FFAl examinar el piano,";
+		mes "descubres que faltan 7 teclas";
+		mes "en el";
+		mes "medio del teclado.";
+		mes "Si tuvieras todas las teclas,";
+		mes "podrías tocar música...^000000";
 		close;
 	}
 	if (nif_esc == 11 && countitem(7184) > 5) {
 		set nif_esc,12;
 		delitem 7184,6; //Piano_Keyboard
-		mes "^3355FFYou took the keys you've found";
-		mes "and inserted them into";
-		mes "each empty space.^000000";
+		mes "^3355FFTomaste las teclas que encontraste";
+		mes "y las insertaste en";
+		mes "cada espacio vacío.^000000";
 		next;
-		mes "^3355FFBut then you realize";
-		mes "that you're missing the last";
-		mes "key for the space on the far";
-		mes "left of the keyboard...^000000";
+		mes "^3355FFPero entonces te das cuenta";
+		mes "de que te falta la última";
+		mes "tecla para el espacio del extremo";
+		mes "izquierdo del teclado...^000000";
 		close;
 	}
 	end;
@@ -254,9 +254,9 @@ OnTouch_:
 
 OnTouch_:
 	if (nif_esc == 12 || nif_esc == 13 || (MISC_QUEST & 32)) {
-		mes "^3355FFAs you bend towards";
-		mes "the final empty key space";
-		mes "to take a better look at it...^000000";
+		mes "^3355FFAl inclinarte hacia";
+		mes "el último espacio vacío de tecla";
+		mes "para mirarlo mejor...^000000";
 		next;
 		soundeffect "complete.wav",0;
 		next;
@@ -264,10 +264,10 @@ OnTouch_:
 			set MISC_QUEST,MISC_QUEST | 32;
 			set nif_piano, 0;
 		}
-		mes "^3355FFYou begin to feel dizzy and";
-		mes "your body feels as if it were";
-		mes "floating in air. Then, your";
-		mes "vision starts to blur...^000000";
+		mes "^3355FFEmpiezas a sentirte mareado y";
+		mes "tu cuerpo siente como si";
+		mes "flotara en el aire. Luego, tu";
+		mes "visión empieza a nublarse...^000000";
 		close2;
 		warp "nif_in",179,163;
 		end;
@@ -275,21 +275,21 @@ OnTouch_:
 	end;
 }
 
-nif_in,188,168,3	script	Witch#nif	792,{
+nif_in,188,168,3	script	Bruja#nif	792,{
 	mes "[Kirkena]";
-	mes "Huh? ...You're alive, aren't you?";
-	mes "I'm not sure how more of you are";
-	mes "able to get here and I don't";
-	mes "know your reasons for coming,";
-	mes "but this place is dangerous for";
-	mes "the living.";
+	mes "¿Huh? ...Estás vivo, ¿verdad?";
+	mes "No estoy segura de cómo más de ustedes";
+	mes "pueden llegar aquí y no";
+	mes "sé tus razones para venir,";
+	mes "pero este lugar es peligroso para";
+	mes "los vivos.";
 	next;
 	mes "[Kirkena]";
-	mes "I am sending you back";
-	mes "outside of this town.";
-	mes "If you can help it, you";
-	mes "better not come back to";
-	mes "this place.";
+	mes "Te estoy enviando de vuelta";
+	mes "fuera de este pueblo.";
+	mes "Si puedes evitarlo,";
+	mes "será mejor que no vuelvas a";
+	mes "este lugar.";
 	close2;
 	warp "umbala",138,208;
 	end;
@@ -300,138 +300,138 @@ nif_in,188,168,3	script	Witch#nif	792,{
 prt_in,161,20,3	script	Erious#nif	92,{
 	if (MISC_QUEST & 16384) {
 		mes "[Erious]";
-		mes "I wish you safety from harm";
-		mes "in your journeys, adventurer.";
+		mes "Te deseo seguridad ante el peligro";
+		mes "en tus viajes, aventurero.";
 		close;
 	}
 	if (nif_revive == 0) {
 		mes "[Erious]";
-		mes "*Sob*Sob*";
-		mes "*Cries* Wahhh...!";
-		mes "Elly, how could you";
-		mes "leave me this way...";
+		mes "*Sollozo*Sollozo*";
+		mes "*Llora* ¡Wahhh...!";
+		mes "Elly, cómo pudiste";
+		mes "dejarme de esta forma...";
 		emotion ET_CRY;
 		next;
-		if (select("Comfort him.:Neglect him.") == 1) {
+		if (select("Consolarlo.:Ignorarlo.") == 1) {
 			mes "[Erious]";
-			mes "Ah, thank you for your kindness.";
-			mes "*Sob* My wife died while I was on";
-			mes "a trip. I'm so sorry that I";
-			mes "couldn't be with her when";
-			mes "the end came...";
+			mes "Ah, gracias por tu amabilidad.";
+			mes "*Sollozo* Mi esposa murió mientras yo estaba de";
+			mes "viaje. Lamento mucho no haber";
+			mes "podido estar con ella cuando";
+			mes "llegó el final...";
 			next;
 			mes "[Erious]";
-			mes "I wish I could talk to my Elly,";
-			mes "although I know it's too late now.";
-			mes "*Cries* But... there is one last";
-			mes "hope that I have. My absolute";
-			mes "final chance...";
+			mes "Ojalá pudiera hablar con mi Elly,";
+			mes "aunque sé que ya es demasiado tarde.";
+			mes "*Llora* Pero... hay una última";
+			mes "esperanza que tengo. Mi absoluta";
+			mes "última oportunidad...";
 			next;
 			mes "[Erious]";
-			mes "I was told that somewhere";
-			mes "in this world, there exists a town";
-			mes "where the dead reside. I might be";
-			mes "able to meet my wife there, but";
-			mes "I cannot leave my children here";
-			mes "without me. *Cries*";
+			mes "Me dijeron que en algún lugar";
+			mes "de este mundo existe un pueblo";
+			mes "donde habitan los muertos. Tal vez pueda";
+			mes "encontrarme con mi esposa allí, pero";
+			mes "no puedo dejar a mis hijos aquí";
+			mes "sin mí. *Llora*";
 			next;
-			if (select("I can deliver your message to her.:I am so sorry to hear that.") == 1) {
+			if (select("Puedo llevarle tu mensaje.:Lamento mucho oír eso.") == 1) {
 				mes "[Erious]";
-				mes "Oh, can you?";
-				mes "Thank you so much for your";
-				mes "generosity. If you can do";
-				mes "this for me, I would be";
-				mes "greatly indebted to you.";
+				mes "Oh, ¿puedes?";
+				mes "Muchas gracias por tu";
+				mes "generosidad. Si puedes hacer";
+				mes "esto por mí, te estaré";
+				mes "enormemente en deuda.";
 				next;
 				mes "[Erious]";
-				mes "You're an adventurer, aren't you?";
-				mes "If your journeys take you to that";
-				mes "town of the dead, and if you";
-				mes "happen to meet her by chance...";
+				mes "Eres un aventurero, ¿verdad?";
+				mes "Si tus viajes te llevan a ese";
+				mes "pueblo de los muertos, y si";
+				mes "por casualidad te encuentras con ella...";
 				next;
 				mes "[Erious]";
-				mes "Please send Elly a message for me,";
-				mes "let her know that what happened";
-				mes "a month ago was all my fault.";
-				mes "Thank you for your help,";
-				mes "and please take care.";
+				mes "Por favor envíale a Elly un mensaje de mi parte,";
+				mes "hazle saber que lo que pasó";
+				mes "hace un mes fue todo culpa mía.";
+				mes "Gracias por tu ayuda,";
+				mes "y por favor cuídate.";
 				set nif_revive,1;
 				setquest 11038;
 				close;
 			}
 			mes "[Erious]";
-			mes "*Cries* Is there no way that I";
-			mes "can see her again? If I could";
-			mes "talk to her at least once more,";
-			mes "even if it's the last time,";
-			mes "I would do anything...";
+			mes "*Llora* ¿No hay forma de que";
+			mes "pueda verla otra vez? Si pudiera";
+			mes "hablar con ella al menos una vez más,";
+			mes "aunque sea la última vez,";
+			mes "haría cualquier cosa...";
 			close;
 		}
 		mes "[Erious]";
-		mes "*Cries* Eeeeelllllyyyy~~~~!";
-		mes "I never thought that would be";
-		mes "the last time we would see";
-		mes "each other...";
-		mes "*Sob*...";
+		mes "*Llora* ¡Eeeeelllllyyyy~~~~!";
+		mes "Nunca pensé que esa sería";
+		mes "la última vez que nos";
+		mes "veríamos...";
+		mes "*Sollozo*...";
 		close;
 	}
 	else if (nif_revive == 1) {
 		mes "[Erious]";
-		mes "This place I was told about...";
-		mes "The town of the dead...";
-		mes "From what I remember, it was";
-		mes "located near some rest area.";
+		mes "Ese lugar del que me hablaron...";
+		mes "El pueblo de los muertos...";
+		mes "Por lo que recuerdo, estaba";
+		mes "ubicado cerca de algún área de descanso.";
 		next;
 		mes "[Erious]";
-		mes "All day and night, it's filled";
-		mes "with never ending screams of";
-		mes "agony and despair. I hope that";
-		mes "this will be helpful in your search.";
+		mes "Día y noche, está lleno";
+		mes "de gritos interminables de";
+		mes "agonía y desesperación. Espero que";
+		mes "esto te ayude en tu búsqueda.";
 		close;
 	}
 	else if (nif_revive == 5 || nif_revive == 6) {
 		mes "[Erious]";
-		mes "Oh my! You really found the town,";
-		mes "have you? I really appreciate that";
-		mes "you've endured all this hardship";
-		mes "for me... Um...So in the end...";
-		mes "Were you able to meet my Elly?";
+		mes "¡Oh cielos! ¿De verdad encontraste el pueblo,";
+		mes "verdad? Aprecio mucho que";
+		mes "hayas soportado todas estas dificultades";
+		mes "por mí... Um...Así que al final...";
+		mes "¿Pudiste encontrarte con mi Elly?";
 		next;
-		if (select("Yes.:Sorry, I couldn't.") == 1) {
+		if (select("Sí.:Lo siento, no pude.") == 1) {
 			if (nif_revive == 6 && countitem(934) > 0) {
 				mes "[Erious]";
-				mes "Are you serious? What did she say?";
-				mes "Did she say she will forgive me?";
+				mes "¿En serio? ¿Qué dijo?";
+				mes "¿Dijo que me perdonaría?";
 				next;
-				select("Yes. And she gave me...this.");
+				select("Sí. Y me dio...esto.");
 				delitem 934,1; //Mementos
 				mes "[Erious]";
-				mes "Ah...In this box were the gifts";
-				mes "I gave her when we started";
-				mes "seeing each other. She had a";
-				mes "serious illness even before we";
-				mes "met, so I promised her that I";
-				mes "would cure her illness...";
+				mes "Ah...En esta caja estaban los regalos";
+				mes "que le di cuando empezamos";
+				mes "a vernos. Ella tenía una";
+				mes "enfermedad grave incluso antes de que";
+				mes "nos conociéramos, así que le prometí que";
+				mes "curaría su enfermedad...";
 				next;
 				mes "[Erious]";
-				mes "That's why I went on that trip...";
-				mes "to find a cure or medicine";
-				mes "for her... But my efforts turned";
-				mes "out to be a good for nothing.";
+				mes "Por eso fui a ese viaje...";
+				mes "a buscar una cura o medicina";
+				mes "para ella... Pero mis esfuerzos resultaron";
+				mes "ser para nada.";
 				mes "...................";
 				mes ".........";
 				next;
 				mes "[Erious]";
-				mes "Anyway, I appreciate your";
-				mes "generousity. I want to pay";
-				mes "you back for all the trouble";
-				mes "I caused you, but I only have";
-				mes "the medicine I found for her";
-				mes "illness during this trip.";
+				mes "De todos modos, aprecio tu";
+				mes "generosidad. Quiero pagarte";
+				mes "por todas las molestias";
+				mes "que te causé, pero solo tengo";
+				mes "la medicina que encontré para su";
+				mes "enfermedad durante este viaje.";
 				next;
 				mes "[Erious]";
-				mes "I hope you will take this medicine";
-				mes "as a token of my gratitute.";
+				mes "Espero que aceptes esta medicina";
+				mes "como muestra de mi gratitud.";
 				next;
 				if (checkweight(610,26)) {
 					set MISC_QUEST,MISC_QUEST | 16384;
@@ -441,42 +441,42 @@ prt_in,161,20,3	script	Erious#nif	92,{
 					getitem 608,2; //Seed_Of_Yggdrasil
 					getitem 610,10; //Leaf_Of_Yggdrasil
 					mes "[Erious]";
-					mes "Thank you for everything.";
-					mes "I wish you luck and safety";
-					mes "in your adventures.";
+					mes "Gracias por todo.";
+					mes "Te deseo suerte y seguridad";
+					mes "en tus aventuras.";
 					close;
 				}
 				mes "[Erious]";
-				mes "I have something to give you,";
-				mes "but you're carrying too much";
-				mes "stuff for me to give it to";
-				mes "right now. Why don't you";
-				mes "store your items somewhere?";
+				mes "Tengo algo que darte,";
+				mes "pero llevas demasiadas";
+				mes "cosas como para dártelo";
+				mes "ahora. ¿Por qué no";
+				mes "guardas tus objetos en algún lado?";
 				close;
 			}
 			else if (nif_revive == 6 && countitem(934) < 1) {
 				mes "[Erious]";
-				mes "Hmm...this is odd. I'm sure she would give you something as a token of meeting her. By any chance, is there anything that you've forgetten to bring me?";
+				mes "Hmm...esto es raro. Estoy seguro de que ella te daría algo como muestra de haberse encontrado contigo. Por casualidad, ¿hay algo que hayas olvidado traerme?";
 				close;
 			}
 			mes "[Erious]";
-			mes "I guess you misunderstood";
-			mes "something or you're trying";
-			mes "to scam a man in grief.";
+			mes "Supongo que malentendiste";
+			mes "algo o estás intentando";
+			mes "estafar a un hombre en duelo.";
 			close;
 		}
 		if (nif_revive == 5) {
 			mes "[Erious]";
-			mes "I see...you have failed to find";
-			mes "her... However, I also understand";
-			mes "that fulfilling my request may";
-			mes "be impossible...";
+			mes "Ya veo...no lograste encontrarla...";
+			mes "Sin embargo, también entiendo";
+			mes "que cumplir mi petición puede";
+			mes "ser imposible...";
 			next;
 			mes "[Erious]";
-			mes "You've really gone out of your way";
-			mes "to help me, so I want to give you";
-			mes "something as a token of my";
-			mes "gratitute.";
+			mes "Realmente te has esforzado";
+			mes "para ayudarme, así que quiero darte";
+			mes "algo como muestra de mi";
+			mes "gratitud.";
 			next;
 			if (checkweight(610,10)) {
 				set MISC_QUEST,MISC_QUEST | 16384;
@@ -484,24 +484,24 @@ prt_in,161,20,3	script	Erious#nif	92,{
 				completequest 11042;
 				getitem 610,10; //Leaf_Of_Yggdrasil
 				mes "[Erious]";
-				mes "Thank you for everything.";
-				mes "I wish you luck and safety";
-				mes "from harm in your journeys.";
+				mes "Gracias por todo.";
+				mes "Te deseo suerte y seguridad";
+				mes "ante el peligro en tus viajes.";
 				close;
 			}
 			mes "[Erious]";
-			mes "I have something to give you,";
-			mes "but you're carrying too much";
-			mes "stuff for me to give it to";
-			mes "right now. Why don't you";
-			mes "store your items somewhere?";
+			mes "Tengo algo que darte,";
+			mes "pero llevas demasiadas";
+			mes "cosas como para dártelo";
+			mes "ahora. ¿Por qué no";
+			mes "guardas tus objetos en algún lado?";
 			close;
 		}
 		mes "[Erious]";
-		mes "I see...";
-		mes "...Wait! Doesn't that belong";
-		mes "to my wife, Elly? Why are you";
-		mes "trying to cheat a grieving man...?";
+		mes "Ya veo...";
+		mes "...¡Espera! ¿Eso no pertenece";
+		mes "a mi esposa, Elly? ¿Por qué estás";
+		mes "intentando engañar a un hombre en duelo...?";
 		close;
 	}
 	end;
@@ -510,64 +510,64 @@ prt_in,161,20,3	script	Erious#nif	92,{
 umbala,215,181,3	script	Billik	733,{
 	if (nif_revive > 1 || (MISC_QUEST & 16384)) {
 		mes "[Billik]";
-		mes "Well, long time no see.";
-		mes "If you have a chance in the";
-		mes "future, let's meet in the";
-		mes "town of the dead later.";
-		mes "Hahahaha~";
+		mes "Bueno, cuánto tiempo sin vernos.";
+		mes "Si tienes oportunidad en el";
+		mes "futuro, nos vemos en el";
+		mes "pueblo de los muertos más adelante.";
+		mes "Jajajaja~";
 		emotion ET_BEST;
 		close;
 	}
 	if (nif_revive == 1) {
 		mes "[Billik]";
-		mes "The Town of the dead...";
-		mes "It's a very dangerous place.";
-		mes "Why would you want to go there?";
+		mes "El pueblo de los muertos...";
+		mes "Es un lugar muy peligroso.";
+		mes "¿Por qué querrías ir allá?";
 		next;
-		if (select("I have to meet somebody there.:It's a part of my adventure.") == 1) {
+		if (select("Tengo que encontrarme con alguien allí.:Es parte de mi aventura.") == 1) {
 			mes "[Billik]";
-			mes "Someone you have to meet there...";
-			mes "Hmm... I suppose you wish to";
-			mes "contact the dead...";
-			mes "I can also see that you're";
-			mes "determined to go.";
+			mes "Alguien con quien tienes que encontrarte allí...";
+			mes "Hmm... Supongo que deseas";
+			mes "contactar a los muertos...";
+			mes "También puedo ver que estás";
+			mes "decidido a ir.";
 			next;
 			mes "[Billik]";
-			mes "*Sigh* Okay, if you really want to";
-			mes "go, you must find a man named";
-			mes "'Feylin.' It's very important to";
-			mes "let him know that I introduced";
-			mes "him to you.";
+			mes "*Suspiro* Okay, si de verdad quieres";
+			mes "ir, debes encontrar a un hombre llamado";
+			mes "'Feylin.' Es muy importante";
+			mes "hacerle saber que yo te lo";
+			mes "presenté.";
 			next;
 			mes "[Billik]";
-			mes "He's not very trusting, but he";
-			mes "likes roses a lot, so bring a rose";
-			mes "for him. That way, he'll know for";
-			mes "sure that I've sent you.";
+			mes "No confía mucho, pero le";
+			mes "gustan mucho las rosas, así que llévale una rosa.";
+			mes "De esa forma, sabrá con";
+			mes "certeza que yo te envié.";
 			set nif_revive,2;
 			changequest 11038,11039;
 			next;
 			mes "[Billik]";
-			mes "The town of the dead is located";
-			mes "north of this place. Remember, it";
-			mes "is very dangerous to go there,";
-			mes "even for well experienced";
-			mes "adventurers, so...";
-			mes "Be careful.";
+			mes "El pueblo de los muertos está ubicado";
+			mes "al norte de este lugar. Recuerda, es";
+			mes "muy peligroso ir allá,";
+			mes "incluso para aventureros";
+			mes "experimentados, así que...";
+			mes "Ten cuidado.";
 			close;
 		}
 		mes "[Billik]";
-		mes "Hahaha~ I guess you like adventure";
-		mes "as much as I do. Although it's a";
-		mes "very dangrous place, you will be";
-		mes "paid back for your effort after";
-		mes "you get there. But be careful.";
+		mes "Jajaja~ Supongo que te gusta la aventura";
+		mes "tanto como a mí. Aunque es un";
+		mes "lugar muy peligroso, se te";
+		mes "recompensará el esfuerzo después de";
+		mes "llegar. Pero ten cuidado.";
 		close;
 	}
 	else if (nif_revive == 0) {
 		mes "[Billik]";
-		mes "What brings you here? I'm busy,";
-		mes "leave if you don't have any business.";
+		mes "¿Qué te trae por aquí? Estoy ocupado,";
+		mes "vete si no tienes ningún asunto.";
 		close;
 	}
 }
@@ -575,111 +575,111 @@ umbala,215,181,3	script	Billik	733,{
 niflheim,153,215,3	script	Feylin	794,{
 	if (nif_revive == 2) {
 		mes "[Feylin]";
-		mes "Poor "+((Sex == SEX_MALE)?"guy":"girl")+"...";
-		mes "Dying at such a young age...";
-		mes "I am always sorry to see the";
-		mes "young pass away.";
+		mes "Pobre "+((Sex == SEX_MALE)?"chico":"chica")+"...";
+		mes "Morir a una edad tan temprana...";
+		mes "Siempre me duele ver a los";
+		mes "jóvenes partir.";
 		next;
 		mes "[Feylin]";
 		mes "............??";
-		mes "Oh, I see you're not dead yet,";
-		mes "are you? It's unbelievable to";
-		mes "see another living person";
-		mes "in this town.";
+		mes "Oh, veo que aún no estás muerto,";
+		mes "¿verdad? Es increíble ver";
+		mes "a otra persona viva";
+		mes "en este pueblo.";
 		next;
 		mes "[Feylin]";
-		mes "Are you coming to rescue someone,";
-		mes "or do you have another purpose?";
-		mes "If you came here to meet a";
-		mes "deceased friend of yours, you've";
-		mes "come to the wrong person.";
+		mes "¿Vienes a rescatar a alguien,";
+		mes "o tienes otro propósito?";
+		mes "Si viniste aquí a encontrarte con un";
+		mes "amigo fallecido tuyo, viniste";
+		mes "con la persona equivocada.";
 		next;
 		mes "[Feylin]";
-		mes "Nobody in Niflheim can";
-		mes "perform that kind of miracle...";
+		mes "Nadie en Niflheim puede";
+		mes "realizar ese tipo de milagro...";
 		next;
 		mes "[Feylin]";
-		mes "I can tell you have been through";
-		mes "much hardship, but unfortunately,";
-		mes "you came here for nothing. I hope";
-		mes "you go back to where you came";
-		mes "from before it's too late.";
+		mes "Puedo decir que has pasado por";
+		mes "muchas dificultades, pero desafortunadamente,";
+		mes "viniste aquí por nada. Espero que";
+		mes "vuelvas a donde viniste";
+		mes "antes de que sea demasiado tarde.";
 		set nif_revive,3;
 		changequest 11039,11040;
 		close;
 	}
 	else if (nif_revive == 3) {
 		mes "[Feylin]";
-		mes "I've asked you to leave this";
-		mes "town immediately. I'm sorry";
-		mes "but I know nothing about what";
-		mes "you are asking.";
+		mes "Te pedí que dejaras este";
+		mes "pueblo de inmediato. Lo siento";
+		mes "pero no sé nada de lo que";
+		mes "estás preguntando.";
 		emotion ET_FRET;
 		next;
-		if (select("But...:I am sorry.") == 1) {
+		if (select("Pero...:Lo siento.") == 1) {
 			mes "[Feylin]";
-			mes "You must know something...";
-			mes "Otherwise, you wouldn't be";
-			mes "so stubborn. I am not sure";
-			mes "who told you contacting the";
-			mes "dead might be possible...";
+			mes "Debes saber algo...";
+			mes "De lo contrario, no serías";
+			mes "tan terco. No estoy seguro";
+			mes "de quién te dijo que contactar a los";
+			mes "muertos podría ser posible...";
 			next;
 			mes "[Feylin]";
-			mes "But I surely wouldn't have told";
-			mes "you. Besides, speaking about";
-			mes "such things is taboo.";
+			mes "Pero yo seguro no te lo habría dicho.";
+			mes "Además, hablar de";
+			mes "esas cosas es tabú.";
 			set nif_revive,4;
 			changequest 11040,11041;
 			close;
 		}
 		mes "[Feylin]";
-		mes "Please consider leaving this";
-		mes "place as soon as possible.";
-		mes "Nobody should stay in";
-		mes "Niflheim for too long.";
+		mes "Por favor considera dejar este";
+		mes "lugar lo antes posible.";
+		mes "Nadie debería quedarse en";
+		mes "Niflheim demasiado tiempo.";
 		close;
 	}
 	else if (nif_revive == 4) {
 		if (countitem(748) > 0) {
 			mes "[Feylin]";
-			mes "Huh, Billik must have sent you.";
-			mes "Since I'm indebted to him, I";
-			mes "suppose I will help you.";
-			mes "But let me warn you.";
-			mes "The price that I demand may be";
-			mes "more that you expect...";
+			mes "Huh, Billik debe haberte enviado.";
+			mes "Como le debo un favor,";
+			mes "supongo que te ayudaré.";
+			mes "Pero déjame advertirte.";
+			mes "El precio que exijo puede ser";
+			mes "más de lo que esperas...";
 			next;
-			if (select("I'm willing to do this.:I don't think I can do this.") == 1) {
+			if (select("Estoy dispuesto a hacerlo.:No creo que pueda hacerlo.") == 1) {
 				if (BaseLevel > 79) {
 					mes "[Feylin]";
-					mes "Alright, but you must promise";
-					mes "me that you will not let other";
-					mes "people know what I am about";
-					mes "to tell you.";
+					mes "Está bien, pero debes prometerme";
+					mes "que no dejarás que otras";
+					mes "personas sepan lo que estoy a punto";
+					mes "de decirte.";
 					next;
 					mes "[Feylin]";
-					mes "This sorcery requires great";
-					mes "sacrifice. Needless to say, there";
-					mes "is a chance that this spell may";
-					mes "fail. I must also have";
-					mes "10 Yggdrasil Leaf to cast this";
-					mes "spell. Do you wish to continue?";
+					mes "Esta hechicería requiere un gran";
+					mes "sacrificio. Ni qué decir, hay";
+					mes "una posibilidad de que este hechizo";
+					mes "falle. También debo tener";
+					mes "10 Yggdrasil Leaf para lanzar este";
+					mes "hechizo. ¿Deseas continuar?";
 					next;
-					if (select("Yes:No") == 1) {
+					if (select("Sí:No") == 1) {
 						if (countitem(610) > 9) {
 							mes "[Feylin]";
-							mes "I see. Then we shall begin.";
-							mes "Woombahsokasabahah!";
-							mes "Woombah woombah hoombabah!";
-							mes "Yeeeeep!";
+							mes "Ya veo. Entonces empezaremos.";
+							mes "¡Woombahsokasabahah!";
+							mes "¡Woombah woombah hoombabah!";
+							mes "¡Yeeeeep!";
 							next;
 							set .@nif_revive1,rand(1,100);
 							if (.@nif_revive1 > 0) && (.@nif_revive1 < 88) {
 								mes "[Feylin]";
-								mes "...I am sorry.";
-								mes "I have failed to summon";
-								mes "who you wish to see. I am";
-								mes "really sorry for this result.";
+								mes "...Lo siento.";
+								mes "He fallado al invocar";
+								mes "a quien deseabas ver. Lamento";
+								mes "mucho este resultado.";
 								emotion ET_HUK;
 								delitem 748,1; //Witherless_Rose
 								delitem 610,10; //Leaf_Of_Yggdrasil
@@ -688,10 +688,10 @@ niflheim,153,215,3	script	Feylin	794,{
 								percentheal -99,0;
 								next;
 								mes "[Feylin]";
-								mes "Unfortunately, it may be";
-								mes "impossible to summon the";
-								mes "spirit of the person with";
-								mes "whom you wished to speak...";
+								mes "Desafortunadamente, puede ser";
+								mes "imposible invocar el";
+								mes "espíritu de la persona con";
+								mes "quien deseabas hablar...";
 								close;
 							}
 							else if (.@nif_revive1 > 87) && (.@nif_revive1 < 101) {
@@ -705,94 +705,94 @@ niflheim,153,215,3	script	Feylin	794,{
 								mes "[Elly]";
 								mes "..........";
 								mes ".....Umm...";
-								mes "...Wasn't I just dead?";
-								mes "Um, do I know you?";
+								mes "...¿No estaba yo recién muerta?";
+								mes "Um, ¿te conozco?";
 								next;
-								select("I brought a message from your husband.");
+								select("Traje un mensaje de tu esposo.");
 								mes "[Elly]";
-								mes "Oh...I see...I'm sorry that I could not meet him before I died...";
-								mes "So what is his message for me?";
+								mes "Oh...ya veo...Lamento no haber podido encontrarme con él antes de morir...";
+								mes "¿Cuál es su mensaje para mí?";
 								next;
-								select("Forgive him for what happened a month ago.");
+								select("Perdónalo por lo que pasó hace un mes.");
 								mes "[Elly]";
-								mes "*Sigh* He's such a nice husband...";
-								mes "He pays such attention, even to";
-								mes "the little things. Though, I";
-								mes "should be the one apologizing";
-								mes "to him...";
+								mes "*Suspiro* Es un esposo tan bueno...";
+								mes "Presta tanta atención, incluso a";
+								mes "las pequeñas cosas. Aunque, yo";
+								mes "debería ser quien se disculpe";
+								mes "con él...";
 								next;
 								mes "[Elly]";
-								mes "Please give him this box, and tell";
-								mes "him to forget about me. He should";
-								mes "live the rest of his life happily";
-								mes "with someone else. Oh, also let";
-								mes "him know that I forgive him.";
+								mes "Por favor dale esta caja, y dile";
+								mes "que se olvide de mí. Debería";
+								mes "vivir el resto de su vida feliz";
+								mes "con alguien más. Oh, también dile";
+								mes "que lo perdono.";
 								set nif_revive,6;
 								changequest 11040,11043;
 								getitem 934,1; //Mementos
 								next;
 								mes "[Elly]";
-								mes "I am glad to hear from my";
-								mes "husband one more time. But I";
-								mes "think I have to go now.";
-								mes "Thank you for your trouble.";
-								mes "Farewell...";
+								mes "Me alegra oír de mi";
+								mes "esposo una vez más. Pero creo";
+								mes "que tengo que irme ahora.";
+								mes "Gracias por la molestia.";
+								mes "Adiós...";
 								next;
 								mes "[Elly]";
 								mes ".....................";
 								mes "....................";
 								next;
 								mes "[Feylin]";
-								mes "I guess you have accomplished what";
-								mes "you wanted. Well then, be careful";
-								mes "when you go back...";
+								mes "Supongo que lograste lo que";
+								mes "querías. Bueno entonces, ten cuidado";
+								mes "cuando regreses...";
 								close;
 							}
 						}
 						else {
 							mes "[Feylin]";
-							mes "If you don't have the";
-							mes "items, we cannot proceed.";
-							mes "Remember, I need 10 Yggdrasil";
-							mes "Leaves to perform this spell.";
-							mes "Please bring them as soon";
-							mes "as possible.";
+							mes "Si no tienes los";
+							mes "objetos, no podemos continuar.";
+							mes "Recuerda, necesito 10 Yggdrasil";
+							mes "Leaves para realizar este hechizo.";
+							mes "Por favor tráelos lo";
+							mes "antes posible.";
 							close;
 						}
 					}
 					mes "[Feylin]";
-					mes "I hope you will bring the items";
-					mes "first. But... I don't have the";
-					mes "confidence to promise that";
-					mes "this spell will cast successfully.";
+					mes "Espero que traigas los objetos";
+					mes "primero. Pero... No tengo la";
+					mes "confianza para prometer que";
+					mes "este hechizo se lanzará con éxito.";
 					close;
 				}
 				mes "[Feylin]";
-				mes "Hmm... You don't seem to have";
-				mes "the strength to endure the";
-				mes "casting of this spell. At";
-				mes "your current strength, this";
-				mes "spell will kill you.";
-				mes "I cannot take that risk.";
+				mes "Hmm... No pareces tener";
+				mes "la fuerza para soportar el";
+				mes "lanzamiento de este hechizo. Con";
+				mes "tu fuerza actual, este";
+				mes "hechizo te matará.";
+				mes "No puedo correr ese riesgo.";
 				close;
 			}
 			mes "[Feylin]";
-			mes "You made a good decision.";
-			mes "It's not a good idea to perform";
-			mes "this kind of sorcery in the";
-			mes "first place because of the";
-			mes "risks involved...";
+			mes "Tomaste una buena decisión.";
+			mes "No es buena idea realizar";
+			mes "este tipo de hechicería en primer";
+			mes "lugar por los";
+			mes "riesgos involucrados...";
 			close;
 		}
 		mes "[Feylin]";
-		mes "No matter how many times you ask";
-		mes "me, I cannot help you. Please";
-		mes "leave this place as soon as you can.";
+		mes "No importa cuántas veces me lo pidas,";
+		mes "no puedo ayudarte. Por favor";
+		mes "deja este lugar lo antes que puedas.";
 		close;
 	}
 	mes "[Feylin]";
-	mes "What makes you to come to such";
-	mes "a dangerous town? Please leave";
-	mes "this place as soon as you can.";
+	mes "¿Qué te hace venir a un pueblo";
+	mes "tan peligroso? Por favor deja";
+	mes "este lugar lo antes que puedas.";
 	close;
 }
