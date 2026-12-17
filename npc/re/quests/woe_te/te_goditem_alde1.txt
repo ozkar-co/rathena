@@ -240,7 +240,7 @@ te_aldecas1,226,34,3	script	Herrero Cano#tegod01::Blacksmith Cano#tegod01	4_M_RA
 				delitem 1473,1;// Wizardy_Staff
 				$2012_tegod_kafra = 5;
 				getitem 2020,1;// Jormungand
-				announce "El crepúsculo del sendero [Jormungand] es presentado a este mundo por ["+ strcharinfo(0) +"] of ["+ getguildname(.@guild_id) +"] Guild.",bc_all,"0x70dbdb",FW_NORMAL,12;
+				announce "El crepúsculo del sendero [Jormungand] es presentado a este mundo por ["+ strcharinfo(0) +"] del gremio ["+ getguildname(.@guild_id) +"].",bc_all,"0x70dbdb",FW_NORMAL,12;
 				if (.@economy > 20)
 					setcastledata "te_aldecas1",2,(.@economy -20);
 				else
@@ -443,16 +443,16 @@ OnCommandOn:
 	end;
 
 OnTimer10000:
-	announce "Girls' voices: Cano~ We already know where you are. It's over!",bc_all,"0xFF0000",FW_NORMAL,10;
+	announce "Voces de niñas: Cano~ Ya sabemos dónde estás. ¡Se acabó!",bc_all,"0xFF0000",FW_NORMAL,10;
 	end;
 OnTimer15000:
-	announce "Girls' Voices: We'll wait just 10 minutes. If you don't show up in the meantime, we'll storm the fortress!",bc_all,"0xFF0000",FW_NORMAL,10;
+	announce "Voces de niñas: Esperaremos solo 10 minutos. Si no apareces entretanto, ¡asaltaremos la fortaleza!",bc_all,"0xFF0000",FW_NORMAL,10;
 	end;
 OnTimer595000:
-	mapannounce "te_aldecas1","A girl's voice: Cano! How dare you ignore our warning! So, you have company there, huh? But how long do you think they'll stay with you?!",bc_map,"0x00ff00",FW_NORMAL,12;
+	mapannounce "te_aldecas1","Voz de una niña: ¡Cano! ¡Cómo te atreves a ignorar nuestra advertencia! Así que tienes compañía ahí, ¿eh? ¡¿Pero cuánto crees que se quedarán contigo?!",bc_map,"0x00ff00",FW_NORMAL,12;
 	end;
 OnTimer598000:
-	mapannounce "te_aldecas1","You are forced out of the fortress by unknown power.",bc_map,"0x00ff00",FW_NORMAL,12;
+	mapannounce "te_aldecas1","Una fuerza desconocida te expulsa de la fortaleza.",bc_map,"0x00ff00",FW_NORMAL,12;
 	end;
 
 OnTimer600000:
@@ -470,7 +470,7 @@ OnTimer600000:
 	end;
 
 OnTimer602000:
-	announce "Glaris in Kafragarten region is being attacked by a group of unidentified beings.",bc_all,"0xFF0000",FW_NORMAL,10;
+	announce "Glaris, en la región de Kafragarten, está siendo atacado por un grupo de seres no identificados.",bc_all,"0xFF0000",FW_NORMAL,10;
 	monster "te_aldecas1",0,0,"Raydric",1163,15, .npc_name$ +"::OnMyMobDead";
 	monster "te_aldecas1",0,0,"Khalitzburg",1132,10, .npc_name$ +"::OnMyMobDead";
 	monster "te_aldecas1",0,0,"Abysmal Knight",1219,5, .npc_name$ +"::OnMyMobDead";
@@ -507,16 +507,16 @@ S_MobRedondant:
 	end;
 
 OnTimer4200000:
-	mapannounce "te_aldecas1","Girls: ... how long do we have to wait?",bc_map,"0x00ff00",FW_NORMAL,12;
+	mapannounce "te_aldecas1","Niñas: ... ¿cuánto más tenemos que esperar?",bc_map,"0x00ff00",FW_NORMAL,12;
 	end;
 OnTimer4205000:
-	mapannounce "te_aldecas1","Girls: Jormungand should be made for us!",bc_map,"0x00ff00",FW_NORMAL,12;
+	mapannounce "te_aldecas1","Niñas: ¡Jormungand debería hacerse para nosotras!",bc_map,"0x00ff00",FW_NORMAL,12;
 	end;
 OnTimer4210000:
-	mapannounce "te_aldecas1","Girls: Come on, cut if off! You guys are so persistent!!",bc_map,"0x00ff00",FW_NORMAL,12;
+	mapannounce "te_aldecas1","Niñas: ¡Vamos, córtenlo de una vez! ¡¡Son tan persistentes!!",bc_map,"0x00ff00",FW_NORMAL,12;
 	end;
 OnTimer4220000:
-	mapannounce "te_aldecas1","Aira: Ah! I can't take it anymore! Girls, come here!",bc_map,"0x00ff00",FW_NORMAL,12;
+	mapannounce "te_aldecas1","Aira: ¡Ah! ¡No aguanto más! ¡Niñas, vengan aquí!",bc_map,"0x00ff00",FW_NORMAL,12;
 
 	$2012_tegod_kafra = 3;// quest off until someone break the emp
 	callsub S_EventReset;
@@ -535,27 +535,27 @@ OnTimer4225000:
 	end;
 
 OnTimer4227000:
-	npctalk "Cano: Oh... no! What are you going to do to me?!", "Blacksmith Cano#tegod01";
+	npctalk "Cano: ¡Oh... no! ¿¡Qué me van a hacer?!", "Blacksmith Cano#tegod01";
 	end;
 OnTimer4230000:
-	npctalk "Aira: Mm? Hey Cano. You're going home.", "#end_aira_alde01";
+	npctalk "Aira: ¿Mm? Oye Cano. Te vas a casa.", "#end_aira_alde01";
 	end;
 OnTimer4233000:
-	npctalk "Kuluna: Yup~ You have to fix my broken wand and make powerful weapons for me once you get back!", "#end_kuluna_alde01";
+	npctalk "Kuluna: Sip~ ¡Tienes que reparar mi varita rota y hacerme armas poderosas cuando regreses!", "#end_kuluna_alde01";
 	end;
 OnTimer4236000:
-	npctalk "Ezella: Try to run away again. You'll be sorry, understand?", "#end_ezella_alde01";
+	npctalk "Ezella: Intenta huir otra vez. Te vas a arrepentir, ¿entendido?", "#end_ezella_alde01";
 	end;
 OnTimer4237000:
-	npctalk "Nasarin: ... Just take him. Why are you guys talking to him so much?", "#end_nasarin_alde01";
+	npctalk "Nasarin: ... Solo llévenselo. ¿Por qué le hablan tanto?", "#end_nasarin_alde01";
 	end;
 OnTimer4240000:
-	npctalk "Aira: You're right! Alright then!", "#end_aira_alde01";
-	npctalk "Cano: Oh... No... Noooo!!!!!", "Blacksmith Cano#tegod01";
+	npctalk "Aira: ¡Tienes razón! ¡Entonces vamos!", "#end_aira_alde01";
+	npctalk "Cano: ¡Oh... No... Noooo!!!!!", "Blacksmith Cano#tegod01";
 	end;
 
 OnTimer4243000:
-	mapannounce "te_aldecas1","You've failed to recapture the fortress. Cano is now gone.",bc_map,"0x00ff00",FW_NORMAL,12;
+	mapannounce "te_aldecas1","Fallaste al recuperar la fortaleza. Cano ya no está.",bc_map,"0x00ff00",FW_NORMAL,12;
 	disablenpc "Blacksmith Cano#tegod01";
 	callsub S_EventOff;// clear setnpcdisplay
 	.npc_name$ = "";
@@ -621,7 +621,7 @@ OnCommandOn:
 OnMyMobDead:
 	if (mobcount( "te_aldecas1","Aira#fake01_alde01::OnMyMobDead" )) end;
 	donpcevent "#aira_real_alde01::OnCommandOn";
-	npctalk "Aira: My summon water balls! I'll get you! With my own hands!!";
+	npctalk "Aira: ¡Mis bolas de agua invocadas! ¡Te voy a atrapar! ¡¡Con mis propias manos!!";
 OnReset:
 	stopnpctimer;
 	killmonster "te_aldecas1", "Aira#fake01_alde01::OnMyMobDead";
@@ -657,7 +657,7 @@ OnCommandOn:
 OnMyMobDead:
 	if (mobcount( "te_aldecas1","Kuluna#fake01_alde01::OnMyMobDead" )) end;
 	donpcevent "#kuluna_real_alde01::OnCommandOn";
-	npctalk "Kuluna: Hmm? So you're going to be that way? You'd better be ready!";
+	npctalk "Kuluna: ¿Hmm? ¿Así que vas a ponerte así? ¡Más te vale estar listo!";
 OnReset:
 	stopnpctimer;
 	killmonster "te_aldecas1", "Kuluna#fake01_alde01::OnMyMobDead";
@@ -693,7 +693,7 @@ OnCommandOn:
 OnMyMobDead:
 	if (mobcount( "te_aldecas1","Mallina#fake01_alde01::OnMyMobDead" )) end;
 	donpcevent "#mallina_real_alde01::OnCommandOn";
-	npctalk "Mallina: Stop it!! Stop bothering me!!";
+	npctalk "Mallina: ¡¡Basta!! ¡¡Deja de molestarme!!";
 OnReset:
 	stopnpctimer;
 	killmonster "te_aldecas1", "Mallina#fake01_alde01::OnMyMobDead";
@@ -732,7 +732,7 @@ OnCommandOn:
 OnMyMobDead:
 	if (mobcount( "te_aldecas1","Ezella#fake01_alde01::OnMyMobDead" )) end;
 	donpcevent "#ezella_real_alde01::OnCommandOn";
-	npctalk "Ezella: Ahh... This only makes both of us more tired...";
+	npctalk "Ezella: Ahh... Esto solo nos deja más cansados a los dos...";
 OnReset:
 	stopnpctimer;
 	killmonster "te_aldecas1", "Ezella#fake01_alde01::OnMyMobDead";
@@ -769,7 +769,7 @@ OnCommandOn:
 OnMyMobDead:
 	if (mobcount( "te_aldecas1","Lune#fake01_alde01::OnMyMobDead" )) end;
 	donpcevent "#lune_real_alde01::OnCommandOn";
-	npctalk "Lune: ..you want to be drowned in the deep sea? Huh?";
+	npctalk "Lune: ..¿quieres ahogarte en el mar profundo? ¿Eh?";
 OnReset:
 	stopnpctimer;
 	killmonster "te_aldecas1", "Lune#fake01_alde01::OnMyMobDead";
@@ -859,7 +859,7 @@ OnCommandOn:
 OnMyMobDead:
 	if (mobcount( "te_aldecas1","Nasarin#fake01_alde01::OnMyMobDead" )) end;
 	donpcevent "#nasarin_real_alde01::OnCommandOn";
-	npctalk "Nasarin: ..Ahh.. It's so hard to become a Valkyrie!";
+	npctalk "Nasarin: ..Ahh.. ¡Es tan difícil convertirse en Valquiria!";
 OnReset:
 	stopnpctimer;
 	killmonster "te_aldecas1", "Nasarin#fake01_alde01::OnMyMobDead";
@@ -915,25 +915,25 @@ OnTimer1000:
 	if (mobcount( "te_aldecas1",strnpcinfo(0) +"::OnMyMobDead" ) == 0) {
 		$@2012_tegirls_alde01++;
 		if ($@2012_tegirls_alde01 == 7) {
-			mapannounce "te_aldecas1","Cano: aaahh!! The girls broke the shields and made their way into where Emperium is!!!!",bc_map,"0x00ff00",FW_NORMAL,12;
+			mapannounce "te_aldecas1","Cano: ¡¡aaahh!! ¡¡¡¡Las niñas rompieron los escudos y llegaron hasta donde está el Emperium!!!!",bc_map,"0x00ff00",FW_NORMAL,12;
 			donpcevent "#eproom_girls_alde01::OnCommandOn";
 		}
 		else {
 			.@npc_name$ = strnpcinfo(0);
 			if (.@npc_name$ == "#aira_real_alde01")
-				mapannounce "te_aldecas1","Aira: You think I lost? You're wrong! We force our way to where Cano is!!",bc_map,"0x00ff00",FW_NORMAL,12;
+				mapannounce "te_aldecas1","Aira: ¿Crees que perdí? ¡Estás equivocado! ¡¡Nos abrimos paso hasta donde está Cano!!",bc_map,"0x00ff00",FW_NORMAL,12;
 			else if (.@npc_name$ == "#kuluna_real_alde01")
-				mapannounce "te_aldecas1","Kuluna: ... This is called a strategic retreat.",bc_map,"0x00ff00",FW_NORMAL,12;
+				mapannounce "te_aldecas1","Kuluna: ... A esto se le llama retirada estratégica.",bc_map,"0x00ff00",FW_NORMAL,12;
 			else if (.@npc_name$ == "#mallina_real_alde01")
-				mapannounce "te_aldecas1","Mallina: ... Why are you disturbing us so much? But victory will be ours in the end!!",bc_map,"0x00ff00",FW_NORMAL,12;
+				mapannounce "te_aldecas1","Mallina: ... ¿Por qué nos molestan tanto? ¡¡Pero al final la victoria será nuestra!!",bc_map,"0x00ff00",FW_NORMAL,12;
 			else if (.@npc_name$ == "#ezella_real_alde01")
-				mapannounce "te_aldecas1","Ezella: Oh you, a weakling that would just disappear like the wind... !!!",bc_map,"0x00ff00",FW_NORMAL,12;
+				mapannounce "te_aldecas1","Ezella: Oh tú, un debilucho que desaparecería como el viento... !!!",bc_map,"0x00ff00",FW_NORMAL,12;
 			else if (.@npc_name$ == "#lune_real_alde01")
-				mapannounce "te_aldecas1","Lune: ..Alright. Let the battle begin!",bc_map,"0x00ff00",FW_NORMAL,12;
+				mapannounce "te_aldecas1","Lune: ..Muy bien. ¡Que comience la batalla!",bc_map,"0x00ff00",FW_NORMAL,12;
 			else if (.@npc_name$ == "#morin_real_alde01")
-				mapannounce "te_aldecas1","Morin: It's not... interesting anymore.",bc_map,"0x00ff00",FW_NORMAL,12;
+				mapannounce "te_aldecas1","Morin: Ya no es... interesante.",bc_map,"0x00ff00",FW_NORMAL,12;
 			else if (.@npc_name$ == "#nasarin_real_alde01")
-				mapannounce "te_aldecas1","Nasarin: .. I wasted my time. Cano is in the center of this fortress?",bc_map,"0x00ff00",FW_NORMAL,12;
+				mapannounce "te_aldecas1","Nasarin: .. Perdí el tiempo. ¿Cano está en el centro de esta fortaleza?",bc_map,"0x00ff00",FW_NORMAL,12;
 		}
 	}
 	stopnpctimer;
@@ -975,7 +975,7 @@ OnTimer3000:
 	if (mobcount( "te_aldecas1","#eproom_girls_alde01::OnMyMobDead" ) == 0) {
 		donpcevent "#tequest_master_alde01::OnStop";
 		$2012_tegod_kafra = 4;
-		mapannounce "te_aldecas1","You have defeated the girls and recaptured the fortress successfully.",bc_map,"0x00ff00",FW_NORMAL,12;
+		mapannounce "te_aldecas1","Derrotaste a las niñas y recuperaste la fortaleza con éxito.",bc_map,"0x00ff00",FW_NORMAL,12;
 	}
 	stopnpctimer;
 	end;
