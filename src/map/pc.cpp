@@ -6509,7 +6509,9 @@ int32 pc_useitem(map_session_data *sd,int32 n)
 	if( itemdb_group.item_exists(IG_CASH_FOOD, nameid) )
 		sd->canusecashfood_tick = tick + battle_config.cashfood_use_interval;
 
-	// Save the old script the player was attached to
+	// Save the old script the player was attached to (NPC dialog with item_enabled_npc).
+	// Copied from consumeitem (#8885) / item_enabled_npc fix (#9606): using an item while
+	// talking to an NPC must not leave the player stuck on fake_nd / a nested script.
 	struct script_state* previous_st = sd->st;
 
 	// Only if there was an old script
@@ -6521,16 +6523,20 @@ int32 pc_useitem(map_session_data *sd,int32 n)
 	run_script( script, 0, sd->id, fake_nd->id );
 
 	if( sd->st != nullptr ){
-		script_free_state( sd->st );
-		sd->st = nullptr;
-	}
-
-	// If an old script is present
-	if( previous_st != nullptr ){
-		// Because of detach the RID will be removed, so we need to restore it
+		// Item script is still active (mes/next/close2/menu/...).
+		if( previous_st != nullptr ){
+			// Used during an NPC session: abort the item script and restore the NPC.
+			// Unconditional free here is what fixed stuck open NPC dialogs (#9606),
+			// but must NOT run for standalone item dialogs (e.g. Kafra Card → openstorage).
+			script_free_state( sd->st );
+			sd->st = nullptr;
+			previous_st->rid = sd->id;
+			script_attach_state( previous_st );
+		}
+		// else: standalone pausing item — leave sd->st attached so close2/next can continue.
+	} else if( previous_st != nullptr ){
+		// Item finished immediately; restore the NPC session and its limitations.
 		previous_st->rid = sd->id;
-
-		// Reattach the player to it, so that the limitations of that script kick back in
 		script_attach_state( previous_st );
 	}
 
