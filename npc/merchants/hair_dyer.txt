@@ -19,61 +19,61 @@
 //============================================================ 
 
 // Lighthalzen
-lhz_in02,100,134,3	script	Hair Dyer#lich	850,{
+lhz_in02,100,134,3	script	Tintorera#lich	850,{
 	mes "[Rossa]";
 	if (Sex == SEX_MALE) {
-		mes "Welcome, come in~";
-		mes "Oh, I see that you take";
-		mes "much better care of your";
-		mes "hair than those other boys.";
-		mes "Now would you like to dye";
-		mes "your hair another color?";
+		mes "Bienvenido, pasa~";
+		mes "Oh, veo que cuidas";
+		mes "mucho mejor tu cabello";
+		mes "que esos otros chicos.";
+		mes "¿Te gustaría teñirte";
+		mes "el cabello de otro color?";
 	}
 	else {
-		mes "Oh, wow~ Where did";
-		mes "you get your hair styled?";
-		mes "I love it! But... It would";
-		mes "be even more beautiful if";
-		mes "you dyed your hair. What";
-		mes "do you think about that?";
+		mes "Oh, guau~ ¿Dónde te";
+		mes "peinaste el cabello?";
+		mes "¡Me encanta! Pero... sería";
+		mes "aún más hermoso si te";
+		mes "tiñeras el cabello. ¿Qué";
+		mes "opinas de eso?";
 	}
 	while (.@choose_success != 2) {
 		next;
-		switch(select("Dye Hair:Coloring Information:Cancel")) {
+		switch(select("Teñir cabello:Información de color:Cancelar")) {
 		case 1:
 			mes "[Rossa]";
-			mes "Ho ho ho ho~";
-			mes "So which color would";
-			mes "you like to try? Something";
-			mes "vivid or dark? Sexy or cute?";
+			mes "Jo jo jo jo~";
+			mes "¿Qué color te";
+			mes "gustaría probar? ¿Algo";
+			mes "vivo u oscuro? ¿Sexy o cute?";
 			next;
 			while (.@choose_success != 2) {
 				if (.@choose_success == 1) {
 					mes "[Rossa]";
-					mes "Ooh, I like this color!";
-					mes "But would you like to";
-					mes "try a different one?";
+					mes "Ooh, ¡me gusta este color!";
+					mes "¿Pero te gustaría";
+					mes "probar uno diferente?";
 					next;
-					switch(select("Yes:No")) {
+					switch(select("Sí:No")) {
 					case 1:
 						mes "[Rossa]";
-						mes "Please select";
-						mes "another color~";
+						mes "Por favor elige";
+						mes "otro color~";
 						next;
 						break;
 					case 2:
 						mes "[Rossa]";
-						mes "An excellent choice~";
-						mes "Alright then, thank you";
-						mes "for using my service and";
-						mes "I hope you come by again!";
+						mes "Una excelente elección~";
+						mes "De acuerdo entonces, gracias";
+						mes "por usar mi servicio y";
+						mes "¡espero que vuelvas pronto!";
 						close2;
 						set .@choose_success,2;
 						break;
 					}
 				}
 				while (.@choose_success != 2) {
-					switch(select("Red, please.:Yellow, please.:Purple, please.:Orange, please.:Green, please.:Blue, please.:White, please.:Dark Brown, please.:I like my hair color.")) {
+					switch(select("Rojo, por favor.:Amarillo, por favor.:Morado, por favor.:Naranja, por favor.:Verde, por favor.:Azul, por favor.:Blanco, por favor.:Café oscuro, por favor.:Me gusta mi color de cabello.")) {
 					case 1:
 						set .@headpalette,8;
 						break;
@@ -101,20 +101,20 @@ lhz_in02,100,134,3	script	Hair Dyer#lich	850,{
 					case 9:
 						if (.@choose_success != 0) {
 							mes "[Rossa]";
-							mes "Are you sure?";
-							mes "Alright then, you";
-							mes "know what's best for";
-							mes "your beauty and to tell";
-							mes "the truth, I agree with you~";
+							mes "¿Estás seguro?";
+							mes "De acuerdo entonces, tú";
+							mes "sabes qué es mejor para";
+							mes "tu belleza y, a decir";
+							mes "verdad, estoy de acuerdo contigo~";
 							close2;
 							set .@choose_success,2;
 						}
 						else {
 							mes "[Rossa]";
-							mes "Oh, I see. Still, I can't";
-							mes "help but feel so disappointed.";
-							mes "You'd look so good if you dyed";
-							mes "your hair a different color~";
+							mes "Oh, ya veo. Aun así, no";
+							mes "puedo evitar sentirme tan decepcionada.";
+							mes "Te verías tan bien si te tiñeras";
+							mes "el cabello de otro color~";
 							close2;
 							set .@choose_success,2;
 						}
@@ -122,104 +122,104 @@ lhz_in02,100,134,3	script	Hair Dyer#lich	850,{
 					}
 					if (getlook(VAR_HEADPALETTE) == .@headpalette) {
 						mes "[Rossa]";
-						mes "Hmm, your hair color";
-						mes "is still fine, so there's";
-						mes "no need to dye it the same";
-						mes "color again, if that's what";
-						mes "you're worried about.";
+						mes "Hmm, tu color de cabello";
+						mes "sigue bien, así que no";
+						mes "hay necesidad de teñirlo del mismo";
+						mes "color otra vez, si eso es lo que";
+						mes "te preocupaba.";
 						next;
 					}
 					else {
 						if ((.@headpalette == 8) && (countitem(975) == 0)) {
 							mes "[Rossa]";
-							mes "Oh, I'm sorry dear,";
-							mes "but I can't dye your";
-							mes "hair if you didn't bring";
-							mes "Scarlet Dyestuffs with you...";
+							mes "Oh, lo siento cariño,";
+							mes "pero no puedo teñirte el";
+							mes "cabello si no trajiste";
+							mes "Scarlet Dyestuffs contigo...";
 							close2;
 							set .@choose_success,2;
 							break;
 						}
 						else if ((.@headpalette == 1) && (countitem(976) == 0)) {
 							mes "[Rossa]";
-							mes "Oh, I'm sorry dear,";
-							mes "but I can't dye your";
-							mes "hair if you didn't bring";
-							mes "Lemon Dyestuffs with you...";
+							mes "Oh, lo siento cariño,";
+							mes "pero no puedo teñirte el";
+							mes "cabello si no trajiste";
+							mes "Lemon Dyestuffs contigo...";
 							close2;
 							set .@choose_success,2;
 							break;
 						}
 						else if ((.@headpalette == 2) && (countitem(981) == 0)) {
 							mes "[Rossa]";
-							mes "Oh, I'm sorry dear,";
-							mes "but I can't dye your";
-							mes "hair if you didn't bring";
-							mes "Violet Dyestuffs with you...";
+							mes "Oh, lo siento cariño,";
+							mes "pero no puedo teñirte el";
+							mes "cabello si no trajiste";
+							mes "Violet Dyestuffs contigo...";
 							close2;
 							set .@choose_success,2;
 							break;
 						}
 						else if ((.@headpalette == 3) && (countitem(980) == 0)) {
 							mes "[Rossa]";
-							mes "Oh, I'm sorry dear,";
-							mes "but I can't dye your";
-							mes "hair if you didn't bring";
-							mes "Orange Dyestuffs with you...";
+							mes "Oh, lo siento cariño,";
+							mes "pero no puedo teñirte el";
+							mes "cabello si no trajiste";
+							mes "Orange Dyestuffs contigo...";
 							close2;
 							set .@choose_success,2;
 							break;
 						}
 						else if ((.@headpalette == 4) && (countitem(979) == 0)) {
 							mes "[Rossa]";
-							mes "Oh, I'm sorry dear,";
-							mes "but I can't dye your";
-							mes "hair if you didn't bring";
+							mes "Oh, lo siento cariño,";
+							mes "pero no puedo teñirte el";
+							mes "cabello si no trajiste";
 							mes "Darkgreen Dyestuffs";
-							mes "with you. Would you come";
-							mes "back after you get some?";
+							mes "contigo. ¿Vendrías";
+							mes "después de conseguir algunos?";
 							close2;
 							set .@choose_success,2;
 							break;
 						}
 						else if ((.@headpalette == 5) && (countitem(978) == 0)) {
 							mes "[Rossa]";
-							mes "Oh, I'm sorry dear,";
-							mes "but I can't dye your";
-							mes "hair if you didn't bring";
+							mes "Oh, lo siento cariño,";
+							mes "pero no puedo teñirte el";
+							mes "cabello si no trajiste";
 							mes "Cobaltblue Dyestuffs";
-							mes "with you. Would you come";
-							mes "back after you get some?";
+							mes "contigo. ¿Vendrías";
+							mes "después de conseguir algunos?";
 							close2;
 							set .@choose_success,2;
 							break;
 						}
 						else if ((.@headpalette == 6) && (countitem(982) == 0)) {
 							mes "[Rossa]";
-							mes "Oh, I'm sorry dear,";
-							mes "but I can't dye your";
-							mes "hair if you didn't bring";
-							mes "White Dyestuffs with you...";
+							mes "Oh, lo siento cariño,";
+							mes "pero no puedo teñirte el";
+							mes "cabello si no trajiste";
+							mes "White Dyestuffs contigo...";
 							close2;
 							set .@choose_success,2;
 							break;
 						}
 						else if ((.@headpalette == 7) && (countitem(983) == 0)) {
 							mes "[Rossa]";
-							mes "Oh, I'm sorry dear,";
-							mes "but I can't dye your";
-							mes "hair if you didn't bring";
-							mes "Black Dyestuffs with you...";
+							mes "Oh, lo siento cariño,";
+							mes "pero no puedo teñirte el";
+							mes "cabello si no trajiste";
+							mes "Black Dyestuffs contigo...";
 							close2;
 							set .@choose_success,2;
 							break;
 						}
 						if (Zeny < 1000) {
 							mes "[Rossa]";
-							mes "Oh, I'm so sorry dear,";
-							mes "but my service fee is";
-							mes "1,000 zeny. Did you forget";
-							mes "to bring your money with you?";
+							mes "Oh, lo siento mucho cariño,";
+							mes "pero mi tarifa de servicio es";
+							mes "1,000 zeny. ¿Olvidaste";
+							mes "traer tu dinero contigo?";
 							close2;
 							set .@choose_success,2;
 							break;
@@ -242,29 +242,29 @@ lhz_in02,100,134,3	script	Hair Dyer#lich	850,{
 			break;
 		case 2:
 			mes "[Rossa]";
-			mes "When you're feeling";
-			mes "down, when you just want";
-			mes "to look nice for the one you";
-			mes "love, or when you just want";
-			mes "a different look, why don't";
-			mes "you dye your hair?";
+			mes "Cuando te sientas";
+			mes "triste, cuando solo quieras";
+			mes "verte bien para la persona que";
+			mes "amas, o cuando solo quieras";
+			mes "un look diferente, ¿por qué no";
+			mes "te tiñes el cabello?";
 			next;
 			mes "[Rossa]";
-			mes "All you need is one";
-			mes "Dyestuffs item of the";
-			mes "color that you want to";
-			mes "dye your hair, as well as";
-			mes "a 1,000 zeny service fee.";
-			mes "I'm here for your beauty needs~";
+			mes "Solo necesitas un";
+			mes "objeto Dyestuffs del";
+			mes "color al que quieres";
+			mes "teñirte el cabello, además de";
+			mes "una tarifa de servicio de 1,000 zeny.";
+			mes "Estoy aquí para tus necesidades de belleza~";
 			break;
 		case 3:
 			mes "[Rossa]";
-			mes "You know, when you";
-			mes "put some effort into";
-			mes "your appearance, you'll";
-			mes "not only look better, but";
-			mes "you'll feel better about";
-			mes "yourself. Makes sense, right?";
+			mes "Sabes, cuando pones";
+			mes "algo de esfuerzo en";
+			mes "tu apariencia, no solo";
+			mes "te verás mejor, sino que";
+			mes "te sentirás mejor contigo";
+			mes "mismo. Tiene sentido, ¿verdad?";
 			close;
 		}
 	}

@@ -10,7 +10,7 @@
 //= Refining NPCs and Metal Salesmen.
 //===== Additional Comments: =================================
 //= 3.0 Updated several NPC names and locations. [Xantara]
-//=     Added WoE map Refiners.
+//= Added WoE map Refiners.
 //= 3.1 Added the new refinement & Ore creation NPC's for +11 and above Refinement. [Masao]
 //= 3.2 Moved some scripts to Renewal file, other minor changes. [Euphy]
 //= 3.2a Added 'disable_items' command. [Euphy]
@@ -23,79 +23,78 @@
 //============================================================
 geffen_in,110,172,0	script	Christopher#1	63,{
 	mes "[Christopher Guillenrow]";
-	mes "Welcome to Christopher's Workshop. Ye can get all yer stuff for forging here. What business";
-	mes "brings ye to me?";
+	mes "Bienvenido al Taller de Christopher. Puedes conseguir todo para forjar aquí. Qué negocio";
+	mes "¿Me traes?";
 	next;
-	switch(select("Purchase Anvil:Purchase Forging Item:Purchase Metal:Purify Rough Ores:Cancel")) {
+	switch(select("Comprar Anvil:Comprar herramienta:Comprar metal:Purificar menas:Cancelar")") {
 	case 1:
 		mes "[Christopher Guillenrow]";
-		mes "A better Anvil gives ye a greeeater chance to make better weapons, ye know? But they'll cost ye more zeny. Just get it off yer chest and buy what fits your purposes best, laddy.";
+		mes "Un mejor Anvil te da una oportunidad para hacer mejores armas, ¿sabes? Pero te costarán más zeny. Sácalo del pecho de una vez y compra lo que mejor se adapte a tus propósitos.";
 		next;
-		switch(select("Anvil - 30,000 zeny:Oridecon Anvil - 120,000 zeny:Golden Anvil - 300,000 zeny:Better Anvil than the others.:Cancel.")) {
-		case 1:
-			if (Zeny < 30000) {
+		switch(select("Anvil - 30.000 zeny:Oridecon Anvil - 120.000 zeny:Golden Anvil - 300.000 zeny:Mejor Anvil que los otros.:Cancelar.") {
+Caso 1:si") {
 				mes "[Christopher Guillenrow]";
-				mes "I don't think I can let ye have this with the zeny ye have. I can't lose me money because of ye.";
+				mes "No creo que pueda dejarte tener esto con los zeny que tienes. No puedo perderme dinero por tu culpa.";
 				close;
 			}
 			getitem 986,1; // Anvil
 			Zeny = Zeny-30000;
 			mes "[Christopher Guillenrow]";
-			mes "This is the cheapest one, but efficient enough to forge most items. Thank ye fer shopping at me workshop.  Feel free to come anytime, whenever ye need.";
+			mes "Este es el más barato, pero lo suficientemente eficiente para forjar la mayoría de los artículos. Gracias fer comprando en mi taller. Siéntete libre de venir en cualquier momento, cuando necesites.";
 			close;
 		case 2:
 			if (Zeny < 120000) {
 				mes "[Christopher Guillenrow]";
-				mes "I don't think I can let ye have this with the zeny ye have. I can't lose me money because of ye.";
+				mes "No creo que pueda dejarte tener esto con los zeny que tienes. No puedo perderme dinero por tu culpa.";
 				close;
 			}
 			getitem 987,1; // Oridecon_Anvil
 			Zeny = Zeny-120000;
 			mes "[Christopher Guillenrow]";
-			mes "Aye, friend ye have an eye for the anvil. This must be the proper anvil for a Blacksmith, eh? Thank ye fer shopping at me workshop.  Feel free to come anytime, whenever ye need.";
+			mes "Sí, amigo, tienes un ojo para el mal. Este debe ser el abismo adecuado para un herrero, ¿eh? Gracias fer comprando en mí taller. Siéntete libre de venir en cualquier momento, cuando necesites.";
 			close;
 		case 3:
 			if (Zeny < 300000) {
 				mes "[Christopher Guillenrow]";
-				mes "I don't think I can let ye have this with the zeny ye have. I can't lose me money because of ye.";
+				mes "No creo que pueda dejarte tener esto con los zeny que tienes. No puedo perderme dinero por tu culpa.";
 				close;
 			}
 			getitem 988,1; // Golden_Anvil
 			Zeny = Zeny-300000;
 			mes "[Christopher Guillenrow]";
-			mes "This one is the best among all me stuffs in me workshop! With this, ye can rule the Blacksmith world! Thank ye fer shopping at me workshop.  Feel free to come anytime, whenever ye need.";
+			mes "Esta es la mejor entre todas las cosas de mí en mi taller! ¡Con esto, podéis gobernar el mundo del herrero! Gracias fer comprando en mí taller. Siéntete libre de venir en cualquier momento, cuando necesites.";
 			close;
 		case 4:
 			mes "[Christopher Guillenrow]";
-			mes "Well, sorry. But I don't have anythin' harder' than the Golden Anvil.";
+			mes "Bueno, lo siento. Pero no tengo nada más difícil que el diablo de oro.";
 			next;
 			mes "[Christopher Guillenrow]";
-			mes "Me thinks 'Ringgel,' the Legendary Anvil Maker would have one. But, I don't think ye can find him, though he be somewhere in this world.";
+			mes "Yo creo que 'Ringgel', el creador del diablo legendario tendría uno. Pero no creo que puedas encontrarlo, aunque esté en algún lugar de este mundo.";
 			close;
 		case 5:
 			mes "[Christopher Guillenrow]";
-			mes "Okay, feel free to come anytime, whenever ye need. Fare ye well.";
+			mes "Bien, siéntete libre de venir en cualquier momento, cuando necesites. Que te vaya bien.";
 			close;
 		}
 	case 2:
 		mes "[Christopher Guillenrow]";
-		mes "A respectable blacksmith uses fine tools. Ye can become one o'those with me Stuff. Choose anything ye want.";
+		mes "Un herrero respetable utiliza herramientas finas. Puedes convertirte en uno de esos conmigo, Stuff. Elige lo que quieras.";
 		next;
-		switch(select("Mini-Furnace - 150 zeny:Iron Hammer - 1000 zeny:Golden Hammer - 3000 zeny:Oridecon Hammer - 5000 zeny:Cancel.")) {
+		switch(select("Mini-Furnace - 150 zeny:Hierro martillo - 1000 zeny:Martillo de oro - 3000 zeny:Martillo Oridecon - 5000 zeny:Cancelar.")") {
 		case 1:
 			mes "[Christopher Guillenrow]";
-			mes "It's a much needed tool fer refining metal! So, How many do ye wish to buy? If ye want to quit, just type the number '0.'";
+			mes "¡Es una herramienta muy necesaria para refinar metales! ¿Cuántos deseas comprar? Si quieres renunciar, escriba el número '0.'";
 			next;
 			while(1) {
 				input .@input;
 				if (.@input == 0) {
 					mes "[Christopher Guillenrow]";
-					mes "Aye, the deal is canceled. Fare ye well.";
+					mes "Sí, el trato se cancela. Que te vaya bien.";
 					close;
 				}
 				else if ((.@input < 0) || (.@input > 500)) {
 					mes "[Christopher Guillenrow]";
-					mes "Ye can buy 500, er less.";
+					mes "Puedes comprar 500, menos.";
 					next;
 				}
 				else {
@@ -105,78 +104,78 @@ geffen_in,110,172,0	script	Christopher#1	63,{
 			.@sell = .@input * 150;
 			if (Zeny < .@sell) {
 				mes "[Christopher Guillenrow]";
-				mes "I don't think I can let ye have this with the zeny ye have. I can't lose me money because of ye.";
+				mes "No creo que pueda dejarte tener esto con los zeny que tienes. No puedo perderme dinero por tu culpa.";
 				close;
 			}
 			if (checkweight(612,.@input) == 0) {
 				mes "[Christopher Guillenrow]";
-				mes "Ye look like you don't got enough room in yer inventory. Put some stuff into your Kafra Storage, why don't ye?";
+				mes "Parece que no tienes suficiente espacio en el inventario. Pon algunas cosas en tu Almacén Kafra, ¿por qué no?";
 				close;
 			}
 			getitem 612,.@input; // Portable_Furnace
 			Zeny = Zeny-.@sell;
 			mes "[Christopher Guillenrow]";
-			mes "Thank ye fer shopping at me workshop. Feel free to come anytime, whenever ye need.";
+			mes "Gracias fer comprando en mí taller. Siéntete libre de venir en cualquier momento, cuando necesites.";
 			close;
 		case 2:
 			if (Zeny < 1000) {
 				mes "[Christopher Guillenrow]";
-				mes "I don't think I can let ye have this with the zeny ye have. I can't lose me money because of ye.";
+				mes "No creo que pueda dejarte tener esto con los zeny que tienes. No puedo perderme dinero por tu culpa.";
 				close;
 			}
 			getitem 613,1; // Iron_Hammer
 			Zeny = Zeny-1000;
 			mes "[Christopher Guillenrow]";
-			mes "Thank ye fer shopping at me workshop. Feel free to come anytime, whenever ye need.";
+			mes "Gracias fer comprando en mí taller. Siéntete libre de venir en cualquier momento, cuando necesites.";
 			close;
 		case 3:
 			if (Zeny < 3000) {
 				mes "[Christopher Guillenrow]";
-				mes "I don't think I can let ye have this with the zeny ye have. I can't lose me money because of ye.";
+				mes "No creo que pueda dejarte tener esto con los zeny que tienes. No puedo perderme dinero por tu culpa.";
 				close;
 			}
 			getitem 614,1; // Golden_Hammer
 			Zeny = Zeny-3000;
 			mes "[Christopher Guillenrow]";
-			mes "Thank ye fer shopping at me workshop. Feel free to come anytime, whenever ye need.";
+			mes "Gracias fer comprando en mí taller. Siéntete libre de venir en cualquier momento, cuando necesites.";
 			close;
 		case 4:
 			if (Zeny < 5000) {
 				mes "[Christopher Guillenrow]";
-				mes "I don't think I can let ye have this with the zeny ye have. I can't lose me money because of ye.";
+				mes "No creo que pueda dejarte tener esto con los zeny que tienes. No puedo perderme dinero por tu culpa.";
 				close;
 			}
 			getitem 615,1; // Oridecon_Hammer
 			Zeny = Zeny-5000;
 			mes "[Christopher Guillenrow]";
-			mes "Thank ye fer shopping at me workshop. Feel free to come anytime, whenever ye need.";
+			mes "Gracias fer comprando en mí taller. Siéntete libre de venir en cualquier momento, cuando necesites.";
 			close;
 		case 5:
 			mes "[Christopher Guillenrow]";
-			mes "Feel free to come anytime, whenever ye need. Fare ye well.";
+			mes "Siéntete libre de venir en cualquier momento, cuando necesites. Que te vaya bien.";
 			close;
 		}
 	case 3:
 		mes "[Christopher Guillenrow]";
-		mes "I prepare every Metal, and only the high quality ones o'course. Now then, which one do ye need?";
+		mes "Preparando cada Metal, y sólo los de alta calidad. ¿Cuál necesita?";
 		next;
-		switch(select("Phracon - 200z.:Emveretarcon - 1000z.:Cancel.")) {
+		switch(select("Phracon - 200z.:Emveretarcon - 1000z.:Cancelar.")") {
 		case 1:
 			mes "[Christopher Guillenrow]";
-			mes "So, How many do ye wish to buy? If ye dont want anything, just type the number as '0.'";
+			mes "¿Cuántos deseas comprar? Si no quieres nada, escriba el número como '0.'";
 			next;
 			while(1) {
 				input .@input;
 				if (.@input == 0) {
 					mes "[Christopher Guillenrow]";
-					mes "Deal has";
-					mes "been canceled.";
-					mes "Fare ye well.";
+					mes "Trato hecho.";
+					mes "ha sido cancelada.";
+					mes "Farey bien.";
 					close;
 				}
 				else if ((.@input < 0) || (.@input > 500)) {
 					mes "[Christopher Guillenrow]";
-					mes "Ye can buy 500, er less.";
+					mes "Puedes comprar 500, menos.";
 					next;
 				}
 				else {
@@ -186,35 +185,35 @@ geffen_in,110,172,0	script	Christopher#1	63,{
 			.@sell = .@input * 200;
 			if (Zeny < .@sell) {
 				mes "[Christopher Guillenrow]";
-				mes "Ye don't have enough money. Ye know I can't sell this at a lower price... You know how the wifey nags about Zeny.";
+				mes "No tienes suficiente dinero. Sabes que no puedo vender esto a un precio más bajo... Ya sabes cómo los tontos de Zeny.";
 				close;
 			}
 			if (checkweight(1010,.@input) == 0) {
 				mes "[Christopher Guillenrow]";
-				mes "Ye look like you don't have the room to carry anythin' new. Why don't ye put some things into Kafra Storage n' come back.";
+				mes "Parece que no tienes la habitación para llevar algo nuevo. ¿Por qué no pones algunas cosas en Almacén Kafra?";
 				close;
 			}
 			getitem 1010,.@input; // Phracon
 			Zeny = Zeny-.@sell;
 			mes "[Christopher Guillenrow]";
-			mes "Thank ye fer shopping at me workshop. Feel free to come anytime, whenever ye need.";
+			mes "Gracias fer comprando en mí taller. Siéntete libre de venir en cualquier momento, cuando necesites.";
 			close;
 		case 2:
 			mes "[Christopher Guillenrow]";
-			mes "So, how many do ye wish to buy? If ye dont want anything at all, just type the number as '0.'";
+			mes "¿Cuántos deseas comprar? Si no quieres nada, escriba el número como '0.'";
 			next;
 			while(1) {
 				input .@input;
 				if (.@input == 0) {
 					mes "[Christopher Guillenrow]";
-					mes "Deal has";
-					mes "been canceled.";
-					mes "Fare ye well.";
+					mes "Trato hecho.";
+					mes "ha sido cancelada.";
+					mes "Farey bien.";
 					close;
 				}
 				else if ((.@input < 0) || (.@input > 500)) {
 					mes "[Christopher Guillenrow]";
-					mes "Ye can buy 500, er less.";
+					mes "Puedes comprar 500, menos.";
 					next;
 				}
 				else {
@@ -224,63 +223,62 @@ geffen_in,110,172,0	script	Christopher#1	63,{
 			.@sell = .@input * 1000;
 			if (Zeny < .@sell) {
 				mes "[Christopher Guillenrow]";
-				mes "I don't think I can let ye have this with the zeny ye have. I can't lose me money because of ye.";
+				mes "No creo que pueda dejarte tener esto con los zeny que tienes. No puedo perderme dinero por tu culpa.";
 				close;
 			}
 			if (checkweight(1011,.@input) == 0) {
 				mes "[Christopher Guillenrow]";
-				mes "Me friend... Seems to me ye don't have Inventory space. Why doncha put some things into Kafra Storage first?";
+				mes "Mi amigo... Me parece que no tienes espacio de inventario. ¿Por qué Doncha puso algunas cosas en Almacén Kafra primero?";
 				close;
 			}
 			getitem 1011,.@input; // Emveretarcon
 			Zeny = Zeny-.@sell;
 			mes "[Christopher Guillenrow]";
-			mes "Thank ye fer shopping at me workshop. Feel free to come anytime, whenever ye need, whenever ye want.";
+			mes "Gracias fer comprando en mí taller. Siéntete libre de venir en cualquier momento, cuando necesites, cuando quieras.";
 			close;
 		case 3:
 			mes "[Christopher Guillenrow]";
-			mes "Feel free to come anytime, whenever ye need. Fare ye well.";
+			mes "Siéntete libre de venir en cualquier momento, cuando necesites. Que te vaya bien.";
 			close;
 		}
 	case 4:
 		mes "[Christopher Guillenrow]";
-		mes "I can purify yer Oridecon and Elunium. I make a refined Ore out of 5 o'each rough ones. Well... Which one do ye want to make?";
+		mes "Puedo purificar a Oridecon y a Elunium. - ¿Qué? Bueno... ¿Cuál quieres hacer?";
 		next;
-		switch(select("Make Oridecon:Make Elunium:Cancel.")) {
-		case 1:
-			if (countitem(756) < 5) {
+		switch(select("Hacer Oridecon:Hacer Elunium:Cancelar.") {
+Caso 1:si (cuarto(756)") {
 				mes "[Christopher Guillenrow]";
-				mes "I told ye, I need 5 o'the rough Oridecons fer one Oridecon.";
+				mes "Te lo dije, necesito 5 o'los rudos Oridecons fer un Oridecon.";
 				close;
 			}
 			else {
-				delitem 756,5;  //Oridecon_Stone
+				delitem 756,5; //Oridecon_Stone
 				getitem 984,1; // Oridecon
 				mes "[Christopher Guillenrow]";
-				mes "Here's an Oridecon fer ye. Ye will be always welcome here, I'll be waitin' for ye.";
+				mes "Aquí hay un Oridecon fer ye. Siempre serás bienvenido aquí, estaré esperando por ti.";
 				close;
 			}
 		case 2:
 			if (countitem(757) < 5) {
 				mes "[Christopher Guillenrow]";
-				mes "I told ye, I need 5 rough Eluniums fer one Elunium.";
+				mes "Te lo dije, necesito 5 rudos Eluniums fer un Elunium.";
 				close;
 			}
 			else {
-				delitem 757,5;  //Elunium_Stone
+				delitem 757,5; //Elunium_Stone
 				getitem 985,1; // Elunium
 				mes "[Christopher Guillenrow]";
-				mes "Arrr, here's yer Elunium. Yer business is always welcome here, so feel free to come again.";
+				mes "Arrr, aquí está tu Elunium. Tu negocio es siempre bienvenido aquí, así que siéntete libre de volver.";
 				close;
 			}
 		case 3:
 			mes "[Christopher Guillenrow]";
-			mes "Feel free to come anytime, whenever ye need. Fare ye well.";
+			mes "Siéntete libre de venir en cualquier momento, cuando necesites. Que te vaya bien.";
 			close;
 		}
 	case 5:
 		mes "[Christopher Guillenrow]";
-		mes "Feel free to come anytime, whenever ye need and whenever ye want. Fare ye well.";
+		mes "Siéntete libre de venir en cualquier momento, cuando necesites y cuando quieras. Que te vaya bien.";
 		close;
 	}
 }
@@ -289,83 +287,82 @@ geffen_in,110,172,0	script	Christopher#1	63,{
 //============================================================
 ein_in01,38,29,0	script	Paul Spanner	63,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "- ¡Espera un minuto!";
+		mes "- Actualmente llevas -";
+		mes "- demasiados artículos contigo.";
+		mes "- Inténtalo de nuevo -";
+		mes "- después de perder peso.";
 		close;
 	}
 	mes "[Paul Spanner]";
-	mes "Welcome, my friend.";
-	mes "In my shop, you will find everything that you need in forging.";
-	mes "Tell me what you need.";
+	mes "Bienvenido, amigo.";
+	mes "En mi tienda encontrarás todo lo que necesitas para forjar.";
+	mes "Dime lo que necesitas.";
 	next;
-	switch(select("Purchase Anvil.:Purchase Forging Items.:Purchase Metal.:Process Ores.:Quit.")) {
+	switch(select("Comprar Anvil.:Comprar artículos de forja.:Compra Metal.:Ores de Proceso.:Deja.")") {
 	case 1:
 		mes "[Paul Spanner]";
-		mes "Anvil is the most necessary item for Blacksmiths.";
-		mes "Since you will use an Anvil more than once, you'd better buy a nice one.";
+		mes "Anvil es el elemento más necesario para los herreros.";
+		mes "Ya que usarás un Anvil más de una vez, será mejor que compres uno agradable.";
 		next;
-		switch(select("Anvil - 30,000z.:Oridecon Anvil - 120,000z.:Golden Anvil - 300,000z.:I need a better anvil.:Cancel.")) {
-		case 1:
-			if (Zeny < 30000) {
+		switch(select("Anvil - 30.000z.:Oridecon Anvil - 120.000z.:Golden Anvil - 300.000z.:Necesito un mal mejor.:Cancelar.") {
+Caso 1:si") {
 				mes "[Paul Spanner]";
-				mes "With that much of money, you cannot even buy a toy anvil!";
+				mes "¡Con tanto dinero, ni siquiera puedes comprar un mal de juguete!";
 				close;
 			}
 			getitem 986,1; //Anvil
 			Zeny = Zeny-30000;
 			mes "[Paul Spanner]";
-			mes "It is the cheapest anvil which has the most basic ability.";
-			mes "Thank you for using my shop. If you need anything, just let me know.";
+			mes "Es el mal más barato que tiene la habilidad más básica.";
+			mes "Gracias por usar mi tienda. Si necesitas algo, házmelo saber.";
 			close;
 		case 2:
 			if (Zeny < 120000) {
 				mes "[Paul Spanner]";
-				mes "With that much of money, you cannot even buy a toy anvil!";
+				mes "¡Con tanto dinero, ni siquiera puedes comprar un mal de juguete!";
 				close;
 			}
 			getitem 987,1; //Oridecon_Anvil
 			Zeny = Zeny-120000;
 			mes "[Paul Spanner]";
-			mes "Ah, you have an eye for anvil. A Blacksmith needs an anvil at least as good as this.";
-			mes "Thank you for using my shop. If you need anything, just let me know.";
+			mes "Tienes un ojo para el mal. Un herrero necesita un mal por lo menos tan bueno como esto.";
+			mes "Gracias por usar mi tienda. Si necesitas algo, házmelo saber.";
 			close;
 		case 3:
 			if (Zeny < 300000) {
 				mes "[Paul Spanner]";
-				mes "With that much of money, you cannot even buy a toy anvil!";
+				mes "¡Con tanto dinero, ni siquiera puedes comprar un mal de juguete!";
 				close;
 			}
 			getitem 988,1; //Golden_Anvil
 			Zeny = Zeny-300000;
 			mes "[Paul Spanner]";
-			mes "I can tell your ambition to become a good Blacksmith just by looking at you to choose this Golden Anvil!";
-			mes "This anvil will surely aid you in creating the best weapons.";
+			mes "Puedo decirles su ambición de convertirse en un buen herrero sólo mirando a tú para elegir este Golden Anvil!";
+			mes "Este mal seguramente te ayudará a crear las mejores armas.";
 			close;
 		case 4:
 			mes "[Paul Spanner]";
-			mes "I am sorry, but I do not sell better anvils than Golden Anvil.";
-			mes "Unless you find the legendary anvil of 'Linggell', I don't think that you could find better one than Golden Anvil in any other places.";
+			mes "Lo siento, pero no vendo mejores males que Golden Anvil.";
+			mes "A menos que encuentres el legendario yunque de 'Linggell', no creo que puedas encontrar mejor uno que Golden Anvil en ningún otro lugar.";
 			close;
 		case 5:
 			mes "[Paul Spanner]";
-			mes "If you need anything, just let me know.";
+			mes "Si necesitas algo, házmelo saber.";
 			close;
 		}
 	case 2:
 		mes "[Paul Spanner]";
-		mes "You need various materials to process ores and to forge weapons.";
-		mes "I have everything that you need. Take a look.";
+		mes "Necesitas varios materiales para procesar ores y forjar armas.";
+		mes "Tengo todo lo que necesitas. Echa un vistazo.";
 		next;
-		switch(select("Mini Furnace - 150z.:Iron Hammer - 1,000z.:Golden Hammer - 3,000z.:Oridecon Hammer - 5,000z.:Cancel.")) {
+		switch(select("Mini horno - 150z.:Hierro Hammer - 1000z.:Golden Hammer - 3000z.:Oridecon Hammer - 5.000z.:Cancelar.")") {
 		case 1:
 			.@item = 612;
 			.@item_cost = 150;
 			.@item_weight = 200;
 			mes "[Paul Spanner]";
-			mes "You definately need this furnce to process ores!";
+			mes "Tú definadamente necesita esta furencia para procesar ores!";
 			next;
 			break;
 		case 2:
@@ -385,22 +382,22 @@ ein_in01,38,29,0	script	Paul Spanner	63,{
 			break;
 		case 5:
 			mes "[Paul Spanner]";
-			mes "If you need anything, just let me know.";
+			mes "Si necesitas algo, házmelo saber.";
 			close;
 		}
 		mes "[Paul Spanner]";
-		mes "So, how many do you need? If you want to cancel the trade, enter '0'.";
+		mes "- ¿Y tú? Se trata de que se cancele.";
 		next;
 		while(1) {
 			input .@input;
 			if (.@input == 0) {
 				mes "[Paul Spanner]";
-				mes "You have canceled the trade. If you need anything, just let me know.";
+				mes "Has cancelado el comercio. Si necesitas algo, házmelo saber.";
 				close;
 			}
 			else if ((.@input < 0) || (.@input > 500)) {
 				mes "[Paul Spanner]";
-				mes "You can only buy 500 or less at a time.";
+				mes "Sólo se puede comprar 500 o menos a la vez.";
 				next;
 			}
 			else {
@@ -410,25 +407,25 @@ ein_in01,38,29,0	script	Paul Spanner	63,{
 		.@sell = .@input * .@item_cost;
 		if (Zeny < .@sell) {
 			mes "[Paul Spanner]";
-			mes "You don't have enough money. Sorry, I cannot sell them at a loss.";
+			mes "No tienes suficiente dinero. Lo siento, no puedo venderlos a una pérdida.";
 			close;
 		}
 		if (checkweight(.@item,.@input) == 0) {
 			mes "[Paul Spanner]";
-			mes "Hey, you look pale. Why don't you go lighten your weight first.";
+			mes "Te ves pálida. ¿Por qué no vas a aclarar tu peso primero?";
 			close;
 		}
 		Zeny = Zeny-.@sell;
 		getitem .@item,.@input;
 		mes "[Paul Spanner]";
-		mes "Thank you for using my shop. If you need anything, just let me know.";
+		mes "Gracias por usar mi tienda. Si necesitas algo, házmelo saber.";
 		close;
 	case 3:
 		mes "[Paul Spanner]";
-		mes "I have high quality metal.";
-		mes "So, which metal would you like to buy?";
+		mes "Tengo metal de alta calidad.";
+		mes "Entonces, ¿qué metal te gustaría comprar?";
 		next;
-		switch(select("Phracon - 200z.:Emveretarcon - 1,000z.:Quit.")) {
+		switch(select("Phracon - 200z.:Emveretarcon - 1,000z.:Deja.")") {
 		case 1:
 			.@item = 1010;
 			.@item_price = 200;
@@ -439,22 +436,22 @@ ein_in01,38,29,0	script	Paul Spanner	63,{
 			break;
 		case 3:
 			mes "[Paul Spanner]";
-			mes "If you need anything, just let me know.";
+			mes "Si necesitas algo, házmelo saber.";
 			close;
 		}
 		mes "[Paul Spanner]";
-		mes "So, how many of them do you need? If you want to cancel the trade, enter '0'.";
+		mes "¿Cuántos necesitan? Si desea cancelar el comercio, ingrese '0'.";
 		next;
 		while(1) {
 			input .@input;
 			if (.@input == 0) {
 				mes "[Paul Spanner]";
-				mes "The trade has been canceled. If you need anything, just let me know.";
+				mes "El comercio ha sido cancelado. Si necesitas algo, avísame.";
 				close;
 			}
 			else if ((.@input < 0) || (.@input > 500)) {
 				mes "[Paul Spanner]";
-				mes "You can buy 500 or less at a time.";
+				mes "Puedes comprar 500 o menos a la vez.";
 				next;
 			}
 			else {
@@ -464,59 +461,58 @@ ein_in01,38,29,0	script	Paul Spanner	63,{
 		.@sell = .@input * .@item_price;
 		if (Zeny < .@sell) {
 			mes "[Paul Spanner]";
-			mes "You don't have enough money. Sorry, I cannot sell them at a loss.";
+			mes "No tienes suficiente dinero. Lo siento, no puedo venderlos a una pérdida.";
 			close;
 		}
 		if (checkweight(.@item,.@input) == 0) {
 			mes "[Paul Spanner]";
-			mes "Hey, you look pale. Why don't you go lighten your weight first?";
+			mes "Te ves pálida. ¿Por qué no vas a aclarar tu peso primero?";
 			close;
 		}
 		getitem .@item,.@input;
 		Zeny = Zeny-.@sell;
 		mes "[Paul Spanner]";
-		mes "Thank you for using my shop. If you need anything, just let me know.";
+		mes "Gracias por usar mi tienda. Si necesitas algo, házmelo saber.";
 		close;
 	case 4:
 		mes "[Paul Spanner]";
-		mes "I can process Oridecon and Elunium for you.";
-		mes "You need 5 ores to process them into one Oridecon or Elunium.";
-		mes "So, which one do you want to process?";
-		switch(select("Oridecon:Elunium:Quit.")) {
-		case 1:
-			if (countitem(756) < 5) {
+		mes "Puedo procesar Oridecon y Elunium para ti.";
+		mes "Necesitas 5 ores para procesarlos en un Oridecon o Elunium.";
+		mes "Entonces, ¿cuál quieres procesar?";
+		switch(select("Oridecon:Elunium:Quit.") {
+Caso 1:si (cuarto(756)") {
 				mes "[Paul Spanner]";
-				mes "You need 5 ores to process them into one pure Oridecon.";
+				mes "Necesitas 5 ores para procesarlos en un Oridecon puro.";
 				close;
 			}
 			else {
 				delitem 756,5; //Oridecon_Stone
 				getitem 984,1; //Oridecon
 				mes "[Paul Spanner]";
-				mes "There you go. Thank you for using my service.";
+				mes "Ahí tienes. Gracias por usar mi servicio.";
 				close;
 			}
 		case 2:
 			if (countitem(757) < 5) {
 				mes "[Paul Spanner]";
-				mes "You need 5 ores to process them into one pure Elunium.";
+				mes "Necesitas 5 ores para procesarlos en un Elunium puro.";
 				close;
 			}
 			else {
 				delitem 757,5; //Elunium_Stone
 				getitem 985,1; //Elunium
 				mes "[Paul Spanner]";
-				mes "There you go. Thank you for using my service.";
+				mes "Ahí tienes. Gracias por usar mi servicio.";
 				close;
 			}
 		case 3:
 			mes "[Paul Spanner]";
-			mes "If you need anything, just let me know.";
+			mes "Si necesitas algo, házmelo saber.";
 			close;
 		}
 	case 5:
 		mes "[Paul Spanner]";
-		mes "If you need anything, just let me know.";
+		mes "Si necesitas algo, házmelo saber.";
 		close;
 	}
 }
@@ -526,8 +522,8 @@ ein_in01,38,29,0	script	Paul Spanner	63,{
 prt_in,63,60,0	script	Hollgrehenn	4_M_03,{
 	if( getbattleflag( "feature.refineui" ) ){
 		mes "[Hollgrehenn]";
-		mes "I'm a blacksmith who can refine weapons and equipment.";
-		mes "Do you have any items that you'd like to refine?";
+		mes "Soy un herrero que puede refinar armas y equipos.";
+		mes "¿Tiene algún artículo que le gustaría refinar?";
 		close2;
 		refineui();
 		end;
@@ -540,9 +536,9 @@ prt_in,63,60,0	script	Hollgrehenn	4_M_03,{
 morocc_in,73,38,6	script	Aragham	4W_M_03,{
 	if( getbattleflag( "feature.refineui" ) ){
 		mes "[Aragham]";
-		mes "De~ sert~ Blacksmith~";
-		mes "Aragham Ssaleh~ who can refine anything Ssaleh~";
-		mes "Let me see what you'd like to refine~";
+		mes "De sert.";
+		mes "Aragham Ssaleh que puede refinar cualquier cosa Ssaleh";
+		mes "Déjame ver lo que te gustaría refinar";
 		close2;
 		refineui();
 		end;
@@ -555,7 +551,7 @@ morocc_in,73,38,6	script	Aragham	4W_M_03,{
 payon,144,173,5	script	Antonio	4_M_ORIENT01,{
 	if( getbattleflag( "feature.refineui" ) ){
 		mes "[Antonio]";
-		mes "Stop nagging and get me the equipment you want to refine.";
+		mes "Dejar de molestar y conseguirme el equipo que desea refinar.";
 		close2;
 		refineui();
 		end;
@@ -568,8 +564,8 @@ payon,144,173,5	script	Antonio	4_M_ORIENT01,{
 alberta_in,28,58,0	script	Fredrik	4_M_03,{
 	if( getbattleflag( "feature.refineui" ) ){
 		mes "[Fredrik Hermanthorn]";
-		mes "I am a blacksmith who can refine your weapon or equipment.";
-		mes "Do you have anything that you'd like to refine?";
+		mes "Soy un herrero que puede refinar su arma o equipo.";
+		mes "¿Tienes algo que te gustaría refinar?";
 		close2;
 		refineui();
 		end;
@@ -582,7 +578,7 @@ alberta_in,28,58,0	script	Fredrik	4_M_03,{
 yuno_in01,171,21,4	script	Lambert	4_M_ORIENT01,{
 	if( getbattleflag( "feature.refineui" ) ){
 		mes "[Lambert]";
-		mes "Wel...come... This is... the best... smithy... in Juno.";
+		mes "Wel...come... Esta es la mejor herrería en Juno.";
 		close2;
 		refineui();
 		end;
@@ -595,8 +591,8 @@ yuno_in01,171,21,4	script	Lambert	4_M_ORIENT01,{
 ein_in01,24,87,5	script	Manthasman	4_M_DWARF,{
 	if( getbattleflag( "feature.refineui" ) ){
 		mes "[Manthasman Pruhag]";
-		mes "Hahaha, you already knew it. So you'd like to refine something?";
-		mes "Let's try something risky today!";
+		mes "Hahaha, ya lo sabías. ¿Te gustaría refinar algo?";
+		mes "¡Probemos algo arriesgado hoy!";
 		close2;
 		refineui();
 		end;
@@ -609,9 +605,9 @@ ein_in01,24,87,5	script	Manthasman	4_M_DWARF,{
 lhz_in02,282,20,7	script	Fulerr	4_M_LGTMAN,{
 	if( getbattleflag( "feature.refineui" ) ){
 		mes "[Fulerr]";
-		mes "Hehe... You wanna refine?";
-		mes "Hehe.. Consider it done..";
-		mes "Hehe....";
+		mes "Hehe... ¿Quieres refinar?";
+		mes "Hehe .. Considéralo hecho ..";
+		mes "Hehe...";
 		close2;
 		refineui();
 		end;
@@ -634,9 +630,9 @@ function	script	refinemain	{
 	.@npc_name$ = getarg(0);
 	.@features = getarg(1);
 	mes "["+ .@npc_name$ +"]";
-	mes "I'm the Armsmith.";
-	mes "I can refine all kinds of weapons, armor and equipment, so let me";
-	mes "know what you want me to refine.";
+	mes "Soy el Armsmith.";
+	mes "Puedo refinar todo tipo de armas, armadura y equipo, así que déjame";
+	mes "Sabes lo que quieres que refina.";
 	next;
 
 	setarray .@indices[1], EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R, EQI_HEAD_MID, EQI_HEAD_LOW;
@@ -649,32 +645,32 @@ function	script	refinemain	{
 	}
 	if (.@equipped == 0) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I don't think I can refine any items you have...";
+		mes "No creo que pueda refinar ningún objeto que tengas...";
 		close;
 	}
-	.@part = .@indices[select(.@menu$)];
+	.@part = .@indices[select(".@menu$")];
 
 	if(!getequipisequiped(.@part)) { //custom check
 		mes "["+ .@npc_name$ +"]";
-		mes "You're not wearing";
-		mes "anything there that";
-		mes "I can refine.";
+		mes "No tienes nada equipado.";
+		mes "cualquier cosa allí que";
+		mes "Puedo refinar.";
 		emotion ET_FRET;
 		close;
 	}
 	//Check if the item is refinable...
 	if(!getequipisenableref(.@part)) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I don't think I can";
-		mes "refine this item at all...";
+		mes "No creo que pueda";
+		mes "refinar este artículo en absoluto ...";
 		close;
 	}
 	//Check to see if the items is already +10
 	if(getequiprefinerycnt(.@part) >= 10) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I can't refine this";
-		mes "any more. This is as";
-		mes "refined as it gets!";
+		mes "No puedo refinar esto.";
+		mes "Ya más. Esto es como";
+		mes "refinado como se hace!";
 		close;
 	}
 	.@refineitemid = getequipid(.@part); // save id of the item
@@ -757,53 +753,53 @@ function	script	refinemain	{
 
 	if(.@features != 1) {
 		mes "["+ .@npc_name$ +"]";
-		mes "To refine this I need";
-		mes "one ^003366"+getitemname(.@material)+"^000000 and";
-		mes "a service fee of " + .@price + " Zeny.";
-		mes "Do you really wish to continue?";
+		mes "Para refinar esto necesito";
+		mes "uno^003366"+getitemname(.@material)+"^000000and";
+		mes "una tarifa de servicio" + .@price + " Zeny.";
+		mes "¿De verdad quieres continuar?";
 		next;
-		if(select("Yes:No") == 2){
+		if(select("Sí.:No") == 2"){
 			mes "["+ .@npc_name$ +"]";
-			mes "Yeah...";
-			mes "There's no need to";
-			mes "rush. Take your time.";
+			mes "Sí...";
+			mes "No hay necesidad de";
+			mes "Apresúrate. Tómate tu tiempo.";
 			close;
 		}
 		if(getequippercentrefinery(.@part) < 100) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Oh no! If I continue to";
-			mes "refine this, there's a risk it could";
+			mes "¡Oh no! Si sigo";
+			mes "refinando esto, hay riesgo de que pueda";
 			switch(.@material) {
 			case 985:
-				mes "be destroyed! That means that ^FF0000this equipment^000000, and ^FF0000any cards^000000 or special properties added to this armor, ^FF0000will be gone^000000.";
+				mes "¡destruirse! Eso significa que ^FF0000este equipo^000000, y ^FF0000cualquier carta^000000 o propiedades especiales agregadas a esta armadura, ^FF0000desaparecerán^000000.";
 				break;
 			default:
-				mes "be destroyed, and you'd ^FF0000lose the weapon^000000, any ^FF0000cards in the weapon^000000,";
-				mes "or any added special properties.";
+				mes "destruirse, y ^FF0000perderás el arma^000000, cualquier ^FF0000carta en el arma^000000,";
+				mes "o cualquier propiedad especial agregada.";
 				break;
 			}
 			next;
 			mes "["+getarg(0)+"]";
-			mes "I can't make it any clearer.";
-			mes "Once a weapon is destroyed,";
-			mes "there's no getting it back.";
-			mes "You really have a chance to";
-			mes "^FF0000lose this weapon^000000 forever.";
-			mes "Do you still want to refine?";
+			mes "No puedo ser más claro.";
+			mes "Una vez que un arma se destruye,";
+			mes "no hay forma de recuperarla.";
+			mes "De verdad puedes";
+			mes "^FF0000perder esta arma^000000 para siempre.";
+			mes "¿Aún quieres refinar?";
 			next;
-			if(select("Yes:No") == 2){
+			if(select("Sí.:No") == 2"){
 				mes "["+ .@npc_name$ +"]";
-				mes "I completely agree...";
-				mes "I might be a great refiner, but sometimes even I make mistakes.";
+				mes "Estoy totalmente de acuerdo...";
+				mes "Podría ser un gran refinador, pero a veces incluso cometo errores.";
 				close;
 			}
 		}
 		if((countitem(.@material) < 1) || (Zeny < .@price)) {
 			mes "["+ .@npc_name$ +"]";
-			mes "You don't seem to have";
-			mes "enough Zeny or "+getitemname(.@material)+"...";
-			mes "Go get some more. I'll be";
-			mes "here all day if you need me.";
+			mes "No parece que tengas";
+			mes "suficiente Zeny o "+getitemname(.@material)+"...";
+			mes "Ve a buscar más. Estaré";
+			mes "aquí todo el día si me necesitas.";
 			close;
 		}
 		Zeny = Zeny-.@price;
@@ -811,12 +807,12 @@ function	script	refinemain	{
 
 		// anti-hack
 		if (callfunc("F_IsEquipIDHack", .@part, .@refineitemid) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]) ||
-		    callfunc("F_IsEquipRefineHack", .@part, .@refinerycnt)) {
+		 callfunc("F_IsEquipRefineHack", .@part, .@refinerycnt)) {
 			mes "["+ .@npc_name$ +"]";
 			emotion ET_FRET;
-			mes "Wait a second...";
-			mes "Do you think I'm stupid?!";
-			mes "You switched the item while I wasn't looking! Get out of here!";
+			mes "Espera un segundo...";
+			mes "¿Crees que soy estúpido?";
+			mes "¡Cambiaste el artículo mientras no estaba mirando! ¡Fuera de aquí!";
 			close;
 		}
 
@@ -826,19 +822,19 @@ function	script	refinemain	{
 			emotion (!rand(5))?ET_MONEY:ET_HUK;
 			.@lose = rand(1,3);
 			if (.@lose == 1) {
-				mes "OH! MY GOD!";
-				mes "Damn it! Not again!";
-				mes "I'm terribly sorry, but you know practice does make perfect.";
-				mes "Um, right? Heh heh...";
+				mes "¡Dios mío!";
+				mes "¡Maldita sea! ¡Otra vez no!";
+				mes "Lo siento mucho, pero sabes que la práctica hace perfecto.";
+				mes "¿Verdad? Heh heh...";
 			} else if(.@lose == 2) {
-				mes "Nooooooo!";
-				mes "It broke!";
-				mes "I-I'm sorry!";
+				mes "¡Nooooooo!";
+				mes "¡Se rompió!";
+				mes "¡Lo siento!";
 			} else {
-				mes "Crap!";
-				mes "It couldn't take";
-				mes "much more tempering!";
-				mes "Sorry about this...";
+				mes "¡Mierda!";
+				mes "No podía soportarlo.";
+				mes "¡Más temperamento!";
+				mes "Lamento esto...";
 			}
 			close;
 		}
@@ -847,22 +843,22 @@ function	script	refinemain	{
 		emotion ET_SMILE;
 		.@win = rand(1,3);
 		if (.@win == 1) {
-			mes "Perfect!";
+			mes "¡Perfecto!";
 			mes "Heh heh!";
-			mes "Once again,";
-			mes "flawless work";
-			mes "from the master~";
+			mes "Una vez más,";
+			mes "trabajo impecable";
+			mes "del maestro";
 		} else if(.@win == 2) {
-			mes "Success...!";
-			mes "Yet again, my amazing";
-			mes "talent truly dazzles";
-			mes "and shines today.";
+			mes "¡El éxito!";
+			mes "Una vez más, mi increíble";
+			mes "talento realmente deslumbra";
+			mes "y brilla hoy.";
 		} else {
 			mes "Heh heh!";
-			mes "I'm all done.";
-			mes "No doubt, my work is";
-			mes "to your satisfaction.";
-			mes "Sheer, utter perfection~";
+			mes "He terminado.";
+			mes "Sin duda, mi trabajo es";
+			mes "a su satisfacción.";
+			mes "Refugio, perfección absoluta";
 		}
 		close;
 	}
@@ -870,9 +866,9 @@ function	script	refinemain	{
 // New Refining Functions ========================
 	if (.@refinerycnt < .@safe) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I can refine this to the safe limit or a desired number of times. It's your choice.";
+		mes "Puedo refinar esto al límite seguro o un número deseado de veces. Es tu elección.";
 		next;
-		.@menu2 = select("To the safe limit, please.","I'll decide how many times.","I've changed my mind...");
+		.@menu2 = select("Al límite de seguridad, por favor.","Yo decidiré cuántas veces.","He cambiado de opinión...");
 	} else
 		.@menu2 = 2;
 	switch(.@menu2){
@@ -882,23 +878,23 @@ function	script	refinemain	{
 	case 2:
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "How many times would you like me to refine your item?";
+		mes "¿Cuántas veces te gustaría que refinara tu artículo?";
 		next;
 		input .@refinecnt;
 		.@refinecheck = .@refinecnt + .@refinerycnt;
 		if (.@refinecnt < 1 || .@refinecheck > 10) {
 			mes "["+ .@npc_name$ +"]";
-			mes "I can't refine this item that many times.";
+			mes "No puedo refinar este artículo muchas veces.";
 			close;
 		}
 		if(.@refinecheck > .@safe) {
 			.@refinecheck = .@refinecheck - .@safe;
 			mes "["+ .@npc_name$ +"]";
-			mes "This will try to refine the equipment " + .@refinecheck + " times past the safe limit. Your equipment may be destroyed... is that ok?";
+			mes "Esto intentará refinar el equipo" + .@refinecheck + " times past the safe limit. Your equipment may be destroyed... is that ok?";
 			next;
-			if(select("Yes...","No...") == 2){
+			if(select("Sí...","No...") == 2){
 				mes "["+ .@npc_name$ +"]";
-				mes "You said so... So be it.";
+				mes "Dijiste que... Así sea.";
 				close;
 			}
 		}
@@ -906,21 +902,21 @@ function	script	refinemain	{
 	case 3:
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "You said so... So be it.";
+		mes "Dijiste que... Así sea.";
 		close;
 	}
 	.@fullprice = .@price * .@refinecnt;
 	mes "["+ .@npc_name$ +"]";
-	mes "That will cost you " + .@refinecnt + " " + getitemname(.@material) + " and " + .@fullprice + " Zeny. Is that ok?";
+	mes "Eso te costará." + .@refinecnt + " " + getitemname(.@material) + " and " + .@fullprice + " Zeny. Is that ok?";
 	next;
-	if(select("Yes","No...") == 2){
+	if(select("Sí.","No...") == 2){
 		mes "["+ .@npc_name$ +"]";
-		mes "You said so... So be it.";
+		mes "Dijiste que... Así sea.";
 		close;
 	}
 	if(countitem(.@material) < .@refinecnt || Zeny < .@fullprice) {
 		mes "["+ .@npc_name$ +"]";
-		mes "Is that all you got? Unfortunately I can't work for you at a lower price. Try putting yourself in my shoes.";
+		mes "¿Eso es todo lo que tienes? Desafortunadamente no puedo trabajar para ti a un precio más bajo. Intenta ponerte en mis zapatos.";
 		close;
 	}
 	Zeny = Zeny - .@fullprice;
@@ -928,27 +924,27 @@ function	script	refinemain	{
 	while(.@refinecnt){
 		if (getequipisequiped(.@part) == 0) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Look here... you don't have any items on...";
+			mes "Mira aquí... no tienes ningún artículo en...";
 			close;
 		}
 		// anti-hack
 		if (callfunc("F_IsEquipIDHack", .@part, .@refineitemid) || callfunc("F_IsEquipCardHack", .@part, .@card[0], .@card[1], .@card[2], .@card[3]) ||
 				callfunc("F_IsEquipRefineHack", .@part, .@refinerycnt) || (.@menu2 == 1 && getequippercentrefinery(.@part) < 100)) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Clang... No, but did you imagine I could be so stupid?!";
-			mes "You changed it...";
-			mes "Get out before I stun you with my Hammer!!";
+			mes "Clang... No, pero ¿te imaginaste que podría ser tan estúpido?!";
+			mes "Lo cambiaste...";
+			mes "¡Sal antes de que te apague con mi martillo!";
 			close;
 		} 
-		mes "Clang, clang!!!";
+		mes "¡Clang, clang!";
 		if(.@menu2 == 2 && getequippercentrefinery(.@part) <= rand(100)) {
 			failedrefitem .@part;
 			emotion ET_HUK;
 			mes "["+ .@npc_name$ +"]";
-			mes "WAHHHH!!! I'm so sorry... I warned you this could happen...";
+			mes "WAHHHH! Lo siento mucho... Te advertí que esto podría pasar...";
 			.@refinecnt = .@refinecnt - 1;
 			if(.@refinecnt == 0) close;
-			mes "Here's the unused Zeny and materials back...";
+			mes "Aquí está el Zeny sin usar y los materiales de vuelta...";
 			getitem .@material,.@refinecnt;
 			.@fullprice = .@refinecnt * .@price;
 			Zeny = Zeny + .@fullprice;
@@ -961,7 +957,7 @@ function	script	refinemain	{
 		next;
 	}
 	mes "["+ .@npc_name$ +"]";
-	mes "All finished... Come again soon.";
+	mes "Todo terminado... Vuelve pronto.";
 	close;
 }
 
@@ -1000,22 +996,22 @@ lhz_in02,278,24,3	script	Krugg	86,{
 //============================================================
 function	script	phramain	{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "- ¡Espera un minuto!";
+		mes "- Actualmente llevas -";
+		mes "- demasiados artículos contigo.";
+		mes "- Inténtalo de nuevo -";
+		mes "- después de perder peso.";
 		close;
 	}
 	.@npc_name$ = getarg(0);
 	mes "["+ .@npc_name$ +"]";
-	mes "I sell 2 kinds of Metal";
-	mes "for tempering weaponry.";
-	mes "I have ^007777Phracon^000000 for Level 1";
-	mes "Weapons, and ^007777Emveretarcon^000000";
-	mes "for Level 2 Weapons.";
+	mes "Vendo 2 tipos de Metal";
+	mes "por arma templada.";
+	mes "Tengo^007777Phracon^000000para el nivel 1";
+	mes "Armas y^007777Emveretarcon^000000";
+	mes "para armas de nivel 2.";
 	next;
-	switch(select("Phracon - 200 Zeny:Emveretarcon - 1000 Zeny:Ask about other Metals")) {
+	switch(select("Phracon - 200 Zeny:Emveretarcon - 1000 Zeny:Preguntar sobre otros metales")") {
 	case 1:
 		.@material = 1010;
 		.@price = 200;
@@ -1026,29 +1022,29 @@ function	script	phramain	{
 		break;
 	case 3:
 		mes "["+ .@npc_name$ +"]";
-		mes "Other metals?";
-		mes "Well, you'll need special metals to upgrade higher level weapons, or any kind of armor. But you know, Oridecon and Elunium is really";
-		mes "hard to just find...";
+		mes "¿Otros metales?";
+		mes "Bueno, necesitarás metales especiales para mejorar las armas de nivel superior, o cualquier tipo de armadura. Pero ya sabes, Oridecon y Elunium es realmente";
+		mes "difícil de encontrar...";
 		close;
 	}
 	mes "["+ .@npc_name$ +"]";
-	mes "So how many do you wish to buy?";
-	mes "If you don't want any, please enter the number, '0.'";
+	mes "¿Cuántos quieres comprar?";
+	mes "Si no quieres, por favor, introduce el número, '0.'";
 	next;
 	while(1) {
 		input .@input;
 		if (.@input == 0) {
 			mes "["+ .@npc_name$ +"]";
-			mes "The deal has";
-			mes "been cancelled.";
+			mes "El acuerdo tiene";
+			mes "ha sido cancelada.";
 			close;
 		}
 		else if (.@input < 0 || .@input > 500) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Alright, you can";
-			mes "puchase up to 500.";
-			mes "No more than that,";
-			mes "got it? Good.";
+			mes "Muy bien, puedes";
+			mes "puchase hasta 500.";
+			mes "No más que eso,";
+			mes "¿Entendido? Bien.";
 			next;
 		}
 		else {
@@ -1059,23 +1055,23 @@ function	script	phramain	{
 	if (Zeny < .@sell) {
 		mes "["+ .@npc_name$ +"]";
 		mes "Err...";
-		mes "You don't have";
-		mes "enough Zeny to buy";
+		mes "No tienes";
+		mes "suficiente Zeny para comprar";
 		mes ""+ .@input +" of them.";
 		close;
 	}
 	if (checkweight(.@material,.@input) == 0) {
 		mes "["+ .@npc_name$ +"]";
 		mes "Hmm...";
-		mes "I can't give you anything if you don't have enough room in your inventory. Why don't you put your extra things in Kafra Storage and try again?";
+		mes "No puedo darte nada si no tienes suficiente espacio en tu inventario. ¿Por qué no pones tus cosas extras en Almacén Kafra y vuelves a intentarlo?";
 		close;
 	}
 	getitem .@material,.@input;
 	Zeny = Zeny-.@sell;
 	mes "["+ .@npc_name$ +"]";
-	mes "Here you are!";
-	mes "Thank you for";
-	mes "your patronage.";
+	mes "¡Aquí estás!";
+	mes "Gracias por";
+	mes "su patronato.";
 	close;
 }
 
@@ -1114,141 +1110,140 @@ lhz_in02,281,24,5	script	Fruel	84,{
 //============================================================
 function	script	orimain	{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "- ¡Espera un minuto!";
+		mes "- Actualmente llevas -";
+		mes "- demasiados artículos contigo.";
+		mes "- Inténtalo de nuevo -";
+		mes "- después de perder peso.";
 		close;
 	}
 	.@npc_name$ = getarg(0);
 	mes "["+ .@npc_name$ +"]";
-	mes "I can purify your";
-	mes "Rough Oridecons or";
-	mes "Rough Eluniums. I'll need";
-	mes "5 Rough Stones to make";
-	mes "1 pure one for you.";
+	mes "Puedo purificar tu";
+	mes "Rough Oridecons o";
+	mes "Eluniums duros. Necesitaré";
+	mes "5 Piedras Rough para hacer";
+	mes "1 puro para ti.";
 	next;
-	switch(select("Make Oridecon:Make Elunium:Ask about Enchanted Stones")) {
-	case 1:
-		if (countitem(756) > 4) {
-			delitem 756,5;  //Oridecon_Stone
+	switch(select("Hacer Oridecon:Hacer Elunium:Preguntar sobre Piedras encantadas") {
+Caso 1:(tema(756)") {
+			delitem 756,5; //Oridecon_Stone
 			getitem 984,1; // Oridecon
 			mes "["+ .@npc_name$ +"]";
-			mes "Here's your Oridecon.";
-			mes "You're welcome to come";
-			mes "back whenever you want.";
+			mes "Aquí está tu Oridecon.";
+			mes "De nada.";
+			mes "cuando quieras.";
 			close;
 		}
 		else {
 			mes "["+ .@npc_name$ +"]";
-			mes "You're kidding me, right?";
-			mes "I just told you that I need 5 Rough Oridecons to make a pure Oridecon.";
+			mes "Estás bromeando, ¿verdad?";
+			mes "Te acabo de decir que necesito 5 Oridecones Rough para hacer un Oridecon puro.";
 			close;
 		}
 	case 2:
 		if (countitem(757) > 4) {
-			delitem 757,5;  //Elunium_Stone
+			delitem 757,5; //Elunium_Stone
 			getitem 985,1; // Elunium
 			mes "["+ .@npc_name$ +"]";
-			mes "Here's your Elunium.";
-			mes "You're welcome to come";
-			mes "back whenever you want.";
+			mes "Aquí está tu Elunium.";
+			mes "De nada.";
+			mes "cuando quieras.";
 			close;
 		}
 		else {
 			mes "["+ .@npc_name$ +"]";
-			mes "You're kidding me, right?";
-			mes "I just told you that I need 5 Rough Eluniums to make a pure Elunium.";
+			mes "Estás bromeando, ¿verdad?";
+			mes "Te acabo de decir que necesito 5 Eluniums Rough para hacer un Elunium puro.";
 			close;
 		}
 	case 3:
 		mes "["+ .@npc_name$ +"]";
-		mes "Enchanted Stones...?";
-		mes "I've been a stonesmith for 20 years, so I've heard a lot about them. Supposedly, there are";
-		mes "four different kinds.";
+		mes "¿Solas encantadas?";
+		mes "He sido un herrero durante 20 años, así que he oído mucho sobre ellos. Supuestamente, hay";
+		mes "cuatro tipos diferentes.";
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "Each Enchanted Stone possesses one of the following elemental properties: Earth, Wind, Water and Fire.";
+		mes "Cada Piedra Encantadora posee una de las siguientes propiedades elementales: Tierra, Viento, Agua y Fuego.";
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "If someone combines a Enchanted Stone with a weapon while smithing, that weapon will possess the same property as the Stone.";
+		mes "Si alguien combina una Piedra encantada con un arma mientras herrería, ese arma poseerá la misma propiedad que la Piedra.";
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "Needless to say, you need to have some smithing skill to produce this kind of elemental weapon.";
+		mes "No hace falta decir que necesitas tener alguna habilidad de herrería para producir este tipo de arma elemental.";
 		close;
 	}
 }
 
 // Equipment Repairmen
 //============================================================
-alberta_in,31,65,4	script	Repairman#alb	86,{
-	callfunc "repairmain","Repairman";
+alberta_in,31,65,4	script	Reparador#alb	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-moc_ruins,107,94,4	script	Repairman#moc	99,{
-	callfunc "repairmain","Repairman";
+moc_ruins,107,94,4	script	Reparador#moc	99,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-payon,143,165,4	script	Repairman#pay	88,{
-	callfunc "repairmain","Repairman";
+payon,143,165,4	script	Reparador#pay	88,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-prt_in,63,54,2	script	Repairman#prt	86,{
+prt_in,63,54,2	script	Reparador#prt	86,{
 	callfunc "repairmain","Grendal";
 	end;
 }
 
-yuno_in01,175,28,3	script	Repairman#juno	86,{
-	callfunc "repairmain","Repairman";
+yuno_in01,175,28,3	script	Reparador#juno	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-geffen_in,34,166,3	script	Repairman#gef	99,{
-	callfunc "repairmain","Repairman";
+geffen_in,34,166,3	script	Reparador#gef	99,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-aldeba_in,38,60,3	script	Repairman#alde	86,{
-	callfunc "repairmain","Repairman";
+aldeba_in,38,60,3	script	Reparador#alde	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-lhz_in02,284,14,3	script	Repairman#lhz	86,{
-	callfunc "repairmain","Repairman";
+lhz_in02,284,14,3	script	Reparador#lhz	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-prt_gld,139,117,4	script	Repairman#prt_gld	86,{
-	callfunc "repairmain","Repairman";
+prt_gld,139,117,4	script	Reparador#prt_gld	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-gef_fild13,263,117,4	script	Repairman#gef_fild	86,{
-	callfunc "repairmain","Repairman";
+gef_fild13,263,117,4	script	Reparador#gef_fild	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-pay_gld,295,183,4	script	Repairman#pay_gld	86,{
-	callfunc "repairmain","Repairman";
+pay_gld,295,183,4	script	Reparador#pay_gld	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-alde_gld,220,152,4	script	Repairman#alde_gld	86,{
-	callfunc "repairmain","Repairman";
+alde_gld,220,152,4	script	Reparador#alde_gld	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-aru_gld,189,336,4	script	Repairman#aru_gld	86,{
-	callfunc "repairmain","Repairman";
+aru_gld,189,336,4	script	Reparador#aru_gld	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
-sch_gld,340,80,7	script	Repairman#sch_gld	86,{
-	callfunc "repairmain","Repairman";
+sch_gld,340,80,7	script	Reparador#sch_gld	86,{
+	callfunc "repairmain","Reparador";
 	end;
 }
 
@@ -1258,13 +1253,13 @@ function	script	repairmain	{
 	.@repairprice = 5000;
 	.@npc_name$ = getarg(0);
 	mes "["+ .@npc_name$ +"]";
-	mes "Hey there!";
-	mes "Do you want me";
-	mes "to repair any items?";
-	mes "You can count on me";
-	mes "for item repairs!";
+	mes "¡Oye!";
+	mes "¿Me quieres?";
+	mes "para reparar cualquier artículo?";
+	mes "Puedes contar conmigo.";
+	mes "para reparaciones de artículos!";
 	next;
-	switch(select("Actually, I do have some items...:None at the moment.")) {
+	switch(select("En realidad, tengo algunos artículos...:Ninguno en este momento.")") {
 	case 1:
 		.@checkitem = 1;
 		while (1) {
@@ -1276,30 +1271,29 @@ function	script	repairmain	{
 		.@checkitem = .@checkitem-1;
 		if (!.@checkitem) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Oh wow, this is incredible!";
-			mes "You must take very good care of your things. None of your items are damaged!";
+			mes "¡Esto es increíble!";
+			mes "Debes cuidar muy bien tus cosas. ¡Ninguno de tus artículos está dañado!";
 			next;
 			mes "["+ .@npc_name$ +"]";
-			mes "If everyone is like you, I'm going to be unemployed!! Haha~!";
+			mes "Si todo el mundo es como tú, ¡voy a estar desempleado! ¡Haha!";
 			close;
 		}
 		mes "["+ .@npc_name$ +"]";
 		mes "Hmm...";
-		mes "Let's see...";
-		mes "Out of all your items,";
+		mes "Veamos...";
+		mes "De todos tus artículos,";
 		mes "" + .@checkitem + " are damaged.";
-		mes "Would you like to repair?";
+		mes "¿Te gustaría reparar?";
 		next;
 		.@totalcost = .@repairprice*.@checkitem;
 		mes "["+ .@npc_name$ +"]";
-		mes "Each repair costs " + .@repairprice + " Zeny. So to repair all your damaged items would cost " + .@totalcost + " Zeny! Would you like to repair the items?";
+		mes "Cada reparación cuesta " + .@repairprice + " Zeny. Reparar todos tus objetos dañados costaría " + .@totalcost + " Zeny. ¿Quieres repararlos?";
 		next;
-		switch(select("Yes:No")) {
-		case 1:
-			if (Zeny < .@totalcost) {
+		switch(select("Sí.:No") {
+Caso 1:si (Zeny)") {
 				mes "["+ .@npc_name$ +"]";
 				mes "Whoa whoa...";
-				mes "Check your wallet before you receive the repair bill! I can't repair anything because you don't have enough Zeny.";
+				mes "¡Revisa tu billetera antes de recibir la factura de reparación! No puedo reparar nada porque no tienes suficiente Zeny.";
 				close;
 			}
 			.@checkitem2 = 1;
@@ -1317,26 +1311,26 @@ function	script	repairmain	{
 					.@checkitem = .@checkitem-1;
 				}
 				mes "["+ .@npc_name$ +"]";
-				mes "Okay! All done. Now, try to be a little more careful. Items have lives too you know.";
+				mes "¡Está bien! Todo hecho. Ahora, trata de ser un poco más cuidadoso. Los artículos también tienen vidas.";
 				close;
 			}
 			else {
 				mes "["+ .@npc_name$ +"]";
-				mes "Mmm? Something's wrong. Wait... Equip the items you need to repair and then come back to me.";
+				mes "Mmm? Algo está mal. Espera... Equipa los elementos que necesitas reparar y luego vuelve a mí.";
 				close;
 			}
 		case 2:
 			mes "["+ .@npc_name$ +"]";
-			mes "Well, it's no skin off my nose, but it's not good to leave items damaged. You should get them repaired as soon as possible!";
+			mes "Bueno, no es una piel fuera de mi nariz, pero no es bueno dejar objetos dañados. ¡Deberías repararlos lo antes posible!";
 			close;
 		}
 	case 2:
 		mes "["+ .@npc_name$ +"]";
 		mes "Hohoho...";
-		mes "You don't have";
-		mes "any business with me";
-		mes "if you don't have any";
-		mes "items to repair.";
+		mes "No tienes";
+		mes "cualquier asunto conmigo";
+		mes "si no tienes";
+		mes "artículos para reparar.";
 		close;
 	}
 }
@@ -1345,24 +1339,24 @@ function	script	repairmain	{
 // Old changelog
 //============================================================ 
 //= 1.0 by A bunch of people!
-//=     Syrus22 - Completely redid the script using functions... also
-//=     added the option for auto safe refining and multiple refining.
+//= Syrus22 - Completely redid the script using functions... also
+//= added the option for auto safe refining and multiple refining.
 //= 1.1 Negative input bug fixed [Lupus]
 //= 1.2 Added additional reparimen in Morocc and payon. Added
-//=     Christopher the blacksmith in Geffen. Edited some dialogue [kobra_k88]
+//= Christopher the blacksmith in Geffen. Edited some dialogue [kobra_k88]
 //= 1.3 New Payon Locations [Darkchild]
-//=     Corrected zeny subtraction thx to jpnmania77.[kobra_k88]
+//= Corrected zeny subtraction thx to jpnmania77.[kobra_k88]
 //= 1.3a Temporary corrected an exploit. Need to check sources
-//=     to fully fix bug [Shinigami]
-//=     Fixed repairman prices [shadowlady]
-//=     Fixed bug that skips requirements thanks to sir_loon [massdriller]
-//=     Fixed itemid error thanks to -Vitamin- [massdriller]
+//= to fully fix bug [Shinigami]
+//= Fixed repairman prices [shadowlady]
+//= Fixed bug that skips requirements thanks to sir_loon [massdriller]
+//= Fixed itemid error thanks to -Vitamin- [massdriller]
 //= 1.4 check again item in refining procedure to avoid
-//=     hacker that can change item [dafide18]
+//= hacker that can change item [dafide18]
 //= 1.5 Fixed crashing due to badly used callfunc's [Skotlex]
-//=     Lupus, don't rollback this important fix again! >.<
+//= Lupus, don't rollback this important fix again! >.<
 //= 1.5a Corrected an unneeded callfunc, fixed the anti-bot 
-//=     exploit ruining the safe refine loop. [Skotlex]
+//= exploit ruining the safe refine loop. [Skotlex]
 //= 1.5b Fixed Spelling mistakes. [Nexon] 
 //= 1.6 Replaced all breaks for ends as per the new script engine [Skotlex]
 //= 1.7 Added Einbroch Refiners (Custom names ^^;) and a duplicated BS Shop. [Poki#3]
@@ -1374,20 +1368,20 @@ function	script	repairmain	{
 //= 2.0b Fixed the names of Lighthalzen and Einbroch refiners thanks to Maud_Dib [Kargha]
 //= 2.1 Removed Duplicates [Silent]
 //= 2.2 Changed name from "Emvertacon" to "Emveretarcon". [Samuray22]
-//=     Thanks to Barron-Monster.
+//= Thanks to Barron-Monster.
 //= 2.2b Changed name from "Pharacon" to "Phracon". [Samuray22]
-//=     Thanks to Barron-Monster.
+//= Thanks to Barron-Monster.
 //= 2.3 Corrected NPC names to fall within proper restrictions. [L0ne_W0lf]
 //= 2.4 Updated Refiner function. cleaner, and less dated. [L0ne_w0lf]
 //= 2.5 Rather large update to the refiner and merchants. :D [L0ne_W0lf]
 //= 2.6 Fixed a few bugs with creating pure stones. [L0ne_W0lf]
 //= 2.7 Refiner function accepts additional paramater. [L0ne_W0lf]
-//=     0 = No special features; 1 = new refining features
-//=     Updated Repairmen and function. No longer shows menu.
+//= 0 = No special features; 1 = new refining features
+//= Updated Repairmen and function. No longer shows menu.
 //= 2.7a A couple touch-ups to the repairman function. [L0ne_w0lf]
 //= 2.8 Changed the nonexistent variable .@matname$ for getitemname(.@material). (bugreport:2340) [Samuray22]
 //= 2.8 Added proper Blacksmith Supplier to Einroch. [L0ne_W0lf]
-//=     Updated dated features comment to reflect new usage.
+//= Updated dated features comment to reflect new usage.
 //= 2.8a Small bugfix. (bugreport:2418) [Paradox924X]
 //= 2.9 Moved Morocc repairman to Morocc Ruins. [L0ne_W0lf]
 //============================================================

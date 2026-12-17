@@ -17,59 +17,59 @@
 
 // Black Marketeer (Buy Licenses - Non-Merchant Classes) :: qskill_buy_store
 //============================================================ 
-que_job01,68,84,1	script	Black Marketeer#Buying	881,{
+que_job01,68,84,1	script	Mercado negro#Buying	881,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2400) {
 		mes "[Mr. Jass]";
-		mes "You're too greedy, even compared to someone like me!";
-		mes "Why don't you go lighten your bag first?";
+		mes "¡Eres demasiado codicioso, incluso comparado con alguien como yo!";
+		mes "¿Por qué no vas a aligerar tu bolsa primero?";
 		close;
 	}
 	if (getskilllv("ALL_BUYING_STORE") == 1) {
 		mes "[Mr. Jass]";
-		mes "Hey, you already made a contract with Hugh.";
-		mes "I don't have any business with you.";
+		mes "Oye, ya hiciste un contrato con Hugh.";
+		mes "No tengo nada que ver contigo.";
 		close;
 	}
 	mes "[Mr. Jass]";
-	mes "You must need something badly to come to find me.";
-	mes "What do you want?";
+	mes "Debes necesitar algo con urgencia para venir a buscarme.";
+	mes "¿Qué quieres?";
 	next;
-	switch(select("Bulk Buyer Shop License:Who are you?:Nothing, nothing!")) {
+	switch(select("Licencia de tienda de compra:¿Quién eres?:Nada, nada!")) {
 	case 1:
 		mes "[Mr. Jass]";
-		mes "I knew it!";
-		mes "Sure, I can make it for you.";
-		mes "Mine looks just like the authentic one that Merchants get from that bastard Mr. Hugh!";
+		mes "¡Lo sabía!";
+		mes "Claro, puedo hacerte una.";
+		mes "La mía se ve igual que la auténtica que los Merchants reciben de ese bastardo Mr. Hugh!";
 		next;
 		mes "[Mr. Jass]";
-		mes "And my license is better 'cuz you don't need ta' learn any skills.";
-		mes "How many do you want?";
+		mes "Y mi licencia es mejor porque no necesitas aprender ninguna skill.";
+		mes "¿Cuántas quieres?";
 		next;
 		mes "[Mr. Jass]";
-		mes "Just so you know, I can only make them in small quantities, up to 10 at a time.";
-		mes "It'll cost 500 zeny for each one.";
+		mes "Para que sepas, solo puedo hacerlas en pequeñas cantidades, hasta 10 a la vez.";
+		mes "Cuesta 500 zeny cada una.";
 		next;
 		while(1) {
 			input .@input;
 			mes "[Mr. Jass]";
 			if (.@input == 0) {
-				mes "Don't you need those licenses?";
+				mes "¿No necesitas esas licencias?";
 				close;
 			} else if (.@input > 10) {
-				mes "I can only make up to 10 at a time, you know.";
+				mes "Solo puedo hacer hasta 10 a la vez, ¿sabes?";
 				next;
 			} else {
-				mes "It'll cost "+(.@input*500)+" zeny.";
+				mes "Costará "+(.@input*500)+" zeny.";
 				if (Zeny < (.@input*500)) {
-					mes "but you don't have enough money.";
+					mes "pero no tienes suficiente dinero.";
 					next;
 					mes "[Mr. Jass]";
-					mes "Don't you know the basics of business? Everything has a price.";
-					mes "If you want something, you gotta pay for it.";
+					mes "¿No conoces lo básico de los negocios? Todo tiene un precio.";
+					mes "Si quieres algo, tienes que pagar por ello.";
 				} else {
-					mes "Ha... Ha ha ha!";
-					mes "Mr. Hugh, I'll take over your license business. You'll see!";
-					mes "*Giggle Giggle*";
+					mes "¡Ja... Ja ja ja!";
+					mes "Mr. Hugh, me haré cargo de tu negocio de licencias. ¡Ya verás!";
+					mes "*Risita Risita*";
 					getitem 12548,.@input; //Buy_Market_Permit2
 					set Zeny,Zeny-(.@input*500);
 				}
@@ -78,66 +78,66 @@ que_job01,68,84,1	script	Black Marketeer#Buying	881,{
 		}
 	case 2:
 		mes "[Mr. Jass]";
-		mes "I left my hometown a long time ago.";
-		mes "It's meaningless to ask who I am because all I've got left now is my hatred.";
+		mes "Dejé mi pueblo hace mucho tiempo.";
+		mes "No tiene sentido preguntar quién soy porque lo único que me queda ahora es mi odio.";
 		next;
 		mes "[Mr. Jass]";
 		mes "...";
-		mes "Hugh is a corrupt merchant with no sense of business ethics.";
-		mes "My sole purpose in life is to destroy Hugh.";
+		mes "Hugh es un mercader corrupto sin sentido de ética comercial.";
+		mes "El único propósito de mi vida es destruir a Hugh.";
 		next;
 		mes "[Mr. Jass]";
-		mes "Aw, I drank too much... (*Hic*)";
-		mes "That's just the alohol talking.";
-		mes "Please forget anything I said.";
+		mes "Ay, bebí demasiado... (*Hic*)";
+		mes "Eso solo es el alcohol hablando.";
+		mes "Por favor olvida todo lo que dije.";
 		close;
 	case 3:
 		mes "[Mr. Jass]";
-		mes "Alright, alright! You don't have to yell.";
-		mes "Just leave me alone if you've got no business with me.";
+		mes "¡Está bien, está bien! No tienes que gritar.";
+		mes "Solo déjame en paz si no tienes nada que ver conmigo.";
 		close;
 	}
 }
 
 // Purchasing Team (Learn Skill - Merchant Classes)
 //============================================================ 
-alberta_in,58,52,4	script	Purchasing Team#Buying	59,{
+alberta_in,58,52,4	script	Equipo de compras#Buying	59,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2400) {
-		mes "- You cannot converse or perform the quest because you are carrying too many items. -";
+		mes "- No puedes conversar ni realizar la quest porque llevas demasiados objetos. -";
 		close;
 	}
 	mes "[Mr. Hugh]";
 	if (BaseClass == Job_Merchant && getskilllv("MC_VENDING") >= 1) {
 		if (getskilllv("ALL_BUYING_STORE") == 1) {
-			mes "I'm Hugh from the Purchasing Team.";
-			mes "How may I help you today?";
+			mes "Soy Hugh del Equipo de Compras.";
+			mes "¿Cómo puedo ayudarte hoy?";
 			next;
-			if(select("Purchase Bulk Buyer Shop License:Quit") == 2) {
+			if(select("Comprar Licencia de tienda de compra:Salir") == 2) {
 				mes "[Mr. Hugh]";
-				mes "Please feel free to ask me if you need any Bulk Buyer Shop Licenses.";
-				mes "Come again~";
+				mes "Siéntete libre de preguntarme si necesitas alguna Licencia de tienda de compra.";
+				mes "Vuelve pronto~";
 				close;
 			}
 			mes "[Mr. Hugh]";
-			mes "It's 200 zeny for each Bulk Buyer Shop License, and you may purchase up to 50 at a time.";
-			mes "How many licenses do you need?";
+			mes "Son 200 zeny por cada Licencia de tienda de compra, y puedes comprar hasta 50 a la vez.";
+			mes "¿Cuántas licencias necesitas?";
 			next;
 			while(1) {
 				input .@input;
 				mes "[Mr. Hugh]";
 				if (.@input == 0) {
-					mes "You have cancelled the trade.";
-					mes "Have a good day.";
+					mes "Has cancelado el intercambio.";
+					mes "Que tengas un buen día.";
 					close;
 				} else if (.@input > 50) {
-					mes "Please enter a value of 50 or less.";
+					mes "Por favor ingresa un valor de 50 o menos.";
 					next;
 				} else {
-					mes "It'll cost "+(.@input*200)+" zeny for "+.@input+" licenses.";
+					mes "Costará "+(.@input*200)+" zeny por "+.@input+" licencias.";
 					if (Zeny < (.@input*200)) {
-						mes "but you don't seem to have enough money.";
+						mes "pero no parece que tengas suficiente dinero.";
 					} else {
-						mes "Thank you for your patronage.";
+						mes "Gracias por tu compra.";
 						getitem 6377,.@input; //Buy_Market_Permit
 						set Zeny,Zeny-(.@input*200);
 					}
@@ -145,108 +145,108 @@ alberta_in,58,52,4	script	Purchasing Team#Buying	59,{
 				}
 			}
 		} else {
-			mes "I'm Hugh from the Purchasing Team at the Alberta Merchant Guild.";
-			mes "You're...";
+			mes "Soy Hugh del Equipo de Compras del Gremio de Mercaderes de Alberta.";
+			mes "Tú eres...";
 			next;
 			mes "[Mr. Hugh]";
-			mes "Did you know? Our guild has issued a license to allow individuals to buy goods from others.";
+			mes "¿Lo sabías? Nuestro gremio ha emitido una licencia para permitir que individuos compren bienes de otros.";
 			next;
-			select("I've never had problems buying items...");
+			select("Nunca he tenido problemas comprando objetos...");
 			mes "[Mr. Hugh]";
-			mes "You're right, but think about it:";
-			mes "haven't you had a hard time buying in bulk?";
-			mes "You'd have to find and talk to everyone that has an item you want.";
-			mes "Pretty inconvenient, isn't it?";
-			next;
-			mes "[Mr. Hugh]";
-			mes "Since buying in bulk is an important issue to us Merchants,";
-			mes "I've proposed an innovative plan to our guild, based on my 10 years of experience in making purchases.";
+			mes "Tienes razón, pero piénsalo:";
+			mes "¿no te ha costado trabajo comprar al por mayor?";
+			mes "Tendrías que encontrar y hablar con todos los que tengan el objeto que quieres.";
+			mes "Bastante inconveniente, ¿no?";
 			next;
 			mes "[Mr. Hugh]";
-			mes "'Let Individuals Open";
-			mes "a Bulk Buyer Shop!'";
-			mes "That's the title of my proposal.";
-			mes "You'll see, when you read it...";
+			mes "Como comprar al por mayor es un tema importante para nosotros los Merchants,";
+			mes "he propuesto un plan innovador a nuestro gremio, basado en mis 10 años de experiencia haciendo compras.";
+			next;
+			mes "[Mr. Hugh]";
+			mes "'¡Dejen que los individuos abran";
+			mes "una Tienda de Compra al por Mayor!'";
+			mes "Ese es el título de mi propuesta.";
+			mes "Ya verás, cuando la leas...";
 			next;
 			mes "[Mr. Hugh]";
 			mes "...";
-			mes "...(Mr. Hugh yammers on and on with all the details.)";
+			mes "...(Mr. Hugh habla y habla con todos los detalles.)";
 			next;
-			select("Alright, what's your point?");
+			select("Está bien, ¿cuál es el punto?");
 			mes "[Mr. Hugh]";
-			mes "Oh, yes. In summary,";
-			mes "you can buy certain items in bulk through Vending.";
-			next;
-			mes "[Mr. Hugh]";
-			mes "In order to open a Bulk Buyer Shop, you need a license issued from the Merchant Guild.";
+			mes "Oh, sí. En resumen,";
+			mes "puedes comprar ciertos objetos al por mayor a través de Vending.";
 			next;
 			mes "[Mr. Hugh]";
-			mes "You need it every time you open the shop. We're expecting a significant increase in profits through this new kind of licensing.";
+			mes "Para abrir una Tienda de Compra al por Mayor, necesitas una licencia emitida por el Gremio de Mercaderes.";
 			next;
 			mes "[Mr. Hugh]";
-			mes "That's the point of my proposal!";
-			mes "Our president was so happy to hear that we're going to make big bucks!";
+			mes "La necesitas cada vez que abras la tienda. Esperamos un aumento significativo de ganancias con este nuevo tipo de licencia.";
+			next;
+			mes "[Mr. Hugh]";
+			mes "¡Ese es el punto de mi propuesta!";
+			mes "¡Nuestro presidente estaba tan feliz de oír que vamos a ganar mucho dinero!";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Please get to the point already!";
+			mes "¡Por favor ve al grano de una vez!";
 			next;
 			mes "[Mr. Hugh]";
-			mes "Don't be so impatient, alright?";
-			mes "My point is, we can let you open the Bulk Buyer Shop if you've learned Vending.";
+			mes "No seas tan impaciente, ¿de acuerdo?";
+			mes "Mi punto es que podemos dejarte abrir la Tienda de Compra al por Mayor si has aprendido Vending.";
 			next;
 			mes "[Mr. Hugh]";
-			mes "Of course, we charge 10,000 zeny as a one-time registration fee.";
-			mes "You will need the ^4A4AFFBulk Buyer Shop License^000000 every time you open the shop.";
+			mes "Por supuesto, cobramos 10,000 zeny como tarifa de registro única.";
+			mes "Necesitarás la^4A4AFFLicencia de Tienda de Compra al por Mayor^000000cada vez que abras la tienda.";
 			next;
 			mes "[Mr. Hugh]";
-			mes "Say, would you like to register now?";
-			mes "If you do, I'll teach you how to open the Bulk Buyer Shop.";
+			mes "Dime, ¿te gustaría registrarte ahora?";
+			mes "Si lo haces, te enseñaré cómo abrir la Tienda de Compra al por Mayor.";
 			next;
-			if(select("Learn how to open Bulk Buyer Shop:Cancel") == 2) {
+			if(select("Aprender a abrir Tienda de Compra:Cancelar") == 2) {
 				mes "[Mr. Hugh]";
-				mes "Man, that's disappointing!";
-				mes "Using this bulk buyer option can benefit your business in many ways, but it's your call.";
-				mes "I'm always open for consultation!";
+				mes "¡Caray, qué decepción!";
+				mes "Usar esta opción de compra al por mayor puede beneficiar tu negocio de muchas formas, pero es tu decisión.";
+				mes "¡Siempre estoy disponible para consultas!";
 				close;
 			}
 			mes "[Mr. Hugh]";
 			if (Zeny < 10000) {
-				mes "The registration fee is 10,000 zeny.";
-				mes "Please have the fee ready first.";
+				mes "La tarifa de registro es 10,000 zeny.";
+				mes "Por favor ten la tarifa lista primero.";
 				close;
 			} else {
-				mes "You've made a good decision.";
-				mes "Please give me the registration fee, and sign right here....";
+				mes "Has tomado una buena decisión.";
+				mes "Por favor dame la tarifa de registro, y firma aquí....";
 				next;
 				input .@name$;
 				mes "[Mr. Hugh]";
 				mes .@name$+"....";
-				mes "I like your handwriting.";
-				mes "Okay, you're now approved to open the Bulk Buyer Shop.";
+				mes "Me gusta tu letra.";
+				mes "De acuerdo, ahora estás aprobado para abrir la Tienda de Compra al por Mayor.";
 				set Zeny,Zeny-10000;
 				getitem 6377,5; //Buy_Stall_Permit
 				skill "ALL_BUYING_STORE",1,SKILL_PERM_GRANT;
 				next;
 				mes "[Mr. Hugh]";
-				mes "Currently, only normal items ^8C2121EXCEPT^000000 equipment, certain potions, and hand-crafted items can be purchased in bulk, but this can still be very beneficial to you, depending on how you use it.";
+				mes "Actualmente, solo objetos normales^8C2121EXCEPTO^000000equipo, ciertas pociones y objetos hechos a mano pueden comprarse al por mayor, pero esto aún puede ser muy beneficioso para ti, dependiendo de cómo lo uses.";
 				next;
 				mes "[Mr. Hugh]";
-				mes "Oh, and you need at least one of the item that you want to buy in your inventory because you have to show it to other through your shop.";
+				mes "Oh, y necesitas al menos uno del objeto que quieres comprar en tu inventario porque tienes que mostrarlo a otros a través de tu tienda.";
 				next;
 				mes "[Mr. Hugh]";
-				mes "Your skill should now be registered in your skill window. If you can't see it you probably have to minimize your Skill List and check the 3rd Job Tab.";
+				mes "Tu skill debería estar registrada ahora en tu ventana de skills. Si no la ves, probablemente tengas que minimizar tu Lista de Skills y revisar la pestaña de 3rd Job.";
 				next;
 				mes "[Mr. Hugh]";
-				mes "I've given you 5 Bulk Buyer Shop Licenses for your trial.";
-				mes "Enjoy shopping!";
+				mes "Te he dado 5 Licencias de Tienda de Compra al por Mayor para que pruebes.";
+				mes "¡Disfruta comprando!";
 				close;
 			}
 		}
 	}
-	mes "I'm Hugh from the Purchasing Team at the Alberta Merchant Guild.";
-	mes "I'd love to chat, but I'm too busy at the moment.";
+	mes "Soy Hugh del Equipo de Compras del Gremio de Mercaderes de Alberta.";
+	mes "Me encantaría charlar, pero estoy demasiado ocupado en este momento.";
 	next;
 	mes "[Mr. Hugh]";
-	mes "My time is solely dedicated to our customers in the Merchant industry.";
+	mes "Mi tiempo está dedicado únicamente a nuestros clientes de la industria Merchant.";
 	close;
 }
