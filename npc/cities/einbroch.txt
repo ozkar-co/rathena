@@ -8,6 +8,7 @@
 //= rAthena Project
 //===== Description: =========================================
 //= Einbroch Town Script
+//= Traducido al español LATAM (tuteo).
 //===== Additional Comments: =================================
 //= 0.2 Added some NPCs [MasterOfMuppets]
 //= 0.3 Added a few npcs by reddozen [MasterOfMuppets]
@@ -35,44 +36,44 @@
 einbroch,218,198,5	script	Mark#ein	855,{
 	.@npc_name$ = strnpcinfo(1);
 	mes "["+ .@npc_name$ +"]";
-	mes "Good day~";
-	mes "I'm "+ .@npc_name$ +", your";
-	mes "guide to exploring";
-	mes "the Einbroch Tower.";
+	mes "Buen día~";
+	mes "Soy "+ .@npc_name$ +", tu";
+	mes "guía para explorar";
+	mes "la Torre de Einbroch.";
 	next;
 	mes "["+ .@npc_name$ +"]";
-	mes "Einbroch Tower offers";
-	mes "the best view of our city";
-	mes "and it's a great place to";
-	mes "meet with friends or take";
-	mes "a date. The Einbroch Tower";
-	mes "admission fee is 10 zeny.";
+	mes "La Torre de Einbroch ofrece";
+	mes "la mejor vista de nuestra ciudad";
+	mes "y es un gran lugar para";
+	mes "reunirte con amigos o tener";
+	mes "una cita. La entrada a la";
+	mes "Torre de Einbroch cuesta 10 zeny.";
 	next;
 	mes "["+ .@npc_name$ +"]";
-	mes "Right now, we're offering";
-	mes "a special promotion called";
-	mes "the Apple Combo Set for only";
-	mes "20 zeny. This set includes";
-	mes "Einbroch Tower admission";
-	mes "and an Apple to snack on.";
+	mes "Ahora mismo tenemos";
+	mes "una promoción especial llamada";
+	mes "Combo de Manzana por solo";
+	mes "20 zeny. Incluye la";
+	mes "entrada a la Torre de Einbroch";
+	mes "y una Manzana para picar.";
 	next;
-	switch(select("Tower Admission Only:Apple Combo Set:Cancel")) {
+	switch(select("Solo entrada a la Torre:Combo de Manzana:Cancelar")) {
 	case 1:
 		if (Zeny < 10) {
 			mes "["+ .@npc_name$ +"]";
-			mes "I'm sorry, but you";
-			mes "don't have enough";
-			mes "zeny. The Einbroch";
-			mes "Tower Admission";
-			mes "fee is 10 zeny.";
+			mes "Lo siento, pero no";
+			mes "tienes suficiente";
+			mes "zeny. La entrada a la";
+			mes "Torre de Einbroch";
+			mes "cuesta 10 zeny.";
 			close;
 		}
 		else {
 			mes "["+ .@npc_name$ +"]";
-			mes "Thank you for";
-			mes "using our services.";
-			mes "Let me guide you to";
-			mes "the tower right away.";
+			mes "Gracias por";
+			mes "usar nuestros servicios.";
+			mes "Déjame llevarte a";
+			mes "la torre de inmediato.";
 			set Zeny, Zeny-10;
 			close2;
 			warp "einbroch",181,196;
@@ -81,25 +82,25 @@ einbroch,218,198,5	script	Mark#ein	855,{
 	case 2:
 		if (Zeny < 20) {
 			mes "["+ .@npc_name$ +"]";
-			mes "I'm sorry, but you don't";
-			mes "have enough zeny. The";
-			mes "Apple Combo Set is 20 zeny.";
+			mes "Lo siento, pero no tienes";
+			mes "suficiente zeny. El";
+			mes "Combo de Manzana cuesta 20 zeny.";
 			close;
 		}
 		else {
 			mes "["+ .@npc_name$ +"]";
-			mes "Before I guide you to";
-			mes "the tower, let me check";
-			mes "your status to insure";
-			mes "your safety before I give";
-			mes "you the Apple Combo Set.";
+			mes "Antes de llevarte a";
+			mes "la torre, déjame revisar";
+			mes "tu estado para asegurar";
+			mes "tu seguridad antes de darte";
+			mes "el Combo de Manzana.";
 			next;
 			if (checkweight(512,1)) {
 				mes "["+ .@npc_name$ +"]";
-				mes "Thank you for";
-				mes "using our services.";
-				mes "Let me guide you to";
-				mes "the tower right away.";
+				mes "Gracias por";
+				mes "usar nuestros servicios.";
+				mes "Déjame llevarte a";
+				mes "la torre de inmediato.";
 				set Zeny, Zeny-20;
 				getitem 512,1; //Apple
 				close2;
@@ -108,44 +109,44 @@ einbroch,218,198,5	script	Mark#ein	855,{
 			}
 			else {
 				mes "["+ .@npc_name$ +"]";
-				mes "I'm sorry, but you're carrying";
-				mes "too many items with you. Please store some of your things in your Kafra Storage before purchasing";
-				mes "the Apple Combo Set.";
+				mes "Lo siento, pero llevas";
+				mes "demasiados objetos. Por favor guarda algunas cosas en tu Almacén Kafra antes de comprar";
+				mes "el Combo de Manzana.";
 				close;
 			}
 		}
 	case 3:
 		mes "["+ .@npc_name$ +"]";
-		mes "I see.";
-		mes "Feel free to";
-		mes "come back any";
-		mes "time. Thank you.";
+		mes "Entiendo.";
+		mes "Vuelve cuando";
+		mes "quieras.";
+		mes "Gracias.";
 		close;
 	}
 }
 
 einbroch,175,196,5	script	Morei#ein	854,{
 	mes "[Morei]";
-	mes "Greetings,";
-	mes "I am Morei,";
-	mes "Assistant Guide";
-	mes "of Einbroch Tower.";
+	mes "Saludos,";
+	mes "soy Morei,";
+	mes "Guía Asistente";
+	mes "de la Torre de Einbroch.";
 	next;
 	mes "[Morei]";
-	mes "If you wish to return";
-	mes "to the ground floor,";
-	mes "please let me know.";
-	mes "Would you like to go";
-	mes "back to ground level?";
+	mes "Si deseas volver";
+	mes "a la planta baja,";
+	mes "házmelo saber.";
+	mes "¿Quieres regresar";
+	mes "al nivel del suelo?";
 	next;
-	switch(select("Yes.:No.")) {
+	switch(select("Sí.:No.")) {
 	case 1:
 		mes "[Morei]";
-		mes "I see.";
-		mes "Let me lead you";
-		mes "to the ground floor.";
-		mes "Thank you for using";
-		mes "our services.";
+		mes "Entiendo.";
+		mes "Déjame llevarte";
+		mes "a la planta baja.";
+		mes "Gracias por usar";
+		mes "nuestros servicios.";
 		close2;
 		switch(rand(1,3)) {
 		case 1:
@@ -160,10 +161,10 @@ einbroch,175,196,5	script	Morei#ein	854,{
 		}
 	case 2:
 		mes "[Morei]";
-		mes "I see.";
-		mes "I hope you";
-		mes "enjoy your time";
-		mes "in Einbroch Tower.";
+		mes "Entiendo.";
+		mes "Espero que";
+		mes "disfrutes tu tiempo";
+		mes "en la Torre de Einbroch.";
 		close;
 	}
 }
@@ -171,349 +172,348 @@ einbroch,175,196,5	script	Morei#ein	854,{
 einbroch,173,229,5	duplicate(Mark#ein)	Oberu#ein	855
 einbroch,176,172,5	duplicate(Mark#ein)	Khemko#ein	855
 
-einbroch,232,272,3	script	Train Station Staff#ein1::EinbrochTrain	852,{
-	mes "[Staff]";
-	mes "Welcome to";
-	mes "the Train Station.";
-	mes "Trains to Einbech";
-	mes "are always running";
-	mes "so if you miss one,";
-	mes "it's no problem.";
+einbroch,232,272,3	script	Personal del Tren#ein1::EinbrochTrain	852,{
+	mes "[Personal]";
+	mes "Bienvenido a";
+	mes "la Estación de Tren.";
+	mes "Los trenes a Einbech";
+	mes "circulan siempre,";
+	mes "así que si pierdes uno,";
+	mes "no hay problema.";
 	next;
-	mes "[Staff]";
-	mes "The fare to board the";
-	mes "train that runs the Einbroch";
-	mes "to Einbech line is 200 zeny.";
-	mes "Would you like to buy a ticket?";
+	mes "[Personal]";
+	mes "La tarifa para abordar el";
+	mes "tren de la línea Einbroch";
+	mes "a Einbech es 200 zeny.";
+	mes "¿Quieres comprar un boleto?";
 	next;
-	switch(select("Yes.:No.:About the Environment...")) {
+	switch(select("Sí.:No.:Sobre el ambiente...")) {
 	case 1:
 		if (Zeny > 199) {
-			mes "[Staff]";
-			mes "Thank you";
-			mes "very much.";
-			mes "Have a safe trip.";
-			mes "^333333*Ahem*^000000 All aboard!";
+			mes "[Personal]";
+			mes "Muchas";
+			mes "gracias.";
+			mes "Que tengas un buen viaje.";
+			mes "^333333*Ejem*^000000 ¡Todos a bordo!";
 			close2;
 			set Zeny, Zeny-200;
 			warp "einbech",43,215;
 			end;
 		}
 		else {
-			mes "[Staff]";
-			mes "I'm sorry, but this";
-			mes "isn't enough zeny";
-			mes "to pay the train fare.";
+			mes "[Personal]";
+			mes "Lo siento, pero este";
+			mes "zeny no alcanza";
+			mes "para pagar la tarifa del tren.";
 			close;
 		}
 	case 2:
-		mes "[Staff]";
-		mes "Very well, then.";
-		mes "Please enjoy your";
-		mes "stay in Einbroch.";
+		mes "[Personal]";
+		mes "Muy bien, entonces.";
+		mes "Disfruta tu";
+		mes "estadía en Einbroch.";
 		close;
 	case 3:
-		mes "[Staff]";
-		mes "Einbroch is infamous for";
-		mes "its air pollution, no doubt";
-		mes "caused by the industrial";
-		mes "facilities located here.";
-		mes "It's really horrible...";
+		mes "[Personal]";
+		mes "Einbroch es famosa por";
+		mes "su contaminación del aire,";
+		mes "sin duda causada por las";
+		mes "instalaciones industriales";
+		mes "de aquí. Es horrible...";
 		next;
-		mes "[Staff]";
-		mes "Sometimes the air pollution";
-		mes "gets so bad that it becomes";
-		mes "hard to breathe. If you hear";
-		mes "the Einbroch Smog Alert, you";
-		mes "should find shelter immediately!";
+		mes "[Personal]";
+		mes "A veces la contaminación";
+		mes "es tan mala que cuesta";
+		mes "respirar. Si oyes la";
+		mes "Alerta de Smog de Einbroch,";
+		mes "¡busca refugio de inmediato!";
 		close;
 	}
 }
 
-einbroch,252,301,3	duplicate(EinbrochTrain)	Train Station Staff#ein2	852
+einbroch,252,301,3	duplicate(EinbrochTrain)	Personal del Tren#ein2	852
 
 einbroch,259,326,3	script	Leslie#ein_1	846,{
 	mes "[Leslie]";
-	mes "^666666*Cough cough!*^000000";
-	mes "Laaaand sakes!";
+	mes "^666666*¡Cof cof!*^000000";
+	mes "¡Por tierra santa!";
 	next;
 	mes "[Leslie]";
-	mes "An old woman like me";
-	mes "can't breathe this air! How";
-	mes "do people even live in all this";
-	mes "smog? Sure, the air in Einbech";
-	mes "isn't pristine, but the air here in Einbroch is much worse! ^333333*Cough~!*^000000";
+	mes "¡Una anciana como yo";
+	mes "no puede respirar este aire! ¿Cómo";
+	mes "vive la gente con tanto";
+	mes "smog? Claro, el aire en Einbech";
+	mes "no es puro, ¡pero el de Einbroch es mucho peor! ^333333*¡Cof~!*^000000";
 	next;
 	mes "[Leslie]";
-	mes "I hate coming here";
-	mes "sometimes! The air is";
-	mes "totally polluted and this";
-	mes "city is full of stuck up";
-	mes "pricks! But they sell stuff";
-	mes "here I can't buy back home...";
+	mes "¡A veces odio venir";
+	mes "aquí! El aire está";
+	mes "totalmente contaminado y esta";
+	mes "ciudad está llena de";
+	mes "presumidos. Pero venden cosas";
+	mes "que no consigo en casa...";
 	close;
 }
 
 einbroch,236,191,3	script	Tan#ein	855,{
 	mes "[Tan]";
-	mes "All the factories";
-	mes "here in Einbroch are";
-	mes "causing a serious air";
-	mes "pollution problem.";
+	mes "Todas las fábricas";
+	mes "de Einbroch están";
+	mes "causando un serio problema";
+	mes "de contaminación del aire.";
 	next;
 	mes "[Tan]";
-	mes "I'm an Airship engineer and";
-	mes "everyday, all day long, I deal";
-	mes "with oil stains and all sorts";
-	mes "of pollutants. I'm surprised";
-	mes "I haven't gotten sick yet...";
+	mes "Soy ingeniero de Aeronaves y";
+	mes "todos los días, todo el día, lidio";
+	mes "con manchas de aceite y todo tipo";
+	mes "de contaminantes. Me sorprende";
+	mes "no haberme enfermado aún...";
 	next;
 	mes "[Tan]";
-	mes "Still, I try to be careful";
-	mes "when I can. Whenever I go";
-	mes "out into the city's red fog,";
-	mes "I always wear my Flu Mask.";
-	mes "If you'll be here for a while,";
-	mes "you should carry one with you.";
+	mes "Aun así, trato de cuidarme";
+	mes "cuando puedo. Cada vez que salgo";
+	mes "a la niebla roja de la ciudad,";
+	mes "siempre uso mi Máscara antigripal.";
+	mes "Si te vas a quedar un rato,";
+	mes "deberías llevar una contigo.";
 	close;
 }
 
-einbroch,228,121,5	script	Little Toby#ein-1	855,{
-	mes "[Little Toby]";
-	mes "Excuse me...";
-	mes "But I'm lost!";
-	mes "I can't find my";
-	mes "mom or dad!";
+einbroch,228,121,5	script	Pequeño Toby#ein-1	855,{
+	mes "[Pequeño Toby]";
+	mes "Disculpa...";
+	mes "¡Estoy perdido!";
+	mes "¡No encuentro a mi";
+	mes "mamá ni a mi papá!";
 	next;
-	mes "[Little Toby]";
-	mes "A-am I at the Airport?!";
-	mes "My parents are supposed";
-	mes "to come get me, but I still";
-	mes "haven't found them! We just";
-	mes "moved here, so I don't know";
-	mes "where anything is!";
+	mes "[Pequeño Toby]";
+	mes "¿E-estoy en el Aeropuerto?!";
+	mes "Mis padres se supone que";
+	mes "vienen a buscarme, ¡pero aún";
+	mes "no los encuentro! Nos acabamos";
+	mes "de mudar, así que no sé";
+	mes "dónde está nada!";
 	next;
-	mes "[Little Toby]";
-	mes "W-wait!";
-	mes "Where are you";
-	mes "going?! Don't leave";
-	mes "me, I'm all alone...!";
+	mes "[Pequeño Toby]";
+	mes "¡E-espera!";
+	mes "¿Adónde vas?!";
+	mes "¡No me dejes,";
+	mes "estoy solo...!";
 	close;
 }
 
-einbroch,40,116,1	script	Airship Engineer#ein-1	855,{
-	mes "[Airship Engineer]";
-	mes "H-hey! Don't";
-	mes "touch my precious";
-	mes "Burielle! I just finished";
-	mes "her tune-up and now she's";
-	mes "sleeping! J-just step away!";
+einbroch,40,116,1	script	Ingeniero Aeronave#ein-1	855,{
+	mes "[Ingeniero de Aeronaves]";
+	mes "¡O-oye! ¡No";
+	mes "toques a mi preciosa";
+	mes "Burielle! ¡Acabo de terminar";
+	mes "su puesta a punto y ahora está";
+	mes "durmiendo! ¡A-apártate!";
 	next;
-	switch(select("Who's Burielle?:Sorry about That.")) {
+	switch(select("¿Quién es Burielle?:Perdón por eso.")) {
 	case 1:
-		mes "[Airship Engineer]";
-		mes "Burielle is the prettiest";
-		mes "model among all the Airships";
-		mes "made within the last ten years!";
-		mes "She might be grounded now, but";
-		mes "with my healing hands, she'll";
-		mes "conquer the skies again!";
+		mes "[Ingeniero de Aeronaves]";
+		mes "¡Burielle es el modelo más";
+		mes "bonito entre todas las Aeronaves";
+		mes "hechas en los últimos diez años!";
+		mes "Ahora está en tierra, pero";
+		mes "con mis manos sanadoras, ¡volverá";
+		mes "a conquistar los cielos!";
 		next;
-		switch(select("Ah~:Uh huh...")) {
+		switch(select("Ah~:Ajá...")) {
 		case 1:
 			mes "["+strcharinfo(0)+"]";
 			mes "Ah~";
-			mes "I see, so you're";
-			mes "working on restoring";
-			mes "this magnificent specimen";
-			mes "of an Airship. Best of luck~";
+			mes "Ya veo, así que estás";
+			mes "trabajando en restaurar";
+			mes "este magnífico ejemplar";
+			mes "de Aeronave. ¡Mucha suerte~";
 			next;
-			mes "[Airship Engineer]";
-			mes "Yeah. I'd appreciate";
-			mes "it if you'd just be careful.";
-			mes "I've put a lot of love into";
-			mes "fixing up Burielle...";
+			mes "[Ingeniero de Aeronaves]";
+			mes "Sí. Te agradecería";
+			mes "que tuvieras cuidado.";
+			mes "He puesto mucho amor en";
+			mes "arreglar a Burielle...";
 			close;
 		case 2:
 			mes "["+strcharinfo(0)+"]";
-			mes "Uh huh...";
-			mes "Right. For a second";
-			mes "there, I thought you were";
-			mes "talking about a person, but";
-			mes "then I also assumed that you";
-			mes "weren't, you know, a nutcase.";
+			mes "Ajá...";
+			mes "Claro. Por un segundo";
+			mes "pensé que hablabas de una";
+			mes "persona, pero también asumí";
+			mes "que no eras, ya sabes, un loco.";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Oh, did you say,";
-			mes "''prettiest model?''";
-			mes "All Airships look the";
-			mes "same to me, this one";
-			mes "ain't special at all. You've";
-			mes "gone loony tunes, paley boy.";
+			mes "Oh, ¿dijiste";
+			mes "''el modelo más bonito''?";
+			mes "Todas las Aeronaves se ven";
+			mes "igual para mí; esta no";
+			mes "tiene nada de especial. Te";
+			mes "volviste loco, amiguito.";
 			next;
 			emotion ET_FRET;
-			mes "[Airship Engineer]";
-			mes "Wh-what...?!";
+			mes "[Ingeniero de Aeronaves]";
+			mes "¿Q-qué...?!";
 			close;
 		}
 	case 2:
-		mes "[Airship Engineer]";
-		mes "Well, at least you know";
-		mes "what you did wrong. Now";
-		mes "quit disturbing her and git!";
+		mes "[Ingeniero de Aeronaves]";
+		mes "Bueno, al menos sabes";
+		mes "qué hiciste mal. Ahora";
+		mes "deja de molestarla ¡y lárgate!";
 		close;
 	}
 }
 
 einbroch,294,312,3	script	Centzu#ein	854,{
 	mes "[Centzu]";
-	mes "I've lived here for";
-	mes "a long time and I see";
-	mes "that this huge city is still";
-	mes "growing bigger everyday.";
+	mes "He vivido aquí";
+	mes "mucho tiempo y veo";
+	mes "que esta enorme ciudad sigue";
+	mes "creciendo cada día.";
 	next;
 	mes "[Centzu]";
-	mes "How did Einbroch get so";
-	mes "huge so quickly? I still can't";
-	mes "believe there's been this much";
-	mes "development. Well, I suppose";
-	mes "it's not my concern. Nothing";
-	mes "I do will make a difference... ";
+	mes "¿Cómo se volvió Einbroch tan";
+	mes "enorme tan rápido? Todavía no";
+	mes "puedo creer que haya habido tanto";
+	mes "desarrollo. Bueno, supongo";
+	mes "que no es asunto mío. Nada";
+	mes "de lo que haga cambiará nada... ";
 	next;
 	mes "[Centzu]";
-	mes "Even though such";
-	mes "rapid industrialization";
-	mes "can't be good for the";
-	mes "environment or the people,";
-	mes "I'll just sit back, watch what";
-	mes "happens and just enjoy life...";
+	mes "Aunque una";
+	mes "industrialización tan rápida";
+	mes "no puede ser buena para el";
+	mes "ambiente ni para la gente,";
+	mes "yo solo me sentaré a mirar qué";
+	mes "pasa y a disfrutar la vida...";
 	close;
 }
 
 einbroch,232,255,5	script	Khowropher#ein	847,{
 	mes "[Khowropher]";
-	mes "^666666*Cough cough*^000000";
-	mes "Jiminy! The air here";
-	mes "is so thick and grimy!";
-	mes "And it's worse for us old";
-	mes "people with breathing";
-	mes "problems! ^333333*Haaack!*^000000";
+	mes "^666666*Cof cof*^000000";
+	mes "¡Caramba! ¡El aire aquí";
+	mes "está tan espeso y sucio!";
+	mes "¡Y es peor para nosotros los";
+	mes "viejos con problemas para";
+	mes "respirar! ^333333*¡Jaaack!*^000000";
 	next;
 	mes "[Khowropher]";
-	mes "I don't care if they keep";
-	mes "building more and more";
-	mes "factories and homes in this";
-	mes "town. Still, I'd like to spend";
-	mes "the rest of my life somewhere";
-	mes "quiet and with clean air...";
+	mes "No me importa si siguen";
+	mes "construyendo más y más";
+	mes "fábricas y casas en este";
+	mes "pueblo. Aun así, me gustaría";
+	mes "pasar el resto de mi vida en un";
+	mes "lugar tranquilo y con aire limpio...";
 	next;
 	mes "[Khowropher]";
-	mes "Then again, Einbroch is my";
-	mes "hometown and I can't just up";
-	mes "and leave. I suppose it's my";
-	mes "fate to suffer from this foul air until the day I die. ^666666*Sigh...*^000000";
+	mes "De todos modos, Einbroch es mi";
+	mes "pueblo natal y no puedo irme";
+	mes "así como así. Supongo que es mi";
+	mes "destino sufrir este aire hediondo hasta el día en que muera. ^666666*Suspiro...*^000000";
 	close;
 }
 
 einbroch,143,109,5	script	Khetine#ein	855,{
 	mes "[Khetine]";
-	mes "Lately, there's been";
-	mes "talk about this empty";
-	mes "building downtown that's";
-	mes "been converted into some";
-	mes "sort of mysterious facility.";
+	mes "Últimamente se habla";
+	mes "de un edificio vacío";
+	mes "en el centro que se";
+	mes "convirtió en alguna";
+	mes "especie de instalación misteriosa.";
 	next;
 	mes "[Khetine]";
-	mes "It all seems pretty";
-	mes "shady, but I guess it's";
-	mes "not really my job to know";
-	mes "about that. I mean, if it";
-	mes "doesn't affect me, why";
-	mes "should I be concerned?";
+	mes "Todo parece bastante";
+	mes "sospechoso, pero supongo";
+	mes "que no es mi trabajo saber";
+	mes "de eso. Quiero decir, si no";
+	mes "me afecta, ¿por qué";
+	mes "debería preocuparme?";
 	close;
 }
 
 einbroch,229,149,3	script	Sleik#ein	854,{
 	mes "[Sleik]";
-	mes "Surprisingly, we have";
-	mes "a Train Station that everyone";
-	mes "has been calling a victory for";
-	mes "science. I mean, shouldn't we";
-	mes "be more amazed by the Airship?";
+	mes "Sorprendentemente, tenemos";
+	mes "una Estación de Tren que todos";
+	mes "llaman una victoria de la";
+	mes "ciencia. ¿No deberíamos";
+	mes "sorprendernos más por la Aeronave?";
 	next;
 	mes "[Sleik]";
-	mes "Now, if you want to know";
-	mes "where the train actually goes,";
-	mes "I wouldn't be able to tell you.";
-	mes "After all, I never rode it. But";
-	mes "still, I guess having our own";
-	mes "Train Station is a good thing.";
+	mes "Ahora, si quieres saber";
+	mes "adónde va el tren en realidad,";
+	mes "no te lo podría decir.";
+	mes "Después de todo, nunca lo tomé. Pero";
+	mes "aún así, tener nuestra propia";
+	mes "Estación de Tren es algo bueno.";
 	close;
 }
 
-airport,174,41,6	script	Young Man#air	99,{
+airport,174,41,6	script	Joven#air	99,{
 	mes "[Runnan]";
-	mes "...And that's why";
-	mes "I travel around the";
-	mes "globe. My bosses have";
-	mes "a keen eye for the most";
-	mes "exotic goods, so I acquire";
-	mes "them and make deliveries.";
+	mes "...Y por eso";
+	mes "viajo por todo el";
+	mes "mundo. Mis jefes tienen";
+	mes "buen ojo para las mercancías";
+	mes "más exóticas, así que las";
+	mes "consigo y hago entregas.";
 	next;
 	mes "[Runnan]";
-	mes "There even was a time";
-	mes "when they had me collect";
-	mes "Jellopy, though that stuff is";
-	mes "pretty common nowadays.";
-	mes "Now that I think about it, why";
-	mes "did they need so much stuff?";
+	mes "Hasta hubo un tiempo";
+	mes "en que me pedían juntar";
+	mes "Jellopy, aunque esa cosa es";
+	mes "bastante común hoy en día.";
+	mes "Ahora que lo pienso, ¿por qué";
+	mes "necesitaban tanto material?";
 	close;
 }
 
-airport,176,41,4	script	Old Man#air	88,{
+airport,176,41,4	script	Anciano#air	88,{
 	mes "[Zhen Lan]";
-	mes "Now, I hear that the";
-	mes "monsters around here";
-	mes "carry around some ore";
-	mes "that dazzles with a sublimely";
-	mes "beautiful light. Neat, huh?";
+	mes "Oye, oí que los";
+	mes "monstruos de por aquí";
+	mes "llevan un mineral";
+	mes "que brilla con una luz";
+	mes "sublimemente hermosa. ¿Interesante, no?";
 	next;
 	mes "[Zhen Lan]";
-	mes "These ores are a great";
-	mes "material to use in making";
-	mes "flower vases. My friend, who";
-	mes "happens to be a doll maker,";
-	mes "told me that. He makes these dolls using all sorts of materials.";
+	mes "Esos minerales son un gran";
+	mes "material para hacer";
+	mes "floreros. Me lo dijo un amigo";
+	mes "que es fabricante de muñecos.";
+	mes "Hace esos muñecos con todo tipo de materiales.";
 	next;
 	mes "[Zhen Lan]";
-	mes "He fashions them out of";
-	mes "Well-Tanned Leather, stuffs";
-	mes "them with Bird Feathers, and";
-	mes "uses Cyfar or Zargon to make";
-	mes "the eyes. He even uses a Jellopy at the bottom to balance the doll.";
+	mes "Los arma con";
+	mes "Cuero Bien Curtido, los rellena";
+	mes "con Plumas de Pájaro y";
+	mes "usa Cyfar o Zargon para hacer";
+	mes "los ojos. Incluso usa un Jellopy abajo para equilibrar el muñeco.";
 	next;
 	mes "[Zhen Lan]";
-	mes "I guess that goes to show";
-	mes "that things that seem useless";
-	mes "might actually be handy in some";
-	mes "way. So don't worry about having too much stuff. Sooner or later, it might be useful to someone.";
+	mes "Supongo que eso demuestra";
+	mes "que cosas que parecen inútiles";
+	mes "pueden ser útiles de alguna";
+	mes "forma. Así que no te preocupes por llevar demasiada cosa. Tarde o temprano, puede servirle a alguien.";
 	close;
 }
 
 ein_in01,113,211,3	script	Teinz#ein	851,{
 	mes "[Teinz]";
-	mes "If you just pay me money,";
-	mes "I'll be your slave! There's";
-	mes "nothing I won't do! Anything";
-	mes "is fair game. Hell, I'll get buck naked if you pay me enough.";
+	mes "¡Si me pagas,";
+	mes "seré tu esclavo! No hay";
+	mes "nada que no haga! Vale todo.";
+	mes "Diablos, hasta me desnudo si me pagas lo suficiente.";
 	next;
 	mes "[Teinz]";
-	mes "If you pay me what I'm";
-	mes "worth, I'll work hard at";
-	mes "any task you set me to.";
-	mes "Sure, mining's rough, but";
-	mes "as long as the zeny's coming";
-	mes "in, I'm happy. Heh heh heh~";
+	mes "Si me pagas lo que";
+	mes "valgo, trabajaré duro en";
+	mes "cualquier tarea que me pongas.";
+	mes "Claro, minar es duro, pero";
+	mes "mientras entre el zeny,";
+	mes "estoy feliz. Je je je~";
 	close;
 }
 
@@ -528,208 +528,207 @@ ein_in01,48,220,5	script	Lowe#ein	851,{
 	mes ".........";
 	next;
 	mes "[Lowe]";
-	mes "Hey. Why are you";
-	mes "looking at me like";
-	mes "that? There's no idle";
-	mes "chatting allowed at work.";
-	mes "If Canphotii catches";
-	mes "you, you'll be punished...";
+	mes "Oye. ¿Por qué me";
+	mes "miras así?";
+	mes "No se permite charlar";
+	mes "en el trabajo.";
+	mes "Si Canphotii te atrapa,";
+	mes "te van a castigar...";
 	next;
 	mes "[Lowe]";
-	mes "Oh wait...";
-	mes "You don't work here.";
-	mes "I apologize, that kind";
-	mes "of reaction's an old";
-	mes "habit for me, adventurer.";
+	mes "Oh, espera...";
+	mes "Tú no trabajas aquí.";
+	mes "Perdón, esa reacción";
+	mes "es un viejo hábito";
+	mes "mío, aventurero.";
 	close;
 }
 
 ein_in01,87,237,5	script	Dinje#ein	850,{
 	mes "[Dinje]";
-	mes "Do you know why a woman";
-	mes "like me has to work in this";
-	mes "factory? I'll tell you why... ";
+	mes "¿Sabes por qué una mujer";
+	mes "como yo tiene que trabajar en esta";
+	mes "fábrica? Te lo digo... ";
 	next;
 	mes "[Dinje]";
-	mes "My lazy husband, Gesin,";
-	mes "is just lying there on the";
-	mes "ground! So I have to work";
-	mes "in order to support us!";
+	mes "¡Mi marido flojo, Gesin,";
+	mes "está tirado ahí en el";
+	mes "suelo! ¡Así que tengo que";
+	mes "trabajar para mantenernos!";
 	next;
 	mes "[Dinje]";
-	mes "We can't rest for even";
-	mes "a second if we want to save";
-	mes "enough money to become";
-	mes "wealthy and powerful some";
-	mes "day. Don't you understand?";
+	mes "¡No podemos descansar ni";
+	mes "un segundo si queremos ahorrar";
+	mes "lo suficiente para volvernos";
+	mes "ricos y poderosos algún";
+	mes "día. ¿No lo entiendes?";
 	next;
 	mes "[Dinje]";
-	mes "Well, my husband obviously";
-	mes "doesn't! How can he not know";
-	mes "how the real world works?!";
-	mes "Hey, kick his ass for me if";
-	mes "he doesn't wake up soon!";
+	mes "¡Bueno, mi marido claramente";
+	mes "no! ¡Cómo puede no saber";
+	mes "cómo funciona el mundo real?!";
+	mes "¡Oye, dale una patada por mí si";
+	mes "no se despierta pronto!";
 	close;
 }
 
 ein_in01,84,218,3	script	Tsuen#ein	851,{
 	mes "[Tsuen]";
-	mes "There was a time";
-	mes "when I dreamed of";
-	mes "being an adventurer,";
-	mes "just like you. But that";
-	mes "was a long time ago...";
+	mes "Hubo un tiempo";
+	mes "en que soñé con ser";
+	mes "aventurero,";
+	mes "igual que tú. Pero eso";
+	mes "fue hace mucho...";
 	next;
 	mes "[Tsuen]";
-	mes "Now, I'm nothing but";
-	mes "a factory manager. Still,";
-	mes "even if my job's not that";
-	mes "great, I'm pretty satisfied.";
-	mes "I'm sure people enjoy the";
-	mes "products I oversee and all...";
+	mes "Ahora no soy más que";
+	mes "un encargado de fábrica. Aun así,";
+	mes "aunque mi trabajo no sea";
+	mes "gran cosa, estoy bastante satisfecho.";
+	mes "Seguro que la gente disfruta los";
+	mes "productos que superviso y todo...";
 	next;
 	mes "[Tsuen]";
-	mes "Maybe my life was meant";
-	mes "to be this way, even if it's";
-	mes "not how I planned it. But the";
-	mes "time will come when I up and";
-	mes "leave and travel the world";
-	mes "once I get my chance!";
+	mes "Quizá mi vida debía";
+	mes "ser así, aunque no";
+	mes "sea como la planeé. Pero llegará";
+	mes "el momento en que me levante";
+	mes "y viaje por el mundo";
+	mes "cuando tenga la oportunidad!";
 	next;
 	mes "[Tsuen]";
-	mes "I hope the day will";
-	mes "come when I can meet";
-	mes "you out in that big wide";
-	mes "world and greet you as";
-	mes "a fellow adventurer.";
+	mes "Espero que llegue el día";
+	mes "en que pueda encontrarte";
+	mes "en ese gran mundo";
+	mes "y saludarte como";
+	mes "compañero aventurero.";
 	close;
 }
 
 ein_in01,103,239,1	script	Gesin#ein	849,{
 	mes "[Gesin]";
-	mes "Arrrgh!";
-	mes "This is killing me!";
-	mes "Why should I be rich?";
-	mes "What's wrong with living";
-	mes "within our means?";
+	mes "¡Arrrgh!";
+	mes "¡Esto me está matando!";
+	mes "¿Por qué debería ser rico?";
+	mes "¿Qué tiene de malo vivir";
+	mes "conforme a nuestros medios?";
 	next;
 	mes "[Gesin]";
-	mes "I've got no problem";
-	mes "with my current way";
-	mes "of life, but the old ball";
-	mes "and chain disagrees.";
-	mes "Why is she so obsessed";
-	mes "with riches and power?";
+	mes "No tengo problema";
+	mes "con mi forma de vida";
+	mes "actual, pero mi media";
+	mes "naranja no está de acuerdo.";
+	mes "¿Por qué está tan obsesionada";
+	mes "con riquezas y poder?";
 	next;
 	mes "[Gesin]";
-	mes "Well, in any case, I'd";
-	mes "like to help her, but I can't";
-	mes "get up! I'm exhausted and";
-	mes "my body is just overtaxed.";
-	mes "I have no strength at all.";
+	mes "Bueno, de todos modos, me";
+	mes "gustaría ayudarla, ¡pero no puedo";
+	mes "levantarme! Estoy agotado y";
+	mes "mi cuerpo está sobrecargado.";
+	mes "No tengo nada de fuerza.";
 	next;
 	mes "[Gesin]";
-	mes "This is horrible~";
-	mes "I should be resting";
-	mes "instead of worrying";
-	mes "about making money...";
+	mes "Esto es horrible~";
+	mes "Debería estar descansando";
+	mes "en vez de preocuparme";
+	mes "por ganar dinero...";
 	close;
 }
 
 ein_in01,33,275,1	script	Pevtatin#ein	848,{
 	mes "[Pevtatin]";
-	mes "Good god!";
-	mes "I'm so stressed!";
-	mes "It's been nonstop";
-	mes "since I moved here!";
+	mes "¡Dios mío!";
+	mes "¡Estoy tan estresado!";
+	mes "¡No he parado";
+	mes "desde que me mudé aquí!";
 	next;
 	mes "[Pevtatin]";
-	mes "The work is tough and";
-	mes "already the boss hates";
-	mes "me! I didn't move here";
-	mes "for this! Still, the pay is";
-	mes "decent so I guess I should";
-	mes "endure just a little longer.";
+	mes "El trabajo es duro y";
+	mes "el jefe ya me odia!";
+	mes "¡No me mudé aquí";
+	mes "para esto! Aun así, el sueldo es";
+	mes "decente, así que supongo que";
+	mes "debo aguantar un poco más.";
 	next;
 	mes "[Pevtatin]";
-	mes "Here goes...!";
-	mes "Yo-heave-ho!";
-	mes "Yo-heave-ho~!";
+	mes "¡Allá voy...!";
+	mes "¡Uno, dos, y...!";
+	mes "¡Uno, dos, y~!";
 	close;
 }
 
 ein_in01,36,204,3	script	Rombell#ein	851,{
 	mes "[Rombell]";
-	mes "It's great that the";
-	mes "factory is making good";
-	mes "business and drawing";
-	mes "in a lot of profit, but I still";
-	mes "have one major concern.";
+	mes "Está bien que la";
+	mes "fábrica tenga buen";
+	mes "negocio y genere";
+	mes "muchas ganancias, pero aún";
+	mes "tengo una gran preocupación.";
 	next;
 	mes "[Rombell]";
-	mes "The amount of pollution";
-	mes "that this place is causing";
-	mes "is horrific! We've got these";
-	mes "machines blowing out toxic";
-	mes "gas all day long! The air";
-	mes "can't be safe for very long...";
+	mes "¡La cantidad de contaminación";
+	mes "que causa este lugar";
+	mes "es horrorosa! ¡Tenemos estas";
+	mes "máquinas echando gas tóxico";
+	mes "todo el día! El aire";
+	mes "no puede ser seguro por mucho tiempo...";
 	next;
 	mes "[Rombell]";
-	mes "I mean, the air we're";
-	mes "breathing right now is";
-	mes "pretty foul and things";
-	mes "are only going to get";
-	mes "worse. How can we";
-	mes "solve this problem?";
+	mes "Quiero decir, el aire que";
+	mes "estamos respirando ahora mismo";
+	mes "está bastante hediondo y las cosas";
+	mes "solo van a empeorar. ¿Cómo";
+	mes "podemos resolver este problema?";
 	close;
 }
 
 ein_in01,64,271,3	script	Vonstein#ein	855,{
 	mes "[Vonstein]";
-	mes "Staring at this";
-	mes "bubbling hot liquid";
-	mes "metal gives me a good";
-	mes "feeling inside. It's like";
-	mes "that stuff can melt anything!";
+	mes "Mirar este";
+	mes "metal líquido hirviendo";
+	mes "me da una buena";
+	mes "sensación por dentro. ¡Es como";
+	mes "si esa cosa pudiera derretir cualquier cosa!";
 	next;
 	mes "[Vonstein]";
-	mes "Imagine covering an";
-	mes "entire street of people";
-	mes "with that stuff! Bwahah--";
-	mes "Oh, I'm sorry if I'm talking";
-	mes "crazy talk! I'm just kidding~";
+	mes "¡Imagina cubrir una";
+	mes "calle entera de gente";
+	mes "con eso! Jajaj--";
+	mes "¡Oh, perdón si estoy hablando";
+	mes "locuras! Solo bromeo~";
 	close;
 }
 
 ein_in01,49,202,3	script	Dorf#ein	851,{
 	mes "[Dorf]";
-	mes "Machines are sooo";
-	mes "convenient. Just look";
-	mes "at this contraption easily";
-	mes "do tasks that'd be tough";
-	mes "for me to finish alone.";
+	mes "Las máquinas son taaan";
+	mes "prácticas. Solo mira";
+	mes "este artilugio haciendo";
+	mes "con facilidad tareas que me";
+	mes "costarían mucho terminar solo.";
 	next;
 	mes "[Dorf]";
-	mes "Now this is what";
-	mes "I call technology!";
-	mes "Sure, it takes effort and";
-	mes "money to make one of";
-	mes "these, but what do I care?";
+	mes "¡Esto sí que es";
+	mes "tecnología!";
+	mes "Claro, cuesta esfuerzo y";
+	mes "dinero hacer una de";
+	mes "estas, ¿pero a mí qué me importa?";
 	next;
 	mes "[Dorf]";
-	mes "I've got no problems,";
-	mes "so long as this freaking";
-	mes "thing keeps working the";
-	mes "way I want it to!";
+	mes "¡No tengo problemas,";
+	mes "mientras esta cosa";
+	mes "maldita siga funcionando";
+	mes "como quiero!";
 	close;
 }
 
 ein_in01,68,209,5	script	Khashurantze#ein	852,{
 	mes "[Khashurantze]";
-	mes "I'm sorry, but you need";
-	mes "special authority in order";
-	mes "to enter this place. I'll have";
-	mes "to ask you to leave right now.";
+	mes "Lo siento, pero necesitas";
+	mes "autorización especial para";
+	mes "entrar aquí. Tendré";
+	mes "que pedirte que te vayas ahora mismo.";
 	close2;
 	warp "einbroch",179,63;
 	end;
@@ -737,167 +736,166 @@ ein_in01,68,209,5	script	Khashurantze#ein	852,{
 
 ein_in01,85,261,3	script	Zherin#ein	851,{
 	mes "[Zherin]";
-	mes "I'm in charge of this";
-	mes "blast furnace which";
-	mes "contains all of this";
-	mes "boiling magma.";
+	mes "Estoy a cargo de este";
+	mes "horno de fundición que";
+	mes "contiene todo este";
+	mes "magma hirviendo.";
 	next;
 	mes "[Zherin]";
-	mes "Even though it doesn't";
-	mes "require actual labor, this";
-	mes "job is pretty tiring. I've got";
-	mes "to pay careful attention all";
-	mes "the time. It's pretty stressful.";
+	mes "Aunque no requiere";
+	mes "trabajo físico, este";
+	mes "empleo es bastante agotador. Debo";
+	mes "poner mucha atención todo";
+	mes "el tiempo. Es bastante estresante.";
 	next;
 	mes "[Zherin]";
-	mes "Still, I'm proud of my job";
-	mes "since I have the responsibility";
-	mes "of ensuring employee safety.";
-	mes "Anyway, don't get too close";
-	mes "to the furnace. It won't do if";
-	mes "you get burned on accident!";
+	mes "Aun así, estoy orgulloso de mi trabajo";
+	mes "porque tengo la responsabilidad";
+	mes "de cuidar la seguridad de los empleados.";
+	mes "De todos modos, no te acerques demasiado";
+	mes "al horno. ¡No conviene";
+	mes "que te quemes por accidente!";
 	close;
 }
 
 ein_in01,43,252,3	script	Canphotii#ein	852,{
 	mes "[Canphotii]";
-	mes "Hustle, hustle!";
-	mes "Pick up the pace!";
-	mes "Anyone working too";
-	mes "slowly will be punished!";
+	mes "¡Apúrense, apúrense!";
+	mes "¡Aceleren el ritmo!";
+	mes "¡Quien trabaje demasiado";
+	mes "lento será castigado!";
 	next;
 	mes "[Canphotii]";
-	mes "Can't you understand";
-	mes "that?! Now go to your";
-	mes "station and get back to";
-	mes "work! Wait, are you even";
-	mes "an employee? If not, then";
-	mes "stop wandering around!";
+	mes "¿No lo entienden";
+	mes "?! ¡Ahora vayan a su";
+	mes "puesto y vuelvan al";
+	mes "trabajo! Espera, ¿siquiera";
+	mes "eres empleado? Si no, entonces";
+	mes "¡deja de deambular!";
 	next;
 	mes "[Canphotii]";
-	mes "You're not supposed";
-	mes "to be able to get in here!";
-	mes "I can't believe they let you";
-	mes "in! This requires extreme";
-	mes "disciplinary action!";
+	mes "¡No se supone que";
+	mes "puedas entrar aquí!";
+	mes "¡No puedo creer que te hayan";
+	mes "dejado pasar! ¡Esto requiere una";
+	mes "acción disciplinaria extrema!";
 	close;
 }
 
-einbroch,244,255,5	script	Bulletin Board#ein1	858,{
+einbroch,244,255,5	script	Cartel#ein1	858,{
 	mes " ";
-	mes " Train Station ";
+	mes " Estación de Tren ";
 	mes " ";
 	close;
 }
 
-einbroch,253,203,5	script	Bulletin Board#ein2	858,{
+einbroch,253,203,5	script	Cartel#ein2	858,{
 	mes " ";
 	mes " Hotel ";
 	mes " ";
 	close;
 }
 
-einbroch,68,206,5	script	Bulletin Board#ein3	858,{
+einbroch,68,206,5	script	Cartel#ein3	858,{
 	mes " ";
-	mes " Airship Airport ";
-	mes " ";
-	close;
-}
-
-einbroch,90,84,5	script	Bulletin Board#ein4	858,{
-	mes " ";
-	mes " Laboratory ";
+	mes " Aeropuerto ";
 	mes " ";
 	close;
 }
 
-einbroch,101,106,5	script	Bulletin Board#ein5	858,{
+einbroch,90,84,5	script	Cartel#ein4	858,{
 	mes " ";
-	mes " Airship Repair Shop ";
-	mes " ";
-	close;
-}
-
-einbroch,220,208,5	script	Bulletin Board#ein6	858,{
-	mes " ";
-	mes " Weapon Shop ";
+	mes " Laboratorio ";
 	mes " ";
 	close;
 }
 
-einbroch,132,76,5	script	Bulletin Board#ein7	858,{
+einbroch,101,106,5	script	Cartel#ein5	858,{
 	mes " ";
-	mes " Factory ";
+	mes " Taller de Aeronaves ";
 	mes " ";
 	close;
 }
 
-einbroch,152,46,5	script	Bulletin Board#ein11	858,{
-	mes "West - Laboratory, Airship Repair Shop";
-	mes "South - Einbroch Front Gate";
-	mes "North - Airport";
-	mes "Northeast - Train Station, Hotel, Weapon Shop";
+einbroch,220,208,5	script	Cartel#ein6	858,{
+	mes " ";
+	mes " Tienda de armas ";
+	mes " ";
 	close;
 }
 
-einbroch,235,141,5	script	Bulletin Board#ein22	858,{
-	mes "Southwest - Airship Repair Shop, Laboratory";
-	mes "Northwest - Airport";
-	mes "North - Weapon Shop, Hotel, Train Station";
+einbroch,132,76,5	script	Cartel#ein7	858,{
+	mes " ";
+	mes " Fábrica ";
+	mes " ";
 	close;
 }
 
-einbroch,162,256,5	script	Bulletin Board#ein33	858,{
-	mes "East - Train Station";
-	mes "Southeast - Hotel";
-	mes "South - Weapon Shop, Factory";
-	mes "Southwest - Airport, Airship Repair Shop, Laboratory";
+einbroch,152,46,5	script	Cartel#ein11	858,{
+	mes "Oeste - Laboratorio, Taller de Aeronaves";
+	mes "Sur - Puerta principal de Einbroch";
+	mes "Norte - Aeropuerto";
+	mes "Noreste - Estación de Tren, Hotel, Tienda de armas";
 	close;
 }
 
-einbroch,183,174,5	script	Bulletin Board#ein44	858,{
-	mes "East - Weapon Shop, Hotel";
-	mes "South - Factory";
-	mes "Southwest - Airship Repair Shop, Laboratory";
-	mes "Northwest - Airport";
+einbroch,235,141,5	script	Cartel#ein22	858,{
+	mes "Suroeste - Taller de Aeronaves, Laboratorio";
+	mes "Noroeste - Aeropuerto";
+	mes "Norte - Tienda de armas, Hotel, Estación de Tren";
 	close;
 }
 
-einbroch,104,202,5	script	Bulletin Board#ein55	858,{
-	mes "Northeast - Train Station";
-	mes "East - Weapon Shop,Hotel";
-	mes "South - Airship Repair Shop, Laboratory";
+einbroch,162,256,5	script	Cartel#ein33	858,{
+	mes "Este - Estación de Tren";
+	mes "Sureste - Hotel";
+	mes "Sur - Tienda de armas, Fábrica";
+	mes "Suroeste - Aeropuerto, Taller de Aeronaves, Laboratorio";
+	close;
+}
+
+einbroch,183,174,5	script	Cartel#ein44	858,{
+	mes "Este - Tienda de armas, Hotel";
+	mes "Sur - Fábrica";
+	mes "Suroeste - Taller de Aeronaves, Laboratorio";
+	mes "Noroeste - Aeropuerto";
+	close;
+}
+
+einbroch,104,202,5	script	Cartel#ein55	858,{
+	mes "Noreste - Estación de Tren";
+	mes "Este - Tienda de armas, Hotel";
+	mes "Sur - Taller de Aeronaves, Laboratorio";
 	close;
 }
 
 ein_in01,31,217,3	script	Cendadt#ein	851,{
 	mes "[Cendadt]";
-	mes "This factory has a lot";
-	mes "of things that need fixing,";
-	mes "pronto! I'm amazed that";
-	mes "the place is still operating!";
+	mes "¡Esta fábrica tiene un montón";
+	mes "de cosas que hay que arreglar";
+	mes "ya! ¡Me asombra que";
+	mes "el lugar siga operando!";
 	next;
 	mes "[Cendadt]";
-	mes "Lucky for us, I hear that";
-	mes "some altruistic adventurers";
-	mes "have been donating materials";
-	mes "to help keep this factory from";
-	mes "falling apart... Or worse.";
-	mes "But that's just a rumor.";
+	mes "Por suerte, oí que";
+	mes "algunos aventureros altruistas";
+	mes "han estado donando materiales";
+	mes "para evitar que esta fábrica";
+	mes "se caiga a pedazos... O peor.";
+	mes "Pero eso solo es un rumor.";
 	next;
 	mes "[Cendadt]";
-	mes "^666666*Sigh*^000000";
-	mes "Even if it is true,";
-	mes "there's nothing no one";
-	mes "here can do. Nobody has";
-	mes "the courage to challenge";
-	mes "the system, you know?";
+	mes "^666666*Suspiro*^000000";
+	mes "Aunque sea cierto,";
+	mes "aquí nadie puede hacer nada.";
+	mes "Nadie tiene el valor";
+	mes "de desafiar el sistema, ¿sabes?";
 	next;
 	mes "[Cendadt]";
-	mes "I...";
-	mes "I better get";
-	mes "back to work";
-	mes "before I get";
-	mes "in trouble...";
+	mes "Yo...";
+	mes "Mejor vuelvo";
+	mes "al trabajo";
+	mes "antes de";
+	mes "meterme en problemas...";
 	close;
 }
