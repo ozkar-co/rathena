@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Official Kunlun Power Arena
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= KarLaeda
 //===== Current Version: =====================================
@@ -12,79 +13,79 @@
 //= 1.2 Cleaning. [Euphy]
 //============================================================
 
-gonryun,180,118,4	script	Iron man#gnp	85,{
+gonryun,180,118,4	script	Hombre de Hierro#gnp	85,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "- ¡Espera un minuto !! -";
+		mes "- Ahora mismo llevas -";
+		mes "- demasiados objetos. -";
+		mes "- Inténtalo de nuevo -";
+		mes "- después de bajar de peso. -";
 		close;
 	}
 	if (BaseJob == Job_Novice) {
 		mes "[Songmoodoo]";
-		mes "Children are not allowed in here.";
+		mes "Los niños no pueden entrar aquí.";
 		close;
 	}
 	if (in_battle == 3) set in_battle,1;
 	if (in_battle < 1) {
 		mes "[Songmoodoo]";
-		mes "Hey hey~ This is not something";
-		mes "you can see everyday.";
-		mes "Oh~ you look strong!";
-		mes "Wanna try?";
+		mes "Oye oye~ Esto no es algo";
+		mes "que se vea todos los días.";
+		mes "Oh~ ¡te ves fuerte!";
+		mes "¿Quieres intentar?";
 		next;
-		switch(select("Why not?:?????:No thanks.")){
+		switch(select("¿Por qué no?:?????:No, gracias.")){
 		case 1:
 			mes "[Songmoodoo]";
-			mes "Haha~ I knew you would try.";
-			mes "If you could lift this up,";
-			mes "I'll tell you something interesting.";
-			mes "Ready?";
+			mes "Jaja~ Sabía que lo intentarías.";
+			mes "Si puedes levantar esto,";
+			mes "te contaré algo interesante.";
+			mes "¿Listo?";
 			next;
-			mes "^0000FFSongmoodoo points to a rock";
-			mes "and asks you to lift it.";
+			mes "^0000FFSongmoodoo señala una roca";
+			mes "y te pide que la levantes.";
 			if (BaseJob < Job_Knight) callsub L_Lifting,690;
 			else if (BaseClass == Job_Swordman || BaseClass == Job_Thief || BaseClass == Job_Merchant || BaseJob == Job_Monk) callsub L_Lifting,1100;
 			else callsub L_Lifting,730;
 			break;
 		case 2:
 			mes "[Songmoodoo]";
-			mes "That's not a big deal.";
-			mes "If you believe you're strong,";
-			mes "this might be a good chance to experience";
-			mes "something new. Wanna try??";
+			mes "No es gran cosa.";
+			mes "Si crees que eres fuerte,";
+			mes "esta puede ser una buena oportunidad";
+			mes "para algo nuevo. ¿Quieres intentar??";
 			break;
 		case 3:
 			mes "[Songmoodoo]";
-			mes "I guess not...";
+			mes "Supongo que no...";
 			emotion ET_HNG;
 			break;
 		}
 	} else if (in_battle == 1) {
 		mes "[Songmoodoo]";
-		mes "Good to see you again!";
-		mes "Wanna go??";
+		mes "¡Qué bueno verte de nuevo!";
+		mes "¿Quieres ir??";
 		next;
-		if (select("Sure:Maybe next time") == 1) {
+		if (select("Claro:Tal vez la próxima") == 1) {
 			mes "[Songmoodoo]";
-			mes "Good! Haha.";
-			mes "I like your confidence.";
-			mes "Good luck to you~";
+			mes "¡Bien! Jaja.";
+			mes "Me gusta tu confianza.";
+			mes "¡Buena suerte~";
 			close2;
 			warp "gon_test",53,6;
 			end;
 		} else {
 			mes "[Songmoodoo]";
-			mes "Well... alright.";
-			mes "I'll see you next time then.";
+			mes "Bueno... está bien.";
+			mes "Te veo la próxima entonces.";
 		}
 	} else {
 		mes "[Songmoodoo]";
-		mes "You ran away from there?";
-		mes "Guess you're not strong enough!";
-		mes "I'll give you another chance.";
-		mes "See you again.";
+		mes "¿Huiste de ahí?";
+		mes "¡Supongo que no eres lo bastante fuerte!";
+		mes "Te daré otra oportunidad.";
+		mes "Nos vemos.";
 		emotion ET_HNG;
 		set in_battle,1;
 	}
@@ -92,51 +93,51 @@ gonryun,180,118,4	script	Iron man#gnp	85,{
 
 L_Lifting:
 	if (checkweight(7049,getarg(0))) {
-		mes "You lifted the Stone lightly.^000000";
+		mes "Levantaste la Piedra con facilidad.^000000";
 		set in_battle,1;
 		getitem 7049, getarg(0); // Stone
 		next;
 		emotion ET_BEST;
 		mes "[Songmoodoo]";
-		mes "Wow~ Excellent~";
-		mes "I'll take you to someplace nice";
-		mes "next time I see you.";
-		mes "See ya~";
+		mes "Wow~ ¡Excelente~";
+		mes "Te llevaré a un lugar genial";
+		mes "la próxima vez que te vea.";
+		mes "Nos vemos~";
 	} else {
-		mes "Looks too heavy for you.^000000";
+		mes "Se ve demasiado pesada para ti.^000000";
 		next;
 		mes "[Songmoodoo]";
-		mes "You lack training.";
-		mes "Come back after more practice.";
+		mes "Te falta entrenamiento.";
+		mes "Vuelve después de practicar más.";
 	}
 	return;
 }
 
-gon_test,50,14,4	script	Administrator#gnp	780,{
-	mes "[Administrator]";
+gon_test,50,14,4	script	Administrador#gnp	780,{
+	mes "[Administrador]";
 	if (BaseJob == Job_Novice) {
-		mes "Children are not allowed in here.";
+		mes "Los niños no pueden entrar aquí.";
 		close;
 	}
 	if ($@in_battle) {
-		mes "Sorry, the field of fight";
-		mes "is occupied right now.";
-		mes "Try again later.";
+		mes "Lo siento, el campo de pelea";
+		mes "está ocupado ahora.";
+		mes "Inténtalo más tarde.";
 		close;
 	}
-	mes "Are you ready?";
+	mes "¿Estás listo?";
 	mes " ";
-	mes "Remember, you have to pay";
-	mes "500z to fight.";
+	mes "Recuerda, tienes que pagar";
+	mes "500z para pelear.";
 	next;
-	if (select("Yes, let me fight!:One moment, please.") == 2) {
-		mes "[Administrator]";
-		mes "Ok, see you later.";
+	if (select("¡Sí, déjame pelear!:Un momento, por favor.") == 2) {
+		mes "[Administrador]";
+		mes "Ok, nos vemos luego.";
 		close;
 	}
 	if (Zeny < 500) {
-		mes "[Administrator]";
-		mes "I'm sorry but you don't have enough zeny.";
+		mes "[Administrador]";
+		mes "Lo siento, pero no tienes suficiente zeny.";
 		close;
 	}
 	set Zeny,Zeny - 500;
@@ -151,25 +152,25 @@ gon_test,50,14,4	script	Administrator#gnp	780,{
 gon_test,42,89,4	script	Summoner#gnp	774,{
 	mes "[SongYeunWoo]";
 	if (in_battle == 3) {
-		mes "Please come back after registration.";
+		mes "Vuelve después del registro.";
 		close;
 	} else if (in_battle == 2) {
-		mes "You had a single match already.";
-		mes "You can have a match once at a time.";
-		mes "Please re-enter if you want a match";
-		mes "with other monsters.";
+		mes "Ya tuviste un combate.";
+		mes "Solo puedes tener un combate a la vez.";
+		mes "Vuelve a entrar si quieres un combate";
+		mes "con otros monstruos.";
 		close;
 	}
-	mes "Welcome.";
-	mes "Which monster will you recall?";
+	mes "Bienvenido.";
+	mes "¿Qué monstruo vas a invocar?";
 	next;
-	set .@gnpGroup, select("Group 1:Group 2:Group 3:Group 4:Group 5:Group 6:Group 7:Group 8:Group 9:Group 10:Group 11");
+	set .@gnpGroup, select("Grupo 1:Grupo 2:Grupo 3:Grupo 4:Grupo 5:Grupo 6:Grupo 7:Grupo 8:Grupo 9:Grupo 10:Grupo 11");
 	set .@gnpGroupMob$,.gnpMobsName$[(.@gnpGroup-1)*6];
 	for (set .@i,1; .@i < 6; set .@i, .@i+1)
 		set .@gnpGroupMob$, .@gnpGroupMob$ + ":" + .gnpMobsName$[(.@gnpGroup-1)*6 + .@i];
 	set .@gnpMob, select(.@gnpGroupMob$);
 	mes "[SongYeunWoo]";
-	mes "Let the fight begin!";
+	mes "¡Que empiece la pelea!";
 	close2;
 	set in_battle,2;
 	if (getnpctimer(0) < 180000) monster "gon_test",56,86,.gnpMobsName$[(.@gnpGroup-1)*6 + .@gnpMob - 1],.gnpMobsId[(.@gnpGroup-1)*6 + .@gnpMob - 1],1,"Summoner#gnp::OnGnpMobDead";
@@ -202,7 +203,7 @@ OnInit:
 	end;
 
 OnTimer120000:
-	areaannounce "gon_test",41,81,74,92,"1 min. left",0;
+	areaannounce "gon_test",41,81,74,92,"Queda 1 min.",0;
 	end;
 
 OnTimer180000:
@@ -210,13 +211,13 @@ OnTimer180000:
 	end;
 
 OnTimer182000:
-	areaannounce "gon_test",41,81,74,92,"Time Over.",0;
+	areaannounce "gon_test",41,81,74,92,"Tiempo agotado.",0;
 	end;
 
 OnGnpMobDead:
 	setnpctimer 0;
 	set in_battle,1;
-	areaannounce "gon_test",41,81,74,92,"Thank you. Please come again.",0;
+	areaannounce "gon_test",41,81,74,92,"Gracias. Vuelve pronto.",0;
 	sleep 4000;
 OnTimer184000:
 	stopnpctimer;
@@ -225,50 +226,50 @@ OnTimer184000:
 	end;
 }
 
-gon_test,46,14,3	script	Guide of field of fight	770,{
+gon_test,46,14,3	script	Guía del campo de pelea	770,{
 	mes "[SongHeeYeon]";
 	mes ".....";
-	mes "Hi, there~";
-	mes "This is a field of fight.";
-	mes "Got any questions?";
+	mes "Hola~";
+	mes "Este es un campo de pelea.";
+	mes "¿Tienes alguna pregunta?";
 	next;
-	switch(select("A field of fight?:You got a minute lady?:Get in.:Out.:Nope.")){
+	switch(select("¿Un campo de pelea?:¿Tienes un minuto, señorita?:Entrar.:Salir.:Nope.")){
 	case 1:
 		mes "[SongHeeYeon]";
-		mes "Just like the name of this place,";
-		mes "it is a field for matches.";
-		mes "We have various monsters";
-		mes "in different levels.";
+		mes "Tal como dice el nombre de este lugar,";
+		mes "es un campo para combates.";
+		mes "Tenemos varios monstruos";
+		mes "de distintos niveles.";
 		next;
 		mes "[SongHeeYeon]";
-		mes "1st Class Boss Monsters are in middle of preparation yet.";
-		mes "We charge you a small fee to enter here.";
+		mes "Los Boss Monsters de 1ra Clase aún están en preparación.";
+		mes "Cobramos una pequeña tarifa para entrar.";
 		break;
 	case 2:
 		mes "[SongHeeYeon]";
-		mes "Eh.... excuse me?";
-		mes "Ah, I'm afraid I have to work right now...";
-		mes "Sorry...";
+		mes "Eh.... ¿disculpa?";
+		mes "Ah, me temo que tengo que trabajar ahora...";
+		mes "Lo siento...";
 		break;
 	case 3:
 		mes "[SongHeeYeon]";
-		mes "Yes, thank you.";
-		mes "Have a good time.";
+		mes "Sí, gracias.";
+		mes "Que te diviertas.";
 		close2;
 		set in_battle,3;
 		warp "gon_test",25,98;
 		end;
 	case 4:
 		mes "[SongHeeYeon]";
-		mes "Thank you.";
-		mes "Please come again.";
+		mes "Gracias.";
+		mes "Vuelve pronto.";
 		close2;
 		warp "gonryun",177,112;
 		end;
 	case 5:
 		mes "[SongHeeYeon]";
 		mes "........";
-		mes "Goodbye...";
+		mes "Adiós...";
 		break;
 	}
 	close;
@@ -276,18 +277,18 @@ gon_test,46,14,3	script	Guide of field of fight	770,{
 
 gon_test,70,103,3	script	ChowAnAn#gnp	773,{
 	mes "[ChowAnAn]";
-	mes "Want to go back?";
+	mes "¿Quieres volver?";
 	next;
-	if (select("Yes.:No.") == 1) {
+	if (select("Sí.:No.") == 1) {
 		mes "[ChowAnAn]";
-		mes "Thank you.";
-		mes "Please come again.";
+		mes "Gracias.";
+		mes "Vuelve pronto.";
 		close2;
 		set in_battle,1;
 		warp "gon_test",44,4;
 		end;
 	}
 	mes "[ChowAnAn]";
-	mes "Thank you.";
+	mes "Gracias.";
 	close;
 }

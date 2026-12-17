@@ -1,4 +1,5 @@
 //===== rAthena Script =======================================
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //= Turbo Track
 //===== By: ==================================================
 //= Joseph
@@ -169,7 +170,7 @@ OnDisable:
 	end;
 
 OnTimer7000:
-	mapannounce strnpcinfo(4),"Welcome to the Turbo Track.",bc_map,"0x33FF66";
+	mapannounce strnpcinfo(4),"Bienvenido al Turbo Track.",bc_map,"0x33FF66";
 	end;
 
 OnTimer9000:
@@ -408,54 +409,54 @@ OnTouch_:
 		cutin "kafra_03",2;
 		mes "^4d4dffAl De Baran";
 		mes "Turbo Track";
-		mes "is brought to you by";
-		mes "the ^800000Kafra Corporation^4d4dff.^000000";
+		mes "es traído a tú por";
+		mes "^800000Kafra Corporation^4d4dff.^000000";
 		next;
-		mes "^4d4dffWe wish the best of luck to all";
+		mes "^4d4dffQueremos la mejor suerte para todos";
 		mes "Turbo Track participants today";
-		mes "and thank everyone for using the Kafra Services with all our hearts.^000000";
+		mes "y gracias a todos por usar los Servicios Kafra con todos nuestros corazones.";
 		next;
-		mes "^800000Kafra Corporation^4d4dff has been providing Storage Services,";
-		mes "Save Point Services and Teleport Services^4d4dff to our valued customers for years. Just listen to these real customers...^000000";
+		mes "^800000Kafra Corporation^4d4dff ha estado proporcionando Servicios de Almacenamiento,";
+		mes "Guardar servicios de puntos y servicios de teleport^4d4dff a nuestros clientes valorados durante años. Sólo escucha a estos clientes reales...^000000";
 		next;
 		if (.@w$ == "e4") {
 			mes "^4d4dff[Kachua]";
-			mes "Oh yes, they provide the best Storage! There's even enough";
-			mes "room for my Diaaaamonds!";
+			mes "¡Ah, sí, proporcionan el mejor Almacenamiento!";
+			mes "¡Salón para mis Diaaamonds!";
 			mes " ";
 			mes "[Chief Mahnsoo]";
-			mes "I looove you Kafra!^000000";
+			mes "¡Te amo Kafra!";
 		} else if (.@w$ == "e8" || .@w$ == "n8") {
 			mes "^4d4dff[Errende]";
-			mes "Kafra Ladies? Exquisite! Oh, and their service is good too~!^000000";
+			mes "¡Oh, y tu servicio es bueno también!";
 			mes " ";
 			mes "[Tristram III]";
-			mes "By my crown! Such low prices!";
+			mes "¡Por mi corona, precios tan bajos!";
 		} else if (.@w$ == "e16" || .@w$ == "n16") {
 			mes "^4d4dff[Union Staff Kay]";
-			mes "Of course I love 'em, especially their Pushcart Service~";
+			mes "Por supuesto que los amo, especialmente tu servicio de Pushcart";
 			mes " ";
 			mes "[Santa Claus]";
 			mes "Ho ho ho!";
 			mes "Such Merry Prices!";
 		} else if (.@w$ == "n4") {
 			mes "^4d4dff[Xenophon Zolotas]";
-			mes "I wouldn't be able to do business without the Kafra Services. Thank you, Kafra!";
+			mes "No podría hacer negocios sin los Servicios Kafra. ¡Gracias, Kafra!";
 			mes " ";
 			mes "[Chief Mahnsoo]";
-			mes "I looove you Kafra!^000000";				
+			mes "¡Te amo Kafra!";				
 		} else {
 			mes "^4d4dff[Karkatan]";
-			mes "My land suffered from poor customer service...until Kafra came along!";
+			mes "Mi tierra sufrió de un pobre servicio al cliente... ¡hasta que Kafra se acercó!";
 			mes " ";
 			mes "[Curator Guiss]";
-			mes "Oh, Kafra is simply the best!^000000";
+			mes "¡Oh, Kafra es simplemente el mejor!";
 		}			
 		next;
 		mes "^ff0000Turbo Track";
-		mes "^ff0000Traps in the Cursed Desert!";
+		mes "^ff0000¡Traps en el desierto curado!";
 		mes "^4d4dffSponsored by ^800000Kafra Corporation^4d4dff";
-		mes "''We are always by your side.''^000000";
+		mes "''Siempre estamos a tu lado.'' .000000";
 		close2;
 		cutin "kafra_03",255;
 		end;
@@ -706,28 +707,28 @@ OnInit:
 		set .@w$,callfunc("F_tt");
 		if (compare(.@w$,"4")) {
 			if (tt_point < 28961) {
-				mes "As the winner, your reward";
-				mes "is 40 Turbo Track Points~";
+				mes "Como ganador, tu recompensa";
+				mes "40 puntos de pista de Turbo~";
 				set tt_point,tt_point+40;
 				set my_point,tt_point;
-				mes "You now have a total of";
+				mes "Ahora tienes un total de";
 				mes tt_point + " Turbo Track points,";
 				mes strcharinfo(0) +".";
 			}
-			mes "Unfortunately, I can't give";
-			mes "you any Turbo Track Points";
-			mes "since you would exceed the";
-			mes "maximum limit. Sorry,";
+			mes "Por desgracia, no puedo dar";
+			mes "tú cualquier Turbo Track Points";
+			mes "ya que tú superaría el";
+			mes "- Lo siento,";
 			mes strcharinfo(0) +"...";
 		} else {
-			mes "As the winner, your reward";
+			mes "Como ganador, tu recompensa";
 			mes "is "+((compare(.@w$,"8"))?"50":"40")+" Turbo Track Points,";
 			mes strcharinfo(0) +"~";
 			next;
 			mes "[Guide]";
-			mes "However, you cannot receive";
-			mes "any points if you exceed the";
-			mes "point limit. You now have a total of " + my_point + " Turbo Track points.";
+			mes "Sin embargo, no puedes recibir";
+			mes "cualquier punto si supera el";
+			mes "límite de puntos." + my_point + " Turbo Track points.";
 		} 
 		set tt_rank,tt_rank+1;
 		next;
@@ -736,21 +737,21 @@ OnInit:
 			setarray $ttnames$[9],strcharinfo(0);
 			mes "[Guide]";
 			mes "Congratulations!";
-			mes "You are ranked as";
-			mes "the top player for";
-			mes "winning the most games!";
+			mes "Estás clasificado como";
+			mes "el jugador superior para";
+			mes "ganar la mayoría de los juegos!";
 			donpcevent "Turbo Track Guide::OnNew_Top1";
 			if (tt_rank == 29999) {
 				if ($ttnames$[7] == "Breezy Havana") {
 					set $ttnames$[7],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					announce strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 				else if ($ttnames$[8] == "RS125") {
 					set $ttnames$[8],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					if (compare(.@w$,"4")) announce strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 			}
@@ -760,21 +761,21 @@ OnInit:
 			setarray $ttnames$[10],strcharinfo(0);
 			mes "[Guide]";
 			mes "Congratulations!";
-			mes "You've ranked Second";
-			mes "among the Top Five Players";
-			mes "who've won the most games!";
+			mes "Has clasificado a la Segunda";
+			mes "entre los cinco mejores jugadores";
+			mes "que ha ganado los más juegos!";
 			donpcevent "Turbo Track Guide::OnNew_Top2";
 			if (tt_rank == 29999) {
 				if ($ttnames$[7] == "Breezy Havana") {
 					set $ttnames$[7],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					announce strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 				else if ($ttnames$[8] == "RS125") {
 					set $ttnames$[8],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					announce strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 			}
@@ -784,21 +785,21 @@ OnInit:
 			setarray $ttnames$[11],strcharinfo(0);
 			mes "[Guide]";
 			mes "Congratulations!";
-			mes "You've ranked Third";
-			mes "among the Top Five Players";
-			mes "who've won the most games!";
+			mes "Has clasificado a la Tercera";
+			mes "entre los cinco mejores jugadores";
+			mes "que ha ganado los más juegos!";
 			donpcevent "Turbo Track Guide::OnNew_Top3";
 			if (tt_rank == 29999) {
 				if ($ttnames$[7] == "Breezy Havana") {
 					set $ttnames$[7],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					announce strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 				else if ($ttnames$[8] == "RS125") {
 					set $ttnames$[8],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					announce strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 			}
@@ -808,21 +809,21 @@ OnInit:
 			setarray $ttnames$[12],strcharinfo(0);
 			mes "[Guide]";
 			mes "Congratulations!";
-			mes "You've ranked Fourth";
-			mes "among the Top Five Players";
-			mes "who've won the most games!";
+			mes "Has clasificado a la Cuarta.";
+			mes "entre los cinco mejores jugadores";
+			mes "que ha ganado los más juegos!";
 			donpcevent "Turbo Track Guide::OnNew_Top4";
 			if (tt_rank == 29999) {
 				if ($ttnames$[7] == "Breezy Havana") {
 					set $ttnames$[7],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					announce strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 				else if ($ttnames$[8] == "RS125") {
 					set $ttnames$[8],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					announce strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 			}
@@ -832,44 +833,44 @@ OnInit:
 			setarray $ttnames$[13],strcharinfo(0);
 			mes "[Guide]";
 			mes "Congratulations!";
-			mes "You've ranked Fifth";
-			mes "among the Top Five Players";
-			mes "who've won the most games!";
+			mes "Has clasificado a la Quinta";
+			mes "entre los cinco mejores jugadores";
+			mes "que ha ganado los más juegos!";
 			donpcevent "Turbo Track Guide::OnNew_Top5";
 			if (tt_rank == 29999) {
 				if ($ttnames$[7] == "Breezy Havana") {
 					set $ttnames$[7],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					announce "" + strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 				else if ($ttnames$[8] == "RS125") {
 					set $ttnames$[8],strcharinfo(0);
-					mes "You've secured your place in";
-					mes "the Turbo Track Hall of Honor!";
+					mes "Has asegurado tu lugar en";
+					mes "¡El Turbo Track Hall de Honor!";
 					announce strcharinfo(0) + " has joined the Turbo Track Hall of Honor!",bc_all,"FF0000";
 				}
 			}
 		}
 		else {
 			mes "[Guide]";
-			mes "If you can win more games";
-			mes "than everybody else, your";
-			mes "name will be registered in";
-			mes "our Top Five Player Ranking.";
+			mes "Si puedes ganar más juegos";
+			mes "que todos los demás, tu";
+			mes "nombre será registrado en";
+			mes "nuestro Top Five Player Ranking.";
 			next;
 			mes "[Guide]";
-			mes "What do you";
-			mes "think, " + strcharinfo(0) +"?";
-			mes "Glory can be yours if";
-			mes "you can achieve victory!";
+			mes "¿Qué haces?";
+			mes "Piensa," + strcharinfo(0) +"?";
+			mes "Gloria puedes ser tuya si";
+			mes "¡Puedes lograr la victoria!";
 		}
 		next;
 		mes "[Guide]";
-		mes "Thank you for";
+		mes "Gracias por";
 		mes "participating in";
-		mes "the Turbo Track.";
-		mes "You will be transported";
+		mes "el Turbo Track.";
+		mes "Serás transportado";
 		mes "to a Waiting Room shortly.";
 		close2;
 		warp "turbo_room",72,89;
@@ -880,80 +881,80 @@ OnInit:
 			if (compare(.@w$,"4")) {
 				mes "[Guide]";
 				mes "Oh wow!";
-				mes "You're a member";
-				mes "in our Hall of Honor,";
-				mes "aren't you? This is great!";
-				mes "I'm talking to a living legend!";
+				mes "Eres miembro";
+				mes "en nuestro Salón de Honor,";
+				mes "¡Esto es genial!";
+				mes "¡Estoy hablando con una leyenda viviente!";
 				next;
 				mes "[Guide]";
-				mes "Right, your reward...";
+				mes "Bien, tu recompensa...";
 				if (tt_point < 28961) {
 					mes "40 Turbo Track Points!";
 					set tt_point,tt_point+40;
-					mes "You now have a total of";
+					mes "Ahora tienes un total de";
 					mes tt_point +" Turbo Track Points.";
 				}
 				else {
-					mes "Unfortunately, I can't give";
-					mes "you any Turbo Track Points";
-					mes "since you would exceed the";
-					mes "maximum limit. Sorry,";
+					mes "Por desgracia, no puedo dar";
+					mes "tú cualquier Turbo Track Points";
+					mes "ya que tú superaría el";
+					mes "- Lo siento,";
 					mes strcharinfo(0) +"...";
 				}
 			} else {
-				mes "Oh, I'm sorry! You're";
-				mes "here so that I can tell you";
-				mes "how many Turbo Track Points";
+				mes "¡Lo siento!";
+				mes "para que pueda decirte";
+				mes "cuántos puntos de pista Turbo";
 				set my_point,tt_point;
-				mes "you have, right? You've got a total of " + my_point + " Turbo Track Points, "+ strcharinfo(0) +".";
+				mes "Tienes un total de" + my_point + " Turbo Track Points, "+ strcharinfo(0) +".";
 			}
 				next;
 				mes "[Guide]";
-				mes "Oh, and thanks for";
-				mes "participating in the";
-				mes "Turbo Track! You'll be sent";
-				mes "to the Waiting Room soon~";
+				mes "Oh, y gracias por";
+				mes "participar en";
+				mes "Turbo Track, te enviarán";
+				mes "a la Sala de Espera pronto";
 				close2;
 				warp "turbo_room",72,89;
 				end;
 		}
 		else if ($ttnames$[8] == strcharinfo(0)) {
 			mes "[Guide]";
-			mes "Hey, aren't you";
-			mes "in our Hall of Honor?";
-			mes "I've been watching your";
-			mes "races... You're pretty quick";
-			mes "on your feet, hotshot~";
+			mes "Oye, ¿no eres tú?";
+			mes "¿En nuestro Salón de Honor?";
+			mes "He estado viendo tu";
+			mes "razas... eres muy rápido";
+			mes "en tus pies, caliente";
 			next;
 			mes "[Guide]";
 			if (compare(.@w$,"4")) {
-				mes "Right, your reward...";
+				mes "Bien, tu recompensa...";
 				if (tt_point < 28961) {
 					mes "40 Turbo Track Points!";
 					set tt_point,tt_point+40;
-					mes "You now have a total of";
+					mes "Ahora tienes un total de";
 					mes tt_point +" Turbo Track Points.";
 				}
 				else {
-					mes "Unfortunately, I can't give";
-					mes "you any Turbo Track Points";
-					mes "since you would exceed the";
-					mes "maximum limit. Sorry...";
+					mes "Por desgracia, no puedo dar";
+					mes "tú cualquier Turbo Track Points";
+					mes "ya que tú superaría el";
+					mes "- Lo siento.";
 				} 
 			} else {
-				mes "Oh right, your current";
+				mes "Oh, bien, tu corriente";
 				set my_point,tt_point;
 				mes "Turbo Track Point total!";
-				mes "You've got a total of";
+				mes "Tienes un total de";
 				mes my_point + " Turbo Track points,";
 				mes strcharinfo(0) + ".";
 			}
 			next;
 			mes "[Guide]";
-			mes "Oh, and thanks for";
-			mes "participating in the";
-			mes "Turbo Track! You'll be sent";
-			mes "to the Waiting Room soon~";
+			mes "Oh, y gracias por";
+			mes "participar en";
+			mes "Turbo Track, te enviarán";
+			mes "a la Sala de Espera pronto";
 			close2;
 			warp "turbo_room",72,89;
 			end;
@@ -961,39 +962,39 @@ OnInit:
 		else {
 			mes "[Guide]";
 			mes "Awwww~";
-			mes "You were almost able";
-			mes "to join our Hall of Honor...!";
-			mes "But don't let that get you";
+			mes "Casi fuiste capaz.";
+			mes "para unirse a nuestro Salón de Honor...!";
+			mes "Pero no dejes que eso te atrape";
 			mes "down. Maybe next time!";
 			next;
 			mes "[Guide]";
 			if (compare(.@w$,"4")) {
-				mes "Right, your reward...";
+				mes "Bien, tu recompensa...";
 				mes "40 Turbo Track Points!";
 				if (tt_point < 28961) {
 					set tt_point,tt_point+40;
 					set my_point,tt_point;
-					mes "You now have a total of";
+					mes "Ahora tienes un total de";
 					mes tt_point +" Turbo Track Points.";
 				}
 				else {
-					mes "Unfortunately, I can't give";
-					mes "you any Turbo Track Points";
-					mes "since you would exceed the";
-					mes "maximum limit. Sorry...";
+					mes "Por desgracia, no puedo dar";
+					mes "tú cualquier Turbo Track Points";
+					mes "ya que tú superaría el";
+					mes "- Lo siento.";
 				}
 			} else {
 				mes "Oh, right.";
-				mes "Currently, you";
-				mes "have a total of";
+				mes "Actualmente, tú";
+				mes "tienen un total de";
 				mes tt_point + " Turbo Track points.";
 			}
 			next;
 			mes "[Guide]";
-			mes "Thank you for";
+			mes "Gracias por";
 			mes "participating in";
-			mes "the Turbo Track.";
-			mes "You will be transported";
+			mes "el Turbo Track.";
+			mes "Serás transportado";
 			mes "to a Waiting Room shortly.";
 			close2;
 			warp "turbo_room",72,89;
@@ -1307,12 +1308,12 @@ OnInit:
 turbo_room,130,92,3	script	Kafra Staff#tt	115,{
 	cutin "kafra_03",2;
 	mes "[Kafra Staff]";
-	mes "Welcome~ The Kafra Services";
-	mes "are always on your side. Let me";
-	mes "remind you that using the Save";
-	mes "Service here will change your";
+	mes "Bienvenido a los servicios de Kafra";
+	mes "Siempre estás de tu lado.";
+	mes "recordar que usando el Save";
+	mes "El servicio aquí cambiará su";
 	mes "Respawn Point to Al De Baran.";
-	mes "Now, how may I assist you?";
+	mes "¿Cómo puedo ayudarte?";
 	callfunc "F_Kafra",5,8,1,40,0;
 
 	M_Save:
@@ -1326,211 +1327,211 @@ turbo_room,124,86,0	shop	Turbo Track Merchant	90,501:-1,502:-1,503:-1,504:-1,645
 // Official name: "TBT_Guide#Broadcast"
 turbo_room,99,120,4	script	Turbo Track Guide	124,{
 	mes "[Turbo Track Guide]";
-	mes "Good day~";
-	mes "Is there anything that";
-	mes "you would like to know";
-	mes "about the Turbo Track?";
-	mes "Feel free to ask me";
+	mes "Buen día.";
+	mes "¿Hay algo que";
+	mes "te gustaría saber";
+	mes "sobre el Turbo Track?";
+	mes "Siéntete libre de preguntarme";
 	mes "any questions.";
 	next;
 	while(1) {
-		switch(select("Race Rules:Game Courses:Game Modes:Prohibited Items and Skills:Cancel")) {
+		switch(select("Race Rules:Game Courses:Game Modes:Artículos y habilidades prohibidos:Cancel")) {
 		case 1:
 			mes "[Turbo Track Guide]";
-			mes "The rules for all the races";
-			mes "are pretty simple. Just get";
-			mes "past all the obstacles and";
-			mes "try to get to the Finish Line";
-			mes "as quickly as you can.";
+			mes "Las reglas para todas las razas";
+			mes "son bastante simples.";
+			mes "y todos los obstáculos";
+			mes "tratar de llegar a la línea de meta";
+			mes "tan rápido como puedas.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "Of course, some of the courses";
-			mes "in the races may present a few";
-			mes "unexpected situations, but I can't really illustrate an example...";
-			mes "Just know that there will";
-			mes "be traps lying about.";
+			mes "Por supuesto, algunos de los cursos";
+			mes "en las carreras puedes presentar algunos";
+			mes "situaciones inesperadas, pero no puedo ilustrar un ejemplo...";
+			mes "Sólo sé que allí estará";
+			mes "ser trampas que mienten.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "Classes that can mount";
+			mes "Clases que pueden montar";
 			mes "a Peco Peco, such as Knight,";
-			mes "Lord Knight, Crusader and";
-			mes "Paladin, must get off their";
-			mes "Peco Pecos before entering";
-			mes "the Turbo Track Arena.";
+			mes "Lord Knight, Crusader y";
+			mes "Paladin, debes salir de su";
+			mes "Peco Pecos antes de entrar";
+			mes "el Turbo Track Arena.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "Well, more accurately,";
-			mes "someone at the Turbo Track";
-			mes "entrance will ask you to get";
-			mes "off and will give you a ticket";
-			mes "so that you can rent your";
-			mes "Peco again free of charge.";
+			mes "Bueno, más exacto,";
+			mes "alguien en el Turbo Track";
+			mes "La entrada te pedirá que te vayas";
+			mes "y te dará un boleto";
+			mes "para que puedas alquilar tu";
+			mes "Peco de nuevo gratis.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "Now, the winner of the race";
-			mes "is the person who reaches the";
+			mes "Ahora, el ganador de la carrera";
+			mes "es la persona que alcanza";
 			mes "Finish Line first. Once someone";
-			mes "crosses the Finish Line, the race ends and everyone is automatically transported to a Waiting Room.";
+			mes "cruza la Línea Final, la carrera termina y todo el mundo es transportado automáticamente a una Sala de Espera.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "Keep in mind that every";
-			mes "race is only 15 minutes long.";
-			mes "If no one can reach the Finish";
-			mes "Line within that time, the race";
-			mes "will end without a winner.";
+			mes "Ten en cuenta que cada uno";
+			mes "La carrera es de sólo 15 minutos.";
+			mes "Si nadie puedes llegar al Final";
+			mes "Línea dentro de ese tiempo, la carrera";
+			mes "terminará sin un ganador.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "There are no character";
+			mes "No hay carácter";
 			mes "class or level requirements";
-			mes "to participate in the Turbo";
-			mes "Track. However, there is a";
+			mes "participar en el Turbo";
+			mes "Sin embargo, hay una pista";
 			mes "participation fee of 1,000 zeny.";
 			next;
 			break;
 		case 2:
 			mes "[Turbo Track Guide]";
-			mes "Races in the Turbo Track";
+			mes "Carreras en el Turbo Track";
 			mes "consist of various courses:";
-			mes "^4d4dffLog Bridge, Cube Hills, the";
+			mes "^4d4dffLog Bridge, Cube Hills, el";
 			mes "Single Snail, Snake Dice, Small";
-			mes "Cave and the Invisible Maze.";
+			mes "Cueva y la laberinto invisible.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "The availability of specific";
-			mes "courses is determined by the";
-			mes "game mode. Would you like to";
-			mes "learn more about a certain course?";
+			mes "La disponibilidad de datos específicos";
+			mes "cursos es determinado por el";
+			mes "modo de juego. ¿Te gustaría";
+			mes "¿Aprender más sobre un curso determinado?";
 			next;
 			set .@exitloop,1;
 			while (.@exitloop) {
-				switch(select("Log Bridge and Cube Hills:Cursed Desert and Flasher Maze:Single Snail and Invisible Maze:Snake Dice and Small Cave:No, thanks.")) {
+				switch(select("Puente de registro y colinas Cube:Desierto curado y laberinto Flasher:Laberinto único y invisible:Cudos de serpiente y Cueva Pequeña:No, gracias.")) {
 				case 1:
 					mes "[Turbo Track Guide]";
-					mes "In the Log Bridge";
-					mes "course, you must cross";
-					mes "over a single log. If you";
-					mes "fall off, you'll be brought";
-					mes "back to the beginning of";
-					mes "the Log Bridge.";
+					mes "En el Puente de la Lógica";
+					mes "Claro, debes cruzar";
+					mes "si tú tienes un solo registro.";
+					mes "te llevarán";
+					mes "volver al comienzo de";
+					mes "el Puente de los Loges.";
 					next;
 					mes "[Turbo Track Guide]";
-					mes "The Cube Hills is a maze";
-					mes "consisting of piles and piles";
-					mes "of boxes. You can climb over";
-					mes "some boxes, but cannot pass";
-					mes ",through others. You'll have to navigate and find the best path.";
+					mes "El Cubo Hills es un laberinto";
+					mes "que consiste en pilas y pilas";
+					mes "de cajas, puedes subir";
+					mes "algunas cajas, pero no pueden pasar";
+					mes "Tendrás que navegar y encontrar el mejor camino.";
 					next;
 					break;
 				case 2:
 					mes "[Turbo Track Guide]";
-					mes "The Cursed Desert is";
-					mes "a short course that is full";
-					mes "of surprises. If you're really";
-					mes "unlucky, you may find yourself";
-					mes "confused or even cursed!";
+					mes "El Desierto Maldito es";
+					mes "un curso corto que está lleno";
+					mes "si eres realmente";
+					mes "desafortunado, puedes que te encuentres";
+					mes "¡confundido o incluso maldecido!";
 					next;
 					mes "[Turbo Track Guide]";
-					mes "The Flasher Maze";
-					mes "is full of traps that will";
-					mes "blind so you better be extra";
-					mes "careful in navigating this maze. It might be wiser to try to slow down and avoid the traps...";
+					mes "El laberinto Flasher";
+					mes "está lleno de trampas que lo harán";
+					mes "ciego así que mejor seas extra";
+					mes "Cuidado al navegar este laberinto. Podría ser más prudente tratar de frenar y evitar las trampas...";
 					next;
 					break;
 				case 3:
 					mes "[Turbo Track Guide]";
-					mes "The Single Snail is";
+					mes "La cara individual es";
 					mes "a narrow, spiral path";
-					mes "shaped like a snail's shell.";
-					mes "There aren't many obstacles,";
-					mes "but it will be tough to race at your top speed in this course.";
+					mes "formada como la caravana.";
+					mes "No hay muchos obstáculos,";
+					mes "pero será difícil correr a tu velocidad máxima en este curso.";
 					next;
 					mes "[Turbo Track Guide]";
-					mes "The Invisible Maze";
-					mes "looks like a huge, open";
-					mes "room, but it's actually full";
-					mes "of invisible walls. You'll";
-					mes "be given some hints, so";
-					mes "it's not impossible.";
+					mes "El laberinto invisible";
+					mes "parece un enorme, abierto";
+					mes "habitación, pero en realidad está llena";
+					mes "de paredes invisibles.";
+					mes "se le dan algunas pistas, así que";
+					mes "No es imposible.";
 					next;
 					break;
 				case 4:
 					mes "[Turbo Track Guide]";
-					mes "The Snake Dice course";
+					mes "El curso de los dados de serpiente";
 					mes "offers winding paths, much";
-					mes "like the body of a snake. The";
-					mes "factor of luck also plays a role in this course, which you'll";
-					mes "have to see for yourself.";
+					mes "como el cuerpo de una serpiente.";
+					mes "factor de suerte también juega un papel en este curso, que tú va a";
+					mes "Tienes que ver por ti mismo.";
 					next;
 					mes "[Turbo Track Guide]";
-					mes "The Small Cave is simply";
-					mes "a replica of the Payon Cave.";
-					mes "This part should be a breeze";
-					mes "if you're pretty comfortable with hunting in the Payon Cave.";
+					mes "La Cueva Pequeña es simplemente";
+					mes "una réplica de la Cueva de Payon.";
+					mes "Esta parte debes ser una brisa";
+					mes "Si estás muy cómodo con cazar en la Cueva de Payon.";
 					next;
 					break;
 				case 5:
 					mes "[Turbo Track Guide]";
-					mes "I see.";
-					mes "Okay then,";
+					mes "Ya veo.";
+					mes "Vale, entonces.";
 					mes "best of luck to";
-					mes "you in the races!";
+					mes "¡Tú en las carreras!";
 					next;
 					set .@exitloop,0;
 				}
 			}
 			mes "[Turbo Track Guide]";
-			mes "Would you like to";
-			mes "know anything else";
-			mes "about Turbo Track?";
+			mes "¿Te gustaría?";
+			mes "saber algo más";
+			mes "sobre Turbo Track?";
 			next;
 			break;
 		case 3:
 			mes "[Turbo Track Guide]";
-			mes "There are three different";
-			mes "game modes available for";
-			mes "races in the Turbo Track:";
-			mes "Normal, Expert and Solo.";
+			mes "Hay tres diferentes";
+			mes "modos de juego disponibles para";
+			mes "carreras en el Turbo Track:";
+			mes "Normal, Experto y Solo.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "Unlike the other game";
+			mes "A diferencia del otro juego";
 			mes "modes, ^4d4dffExpert Mode";
-			mes "allows players to PvP^000000. This mode";
-			mes "is ideal for races between";
+			mes "permite a los jugadores PvP^000000. Este modo";
+			mes "es ideal para las carreras entre";
 			mes "parties or guilds.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "Now, the Invisible Maze is";
-			mes "a special course that is only";
+			mes "Ahora, el laberinto invisible es";
+			mes "un curso especial que es sólo";
 			mes "available in 16 person races";
-			mes "in ^4d4dffNormal^000000 and ^4D4DFFExpert^000000 modes.";
+			mes "en ^4d4dffNormal^000 y ^4D4DFFExpert^000 modos.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "If you play Solo Mode,";
-			mes "you can experience every";
-			mes "course, and the name of time";
-			mes "of the fastest player will be";
-			mes "recorded in our Hall of Honor.";
+			mes "Si juegas en modo Solo,";
+			mes "puedes experimentar cada uno";
+			mes "y el nombre del tiempo";
+			mes "el jugador más rápido será";
+			mes "grabada en nuestro Salón de Honor.";
 			next;
 			break;
 		case 4:
 			mes "[Turbo Track Guide]";
-			mes "Now in Turbo Track, the";
-			mes "following items are prohibited";
-			mes "from use: Green Potion, Panacea";
-			mes "and Fly Wing. If you do try to use them, they won't work until after you leave the race track.";
+			mes "Ahora en Turbo Track, el";
+			mes "se prohíben los siguientes artículos";
+			mes "de uso: Poción verde, Panacea";
+			mes "Si intentas usarlas, no funcionarán hasta después de salir de la carrera.";
 			next;
 			mes "[Turbo Track Guide]";
-			mes "The following skills cannot";
-			mes "be used during Turbo Track";
+			mes "Las siguientes aptitudes no pueden";
+			mes "ser utilizado durante Turbo Track";
 			mes "races: Snatch, Teleport, Warp";
-			mes "Portal, Hiding, Cloaking, Stealth, Cure, Ice Wall, Berserk, Basilica, Sheltering Bless and Spear Dynamo.";
+			mes "Portal, Escondite, Cierre, Stealth, Cure, Muro de Hielo, Berserk, Basílica, Destilación de la Bendición y Dinasmo Spear.";
 			next;
 			//this appears supposed to fall through.
 		case 5:
 			mes "[Turbo Track Guide]";
-			mes "Please enjoy your";
-			mes "time in the Al De Baran";
-			mes "Turbo Track. Thank you~";
+			mes "disfrute de su";
+			mes "tiempo en el Al De Baran";
+			mes "Turbo Track. Gracias.";
 			close;
 		}
 	}
@@ -1642,10 +1643,10 @@ OnWin_e16:
 turbo_room,102,117,3	script	Hall of Honor#tt	857,{
 	mes "^2F4F4FTurbo Track Hall of Honor^000000";
 	mes " ";
-	mes "The First:";
+	mes "El primero:";
 	mes "^4d4dff" + $ttnames$[7] + "^000000";
 	mes " ";
-	mes "The Last:";
+	mes "El último:";
 	mes "^4d4dff" + $ttnames$[8] + "^000000";
 	close;
 }
@@ -1653,7 +1654,7 @@ turbo_room,102,117,3	script	Hall of Honor#tt	857,{
 turbo_room,77,115,5	script	Solo Mode#tt::TurboSoloNames	857,{
 	mes "^2F4F4FSolo Mode Record^000000";
 	mes " ";
-	mes "The best player";
+	mes "El mejor jugador";
 	mes "in Solo Mode...";
 	mes "^4d4dff" + $ttnames$[0] + "^000000 !";
 	close;
@@ -1699,32 +1700,32 @@ turbo_room,71,95,5	duplicate(TurboExpertNames)	Expert Mode Records#1	857
 turbo_room,93,117,5	script	Point Exchange Helper	125,{
 	if ((MaxWeight-Weight) < 2000 || checkweight(1201,1) == 0) {
 		mes "^3355FFWait a second!";
-		mes "Right now, you're carrying";
-		mes "too many items with you.";
-		mes "Please come back after";
-		mes "putting storing some of your";
-		mes "things using the Kafra Service.^000000";
+		mes "Ahora mismo, estás cargando.";
+		mes "demasiados artículos contigo.";
+		mes "Vuelve después.";
+		mes "poniendo a tu alrededor";
+		mes "cosas usando el Servicio Kafra.^000000";
 		close;
 	}
 	if (tt_point < 10) {
 		mes "[Item Exchange Helper]";
-		mes "Good day,";
+		mes "Buenos días,";
 		mes "" + strcharinfo(0) + ".";
-		mes "You've got a total of";
+		mes "Tienes un total de";
 		mes "" + tt_point + " Turbo Track Points.";
 		next;
 		mes "[Item Exchange Helper]";
-		mes "If you have at least";
+		mes "Si tienes al menos";
 		mes "10 Turbo Track Points,";
-		mes "you can exchange these";
-		mes "points for items. Would";
-		mes "you like to see the Turbo";
+		mes "Puedes cambiar esto";
+		mes "puntos para los artículos.";
+		mes "te gusta ver el Turbo";
 		mes "Track Point exchange list?";
 		next;
-		if (select("Yes.:Cancel.") == 1) {
+		if (select("Sí.:Cancel.") == 1) {
 			mes "[Item Exchange Helper]";
 			mes "^3355FF10 TTP^000000: 1 Free Ticket";
-			mes "for Kafra Transportation";
+			mes "para el transporte de Kafra";
 			mes "^3355FF12 TTP^000000: 1 Level 5 Magic Scroll";
 			mes "^3355FF40 TTP^000000: Experience Points";
 			next;
@@ -1734,57 +1735,57 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 			mes "^3355FF400 TTP^000000: 1 Speed Potion";
 			next;
 			mes "[Item Exchange Helper]";
-			mes "You can also convert Turbo Track Points into Arena Points. For more information, please speak to the Arena Point Manager. Thank you.";
+			mes "También puedes convertir Turbo Track Points en Arena Points. Para más información, por favor hable con el Administrador de Arena Point. Gracias.";
 			close;
 		}
 		mes "[Item Exchange Helper]";
-		mes "We hope that you enjoy";
+		mes "Esperamos que disfrutes";
 		mes "Al De Baran's Turbo Track.";
-		mes "Try to earn as many points";
-		mes "as you can so that you can";
-		mes "exchange them for useful";
+		mes "Intenta ganar tantos puntos";
+		mes "como puedes para que puedas";
+		mes "cambiarlos por útiles";
 		mes "stuff later. Happy racing~";
 		close;
 	}
 	else {
 		mes "[Item Exchange Helper]";
-		mes "Good day,";
+		mes "Buenos días,";
 		mes "" + strcharinfo(0) + ".";
-		mes "You've got a total of";
+		mes "Tienes un total de";
 		mes "" + tt_point + " Turbo Track Points.";
-		mes "Would you like to exchange";
-		mes "these points for items?";
+		mes "¿Te gustaría cambiar?";
+		mes "¿Estos puntos para los artículos?";
 		next;
 		switch(select("Exchange.:Cancel.")) {
 		case 1:
 			mes "[Item Exchange Helper]";
-			mes "Please choose the item for";
-			mes "which you'd like to exchange";
-			mes "your Turbo Track Points.";
+			mes "elija el artículo para";
+			mes "que te gustaría cambiar";
+			mes "tu Turbo Track Points.";
 			next;
-			switch(select("Free Ticket for Kafra Transportation:Level 5 Magic Scroll:Experience Points:3 Carat Diamond:Gift Box:Speed Potion:Cancel.")) {
+			switch(select("Entrada gratuita para transporte Kafra:Level 5 Magic Scroll:Experience Points:3 Carat Diamond:Gift Box:Speed Potion:Cancel.")) {
 			case 1:
 				mes "[Item Exchange Helper]";
-				mes "Each Free Ticket for";
+				mes "Cada billete gratis para";
 				mes "Kafra Transportation";
 				mes "costs 10 Turbo Track Points.";
-				mes "Please enter the amount that";
-				mes "you wish to have. To cancel,";
-				mes "please enter ''^3355FF0^000000.''";
+				mes "introduzca la cantidad que";
+				mes "deseas tenerlo, para cancelar,";
+				mes "por favor, introduzca ''^3355FF0^000.'";
 				next;
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "Tienes";
 					mes "canceled";
-					mes "your request.";
+					mes "tu petición.";
 					close;
 				}
 				else if (.@input < 0 || .@input > 50) {
 					mes "[Item Exchange Helper]";
-					mes "Your request exceeds";
-					mes "the maximum limit. You";
-					mes "can only receive a maximum";
+					mes "Tu solicitud excede";
+					mes "el límite máximo.";
+					mes "sólo puedes recibir un máximo";
 					mes "of 50 tickets at once.";
 					close;
 				}
@@ -1792,29 +1793,29 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,10 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
-						mes "not have enough Turbo";
-						mes "Track Points. Please check";
-						mes "the amount of Turbo Track";
-						mes "Points you have earned before";
-						mes "redeeming your points again.";
+						mes "Lo siento, pero lo haces.";
+						mes "no tienes suficiente Turbo";
+						mes "Puntos de seguimiento.";
+						mes "la cantidad de Turbo Track";
+						mes "Puntos que has ganado antes";
+						mes "redimir tus puntos de nuevo.";
 						close;
 					}
 					set tt_point,tt_point-.@total_point;
 					getitem 7060,.@input; //Warp_Free_Ticket
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
-					mes "We hope you enjoy";
-					mes "your time here in";
-					mes "the Turbo Track~";
+					mes "Gracias por";
+					mes "tu patronaje.";
+					mes "Esperamos que disfrutes";
+					mes "tu tiempo aquí dentro";
+					mes "el Turbo Track~";
 					close;
 				}
 			case 2:
 				mes "[Item Exchange Helper]";
 				mes "Each Magic Scroll costs";
-				mes "12 Turbo Track Points. Please";
-				mes "select the Magic Scroll you would like to receive. Each scroll enables a one time use of a Level 5 spell or skill.";
+				mes "12 puntos de pista Turbo. Por favor";
+				mes "seleccionar el Escroto Mágico que le gustaría recibir. Cada pergamino permite un uso de un hechizo o habilidad Nivel 5.";
 				next;
 				switch(select("Earth Spike:Cold Bolt:Fire Bolt:Lightning Bolt:Soul Strike:Fire Ball:Fire Wall:Frost Diver:Heal")) {
 				case 1:
@@ -1855,24 +1856,24 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					break;
 				}
 				mes "[Item Exchange Helper]";
-				mes "Please enter the number";
+				mes "ingrese el número";
 				mes "of ^4d4dff"+.@name$+"^000000 Magic Scrolls that";
-				mes "you would like to receive.";
+				mes "Te gustaría recibir.";
 				mes "To cancel, enter ''^3355FF0^000000.''";
 				next;
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "Tienes";
 					mes "canceled";
-					mes "your request.";
+					mes "tu petición.";
 					close;
 				}
 				else if (.@input < 0 || .@input > 50) {
 					mes "[Item Exchange Helper]";
-					mes "I'm sorry, but your";
-					mes "request has exceeded the";
-					mes "maximum limit. You can only";
+					mes "Lo siento, pero tu";
+					mes "solicitud ha superado";
+					mes "límite máximo.";
 					mes "request up to 50 scrolls at once.";
 					close;
 				}
@@ -1880,42 +1881,42 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,12 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
-						mes "not have enough Turbo";
-						mes "Track Points. Please check";
-						mes "the amount of Turbo Track";
-						mes "Points you have earned before";
-						mes "redeeming your points again.";
+						mes "Lo siento, pero lo haces.";
+						mes "no tienes suficiente Turbo";
+						mes "Puntos de seguimiento.";
+						mes "la cantidad de Turbo Track";
+						mes "Puntos que has ganado antes";
+						mes "redimir tus puntos de nuevo.";
 						close;
 					}
 					set tt_point,tt_point-.@total_point;
 					getitem .@scroll,.@input;
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
-					mes "We hope you enjoy";
-					mes "your time here in";
-					mes "the Turbo Track~";
+					mes "Gracias por";
+					mes "tu patronaje.";
+					mes "Esperamos que disfrutes";
+					mes "tu tiempo aquí dentro";
+					mes "el Turbo Track~";
 					close;
 				}
 			case 3:
 				mes "[Item Exchange Helper]";
-				mes "You can exchange";
+				mes "Puedes cambiar";
 				mes "40 Turbo Track Points";
 				mes "to receive Base Level";
-				mes "Experience. Would you";
-				mes "like to exchange your Turbo";
-				mes "Track Points for Experience?";
+				mes "Experiencia. ¿Podría tú";
+				mes "como para cambiar tu Turbo";
+				mes "¿Puntos de seguimiento para la experiencia?";
 				next;
-				if (select("No:Yes") == 2) {
+				if (select("No:Sí.") == 2) {
 					if (tt_point < 40) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
-						mes "not have enough Turbo";
-						mes "Track Points. Please check";
-						mes "the amount of Turbo Track";
-						mes "Points you have earned before";
-						mes "redeeming your points again.";
+						mes "Lo siento, pero lo haces.";
+						mes "no tienes suficiente Turbo";
+						mes "Puntos de seguimiento.";
+						mes "la cantidad de Turbo Track";
+						mes "Puntos que has ganado antes";
+						mes "redimir tus puntos de nuevo.";
 						close;
 	
 					}
@@ -1925,39 +1926,39 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					else if (BaseLevel < 90) getexp (checkre(3))?1000:10000,0;
 					else if (BaseLevel < MAX_LEVEL) getexp (checkre(3))?3000:30000,0;
 					mes "[Item Exchange Helper]";
-					mes "Thank you, your";
+					mes "Gracias, tu";
 					mes "Turbo Track Points";
-					mes "have been converted into";
+					mes "se han convertido en";
 					mes "Base Level Experience.";
 					close;
 				}
 				mes "[Item Exchange Helper]";
-				mes "You have";
+				mes "Tienes";
 				mes "canceled";
-				mes "your request.";
+				mes "tu petición.";
 				close;
 			case 4:
 				mes "[Item Exchange Helper]";
-				mes "You can exchange";
+				mes "Puedes cambiar";
 				mes "150 Turbo Track Points";
-				mes "for ^3131FF1 3 Carat Diamond^000000.";
-				mes "Please enter the number of";
-				mes "diamonds you would like to receive.";
+				mes "para ^3131FF1 3 Carat Diamond^000000.";
+				mes "introduzca el número de";
+				mes "diamantes que te gustaría recibir.";
 				mes "To cancel, enter ''^3355FF0^000000.''";
 				next;
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "Tienes";
 					mes "canceled";
-					mes "your request.";
+					mes "tu petición.";
 					close;
 				}
 				else if (.@input < 0 || .@input > 10) {
 					mes "[Item Exchange Helper]";
-					mes "Your request exceeds";
-					mes "the maximum limit. You";
-					mes "can only receive a maximum";
+					mes "Tu solicitud excede";
+					mes "el límite máximo.";
+					mes "sólo puedes recibir un máximo";
 					mes "of 10 diamonds at once.";
 					close;
 				}
@@ -1965,46 +1966,46 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,150 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
-						mes "not have enough Turbo";
-						mes "Track Points. Please check";
-						mes "the amount of Turbo Track";
-						mes "Points you have earned before";
-						mes "redeeming your points again.";
+						mes "Lo siento, pero lo haces.";
+						mes "no tienes suficiente Turbo";
+						mes "Puntos de seguimiento.";
+						mes "la cantidad de Turbo Track";
+						mes "Puntos que has ganado antes";
+						mes "redimir tus puntos de nuevo.";
 						close;
 					}
 					set tt_point,tt_point-.@total_point;
 					getitem 732,.@input; //Crystal_Jewel__
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
-					mes "We hope you enjoy";
-					mes "your time here in";
-					mes "the Turbo Track~";
+					mes "Gracias por";
+					mes "tu patronaje.";
+					mes "Esperamos que disfrutes";
+					mes "tu tiempo aquí dentro";
+					mes "el Turbo Track~";
 					close;
 				}
 			case 5:
 				mes "[Item Exchange Helper]";
-				mes "You can exchange";
+				mes "Puedes cambiar";
 				mes "300 Turbo Track Points";
-				mes "for ^3131FF1 Gift Box^000000. Please enter";
-				mes "the number of Gift Boxes";
-				mes "that you'd like to receive.";
+				mes "para ^3131FF1 Gift Box^000000. introduzca";
+				mes "el número de cajas de regalo";
+				mes "que te gustaría recibir.";
 				mes "To cancel, enter ''^3355FF0^000000.''";
 				next;
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "Tienes";
 					mes "canceled";
-					mes "your request.";
+					mes "tu petición.";
 					close;
 				}
 				else if (.@input < 0 || .@input > 10) {
 					mes "[Item Exchange Helper]";
-					mes "Your request exceeds";
-					mes "the maximum limit. You";
-					mes "can only receive a maximum";
+					mes "Tu solicitud excede";
+					mes "el límite máximo.";
+					mes "sólo puedes recibir un máximo";
 					mes "of 10 Gift Boxes at once.";
 					close;
 				}
@@ -2012,46 +2013,46 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,300 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
-						mes "not have enough Turbo";
-						mes "Track Points. Please check";
-						mes "the amount of Turbo Track";
-						mes "Points you have earned before";
-						mes "redeeming your points again.";
+						mes "Lo siento, pero lo haces.";
+						mes "no tienes suficiente Turbo";
+						mes "Puntos de seguimiento.";
+						mes "la cantidad de Turbo Track";
+						mes "Puntos que has ganado antes";
+						mes "redimir tus puntos de nuevo.";
 						close;
 					}
 					set tt_point,tt_point-.@total_point;
 					getitem 644,.@input; //Gift_Box
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
-					mes "We hope you enjoy";
-					mes "your time here in";
-					mes "the Turbo Track~";
+					mes "Gracias por";
+					mes "tu patronaje.";
+					mes "Esperamos que disfrutes";
+					mes "tu tiempo aquí dentro";
+					mes "el Turbo Track~";
 					close;
 				}
 			case 6:
 				mes "[Item Exchange Helper]";
-				mes "You can exchange";
+				mes "Puedes cambiar";
 				mes "400 Turbo Track Points";
-				mes "for ^3131FF1 Speed Potion^000000. Please";
-				mes "enter the number of potions";
-				mes "that you'd like to receive.";
+				mes "^3131FF1 Speed Potion^000000. Por favor";
+				mes "entrar el número de pociones";
+				mes "que te gustaría recibir.";
 				mes "To cancel, enter ''^3355FF0^000000.''";
 				next;
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "Tienes";
 					mes "canceled";
-					mes "your request.";
+					mes "tu petición.";
 					close;
 				}
 				else if (.@input < 0 || .@input > 10) {
 					mes "[Item Exchange Helper]";
-					mes "Your request exceeds";
-					mes "the maximum limit. You";
-					mes "can only receive a maximum";
+					mes "Tu solicitud excede";
+					mes "el límite máximo.";
+					mes "sólo puedes recibir un máximo";
 					mes "of 10 potions at once.";
 					close;
 				}
@@ -2059,52 +2060,52 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,400 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
-						mes "not have enough Turbo";
-						mes "Track Points. Please check";
-						mes "the amount of Turbo Track";
-						mes "Points you have earned before";
-						mes "redeeming your points again.";
+						mes "Lo siento, pero lo haces.";
+						mes "no tienes suficiente Turbo";
+						mes "Puntos de seguimiento.";
+						mes "la cantidad de Turbo Track";
+						mes "Puntos que has ganado antes";
+						mes "redimir tus puntos de nuevo.";
 						close;
 					}
 					set tt_point,tt_point-.@total_point;
 					getitem 12016,.@input; //Speed_Up_Potion
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
-					mes "We hope you enjoy";
-					mes "your time here in";
-					mes "the Turbo Track~";
+					mes "Gracias por";
+					mes "tu patronaje.";
+					mes "Esperamos que disfrutes";
+					mes "tu tiempo aquí dentro";
+					mes "el Turbo Track~";
 					close;
 				}
 			case 7:
 				mes "[Item Exchange Helper]";
-				mes "This Item Exchange";
-				mes "Service is brought";
-				mes "to you by...";
+				mes "Este intercambio de artículos";
+				mes "Servicio de atención";
+				mes "para ti por...";
 				next;
 				mes "[Item Exchange Helper]";
-				mes "This Item Exchange Service";
-				mes "is brought to you by the Kafra";
+				mes "Este Servicio de Intercambio de Artículos";
+				mes "es traído a tú por el Kafra";
 				mes "Corporation, Blacksmith Guild";
-				mes "and the Comodo Casino and";
-				mes "the Al De Baran Guild Castle";
+				mes "y el Casino de Comodo y";
+				mes "el Castillo de Al De Baran Guild";
 				mes "Management Luina.";
 				close;
 			}
 		case 2:
 			mes "[Item Exchange Helper]";
-			mes "Turbo Track Points can be";
-			mes "converted into Arena Points.";
-			mes "You can save a maximum of";
+			mes "Turbo Track Points puedes ser";
+			mes "convertido en Puntos Arena.";
+			mes "Puedes ahorrar un máximo";
 			mes "^4D4DFF29,000 Turbo Track Points.";
 			next;
 			mes "[Item Exchange Helper]";
-			mes "Before reaching the maximum";
+			mes "Antes de alcanzar el máximo";
 			mes "amount of Turbo Track Points,";
-			mes "you might want to spend some";
-			mes "of them so that you can keep";
-			mes "getting your point rewards after winning Turbo Track races.";
+			mes "podrías querer gastar algo";
+			mes "de ellos para que puedas mantener";
+			mes "obtener tus recompensas de punto después de ganar carreras Turbo Track.";
 			close;
 		}
 	}
@@ -2112,34 +2113,34 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 
 turbo_room,106,117,3	script	Point Manager#tt	833,{
 	mes "[Turbo Track Point Manager]";
-	mes "Good day.";
-	mes "Did you enjoy your";
+	mes "Buen día.";
+	mes "¿Te gustó?";
 	mes "time in Turbo Track?";
-	mes "How may I be of";
+	mes "¿Cómo puedo ser de";
 	mes "assistance?";
 	next;
 	switch(select("Check Points:Convert Points:^660000Conversion Info^000000")) {
 	case 1:
 		mes "[Turbo Track Point Manager]";
 		mes "" + strcharinfo(0) + ",";
-		mes "you currently have";
+		mes "Tú tienes actualmente";
 		mes "" + tt_point + " Turbo Track Points";
-		mes "and " + arena_point + " Arena Points.";
+		mes "y" + arena_point + " Arena Points.";
 		close;
 	case 2:
 		mes "[Turbo Track Point Manager]";
 		mes "" + strcharinfo(0) + ",";
-		mes "you currently have";
+		mes "Tú tienes actualmente";
 		mes "" + tt_point + " Turbo Track Points";
-		mes "and " + arena_point + " Arena Points.";
+		mes "y" + arena_point + " Arena Points.";
 		next;
 		mes "[Turbo Track Point Manager]";
-		mes "Please choose from among the following Arena Point conversions. When converting more than";
-		mes "10 Arena Points at once, you";
-		mes "can only convert Arena Points";
+		mes "Seleccione entre las siguientes conversiones Arena Point. Al convertir más que";
+		mes "10 puntos de Arena a la vez, tú";
+		mes "sólo puedes convertir puntos de Arena";
 		mes "in ^4D4DFFmultiples of 10^000000.";
 		next;
-		switch(select("2 AP -> 1 TTP:4 AP -> 2 TTP:6 AP -> 3 TTP:8 AP -> 4 TTP:10 AP or more:Cancel")) {
+		switch(select("2 AP -> 1 TTP:4 AP -> 2 TTP:6 AP -> 3 TTP:8 AP -> 4 TTP:10 AP o más:Cancel")) {
 		case 1:
 			callsub S_ExchangePoints,28999,2,1;
 		case 2:
@@ -2150,22 +2151,22 @@ turbo_room,106,117,3	script	Point Manager#tt	833,{
 			callsub S_ExchangePoints,28996,8,4;
 		case 5:
 			mes "[Turbo Track Point Manager]";
-			mes "Please enter the number of times you wish to convert 10 Arena Points into Turbo Track Points. The largest value you may enter";
-			mes "is 20. To cancel, enter '^3355FF0^000000.'";
+			mes "Introduzca el número de veces que desee convertir 10 puntos de Arena en puntos de Turbo Track. El valor más grande que puedes introducir";
+			mes "es 20. Para cancelar, introduzca '^3355FF0^000.'";
 			next;
 			input .@input;
 			if (.@input <= 0) {
 				mes "[Turbo Track Point Manager]";
-				mes "You have";
+				mes "Tienes";
 				mes "canceled";
-				mes "your request.";
+				mes "tu petición.";
 				close;
 			}
 			else if (.@input > 20) {
 				mes "[Turbo Track Point Manager]";
-				mes "Your request exceeds";
-				mes "the maximum limit. Please";
-				mes "enter a value no greater than 20.";
+				mes "Tu solicitud excede";
+				mes "el límite máximo. Por favor";
+				mes "ingrese un valor no superior a 20.";
 				close;
 			}
 			else {
@@ -2175,43 +2176,43 @@ turbo_room,106,117,3	script	Point Manager#tt	833,{
 				set .@my_arena_all,arena_point-.@want_point1;
 				if (.@my_turbo_all > 28999) {
 					mes "[Turbo Track Point Manager]";
-					mes "Unfortunately, your Turbo Track Points will exceed the maximum limit if we proceed with point conversion. Please spend more";
-					mes "of your Turbo Track Points before using this service. Thank you.";
+					mes "Desafortunadamente, tus Turbo Track Points superarán el límite máximo si procedemos con la conversión de puntos. gastar más";
+					mes "de tu Turbo Track Points antes de usar este servicio. Gracias.";
 					close;
 				}
 				if (.@my_arena_all < 0) {
 					mes "[Turbo Track Point Manager]";
-					mes "I am sorry, but you do";
-					mes "not have enough Arena Points";
-					mes "to perform this Turbo Track";
+					mes "Lo siento, pero lo haces.";
+					mes "no tienen suficientes puntos de Arena";
+					mes "para realizar este Turbo Track";
 					mes "Point conversion.";
 					close;
 				}
 				else {
 					mes "[Turbo Track Point Manager]";
-					mes "You have converted";
-					mes "10 Arena Points into";
+					mes "Te has convertido.";
+					mes "10 puntos de Arena en";
 					mes "Turbo Track Points " + .@input + " times.";
 					mes "A total of " + .@want_point1 + " Arena Points";
-					mes "has been converted into";
+					mes "se ha convertido en";
 					mes "" + .@want_point +" Turbo Track Points.";
 					set arena_point,.@my_arena_all; //arena_point
 					set tt_point,.@my_turbo_all;
 					next;
 					mes "[Turbo Track Point Manager]";
 					mes "" + strcharinfo(0) + ",";
-					mes "you now have";
+					mes "Ahora tienes";
 					mes "^00688B" + tt_point + "^000000 Turbo Track Points";
-					mes "and ^4682B4" + arena_point + "^000000 Arena Points.";
-					mes "Thank you for your patronage.";
+					mes "^4682B4" + arena_point + "^000000 Arena Points.";
+					mes "Gracias por tu patrocinio.";
 					close;
 				}
 			}
 		case 6:
 			mes "[Turbo Track Point Manager]";
-			mes "You have";
+			mes "Tienes";
 			mes "canceled";
-			mes "your request.";
+			mes "tu petición.";
 			close;
 		}
 	case 3:
@@ -2225,32 +2226,32 @@ turbo_room,106,117,3	script	Point Manager#tt	833,{
 S_ExchangePoints:
 	if (tt_point > getarg(0)) {
 		mes "[Turbo Track Point Manager]";
-		mes "Unfortunately, your Turbo Track Points will exceed the maximum limit if we proceed with point conversion. Please spend more";
-		mes "of your Turbo Track Points before using this service. Thank you.";
+		mes "Desafortunadamente, tus Turbo Track Points superarán el límite máximo si procedemos con la conversión de puntos. gastar más";
+		mes "de tu Turbo Track Points antes de usar este servicio. Gracias.";
 		close;
 	}
 	if (arena_point >= getarg(1)) {
 		mes "[Turbo Track Point Manager]";
 		mes "As requested,";
 		mes "2 Arena Points";
-		mes "have been converted";
-		mes "into 1 Turbo Track Point.";
+		mes "se han convertido";
+		mes "en 1 Turbo Track Point.";
 		set arena_point,arena_point-getarg(1);
 		set tt_point,tt_point+getarg(2);
 		next;
 		mes "[Turbo Track Point Manager]";
 		mes "" + strcharinfo(0) + ",";
-		mes "you now have";
+		mes "Ahora tienes";
 		mes "^00688B" + tt_point + "^000000 Turbo Track Points";
-		mes "and ^4682B4" + arena_point + "^000000 Arena Points.";
-		mes "Thank you for your patronage.";
+		mes "^4682B4" + arena_point + "^000000 Arena Points.";
+		mes "Gracias por tu patrocinio.";
 		close;
 	}
 	else {
 		mes "[Turbo Track Point Manager]";
-		mes "I'm sorry, but you do not have enough Arena Points. You need";
+		mes "Lo siento, pero no tienes suficientes puntos de Arena.";
 		mes "at least 2 Arena Points in order";
-		mes "to use this service.";
+		mes "para usar este servicio.";
 		close;
 	}
 }
@@ -2259,11 +2260,11 @@ alde_gld,183,204,0	script	en_turbo	45,1,1,{
 OnTouch_:
 	if (checkweight(1201,1) == 0) {
 		mes "^3355FFWait a second!";
-		mes "Right now, you're carrying";
-		mes "too many items with you.";
-		mes "Please come back after";
-		mes "putting storing some of your";
-		mes "things using the Kafra Service.^000000";
+		mes "Ahora mismo, estás cargando.";
+		mes "demasiados artículos contigo.";
+		mes "Vuelve después.";
+		mes "poniendo a tu alrededor";
+		mes "cosas usando el Servicio Kafra.^000000";
 		close;
 	}
 	if ((BaseJob == Job_Knight || BaseJob == Job_Crusader) && (checkriding() || checkdragon())) {
@@ -2272,19 +2273,19 @@ OnTouch_:
 				set .@mount$,(BaseJob == Job_Knight)?"Peco Peco":"Grand Peco";
 				mes "[Helper]";
 				mes .@mount$+"s are prohibited";
-				mes "in the Turbo Track Arena.";
-				mes "Please dismount from your";
+				mes "en el Turbo Track Arena.";
+				mes "desmonte de su";
 				mes .@mount$+" and you will receive";
-				mes "a Free Ticket for Peco Ride";
-				mes "for retrieving your "+.@mount$+".";
+				mes "un billete gratis para Peco Ride";
+				mes "por recuperar tu"+.@mount$+".";
 			} else {
 				set .@mount$,(BaseJob == Job_Knight)?"Dragon":"Gryphon";
 				mes "[Helper]";
 				mes .@mount$+"s are prohibited";
-				mes "in the Turbo Track Arena.";
-				mes "Please dismount from your";
+				mes "en el Turbo Track Arena.";
+				mes "desmonte de su";
 				mes .@mount$+". You can retrieve";
-				mes "it for free outside.";
+				mes "gratis afuera.";
 			}
 			close2;
 			warp "alde_gld",183,199;
@@ -2304,9 +2305,9 @@ OnTouch_:
 	} else if ((Class == Job_Ranger || Class == Job_Ranger_T || Class == Job_Baby_Ranger) && checkoption(Option_Wugrider)) {
 		if (MaxWeight-Weight < 20000) {
 			mes "[Helper]";
-			mes "Wargs are prohibited";
-			mes "in the Turbo Track Arena.";
-			mes "Please dismount from your Warg.";
+			mes "Se prohíben los veredictos";
+			mes "en el Turbo Track Arena.";
+			mes "desmonten de tu Warg.";
 			close2;
 			warp "alde_gld",183,199;
 			end;
@@ -2317,11 +2318,11 @@ OnTouch_:
 	} else if ((Class == Job_Mechanic || Class == Job_Mechanic_T || Class == Job_Baby_Mechanic) && checkmadogear()) {
 		if (MaxWeight-Weight < 20000) {
 			mes "[Helper]";
-			mes "Magic Gears are prohibited";
-			mes "in the Turbo Track Arena.";
-			mes "Please dismount from your";
-			mes "Magic Gear. You can retrieve";
-			mes "it for free outside.";
+			mes "Se prohíben los engranajes mágicos";
+			mes "en el Turbo Track Arena.";
+			mes "desmonte de su";
+			mes "Magic Gear, puedes recuperar";
+			mes "gratis afuera.";
 			close2;
 			warp "alde_gld",183,199;
 			end;
@@ -2336,20 +2337,20 @@ OnTouch_:
 
 alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 	mes "[Guide]";
-	mes "Welcome to";
-	mes "the Al De Baran";
+	mes "Bienvenido a";
+	mes "Al De Baran";
 	mes "Turbo Track~";
 	next;
 	mes "[Guide]";
 	if (checkre(0))
-		mes "Peco Pecos, Grand Pecos, Dragons, Gryphons, Wargs and Magic Gears are prohibited inside the Turbo Track Arena.";
+		mes "Peco Pecos, Grandes Pecos, Dragones, Gryphons, Wargs y Magic Gears están prohibidos dentro del Turbo Track Arena.";
 	else
-		mes "Peco Pecos are prohibited inside the Turbo Track Arena.";
-	mes "But anyone riding on a Peco Peco will receive a Free Peco Peco Mount Ticket at the Turbo Track Entrance and automatically dismount.";
+		mes "Peco Pecos están prohibidos dentro del Turbo Track Arena.";
+	mes "Pero cualquiera que se monta en un Peco Peco recibirá un boleto de montaje Peco gratis en la entrada Turbo Track y automáticamente se desmontará.";
 	next;
 	mes "[Guide]";
-	mes "Well then,";
-	mes "enjoy your time";
+	mes "Bueno, entonces,";
+	mes "disfrutar de tu tiempo";
 	mes "in Turbo Track~!";
 	close;
 }
@@ -2358,8 +2359,8 @@ alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 	set .@n$, "["+strnpcinfo(1)+"]";
 	mes .@n$;
 	if (ismounting()) {
-		mes "Please get off of that creature you're riding on.";
-		mes "Then talk to me again.";
+		mes "deja de ser esa criatura en la que estás montando.";
+		mes "Entonces háblame de nuevo.";
 		close;
 	}
 	if (BaseJob == Job_Knight || BaseJob == Job_Crusader) {
@@ -2399,45 +2400,45 @@ alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 		set .@riding, checkmadogear();
 		set .@i,3;
 	} else {
-		mes "Thank you for";
+		mes "Gracias por";
 		mes "visiting Al De Baran's";
 		mes "Turbo Track~";
 		close;
 	}
-	mes "Welcome, would you like";
-	mes "to retrieve your "+.@mount$+"?";
+	mes "Bienvenido, ¿te gustaría?";
+	mes "para recuperar su"+.@mount$+"?";
 	if (.@zeny) {
-		mes "Please show me your Free";
-		mes "Ticket for Peco Ride. You";
-		mes "may also pay a rental fee";
+		mes "enséñame tu libre";
+		mes "Entrada para Peco Ride.";
+		mes "puedes pagar también una cuota de alquiler";
 		mes "of "+.@zeny$+" zeny.";
 	}
 	next;
-	switch(select("Yes:Cancel")) {
+	switch(select("Sí.:Cancel")) {
 	case 1:
 		if (getskilllv(.@skill) == 0) {
 			mes .@n$;
-			mes "I'm sorry, but you're";
-			mes "not eligible for this";
-			mes "service. Please go learn";
-			mes "the "+.@skill$+" skill first.";
+			mes "Lo siento, pero tú eres";
+			mes "no elegible para esto";
+			mes "servicio, por favor, ve a aprender";
+			mes "el"+.@skill$+" skill first.";
 			close;
 		} else {
 			if (.@riding) {
 				mes .@n$;
-				mes "You're already";
+				mes "Ya estás.";
 				mes "mounted on a";
 				mes .@mount$+".";
-				mes "Thank you~";
+				mes "Gracias.";
 				close;
 			} else {
 				if (.@zeny) {
 					if (countitem(7310) < 1 && Zeny < .@zeny) {
 						mes .@n$;
-						mes "I'm sorry, but you";
-						mes "don't have a Free Ticket";
-						mes "for Peco Ride or "+.@zeny$+" zeny.";
-						mes "to use the Peco rental service.";
+						mes "Lo siento, pero tú";
+						mes "No tienes un boleto gratis";
+						mes "para Peco Ride o"+.@zeny$+" zeny.";
+						mes "para utilizar el servicio de alquiler Peco.";
 						close;
 					} else {
 						if (countitem(7310) > 0)
@@ -2452,43 +2453,43 @@ alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 					case 3: setmadogear; break;
 				}
 				mes .@n$;
-				mes "Thank you for";
-				mes "your patronage~";
+				mes "Gracias por";
+				mes "tu patronaje";
 				close;
 			}
 		}
 	case 2:
 		mes .@n$;
-		mes "Are you going";
+		mes "¿Vas a ir?";
 		mes "back to race in";
-		mes "the Turbo Track?";
-		mes "Good luck!";
+		mes "¿El Turbo Track?";
+		mes "¡Buena suerte!";
 		close;
 	}
 }
 
 alde_gld,178,180,0	script	Sign#TBT	837,{
 	mes "[Al De Baran Turbo Track]";
-	mes "This way...";
-	mes "to the Al De Baran";
+	mes "Por aquí...";
+	mes "al De Baran";
 	mes "Turbo Track Arena!";
 	next;
 	mes "[Al De Baran Turbo Track]";
-	mes "Turbo Track is";
-	mes "an arena where";
-	mes "participants compete to be the first to reach the Finish Line! Don't miss the chance to race against your friends!";
+	mes "Turbo Track es";
+	mes "una arena donde";
+	mes "¡Los participantes compiten para ser los primeros en llegar a la Línea Final! ¡No pierdas la oportunidad de correr contra tus amigos!";
 	close;
 }
 
 // OzRo: restored extract from turbo_track.txt.disabled_maps_extract
 turbo_e_4,298,167,3	script	Helper#tt_main	124,{
 	mes "[Helper]";
-	mes "You are now in the";
-	mes "Waiting Room. You will";
-	mes "be guided to the Starting Line";
-	mes "after 30 seconds, so please use";
-	mes "this time to prepare your items";
-	mes "and equipment. Thank you.";
+	mes "Ahora estás en el";
+	mes "Esperando a la sala.";
+	mes "ser guiado a la Línea de Inicio";
+	mes "después de 30 segundos, por favor, use";
+	mes "esta vez para preparar tus artículos";
+	mes "y equipo.";
 	close;
 }
 
@@ -5199,34 +5200,34 @@ turbo_n_1,384,167,1	script	Guide#TBT_n1	47,{
 	set .@record_sec,.@record_time % 60;
 	if (.@record_min < 0) {
 		mes "[Guide]";
-		mes "Good work! Maybe you didn't";
-		mes "set any new records, but you";
-		mes "went the distance. Now, let";
-		mes "me relieve you of your fatigue~";
+		mes "¡Buen trabajo!";
+		mes "establecer cualquier nuevo registro, pero tú";
+		mes "- ...y ahora, vamos.";
+		mes "me alivia tu fatiga";
 		percentheal 100,100;
 		next;
 		mes "[Guide]";
 		if (tt_point < 28991) {
-			mes "You will be rewarded";
-			mes "with 10 Turbo Track points~!";
+			mes "Será recompensado.";
+			mes "con 10 puntos de Turbo ¡Pista!";
 			set tt_point,tt_point+10;
 			set my_point,tt_point;
-			mes "You now have a total of";
+			mes "Ahora tienes un total de";
 			mes tt_point + " Turbo Track points.";
 		}
 		else {
-			mes "Unfortunately, I can't give";
-			mes "you any Turbo Track Points";
-			mes "since you would exceed the";
-			mes "maximum limit. Sorry,";
+			mes "Por desgracia, no puedo dar";
+			mes "tú cualquier Turbo Track Points";
+			mes "ya que tú superaría el";
+			mes "- Lo siento,";
 			mes strcharinfo(0) +"...";
 		}
 		next;
 		mes "[Guide]";
-		mes "Thank you for";
+		mes "Gracias por";
 		mes "participating in";
 		mes "in Turbo Track.";
-		mes "You will be guided";
+		mes "Serás guiada";
 		mes "to a Waiting Room soon.";
 		close2;
 		warp "turbo_room",72,89;
@@ -5238,34 +5239,34 @@ turbo_n_1,384,167,1	script	Guide#TBT_n1	47,{
 		set .@gap,$ttranks[0] - .@record_time;
 		if (.@gap < 0) {
 			mes "[Guide]";
-			mes "Good work! Maybe you didn't";
-			mes "set any new records, but you";
-			mes "went the distance. Now, let";
-			mes "me relieve you of your fatigue~";
+			mes "¡Buen trabajo!";
+			mes "establecer cualquier nuevo registro, pero tú";
+			mes "- ...y ahora, vamos.";
+			mes "me alivia tu fatiga";
 			percentheal 100,100;
 			next;
 			mes "[Guide]";
 			if (tt_point < 28991) {
-				mes "You will be rewarded";
-				mes "with 10 Turbo Track points~!";
+				mes "Será recompensado.";
+				mes "con 10 puntos de Turbo ¡Pista!";
 				set tt_point,tt_point+10;
 				set my_point,tt_point;
-				mes "You now have a total of";
+				mes "Ahora tienes un total de";
 				mes tt_point + " Turbo Track points.";
 			}
 			else {
-				mes "Unfortunately, I can't give";
-				mes "you any Turbo Track Points";
-				mes "since you would exceed the";
-				mes "maximum limit. Sorry,";
+				mes "Por desgracia, no puedo dar";
+				mes "tú cualquier Turbo Track Points";
+				mes "ya que tú superaría el";
+				mes "- Lo siento,";
 				mes strcharinfo(0) +"...";
 			}
 			next;
 			mes "[Guide]";
-			mes "Thank you for";
+			mes "Gracias por";
 			mes "participating in";
 			mes "in Turbo Track.";
-			mes "You will be guided";
+			mes "Serás guiada";
 			mes "to a Waiting Room soon.";
 			close2;
 			warp "turbo_room",72,89;
@@ -5274,37 +5275,37 @@ turbo_n_1,384,167,1	script	Guide#TBT_n1	47,{
 		else {
 			mes "[Guide]";
 			mes "Congratulations!";
-			mes "You ranked as the";
+			mes "Tú clasificaste como el";
 			mes "top player in Solo Mode!";
-			mes "Your name will be entered";
-			mes "into our records, "+ strcharinfo(0) +"~";
+			mes "Tu nombre será introducido";
+			mes "en nuestros registros,"+ strcharinfo(0) +"~";
 			setarray $ttranks[0],.@record_time;
 			setarray $ttnames$[0],strcharinfo(0);
 			next;
 			if (tt_point < 28961) {
 				mes "[Guide]";
-				mes "Since you've set";
-				mes "a new record, you";
-				mes "will be rewarded with";
+				mes "Desde que te has fijado";
+				mes "un nuevo disco, tú";
+				mes "será recompensado con";
 				mes "40 Turbo Track Points!";
 				set tt_point,tt_point+40;
-				mes "You now have a total of";
+				mes "Ahora tienes un total de";
 				mes tt_point + " Turbo Track points.";
 			}
 			else {
 				mes "[Guide]";
-				mes "Unfortunately, I can't give";
-				mes "you any Turbo Track Points";
-				mes "since you would exceed the";
-				mes "maximum limit. Sorry,";
+				mes "Por desgracia, no puedo dar";
+				mes "tú cualquier Turbo Track Points";
+				mes "ya que tú superaría el";
+				mes "- Lo siento,";
 				mes strcharinfo(0) +"...";
 			}
 			next;
 			mes "[Guide]";
-			mes "Thank you for";
+			mes "Gracias por";
 			mes "participating in";
 			mes "in Turbo Track.";
-			mes "You will be guided";
+			mes "Serás guiada";
 			mes "to a Waiting Room soon.";
 			close2;
 			warp "turbo_room",72,89;

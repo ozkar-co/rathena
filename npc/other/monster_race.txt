@@ -1,4 +1,5 @@
 //===== rAthena Script =======================================
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //= Hugel Monster Races
 //===== By: ==================================================
 //= L0ne_W0lf
@@ -116,7 +117,7 @@ OnTimer1000:
 	enablenpc "Ticket Helper#single";
 	end;
 OnTimer7000:
-	mapannounce "p_track01","Welcome to the Monster Race Arena.",bc_map,"0xffb6c1";
+	mapannounce "p_track01","Bienvenido a la Arena de Monster Race.",bc_map,"0xffb6c1";
 	end;
 OnTimer10000:
 	mapannounce "p_track01","Feel free to inquire at the help desk whenever you have questions.",bc_map,"0xffb6c1";
@@ -150,20 +151,20 @@ OnInit:
 
 p_track01,73,22,1	script	Ticket Helper#single	899,{
 	mes "[Ticket Helper]";
-	mes "Welcome to the";
+	mes "Bienvenido a la";
 	mes "Monster Race Arena.";
-	mes "If you'd like to participate";
-	mes "in the ^3131FFSingle Monster Race^000000,";
-	mes "then please select 1 out of";
-	mes "the 6 monsters from the list.";
+	mes "Si quieres participar";
+	mes "en la ^3131FF Carrera Monstruo Única ^000000 ,";
+	mes "entonces por favor seleccione 1 fuera de";
+	mes "los 6 monstruos de la lista.";
 	next;
 	if (!checkweight("Spawn",200)) {
 		mes "[Ticket Helper]";
 		mes "Wait, wait...";
-		mes "I can't give you";
-		mes "anything right now.";
-		mes "You're carrying way";
-		mes "too many things...";
+		mes "No puedo darte";
+		mes "cualquier cosa ahora mismo.";
+		mes "Estás en camino.";
+		mes "demasiadas cosas...";
 		close;
 	}
 	.@m = select ("Monster Status", "Monster 1", "Monster 2", "Monster 3", "Monster 4", "Monster 5", "Monster 6") - 1;
@@ -175,28 +176,28 @@ p_track01,73,22,1	script	Ticket Helper#single	899,{
 		if ($@mon_time_1_1 == 1) {
 			if (monster_race_1) {
 				mes "[Ticket Helper]";
-				mes "You have selected";
+				mes "Tú ha seleccionado";
 				mes "Monster ^FF0000"+ monster_race_1 +"^000000 for the";
 				mes "Single Monster Race.";
-				mes "The start of the race";
-				mes "will be announced soon,";
-				mes "so please wait. Thank you.";
+				mes "El comienzo de la carrera";
+				mes "será anunciado pronto,";
+				mes "Así que por favor, espera.";
 				close;
 			}
 			mes "[Ticket Helper]";
-			mes "You've chosen Monster "+.@m+"?";
-			mes "Alright then, please wait";
-			mes "until the start of the race is";
-			mes "announced. If the monster you";
-			mes "picked wins, then please use this ticket to redeem your prize.";
+			mes "Has elegido a Monstruo."+.@m+"?";
+			mes "Muy bien, por favor, espera.";
+			mes "hasta el comienzo de la carrera es";
+			mes "Si el monstruo que tú anuncias";
+			mes "Ganancias escogidas, entonces por favor utilice este billete para canjear el premio.";
 			getitem 7514,1; //Monster_Ticket
 			monster_race_1 = .@m;
 			close;
 		}
 		mes "[Ticket Helper]";
-		mes "I'm sorry, but a Monster";
-		mes "Race is now in progress.";
-		mes "If you'd like to participate, then please wait for the next race.";
+		mes "Lo siento, pero un Monstruo.";
+		mes "La carrera está en marcha.";
+		mes "Si quieres participar, entonces por favor espera la próxima carrera.";
 		close;
 	}
 
@@ -256,127 +257,127 @@ p_track01,30,28,0	duplicate(Runner_main)	Runner No. 6#6	-1,1,0
 p_track01,67,45,5	script	Medal Distributor#single	845,{
 	if (!checkweight("Spawn",200)) {
 		mes "[Medal Distributor]";
-		mes "I'm sorry, but I can't";
-		mes "reward you with any medals";
-		mes "until you make more space";
-		mes "available in your Inventory.";
+		mes "Lo siento, pero no puedo.";
+		mes "recompensa con cualquier medalla";
+		mes "hasta que tú haz más espacio";
+		mes "disponible en tu Inventario.";
 		close;
 	}
 	if (countitem("Monster_Ticket")) {// 7514
 		mes "[Medal Distributor]";
-		mes "Hello there~";
-		mes "If you've wagered on the";
+		mes "Hola.";
+		mes "Si has apostado en el";
 		mes "winning monster in a recent";
-		mes "race, then you can exchange";
-		mes "your game ticket here for";
-		mes "some Prize Medals.";
+		mes "raza, entonces puedes cambiar";
+		mes "tu boleto de juego aquí para";
+		mes "algunas medallas de premios.";
 		next;
 		mes "[Medal Distributor]";
-		mes "Please remember that you can";
-		mes "only exchange winning Game";
-		mes "Tickets for Prize Medals right";
-		mes "after the race finishes. Prize";
-		mes "Medals may be given to Wayne";
-		mes "in Hugel in exchange for items.";
+		mes "Por favor recuerde que puedes";
+		mes "sólo el intercambio de ganar juego";
+		mes "Billetes para medallas de premios correcto";
+		mes "después de la carrera termina.";
+		mes "Las medallas pueden ser dadas a Wayne";
+		mes "en Hugel a cambio de artículos.";
 		next; 
 		if ($@monster_race) {
 			if (monster_race_1 == $@monster_race) {
 				mes "[Medal Distributor]";
-				mes "Oh, congratulations, you";
-				mes "have a winning ticket for";
+				mes "Felicitaciones, tú.";
+				mes "tener un boleto ganador para";
 				mes "a Single Monster Race! So ";
-				mes "would you like to exchange your";
-				mes "Racing Ticket for Prize Medals?";
+				mes "¿Te gustaría cambiar tu";
+				mes "¿Boletín de Carrera para medallas de premios?";
 				next;
-				if (select("Yes, please.:No, thanks.") == 2) {
+				if (select("Sí, por favor.:No, gracias.") == 2) {
 					mes "[Medal Distributor]";
-					mes "Um, are you sure? You ";
-					mes "can only exchange a winning";
-					mes "Racing Ticket for Prize Medals";
-					mes "for a short time after the race. If you made a mistake, you";
-					mes "should ask me again quickly.";
+					mes "¿Estás seguro?";
+					mes "sólo puedes cambiar una ganancia";
+					mes "Entrada de Carrera para medallas de premios";
+					mes "por un corto tiempo después de la carrera.";
+					mes "Debería preguntarme de nuevo rápido.";
 					close;
 				}
 				mes "[Medal Distributor]";
-				mes "Let me see your ticket...";
-				mes "Oh! Congratulations, you";
-				mes "won! May I have your name?";
+				mes "Déjame ver tu billete...";
+				mes "Felicitaciones, tú";
+				mes "¿Puedo tener tu nombre?";
 				next;
 				input .@input$;
 				if (.@input$ == strcharinfo(0)) {
 					.@insa = rand(1,1000);
 					mes "[Medal Distributor]";
 					mes "Ah, "+strcharinfo(0)+".";
-					mes "You can exchange this";
-					mes "ticket for a Prize Medal by";
-					mes "entering your ticket exchange";
-					mes "number now. Your ticket";
-					mes "exchange number is ^FF0000" + .@insa + "^000000.";
+					mes "Puedes cambiar esto.";
+					mes "ticket para una medalla de premio";
+					mes "entrando en tu cambio de boletos";
+					mes "tu billete ahora";
+					mes "el número de cambio es ^FF0000" + .@insa + "^000000.";
 					next;
 					input .@input;
 					if (!.@input) {
 						mes "[Medal Distributor]";
-						mes "Oh? You don't want";
-						mes "to exchange your";
+						mes "No quieres";
+						mes "para cambiar tu";
 						mes "winning ticket?";
 						close;
 					} else if (.@input == .@insa) {
 						mes "[Medal Distributor]";
-						mes "Thank you! You entered";
-						mes "the correct number...";
+						mes "¡Gracias!";
+						mes "el número correcto...";
 						mes "Everything seems to";
-						mes "be in order. Alright!";
+						mes "- ¡Bien!";
 						next;
 						mes "[Medal Distributor]";
-						mes "Now please accept your";
-						mes "Prize Medals! You can";
-						mes "exchange these with";
-						mes "Wayne in Hugel for some";
-						mes "interesting items. Thank you~";
+						mes "Ahora, por favor, acepta tu";
+						mes "¡Medallas de Premio!";
+						mes "cambiar estos con";
+						mes "Wayne en Hugel para algunos";
+						mes "artículos interesantes.";
 						delitem 7514,1; //Monster_Ticket
 						monster_race_1 = 0;
 						getitem 7515,4; //Marvelous_Medal
 						close;
 					}
 					mes "[Medal Distributor]";
-					mes "I'm sorry, but it seems";
-					mes "that you entered the";
+					mes "Lo siento, pero parece que";
+					mes "que entraste en el";
 					mes "incorrect ticket number.";
-					mes "Would you mind coming";
-					mes "back again in a while?";
+					mes "¿Te importaría venir?";
+					mes "¿Otra vez en un tiempo?";
 					close;
 				}
 				mes "[Medal Distributor]";
-				mes "What's this...?";
-				mes "I think there's a problem...";
-				mes "Did you enter your name";
-				mes "incorrectly? Please check";
-				mes "your name, and then try again.";
+				mes "¿Qué es esto?";
+				mes "Creo que hay un problema...";
+				mes "¿Has entrado en tu nombre?";
+				mes "¿Correcto?";
+				mes "tu nombre, y luego intenta de nuevo.";
 				close;
 			}
 			mes "[Medal Distributor]";
-			mes "You may not have wagered";
-			mes "on the winning monster in";
-			mes "the last race, but I hope that";
-			mes "you get lucky next time~";
+			mes "No puedes haber apostado.";
+			mes "en el monstruo ganador en";
+			mes "la última carrera, pero espero que";
+			mes "Tienes suerte la próxima vez";
 			close;
 		}
 	}
 	mes "[Medal Distributor]";
-	mes "Hello there~";
-	mes "If you've wagered on the";
+	mes "Hola.";
+	mes "Si has apostado en el";
 	mes "winning monster in a recent";
-	mes "race, then you can exchange";
-	mes "your game ticket here for";
-	mes "some Prize Medals.";
+	mes "raza, entonces puedes cambiar";
+	mes "tu boleto de juego aquí para";
+	mes "algunas medallas de premios.";
 	next;
 	mes "[Medal Distributor]";
-	mes "Please remember that you can";
-	mes "only exchange winning Game";
-	mes "Tickets for Prize Medals right";
-	mes "after the race finishes. Prize";
-	mes "Medals may be given to Wayne";
-	mes "in Hugel in exchange for items.";
+	mes "Por favor recuerde que puedes";
+	mes "sólo el intercambio de ganar juego";
+	mes "Billetes para medallas de premios correcto";
+	mes "después de la carrera termina.";
+	mes "Las medallas pueden ser dadas a Wayne";
+	mes "en Hugel a cambio de artículos.";
 	close;
 
 OnEnable:
@@ -441,40 +442,40 @@ OnInit:
 
 p_track01,76,36,1	script	Exit Guide#single	798,{
 	mes "[Exit Guide]";
-	mes "If you have a winning Racing";
-	mes "Ticket, please make sure that";
-	mes "you redeem it for Prize Medals";
-	mes "now. All Racing Tickets become";
-	mes "void once the next race begins.";
+	mes "Si tienes una carrera ganadora";
+	mes "Ticket, por favor asegúrate de que";
+	mes "lo redimiste por medallas de premios";
+	mes "Todos los boletos de carreras se convierten";
+	mes "vacío una vez que la próxima carrera comience.";
 	next;
 	mes "[Exit Guide]";
-	mes "If you wish to leave";
-	mes "the arena, then I can guide";
-	mes "you outside. Would you like";
-	mes "to leave the arena right now?";
+	mes "Si quieres irse";
+	mes "la arena, entonces puedo guiar";
+	mes "¿Te gustaría que fueras?";
+	mes "¿para dejar el escenario ahora mismo?";
 	next;
-	if (select("Yes:No") == 2) {
+	if (select("Sí.:No") == 2) {
 		mes "[Exit Guide]";
-		mes "Alright, then.";
-		mes "Just let me know";
-		mes "whenever you're";
-		mes "ready to leave.";
+		mes "Muy bien, entonces.";
+		mes "Sólo házmelo saber";
+		mes "cuando estés";
+		mes "listo para salir.";
 		close;
 	}
 	if (!countitem(7514)) {
 		mes "[Exit Guide]";
-		mes "Thank you for";
-		mes "your patronage, and";
-		mes "I hope that you come";
-		mes "visit us again soon~";
+		mes "Gracias por";
+		mes "tu patronaje, y";
+		mes "Espero que vengas.";
+		mes "visitenos de nuevo pronto";
 	} else {
 		mes "[Exit Guide]";
-		mes "In accordance with our";
-		mes "policies, I must take your";
-		mes "Racing Ticket before you leave.";
-		mes "Thank you for your patronage,";
-		mes "and I hope you enjoy your time";
-		mes "here in the Monster Race Arena.";
+		mes "De acuerdo con nuestro";
+		mes "políticas, debo tomar su";
+		mes "Billete de carreras antes de salir.";
+		mes "Gracias por tu patrocinio,";
+		mes "y espero que disfrutes tu tiempo";
+		mes "aquí en el Monster Race Arena.";
 		delitem 7514,1; //Monster_Ticket
 	}
 	monster_race_1 = 0;
@@ -485,111 +486,111 @@ p_track01,76,36,1	script	Exit Guide#single	798,{
 
 hugel,58,72,6	script	Eckar Ellebird#single	798,{
 	mes "[Eckar Ellebird]";
-	mes "Welcome to the biggest";
-	mes "attraction in Hugel, the";
+	mes "Bienvenido a la más grande";
+	mes "atracción en Hugel, el";
 	mes "Monster Race Arena.";
-	mes "How may I help you today?";
+	mes "¿Cómo puedo ayudarte hoy?";
 	next;
 	if (select("Monster Race Info:Enter Monster Race") == 1) {
 		mes "[Eckar Ellebird]";
-		mes "Monster Races originated from";
+		mes "Carreras Monstruales originadas de";
 		mes "simple children's games in which";
-		mes "Cute Pets would race against each other. This grew into an adult";
-		mes "pastime that is so popular, we've built a racing arena in Hugel.";
+		mes "Las mascotas lindas se enfrentarían entre sí.";
+		mes "pasatiempo tan popular, hemos construido una arena de carreras en Hugel.";
 		next;
 		mes "[Eckar Ellebird]";
-		mes "Our Monster Race Arena hosts";
-		mes "two types of monster races. First, we have the Single Monster Race,";
-		mes "in which those that wagered on the 1st place monster are rewarded.";
+		mes "Nuestro Monster Race Arena acoge";
+		mes "dos tipos de carreras de monstruos. Primero, tenemos la raza de Monstruo Único,";
+		mes "en los que los que apostaron en el primer lugar monstruo son recompensados.";
 		next;
 		mes "[Eckar Ellebird]";
-		mes "Then, we have the Dual Monster";
-		mes "Race in which the house odds and rewards are greater than in Single";
-		mes "Monster Races: you must wager on 2 monsters, and they must place in";
-		mes "1st and 2nd for you to win.";
+		mes "Entonces, tenemos el Monstruo Dual";
+		mes "Carrera en la que las probabilidades de casa y las recompensas son mayores que en Single";
+		mes "Carreras Monstruos: debes apostar en 2 monstruos, y deben colocar en";
+		mes "1 y 2 para que ganes.";
 		next;
 		mes "[Eckar Ellebird]";
-		mes "Although a small entrance";
-		mes "fee is required, we only use";
-		mes "the money to give rewards to";
-		mes "participants and maintain this";
-		mes "arena. Therefore, we're not";
-		mes "profiting from this enterprise.";
+		mes "Aunque una pequeña entrada";
+		mes "tarifa es necesaria, sólo usamos";
+		mes "el dinero para dar recompensas";
+		mes "participantes y mantener esto";
+		mes "Por lo tanto, no estamos";
+		mes "aprovechando de esta empresa.";
 		next;
 		mes "[Eckar Ellebird]";
-		mes "Also, we prohibit others";
-		mes "from making personal bets";
-		mes "and wagers, using items and";
-		mes "zeny, based on the outcomes";
-		mes "of these races. That kind of";
-		mes "gambling is illegal here...";
+		mes "Además, prohibimos a otros";
+		mes "de hacer apuestas personales";
+		mes "y apuestas, utilizando artículos y";
+		mes "zeny, basado en los resultados";
+		mes "de estas razas, ese tipo de razas";
+		mes "El juego es ilegal aquí...";
 		next;
 		mes "[Eckar Ellebird]";
-		mes "Once you enter the Race Arena, you will receive a Racing Ticket.";
-		mes "Keep in mind that winning Racing Tickets can only be exchanged for";
-		mes "Prize Medals during a 5 minute window after the end of the race.";
+		mes "Una vez que entre en el Race Arena, recibirá un boleto de carreras.";
+		mes "Ten en cuenta que ganar entradas de carreras sólo se puedes cambiar por";
+		mes "Medallas de premios durante una ventana de 5 minutos después del final de la carrera.";
 		next;
 	}
 	mes "[Eckar Ellebird]";
-	mes "The entrance fee for all races";
-	mes "in the Monster Race Arena is";
-	mes "2,000 zeny. If you'd like to wager on a Dual Monster Race, then";
-	mes "please ask my brother Erenes,";
-	mes "and he will help you.";
+	mes "La entrada para todas las competiciones";
+	mes "en el Monster Race Arena";
+	mes "2.000 zeny. si quieres apostar en una carrera de doble monstruo, entonces";
+	mes "Por favor, pregunte a mi hermano Erenes,";
+	mes "y él te ayudará.";
 	next;
 	mes "[Eckar Ellebird]";
-	mes "Otherwise, I'll help get you";
-	mes "started if you're interested";
+	mes "Si no, te ayudaré a atraparte.";
+	mes "comienza si estás interesado";
 	mes "in a Single Monster Race.";
-	mes "Would you like wager on";
+	mes "¿Te gustaría apostar?";
 	mes "a Single Monster Race?";
 	next;
-	if (select("Yes, please.:No, thanks.") == 2) {
+	if (select("Sí, por favor.:No, gracias.") == 2) {
 		mes "[Eckar Ellebird]";
-		mes "Very well. I hope that";
-		mes "you enjoy your time here";
-		mes "in the Monster Race Arena~";
+		mes "Espero que eso sea muy bien.";
+		mes "disfruta de tu tiempo aquí";
+		mes "en el Monster Race Arena ~";
 		close;
 	}
 	if (!checkweight("Spawn",700)) {
 		mes "[Eckar Ellebird]";
-		mes "Oh, wow. You're carrying";
+		mes "Estás cargando.";
 		mes "an awful lot of stuff... Yeah,";
-		mes "you better put some of it away";
+		mes "Mejor que te lo quites.";
 		mes "in Kafra Storage or something.";
 		close;
 	}
 	if (Zeny < 2000) {
 		mes "[Eckar Ellebird]";
-		mes "I'm sorry, but you";
-		mes "don't have enough";
-		mes "money to pay the";
+		mes "Lo siento, pero tú";
+		mes "No tienes suficiente";
+		mes "dinero para pagar";
 		mes "2,000 zeny entrance fee. ";
 		close;
 	}
 	if (countitem("Monster_Ticket")) {
 		mes "[Eckar Ellebird]";
-		mes "Hm? What are you doing";
-		mes "with an expired Racing Ticket?";
-		mes "Well, I better get rid of it for you before it can get mixed up";
-		mes "with your new Racing Ticket.";
+		mes "¿Qué estás haciendo?";
+		mes "¿Con un boleto de carreras vencido?";
+		mes "Bueno, mejor me deshago de ello para ti antes de que pueda mezclarse";
+		mes "con tu nuevo boleto de carreras.";
 		delitem 7514,1; //Monster_Ticket
 		next;
 		if ($@mon_time_1_1 == 1) {
 			if (Zeny < 2000) {
 				mes "[Eckar Ellebird]";
-				mes "I'm sorry, but you";
-				mes "don't have enough";
-				mes "money to pay the";
+				mes "Lo siento, pero tú";
+				mes "No tienes suficiente";
+				mes "dinero para pagar";
 				mes "2,000 zeny entrance fee. ";
 				close;
 			}
 			mes "[Eckar Ellebird]";
-			mes "Alright, I think you";
-			mes "should be all set. I hope";
-			mes "that you enjoy the race~";
-			mes "Let me guide you inside";
-			mes "the Monster Race Arena now.";
+			mes "Muy bien, creo que tú";
+			mes "Espero que esté todo listo.";
+			mes "que disfrutas de la carrera";
+			mes "Déjame guiarte dentro";
+			mes "el Monster Race Arena ahora.";
 			Zeny -= 2000;
 			monster_race_1 = 0;
 			close2;
@@ -598,10 +599,10 @@ hugel,58,72,6	script	Eckar Ellebird#single	798,{
 		}
 	} else if ($@mon_time_1_1 == 1) {
 		mes "[Eckar Ellebird]";
-		mes "Thanks, I hope that";
-		mes "you enjoy this race.";
-		mes "Let me guide you now";
-		mes "to the Monster Race Arena.";
+		mes "Gracias, espero que";
+		mes "disfrutas de esta carrera.";
+		mes "Déjame guiarte ahora";
+		mes "a la Arena de la Carrera Monstruo.";
 		Zeny -= 2000;
 		monster_race_1 = 0;
 		close2;
@@ -610,35 +611,35 @@ hugel,58,72,6	script	Eckar Ellebird#single	798,{
 	}
 	if ($@mon_time_1_1 == 2) {
 		mes "[Eckar Ellebird]";
-		mes "We're still finishing our";
-		mes "preparations for the next";
+		mes "Aún estamos terminando nuestra";
+		mes "preparativos para el próximo";
 		mes "Single Monster Race, so";
-		mes "we ask that you please";
-		mes "wait a little while longer...";
+		mes "te pedimos por favor";
+		mes "Espera un poco más...";
 		close;
 	}
 	if ($@monster_race == 0) {
 		mes "[Eckar Ellebird]";
-		mes "Right now, a Monster Race";
-		mes "is in progress. It's too late to place a wager, but if you'd like";
-		mes "to watch, the fee is 500 zeny";
-		mes "for spectators. Would you like to enter the Monster Race Arena?";
+		mes "Ahora mismo, una carrera de monstruos";
+		mes "Es demasiado tarde para apostar, pero si quieres";
+		mes "para ver, la tarifa es 500 zeny";
+		mes "Para los espectadores. ¿Quiere entrar en el Monster Race Arena?";
 		next;
 		if (select("Enter:Cancel") == 2) {
 			mes "[Eckar Ellebird]";
-			mes "Alright, then. If you'd like";
+			mes "Bien, entonces, si quieres.";
 			mes "to wager on a monster";
-			mes "race, please wait for the";
+			mes "carrera, por favor, espera por la";
 			mes "current race to finish. I hope";
-			mes "that you enjoy your time here";
-			mes "in the Monster Race Arena~";
+			mes "que disfrutas de tu tiempo aquí";
+			mes "en el Monster Race Arena ~";
 			close;
 		}
 		if (Zeny > 499) {
 			mes "[Eckar Ellebird]";
-			mes "Thank you~";
-			mes "I hope you enjoy";
-			mes "watching this race!";
+			mes "Gracias.";
+			mes "Espero que disfrutes";
+			mes "¡Mirando esta carrera!";
 			Zeny -= 500;
 			monster_race_1 = 0;
 			close2;
@@ -646,18 +647,18 @@ hugel,58,72,6	script	Eckar Ellebird#single	798,{
 			end;
 		}
 		mes "[Eckar Ellebird]";
-		mes "I'm sorry, but you don't";
-		mes "have enough money to pay";
-		mes "the 500 zeny spectator fee.";
+		mes "Lo siento, pero no lo haces.";
+		mes "tener suficiente dinero para pagar";
+		mes "la tasa de 500 espectadores de cenia.";
 		close;
 	}
 	mes "[Eckar Ellebird]";
-	mes "I'm sorry, but a monster";
-	mes "race has just ended, so we're";
-	mes "having the 5 minute period in";
-	mes "which the winners can claim";
-	mes "their Prize Medals. The gate";
-	mes "will open soon, so please wait.";
+	mes "Lo siento, pero un monstruo.";
+	mes "La carrera acaba de terminar, así que estamos";
+	mes "tener el período de 5 minutos en";
+	mes "que los ganadores pueden reclamar";
+	mes "tus medallas de premios.";
+	mes "abrirá pronto, así que por favor espera.";
 	close;
 OnEnable:
 	enablenpc "Eckar Ellebird#single";
@@ -669,98 +670,98 @@ OnDisable:
 
 p_track01,39,49,3	script	Game Guide#single	845,{
 	mes "[Game Guide]";
-	mes "Welcome to the";
+	mes "Bienvenido a la";
 	mes "Monster Race Arena.";
-	mes "How can I help you?";
+	mes "¿Cómo puedo ayudarte?";
 	next;
 	switch(select("Monster Race Info:Wager Info:Ticket Redemption Info")) {
 	case 1:
 		mes "[Game Guide]";
-		mes "Monster Races originated from";
+		mes "Carreras Monstruales originadas de";
 		mes "simple children's games in which";
-		mes "Cute Pets would race against each other. This grew into an adult";
-		mes "pastime that is so popular, we've built a racing arena in Hugel.";
+		mes "Las mascotas lindas se enfrentarían entre sí.";
+		mes "pasatiempo tan popular, hemos construido una arena de carreras en Hugel.";
 		next;
 		mes "[Game Guide]";
-		mes "Our Monster Race Arena hosts";
-		mes "two types of monster races. First, we have the Single Monster Race,";
-		mes "in which those that wagered on the 1st place monster are rewarded.";
+		mes "Nuestro Monster Race Arena acoge";
+		mes "dos tipos de carreras de monstruos. Primero, tenemos la raza de Monstruo Único,";
+		mes "en los que los que apostaron en el primer lugar monstruo son recompensados.";
 		next;
 		mes "[Game Guide]";
-		mes "Then, we have the Dual Monster";
-		mes "Race in which the house odds and rewards are greater than in Single";
-		mes "Monster Races: you must wager on 2 monsters, and they must place in";
-		mes "1st and 2nd for you to win.";
+		mes "Entonces, tenemos el Monstruo Dual";
+		mes "Carrera en la que las probabilidades de casa y las recompensas son mayores que en Single";
+		mes "Carreras Monstruos: debes apostar en 2 monstruos, y deben colocar en";
+		mes "1 y 2 para que ganes.";
 		next;
 		mes "[Game Guide]";
-		mes "Although a small entrance";
-		mes "fee is required, we only use";
-		mes "the money to give rewards to";
-		mes "participants and maintain this";
-		mes "arena. Therefore, we're not";
-		mes "profiting from this enterprise.";
+		mes "Aunque una pequeña entrada";
+		mes "tarifa es necesaria, sólo usamos";
+		mes "el dinero para dar recompensas";
+		mes "participantes y mantener esto";
+		mes "Por lo tanto, no estamos";
+		mes "aprovechando de esta empresa.";
 		next;
 		mes "[Game Guide]";
-		mes "Also, we prohibit others";
-		mes "from making personal bets";
-		mes "and wagers, using items and";
-		mes "zeny, based on the outcomes";
-		mes "of these races. That kind of";
-		mes "gambling is illegal here...";
+		mes "Además, prohibimos a otros";
+		mes "de hacer apuestas personales";
+		mes "y apuestas, utilizando artículos y";
+		mes "zeny, basado en los resultados";
+		mes "de estas razas, ese tipo de razas";
+		mes "El juego es ilegal aquí...";
 		next;
 		mes "[Game Guide]";
-		mes "Once you enter the Race Arena, you will receive a Racing Ticket.";
-		mes "Keep in mind that winning Racing Tickets can only be exchanged for";
-		mes "Prize Medals during a 5 minute window after the end of the race.";
+		mes "Una vez que entre en el Race Arena, recibirá un boleto de carreras.";
+		mes "Ten en cuenta que ganar entradas de carreras sólo se puedes cambiar por";
+		mes "Medallas de premios durante una ventana de 5 minutos después del final de la carrera.";
 		next;
 		break;
 	case 2:
 		mes "[Game Guide]";
-		mes "Before placing a wager, you";
-		mes "must get a free Racing Ticket";
-		mes "from the Ticket Helper. There,";
-		mes "I've marked the Ticket Helper";
-		mes "on your Mini-Map, so you can";
+		mes "Antes de poner una apuesta, tú";
+		mes "debes conseguir un boleto de carreras gratis";
+		mes "del Ayudante de Billetes.";
+		mes "He marcado el Ayudante de Entradas";
+		mes "en tu Mini-Map, para que puedas";
 		mes "find him pretty easily.";
 		viewpoint 1,73,22,1,0xFF3355;
 		next;
 		break;
 	case 3:
 		mes "[Game Guide]";
-		mes "If you wagered on the winner";
+		mes "Si apuestas por el ganador";
 		mes "of a Single Monster Race, or";
-		mes "on the 1st or 2nd place winners";
-		mes "in a Dual Monster Race, then";
-		mes "you can exchange your Racing";
-		mes "Ticket for Prize Medals.";
+		mes "en el 1o o 2o lugar ganadores";
+		mes "en una carrera de monstruo dual, entonces";
+		mes "puedes cambiar tu carrera";
+		mes "Billete para medallas de premios.";
 		next;
 		mes "[Game Guide]";
-		mes "However, you must exchange";
-		mes "your Racing Ticket with the";
-		mes "Medal Distributor within the";
-		mes "5 minute window after the end";
-		mes "of the race. ^FF0000Your ticket becomes^FFFFFF ^FF0000 void after these 5 minutes.^000000";
+		mes "Sin embargo, debes cambiar";
+		mes "tu billete de carreras con el";
+		mes "Distribuidor de medallas dentro del";
+		mes "5 minutos de ventana después del final";
+		mes "^FF0000 Tu billete se convierte ^FFFFFF ^FF0000 en un vacío después de estos 5 minutos. ^000000";
 		next;
 		mes "[Game Guide]";
-		mes "When this 5 minute window";
-		mes "elapses, you will be teleported outside, and we will immediately";
-		mes "begin preparing for the next race. Make sure that you remember this";
-		mes "information when you wager.";
+		mes "Cuando esta ventana de 5 minutos";
+		mes "Y lo haremos de inmediato.";
+		mes "empezar a prepararse para la próxima carrera. Asegúrese de que recuerde esto";
+		mes "información cuando apuestas.";
 		next;
 		mes "[Game Guide]";
-		mes "If you haven't received";
-		mes "your free Racing Ticket,";
-		mes "then please visit the Ticket";
-		mes "Helper. There, I've just marked";
-		mes "his location on your Mini-Map.";
+		mes "Si no has recibido";
+		mes "tu entrada gratuita de carreras,";
+		mes "entonces, por favor visite el billete";
+		mes "Ayudante, acabo de marcar";
+		mes "tu ubicación en tu Mini-Map.";
 		viewpoint 1,67,45,2,0xCE6300;
 		next;
 		break;
 	}
 	mes "[Game Guide]";
-	mes "Thank you, and";
-	mes "I hope you enjoy";
-	mes "your time here in the";
+	mes "Gracias, y";
+	mes "Espero que disfrutes";
+	mes "tu tiempo aquí en el";
 	mes "Monster Racing Arena.";
 	close;
 }
@@ -1014,157 +1015,157 @@ OnInit:
 ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 	if (!ein_medal01) {
 		mes "[Ei'felle]";
-		mes "Curses! We need to deliver";
-		mes "what our customers ordered,";
-		mes "but we've been making nothing";
-		mes "but shipshod products! If we";
-		mes "only had that metal, we could";
-		mes "pump up our product quality!";
+		mes "¡Debemos entregarnos!";
+		mes "lo que nuestros clientes pidieron,";
+		mes "pero no hemos estado haciendo nada";
+		mes "pero productos de la nave!";
+		mes "sólo teníamos ese metal, podríamos";
+		mes "¡Desciende nuestra calidad de producto!";
 		next;
-		select("What metal are you talking about?");
+		select("¿De qué metal hablas?");
 		mes "[Ei'felle]";
-		mes "There's a small village";
-		mes "at the outskirts of the";
+		mes "Hay un pequeño pueblo";
+		mes "en las afueras de la";
 		mes "Schwarzwald Republic that";
 		mes "gives these special medals";
-		mes "that are made of this metal";
-		mes "which we desperately need...";
+		mes "que están hechos de este metal";
+		mes "que necesitamos desesperadamente...";
 		next;
 		mes "[Ei'felle]";
-		mes "We've sent one of our best";
-		mes "guildsmen to get some of those";
-		mes "medals for us, but he hasn't";
+		mes "Hemos enviado uno de nuestros mejores";
+		mes "los hombres de los gremios para conseguir algunos de esos";
+		mes "medallas para nosotros, pero no tienes";
 		mes "reported back to us quite yet.";
-		mes "I'm getting pretty anxious...";
+		mes "Me estoy poniendo muy ansioso...";
 		next;
 		mes "[Ei'felle]";
-		mes "I mean, we need a whole";
-		mes "lot of that metal to fill out";
-		mes "our orders and finish our";
+		mes "Quiero decir, necesitamos un todo";
+		mes "mucho de ese metal para llenar";
+		mes "nuestras órdenes y terminar nuestras";
 		mes "manufacturing research,";
-		mes "but so far, none of us have";
-		mes "been able to get any medals...";
+		mes "pero hasta ahora, ninguno de nosotros tienes";
+		mes "ha sido capaz de conseguir cualquier medalla...";
 		next;
 		if (countitem("Marvelous_Medal")) {//7515
 			mes "["+ strcharinfo(0) +"]";
-			mes "Oh! Are you talking";
-			mes "about the medals that";
-			mes "they give as rewards in";
-			mes "the Monster Race Arena?";
-			mes "I have some of those.";
+			mes "¿Estás hablando?";
+			mes "sobre las medallas que";
+			mes "dan como recompensas en";
+			mes "¿El Monster Race Arena?";
+			mes "Tengo algunas de esas.";
 			next;
 			mes "[Ei'felle]";
-			mes "Huh? Show them to me...";
-			mes "Yes! That's exactly what";
-			mes "we need! Would you please";
-			mes "donate your medals so that we";
-			mes "can finally make some quality";
-			mes "products for our customers?";
+			mes "Muéstramelos...";
+			mes "Sí, eso es exactamente lo que";
+			mes "¡Necesitamos!";
+			mes "donar tus medallas para que nosotros";
+			mes "puedes finalmente hacer algo de calidad";
+			mes "productos para nuestros clientes?";
 			next;
 			callsub S_Reward;
 			end;
 		}
 		mes "[Ei'felle]";
-		mes "If you happen to obtain any";
-		mes "medals from the Monster";
-		mes "Race Arena in Hugel, then";
-		mes "please bring some of them";
-		mes "to me. I'll be sure to repay";
-		mes "you for your kindness...";
+		mes "Si tú consigue algo";
+		mes "medallas del Monstruo";
+		mes "Race Arena en Hugel, entonces";
+		mes "por favor, trae algunos de ellos";
+		mes "A mí me aseguraré de pagarle";
+		mes "por tu bondad...";
 		close;
 	} else if (ein_medal01 < 500) {
 		mes "[Ei'felle]";
-		mes "Oh, how have you been?";
-		mes "Thank you so much for";
-		mes "donating so many medals,";
-		mes "they've been helpful in my";
-		mes "research. Still, I need more";
-		mes "and more of them everyday...";
+		mes "¿Cómo has estado?";
+		mes "Muchas gracias por";
+		mes "donando tantas medallas,";
+		mes "han sido útiles en mi";
+		mes "investigación, pero necesito más";
+		mes "y más de ellos todos los días...";
 		next;
 		if (countitem("Marvelous_Medal")) {
 			mes "[Ei'felle]";
-			mes "The other Blacksmith";
-			mes "Guildsmen are doing their";
+			mes "El otro herrero";
+			mes "Los culpables están haciendo sus";
 			mes "best to collect Prize Medals";
-			mes "in Hugel, but they keep failing";
-			mes "to win them! If you have any";
-			mes "medals, then may I have some?";
+			mes "en Hugel, pero siguen fallando";
+			mes "si tienes algo";
+			mes "medallas, ¿me das algo?";
 			next;
 			callsub S_Reward;
 			end;
 		}
 		mes "[Ei'felle]";
-		mes "If you happen to obtain any";
-		mes "medals from the Monster";
-		mes "Race Arena in Hugel, then";
-		mes "please bring some of them";
-		mes "to me. I'll be sure to repay";
-		mes "you for your kindness...";
+		mes "Si tú consigue algo";
+		mes "medallas del Monstruo";
+		mes "Race Arena en Hugel, entonces";
+		mes "por favor, trae algunos de ellos";
+		mes "A mí me aseguraré de pagarle";
+		mes "por tu bondad...";
 		close;
 	}
 	if (!checkweight("Knife",1)) {//1201
 		mes "[Ei'felle]";
-		mes "Goodness, you're carrying";
-		mes "so many things with you!";
-		mes "You'd better put some of";
+		mes "Dios, estás cargando.";
+		mes "¡Muchas cosas contigo!";
+		mes "Será mejor que pongas algo de";
 		mes "it away in Kafra Storage";
-		mes "before you're overwhelmed";
-		mes "by the bulk of your items!";
+		mes "antes de que te desbordes";
+		mes "¡por la mayor parte de tus artículos!";
 		close;
 	}
 	if (ein_medal01 > 499 && ein_medal01 < 1500) {
 		if (ein_medal01 < 1000) {
 			mes "[Ei'felle]";
-			mes "Ah, welcome back! I've finally";
-			mes "made a breakthrough in my";
-			mes "metal research! Look, I've";
-			mes "developed this Glittering";
-			mes "Jacket! It's lightweight and";
-			mes "very durable, you see?";
+			mes "¡Bienvenido!";
+			mes "hizo un avance en mi";
+			mes "¡Miren, tengo una investigación de metales!";
+			mes "desarrolló este Glittering";
+			mes "Es ligero y ligero.";
+			mes "muy durable, ¿ves?";
 			next;
 			mes "[Ei'felle]";
-			mes "I wouldn't be able to have";
-			mes "completed this without your";
-			mes "help. Now, would you like to";
-			mes "receive this Glittering Jacket";
-			mes "as my way of repaying you?";
+			mes "No podría haber sido capaz de";
+			mes "completó esto sin su";
+			mes "Ahora, ¿te gustaría ayudar?";
+			mes "recibir esta chaqueta de Glittering";
+			mes "¿Como mi manera de pagarte?";
 			next;
-			if (select("Accept:Wait for Further Development") == 1) {
+			if (select("Accept:Esperar un desarrollo ulterior") == 1) {
 				callsub S_BonusReward,500,2319;//Glittering_Clothes
 				end;
 			}
 			mes "[Ei'felle]";
-			mes "Ah, I see. You'd rather wait";
-			mes "until we develop something";
-			mes "more to your liking. In that";
-			mes "case, would you please donate";
-			mes "more medals to my research?";
-			mes "We're always low on them...";
+			mes "Ah, ya veo, preferirías esperar.";
+			mes "hasta que desarrollemos algo";
+			mes "más a tu gusto, en eso";
+			mes "caso, por favor dona";
+			mes "¿Más medallas a mi investigación?";
+			mes "Siempre estamos bajo en ellos...";
 			next;
 		} else if (ein_medal01 < 1500) {
 			mes "[Ei'felle]";
-			mes "Oh, you're back!";
-			mes "Thanks to all the medals";
-			mes "that you've donated, I'm now";
+			mes "¡Oh, has vuelto!";
+			mes "Gracias a todas las medallas";
+			mes "que has donado, ahora estoy";
 			mes "able to manufacture a set";
 			mes "of slotted armor imbued";
-			mes "with a property of your choice.";
+			mes "con una propiedad de tu elección.";
 			next;
 			mes "[Ei'felle]";
-			mes "If you'd like, I can repay you";
-			mes "now by creating a set of slotted elemental armor for you, or we";
-			mes "can wait for you to donate more";
-			mes "medals until I can develop";
-			mes "something else for you.";
+			mes "Si quieres, puedo pagarte.";
+			mes "ahora creando un conjunto de armadura elemental ranurada para tú, o nosotros";
+			mes "puedes esperar a que tú done más";
+			mes "medallas hasta que pueda desarrollar";
+			mes "algo más para ti.";
 			next;
-			switch(select("Accept Armor:Can I have something else?:Wait for Further Development")) {
+			switch(select("Accept Armor:¿Puedo tener algo más?:Esperar un desarrollo ulterior")) {
 				case 1:
 					mes "[Ei'felle]";
-					mes "I can manufacture one set of";
-					mes "slotted Armor imbued with the";
+					mes "Puedo fabricar un conjunto de";
+					mes "Armadura ranurado imbued con";
 					mes "Fire, Earth, Wind, or Water";
-					mes "property. Which property would";
-					mes "you like your armor to have?";
+					mes "propiedad, qué propiedad.";
+					mes "¿Te gusta que tengas tu armadura?";
 					next;
 					switch(select("Fire Property:Earth Property:Wind Property:Water Property")) {
 						case 1: callsub S_BonusReward,1000,2345; end;// Flame_Sprits_Armor_
@@ -1175,69 +1176,69 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 				case 2:
 					mes "[Ei'felle]";
 					mes "Something else...?";
-					mes "Oh, you must mean";
-					mes "the Glittering Jacket that";
-					mes "I developed earlier. After";
-					mes "all, I have any other items";
-					mes "to offer you for now...";
+					mes "Oh, debes significar";
+					mes "la chaqueta de la que brilla";
+					mes "Me desarrollé antes.";
+					mes "Tengo otros artículos";
+					mes "para ofrecerte por ahora...";
 					next;
 					callsub S_BonusReward,500,2319;
 					end;
 				case 3:
 					mes "[Ei'felle]";
-					mes "Ah, I see. You'd rather wait";
-					mes "until we develop something";
-					mes "more to your liking. In that";
-					mes "case, would you please donate";
-					mes "more medals to my research?";
-					mes "We're always low on them...";
+					mes "Ah, ya veo, preferirías esperar.";
+					mes "hasta que desarrollemos algo";
+					mes "más a tu gusto, en eso";
+					mes "caso, por favor dona";
+					mes "¿Más medallas a mi investigación?";
+					mes "Siempre estamos bajo en ellos...";
 					next;
 					break;
 			}
 		}
 		if (countitem("Marvelous_Medal")) {
 			mes "[Ei'felle]";
-			mes "The other Blacksmith";
-			mes "Guildsmen are doing their";
+			mes "El otro herrero";
+			mes "Los culpables están haciendo sus";
 			mes "best to collect Prize Medals";
-			mes "in Hugel, but they keep failing";
-			mes "to win them! If you have any";
-			mes "medals, then may I have some?";
+			mes "en Hugel, pero siguen fallando";
+			mes "si tienes algo";
+			mes "medallas, ¿me das algo?";
 			next;
 			callsub S_Reward;
 			end;
 		}
 		mes "[Ei'felle]";
-		mes "If you happen to obtain any";
-		mes "medals from the Monster";
-		mes "Race Arena in Hugel, then";
-		mes "please bring some of them";
-		mes "to me. I'll be sure to repay";
-		mes "you for your kindness...";
+		mes "Si tú consigue algo";
+		mes "medallas del Monstruo";
+		mes "Race Arena en Hugel, entonces";
+		mes "por favor, trae algunos de ellos";
+		mes "A mí me aseguraré de pagarle";
+		mes "por tu bondad...";
 		close;
 	} else if (ein_medal01 > 1499) {
 		mes "[Ei'felle]";
-		mes "Ah, you're back! I've";
-		mes "extracted all the metal";
-		mes "from the medals you've";
-		mes "given me, and I think I have";
-		mes "enough to create a Level 4";
-		mes "Weapon. Isn't that incredible?";
+		mes "¡Has vuelto!";
+		mes "extraído todo el metal";
+		mes "de las medallas que tienes";
+		mes "me dio, y creo que he";
+		mes "lo suficiente para crear un nivel 4";
+		mes "¿No es increíble?";
 		next;
 		mes "[Ei'felle]";
-		mes "If you like, I can create";
-		mes "one of these weapons for you";
-		mes "as my way of repaying you for";
-		mes "your help. What do you think?";
+		mes "Si quieres, puedo crear";
+		mes "una de estas armas para ti";
+		mes "como mi manera de pagarte por";
+		mes "tu ayuda. ¿Qué piensas?";
 		next;
-		if (select("Yes, I want a Level 4 Weapon.:Can I have something else?") == 2) {
+		if (select("Sí, quiero un arma de nivel 4.:¿Puedo tener algo más?") == 2) {
 			mes "[Ei'felle]";
 			mes "Something else?";
-			mes "Oh, alright then, would";
-			mes "you like to have a Glittering";
+			mes "Oh, bien, entonces, ¿podrías?";
+			mes "te gusta tener un Glittering";
 			mes "Jacket, or a set of slotted";
-			mes "elemental Armor? Please go";
-			mes "ahead and make your choice~";
+			mes "Armadura elemental, por favor, vete.";
+			mes "adelante y hacer tu elección ~";
 			next;
 			switch (select("Glittering Jacket:Fire Property Armor:Earth Property Armor:Wind Property Armor:Water Property Armor:Cancel")) {
 				case 1: callsub S_BonusReward,500,2319; end;
@@ -1251,10 +1252,10 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 		setarray .@type$, "Dagger","One Handed Sword","Two Handed Sword","Axe","Mace","Bow","Staff","Book","Spear","Katar","Knuckle","Whip","Musical Instrument";
 		.@m = select( implode(.@type$,":") ) - 1;
 		mes "[Ei'felle]";
-		mes "So you'd like to have a";
+		mes "Así que te gustaría tener un";
 		mes .@type$[.@m]+"? Please choose";
 		mes "which Level 4 Weapon";
-		mes "that you want me to create.";
+		mes "que quieres que crea.";
 		next;
 		switch(.@m) {
 			case 0:
@@ -1317,46 +1318,46 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 	}
 	
 S_Reward:
-	if (select("Sure:No") == 2) {
+	if (select("Seguro.:No") == 2) {
 		mes "[Ei'felle]";
-		mes "Oh, alright...";
-		mes "Still, I really need";
-		mes "those medals, so if you";
-		mes "change your mind, please";
-		mes "come back as soon as you can.";
+		mes "Oh, bien...";
+		mes "Aún así, realmente necesito";
+		mes "esas medallas, así que si tú";
+		mes "cambia de opinión, por favor";
+		mes "Vuelve tan pronto como puedas.";
 		emotion ET_CRY;
 		close;
 	}
 	mes "[Ei'felle]";
-	mes "Oh, thank you so much!";
-	mes "I can use the metal in those";
-	mes "medals to produce some high";
-	mes "quality products. Now, how";
-	mes "shall I repay you for giving me";
-	mes "some of your Prize Medals?";
+	mes "¡Muchas gracias!";
+	mes "Puedo usar el metal en esos";
+	mes "medallas para producir algunos altos";
+	mes "productos de calidad.";
+	mes "Te pagaré por darme";
+	mes "¿Un poco de tus premios?";
 	next;
-	switch(select("Base Experience:Job Experience:No, I'm just glad to help.:How's your research progressing?")) {
+	switch(select("Base Experience:Job Experience:No, me alegro de ayudar.:¿Cómo va progresando tu investigación?")) {
 		case 1:
 			mes "[Ei'felle]";
-			mes "You just want to improve";
-			mes "yourself, huh? Well, I dunno";
-			mes "if you want to get stronger,";
-			mes "smarter, or faster, but I can";
-			mes "coach you on some visualization if you like. Now, relax with me~";
+			mes "Sólo quieres mejorar";
+			mes "Bueno, no lo sé.";
+			mes "si quieres ser más fuerte,";
+			mes "más inteligente o más rápido, pero puedo";
+			mes "Entrena en alguna visualización si quieres.";
 			mes "physical development.";
 			next;
 			mes "[Ei'felle]";
-			mes "Focus... and believe.";
-			mes "Believe that you are";
-			mes "becoming what you want";
-			mes "to be! B-believe... with";
-			mes "all of your freakin' heart!";
+			mes "Céntrate... y cree.";
+			mes "Cree que eres";
+			mes "convirtiéndose en lo que quieres";
+			mes "creer...";
+			mes "¡Todo tu corazón de mierda!";
 			emotion ET_HUK, playerattached();
 			emotion ET_HUK;
 			next;
 			mes "[Ei'felle]";
-			mes "*Phew* How's that?";
-			mes "Now do you see the";
+			mes "*Phew* ¿Cómo es eso?";
+			mes "Ahora ve tú el";
 			mes "power of hope?";
 			delitem 7515,1; //Marvelous_Medal
 			if (checkre(3)) {
@@ -1397,29 +1398,29 @@ S_Reward:
 			close;
 		case 2:
 			mes "[Ei'felle]";
-			mes "You want to become more";
-			mes "competent in your job? Um...";
-			mes "Alright, we can do that. Just";
-			mes "meditate with me, and we'll go";
-			mes "do some imagery work together.";
-			mes "I'm real good at this you know.";
+			mes "Quieres ser más";
+			mes "¿Competente en tu trabajo?";
+			mes "Muy bien, podemos hacer eso.";
+			mes "meditar conmigo, y nos iremos";
+			mes "algunas imágenes trabajan juntas.";
+			mes "Soy muy bueno en esto que sabes.";
 			next;
 			mes "[Ei'felle]";
-			mes "J-just... visualize";
-			mes "yourself... being...";
+			mes "J-sólo... visualiza";
+			mes "tú... siendo...";
 			mes "t-totally... awesome!";
-			mes "You've gotta see it, and";
-			mes "you've gotta feel it in your";
-			mes "freakin' heart and mind!";
+			mes "Tienes que verlo, y";
+			mes "tienes que sentirlo en tu";
+			mes "¡El corazón y la mente!";
 			emotion ET_HUK, playerattached();
 			emotion ET_HUK;
 			next;
 			mes "[Ei'felle]";
 			mes "Yeap, it doesn't matter";
-			mes "if it's real or imagined...";
-			mes "Your mind will work on";
-			mes "whatever you feed it.";
-			mes "Placebos and psychosomatic symptoms-- it all ties together.";
+			mes "si es real o imaginado...";
+			mes "Tu mente funcionará en";
+			mes "lo que sea que lo alimentas.";
+			mes "Placebos y síntomas psicosomáticos... todo se une.";
 			delitem 7515,1; //Marvelous_Medal
 			if (checkre(3)) {
 				if (Class == Job_Novice) {
@@ -1505,121 +1506,121 @@ S_Reward:
 			close;
 		case 3:
 			mes "[Ei'felle]";
-			mes "What th--?! You sure";
-			mes "you don't want anything?";
-			mes "Hm, well, I think it's kind";
-			mes "of bad karma if I don't give";
-			mes "you anything in return, so...";
-			mes "Think of something. Quick.";
+			mes "¿Qué...?";
+			mes "¿No quieres nada?";
+			mes "Bueno, creo que es amable.";
+			mes "de mal karma si no doy";
+			mes "todo a cambio, así que...";
+			mes "Piensa en algo, rápido.";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "Er, just use the medals";
-			mes "to further your manufacturing";
-			mes "research, and then you can";
-			mes "pay me back if your develop";
-			mes "something new. It's, um, like";
-			mes "an investment in your work!";
+			mes "Usa las medallas.";
+			mes "para mejorar tu fabricación";
+			mes "investigación, y entonces tú puedes";
+			mes "devuélveme si tu desarrollo";
+			mes "algo nuevo, es como...";
+			mes "¡Una inversión en tu trabajo!";
 			next;
 			mes "[Ei'felle]";
 			mes "Yeah... Yeah.";
-			mes "Okay, I see where";
-			mes "you're coming from.";
-			mes "That's pretty smart.";
-			mes "Okay, I'll repay you when";
-			mes "we develop something new!";
+			mes "Bien, veo dónde";
+			mes "Vienes de aquí.";
+			mes "Eso es muy inteligente.";
+			mes "Vale, te lo devolveré cuando";
+			mes "¡desarrollamos algo nuevo!";
 			next;
 			mes "[Ei'felle]";
-			mes "Anyway, I need as many";
-			mes "medals as I can get as";
-			mes "soon as I can. How many";
-			mes "medals do you think you";
-			mes "can give me right now?";
+			mes "De todos modos, necesito tantos";
+			mes "medallas como puedo conseguir como";
+			mes "Tan pronto como pueda.";
+			mes "medallas ¿crees que eres";
+			mes "¿Me puedes dar ahora?";
 			next;
-			switch(select("Take them all.:How about this much?:No, I changed my mind.")) {
+			switch(select("Llévenlos a todos.:¿Qué tal esto?:No, cambié de opinión.")) {
 			case 1:
 				mes "[Ei'felle]";
-				mes "Th-thank you!";
-				mes "Thank you so much!";
-				mes "Your help will greatly";
-				mes "advance my research,";
-				mes "and I promise to repay";
-				mes "you as soon as I can!";
+				mes "¡Gracias!";
+				mes "¡Muchas gracias!";
+				mes "Tu ayuda será grande";
+				mes "adelantar mi investigación,";
+				mes "y prometo pagar";
+				mes "¡tú tan pronto como pueda!";
 				.@medals = countitem("Marvelous_Medal");
 				delitem 7515, .@medals; //Marvelous_Medal
 				ein_medal01 += .@medals;
 				close;
 			case 2:
 				mes "[Ei'felle]";
-				mes "Alright, please enter the";
-				mes "number of medals that";
-				mes "you're willing to give me.";
-				mes "Please don't enter any";
-				mes "number greater than 100.";
+				mes "Bien, por favor, entra en el";
+				mes "número de medallas que";
+				mes "Estás dispuesto a darme.";
+				mes "Por favor, no entres en ninguno";
+				mes "número mayor de 100.";
 				next;
 				while(1) {
 					input .@input;
 					if (!.@input) {
 						mes "[Ei'felle]";
-						mes "Aw, so you've decided";
-						mes "to cancel? Well, it's your";
-						mes "choice, but I'm still so";
-						mes "disappointed. Please come";
-						mes "back if you change your mind...";
+						mes "Así que has decidido";
+						mes "¿Para cancelar?";
+						mes "elección, pero aún así.";
+						mes "Por favor, ven.";
+						mes "si cambias de opinión...";
 						close;
 					} else if (.@input < 1 || .@input > 100) {
 						mes "[Ei'felle]";
-						mes "Remember, you can only";
-						mes "enter a number from 1 to 100.";
-						mes "If you want to give me more";
-						mes "medals, then perhaps you";
-						mes "should just give them all to me~";
+						mes "Recuerda, sólo puedes";
+						mes "Introduzca un número de 1 a 100.";
+						mes "Si quieres darme más";
+						mes "medallas, entonces quizás tú";
+						mes "los que le dan a todos los demás";
 						next;
 					} else break;
 				}
 				if (countitem("Marvelous_Medal") < .@input) {
 					mes "[Ei'felle]";
-					mes "I'm sorry, but I don't";
-					mes "think you have that many";
-					mes "medals with you. Make sure";
-					mes "that you offer me an amount of";
-					mes "medals that you actually have.";
+					mes "Lo siento, pero no lo hago.";
+					mes "¿Crees que tienes tantos?";
+					mes "medallas contigo.";
+					mes "que me ofreces una cantidad de";
+					mes "medallas que realmente tienes.";
 					emotion ET_SMILE;
 					close;
 				} else {
 					mes "[Ei'felle]";
-					mes "Th-thank you!";
-					mes "Thank you so much!";
-					mes "Your help will greatly";
-					mes "advance my research,";
-					mes "and I promise to repay";
-					mes "you as soon as I can!";
+					mes "¡Gracias!";
+					mes "¡Muchas gracias!";
+					mes "Tu ayuda será grande";
+					mes "adelantar mi investigación,";
+					mes "y prometo pagar";
+					mes "¡tú tan pronto como pueda!";
 					delitem 7515, .@input; //Marvelous_Medal
 					ein_medal01 += .@input;
 					close;
 				}
 			case 3:
 				mes "[Ei'felle]";
-				mes "Oh, alright...";
-				mes "Still, I really need";
-				mes "those medals, so if you";
-				mes "change your mind, please";
-				mes "come back as soon as you can.";
+				mes "Oh, bien...";
+				mes "Aún así, realmente necesito";
+				mes "esas medallas, así que si tú";
+				mes "cambia de opinión, por favor";
+				mes "Vuelve tan pronto como puedas.";
 				close;
 			}
 		case 4:
 			mes "[Ei'felle]";
-			mes "Well, I've been able to";
+			mes "Bueno, he sido capaz de";
 			mes "create a Glittering Jacket";
-			mes "using the medals that you've";
-			mes "brought to me. But I just know";
-			mes "I can make something better";
-			mes "if you'd bring me more!";
+			mes "usando las medallas que has usado";
+			mes "pero lo sé.";
+			mes "Puedo hacer algo mejor";
+			mes "¡Si me trajieras más!";
 			next;
 			mes "[Ei'felle]";
-			mes "As of now, I have the metal";
-			mes "from ^FF0000"+ ein_medal01 +"^000000 Prizes Medals that";
-			mes "you've donated to me. The more";
-			mes "that you bring, the closer I can get to making a new breakthrough!";
+			mes "A partir de ahora, tengo el metal";
+			mes "^FF0000"+ ein_medal01 +"^000000 Prizes Medals that";
+			mes "Me has donado.";
+			mes "que traes, ¡a medida puedo llegar a hacer un nuevo avance!";
 			close;
 	}
 
@@ -1627,76 +1628,76 @@ S_BonusReward:
 	mes "[Ei'felle]";
 	.@arg1 = getarg(1);
 	if (.@arg1 == 2319) {
-		mes "Do you really want";
-		mes "this "+getitemname(.@arg1)+"?";
-		mes "You may want to forego this";
+		mes "¿De verdad quieres?";
+		mes "esto"+getitemname(.@arg1)+"?";
+		mes "Puedes que quieras renunciar a esto.";
 		mes "reward in favor of getting";
 		mes "something better later...";
 	} else if (.@arg1 == 2345 || .@arg1 == 2347 || .@arg1 == 2349 || .@arg1 == 2351) {
-		mes "Are you sure that you want";
-		mes "to accept this set of slotted";
-		if (.@arg1 == 2345) mes "Fire property Armor? If you do,";
-		else if (.@arg1 == 2351) mes "Earth property Armor? If you do,";
-		else if (.@arg1 == 2349) mes "Wind property Armor? If you do,";
-		else if (.@arg1 == 2347) mes "Water property Armor? If you do,";
-		mes "I'll need more medals from you";
-		mes "to make further advancements";
-		mes "in my manufacturing research.";
+		mes "¿Estás seguro de que quieres?";
+		mes "para aceptar este conjunto de ranurado";
+		if (.@arg1 == 2345) mes "¿Armas de propiedad de fuego?";
+		else if (.@arg1 == 2351) mes "¿Armadura de propiedad de la Tierra?";
+		else if (.@arg1 == 2349) mes "¿Armas de propiedad eólica?";
+		else if (.@arg1 == 2347) mes "¿Agua de propiedad Armor?";
+		mes "Necesitaré más medallas de ti.";
+		mes "para avanzar más";
+		mes "en mi investigación de fabricación.";
 	} else {
-		mes "So you wish to have a";
+		mes "Así que deseas tener un";
 		mes getitemname(.@arg1)+"? If you choose";
-		mes "to have this Level 4 Weapon,";
-		mes "I'll need to melt many of the";
-		mes "medals that you've donated";
+		mes "para tener este arma de nivel 4,";
+		mes "Voy a necesitar derretir a muchos de los";
+		mes "medallas que has donado";
 		mes "to me. Shall we proceed?";
 	}
 	next;
 	if (select("Decline:Accept") == 1) {
 		mes "["+ strcharinfo(0) +"]";
-		mes "W-wait, I changed my";
-		mes "mind. Would it be fine";
-		mes "if I asked you to give";
+		mes "Espera, he cambiado mi";
+		mes "mente. ¿Estaría bien?";
+		mes "si te pido que te des";
 		mes "me a reward later?";
 		next;
 		mes "[Ei'felle]";
 		if (getiteminfo( .@arg1, ITEMINFO_TYPE ) == IT_ARMOR) {
 			mes "Of course, of course.";
-			mes "Remember, if you donate";
-			mes "more medals to me, then";
-			mes "I'll be able to create items";
-			mes "of higher quality for you~";
+			mes "Recuerda, si donas";
+			mes "más medallas para mí, entonces";
+			mes "Seré capaz de crear objetos";
+			mes "de alta calidad para tú~";
 		} else {
-			mes "I don't think I can develop";
-			mes "anything better than these Level 4 Weapons, but after making";
-			mes "such a big investment, you should decide on what you want carefully.";
+			mes "No creo que pueda desarrollarme.";
+			mes "algo mejor que estas armas de nivel 4, pero después de hacer";
+			mes "una inversión tan grande, tú debes decidir sobre lo que quieres cuidadosamente.";
 		}
 		close;
 	}
 	mes "[Ei'felle]";
 	if (.@arg1 == 2319) {
-		mes "Here you are, I trust that";
-		mes "this "+getitemname(.@arg1)+" will";
-		mes "serve you well. Thank you";
-		mes "for your help, and I hope that";
-		mes "you'll continue to donate your";
-		mes "medals for my metal research~";
+		mes "Aquí tienes, confío en que";
+		mes "esto"+getitemname(.@arg1)+" will";
+		mes "Gracias.";
+		mes "por tu ayuda, y espero que";
+		mes "seguirás donando tu";
+		mes "medallas para mi investigación de metal ~";
 	} else if (.@arg1 == 2345 || .@arg1 == 2347 || .@arg1 == 2349 || .@arg1 == 2351) {
-		mes "Great choice! I'm sure";
-		if (.@arg1 == 2345) mes "that this set of slotted Fire";
-		else if (.@arg1 == 2351) mes "that this set of slotted Earth";
-		else if (.@arg1 == 2349) mes "that this set of slotted Wind";
-		else if (.@arg1 == 2347) mes "that this set of slotted Water";
-		mes "property Armor will serve you";
-		mes "well. Thank you for your help,";
-		mes "and if you get more medals,";
-		mes "please donate them to me~";
+		mes "¡Gran elección!";
+		if (.@arg1 == 2345) mes "que este conjunto de Fuego ranurado";
+		else if (.@arg1 == 2351) mes "que este conjunto de la Tierra ranurada";
+		else if (.@arg1 == 2349) mes "que este conjunto de viento ranurado";
+		else if (.@arg1 == 2347) mes "que este conjunto de agua ranurada";
+		mes "propiedad Armor le servirá";
+		mes "Gracias por tu ayuda,";
+		mes "y si consigues más medallas,";
+		mes "Por favor, dámelos a mí.";
 	} else {
-		mes "Once again, I'd like to";
-		mes "thank you for providing";
-		mes "me with all of those medals.";
-		mes "I imagine it must have been";
-		mes "difficult. In any case, I would";
-		mes "appreciate your continued help~";
+		mes "Una vez más, me gustaría";
+		mes "gracias por proporcionar";
+		mes "Con todas esas medallas.";
+		mes "Me imagino que debió haber sido";
+		mes "en cualquier caso, yo lo haría";
+		mes "aprecia tu ayuda continuada";
 	}
 	ein_medal01 -= getarg(0);
 	getitem .@arg1,1;
@@ -1707,60 +1708,60 @@ hugel,71,83,4	script	Wayne	900,{
 	if (!checkweight("Knife",1)) {
 		mes "[Wayne]";
 		mes "Hold on a second...";
-		mes "If you want to exchange";
-		mes "your Prize Medals for items,";
-		mes "you'd better free up more space";
-		mes "in your Inventory first. Why don't you use your Kafra Storage?";
+		mes "Si quieres cambiar";
+		mes "tus medallas de premios para los artículos,";
+		mes "Será mejor que liberes más espacio";
+		mes "En tu Inventario primero. ¿Por qué no usas tu almacenamiento Kafra?";
 		close;
 	}
 	mes "[Wayne]";
-	mes "Hello, there! Ever wonder";
-	mes "what you could do with all";
-	mes "the Prize Medals you can win";
-	mes "in Monster Race Arena? You";
-	mes "can donate them in Einbroch";
-	mes "to the Blacksmith Guild...";
+	mes "Hola, ¿no te has preguntado?";
+	mes "lo que podrías hacer con todo";
+	mes "las medallas de premios que puedes ganar";
+	mes "¿En Monster Race Arena?";
+	mes "puedes donarlas en Einbroch";
+	mes "a la Hermana de la Herrera...";
 	next;
 	mes "[Wayne]";
-	mes "...Or you can exchange them";
-	mes "for items, right here and right";
-	mes "now, with me. As always, the";
-	mes "choice is really up to you.";
+	mes "...o puedes cambiarlos";
+	mes "para artículos, aquí y derecho";
+	mes "Ahora, conmigo, como siempre, el";
+	mes "La elección depende de ti.";
 	next;
 	if (select("Prize Medal Exchange:Cancel") == 2) {
 		mes "[Wayne]";
-		mes "Well, just keep in mind";
-		mes "that you can always come";
-		mes "to me to trade in your Prize";
-		mes "Medals for consumable items.";
-		mes "That guy in Einbroch? Not sure";
-		mes "what he'd give you for them...";
+		mes "Bueno, ten en cuenta";
+		mes "que siempre puedes venir";
+		mes "para mí el comercio de tu Premio";
+		mes "Medallas para artículos consumibles.";
+		mes "¿Ese tipo de Einbroch?";
+		mes "lo que te daría por ellos...";
 		next;
 		mes "[Wayne]";
-		mes "All I know is that he";
+		mes "Todo lo que sé es que él";
 		mes "needs a whole lot of medals";
-		mes "for the work that he's doing.";
-		mes "Still, I hear that he just may";
-		mes "make your donations worth";
-		mes "all your effort, you know?";
+		mes "por el trabajo que hace.";
+		mes "Aún así, he oído que puedes ser";
+		mes "hacer que tus donaciones valgan";
+		mes "todo tu esfuerzo, ¿sabes?";
 		close;
 	}
 	if (!checkweight("Jellopy",550)) {
 		mes "[Wayne]";
 		mes "Hold on a second...";
-		mes "If you want to exchange";
-		mes "your Prize Medals for items,";
-		mes "you'd better free up more space";
-		mes "in your Inventory first. Why don't you use your Kafra Storage?";
+		mes "Si quieres cambiar";
+		mes "tus medallas de premios para los artículos,";
+		mes "Será mejor que liberes más espacio";
+		mes "En tu Inventario primero. ¿Por qué no usas tu almacenamiento Kafra?";
 		close;
 	} else {
 		mes "[Wayne]";
-		mes "Now, how many Prize Medals";
-		mes "would you like to exchange?";
-		mes "It doesn't take a genius to";
-		mes "figure out that you can get";
-		mes "more valuable items by trading";
-		mes "more Prize Medals at a time.";
+		mes "Ahora, ¿cuántas medallas de premios";
+		mes "¿Te gustaría cambiar?";
+		mes "No se necesitas un genio";
+		mes "averiguar que puedes";
+		mes "artículos más valiosos por el comercio";
+		mes "más medallas de premios a la vez.";
 		next;
 		setarray .@pm, 1,3,7,8,16,25,42,59;
 		.@total_pm = getarraysize(.@pm);
@@ -1802,27 +1803,27 @@ hugel,71,83,4	script	Wayne	900,{
 				break;
 		}
 		mes "[Wayne]";
-		mes "Now, please choose";
-		mes "which of the following item";
-		mes "sets that you'd like to receive";
-		mes "in exchange for "+.@pm[.@m]+" Prize Medal."+((getarraysize(.@item_array)<3)?" Well, we have only 1 set, but...":"");
+		mes "Ahora, por favor elija";
+		mes ", que figura en el siguiente tema";
+		mes "conjuntos que te gustaría recibir";
+		mes "a cambio de"+.@pm[.@m]+" Prize Medal."+((getarraysize(.@item_array)<3)?" Well, we have only 1 set, but...":"");
 		next;
 		.@m2 = ( select(.@items$) -1 ) *2;
 		if (countitem("Marvelous_Medal") < .@pm[.@m]) {
 			mes "[Wayne]";
-			mes "Hey, you don't have";
-			mes "enough Prize Medals with";
-			mes "you. Go and get some more";
-			mes "if you want to exchange";
-			mes "them with me for anything.";
+			mes "Oye, no tienes";
+			mes "suficientes medallas de premios con";
+			mes "Tú, ve a buscar más";
+			mes "si quieres cambiar";
+			mes "ellos conmigo por cualquier cosa.";
 			close;
 		}
 		mes "[Wayne]";
-		mes "There you go~";
-		mes "Thanks for using my";
-		mes "service, and I hope that";
-		mes "you come visit me again";
-		mes "soon. Enjoy the monster";
+		mes "Ahí tienes.";
+		mes "Gracias por usar mi";
+		mes "servicio, y espero que";
+		mes "vuelve a visitarme.";
+		mes "Disfruta del monstruo.";
 		mes "races, fair adventurer~";
 		delitem 7515,.@pm[.@m];// Marvelous_Medal
 		getitem .@item_array[.@m2], .@item_array[(.@m2+1)];
@@ -1834,51 +1835,51 @@ hugel,71,83,4	script	Wayne	900,{
 //============================================================
 airplane,246,47,1	script	Eocatt#decoy01	878,{
 	mes "[Eocatt]";
-	mes "There's an old, humble";
-	mes "village on the outskirts of";
-	mes "the Schwarzwald Republic.";
-	mes "It was just a tiny blip on the";
-	mes "map until they opened up";
-	mes "their Monster Race Arena!";
+	mes "Hay un viejo, humilde";
+	mes "aldea en las afueras de";
+	mes "la República Schwarzwald.";
+	mes "Era sólo un pequeño blip en el";
+	mes "mapa hasta que se abrieron";
+	mes "¡Tus Monster Race Arena!";
 	next;
 	mes "[Eocatt]";
-	mes "If you win wagers on the";
-	mes "monster race games, you'll";
-	mes "be rewarded with these Prize";
-	mes "Medals that are made of some";
-	mes "really rare metal. I hear this metal's in demand in Einbroch...";
+	mes "Si ganas apuestas en el";
+	mes "Juegos de carreras monstruo, tú va a";
+	mes "ser recompensado con este Premio";
+	mes "Medallas que están hechas de algunas";
+	mes "Me parece que este metal está en demanda en Einbroch...";
 	next;
 	mes "[Eocatt]";
-	mes "Right, right...";
-	mes "I remember now, the";
-	mes "town was named Hugel.";
-	mes "I'm sure there's other fun";
-	mes "things to do there, but I'm sure that the Race Arena is a must!";
+	mes "Bien, bien...";
+	mes "Ahora recuerdo, el";
+	mes "La ciudad se llamaba Hugel.";
+	mes "Estoy seguro de que hay otra diversión";
+	mes "cosas que hacer ahí, pero estoy seguro de que el Race Arena es un deber!";
 	close;
 }
 
 hugel,85,93,5	script	Mudie#dummy01	866,{
 	mes "[Mudie]";
-	mes "The Monster Races";
-	mes "are probably the biggest";
-	mes "attraction here in Hugel.";
-	mes "We don't have much else";
-	mes "going on here, I'm afraid.";
+	mes "Las carreras de monstruos";
+	mes "probablemente el más grande";
+	mes "atracción aquí en Hugel.";
+	mes "No tenemos mucho más.";
+	mes "- ...y ahora, me temo.";
 	next;
 	mes "[Mudie]";
-	mes "If you want to go visit";
-	mes "the Monster Race Arena,";
-	mes "just head towards the";
+	mes "Si quieres ir a visitar";
+	mes "el Monster Race Arena,";
+	mes "sólo diríjase hacia el";
 	mes "7 'o clock direction on";
-	mes "your Mini-Map, and look for";
-	mes "the hill surrounded by a fence.";
+	mes "tu Mini-Map, y buscar";
+	mes "la colina rodeada de una cerca.";
 	next;
 	mes "[Mudie]";
-	mes "You should find the arena";
-	mes "somewhere around that area.";
-	mes "Anyway, if you want to wager";
-	mes "or just watch the races, just";
-	mes "ask one of the Eckar brothers. I hope you enjoy our little town~";
+	mes "Deberías encontrar la arena.";
+	mes "En algún lugar alrededor de esa zona.";
+	mes "De todos modos, si quieres apostar";
+	mes "o sólo mirar las carreras, sólo";
+	mes "Pregúntale a uno de los hermanos Eckar. Espero que disfrutes de nuestra pequeña ciudad";
 	close;
 }
 
@@ -1888,78 +1889,78 @@ hugel,85,93,5	script	Mudie#dummy01	866,{
 p_track01,27,47,5	script	Drunkard#single	853,{
 	mes "[Familiar Drunkard]";
 	mes "Grrr...! ^333333*Hiccup*^000000";
-	mes "I just gotta win this";
-	mes "next game! I hafta do it!";
-	mes "Hey, you! Which number is";
-	mes "your lucky number? Huh?";
+	mes "Sólo tengo que ganar esto.";
+	mes "¡Lo hago yo!";
+	mes "¡Oye, tú!";
+	mes "¿Tu número de suerte?";
 	next;
 	mes "["+ strcharinfo(0) +"]";
 	mes "I, er...";
 	next;
 	mes "[Familiar Drunkard]";
-	mes "C'mon, I need your";
+	mes "Vamos, necesito tu";
 	mes "lucky number cuz I ran";
-	mes "out of mine! Tell me!";
-	mes "Tell me! ^333333*Hiccup~*^000000";
+	mes "¡Dime!";
+	mes "^333333¡Dime! *Hiccup~*";
 	close;
 }
 
 p_track01,69,31,1	script	Blacksmith Guildsman#sin	107,{
 	mes "[Blacksmith Guildsman]";
-	mes "How can this be so hard?";
-	mes "Why can't I win at least";
+	mes "¿Cómo puedes ser tan difícil?";
+	mes "¿Por qué no puedo ganar al menos?";
 	mes "one of these races? Argh!";
-	mes "I can't go back until I get";
+	mes "No puedo volver hasta que llegue.";
 	mes "at least one Prize Medal!";
 	next;
 	mes "[Blacksmith Guildsman]";
-	mes "Yeah, I've been assigned";
-	mes "by the Einbroch Factory to";
-	mes "get some Prize Medals since";
-	mes "they're made of this rare medal. But it looks like they picked";
-	mes "the wrong guy for this job...";
+	mes "Sí, me han asignado.";
+	mes "por la fábrica Einbroch a";
+	mes "obtener algunas medallas de premios desde";
+	mes "Están hechos de esta rara medalla, pero parece que han elegido";
+	mes "el tipo equivocado para este trabajo...";
 	next;
 	mes "[Blacksmith Guildsman]";
-	mes "I mean, I've been here";
-	mes "forever and I haven't won";
-	mes "anything yet! Hey, do me";
-	mes "a favor and give any extra";
-	mes "Prize Medals you might have";
-	mes "to the Einbroch Factory, okay?";
+	mes "Quiero decir, he estado aquí";
+	mes "para siempre y no he ganado";
+	mes "¡Hazme algo!";
+	mes "un favor y dar cualquier extra";
+	mes "Medallas de premios que podrías haber";
+	mes "a la fábrica de Einbroch, ¿de acuerdo?";
 	close;
 }
 
 p_track01,45,42,3	script	Absent Minded Man#single	881,{
 	mes "[Absent Minded Man]";
-	mes "Say, are you here to bet";
-	mes "on the monster races? I've";
-	mes "come all the way here, just";
-	mes "because some strange man";
-	mes "asked me to win medals. It's";
-	mes "the only reason I'm in Hugel...";
+	mes "Diga, ¿está tú aquí para apostar";
+	mes "¿En las carreras de monstruos?";
+	mes "Ven aquí, sólo";
+	mes "porque un hombre extraño";
+	mes "Me pidió que ganara medallas.";
+	mes "la única razón por la que estoy en Hugel...";
 	next;
 	mes "[Absent Minded Man]";
-	mes "But I've made more than";
-	mes "100 wagers, and haven't won";
-	mes "any of them! I mean, if I bet";
-	mes "on the same monster 6 times,";
-	mes "I should win at least once,";
-	mes "right? What's going on?!";
+	mes "Pero he hecho más que";
+	mes "100 apuestas, y no han ganado";
+	mes "Quiero decir, si apuesto";
+	mes "en el mismo monstruo 6 veces,";
+	mes "Debería ganar al menos una vez,";
+	mes "¿Qué está pasando?";
 	close;
 }
 
 hugel,5,5,3	script	Monster Race Manager	868,{
 	callfunc "F_GM_NPC";
 	mes "[Monster Race Manager]";
-	mes "I can activate and";
-	mes "deactivate the Arena";
-	mes "Entry NPCs for the Single";
-	mes "and Dual Monster Races.";
+	mes "Puedo activar y";
+	mes "desactivar la Arena";
+	mes "Entrada NPCs para el Único";
+	mes "y carreras de doble monstruo.";
 	next;
 	.@select = select("Single Race Entry - ON:Dual Race Entry - ON:Single Race Entry - OFF:Dual Race Entry - OFF");
 	mes "[Monster Race Manager]";
-	mes "Please enter";
-	mes "the password.";
+	mes "Por favor, ingrese";
+	mes "la contraseña.";
 	next;
 	.@i = callfunc("F_GM_NPC",1854,0,0,2000);
 	if (.@i == -2) {
@@ -1972,22 +1973,22 @@ hugel,5,5,3	script	Monster Race Manager	868,{
 		mes "[Monster Race Manager]";
 		switch(.@select) {
 		case 1:
-			mes "The Single Monster";
-			mes "Race Entry NPC is ON.";
+			mes "El Monstruo Único";
+			mes "La entrada de la raza NPC está encendida.";
 			donpcevent "Eckar Ellebird#single::OnEnable";
 			close;
 		case 2:
-			mes "The Dual Monster";
-			mes "Race Entry NPC is ON.";
+			mes "El Monstruo Dual";
+			mes "La entrada de la raza NPC está encendida.";
 			close;
 		case 3:
-			mes "The Single Monster";
-			mes "Race Entry NPC is OFF.";
+			mes "El Monstruo Único";
+			mes "La entrada de la raza NPC es OFF.";
 			donpcevent "Eckar Ellebird#single::OnDisable";
 			close;
 		case 4:
-			mes "The Dual Monster";
-			mes "Race Entry NPC is OFF.";
+			mes "El Monstruo Dual";
+			mes "La entrada de la raza NPC es OFF.";
 			close;
 		}
 	}
