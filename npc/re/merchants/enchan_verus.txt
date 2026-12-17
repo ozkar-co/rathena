@@ -12,7 +12,7 @@
 // Charleston
 verus04,69,108,5	script	Charleston en masa#1	4_F_CHARLESTON01,{
 	if (!checkweight(1201,1) || (MaxWeight - Weight) < 1000) {
-		mes "^ff0000Tienescarried too many items, please reduce it and come back later.^000000";
+		mes "^ff0000Llevas demasiados objetos; reduce la carga y vuelve más tarde.^000000";
 		close;
 	}
 	cutin "dalle01.bmp",2;
@@ -785,7 +785,7 @@ verus04,71,106,5	script	Charleston en masa#2	4_F_CHARLESTON01,{
 
 verus04,63,112,4	script	Charleston en masa#3	4_F_CHARLESTON01,{
 	if (!checkweight(1201,1) || (MaxWeight - Weight) < 1000) {
-		mes "^ff0000Tienescarried too many items, please reduce it and come back later.^000000";
+		mes "^ff0000Llevas demasiados objetos; reduce la carga y vuelve más tarde.^000000";
 		close;
 	}
 	cutin "dalle03.bmp",2;
@@ -1028,7 +1028,7 @@ verus04,161,222,4	script	Abuelo chatarra	1_M_HOF,{
 verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 	disable_items;
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 10000) {
-		mes "^ff0000Tienescarried too many items, please reduce it and come back later.^000000";
+		mes "^ff0000Llevas demasiados objetos; reduce la carga y vuelve más tarde.^000000";
 		close;
 	}
 	if (isbegin_quest(12368) < 2) {
@@ -1062,9 +1062,9 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 	case 2:
 		setarray .@id[0],20773,15128; // Excelion_Wing, Excelion_Suit
 		mes "[PLUTO 09]";
-		mes "Production equipment needs ^0000ff10 Huge Metal Scrap and 5 Old Fuel^000000.";
+		mes "El equipo de producción necesita ^0000ff10 Chatarra Metálica Enorme y 5 Combustible Viejo^000000.";
 		next;
-		switch( select( "Deja.", "Making the " + getitemname(.@id[0]), "Making the " + getitemname(.@id[1]) ) ) {
+		switch( select( "Dejar.", "Fabricar " + getitemname(.@id[0]), "Fabricar " + getitemname(.@id[1]) ) ) {
 		case 1:
 			mes "^0000ffDinosaurs miró a la foto aquí después de permanecer un poco cerrado. ^000000";
 			close;
@@ -1077,7 +1077,7 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 		}
 		if (countitem(6961) < 10 || countitem(6962) < 5) {
 			mes "[PLUTO 09]";
-			mes "Ya he hablado de las necesidades del equipo de producción ^0000ff10" + getitemname(6961) + " and 5 " + getitemname(6962) + "^000000, you don't have enough.";
+			mes "Ya te hablé de lo que necesita el equipo de producción: ^0000ff10 " + getitemname(6961) + " y 5 " + getitemname(6962) + "^000000; no tienes suficiente.";
 			close;
 		}
 		specialeffect EF_SPELLBREAKER;
@@ -1090,11 +1090,11 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 	case 3:
 		while(1) {
 			if (countitem(6962) < 5)
-				.@string$ = "^aaaaaaInsufficient fuel for making design drawings.^000000";
+				.@string$ = "^aaaaaaCombustible insuficiente para hacer planos de diseño.^000000";
 			else
-				.@string$ = "Production design (^ff0000 success rate 30%^000000)";
+				.@string$ = "Diseño de producción (^ff0000 tasa de éxito 30%^000000)";
 			mes "[PLUTO 09]";
-			mes "Si me das 5" + getitemname(6962) + ", I can do the production of design drawings look!";
+			mes "Si me das 5 " + getitemname(6962) + ", ¡puedo fabricar planos de diseño!";
 			mes "----------";
 			mes "^0000ffPequeño dinosaurio corriendo en la pantalla. ^000000";
 			next;
@@ -1165,21 +1165,21 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 	disable_items;
 	if (checkweight(1201,1) == 0 || (MaxWeight - Weight) < 10000) {
-		mes "^ff0000Tienescarried too many items, please reduce it and come back later.^000000";
+		mes "^ff0000Llevas demasiados objetos; reduce la carga y vuelve más tarde.^000000";
 		close;
 	}
 	switch( isbegin_quest(12368) ) {
 	case 0:
 		mes "Pantalla LCD borrosa puede estar asustada o feliz e intensa temblor, quizás debido a la falta de poder y no puede completar la presentación.";
 		next;
-		if (select( "Sólo ignóralo.", "Press every button." ) == 1) {
-			mes "It may be a pre-scrap robot that is common everywhere and doesn't require much attention.";
+		if (select( "Solo ignóralo.", "Pulsar todos los botones." ) == 1) {
+			mes "Tal vez sea un robot casi de chatarra, común en todas partes, y no merezca mucha atención.";
 			close;
 		}
 		mes "[?????]";
 		mes "¡Hola! Soy MARS 01, un robot de exploración. Actualmente, he entrado en modo hibernación para ahorrar energía. Las funciones conexas se establecen como sigue.";
 		next;
-		if (select( "Interrupción de la máquina", "Supply of fuel" ) == 1) {
+		if (select( "Interrumpir la máquina", "Suministrar combustible" ) == 1) {
 			mes "El robot vuelve a entrar en modo de hibernación después de un sonido débil.";
 			close;
 		}
@@ -1193,17 +1193,17 @@ verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 	case 1:
 		if (countitem(6962) < 1) {
 			mes "[MARS 01]";
-			mes "Si encuentra 1" + getitemname(6962) + ", please insert the fuel into the mouth of the bottom of the screen, so you can lift the hibernation mode.";
+			mes "Si encuentras 1 " + getitemname(6962) + ", inserta el combustible en la boca de la parte inferior de la pantalla para salir del modo hibernación.";
 			close;
 		}
 		mes "Tal vez nos quedamos sin energía cuando fuimos a buscar combustible. ¿Deberíamos poner el combustible?";
 		next;
-		if (select( "Deja.", "Put in the fuel" ) == 1) {
+		if (select( "Dejar.", "Poner el combustible" ) == 1) {
 			mes "El viejo robot puede estar sin energía y no responder en absoluto.";
 			close;
 		}
 		mes "Cuando se pone el combustible, se abre la pantalla de sonido.";
-		npctalk "Whoa, whoa! ¡Se mueve!", "Abuelo chatarra";
+		npctalk "¡Ey, ey! ¡Se mueve!", "Abuelo chatarra";
 		next;
 		mes "[MARS 01]";
 		mes "Iniciar el sistema de inspección y confirmar el daño de cada parte.";
