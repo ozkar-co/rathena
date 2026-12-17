@@ -127,7 +127,7 @@ OnAgitBreak:
 
 	// Refresh castle data, disable Kafra and reset Invest information.
 	donpcevent strnpcinfo(0)+"::OnRecvCastle";
-	disablenpc "Empleada Kafra#"+strnpcinfo(2);
+	disablenpc "Kafra Staff#"+strnpcinfo(2);
 	for( set .@i, CD_INVESTED_ECONOMY; .@i <= CD_ENABLED_KAFRA; set .@i, .@i+1 ) {
 		SetCastleData strnpcinfo(2), .@i, 0;
 	}
@@ -160,7 +160,7 @@ OnGuildBreak:
 	if (strnpcinfo(0) == "Gld_Agit_Manager") end;
 	// Kill guardians, disable the Kafra, and set owner to 0.
 	killmonster strnpcinfo(2),"Guardian#"+strnpcinfo(2)+"::OnGuardianDied";
-	disablenpc "Empleada Kafra#"+strnpcinfo(2);
+	disablenpc "Kafra Staff#"+strnpcinfo(2);
 	SetCastleData strnpcinfo(2),CD_GUILD_ID,0;
 	// Wait before refreshing guild information.
 	sleep 7000;
@@ -278,7 +278,7 @@ OnRecvCastle:
 		}
 		donpcevent "Agit#"+strnpcinfo(2)+"::OnStartArena";
 		// Disable Empleada Kafra...
-		disablenpc "Empleada Kafra#"+strnpcinfo(2);
+		disablenpc "Kafra Staff#"+strnpcinfo(2);
 		end;
 	}
 	else {
@@ -310,14 +310,14 @@ OnRecvCastle:
 		// And load purchased Guardian in castles.
 		donpcevent "Guardian#"+strnpcinfo(2)+"::OnSpawnGuardians";
 		// And display Kafra if purchased.
-		if (GetCastleData(strnpcinfo(2),CD_ENABLED_KAFRA) < 1) disablenpc "Empleada Kafra#"+strnpcinfo(2);
+		if (GetCastleData(strnpcinfo(2),CD_ENABLED_KAFRA) < 1) disablenpc "Kafra Staff#"+strnpcinfo(2);
 	}
 	end;
 }
 
 // WoE : Guild Kafras
 //============================================================
--	script	Empleada Kafra#woe::Kafra Staff#woe	-1,{
+-	script	Empleada Kafra#woe::guildkafra	-1,{
 
 	set .@GID,GetCastleData(strnpcinfo(2),CD_GUILD_ID);
 
@@ -345,7 +345,7 @@ OnRecvCastle:
 	cutin "kafra_01",2;
 	if (getcharid(2) == .@GID) {
 		mes "[Empleada Kafra]";
-		mes "Bienvenido. ^ff0000' + GetGuildName(.@GID) + '^000000 Miembro.";
+		mes "Bienvenido. ^ff0000" + GetGuildName(.@GID) + "^000000 Miembro.";
 		mes "La Corporación Kafra estará contigo a donde vayas.";
 		next;
 		switch (select("Usar Almacén:Usar el servicio de teletransporte:Alquilar un Carrito:Cancelar")) {
@@ -466,7 +466,7 @@ OnRecvCastle:
 
 // WoE : Castle Managers
 //============================================================
--	script	Mayordomo#cm::Castle Manager#cm	-1,{
+-	script	Mayordomo#cm::cm	-1,{
 
 	set .@GID,GetCastleData(strnpcinfo(2),CD_GUILD_ID);
 
@@ -850,7 +850,7 @@ OnRecvCastle:
 				mes "Ella trabajó duro en mi opinión. Fue una buena decisión conservarla.";
 				close;
 			}
-			disablenpc "Empleada Kafra#"+strnpcinfo(2);
+			disablenpc "Kafra Staff#"+strnpcinfo(2);
 			SetCastleData strnpcinfo(2),CD_ENABLED_KAFRA,0;
 			mes "["+strnpcinfo(1)+"]";
 			mes "....";
@@ -874,7 +874,7 @@ OnRecvCastle:
 				close;
 			}
 			set Zeny, Zeny - 10000;
-			enablenpc "Empleada Kafra#"+strnpcinfo(2);
+			enablenpc "Kafra Staff#"+strnpcinfo(2);
 			SetCastleData strnpcinfo(2),CD_ENABLED_KAFRA,1;
 			mes "["+strnpcinfo(1)+"]";
 			mes "Obtuvimos un contrato con la oficina principal de kafra y contratamos a un empleado Kafra.";
@@ -918,7 +918,7 @@ OnRecvCastle:
 
 // WoE : Guild Dungeon Entrances
 //============================================================
--	script	Palanca#gd::Lever#gd	-1,{
+-	script	Palanca#gd::gdlever	-1,{
 
 	set .@GID,GetCastleData(strnpcinfo(2),CD_GUILD_ID);
 

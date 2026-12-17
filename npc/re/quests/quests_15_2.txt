@@ -35,7 +35,7 @@ moc_para01,133,170,4	script	Cmdte. Arquien#e152a1::Commander Arquien#e152a1	4_F_
 		if (ep15_1_atnad == 1) {
 			mes "[Comandante Arquien]";
 			cutin "Arquien_n_atnad01.bmp",2;
-			mes "Oh, eres ese famoso' + strcharinfo(0) + '?";
+			mes "Oh, eres ese famoso" + strcharinfo(0) + "?";
 			mes "Debería ofrecerte un poco de té o algo, pero no tengo té.";
 			mes "Lo siento por eso.";
 			next;
@@ -699,7 +699,7 @@ lhz_in01,267,257,5	script	Secretaria jefe#e152i01::Chief Secretary#e152i01	4_M_T
 		mes "En realidad, no hay mucho cambio en el trabajo real.";
 		mes "Ah también...";
 		mes "Por trabajar diligentemente como miembro del equipo de excavación Atnad..";
-		mes "' + strcharinfo(0) + 'Te daré una pequeña recompensa.";
+		mes "" + strcharinfo(0) + "Te daré una pequeña recompensa.";
 		getexp 4500000,3000000;
 		ep15_1_atnad = 34;
 		next;
@@ -1769,50 +1769,50 @@ verus03,167,257,5	script	Ctrl. Damhw#atnd02::Access Controller Damhw#atnd02	4_M_
 
 	switch( isbegin_quest(7641) ) {
 	case 0:
-		mes "[' + .@npc_name$ + ']";
+		mes "[" + .@npc_name$ + "]";
 		mes "Lo siento, solo se permite el acceso a los miembros autorizados del equipo de excavación.";
 		mes "Si trabajas duro con tu equipo de excavación actual, el permiso llegará.";
 		close;
 	case 1:
-		mes "[' + .@npc_name$ + ']";
+		mes "[" + .@npc_name$ + "]";
 		mes "Este lugar solo puede ser accesado por miembros permitidos.";
 		mes "¿De dónde vienes?";
 		next;
 		if (select("I am coming from the atnad excavation", "Why am I prohibited?") == 1) {
-			mes "[' + .@npc_name$ + ']";
+			mes "[" + .@npc_name$ + "]";
 			mes "Ah. Eres miembro del equipo de excavación de Atnad.";
 			mes "Sí, te he confirmado en la lista.";
 			mes "Se permite el acceso de excavadoras atnadas.";
 			next;
 			select("¿Por qué está prohibido el acceso?");
 		}
-		mes "[' + .@npc_name$ + ']";
+		mes "[" + .@npc_name$ + "]";
 		mes "La ciudad de Verus está dividida en cuatro grandes secciones.";
 		mes "¿Sabías?";
 		next;
-		mes "[' + .@npc_name$ + ']";
+		mes "[" + .@npc_name$ + "]";
 		mes "Las áreas actualmente abiertas son el pueblo y la plaza.";
 		mes "Aunque se desconoce la razón, este lugar ha sido cerrado y prohibido.";
 		next;
-		mes "[' + .@npc_name$ + ']";
+		mes "[" + .@npc_name$ + "]";
 		mes "Durante investigaciones corporativas independientes antes del reclutamiento de excavadoras,";
 		mes "descubrimos que hubo una gran explosión aquí y para verificar la seguridad del área,";
 		mes "se necesitaba un período de inspección.";
 		next;
-		mes "[' + .@npc_name$ + ']";
+		mes "[" + .@npc_name$ + "]";
 		mes "Este es un lugar actualmente no visto como un gran riesgo aparte del terreno peligroso y la posibilidad de";
 		mes "siendo atacado por máquinas como la plaza, por lo que el acceso está limitado solo al equipo de excavación.";
 		next;
-		mes "[' + .@npc_name$ + ']";
+		mes "[" + .@npc_name$ + "]";
 		mes "Tenga en cuenta que el permiso también incluye la zona conectada al oeste.";
 		next;
-		mes "[' + .@npc_name$ + ']";
+		mes "[" + .@npc_name$ + "]";
 		mes "De todos modos, ya que se te permite entrar libremente de ahora en adelante.";
 		mes "¡Entonces espero que haya buenos resultados!";
 		completequest 7641;// Access Permitted (note : player can enter in verus01 without this quest)
 		close;
 	case 2:
-		mes "[' + .@npc_name$ + ']";
+		mes "[" + .@npc_name$ + "]";
 		mes "¿Cómo va la investigación y la indagación?";
 		mes "Las máquinas en el área restringida son bastante peligrosas, así que por favor tenga cuidado.";
 		close;
@@ -3408,7 +3408,7 @@ un_bk_q,93,168,4	script	Dr.Fresa#EP15.2MR	4_F_BERRYTEA,{
 			next;
 			input(.@num,1,99);
 			mes "[Lona Fresa]";
-			mes "' + .@num + '¿Personas dices?";
+			mes "" + .@num + "¿Personas dices?";
 			next;
 			emotion 20;
 			mes "[Lona Fresa]";
@@ -3435,7 +3435,7 @@ un_bk_q,93,168,4	script	Dr.Fresa#EP15.2MR	4_F_BERRYTEA,{
 			input(.@num,1,99);
 			if (.@num != ep15_2_memory) {
 				mes "[Lona Fresa]";
-				mes "' + .@num + '¿Personas dices?";
+				mes "" + .@num + "¿Personas dices?";
 				next;
 				mes "[Lona Fresa]";
 				mes "¿Eso es extraño? Según la lista, ellos nunca han estado en ese número.";
@@ -3551,7 +3551,7 @@ un_bk_q,213,303,4	script	Bioing. de gira#EP15.2MR::Bioengineer Touring#EP15.2MR	
 			.@r = rand(19,22);
 			ep15_2_memory = .@r;
 			mes "[Ingeniero de bioingeniería de gira]";
-			mes "Hemos confirmado ^FF0000' + .@r + ' ^000000Los bioingenieros han sobrevivido, incluyéndome a mí.";
+			mes "Hemos confirmado ^FF0000" + .@r + " ^000000Los bioingenieros han sobrevivido, incluyéndome a mí.";
 			next;
 			mes "[Ingeniero de bioingeniería de gira]";
 			mes "¡Oh, sí! Dile al Dr. Fresa que los Bioingenieros están utilizando tecnología de aceleración del crecimiento para la producción de alimentos según las Directrices de Situación de Emergencia.";
@@ -3567,7 +3567,7 @@ un_bk_q,213,303,4	script	Bioing. de gira#EP15.2MR::Bioengineer Touring#EP15.2MR	
 				close;
 			}
 			mes "[Ingeniero de bioingeniería de gira]";
-			mes "Hemos confirmado ^FF0000' + ep15_2_memory + ' ^000000Los bioingenieros han sobrevivido, incluyéndome a mí.";
+			mes "Hemos confirmado ^FF0000" + ep15_2_memory + " ^000000Los bioingenieros han sobrevivido, incluyéndome a mí.";
 			next;
 			mes "[Ingeniero de bioingeniería de gira]";
 			mes "¡Oh, sí! Dile al Dr. Fresa que los Bioingenieros están utilizando tecnología de aceleración del crecimiento para la producción de alimentos según las Directrices de Situación de Emergencia.";
@@ -3669,7 +3669,7 @@ un_bk_q,82,323,2	script	Mecánico Al#EP15.2MR::Mechanician Al#EP15.2MR	4_M_REPAIR
 		case 3:
 			if (isbegin_quest(5348) == 1) {
 				mes "[Mecánico Al]";
-				mes "^FF0000' + ep15_2_memory + '^000000Los mecánicos han sobrevivido.";
+				mes "^FF0000" + ep15_2_memory + "^000000Los mecánicos han sobrevivido.";
 				next;
 				mes "[Mecánico Al]";
 				mes "Dile a Fresa, Fress o como sea que se llame, que los Mecanicianos están inspeccionando los sistemas mecánicos en el refugio antiaéreo.";
@@ -3767,8 +3767,8 @@ un_bk_q,82,323,2	script	Mecánico Al#EP15.2MR::Mechanician Al#EP15.2MR	4_M_REPAIR
 				ep15_2_memory = 1;
 			else
 				ep15_2_memory = 0;
-			mes "[' + strcharinfo(0) + ']";
-			mes "' + .@string$ + '";
+			mes "[" + strcharinfo(0) + "]";
+			mes "" + .@string$ + "";
 			next;
 			emotion 57;
 			mes "[Mecánico Al]";
@@ -3825,10 +3825,10 @@ un_bk_q,347,217,4	script	Jefe remodelación#EP15.2MR::Facilities manager Remodeli
 			.@r = rand(25,29);
 			ep15_2_memory = .@r;
 			mes "[Administrador de instalaciones Remodelación]";
-			mes "De todos modos, el número actual de nosotros, los gerentes de instalaciones de EE. UU., es ^FF0000' + .@r + '^000000.";
+			mes "De todos modos, el número actual de nosotros, los gerentes de instalaciones de EE. UU., es ^FF0000" + .@r + "^000000.";
 			next;
 			mes "[Administrador de instalaciones Remodelación]";
-			mes "Podría haber algunos otros que estén escondidos en algún lugar, pero por ahora hay ^FF0000' + .@r + '^000000.";
+			mes "Podría haber algunos otros que estén escondidos en algún lugar, pero por ahora hay ^FF0000" + .@r + "^000000.";
 			next;
 			mes "[Administrador de instalaciones Remodelación]";
 			mes "Dile a Fresa de camino que los gerentes de instalaciones están inspeccionando las instalaciones en sus áreas asignadas porque las instalaciones de refugio antibombas realmente no se han utilizado.";
@@ -3836,7 +3836,7 @@ un_bk_q,347,217,4	script	Jefe remodelación#EP15.2MR::Facilities manager Remodeli
 		case 3:
 			if (isbegin_quest(5349) == 1) {
 				mes "[Administrador de instalaciones Remodelación]";
-				mes "El número actual de gerentes de instalaciones es ^FF0000' + ep15_2_memory + '^000000.";
+				mes "El número actual de gerentes de instalaciones es ^FF0000" + ep15_2_memory + "^000000.";
 				next;
 				mes "[Administrador de instalaciones Remodelación]";
 				mes "Dile a Fresa que los gerentes de instalaciones están inspeccionando las instalaciones en sus áreas asignadas porque las instalaciones de refugio antiaéreo realmente no se han utilizado.";
@@ -3953,7 +3953,7 @@ un_bk_q,86,121,4	script	Esp. Karsten#EP15.2MR::Chemical Substance Specialist Kar
 			.@r = rand(8,12);
 			ep15_2_memory = .@r;
 			mes "[Especialista en Sustancias Químicas Karsten]";
-			mes "Número total de Especialistas en Sustancias Químicas es ^FF0000' + .@r + '^000000. Maldita sea, mucho menos.";
+			mes "Número total de Especialistas en Sustancias Químicas es ^FF0000" + .@r + "^000000. Maldita sea, mucho menos.";
 			next;
 			mes "[Especialista en Sustancias Químicas Karsten]";
 			mes "¡Ah! Dígale a Fresa que estamos buscando sustancias peligrosas dentro del refugio antiaéreo según el protocolo de emergencia.";
@@ -3964,7 +3964,7 @@ un_bk_q,86,121,4	script	Esp. Karsten#EP15.2MR::Chemical Substance Specialist Kar
 		case 3:
 			if (isbegin_quest(5350) == 1) {
 				mes "[Especialista en Sustancias Químicas Karsten]";
-				mes "Número total de Especialistas en Sustancias Químicas es ^FF0000' + ep15_2_memory + '^000000.";
+				mes "Número total de Especialistas en Sustancias Químicas es ^FF0000" + ep15_2_memory + "^000000.";
 				next;
 				mes "[Especialista en Sustancias Químicas Karsten]";
 				mes "Dile a Fresa que aunque quedan solo unos pocos, estamos revisando si hay sustancias peligrosas dentro del refugio antiaéreo.";
@@ -6144,8 +6144,8 @@ un_bk_q,248,258,2	script	Avent. Dally#EP15.2MR::Adventurer Dally#EP15.2MR	4_F_SI
 
 // GM NPC
 sec_in02,17,13,4	script	Ayudante Brigan#1::Brigan Helper#1	4_F_HUWOMAN,{
-	mes "El problema actual de Brigan es' + ep15_2_brigan + ' ,";
-	mes "Número es' + ep15_2_brigan + ' .";
+	mes "El problema actual de Brigan es" + ep15_2_brigan + " ,";
+	mes "Número es" + ep15_2_brigan + " .";
 	next;
 	switch( select( "Setitem", "Task", "Initialization" ) ) {
 	case 1:
@@ -6153,7 +6153,7 @@ sec_in02,17,13,4	script	Ayudante Brigan#1::Brigan Helper#1	4_F_HUWOMAN,{
 		next;
 		switch( select( "Brigan", "Girlfriend" ) ) {
 		case 1:
-			mes "El valor de brigan es' + ep15_2_brigan + '.";
+			mes "El valor de brigan es" + ep15_2_brigan + ".";
 			next;
 			switch( select( "+1", "-1", "Initialization" ) ) {
 			case 1:
@@ -6171,7 +6171,7 @@ sec_in02,17,13,4	script	Ayudante Brigan#1::Brigan Helper#1	4_F_HUWOMAN,{
 				close;
 			}
 		case 2:
-			mes "El valor de una novia es' + ep15_2_brigan + '.";
+			mes "El valor de una novia es" + ep15_2_brigan + ".";
 			next;
 			switch( select( "+1", "-1", "Cancel", "Task start (5)" ) ) {
 			case 1:

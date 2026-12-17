@@ -711,14 +711,14 @@ function	script	Magic_Book_Essence	{
 		progressbar "ffff00",4;
 		delitem .@item_req,.@req_amount;
 		if (rand(2)) {
-			mes "Has usado"+ callfunc('F_InsertPlural',.@req_amount,getitemname(.@item_req)) +"crear^999900"+ getarg(3) +"Esencia^000000.";
+			mes "Has usado"+ callfunc("F_InsertPlural",.@req_amount,getitemname(.@item_req)) +"crear^999900"+ getarg(3) +"Esencia^000000.";
 			next;
 			mes "^008800The"+getarg(3)+"La esencia durará permanentemente, a menos que haya un problema.^000000";
 			completequest getarg(0);
 			specialeffect2 EF_LORD;
 			close;
 		}
-		mes "^008888Has fallado en refinar la esencia usando"+ callfunc('F_InsertPlural',.@req_amount,getitemname(.@item_req)) +".^000000";
+		mes "^008888Has fallado en refinar la esencia usando"+ callfunc("F_InsertPlural",.@req_amount,getitemname(.@item_req)) +".^000000";
 		close;
 	}
 	if (checkquest(getarg(0)) == 2) {

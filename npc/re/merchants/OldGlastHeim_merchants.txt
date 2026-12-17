@@ -81,7 +81,7 @@ glast_01,210,273,5	script	Mayordomo de Hugin#pa0829::Hugin's Butler#pa0829	1_F_0
 	}
 	setarray .@type$[0], "Strength", "Intelligence", "Agility", "Vitality", "Dexterity", "Lucky";
 	mes "[El mayordomo de Hugin]";
-	mes "¿Estás seguro de comprar Temporal ^FF0000' + .@type$[.@s] + '^000000 Boots? There's no refunds.";
+	mes "¿Estás seguro de comprar Temporal ^FF0000" + .@type$[.@s] + "^000000 Boots? There's no refunds.";
 	next;
 	if (select( "Piensa de nuevo", "Sí, I am sure." ) == 1) {
 		mes "[El mayordomo de Hugin]";
@@ -183,8 +183,8 @@ glast_01,212,273,4	script	Mago de Hugin#pa0829::Hugin's Magician#pa0829	1_F_01,{
 		if (.@card[3] == 0) {// 4th slot 1st try enchanting
 			.@cost = .@enchant_cost[0];
 			mes "[El Mago de Hugin]";
-			mes "Quieres encantar ^0000FF' + .@equip_name$ + '^000000?";
-			mes "Para el primer encantador, necesitas ^0000FF' + .@cost + '^000000 Coagulated Spell items.";
+			mes "Quieres encantar ^0000FF" + .@equip_name$ + "^000000?";
+			mes "Para el primer encantador, necesitas ^0000FF" + .@cost + "^000000 Coagulated Spell items.";
 			next;
 			.@s = select( "Quit", "Fighting Spirit", "Archery", "Spell", "Vitality", "Attack Speed", "Lucky" ) - 2;
 			if (.@s == -1) {
@@ -213,13 +213,13 @@ glast_01,212,273,4	script	Mago de Hugin#pa0829::Hugin's Magician#pa0829	1_F_01,{
 			if (.@enchant_num == 4) {
 				.@card[2] = callfunc("F_Rand",4875,4876,4877,4878,4879,4880);// Bear's_Power, Runaway_Magic, Speed_Of_Light, Muscle_Fool, Hawkeye, Lucky_Day
 				.@string$ = "^990000Bonus effect ^000000 upgrade.";
-				mes "4a ranura ya se actualiza a la opción final. ¿Te gustaría un efecto de bonificación al azar para la tercera ranura? Necesitas ^0000ff' + .@cost + '^000000 Coagulated Spell items.";
+				mes "4a ranura ya se actualiza a la opción final. ¿Te gustaría un efecto de bonificación al azar para la tercera ranura? Necesitas ^0000ff" + .@cost + "^000000 Coagulated Spell items.";
 			}
 			else {
 				.@number = .@enchant_num + 1;
 				.@card[3] = getd( ".@enchant_" + (.@enchant_num+1) + "[" + .@enchant_type + "]" );
 				.@string$ = "enchant number ^630000" + .@number + "^000000.";
-				mes "Encantador' + .@equip_name$ + '^000000's 4th slot as ^0000FF' + .@number + '^000000 level effect. Requires ^0000FF' + .@cost + '^000000 Coagulated Spell items.";
+				mes "Encantador" + .@equip_name$ + "^000000's 4th slot as ^0000FF" + .@number + "^000000 level effect. Requires ^0000FF" + .@cost + "^000000 Coagulated Spell items.";
 			}
 			next;
 			if (select("Quit","Effect Upgrade!") == 1) {
@@ -230,7 +230,7 @@ glast_01,212,273,4	script	Mago de Hugin#pa0829::Hugin's Magician#pa0829	1_F_01,{
 		}
 		if (countitem(6608) < .@cost) {
 			mes "[El Mago de Hugin]";
-			mes "Hmm, te estás perdiendo' + (.@cost - countitem(6608)) + ' Coagulated Spell items. Go get more, and then we can talk about more enchants.";
+			mes "Hmm, te estás perdiendo" + (.@cost - countitem(6608)) + " Coagulated Spell items. Go get more, and then we can talk about more enchants.";
 			close;
 		}
 		specialeffect2 EF_REPAIRWEAPON;
@@ -365,7 +365,7 @@ glast_01,184,283,4	script	Maestro magia oscura#pa082::Dark magic master#pa082	1_
 		mes "Deberías preguntarle al maestro mágico de Hugin todas las cosas básicas. Quiero una conversación más profunda sobre el trabajo.";
 		next;
 		mes "[Maestro mágico oscuro]";
-		mes "Necesito 4 artículos. ^0000ff' + callfunc('F_InsertComma',.@cost_zeny) + ', ' + getitemname(.@polluted_id) + ', ' + getitemname(.@coagulated_id) + ', Temporal Boots(Socket) Series^000000. If you don't have any of these, I cannot help you.";
+		mes "Necesito 4 artículos. ^0000ff" + callfunc("F_InsertComma",.@cost_zeny) + ", " + getitemname(.@polluted_id) + ", " + getitemname(.@coagulated_id) + ", Temporal Boots(Socket) Series^000000. If you don't have any of these, I cannot help you.";
 		next;
 		mes "[Maestro mágico oscuro]";
 		mes "It's my small hobby.. To enchant Socketed Temporal Boots using polluted and coagulated spell.";
@@ -435,7 +435,7 @@ glast_01,184,283,4	script	Maestro magia oscura#pa082::Dark magic master#pa082	1_
 		.@amount_poll = .@en_amount_polluted[0];
 
 		mes "[Maestro mágico oscuro]";
-		mes "Quieres encantar ^0000ff' + .@equip_name$ + ' (Socket)^000000? For the 1st enchanting, you need ^0000ff' + .@amount_poll + ' ' + getitemname(.@polluted_id) + ', ' + .@amount_coag + ' ' + getitemname(.@coagulated_id) + ', and ' + callfunc('F_InsertComma',.@cost_zeny) + ' zeny^000000.";
+		mes "Quieres encantar ^0000ff" + .@equip_name$ + " (Socket)^000000? For the 1st enchanting, you need ^0000ff" + .@amount_poll + " " + getitemname(.@polluted_id) + ", " + .@amount_coag + " " + getitemname(.@coagulated_id) + ", and " + callfunc("F_InsertComma",.@cost_zeny) + " zeny^000000.";
 		mes "Tiene algún riesgo de fallar ..";
 		next;
 		.@s = select( "Quit", "Fighting Spirit", "Archery", "Spell", "Vitality", "Attack Speed", "Lucky" ) - 2;
@@ -467,13 +467,13 @@ glast_01,184,283,4	script	Maestro magia oscura#pa082::Dark magic master#pa082	1_
 		if (.@num == 4) {
 			.@card[2] = callfunc("F_Rand",4875,4876,4877,4878,4879,4880);// Bear's_Power, Runaway_Magic, Speed_Of_Light, Muscle_Fool, Hawkeye, Lucky_Day
 			.@string$ = "^990000 Bonus effect ^000000 upgrade.";
-			mes "¿Quieres un efecto bonus aleatorio para la 3.ª ranura? Necesitas ^0000ff' + .@amount_poll + ' ' + getitemname(.@polluted_id) + ', ' + .@amount_coag + ' ' + getitemname(.@coagulated_id) + ', and ' + callfunc('F_InsertComma',.@cost_zeny) + ' zeny^000000. But it has high risk of failing..";
+			mes "¿Quieres un efecto bonus aleatorio para la 3.ª ranura? Necesitas ^0000ff" + .@amount_poll + " " + getitemname(.@polluted_id) + ", " + .@amount_coag + " " + getitemname(.@coagulated_id) + ", and " + callfunc("F_InsertComma",.@cost_zeny) + " zeny^000000. But it has high risk of failing..";
 		}
 		else {
 			.@level = .@num + 1;
 			.@card[3] = getd( ".@enchant_" + (.@num+1) + "[" + .@type + "]" );
 			.@string$ = "enchant number ^990000" + .@level + "^000000.";
-			mes "Encantador 0ff' + .@equip_name$ + ' (Socket)^000000's 4th slot as ^0000ff' + .@level + '^000000 level effect. Requires ^0000ff' + .@amount_poll + ' ' + getitemname(.@polluted_id) + ', ' + .@amount_coag + ' ' + getitemname(.@coagulated_id) + ', and ' + callfunc('F_InsertComma',.@cost_zeny) + ' z^000000. Tiene algún riesgo de fallar ..";
+			mes "Encantador 0ff" + .@equip_name$ + " (Socket)^000000's 4th slot as ^0000ff" + .@level + "^000000 level effect. Requires ^0000ff" + .@amount_poll + " " + getitemname(.@polluted_id) + ", " + .@amount_coag + " " + getitemname(.@coagulated_id) + ", and " + callfunc("F_InsertComma",.@cost_zeny) + " z^000000. Tiene algún riesgo de fallar ..";
 		}
 		next;
 		if (select( "Quit", "Effect Upgrade!" ) == 1) {
@@ -484,17 +484,17 @@ glast_01,184,283,4	script	Maestro magia oscura#pa082::Dark magic master#pa082	1_
 	}
 	if (countitem(.@coagulated_id) < .@amount_coag) {
 		mes "[Maestro mágico oscuro]";
-		mes "Hmm, te estás perdiendo' + (.@amount_coag - countitem(.@coagulated_id)) + ' ' + getitemname(.@coagulated_id) + ' items. Go get more, and then we can talk about more enchants.";
+		mes "Hmm, te estás perdiendo" + (.@amount_coag - countitem(.@coagulated_id)) + " " + getitemname(.@coagulated_id) + " items. Go get more, and then we can talk about more enchants.";
 		close;
 	}
 	if (countitem(.@polluted_id) < .@amount_poll) {
 		mes "[Maestro mágico oscuro]";
-		mes "Hmm, te estás perdiendo' + (.@amount_poll - countitem(.@polluted_id)) + ' ' + getitemname(.@polluted_id) + ' items. Go get more, and then we can talk about more enchants.";
+		mes "Hmm, te estás perdiendo" + (.@amount_poll - countitem(.@polluted_id)) + " " + getitemname(.@polluted_id) + " items. Go get more, and then we can talk about more enchants.";
 		close;
 	}
 	if (Zeny < .@cost_zeny) {
 		mes "[Maestro mágico oscuro]";
-		mes "Debes traer' + callfunc('F_InsertComma',.@cost_zeny) + ' zeny^000000. Nothing is free you know...";
+		mes "Debes traer" + callfunc("F_InsertComma",.@cost_zeny) + " zeny^000000. Nothing is free you know...";
 		close;
 	}
 	delitem .@coagulated_id, .@amount_coag;
@@ -539,7 +539,7 @@ glast_01,216,292,5	script	Portrait collector#0002	4_M_OILMAN,{
 	mes "Llevo un año recogiendo retratos. Ahora es el momento de mostrar a la gente mi colección.";
 	next;
 	mes "[Colector de retratos]";
-	mes "Hey, tienes un montón de' + getitemname(.@polluted_id) + ' or ' + getitemname(.@coagulated_id) + '? If so, why don't you trade a nice portrait that I have?";
+	mes "Hey, tienes un montón de" + getitemname(.@polluted_id) + " or " + getitemname(.@coagulated_id) + "? If so, why don't you trade a nice portrait that I have?";
 	next;
 	switch( select( "Cancelarar", "Cambio for " + getitemname(.@white_card), "Cambio for " + getitemname(.@khalitzburg_card) ) ) {
 	case 1:
@@ -558,7 +558,7 @@ glast_01,216,292,5	script	Portrait collector#0002	4_M_OILMAN,{
 		break;
 	}
 	mes "[Colector de retratos]";
-	mes "¿Qué te gustaría a cambio de la' + getitemname(.@reward_id) + '?";
+	mes "¿Qué te gustaría a cambio de la" + getitemname(.@reward_id) + "?";
 	next;
 	if (countitem(.@coagulated_id) < .@amount_coag)
 		.@color$[0] = "^666666";

@@ -416,7 +416,7 @@ function Catwarp {
 }
 man_fild02,132,47,4	duplicate(Cat Paw Agent#spl)	Agente Garra Gato#man::Cat Paw Agent#man	421
 
--	script	Roca misteriosa#30::Mysterious Rock#30	-1,{
+-	script	Roca misteriosa#30::manukrock2	-1,{
 	if ((countitem(6048) < 3) && (checkquest(12062,PLAYTIME) == -1)) {
 		specialeffect2 EF_REPAIRWEAPON;
 		progressbar "ffff00",10;
@@ -456,7 +456,7 @@ man_fild02,346,116,0	duplicate(manukrock2)	Roca misteriosa#38::Mysterious Rock#3
 man_fild02,358,174,0	duplicate(manukrock2)	Roca misteriosa#39::Mysterious Rock#39	844
 man_fild02,241,227,0	duplicate(manukrock2)	Roca misteriosa#40::Mysterious Rock#40	844
 
-spl_fild03,226,151,0	script	Banco de peces#5::School of Fish#5	844,{
+spl_fild03,226,151,0	script	Banco de peces#5::FishingHole_spl3	844,{
 	if ((checkquest(12060,PLAYTIME) == -1) && (countitem(6039) < 20)) {
 		specialeffect2 EF_BUBBLE;
 		specialeffect2 EF_INVENOM;
@@ -593,7 +593,7 @@ spl_in01,32,306,3	script	Guardia Splendide#ep13md01::Splendide Guard#ep13md01	44
 			next;
 			select("" + strcharinfo(0) + "");
 			mes "[Arco]";
-			mes "Ah, cierto.' + strcharinfo(0) +"!";
+			mes "Ah, cierto." + strcharinfo(0) +"!";
 			mes "Esa es una pronunciación extraña.";
 			mes "Podría pronunciarlo mal, así que por favor entiende...";
 			next;
@@ -631,7 +631,7 @@ spl_in01,32,306,3	script	Guardia Splendide#ep13md01::Splendide Guard#ep13md01	44
 				mes "[Arco]";
 				mes "Los gigantes Manuk podrían interpretar esto como una provocación... ¿No podrían?";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Entonces... el punto es, quieres que busque a tu amigo. ¿Verdad?";
 				mes "¿Porque no puedes hacerlo tú mismo de todas estas situaciones complicadas?";
 				next;
@@ -641,7 +641,7 @@ spl_in01,32,306,3	script	Guardia Splendide#ep13md01::Splendide Guard#ep13md01	44
 				next;
 				switch(select("Claro, lo haré.:Lo siento, no puedo ayudarte.")) {
 				case 1:
-					mes "[' + strcharinfo(0) + ']";
+					mes "[" + strcharinfo(0) + "]";
 					mes "Pero voy a necesitar más información si voy a buscarla.";
 					next;
 					mes "[Arco]";
@@ -660,7 +660,7 @@ spl_in01,32,306,3	script	Guardia Splendide#ep13md01::Splendide Guard#ep13md01	44
 					mes "Ah, y por favor mantén esto en secreto de los otros Laphines.";
 					next;
 					mes "[Arco]";
-					mes "Recordar' + strcharinfo(0) + '... debes mantener esto para ti...";
+					mes "Recordar" + strcharinfo(0) + "... debes mantener esto para ti...";
 					mes "Por favor, encuéntrala.";
 					set ep13_mdrama,2;
 					setquest 7056;
@@ -685,7 +685,7 @@ spl_in01,32,306,3	script	Guardia Splendide#ep13md01::Splendide Guard#ep13md01	44
 			mes "Ten eso en cuenta al buscarla. Y no le digas a ninguna otra Laphine sobre su desaparición.";
 			next;
 			mes "[Arco]";
-			mes "Tú' + strcharinfo(0) + 'eres el único a quien podría pedir ayuda...";
+			mes "Tú" + strcharinfo(0) + "eres el único a quien podría pedir ayuda...";
 			mes "Hazme este favor, por favor.";
 			close;
 		}
@@ -727,7 +727,7 @@ spl_in01,32,306,3	script	Guardia Splendide#ep13md01::Splendide Guard#ep13md01	44
 			mes "Sucedió de repente.";
 			next;
 			mes "[Arco]";
-			mes "' + strcharinfo(0) + '!";
+			mes "" + strcharinfo(0) + "!";
 			mes "¿Qué debo hacer ahora?";
 			mes "¿Qué tengo que hacer?";
 			mes "Terra se fue de nuevo y ella estaba herida...";
@@ -775,12 +775,12 @@ spl_in01,32,306,3	script	Guardia Splendide#ep13md01::Splendide Guard#ep13md01	44
 			mes "No...";
 			mes "¡Mierda, entonces qué debería hacer!!";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Iré. Soy quien sabe exactamente dónde está esa cueva.";
 			mes "Iré y la traeré de vuelta.";
 			mes "Si Terra se dirigía a esa cueva, debería ser capaz de encontrarla.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Escuchemos el resto de la historia de Terra.";
 			mes "Es importante que cuides este lugar, ¿no es así?";
 			mes "Si Terra realmente tomó el Bradium sin ningún permiso...";
@@ -804,18 +804,18 @@ spl_in01,32,306,3	script	Guardia Splendide#ep13md01::Splendide Guard#ep13md01	44
 			mes "¿Qué? ¿Un Laphine herido en la aldea de los Sapha?";
 			mes "¿¡Era Terra?! ¿¡Fue capturada por esos bastardos Sapha!?!";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Cálmate. No pude comprobar exactamente quién era la Laphine capturada.";
 			mes "Y parece que no tienen intención de dañar a la Laphine.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Además, estaban buscando algo que pueda curar a un Laphine herido...";
 			mes "Si les llevamos algo de medicina, podríamos tener la oportunidad de ver quién es el Laphine.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Entiendo lo ansioso que te sientes... pero esa es la única manera que se me ocurre de descubrir quién es.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Llevaré algunas cosas para tratar las heridas conmigo y si resulta que la Laphine capturada es Terra, la traeré de vuelta.";
 			next;
 			mes "[Arco]";
@@ -871,7 +871,7 @@ spl_in01,32,306,3	script	Guardia Splendide#ep13md01::Splendide Guard#ep13md01	44
 		}
 		else if (ep13_mdrama == 25) {
 			mes "[Arco]";
-			mes "' + strcharinfo(0) + '!!";
+			mes "" + strcharinfo(0) + "!!";
 			mes "¡Terra ha vuelto!!!";
 			mes "¡Ella ha vuelto sana y salva!";
 			mes "...Ella no ha dicho una sola palabra desde su regreso, le dije que descansara en Yai...";
@@ -1112,41 +1112,41 @@ nyd_dun01,58,223,0	script	Sapha petrificado#ep13md03::Petrified Sapha#ep13md03	8
 		next;
 		mes "Mirando hacia arriba veo las raíces del árbol y los tallos excavando una pared cubierta de barro, para que la luz del sol pudiera brillar a través....2.j...Hay una estatua de Gigante en el suelo.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Una estatua en un lugar como este...";
 		mes "Interesante.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Hm, esto se parece... a esa tribu gigante en Manuk...";
 		mes "¿Eh? Está usando un bufanda...";
 		mes "... ¡No puede ser!";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Tiene muchas cicatrices... como si hubiera estado en una pelea grave...";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Y parece que tiene algo en sus brazos...";
 		mes "¿Qué pasó aquí?";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "No puedo imaginar lo que pasó aquí, pero ya no veo las marcas de Terra...";
 		mes "y esta cueva parece insegura... Será mejor que vuelva a Arc por ahora.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Podría ser... Terra estaba luchando contra este gigante?";
 		set ep13_mdrama,7;
 		changequest 7057,7058;
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "... ¿Qué?";
 		mes "Ese agujero por el que entré es demasiado resbaladizo para salir de él...";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "La luz está entrando desde el techo de arriba... Tal vez debería simplemente trepar por un tallo por aquí...";
 		close;
 	}
 	else if ((ep13_mdrama == 7) || (ep13_mdrama == 8)) {
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "He terminado con este lugar.";
 		mes "Debería volver a Arc...";
 		mes "Busquemos una salida.";
@@ -1156,12 +1156,12 @@ nyd_dun01,58,223,0	script	Sapha petrificado#ep13md03::Petrified Sapha#ep13md03	8
 		mes "Volví aquí, pero no hay rastro de Terra...";
 		mes "Solo hay una cosa diferente de la última vez... Pequeñas partículas de un mineral están esparcidas alrededor del cuerpo muerto de Sapha.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Así que... Terra estuvo aquí.....";
 		mes "Bradium en polvo...";
 		mes "¿Qué estaba intentando hacer ella con este Sapha?";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "No puedo simplemente volver a Arc sin nada... él estaría tan decepcionado...";
 		mes "Hmm, ¿Debería ir al pueblo de Sapha?";
 		set ep13_mdrama,10;
@@ -1169,11 +1169,11 @@ nyd_dun01,58,223,0	script	Sapha petrificado#ep13md03::Petrified Sapha#ep13md03	8
 		close;
 	}
 	else if (ep13_mdrama == 10) {
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Ya no puedo encontrar ningún rastro de Terra.";
 		mes "Una cosa que me molesta es... Estas partículas de un mineral.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Debería volver a Arc y preguntar sobre eso, o ir a la aldea de Sapha e investigar un poco más.";
 		close;
 	}
@@ -1265,7 +1265,7 @@ nyd_dun01,58,223,0	script	Sapha petrificado#ep13md03::Petrified Sapha#ep13md03	8
 			mes "Hizo lo mejor que pudo hasta el último momento...";
 			next;
 			mes "[Snorren]";
-			mes "Mira esto,' + strcharinfo(0) + '...";
+			mes "Mira esto," + strcharinfo(0) + "...";
 			mes "Su cuerpo petrificado...";
 			mes "Terra protegida... así.";
 			next;
@@ -1280,7 +1280,7 @@ nyd_dun01,58,223,0	script	Sapha petrificado#ep13md03::Petrified Sapha#ep13md03	8
 			next;
 			mes "- Lo único que pude hacer fue seguir tocando su hombro... mientras él sollozaba en silencio... -";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Vamos... a volver...";
 			mes "Ogen no querría que estuvieras tan triste y deprimido.";
 			next;
@@ -1301,7 +1301,7 @@ nyd_dun01,58,223,0	script	Sapha petrificado#ep13md03::Petrified Sapha#ep13md03	8
 			close;
 		}
 		else {
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Vaya, casi olvido el anillo.";
 			close;
 		}
@@ -1370,13 +1370,13 @@ manuk,278,177,5	script	Aldeano#ep13_11::Villager#ep13_11	454,{
 			mes "Ese hada vino aquí por su propia voluntad.";
 			mes "Qué descarada. Ella estaba horriblemente herida cuando llegó aquí.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "(¿Hmm? ¿Un Hada? ¿Herido?";
 			mes "¿Están hablando de Terra?";
 			next;
 			switch(select("Rompe su conversación.:Mantén silencio y escucha.")) {
 			case 1:
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Disculpe por interrumpir su conversación.";
 				mes "Estabas hablando de un hada, ¿serías tan amable de contarme los detalles?";
 				next;
@@ -1468,13 +1468,13 @@ manuk,281,177,3	script	Aldeano#ep13_12::Villager#ep13_12	449,{
 			mes "Ese hada vino aquí por su propia voluntad.";
 			mes "Qué descarada. Ella estaba horriblemente herida cuando llegó aquí.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "(¿Hmm? ¿Un Hada? ¿Herido?";
 			mes "¿Están hablando de Terra?";
 			next;
 			switch(select("Rompe su conversación.:Mantén silencio y escucha.")) {
 			case 1:
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Disculpe por interrumpir su conversación.";
 				mes "Estabas hablando de un hada, ¿serías tan amable de contarme los detalles?";
 				next;
@@ -1631,7 +1631,7 @@ man_in01,175,59,5	script	Snorren#ep13_13	454,{
 				mes "Solo intentan hacer accesorios con el mineral que es nuestra fuente de vida.";
 				mes "Recogen cualquier cosa que posea poder mágico.";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Deberías calmarte un poco... Cuéntame sobre esa Laphine capturada.";
 				next;
 				mes "[Snorren]";
@@ -1648,7 +1648,7 @@ man_in01,175,59,5	script	Snorren#ep13_13	454,{
 				next;
 				switch(select("Eso podría estar correcto...:No lo veo de esa manera...")) {
 				case 1:
-					mes "[' + strcharinfo(0) + ']";
+					mes "[" + strcharinfo(0) + "]";
 					mes "Pero ¿ese Ore llamado bradio realmente posee un poder mágico abrumador?";
 					mes "No parecía así...";
 					next;
@@ -1656,7 +1656,7 @@ man_in01,175,59,5	script	Snorren#ep13_13	454,{
 					mes "¿De verdad? Pero, nosotros los Sapha no podemos vivir sin bradio.";
 					mes "Esta guerra con los Laphine... es para proteger el bradio de ellos...";
 					next;
-					mes "[' + strcharinfo(0) + ']";
+					mes "[" + strcharinfo(0) + "]";
 					mes "Ya veo...";
 					mes "Tu gente y su gente están luchando por el bradio...";
 					next;
@@ -1666,13 +1666,13 @@ man_in01,175,59,5	script	Snorren#ep13_13	454,{
 					mes "¿Es... así?";
 					mes "Entonces, ¿cómo ves esta situación?";
 					next;
-					mes "[' + strcharinfo(0) + ']";
+					mes "[" + strcharinfo(0) + "]";
 					mes "Se me acaba de ocurrir...";
 					mes "Es como algún tipo de área prohibida...";
 					next;
 					break;
 				}
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "De todos modos, vas a preguntar a ese hada sobre Ogen, ¿verdad?";
 				mes "Si ese es el caso, podría interpretar entre ustedes dos...";
 				next;
@@ -1728,7 +1728,7 @@ man_in01,175,59,5	script	Snorren#ep13_13	454,{
 			mes "[Snorren]";
 			mes "¿Tienes algo en tu mente?";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Ella es una Laphine, ¿verdad? Entonces deberíamos preguntarle a un Laphine sobre eso...";
 			mes "Como lo que necesitamos para tratarla...";
 			mes "Puedo ocuparme de eso.";
@@ -1738,7 +1738,7 @@ man_in01,175,59,5	script	Snorren#ep13_13	454,{
 			mes "Entonces date prisa y trae algo de vuelta...";
 			mes "Esperaremos.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "(Creo que no tengo más remedio que volver y preguntarle a Arc...)";
 			set ep13_mdrama,13;
 			changequest 7061,7062;
@@ -1768,14 +1768,14 @@ man_in01,175,59,5	script	Snorren#ep13_13	454,{
 				close;
 			}
 			else {
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Hmm... esto no será suficiente....";
 				mes "Necesitaría al menos 6~7 de estos...";
 				next;
 				mes "[Snorren]";
 				mes "¿Algo está mal?";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "¿Eh? Ah, creo que necesitaríamos más de lo que he traído aquí... Volveré.";
 				close;
 			}
@@ -1907,7 +1907,7 @@ man_in01,22,126,3	script	Laphine capturada#ep13md::Captured Laphine#ep13md	441,{
 			next;
 			mes "[Luik]";
 			mes "Por fin viene.";
-			mes "Ok, "+ strcharinfo(0) + ', ahora depende de ti.";
+			mes "Ok, "+ strcharinfo(0) + ", ahora depende de ti.";
 			mes "Y será mejor que no finjas ninguna de las palabras que dice.";
 			next;
 			mes "- Le hago un gesto a Luik y comencé a hablar con Laphine. -";
@@ -1944,11 +1944,11 @@ man_in01,22,126,3	script	Laphine capturada#ep13md::Captured Laphine#ep13md	441,{
 				mes "¿Có...Cómo sabes mi nombre?";
 				mes "¿Quién eres?";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Arc me pidió que te encontrara. Así que vine aquí.";
 				mes "Por cierto .. Estabas diciendo sobre un gigante, ¿te refieres a un Sapha?";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "El Sapha en la cueva...";
 				mes "Su cuerpo ya estaba petrificado cuando llegué allí.";
 				next;
@@ -1972,7 +1972,7 @@ man_in01,22,126,3	script	Laphine capturada#ep13md::Captured Laphine#ep13md	441,{
 				mes "¿Có...Cómo sabes mi nombre?";
 				mes "¿Quién eres?";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Vine a buscarte en nombre de Arc.";
 				mes "¿Cómo terminaste aquí?";
 				next;
@@ -1995,7 +1995,7 @@ man_in01,22,126,3	script	Laphine capturada#ep13md::Captured Laphine#ep13md	441,{
 				mes "Dame algo de bradio. ¡Rápido!";
 				mes "¡No puedo llegar tarde!";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "El Sapha en la cueva...";
 				mes "Su cuerpo ya estaba petrificado cuando llegué allí.";
 				next;
@@ -2078,7 +2078,7 @@ man_in01,17,128,5	script	Snorren#ep13md_15	454,{
 			select("" + strcharinfo(0) + "");
 			mes "[Snorren]";
 			mes "Sí, claro.";
-			mes "' + strcharinfo(0) + ', deberías intentar hablar con esa Laphine...";
+			mes "" + strcharinfo(0) + ", deberías intentar hablar con esa Laphine...";
 			mes "Escuchemos su historia.";
 			set ep13_mdrama,19;
 			changequest 7064,7065;
@@ -2138,7 +2138,7 @@ man_in01,17,128,5	script	Snorren#ep13md_15	454,{
 				mes "Sálvalo.";
 				next;
 				mes "[Luik]";
-				mes "' + strcharinfo(0) + '...¿eh?...";
+				mes "" + strcharinfo(0) + "...¿eh?...";
 				mes "Por favor cuida de Snorren... y Ogen.";
 				mes "Este Laphine, quiero decir Terra...";
 				mes "Ella realmente quería salvar a Ogen...";
@@ -2217,7 +2217,7 @@ man_in01,19,126,3	script	Luik#ep13md16	450,{
 			mes "Espera...";
 			mes "¿Por qué un Laphine le daría un bradio a nuestro aliado?";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Ellos lucharon en la cueva y tu amigo se lastimó y comenzó a petrificarse.";
 			mes "Así que ella vino aquí para conseguir un bradio para intentar salvar su vida...";
 			next;
@@ -2254,16 +2254,16 @@ man_in01,19,126,3	script	Luik#ep13md16	450,{
 			mes "[Luik]";
 			mes "Y hablando de una cueva que ni siquiera existe.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "¡Esa cueva realmente existe, lo juro!";
 			mes "Yo... sí. Vi un Sapha petrificado en esa cueva.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Traeré algo que te hará creer.";
 			mes "No estoy seguro de si ese Sapha es este Ogen que estás buscando...";
 			mes "Pero volveré...";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "No te atrevas a... intentar hacer daño a Terra.";
 			set ep13_mdrama,21;
 			changequest 7065,7066;
@@ -2308,7 +2308,7 @@ man_in01,19,126,3	script	Luik#ep13md16	450,{
 				mes "Sálvalo.";
 				next;
 				mes "[Luik]";
-				mes "' + strcharinfo(0) + '...¿eh?...";
+				mes "" + strcharinfo(0) + "...¿eh?...";
 				mes "Por favor cuida de Snorren... y Ogen.";
 				mes "Este Laphine, quiero decir Terra...";
 				mes "Ella realmente quería salvar a Ogen...";
@@ -2416,7 +2416,7 @@ spl_in02,236,92,5	script	Arc#ep13md_l02	447,{
 			mes ".........";
 			next;
 			select("Entonces eso es lo que pasó.");
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Estabas superado en número y en el último momento Ogen se sacrificó para protegerte.";
 			next;
 			mes "[Tierra]";
@@ -2448,7 +2448,7 @@ spl_in02,236,92,5	script	Arc#ep13md_l02	447,{
 			mes "[Arco]";
 			mes "Descansa un poco.";
 			mes "Voy a poner una buena palabra con los superiores...";
-			mes "And ' + strcharinfo(0) + '...";
+			mes "And " + strcharinfo(0) + "...";
 			mes "Gracias.";
 			next;
 			mes "[Arco]";
@@ -2665,7 +2665,7 @@ spl_fild01,329,29,0	script	???#ep13mdf03	844,{
 		getitem 522,1; //Fruit_Of_Mastela
 		changequest 7063,7064;
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Arc me dio tres Yggdrasilberries y...";
 		mes "He encontrado... tres. Seis de ellos deberían ser suficientes.";
 		mes "Volvamos a Snorren.";
@@ -2732,11 +2732,11 @@ manuk,252,116,3	script	Manuk Galtun#ep13_2day	450,{
 			next;
 			switch(select("Mantén la paz.:...")) {
 			case 1:
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Sí, nosotros los humanos somos más pequeños que tú... pero...";
 				mes "Nos hemos estado entrenando para ser fuertes.";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Ahora déjame mostrarte eso";
 				mes "¡Podemos igualar tu fuerza!";
 				next;
@@ -2762,7 +2762,7 @@ manuk,252,116,3	script	Manuk Galtun#ep13_2day	450,{
 					close;
 				}
 			case 2:
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "Sí, pero los seres humanos pueden ser más fuertes cuando todos trabajan juntos.";
 				close;
 			}
@@ -3126,7 +3126,7 @@ mid_camp,146,306,3	script	Criador mascotas#ep13_eden01::Pet Breeder#ep13_eden01	
 			mes "[Pinedel]";
 			mes "Enviaré todo a Rin.";
 			mes "Le encantará.";
-			mes "Solo dile tu nombre' + strcharinfo(0) + '.";
+			mes "Solo dile tu nombre" + strcharinfo(0) + ".";
 			next;
 			mes "[Pinedel]";
 			mes "Puedo recordar que he oído sobre ti por Rin.";
@@ -5783,7 +5783,7 @@ spl_in02,139,65,3	script	Laphine rango medio#la::Middle-Ranked Laphine#la	438,{
 	}
 }
 
--	script	Purificador	-1,{
+-	script	Purificador::Purifier	-1,{
 	if (ep13_2_tre1 == 2) {
 		if (countitem(7193) > 0) {
 			mes "- Pones la semilla en el";

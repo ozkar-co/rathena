@@ -755,7 +755,7 @@ function	script	refinemain	{
 		mes "["+ .@npc_name$ +"]";
 		mes "Para refinar esto necesito";
 		mes "uno^003366"+getitemname(.@material)+"^000000and";
-		mes "una tarifa de servicio' + .@price + ' Zeny.";
+		mes "una tarifa de servicio" + .@price + " Zeny.";
 		mes "¿De verdad quieres continuar?";
 		next;
 		if(select("Sí.:No") == 2"){
@@ -890,7 +890,7 @@ function	script	refinemain	{
 		if(.@refinecheck > .@safe) {
 			.@refinecheck = .@refinecheck - .@safe;
 			mes "["+ .@npc_name$ +"]";
-			mes "Esto intentará refinar el equipo' + .@refinecheck + ' times past the safe limit. Your equipment may be destroyed... is that ok?";
+			mes "Esto intentará refinar el equipo" + .@refinecheck + " times past the safe limit. Your equipment may be destroyed... is that ok?";
 			next;
 			if(select("Sí...","No...") == 2){
 				mes "["+ .@npc_name$ +"]";
@@ -907,7 +907,7 @@ function	script	refinemain	{
 	}
 	.@fullprice = .@price * .@refinecnt;
 	mes "["+ .@npc_name$ +"]";
-	mes "Eso te costará.' + .@refinecnt + ' ' + getitemname(.@material) + ' and ' + .@fullprice + ' Zeny. Is that ok?";
+	mes "Eso te costará." + .@refinecnt + " " + getitemname(.@material) + " and " + .@fullprice + " Zeny. Is that ok?";
 	next;
 	if(select("Sí.","No...") == 2){
 		mes "["+ .@npc_name$ +"]";
@@ -1282,12 +1282,12 @@ function	script	repairmain	{
 		mes "Hmm...";
 		mes "Veamos...";
 		mes "De todos tus artículos,";
-		mes "' + .@checkitem + ' are damaged.";
+		mes "" + .@checkitem + " are damaged.";
 		mes "¿Te gustaría reparar?";
 		next;
 		.@totalcost = .@repairprice*.@checkitem;
 		mes "["+ .@npc_name$ +"]";
-		mes "Cada reparación cuesta ' + .@repairprice + ' Zeny. Reparar todos tus objetos dañados costaría ' + .@totalcost + ' Zeny. ¿Quieres repararlos?";
+		mes "Cada reparación cuesta " + .@repairprice + " Zeny. Reparar todos tus objetos dañados costaría " + .@totalcost + " Zeny. ¿Quieres repararlos?";
 		next;
 		switch(select("Sí.:No") {
 Caso 1:si (Zeny)") {

@@ -89,7 +89,7 @@ prontera,163,53,3	script	Pers. promoción#prt::Promotional Staff#prt	100,{
 	end;
 }
 
--	script	Gerente Alianza#prt_	-1,{
+-	script	Gerente Alianza#prt_::Alliance Manager#prt_	-1,{
 	if (ep13_ryu == 13) {
 		mes "[Administrador de Alianza]";
 		mes "¡Si hubiéramos tenido la iniciativa sobre Schwarzwald, podríamos aprovecharnos de ellos! Pero perdimos la oportunidad.";
@@ -175,7 +175,7 @@ prontera,163,53,3	script	Pers. promoción#prt::Promotional Staff#prt	100,{
 	close;
 }
 
--	script	Miembro Alianza#prt_	-1,{
+-	script	Miembro Alianza#prt_::Member of Alliance#prt_	-1,{
 	if ((ep13_ryu == 12) || (ep13_ryu == 13)) {
 		mes "[Miembro de la Alianza]";
 		mes "Si tuviéramos poder absoluto, no tendríamos que llevarnos bien con Schwarzwald y Arunafeltz.";
@@ -747,7 +747,7 @@ lhz_in01,136,260,5	script	Munkenro#1	967,{
 		next;
 		mes "..................";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "No hay manera de evitarlo.";
 		mes "Está bien, necesito intentarlo.";
 		close;
@@ -818,7 +818,7 @@ lhz_in01,132,259,5	script	Sikaiz#1	868,{
 		}
 		else {
 			mes "[Sikaiz]";
-			mes "Está bien. Tengo tu nombre,' + strcharinfo(0) + '. ¡Gran nombre! ¡Registro completado!";
+			mes "Está bien. Tengo tu nombre," + strcharinfo(0) + ". ¡Gran nombre! ¡Registro completado!";
 			mes "¡Te has convertido en miembro de los tres reinos!";
 			next;
 			mes "[Sikaiz]";
@@ -1694,7 +1694,7 @@ moc_fild22b,230,197,5	script	Munkenro#2	967,{
 		mes "[Munkenro]";
 		mes "Um. Eres tú el que";
 		mes "hice algunos favores antes...";
-		mes "Tu nombre es' + strcharinfo(0) + '?";
+		mes "Tu nombre es" + strcharinfo(0) + "?";
 		mes "Te recuerdo.";
 		next;
 		mes "[Munkenro]";
@@ -3443,7 +3443,7 @@ mid_camp,166,248,4	script	Hechicero#ep13bs::Sorcerer#ep13bs	937,{
 	close;
 }
 
-spl_fild02,348,76,0	script	Árbol#ep13bs1::Tree#ep13bs1	111,{
+spl_fild02,348,76,0	script	Árbol#ep13bs1::ep13tree	111,{
 	if (checkweight(1201,1) == 0) {
 		mes "- ¡¡Espera un minuto!! -";
 		mes "- Actualmente llevas -";
@@ -6966,7 +6966,7 @@ mid_camp,1,1,0	script	#timer_alba01	844,{
 		else {
 			mes "No estamos contratando.";
 		}
-		mes "Contratación' + $@PartTimeSlots + 'trabajadores a tiempo parcial.";
+		mes "Contratación" + $@PartTimeSlots + "trabajadores a tiempo parcial.";
 		mes "¿Qué quieres hacer?";
 		next;
 		switch(select("Restablecer la contratación.:Cancelar.")) {
@@ -7422,7 +7422,7 @@ mid_camp,143,306,5	script	Criador Taab#ep13_alba::Breeder Taab#ep13_alba	946,{
 				mes "[Taab]";
 				mes "No creo que necesite";
 				mes "cualquier ayuda por ahora...";
-				mes "' + strcharinfo(0) + ',";
+				mes "" + strcharinfo(0) + ",";
 				mes "¿Por qué no vas a descansar?";
 				close;
 			}
@@ -8073,7 +8073,7 @@ mid_camp,72,94,4	script	Gyaruk esponjoso::Fluffy Gyaruk	421,{
 	}
 	else {
 		mes "[Gyaruk Esponjoso]";
-		mes "Tus puntos de crédito actuales con nosotros son ^0000FF' + ep13_yong1 + '^000000.";
+		mes "Tus puntos de crédito actuales con nosotros son ^0000FF" + ep13_yong1 + "^000000.";
 		next;
 		switch(select("¿Cómo puedo aumentar mis puntos?:No me interesa.")) {
 		case 1:
@@ -8136,7 +8136,7 @@ mid_camp,69,144,0	script	Gorurug feroz::Ferocious Gorurug	421,{
 				set ep13_yong1,10;
 				setquest 12060;
 				next;
-				mes "^0000ffObtienes EXP"+(checkre(3)?'20,000':'30,000')+"^000000";
+				mes "^0000ffObtienes EXP"+(checkre(3)?"20,000":"30,000")+"^000000";
 				close;
 			}
 			else {
@@ -8254,7 +8254,7 @@ mid_camp,69,144,0	script	Gorurug feroz::Ferocious Gorurug	421,{
 	}
 }
 
-spl_fild02,314,165,0	script	Banco de peces#1::School of Fish#1	844,{
+spl_fild02,314,165,0	script	Banco de peces#1::Fishinghole	844,{
 	if ((checkquest(12060,PLAYTIME) == -1) && (countitem(6039) < 20)) {
 		specialeffect2 EF_BUBBLE;
 		specialeffect2 EF_INVENOM;
@@ -8421,7 +8421,7 @@ mid_camp,88,100,55	script	Minería Garra Gato::Cat Paw Mining Agent	876,{
 	}
 }
 
--	script	Roca misteriosa#0::Mysterious Rock#0	-1,{
+-	script	Roca misteriosa#0::manukrock	-1,{
 	if ((countitem(6048) < 3) && (checkquest(12062,PLAYTIME) == -1)) {
 		specialeffect2 EF_REPAIRWEAPON;
 		progressbar "ffff00",10;
@@ -8513,7 +8513,7 @@ mid_campin,90,121,5	script	Hibba Agip	459,{
 		mes "¿Qué es?";
 		next;
 		mes "[Oficial de Estado Mayor Abidal]";
-		mes "¿Er? Oye, ¿no eres el famoso aventurero?' + strcharinfo(0) + '¿He escuchado muchas cosas buenas sobre ti?";
+		mes "¿Er? Oye, ¿no eres el famoso aventurero?" + strcharinfo(0) + "¿He escuchado muchas cosas buenas sobre ti?";
 		next;
 		mes "[Instructora Igrid]";
 		mes "No sé de qué estás hablando. Jefe, ¿conoces a este aventurero?";
@@ -8522,7 +8522,7 @@ mid_campin,90,121,5	script	Hibba Agip	459,{
 		mes "¡Deja de llamarme jefe! Llámame Comandante, ¿de acuerdo? Oye Abidal, ¿es este aventurero realmente famoso?";
 		next;
 		mes "[Oficial de Estado Mayor Abidal]";
-		mes "Comandante, ¿no ha leído el informe? El aventurero que ayudó a la expedición a resolver el caso XX fue' + strcharinfo(0)+ '.";
+		mes "Comandante, ¿no ha leído el informe? El aventurero que ayudó a la expedición a resolver el caso XX fue" + strcharinfo(0)+ ".";
 		next;
 		mes "[Hibba Agip]";
 		mes "*Ejem Ejem* Ya veo. He estado demasiado ocupado para leer todos los informes. Entonces, ¿qué te trae por aquí? ¿Una recompensa?";
@@ -8534,7 +8534,7 @@ mid_campin,90,121,5	script	Hibba Agip	459,{
 		mes "Oye Abidal, él está aquí para verme a mí, no a ti. ¿Recuerdas?";
 		next;
 		mes "[Oficial de Estado Mayor Abidal]";
-		mes "Comandante, por favor déjeme hablar.' + strcharinfo(0) + 'Me gustaría hablar contigo en privado. ¿Puedes volver más tarde?";
+		mes "Comandante, por favor déjeme hablar." + strcharinfo(0) + "Me gustaría hablar contigo en privado. ¿Puedes volver más tarde?";
 		next;
 		mes "[Hibba Agip]";
 		mes "¿Por qué quieres hablar en privado?";
@@ -8555,7 +8555,7 @@ mid_campin,90,121,5	script	Hibba Agip	459,{
 	}
 	else if (ep13_1_edq == 2) {
 		mes "[Hibba Agip]";
-		mes "Oh sí, correcto... Tú eres' + strcharinfo(0) + ', ¿verdad? Abidal me ha hablado cosas buenas sobre ti.";
+		mes "Oh sí, correcto... Tú eres" + strcharinfo(0) + ", ¿verdad? Abidal me ha hablado cosas buenas sobre ti.";
 		next;
 		mes "[Hibba Agip]";
 		mes "Somos afortunados de tenerte, mi amigo... Espero que seas tan bueno como las historias te hacen parecer.";
@@ -9052,7 +9052,7 @@ mid_campin,90,121,5	script	Hibba Agip	459,{
 			mes "Eso se llama ese Kuhotanrangjigea del este. No lo hice yo mismo.";
 			next;
 			mes "[Hibba Agip]";
-			mes "Lo que sea.. Oye, ¿estás ahí... tu nombre es' + strcharinfo(0) + '¿Verdad? ¿Sabes qué hacer?";
+			mes "Lo que sea.. Oye, ¿estás ahí... tu nombre es" + strcharinfo(0) + "¿Verdad? ¿Sabes qué hacer?";
 			next;
 			mes "[Hibba Agip]";
 			mes "Ve a una de las tribus y pide ayuda oficialmente. Enviaré a alguien a la otra tribu.";
@@ -9809,7 +9809,7 @@ mid_camp,206,286,3	script	Mens. expedición::Expedition Messenger	997,{
 	if ((ep13_1_edq == 3) && (countitem(11012) > 0)) {
 		mes "[Mensajero de la Expedición]";
 		mes "Bienvenido, te he estado esperando.";
-		mes "Debes ser' + strcharinfo(0) + '. Mucho gusto.";
+		mes "Debes ser" + strcharinfo(0) + ". Mucho gusto.";
 		next;
 		mes "[Mensajero de la Expedición]";
 		mes "Déjame revisar algo rápidamente. Recibiste el informe directamente del comandante, ¿no? ¿Puedo verlo?";
@@ -9819,7 +9819,7 @@ mid_camp,206,286,3	script	Mens. expedición::Expedition Messenger	997,{
 		mes ".........";
 		next;
 		mes "[Mensajero de la Expedición]";
-		mes "Excelente. Gracias. Entonces volveremos a la tierra firme y haremos saber a los líderes que tú,"+ strcharinfo(0) + ', han partido.";
+		mes "Excelente. Gracias. Entonces volveremos a la tierra firme y haremos saber a los líderes que tú,"+ strcharinfo(0) + ", han partido.";
 		next;
 		mes "[Mensajero de la Expedición]";
 		mes "Chicos, es hora de ir.";
@@ -9869,7 +9869,7 @@ mid_camp,206,286,3	script	Mens. expedición::Expedition Messenger	997,{
 			mes "Argh... Tú...";
 			next;
 			mes "[Mensajero de la Expedición]";
-			mes "*Tos* ¡Oh, gracias a Dios!' + strcharinfo(0) + ', ¡por favor toma el informe y corre!";
+			mes "*Tos* ¡Oh, gracias a Dios!" + strcharinfo(0) + ", ¡por favor toma el informe y corre!";
 			next;
 			mes "[???]";
 			mes "¡No... Noooo!";
@@ -9877,7 +9877,7 @@ mid_camp,206,286,3	script	Mens. expedición::Expedition Messenger	997,{
 			specialeffect2 EF_SOULBREAKER;
 			specialeffect2 EF_SONICBLOWHIT;
 			mes "[Mensajero de la Expedición]";
-			mes "Argh... ' + strcharinfo(0) + ', ¿estás bien? El informe... El informe...";
+			mes "Argh... " + strcharinfo(0) + ", ¿estás bien? El informe... El informe...";
 			next;
 			delitem 11012,1; //Expedition_Report
 			set ep13_1_edq,4;
@@ -9901,7 +9901,7 @@ mid_camp,206,286,3	script	Mens. expedición::Expedition Messenger	997,{
 			next;
 			mes "[Mensajero de la Expedición]";
 			mes "Debemos informar esto al comandante antes que cualquier otra cosa.";
-			mes ""+ strcharinfo(0) + ', por favor informe al comandante de inmediato. Dejemos que nosotros nos encarguemos del resto.";
+			mes ""+ strcharinfo(0) + ", por favor informe al comandante de inmediato. Dejemos que nosotros nos encarguemos del resto.";
 			donpcevent "Expedition Messenger#2::OnDisable";
 			next;
 			mes "[Agente de Expedición]";
@@ -9922,7 +9922,7 @@ mid_camp,206,286,3	script	Mens. expedición::Expedition Messenger	997,{
 			mes "Argh... Tú...";
 			next;
 			mes "[Mensajero de la Expedición]";
-			mes "*Tos* ¡Oh, gracias a Dios!' + strcharinfo(0) + ', ¡por favor toma el informe y corre!";
+			mes "*Tos* ¡Oh, gracias a Dios!" + strcharinfo(0) + ", ¡por favor toma el informe y corre!";
 			next;
 			mes "[???]";
 			mes "¡No... Noooo!";
@@ -9930,7 +9930,7 @@ mid_camp,206,286,3	script	Mens. expedición::Expedition Messenger	997,{
 			specialeffect2 EF_SOULBREAKER;
 			specialeffect2 EF_SONICBLOWHIT;
 			mes "[Mensajero de la Expedición]";
-			mes "Argh... ' + strcharinfo(0) + ', ¿estás bien? El informe... El informe...";
+			mes "Argh... " + strcharinfo(0) + ", ¿estás bien? El informe... El informe...";
 			next;
 			mes "[Agente de Expedición]";
 			mes "Perdimos el informe. ¡Las páginas se están volando!";
@@ -9954,7 +9954,7 @@ mid_camp,206,286,3	script	Mens. expedición::Expedition Messenger	997,{
 			next;
 			mes "[Mensajero de la Expedición]";
 			mes "Debemos informar esto al comandante antes que cualquier otra cosa.";
-			mes ""+ strcharinfo(0) + ', por favor informe al comandante de inmediato. Dejemos que nosotros nos encarguemos del resto.";
+			mes ""+ strcharinfo(0) + ", por favor informe al comandante de inmediato. Dejemos que nosotros nos encarguemos del resto.";
 			set ep13_1_edq,5;
 			next;
 			mes "[Agente de Expedición]";
@@ -10239,7 +10239,7 @@ ra_temple,122,174,3	script	Nuria	918,{
 lhz_in01,110,174,5	script	Gerhart	903,{
 	mes "[Gerhart]";
 	if (ep13_1_edq == 9 || ep13_1_edq == 101 || ep13_1_edq == 111 || ep13_1_edq == 102 || ep13_1_edq == 112) {
-		mes "Bienvenido,' + strcharinfo(0) + '. ¿Qué te tomó tanto tiempo?";
+		mes "Bienvenido," + strcharinfo(0) + ". ¿Qué te tomó tanto tiempo?";
 		next;
 		mes "[Gerhart]";
 		mes "Oh, ¿quién soy? Digamos... Que puedes llegar a fin de mes gracias a mí.";
@@ -10452,21 +10452,21 @@ mid_campin,68,185,3	script	Líder persecución#1::Pursuit Party Leader#1	803,{
 				mes "Por cierto, aventurero,";
 				mes "¿Cuál es tu nombre?";
 				next;
-				mes "[' + strcharinfo(0) + ']";
+				mes "[" + strcharinfo(0) + "]";
 				mes "......";
 				mes "......";
-				mes "' + strcharinfo(0) + '...";
+				mes "" + strcharinfo(0) + "...";
 				mes "......";
 				next;
 				mes "[Equinácea]";
 				mes "Ah, tú eres";
-				mes "' + strcharinfo(0) + '.";
-				mes "Well, ' + strcharinfo(0) + ', acabo de asignarte como asistente del Sr. Kidd.";
+				mes "" + strcharinfo(0) + ".";
+				mes "Well, " + strcharinfo(0) + ", acabo de asignarte como asistente del Sr. Kidd.";
 				mes "Bien, todo está hecho de mi parte. Solo necesitaba registrar tu nombre.";
 				next;
 				mes "[Equinácea]";
 				mes "¿Qué sigues haciendo aquí?";
-				mes "' + strcharinfo(0) + ', tu trabajo es asistir al Sr. Kidd.";
+				mes "" + strcharinfo(0) + ", tu trabajo es asistir al Sr. Kidd.";
 				mes "Por favor, ve a ayudarlo, ¿quieres?";
 				set mao_morocc2,1;
 				setquest 7012;
@@ -10581,7 +10581,7 @@ mid_campin,68,185,3	script	Líder persecución#1::Pursuit Party Leader#1	803,{
 		set .@quest, mao_morocc2;
 		if (.@quest > 25) set .@quest,.@quest-3;
 		mes "[Equinácea]";
-		mes "[' + .@input$ + ']";
+		mes "[" + .@input$ + "]";
 		if (.@input$ == .@pattern$[.@quest-23]) {
 			mes "...Ah, ahí está.";
 			next;
@@ -10788,7 +10788,7 @@ mid_campin,68,185,3	script	Líder persecución#1::Pursuit Party Leader#1	803,{
 			close;
 		}
 		else {
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "¿Er? No tengo dos lindos dulces patatas...";
 			mes "¿Dónde puedo conseguir esos?";
 			close;
@@ -11023,15 +11023,15 @@ mid_camp,199,311,7	script	Sr. Kidd#ep13_dan01::Mr. Kidd#ep13_dan01	884,{
 			mes "Me refiero a Rin. ¿Cómo está?";
 			mes "¿Está gravemente herida?";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Ella necesita pasar un tiempo en la cama,";
 			mes "pero ella está consciente y todavía en una sola pieza.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Parece no tener problema para cuidarse a sí misma.";
 			mes "pero me preocupa porque a veces ella parece extremadamente agotada. Mencionó que su visión se vuelve borrosa cuando está muy cansada.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "No te preocupes, no creo que sea serio porque todavía tenía la fuerza para gritar mientras escribía ese diario.";
 			next;
 			cutin "moc2_kid03",2;
@@ -11060,7 +11060,7 @@ mid_camp,199,311,7	script	Sr. Kidd#ep13_dan01::Mr. Kidd#ep13_dan01	884,{
 			close2;
 		}
 		else {
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "(Se suponía que debía darle el 'Diario de persecución de Marruecos' y un 'Cristal sangriento de la oscuridad'...";
 			mes "¿Er? ¿Dónde se han ido? Necesito encontrarlos.)";
 			close2;
@@ -11082,7 +11082,7 @@ mid_camp,199,311,7	script	Sr. Kidd#ep13_dan01::Mr. Kidd#ep13_dan01	884,{
 			end;
 		}
 		else {
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "No, nada.";
 			mes "Lo siento si te molesté mientras estabas escribiendo tu informe.";
 			next;
@@ -11097,7 +11097,7 @@ mid_camp,199,311,7	script	Sr. Kidd#ep13_dan01::Mr. Kidd#ep13_dan01	884,{
 		mes "¿Qué acaba de pasar?";
 		next;
 		select("¿Eh?");
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "..¿Errar?";
 		mes "..¿Niño? Alguien estaba llamando mi nombre...";
 		mes "¡Rin! ¿Dónde está Rin? ¿Y Rayan?";
@@ -11107,13 +11107,13 @@ mid_camp,199,311,7	script	Sr. Kidd#ep13_dan01::Mr. Kidd#ep13_dan01	884,{
 		mes "¿De qué estás hablando?";
 		mes "¿Dónde diablos has estado?";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¿Qué quieres decir..?";
 		mes "¿Dónde he estado?";
 		mes "..Oh sí, vi a Rin peleando con Rayan.";
 		mes "Ella fue derrotada por la magia, y luego desapareció...";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¡Ah! ¡Ah! ¡Correcto!";
 		mes "Escuché tu voz una vez que encontré un pergamino extraño.";
 		mes "¡El pergamino!";
@@ -11219,7 +11219,7 @@ mid_camp,199,311,7	script	Sr. Kidd#ep13_dan01::Mr. Kidd#ep13_dan01	884,{
 			mes "[Sr. Kidd]";
 			mes "Eres mi asistente, ¿verdad?";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes ".... .....";
 			mes "......";
 			next;
@@ -11360,7 +11360,7 @@ mid_camp,199,311,7	script	Sr. Kidd#ep13_dan01::Mr. Kidd#ep13_dan01	884,{
 			mes "..No, para nada.";
 			mes "Solo estamos usando un diario para registrar el trabajo del otro.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "¿Por qué no puedes usar diarios separados y luego combinarlos más tarde?";
 			next;
 			cutin "mocseal_kid01",2;
@@ -11487,7 +11487,7 @@ mid_camp,199,311,7	script	Sr. Kidd#ep13_dan01::Mr. Kidd#ep13_dan01	884,{
 			}
 		}
 		else {
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "¿Er? No tengo dos lindos dulces patatas...";
 			mes "¿Dónde puedo conseguir esos?";
 			close2;
@@ -11520,7 +11520,7 @@ mid_camp,205,312,0	script	#moc2_talkevent01	-1,1,1,{
 OnTouch:
 	if (mao_morocc2 == 11) {
 		mes "[Sr. Kidd]";
-		mes "' + strcharinfo(0) + '? ' + strcharinfo(0) + '?!";
+		mes "" + strcharinfo(0) + "? " + strcharinfo(0) + "?!";
 		mes "¡Despierta!";
 		set mao_morocc2,12;
 		close;
@@ -11663,7 +11663,7 @@ mid_camp,256,272,3	script	Defaria#moc2	897,{
 			mes "Tú serás quien use este pergamino. ¿Estoy en lo correcto?";
 			mes "Aquí, por favor toma esto.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "'¿Para reunir miembros...?'";
 			mes "...¡Bien! Recuerdo";
 			mes "¡Rayan mencionó una reunión en algún lugar!";
@@ -11692,7 +11692,7 @@ mid_camp,256,272,3	script	Defaria#moc2	897,{
 		close;
 	}
 	else if (mao_morocc2 == 101) {
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "....";
 		next;
 		mes "[Defaria]";
@@ -11820,7 +11820,7 @@ mid_camp,256,272,3	script	Defaria#moc2	897,{
 		mes "[Defaria]";
 		mes "¿Qué..?";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¿No olvidaste algo?";
 		mes "... ¿Diente de león? Quería que me dijeras lo que sabías.";
 		mes "Esperaba que recordaras algo sobre Dandelion.";
@@ -12213,7 +12213,7 @@ OnTouch_:
 		mes "Oye, maestro, ¿está bien dejar entrar a este chico?";
 		next;
 		if (prt_curse == 24) {
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Yo, um, estoy buscando";
 			mes "para alguien llamado";
 			mes "¿Marjana? Aprendí";
@@ -12734,7 +12734,7 @@ que_job01,84,17,3	script	Rin#moc_room2_1	885,{
 	if (mao_morocc2 == 5) {
 		if (mao_request > 103) {
 			mes "[Rin]";
-			mes "...' + strcharinfo(0) + '...?";
+			mes "..." + strcharinfo(0) + "...?";
 			mes "Ha pasado mucho tiempo. ¿Qué pasa?";
 			cutin "moc2_rin02",2;
 		}
@@ -12969,7 +12969,7 @@ que_job01,84,17,3	script	Rin#moc_room2_1	885,{
 			mes "..¿Un maldito Cristal de la Oscuridad?";
 			mes "¿Puedes mostrármelo?";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Oh, no lo tengo conmigo. Iré a traerlo de inmediato.";
 			mes "^4d4dff(Espera, ¿qué hice con eso? No lo vendí ni nada, ¿verdad?)^000000";
 			close2;
@@ -13033,7 +13033,7 @@ que_job01,144,54,3	script	Rin#moc_room2_2	885,{
 			mes "- Rayan tiembla de miedo.";
 			mes "Él todavía no ha superado el hecho de que mató a todos sus camaradas.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "¿Qué está pasando?";
 			mes "Él no se parece al Rayan que conozco.";
 			next;
@@ -13115,7 +13115,7 @@ que_job01,144,54,3	script	Rin#moc_room2_2	885,{
 			mes "¡¡Guau! ¿Qué está pasando?";
 			mes "¿Por qué de repente..?!";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "¿Es esto un fenómeno espacio-temporal?!";
 			mes "¿Por qué..? ¿No hay ningún espacio aquí..?";
 			next;
@@ -13160,7 +13160,7 @@ que_job01,144,54,3	script	Rin#moc_room2_2	885,{
 			mes "....Eh...?";
 			mes "¿Qué acaba de pasar?";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "...No sé...";
 			mes "...¿Creo que se ha ido...?";
 			delitem 6029,1; //Morocc_Tracing_Log
@@ -13174,14 +13174,14 @@ que_job01,144,54,3	script	Rin#moc_room2_2	885,{
 			mes "¿Qué pasa?";
 			mes "Estoy un poco ocupado en este momento.";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "..He traído el diario y algo más..";
 			mes "..Er, lo siento. ¡Olvidé traer el diario! Ya vuelvo.";
 			close2;
 		}
 	}
 	else if (mao_morocc2 == 22) {
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¿Qué deberíamos hacer ahora?";
 		mes "Sabes, esa voz.. ¿Crees que era Satan Morocc...?";
 		next;
@@ -13345,14 +13345,14 @@ hu_fild04,235,103,0	script	Montón de tierra#mao2_01::Heap of Earth#mao2_01	844,4
 		mes "Hay algunas ramas rotas a un lado de un conjunto de huellas que parecen estar deslizándose hacia atrás...";
 		mes "Alguien debe haberse caído al suelo, o...";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "He estado teniendo una sensación extraña alrededor de esta zona...";
 		mes "Se siente como un maná débil.. ?!... Sí, apenas puedo ver un aura.";
 		mes "...¿Qué es esto?";
 		next;
 		switch(select("Ignorarlo.:Mira con atención.")) {
 		case 1:
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "Hmm.. Este lugar debe ser donde Rin peleó con la pandilla de Rayan.";
 			mes "No veo nada que parezca importante.";
 			close;
@@ -13362,7 +13362,7 @@ hu_fild04,235,103,0	script	Montón de tierra#mao2_01::Heap of Earth#mao2_01	844,4
 			next;
 			mes "^4d4dffHas encontrado un 'Cristal Sangriento de la Oscuridad'.^000000";
 			next;
-			mes "[' + strcharinfo(0) + ']";
+			mes "[" + strcharinfo(0) + "]";
 			mes "No creo que encuentre nada más aquí...";
 			mes "Debería volver ahora.";
 			mes "Espero que Rin lo entienda.";
@@ -13493,18 +13493,18 @@ OnTouch_:
 	mes "sientes que tu cuerpo está siendo arrastrado hacia la brecha espacial.";
 	mes "Recuerdas la voz confundida de Kidd, gritando tu nombre.";
 	next;
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "Por cierto, ¿dónde estoy?";
 	mes "Argh .. Me duele la cabeza...";
 	mapannounce "que_dan01", "Female Voice: Checkmate! You can't run away any longer!",bc_map,"0x7b68ee";
 	next;
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes ".. ? ¿Qué... qué está pasando?";
 	mes "No puedo ver las cosas... Me estoy mareando...";
 	mes "¿Qué acaba de pasar?";
 	mapannounce "que_dan01", "Male Voice: *Giggle Giggle* If you thought I was alone, you're mistaken! Argh!",bc_map,"0xA8A8A8";
 	next;
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "¿Eh? ¿Están peleando?";
 	mes "Puedo escuchar a una multitud de personas acercándose...";
 	mes "¡Argh! Es demasiado oscuro para ver...!";
@@ -13519,7 +13519,7 @@ OnTouch_:
 	next;
 	soundeffect "wander_man_move.wav",1;
 	sc_end sc_blind;
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "... !!!!";
 	mes "¡Rin!!!!";
 	mes "¿Por qué? ¿Por qué está Rin aquí? Espera, ¿dónde estoy?";
@@ -13568,7 +13568,7 @@ OnTouch_:
 	donpcevent "Rayan#moc2_bt_r01::OnDisable";
 	donpcevent "Dandelion Member#moc2_1::OnDisable";
 	donpcevent "Dandelion Member#moc2_2::OnDisable";
-	mes "[' + strcharinfo(0) + ']";
+	mes "[" + strcharinfo(0) + "]";
 	mes "¡Rin-!!!";
 	specialeffect EF_LIGHTBOLT,AREA,"Rin#moc2_bt_rin02";
 	specialeffect EF_FIREPILLARBOMB,AREA,"Rin#moc2_bt_rin02";
@@ -13779,7 +13779,7 @@ OnTouch:
 		mes "- Se escuchan fuertes golpes y golpes en medio de sus gritos y chillidos.";
 		mes "Parece que están teniendo una disputa seria.";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "...¿Rayan? ...Marruecos? ...Resucitar...?";
 		mes "No tengo idea de lo que están hablando. ¿Por qué están peleando?";
 		next;
@@ -13789,7 +13789,7 @@ OnTouch:
 		mes "...Ah, claro. Me olvidé por completo de \'eso\'. Es hora de recuperarlo.";
 		mes "¿Qué dices? *Jejeje*";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¡¿Qué?! ¿Sabe él que estoy aquí?!";
 		mes "¡Será mejor que corra!";
 		next;
@@ -13834,7 +13834,7 @@ que_dan02,115,53,3	script	Hombre#moc2_crazyR01::Man#moc2_crazyR01	456,{
 		mes "Él parece como... Está loco, ¿no?";
 		cutin "mocseal_kid01",0;
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¡Guau! ¿De dónde viniste?";
 		next;
 		mes "[Sr. Kidd]";
@@ -13851,7 +13851,7 @@ que_dan02,115,53,3	script	Hombre#moc2_crazyR01::Man#moc2_crazyR01	456,{
 		mes "Jejeje, solo seguí la voluntad de mi maestro.";
 		mes "¡Mihahahahaha!!";
 		next;
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "¡No... de ninguna manera!";
 		next;
 		select("¿¡Rayan?!");

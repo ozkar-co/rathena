@@ -297,9 +297,9 @@ har_in01,24,69,3	script	Dama Afable#rockridge0::Affable Lady#rockridge0	1_F_MERC
 	}
 	mes "[Dama Afable]";
 	mes "Ah, estás interesado en el";
-	mes "[' + mesitemlink( .@item_id[.@s], false, .@item_name$[.@s] ) + '].";
+	mes "[" + mesitemlink( .@item_id[.@s], false, .@item_name$[.@s] ) + "].";
 	mes "Haga clic en el nombre para la descripción detallada.";
-	mes "Como te dije, es ^0000CD"+callfunc('F_InsertComma',.@cost)+" Zeny^000000. ¿Quieres comprarlo?";
+	mes "Como te dije, es ^0000CD"+callfunc("F_InsertComma",.@cost)+" Zeny^000000. ¿Quieres comprarlo?";
 	next;
 	if (select( "Sí", "No." ) == 2) {
 		mes "[Dama Afable]";
@@ -318,7 +318,7 @@ har_in01,24,69,3	script	Dama Afable#rockridge0::Affable Lady#rockridge0	1_F_MERC
 		close;
 	}
 	mes "[Dama Afable]";
-	mes "Claro. Aquí está tu' + .@item_name$[.@s] + '.";
+	mes "Claro. Aquí está tu" + .@item_name$[.@s] + ".";
 	Zeny = Zeny - .@cost;
 	getitem .@item_id[.@s],1;
 	next;
@@ -373,7 +373,7 @@ har_in01,34,81,5	script	Howard#rr	4_M_TATIO,{
 
 	mes "[Howard]";
 	mes mesitemlink( atoi( .@data$[.@s+1] ), false, .@data$[.@s+2] ) + ", got it.";
-	mes "Eso será.' + .@data$[.@s] + ' Rock Ridge Coins.";
+	mes "Eso será." + .@data$[.@s] + " Rock Ridge Coins.";
 	mes "¿Estás seguro de que quieres este artículo?";
 	next;
 	if (select( "Sí", "No." ) == 2) {
@@ -481,7 +481,7 @@ har_in01,16,86,4	script	Vendedor Armaduras#rockridge02::Armor Dealer#rockridge02
 		.@string$ = "Cigarettes, Pipes, and Grampa Beards";
 	mes "[Vendedor Armaduras]";
 	mes "Hola. Bienvenido a la tienda Rock Ridge Armadura.";
-	mes "Hoy,' +.@string$ + 'are in stock.";
+	mes "Hoy," +.@string$ + "are in stock.";
 	next;
 	mes "[Vendedor Armaduras]";
 	mes "Armadura es más voluminosa que las armas, así que sólo puedo tener un número de productos entregados cada semana.";

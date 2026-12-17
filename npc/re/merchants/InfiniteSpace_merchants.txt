@@ -60,7 +60,7 @@ cmd_fild07,57,275,5	script	Tasador de Artefactos#pa0829_01::Artifact Appraiser#p
 	}
 	.@stone_id = 6905;
 	mes "[Aplausos de artefactos]";
-	mes "Elige el tipo de equipo que quieras comprar. Puedes comprar tantos como quieras, siempre y cuando tengas' + getitemname(.@stone_id) + '.";
+	mes "Elige el tipo de equipo que quieras comprar. Puedes comprar tantos como quieras, siempre y cuando tengas" + getitemname(.@stone_id) + ".";
 	next;
 	switch (select("Cancelarar:Armadores:")) {
 		case 1:
@@ -91,7 +91,7 @@ cmd_fild07,57,275,5	script	Tasador de Artefactos#pa0829_01::Artifact Appraiser#p
 		default:
 			.@s--;
 			mes "[Aplausos de artefactos]";
-			mes "Necesitas ^0000FF' + .@price + '^000000 ' + getitemname(.@stone_id) + ' to purchase the ' + getitemname(.@equip_id[.@s]) + '~";
+			mes "Necesitas ^0000FF" + .@price + "^000000 " + getitemname(.@stone_id) + " to purchase the " + getitemname(.@equip_id[.@s]) + "~";
 			next;
 			if (select("Cancelarar:Compra") == 1) {
 				mes "[Aplausos de artefactos]";
@@ -100,7 +100,7 @@ cmd_fild07,57,275,5	script	Tasador de Artefactos#pa0829_01::Artifact Appraiser#p
 			}
 			if (countitem(.@stone_id) < .@price) {
 				mes "[Aplausos de artefactos]";
-				mes "No tienes suficiente.' + getitemname(.@stone_id) + ' to purchase this item.";
+				mes "No tienes suficiente." + getitemname(.@stone_id) + " to purchase this item.";
 				close;
 			}
 			mes "[Aplausos de artefactos]";
@@ -123,12 +123,12 @@ cmd_fild07,60,275,3	script	Mejorador Artefactos#pa0829_01::Artifact Enhancer#pa0
 	function equip_check;
 	mes "[ Mejorador Artefactos]";
 	mes "Si estás buscando fortalecer el equipo que has obtenido en el Espacio Infinito, has llegado al lugar correcto.";
-	mes "¿Tienes alguno?' + getitemname(.@stone_id) + '?";
+	mes "¿Tienes alguno?" + getitemname(.@stone_id) + "?";
 	next;
 	switch (select("How do I enchant my equipment?:Equipo encantador.:Initialize equipment's enchant.")) {
 		case 1:
 			mes "[ Mejorador Artefactos]";
-			mes "Tú será capaz de obtener' + getitemname(.@stone_id) + ', if you explore the space under the Paros Lighthouse.";
+			mes "Tú será capaz de obtener" + getitemname(.@stone_id) + ", if you explore the space under the Paros Lighthouse.";
 			next;
 			mes "[ Mejorador Artefactos]";
 			mes "Para ese material, puedo reforzar el equipo que tienes del Espacio Infinito.";
@@ -211,7 +211,7 @@ cmd_fild07,60,275,3	script	Mejorador Artefactos#pa0829_01::Artifact Enhancer#pa0
 			.@slot = (.@card[3] > 0 ? 2 : 3);
 			.@index = (.@slot == 3 ? 0 : 1);
 			mes "[ Mejorador Artefactos]";
-			mes "Tú puede elegir 3 tipos de encanto, y el precio encantador es' + .@fee + ' ' + getitemname(.@stone_id) + '.";
+			mes "Tú puede elegir 3 tipos de encanto, y el precio encantador es" + .@fee + " " + getitemname(.@stone_id) + ".";
 			mes "Me aseguraré de que se encanta sin problemas.";
 			next;
 			.@type = select("Quit:Física:Magical:Rango") - 2;
@@ -228,7 +228,7 @@ cmd_fild07,60,275,3	script	Mejorador Artefactos#pa0829_01::Artifact Enhancer#pa0
 			}
 			if (countitem(.@stone_id) < .@fee) {
 				mes "[ Mejorador Artefactos]";
-				mes "Hm. Por cierto, no creo que estuvieras escuchando, no tienes suficiente' + getitemname(.@stone_id) + '.";
+				mes "Hm. Por cierto, no creo que estuvieras escuchando, no tienes suficiente" + getitemname(.@stone_id) + ".";
 				close;
 			}
 			explode(.@T$,.@enchant$[.@index],":");
@@ -300,7 +300,7 @@ cmd_fild07,60,275,3	script	Mejorador Artefactos#pa0829_01::Artifact Enhancer#pa0
 			}
 			if (countitem(.@stone_id) < .@fee) {
 				mes "[ Mejorador Artefactos]";
-				mes "Hm. Por cierto, no creo que estuvieras escuchando, no tienes suficiente' + getitemname(.@stone_id) + '.";
+				mes "Hm. Por cierto, no creo que estuvieras escuchando, no tienes suficiente" + getitemname(.@stone_id) + ".";
 				close;
 			}
 			delitem .@stone_id,.@fee;

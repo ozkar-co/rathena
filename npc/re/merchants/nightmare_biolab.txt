@@ -454,7 +454,7 @@ lighthalzen,319,213,4	script	Veteran Adventurer#JCv2	4_M_MELODY,2,2,{
 	}
 	.@s *= 2;
 	mes "[Aventurero veterano]";
-	mes "^3300661 ' + getitemname(.@items[.@s]) + '^000000 is exchanged with ^CC3333' + .@items[.@s+1] + ' Energy Pieces^000000.";
+	mes "^3300661 " + getitemname(.@items[.@s]) + "^000000 is exchanged with ^CC3333" + .@items[.@s+1] + " Energy Pieces^000000.";
 	next;
 	if (select( "Cambio.", "Do not exchange." ) == 2) {
 		emotion ET_OTL;
@@ -466,7 +466,7 @@ lighthalzen,319,213,4	script	Veteran Adventurer#JCv2	4_M_MELODY,2,2,{
 		if (countitem(6820) < .@items[.@s+1]) {
 			emotion ET_SORRY;
 			mes "[Aventurero veterano]";
-			mes "Lo siento. No tengo elección porque el maestro del gremio lo ordenó. Necesitas' + .@items[.@s+1] + ' items, if he says no, I'm not at liberty to exchange it.";
+			mes "Lo siento. No tengo elección porque el maestro del gremio lo ordenó. Necesitas" + .@items[.@s+1] + " items, if he says no, I'm not at liberty to exchange it.";
 			close;
 		}
 		delitem 6820, .@items[.@s+1];// Energy Pieces
@@ -536,7 +536,7 @@ lighthalzen,312,296,4	script	Bully#JCv2	4_M_LGTPOOR,{
 		23016, 6820,666;	// Energy Fragment -> Cursed Fragment
 	.@index = .@s * 3;
 	mes "[Bully]";
-	mes "¿Estás seguro de que quieres cambiar ^330066' + .@exchange[.@index+2] + ' ' + getitemname(.@exchange[.@index+1]) + '^000000 with ^CC33331 ' + getitemname(.@exchange[.@index]) + '^000000?";
+	mes "¿Estás seguro de que quieres cambiar ^330066" + .@exchange[.@index+2] + " " + getitemname(.@exchange[.@index+1]) + "^000000 with ^CC33331 " + getitemname(.@exchange[.@index]) + "^000000?";
 	next;
 	if (select( "Cambio.", "Do not exchange." ) == 2) {
 		emotion ET_HNG;
@@ -549,7 +549,7 @@ lighthalzen,312,296,4	script	Bully#JCv2	4_M_LGTPOOR,{
 			emotion ET_SCRATCH;
 			mes "[Bully]";
 			mes "No... no deberías hacer esto.";
-			mes "Me dijiste que lo cambiarías con' + .@exchange[.@index+2] + ' (item)s.";
+			mes "Me dijiste que lo cambiarías con" + .@exchange[.@index+2] + " (item)s.";
 			close;
 		}
 		delitem .@exchange[.@index+1], .@exchange[.@index+2];
@@ -808,8 +808,8 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 		mes "Sin embargo... antes de que eso suceda... Necesito comprobar... si tiene o no suficientes Fragmentos Cursed...";
 		next;
 		mes "[Mente de control]";
-		mes "Maldito... Fragmentos...' + .@requirement + ' are... needed... I wonder... whether... you can afford... them?... kk... kk...";
-		mes "^FF0000*En encantamiento,' + .@requirement + ' Cursed Fragment(s) is(are) required.*^000000";
+		mes "Maldito... Fragmentos..." + .@requirement + " are... needed... I wonder... whether... you can afford... them?... kk... kk...";
+		mes "^FF0000*En encantamiento," + .@requirement + " Cursed Fragment(s) is(are) required.*^000000";
 		next;
 		if (select( "Pago.", "Do not pay fee." ) == 2) {
 			mes "[Mente de control]";
@@ -1021,7 +1021,7 @@ lhz_dun_n,134,265,2	script	Wandering Mind#JCv2	4_CENERE,{
 		mes "¿Quieres... poder? Si es así, tú... necesitas tener... el casco viejo ..";
 		mes "^FF0000*Puedes encantarlo en el" + .@string$[0];
 		mes "" + .@string$[1];
-		mes "' + .@string$[2] + '.*^000000";
+		mes "" + .@string$[2] + ".*^000000";
 		next;
 		mes "[Mente de control]";
 		mes "Si traes el poder del rencor... te daré... gran poder...";
@@ -1190,7 +1190,7 @@ S_Cambio:
 	if (select( "No está de acuerdo.", "Acquire Energy Fragments." ) == 2) {
 		if (countitem(getarg(.@s)) < 1) {
 			mes "[Mente de Alma Victimizada]";
-			mes "No... tu...' + getitemname(getarg(.@s)) + '^000000...";
+			mes "No... tu..." + getitemname(getarg(.@s)) + "^000000...";
 			mes "¿Tienes... algún otro negocio conmigo?...";
 			next;
 			return;
@@ -1214,7 +1214,7 @@ S_Cambio:
 			.@amount = 3;
 		getitem 6820, .@amount;// Energy Fragment
 		mes "[Mente de Alma Victimizada]";
-		mes "He hecho... Energía... Fragmento... por restaurar ^006400' + getitemname(getarg(.@s)) + '^000000...";
+		mes "He hecho... Energía... Fragmento... por restaurar ^006400" + getitemname(getarg(.@s)) + "^000000...";
 		next;
 		mes "- I got critical damage - - by mind's powerful wavelength - - which seeped into my body. -";
 		next;
@@ -1310,7 +1310,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 			case 1:
 				break;
 			case 2:
-				mes "- ' + .@item_name$[0] + ' -";
+				mes "- " + .@item_name$[0] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400Todo el Estado + 1, MDEF+ 5^000000";
 				mes "^006400ATK + 4 por 1 aumento del nivel de refinamiento^000";
@@ -1330,7 +1330,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6814;	// Swordman_Soul
 				continue;
 			case 3:
-				mes "- ' + .@item_name$[1] + ' -";
+				mes "- " + .@item_name$[1] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400Todo el Estado + 1, MDEF+ 5^000000";
 				mes "^006400MATK + 2, ATK + 4, Cantidad 2% por 1 aumento del 2% por cada nivel de refinamiento.^000000";
@@ -1347,7 +1347,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6819;	// Acolyte_Soul
 				continue;
 			case 4:
-				mes "- ' + .@item_name$[2] + ' -";
+				mes "- " + .@item_name$[2] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400 Todo el Estado + 1^000000";
 				mes "^006400ATK + 4 por 1 aumento del nivel de refinamiento^000";
@@ -1365,7 +1365,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6815;	// Merchant_Soul
 				continue;
 			case 5:
-				mes "- ' + .@item_name$[3] + ' -";
+				mes "- " + .@item_name$[3] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400 Todo el Estado + 1^000000";
 				mes "^006400ATK + 4 por 1 aumento del nivel de refinamiento^000";
@@ -1383,7 +1383,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6815;	// Merchant_Soul
 				continue;
 			case 6:
-				mes "- ' + .@item_name$[4] + ' -";
+				mes "- " + .@item_name$[4] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400 Todo el Estado + 1^000000";
 				mes "^006400ATK + 4, MATK + 4 por cada aumento del nivel de refinamiento.^000";
@@ -1402,7 +1402,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6816;	// Thief_Soul
 				continue;
 			case 7:
-				mes "- ' + .@item_name$[5] + ' -";
+				mes "- " + .@item_name$[5] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400 Todo el Estado + 1^000000";
 				mes "^006400Increases ranged physical damage by 1% per each refinement level increase.^000000";
@@ -1419,7 +1419,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6818;	// Archer_Soul
 				continue;
 			case 8:
-				mes "- ' + .@item_name$[6] + ' -";
+				mes "- " + .@item_name$[6] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400 Todo el Estado + 1^000000";
 				mes "^006400ATK + 4 por 1 aumento del nivel de refinamiento^000";
@@ -1436,7 +1436,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6815;	// Merchant_Soul
 				continue;
 			case 9:
-				mes "- ' + .@item_name$[7] + ' -";
+				mes "- " + .@item_name$[7] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400Todo el Estado + 1 MDEF+ 5^000000";
 				mes "^006400Increas SP regen by 20%.^000000";
@@ -1455,7 +1455,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6817;	// Mage_Soul
 				continue;
 			case 10:
-				mes "- ' + .@item_name$[8] + ' -";
+				mes "- " + .@item_name$[8] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400 Todo el Estado + 1^000000";
 				mes "^006400ATK + 4, CRI + 2 por cada aumento del nivel de refinamiento.^000";
@@ -1472,7 +1472,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6819;	// Acolyte_Soul
 				continue;
 			case 11:
-				mes "- ' + .@item_name$[9] + ' -";
+				mes "- " + .@item_name$[9] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400Todo el Estado + 1 MDEF+ 5.^000000";
 				mes "^006400MATK + 1%, ATK + 4 por cada aumento del nivel de refinamiento.^000";
@@ -1489,7 +1489,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6817;	// Mage_Soul
 				continue;
 			case 12:
-				mes "- ' + .@item_name$[10] + ' -";
+				mes "- " + .@item_name$[10] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400 Todo el Estado + 1^000000";
 				mes "^006400Increases ranged physical damage by 1% per each refinement level increase.^000000";
@@ -1506,7 +1506,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6818;	// Archer_Soul
 				continue;
 			case 13:
-				mes "- ' + .@item_name$[11] + ' -";
+				mes "- " + .@item_name$[11] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400 Todo el Estado + 1^000000";
 				mes "^006400Increases ranged physical damage by 1% per each refinement level increase.^000000";
@@ -1524,7 +1524,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6818;	// Archer_Soul
 				continue;
 			case 14:
-				mes "- ' + .@item_name$[12] + ' -";
+				mes "- " + .@item_name$[12] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400 Todo el Estado + 1^000000";
 				mes "^006400Increas critical damage by 1% and attack speed per each refinement level increase (Reduces attack delay 1%)^000000";
@@ -1541,7 +1541,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6816;	// Thief_Soul
 				continue;
 			case 15:
-				mes "- ' + .@item_name$[13] + ' -";
+				mes "- " + .@item_name$[13] + " -";
 				mes "^006400Estoitem no se puede intercambiar con otras cuentas. ^000000";
 				mes "^006400Todo el Estado + 1 MDEF+ 5.^000000";
 				mes "^006400ATK + 4 por 1 aumento del nivel de refinamiento^000";
@@ -1559,7 +1559,7 @@ lhz_dun_n,136,269,6	script	Sorrowful Soul's Mind#1	4_M_DEATH,{
 					6814;	// Swordman_Soul
 				continue;
 			case 16:
-				mes "- ' + .@item_name$[14] + '[1] -";
+				mes "- " + .@item_name$[14] + "[1] -";
 				mes "^006400 reloj legal conocido por haber sido usado por los ^000000 ^006400 que lucharon valientemente y fueron asesinados en la batalla.";
 				mes "Aumenta el MHP, MSP por 1% por 2 aumento de nivel de refinamiento";
 				mes "ATK + 10 cuando el STR puro de tu personaje alcanza los 90.";
@@ -1609,12 +1609,12 @@ S_Make:
 	}
 	next;
 	mes "[Sorrowful Soul's Mind]";
-	mes "Para hacer ... ?6400' + getitemname(.@reward_id) + '^000000...";
-	mes "Trae a sus... vagabundos' + .@string$[0] + ', ' + .@string$[1] + '... the vessel to hold the soul and... the dark energy... filling up this place...";
+	mes "Para hacer ... ?6400" + getitemname(.@reward_id) + "^000000...";
+	mes "Trae a sus... vagabundos" + .@string$[0] + ", " + .@string$[1] + "... the vessel to hold the soul and... the dark energy... filling up this place...";
 	next;
 	mes "[Sorrowful Soul's Mind]";
-	mes "Necesito 1' + getitemname(.@equipment_req) + ', ' + .@material[0] + ' ' + getitemname(.@item_misc_req) + '... ' + .@material[1] + ' ' + getitemname(6820) + '..";
-	mes "Si 5 veces de' + getitemname(6820) + ' and ' + .@string$[0] + 's are collected... you... will never fail...";
+	mes "Necesito 1" + getitemname(.@equipment_req) + ", " + .@material[0] + " " + getitemname(.@item_misc_req) + "... " + .@material[1] + " " + getitemname(6820) + "..";
+	mes "Si 5 veces de" + getitemname(6820) + " and " + .@string$[0] + "s are collected... you... will never fail...";
 	mes "¿Cómo... lo harías?";
 	next;
 	switch( select( "Vuelve al menú anterior.", "Use " + .@material[1] + " energies, " + .@material[0] + " " + .@string$[0], "Use " + (.@material[1] * 5) + " energies, " + (.@material[0] * 5) + " " + .@string$[0] + "s" ) ) {
@@ -1631,7 +1631,7 @@ S_Make:
 	}
 	if (countitem(.@equipment_req) < 1 || countitem(.@item_misc_req) < (.@material[0] * .@rate) || countitem(6820) < (.@material[1] * .@rate)) {
 		mes "[Sorrowful Soul's Mind]";
-		mes "No tienes suficiente material para hacer... 6400' + getitemname(.@reward_id) + '^000000...";
+		mes "No tienes suficiente material para hacer... 6400" + getitemname(.@reward_id) + "^000000...";
 		return;
 	}
 	progressbar "000000",5;
@@ -1648,14 +1648,14 @@ S_Make:
 		specialeffect EF_DARKCASTING2;
 		specialeffect EF_RG_COIN7;
 		mes "[Sorrowful Soul's Mind]";
-		mes "Aquí está... ?6400' + getitemname(.@reward_id) + '^000000...";
+		mes "Aquí está... ?6400" + getitemname(.@reward_id) + "^000000...";
 		getitem .@reward_id,1;
 	}
 	else {
 		specialeffect EF_POISONSMOKE;
 		specialeffect EF_GUMGANG4;
 		mes "[Sorrowful Soul's Mind]";
-		mes "^006400' + getitemname(.@reward_id) + '^000000... failed...";
+		mes "^006400" + getitemname(.@reward_id) + "^000000... failed...";
 	}
 	next;
 	mes "- I got critical damage - - by the mind's powerful wavelength - - which seeped into my body. -";

@@ -42,9 +42,9 @@
 				setarray .@status$, "Stun", "Petrify", "Frozen", "Sleep", "Curse", "Silence", "Blind";
 				.@size = getarraysize(.@status$);
 				for(.@i = 0; .@i < .@size; ++.@i) {
-					mes "Tear de Hada' + .@status$[.@i] + ') =";
+					mes "Tear de Hada" + .@status$[.@i] + ") =";
 					mes "Una poción desarrollada por Vicent, un genio farmacéutico. Da al usuario poderes sobrenaturales por un corto período de tiempo.";
-					mes "^4d4dffDrains 3000 HP, pero permite al usuario volverse inmune a' + (.@i == 1 ? 'Petrification' : .@status$[.@i]) + ' status for 10 seconds.^000000";
+					mes "^4d4dffDrains 3000 HP, pero permite al usuario volverse inmune a" + (.@i == 1 ? 'Petrification' : .@status$[.@i]) + " status for 10 seconds.^000000";
 					next;
 				}
 				mes "= Berete de espuma[1] =";
@@ -378,7 +378,7 @@
 
 S_CompraMedicine:
 	mes "[Haz clic en MeowMeow-GX]";
-	mes "Estás comprando 1' + getarg(0) + ', meow!";
+	mes "Estás comprando 1" + getarg(0) + ", meow!";
 	mes "¿Estás seguro?";
 	next;
 	switch(select("¡Sí!","No!")) {
@@ -403,7 +403,7 @@ S_CompraGift:
 	.@itemid = getarg(1);
 	.@price = getarg(2);
 	mes "[Haz clic en MeowMeow-GX]";
-	mes "Estás comprando 1' + getarg(0) + ', meow!";
+	mes "Estás comprando 1" + getarg(0) + ", meow!";
 	mes "¿Estás seguro?";
 	next;
 	switch(select("¡Sí!","No!")) {
@@ -414,7 +414,7 @@ S_CompraGift:
 				delitem 6615,.@price; // Siege_Guild_Coin
 				getitem .@itemid,1;
 			} else {
-				mes "Necesitas' + .@price + ' Commemorative Coins in order to purchase the selected item.";
+				mes "Necesitas" + .@price + " Commemorative Coins in order to purchase the selected item.";
 				mes "Has decidido ver otros artículos.";
 			}
 			break;
@@ -435,15 +435,15 @@ S_Kvasir:
 	mes "[Haz clic en MeowMeow-GX]";
 	// One of Kvasir's Anillos and 10 Siege_Guild_Coin
 	if( countitem( .@fromid ) > 0 && countitem( 6615 ) > 9 ){
-		mes "Tienes' + .@fromname$ + '.";
-		mes "¿Quieres cambiar esto por' + .@toname$ + '?";
+		mes "Tienes" + .@fromname$ + ".";
+		mes "¿Quieres cambiar esto por" + .@toname$ + "?";
 		next;
 		mes "[Haz clic en MeowMeow-GX]";
 		switch( select( "¡Sí!:Vete." ) ){
 			case 1:
 				// Recheck the items once more
 				if( countitem( .@fromid ) > 0 && countitem( 6615 ) > 9 ){
-					mes "Has cambiado' + .@fromname$ + ' for ' + .@toname$ + '.";
+					mes "Has cambiado" + .@fromname$ + " for " + .@toname$ + ".";
 					delitem .@fromid, 1;
 					delitem 6615, 10; // Siege_Guild_Coin
 					getitem .@toid, 1;
@@ -455,7 +455,7 @@ S_Kvasir:
 				return;
 		}
 	}
-	mes "Necesitas 1' + .@fromname$ + ' and 10 Commemorative Coins in order to complete the purchase.";
+	mes "Necesitas 1" + .@fromname$ + " and 10 Commemorative Coins in order to complete the purchase.";
 	return;
 }
 

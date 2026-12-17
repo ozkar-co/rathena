@@ -71,13 +71,13 @@ OnAgitInit3:
 			monster .@map$,.@emproom[0],.@emproom[1],"Caballero Guardián del Emperium",1219,2,.@npc_name$ +"::OnMyMobDead";
 			monster .@map$,.@emproom[0],.@emproom[1],"Raydric Archer",1276,5,.@npc_name$ +"::OnMyMobDead";
 		}
-		disablenpc "Empleada Kafra#"+ replacestr(.@map$, "cas", "");
+		disablenpc "Kafra Employee#"+ replacestr(.@map$, "cas", "");
 	}
 	else {
 		requestguildinfo .@guild_id;
 		donpcevent "::OnFlagTE" + strnpcinfo(2);// Guild emblem on flags.
 		if (getcastledata(.@map$,CD_ENABLED_KAFRA)  == 0)
-			disablenpc "Empleada Kafra#"+ replacestr(.@map$, "cas", "");
+			disablenpc "Kafra Employee#"+ replacestr(.@map$, "cas", "");
 
 		// Load purchased Guardian in castles.
 		if (.@map$ == "te_aldecas1") donpcevent "Clode::OnSpawnGuardians";
@@ -171,8 +171,8 @@ OnGuildBreak:
 	.@map$ = strnpcinfo(4);
 	if (.@map$ == "") end;
 	.@tmp$ = replacestr(.@map$, "cas", "");
-	killmonster .@map$, "Empleada Kafra#"+ .@tmp$ +"::OnGuardianDied";
-	disablenpc "Empleada Kafra#"+ .@tmp$;
+	killmonster .@map$, "Kafra Employee#"+ .@tmp$ +"::OnGuardianDied";
+	disablenpc "Kafra Employee#"+ .@tmp$;
 	setcastledata .@map$,CD_GUILD_ID,0;
 	sleep 7000;
 	announce "La base del gremio [" + getcastlename(.@map$) + "] ha sido abandonada.",bc_all;
@@ -218,7 +218,7 @@ OnMyMobDead:
 	cutin "kafra_01",2;
 	mes "[Empleada Kafra]";
 	if (.@guild_id == getcharid(2)) {
-		mes "Bienvenido. ^ff0000' + .@guildname$ + '^000000 Miembro.";
+		mes "Bienvenido. ^ff0000" + .@guildname$ + "^000000 Miembro.";
 		mes "La Corporación Kafra estará contigo a donde vayas.";
 		next;
 		switch( select("Usar Almacén") ) {
@@ -417,7 +417,7 @@ function GuardianData;
 		else {
 			Zeny = Zeny - 10000;
 			setcastledata .@map$,(.@s + CD_ENABLED_GUARDIAN00),1;
-			guardian .@map$, .@x[.@s], .@y[.@s], .@name$[.@s], .@mob_id[.@s], "Empleada Kafra#"+ replacestr(.@map$, "cas", "") +"::OnGuardianDied", .@s;
+			guardian .@map$, .@x[.@s], .@y[.@s], .@name$[.@s], .@mob_id[.@s], "Kafra Employee#"+ replacestr(.@map$, "cas", "") +"::OnGuardianDied", .@s;
 			mes "Completamos la invocación del Guardián. Nuestras defensas ahora aumentan con esto en su lugar.";
 		}
 		close;
@@ -445,7 +445,7 @@ function GuardianData;
 			mes "¡Oh Dios mío! ¡Esto es una tontería!";
 			next;
 			cutin "",255;
-			disablenpc "Empleada Kafra#" + replacestr(.@map$, "cas", "");
+			disablenpc "Kafra Employee#" + replacestr(.@map$, "cas", "");
 			setcastledata .@map$,CD_ENABLED_KAFRA,0;
 			mes .@npc_name$;
 			mes "....";
@@ -470,7 +470,7 @@ function GuardianData;
 			close;
 		}
 		Zeny = Zeny - 10000;
-		enablenpc "Empleada Kafra#" + replacestr(.@map$, "cas", "");
+		enablenpc "Kafra Employee#" + replacestr(.@map$, "cas", "");
 		setcastledata .@map$,CD_ENABLED_KAFRA,1;
 
 		mes "Obtuvimos un contrato con la oficina principal de kafra y contratamos a un empleado Kafra.";
@@ -688,10 +688,10 @@ OnSpawnGuardians:
 	GuardianData( .@mob_id, .@x, .@y, .@name$ );
 	.@map$ = strnpcinfo(4);
 	.@tmp$ = replacestr(.@map$, "cas", "");
-	killmonster .@map$, "Empleada Kafra#"+ .@tmp$ +"::OnGuardianDied";
+	killmonster .@map$, "Kafra Employee#"+ .@tmp$ +"::OnGuardianDied";
 	for ( .@i = 0; .@i < MAX_GUARDIANS; .@i++ ) {
 		if (getcastledata( .@map$,(.@i + CD_ENABLED_GUARDIAN00) ))
-			guardian .@map$, .@x[.@i], .@y[.@i], .@name$[.@i], .@mob_id[.@i], "Empleada Kafra#"+ .@tmp$ +"::OnGuardianDied",.@i;
+			guardian .@map$, .@x[.@i], .@y[.@i], .@name$[.@i], .@mob_id[.@i], "Kafra Employee#"+ .@tmp$ +"::OnGuardianDied",.@i;
 	}
 }
 

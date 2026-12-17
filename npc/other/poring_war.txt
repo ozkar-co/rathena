@@ -140,7 +140,7 @@ poring_w01,100,97,3	script	Poring Vending Machine#w	909,{
 							case 14: set .@Random_Figure,2768; break; // Mage_Figure
 							default: set .@Random_Figure,2765; break; // Novice_Figure
 							}
-							mes "A nice ' + getitemname(.@Random_Figure) + '.";
+							mes "A nice " + getitemname(.@Random_Figure) + ".";
 							delitem 7539,50; // Poring_Coin
 							getitem .@Random_Figure,1;
 							close;
@@ -284,7 +284,7 @@ poring_w01,96,97,3	script	Sweet Devi#wop	738,{
 		mes "Y tienes que asegurarte de saber quién está en la fiesta.";
 		close;
 	case 3:
-		mes "[' + strcharinfo(0) + ']";
+		mes "[" + strcharinfo(0) + "]";
 		mes "Ya veo.";
 		close;
 	case 4:
@@ -635,7 +635,7 @@ poring_w02,26,181,3	script	Mr. Doppel#wop_team_a	739,{
 	if ($@wop_team_a != 0 && $@wop_team_a == getcharid(1)) {
 		mes "[Mr. Doppel]";
 		mes "¿Entonces todos se unieron a la fiesta?";
-		mes "El nombre de la fiesta es...' + .@pname$ + ', right?";
+		mes "El nombre de la fiesta es..." + .@pname$ + ", right?";
 		mes "Te transferiré a la zona de estadificación de batalla.";
 		next;
 		switch(select("¡No, espera!:Ve a la zona de despedida.")) {
@@ -691,7 +691,7 @@ poring_w02,26,181,3	script	Mr. Doppel#wop_team_a	739,{
 				mes "[Mr. Doppel]";
 				mes "Veamos... el nombre de la fiesta es...";
 				mes " ";
-				mes "^4d4dff ' + .@pname$ + ' ^000000";
+				mes "^4d4dff " + .@pname$ + " ^000000";
 				mes " ";
 				mes "¿Es el nombre que deseas?";
 				next;
@@ -703,7 +703,7 @@ poring_w02,26,181,3	script	Mr. Doppel#wop_team_a	739,{
 					close;
 				case 2:
 					mes "[Mr. Doppel]";
-					mes "Así que registraré tu nombre de fiesta como...' +.@pname$ + ' -.";
+					mes "Así que registraré tu nombre de fiesta como..." +.@pname$ + " -.";
 					mes "Ahora, dile a tus ^4d4dffmembers que confirmen tu fiesta ^000000.";
 					mes "Te enviaré al campo de batalla tan pronto como confirme tu fiesta.";
 					set $@wop_team_a,getcharid(1);
@@ -723,7 +723,7 @@ poring_w02,26,181,3	script	Mr. Doppel#wop_team_a	739,{
 				next;
 				mes "[Mr. Doppel]";
 				mes "El nombre de la fiesta es";
-				mes " ' + .@a_tname$ + ' ";
+				mes " " + .@a_tname$ + " ";
 				mes "confirme.";
 				close;
 			}
@@ -766,7 +766,7 @@ poring_w02,170,181,3	script	Mr. Doppel#wop_team_d	739,{
 	if ($@wop_team_d != 0 && $@wop_team_d == getcharid(1)) {
 		mes "[Mr. Doppel]";
 		mes "¿Entonces todos se unieron a la fiesta?";
-		mes "El nombre de la fiesta es...' + .@pname$ + ', right?";
+		mes "El nombre de la fiesta es..." + .@pname$ + ", right?";
 		mes "Te transferiré a la zona de estadificación de batalla.";
 		next;
 		switch(select("¡No, espera!:Ve a la zona de despedida.")) {
@@ -820,7 +820,7 @@ poring_w02,170,181,3	script	Mr. Doppel#wop_team_d	739,{
 				mes "[Mr. Doppel]";
 				mes "Veamos... el nombre de la fiesta es...";
 				mes " ";
-				mes "^4d4dff ' + .@pname$ + ' ^000000";
+				mes "^4d4dff " + .@pname$ + " ^000000";
 				mes " ";
 				mes "¿Es el nombre que deseas?";
 				next;
@@ -832,7 +832,7 @@ poring_w02,170,181,3	script	Mr. Doppel#wop_team_d	739,{
 					close;
 				case 2:
 					mes "[Mr. Doppel]";
-					mes "Así que registraré tu nombre de fiesta como...' + .@pname$ + ' -.";
+					mes "Así que registraré tu nombre de fiesta como..." + .@pname$ + " -.";
 					mes "Ahora, dile a tus ^4d4dffmembers que confirmen tu fiesta ^000000.";
 					mes "Te enviaré al campo de batalla tan pronto como confirme tu fiesta.";
 					set $@wop_team_d,getcharid(1);
@@ -851,7 +851,7 @@ poring_w02,170,181,3	script	Mr. Doppel#wop_team_d	739,{
 				next;
 				mes "[Mr. Doppel]";
 				mes "El nombre de la fiesta es";
-				mes " ' + .@d_tname$ + ' ";
+				mes " " + .@d_tname$ + " ";
 				mes "confirme.";
 				close;
 			}

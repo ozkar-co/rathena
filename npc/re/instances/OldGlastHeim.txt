@@ -109,7 +109,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 			case -1:
 				mes "Nombre del grupo:" + getpartyname( getcharid(1) );
 				mes "Líder del grupo:" + strcharinfo(0);
-				mes "^0000ff' + .@md_name$ + '^000000 - falló la generación del intervalo de tiempo.";
+				mes "^0000ff" + .@md_name$ + "^000000 - falló la generación del intervalo de tiempo.";
 				close;
 			}
 			mes "[Hugin]";
@@ -189,7 +189,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 		if (select( "Omitir moderadamente.", "Aprecia todo." ) == 1) {
 			cutin "GL_BARMUND1.bmp",2;
 			mes "[Varmundt]";
-			mes "Te he visto,' + strcharinfo(0) + '.";
+			mes "Te he visto," + strcharinfo(0) + ".";
 			mes "Estoy seguro de que puedo confiar en ti. Vámonos de inmediato.";
 			close2;
 			cutin "",255;
@@ -212,7 +212,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 	cutin "gl_barmund1",2;
 	next;
 	select("Oh. Bueno, yo...");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "Ah sí, lo estoy. Herico me dijo que te encontrara.";
 	unittalk .@account_id, .@player_name$ + ": Ah sí, lo estoy. Herico me dijo que te encontrara.";
 	next;
@@ -222,7 +222,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 	cutin "gl_barmund2",2;
 	next;
 	select("Himelmez...");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "¿Quién es Himelmez?";
 	unittalk .@account_id, .@player_name$ + ": ¿Quién es Himelmez?";
 	next;
@@ -350,7 +350,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 		cutin "GL_HEINRICH2.bmp",2;
 		select( "Heinrich, ahora estás en el castillo..." );
 		mes "[Heinrich]";
-		mes "Ohh' + strcharinfo(0) + '";
+		mes "Ohh" + strcharinfo(0) + "";
 		mes "Supongo que puedo confiar en ti. Vamonos de inmediato.";
 		close2;
 		cutin "",255;
@@ -364,7 +364,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 	.@player_name$ = strcharinfo(0);
 	cutin "gl_heinrich2",2;
 	select("Señor Heinrich. Varmundt...");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "Señor Heinrich. ¿Sabe tú lo que está pasando en el castillo ahora?";
 	unittalk .@account_id, .@player_name$ + ": Sir Heinrich. ¿Sabes qué está pasando en el castillo ahora?";
 	next;
@@ -377,7 +377,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 	npctalk "Heinrich: ¿Qué pasa? ¿Algo anda mal con el castillo?";
 	next;
 	select("La invasión de Himelmez...");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "¡La Valquiria del hombre muerto, Himelmez, viene a llevar la pieza del Corazón de Ymir escondida dentro de este castillo!";
 	unittalk .@account_id, .@player_name$ + ": ¡La Valkiria del hombre muerto, Himelmez, viene a llevarse la pieza del Corazón de Ymir escondida dentro de este castillo!";
 	next;
@@ -396,7 +396,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 	npctalk "Varmundt: ¡Debemos esconder la pieza del corazón en un lugar seguro antes de que comience el ataque de Himelmez!", instance_npcname("Varmundt#1");
 	next;
 	select("Incluso si no me crees...");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "No puedo hacer que me creas, ¡pero no hay tiempo para discutir!";
 	unittalk .@account_id, .@player_name$ + ": No puedo hacer que me creas, ¡pero no hay tiempo para discutir!";
 	cutin "",255;
@@ -867,7 +867,7 @@ OnMyMobDead:
 	npctalk "¡Sálvame! ¡Sálvame!!!";
 	next;
 	select("¡Espera! ¿Eres el único sobreviviente?");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "¡Espera! ¿Eres el único sobreviviente?";
 	unittalk .@account_id, .@player_name$ + "¡Espera! ¿Eres el único sobreviviente?";
 	next;
@@ -880,7 +880,7 @@ OnMyMobDead:
 	npctalk "Monaguillo Domun: Todo lo que podía hacer era... Solo esconderme aquí... Nada, nada podía hacer...";
 	next;
 	select("¡Contrólate!");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "¡Despierta, niño! ¡Ve al este y encuentra el pasaje medio hacia el exterior! ¡Está seguro allí!";
 	unittalk .@account_id, .@player_name$ + ": ¡Despierta, niño! ¡Ve al este y encuentra el pasaje medio hacia el exterior! ¡Está seguro allí!";
 	next;
@@ -889,7 +889,7 @@ OnMyMobDead:
 	npctalk "Monaguillo Domun: ¿Al pasaje del este? ¿Solo? ¿Cómo?";
 	next;
 	select("Te daré un arma.");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "Aquí tienes un arma. Solo cierra el ojo y golpea a esos monstruos.";
 	unittalk .@account_id, .@player_name$ + ": Aquí tienes un arma. Solo cierra el ojo y golpea a esos monstruos.";
 	next;
@@ -949,7 +949,7 @@ OnMyMobDead:
 	specialeffect EF_CRASHEARTH;
 	next;
 	select("¡Relájate! ¡No soy un monstruo!");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "¡Relájate! Soy humano. ¿Estás solo? ¿Hay alguien más aquí?";
 	unittalk .@account_id, .@player_name$ + ": ¡Relájate! Soy humano. ¿Estás solo? ¿Hay alguien más aquí?";
 	next;
@@ -958,7 +958,7 @@ OnMyMobDead:
 	npctalk "Holgren el Destructor: Solo soy yo.";
 	next;
 	select("Es peligroso aquí...");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "Es peligroso aquí. ¿Conoces el camino hacia el pasaje medio? ¿Puedes moverte?";
 	unittalk .@account_id, .@player_name$ + ": Es peligroso aquí. ¿Conoces el camino hacia el pasaje medio? ¿Puedes moverte?";
 	next;
@@ -967,7 +967,7 @@ OnMyMobDead:
 	npctalk "Holgren el Destructor: Sí, puedo moverme. Necesito salir de aquí.";
 	next;
 	select("Ten cuidado...");
-	mes "[' + .@player_name$ + ']";
+	mes "[" + .@player_name$ + "]";
 	mes "Lo siento, no puedo ir contigo.";
 	unittalk .@account_id, .@player_name$ + ": Lo siento, no puedo ir contigo.";
 	next;

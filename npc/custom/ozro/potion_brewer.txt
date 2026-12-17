@@ -55,8 +55,8 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		mes "los materiales, un Medicine Bowl y un pequeño fee.";
 		next;
 		mes .npc$;
-		mes "Éxito base: ^0000FF' + .success_rate + '%^000000.";
-		mes "Puedo hacer hasta ' + .max_batch + ' intentos seguidos.";
+		mes "Éxito base: ^0000FF" + .success_rate + "%^000000.";
+		mes "Puedo hacer hasta " + .max_batch + " intentos seguidos.";
 		mes "Al terminar verás un solo efecto de Pharmacy,";
 		mes "según si salió más de la mitad bien.";
 		next;
@@ -67,7 +67,7 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		mes .npc$;
 		mes "Recetas por intento:";
 		for (.@i = 0; .@i < .recipe_count; .@i++) {
-			mes "^777777' + .name$[.@i] + ':^000000 ' + .req_desc$[.@i] + ' + ' + .fee[.@i] + 'z";
+			mes "^777777" + .name$[.@i] + ":^000000 " + .req_desc$[.@i] + " + " + .fee[.@i] + "z";
 		}
 		close2;
 		cutin "",255;
@@ -76,13 +76,13 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 
 	.@r = .@sel - 1;
 	mes .npc$;
-	mes "Por cada ^0000FF' + .name$[.@r] + '^000000 necesito:";
+	mes "Por cada ^0000FF" + .name$[.@r] + "^000000 necesito:";
 	mes .req_desc$[.@r];
-	mes "Fee: ^FF0000' + .fee[.@r] + ' zeny^000000 por intento.";
-	mes "Éxito: ' + .success_rate + '%.";
+	mes "Fee: ^FF0000" + .fee[.@r] + " zeny^000000 por intento.";
+	mes "Éxito: " + .success_rate + "%.";
 	next;
 	mes .npc$;
-	mes "¿Cuántos intentos quieres? (1~' + .max_batch + ')";
+	mes "¿Cuántos intentos quieres? (1~" + .max_batch + ")";
 	next;
 	input .@qty, 1, .max_batch;
 	if (.@qty < 1 || .@qty > .max_batch) {
@@ -107,13 +107,13 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 	.@have_bowl = countitem(.bowl_id);
 
 	mes .npc$;
-	mes "Resumen para ^0000FF' + .@qty + '^000000 intentos:";
+	mes "Resumen para ^0000FF" + .@qty + "^000000 intentos:";
 	mes "- " + getitemname(.mat1_id[.@r]) + " x" + .@need_mat1;
 	if (.mat2_id[.@r] > 0)
 		mes "- " + getitemname(.mat2_id[.@r]) + " x" + .@need_mat2;
 	mes "- " + getitemname(.bottle_id) + " x" + .@need_bottle;
 	mes "- " + getitemname(.bowl_id) + " x" + .@need_bowl;
-	mes "- Fee: ' + F_InsertComma(.@cost) + 'z";
+	mes "- Fee: " + F_InsertComma(.@cost) + "z";
 	next;
 
 	.@go = prompt("Adelante.:Mejor no.");
@@ -132,7 +132,7 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 	if (Zeny < .@cost) {
 		mes .npc$;
 		mes "Te falta zeny para el fee.";
-		mes "Necesito ' + F_InsertComma(.@cost) + 'z y tienes ' + F_InsertComma(Zeny) + 'z.";
+		mes "Necesito " + F_InsertComma(.@cost) + "z y tienes " + F_InsertComma(Zeny) + "z.";
 		close2;
 		cutin "",255;
 		end;
@@ -152,13 +152,13 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 		mes .npc$;
 		mes "Todavía te falta algo. Mira con calma:";
 		if (.@have_mat1 < .@need_mat1)
-			mes "^FF0000- ' + getitemname(.mat1_id[.@r]) + ': ' + .@have_mat1 + '/' + .@need_mat1 + '^000000";
+			mes "^FF0000- " + getitemname(.mat1_id[.@r]) + ": " + .@have_mat1 + "/" + .@need_mat1 + "^000000";
 		if (.mat2_id[.@r] > 0 && .@have_mat2 < .@need_mat2)
-			mes "^FF0000- ' + getitemname(.mat2_id[.@r]) + ': ' + .@have_mat2 + '/' + .@need_mat2 + '^000000";
+			mes "^FF0000- " + getitemname(.mat2_id[.@r]) + ": " + .@have_mat2 + "/" + .@need_mat2 + "^000000";
 		if (.@have_bottle < .@need_bottle)
-			mes "^FF0000- ' + getitemname(.bottle_id) + ': ' + .@have_bottle + '/' + .@need_bottle + '^000000";
+			mes "^FF0000- " + getitemname(.bottle_id) + ": " + .@have_bottle + "/" + .@need_bottle + "^000000";
 		if (.@have_bowl < .@need_bowl)
-			mes "^FF0000- ' + getitemname(.bowl_id) + ': ' + .@have_bowl + '/' + .@need_bowl + '^000000";
+			mes "^FF0000- " + getitemname(.bowl_id) + ": " + .@have_bowl + "/" + .@need_bowl + "^000000";
 		next;
 		mes .npc$;
 		mes "Empty Potion Bottle es el frasco de Pharmacy.";
@@ -207,9 +207,9 @@ aldebaran,133,234,3	script	Maretta#ozro_potion	749,{
 
 	mes .npc$;
 	mes "Listo. Mis manos aún tiemblan un poco...";
-	mes "Éxitos: ^006600' + .@ok + '^000000  /  Fallos: ^FF0000' + .@fail + '^000000";
+	mes "Éxitos: ^006600" + .@ok + "^000000  /  Fallos: ^FF0000" + .@fail + "^000000";
 	if (.@ok > 0)
-		mes "Aquí tienes tus ' + getitemname(.result_id[.@r]) + '.";
+		mes "Aquí tienes tus " + getitemname(.result_id[.@r]) + ".";
 	else
 		mes "Esta ronda no salió nada. La mezcla es caprichosa.";
 	close2;

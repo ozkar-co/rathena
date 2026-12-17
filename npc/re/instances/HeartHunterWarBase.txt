@@ -52,7 +52,7 @@ ein_fild04,275,342,5	script	Striker Unit Commander#	4_M_REBELLION3,{
 		close;
 	case IE_NOINSTANCE:
 		mes "[Comandante de la Unidad de Ataque]";
-		mes "El campo de operación es' + .@md_name$ + 'Verifica si la operación se aplicó correctamente.";
+		mes "El campo de operación es" + .@md_name$ + "Verifica si la operación se aplicó correctamente.";
 		next;
 		mes "Ir al límite exterior de la Base de Guerra de Cazadores de Corazones sin despejar la Base de Guerra de Cazadores de Corazones está prohibido. Además, no puedes entrar en la Base de Guerra de Cazadores de Corazones que ya ha sido despejada. Por favor, verifica tu punto de operación";
 		next;
@@ -1249,11 +1249,11 @@ OnInstanceInit:
 1@swat,53,122,1	script	Julian#4	4_M_REBELLION2,{
 	if (is_party_leader() == false) {
 		mes "[Julian]";
-		mes "Estoy hablando con tu líder ahora' + strcharinfo(0) + '.";
+		mes "Estoy hablando con tu líder ahora" + strcharinfo(0) + ".";
 		close;
 	}
 	mes "[Julian]";
-	mes "' + strcharinfo(0) + ', ¿es esta tu primera visita aquí?";
+	mes "" + strcharinfo(0) + ", ¿es esta tu primera visita aquí?";
 	next;
 	.@s = select( "Sí, lo es.", "No, he estado aquí antes." );
 	if ('status_instance != 0)
@@ -1591,7 +1591,7 @@ OnTouch:
 		end;
 	if (is_party_leader() == false) {
 		mes "[Julian]";
-		mes "Espera un momento' + strcharinfo(0) + 'Procederemos una vez que llegue el líder de su unidad.";
+		mes "Espera un momento" + strcharinfo(0) + "Procederemos una vez que llegue el líder de su unidad.";
 		close;
 	}
 	mes "[Julian]";

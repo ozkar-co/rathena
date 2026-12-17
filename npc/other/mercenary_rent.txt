@@ -32,14 +32,14 @@
 	.@faith_merc = mercenary_get_faith(getd(.@faith$[.@type]));
 	mes "[Gerente de Mercenarios]";
 	mes "Bienvenido al";
-	mes "Gremio de Mercenarios de ' + .@name$[.@type] + '.";
+	mes "Gremio de Mercenarios de " + .@name$[.@type] + ".";
 	mes "¿Qué puedo hacer por ti?";
 	next;
 	switch(select("Contratar Mercenario:Info de Mercenarios:Nada:Mercenarios Grado 10")) {
 		case 1:
 			mes "[Gerente de Mercenarios]";
 			mes "¿Quieres contratar un";
-			mes "Mercenario de ' + .@name$[.@type] + '?";
+			mes "Mercenario de " + .@name$[.@type] + "?";
 			mes "¿Qué Grado te";
 			mes "interesaba contratar?";
 			next;
@@ -53,10 +53,10 @@
 			.@FaithCost = .@FaithCost[.@Grade];
 			mes "[Gerente de Mercenarios]";
 			mes "Así que quieres contratar un Mercenario";
-			mes "de ' + .@name$[.@type] + ' Grado ' + callfunc('F_GetNumSuffix',.@Grade) + '?";
+			mes "de " + .@name$[.@type] + " Grado " + callfunc("F_GetNumSuffix",.@Grade) + "?";
 			mes "Necesitas haber alcanzado";
-			mes "Nivel Base ' + .@BaseLevel + ' o más, y";
-			mes "pagar la tarifa de ' + .@ZenyCost + ',000 zeny.";
+			mes "Nivel Base " + .@BaseLevel + " o más, y";
+			mes "pagar la tarifa de " + .@ZenyCost + ",000 zeny.";
 			next;
 			if(select("Sí:No") == 2) {
 				mes "[Gerente de Mercenarios]";
@@ -73,7 +73,7 @@
 				mes "no es lo bastante alta para";
 				mes "contratar a este Mercenario.";
 				mes "Vuelve cuando tengas";
-				mes "' + .@FaithCost + ' o más de Lealtad con nosotros.";
+				mes "" + .@FaithCost + " o más de Lealtad con nosotros.";
 			}
 			else if (BaseLevel < .@BaseLevel) {
 				mes "[Gerente de Mercenarios]";
@@ -81,14 +81,14 @@
 				mes "Base no es lo bastante alto";
 				mes "para contratar a este Mercenario.";
 				mes "Vuelve cuando alcances";
-				mes "el Nivel Base ' + .@BaseLevel + '.";
+				mes "el Nivel Base " + .@BaseLevel + ".";
 			}
 			else if (Zeny < .@ZenyCost * 1000) {
 				mes "[Gerente de Mercenarios]";
 				mes "Lo siento, pero no";
 				mes "tienes suficiente zeny";
 				mes "para contratar a este Mercenario.";
-				mes "La tarifa es de ' + .@ZenyCost + ',000 zeny.";
+				mes "La tarifa es de " + .@ZenyCost + ",000 zeny.";
 			}
 			else {
 				mes "[Gerente de Mercenarios]";
@@ -214,7 +214,7 @@ pay_arche,99,167,4	duplicate(Mercenary Manager#main)	Gerente Mercenarios#Bow::Me
 
 // Mercenary Merchant NPCs
 //============================================================
--	script	Comerciante Merc#dummy::Mercenary Merchant#dummy	-1,{
+-	script	Comerciante Merc#dummy::MercMerchant	-1,{
 	mes "[Comerciante de Mercenarios]";
 	mes "Hola, vendo artículos";
 	mes "que los Mercenarios pueden";
@@ -232,7 +232,7 @@ pay_arche,99,167,4	duplicate(Mercenary Manager#main)	Gerente Mercenarios#Bow::Me
 	.@str_cost$ = (.@len <= 3)? .@str$ : insertchar(.@str$,",",.@len-3);
 	mes "[Comerciante de Mercenarios]";
 	mes getitemname(.@item[.@m]);
-	mes "cuestan ' + .@str_cost$ + ' zeny cada uno.";
+	mes "cuestan " + .@str_cost$ + " zeny cada uno.";
 	mes "¿Cuántos quieres?";
 	next;
 	input .@input;
@@ -275,7 +275,7 @@ pay_arche,99,167,4	duplicate(Mercenary Manager#main)	Gerente Mercenarios#Bow::Me
 	}
 	mes "[Comerciante de Mercenarios]";
 	if (.@input == 1) 
-		mes "Aquí tienes tu ' + getitemname(.@item[.@m]) + '.";
+		mes "Aquí tienes tu " + getitemname(.@item[.@m]) + ".";
 	else {
 		mes "Aquí tienes, exactamente";
 		mes callfunc("F_InsertPlural",.@input,getitemname(.@item[.@m])) + ".";
