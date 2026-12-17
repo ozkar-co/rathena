@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Hall of Abyss - Core Scripts
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Euphy
 //===== Current Version: =====================================
@@ -114,17 +115,17 @@ function	script	F_Invest_Status	{
 //callfunc "F_Invest_Abyss","<variable>","<NPC name>"{,"<addon message>"};
 function	script	F_Invest_Abyss	{
 	.@npc_name$ = getarg(1);
-	mes "There are 2 ways to invest, by Zeny or the Investment Certificate given out by the Cat Paw Merchant Guild.";
-	mes "Which way would you like to make your investment?";
+	mes "Hay 2 formas de invertir, mediante Zeny o el Certificado de inversión otorgado por Gremio Mercader Pata de Gato.";
+	mes "¿De qué manera te gustaría realizar tu inversión?";
 	next;
-	switch(select("Invest with Zeny.:Invest with Investment Certificates.:Cancel")) {
+	switch(select("Invierte con Zeny.:Invierta con Certificados de Inversión.:Cancelar")) {
 	case 1:
 		mes .@npc_name$;
-		mes "So you've decided to invest in Zeny.";
-		mes "Minimum investment unit is ^4d4dff10,000 Zeny^000000.";
-		mes "You can invest a maximum of 50 units which is ^4d4dff500,000 Zeny^000000.";
+		mes "Entonces has decidido invertir en Zeny.";
+		mes "La unidad de inversión mínima es ^4d4dff10,000 Zeny^000000.";
+		mes "Puedes invertir un máximo de 50 unidades, lo que equivale a ^4d4dff500.000 Zeny^000000.";
 		next;
-		switch(select("1 unit 10,000 Zeny:10 units 100,000 Zeny:50 units 500,000 Zeny:Another amount:Cancel")) {
+		switch(select("1 unidad 10.000 Zeny:10 unidades 100.000 Zeny:50 unidades 500.000 Zeny:otra cantidad:Cancelar")) {
 		case 1:
 			set .@units,1;
 			break;
@@ -136,46 +137,46 @@ function	script	F_Invest_Abyss	{
 			break;
 		case 4:
 			mes .@npc_name$;
-			mes "Please enter the amount you want to invest.";
-			mes "Please choose between 1 to 200.";
-			mes "Please enter 0 to cancel.";
+			mes "Por favor ingresa el monto que deseas invertir.";
+			mes "Elige entre 1 y 200.";
+			mes "Por favor ingresa 0 para cancelar.";
 			next;
 			input .@units;
 			if (.@units < 0 || .@units > 200) {
 				mes .@npc_name$;
-				mes "You've exceeded the amount per investment.";
-				mes "Please try again.";
+				mes "Has superado el importe por inversión.";
+				mes "Por favor inténtalo de nuevo.";
 				close;
 			} else if (.@units == 0) {
 				mes .@npc_name$;
-				mes "Canceled.";
+				mes "Cancelado.";
 				close;
 			} else
 				break;
 		case 5:
 			mes .@npc_name$;
-			mes "Canceled.";
+			mes "Cancelado.";
 			close;
 		}
 		set .@zeny, .@units * 10000;
 		if (Zeny < .@zeny) {
 			mes .@npc_name$;
-			mes "You do not have enough money.";
+			mes "No tienes suficiente dinero.";
 			close;
 		}
 		mes .@npc_name$;
-		mes "You've invested "+callfunc("F_InsertPlural",.@units,"unit")+" "+callfunc("F_InsertComma",.@zeny)+" Zeny"+getarg(2,"")+".";
-		mes "Not much but this is a small gift. You can exchange it with items in Malangdo.";
+		mes "has invertido"+callfunc("F_InsertPlural",.@units,"unit")+" "+callfunc("F_InsertComa",.@zeny)+"Zeny"+getarg(2,"")+".";
+		mes "No mucho, pero es un pequeño regalo. Puedes intercambiarlo con artículos en Malangdo.";
 		set Zeny, Zeny-.@zeny;
 		setd getarg(0), getd(getarg(0)) + .@units;
 		getitem 6488,.@units; //Thanks_Invest_Ticket
 		close;
 	case 2:
 		mes .@npc_name$;
-		mes "Wow, you've brought Investment Certificates.";
-		mes "How many certificates will you submit?";
+		mes "Vaya, has traído Certificados de Inversión.";
+		mes "¿Cuántos certificados presentarás?";
 		next;
-		switch(select("1 Investment Certificate:5 Investment Certificates:Another amount:Cancel")) {
+		switch(select("1 Certificado de Inversión:5 Certificados de Inversión:otra cantidad:Cancelar")) {
 		case 1:
 			set .@tickets,1;
 			break;
@@ -184,43 +185,43 @@ function	script	F_Invest_Abyss	{
 			break;
 		case 3:
 			mes .@npc_name$;
-			mes "Please enter the number of Investment Certificates you want to submit.";
-			mes "Please choose between 1 to 20.";
-			mes "Please enter 0 to cancel.";
+			mes "Ingrese la cantidad de Certificados de Inversión que desea enviar.";
+			mes "Elige entre 1 y 20.";
+			mes "Por favor ingresa 0 para cancelar.";
 			next;
 			input .@tickets;
 			if (.@tickets < 0 || .@tickets > 20) {
 				mes .@npc_name$;
-				mes "You've exceeded the amount per investment.";
-				mes "Please try again.";
+				mes "Has superado el importe por inversión.";
+				mes "Por favor inténtalo de nuevo.";
 				close;
 			} else if (.@tickets == 0) {
 				mes .@npc_name$;
-				mes "Canceled.";
+				mes "Cancelado.";
 				close;
 			} else
 				break;
 		case 4:
 			mes .@npc_name$;
-			mes "Canceled.";
+			mes "Cancelado.";
 			close;
 		}
 		if (countitem(6489) < .@tickets) {
 			mes .@npc_name$;
-			mes "Looks like you have fewer Investment Certificates than you want to submit.";
+			mes "Parece que tiene menos certificados de inversión de los que desea enviar.";
 			close;
 		}
 		set .@units, .@tickets * 10;
 		mes .@npc_name$;
-		mes .@tickets+" Investment Certificate"+((.@tickets == 1)?" is":"s are")+" the same as an investment of "+.@units+" units ("+((.@units < 100)?.@units:insertchar(""+.@units,",",1))+"0,000z)"+getarg(2,"")+".";
-		mes "Not much but this is a small gift. You can exchange it with items in Malangdo.";
+		mes .@tickets+"Certificado de Inversión"+((.@tickets == 1)?" is":"somos")+"lo mismo que una inversión de"+.@units+"unidades ("+((.@units < 100)?.@units:insertchar(""+.@units,",",1))+"0,000z)"+getarg(2,"")+".";
+		mes "No mucho, pero es un pequeño regalo. Puedes intercambiarlo con artículos en Malangdo.";
 		delitem 6489,.@tickets; //Cats_Invest_Certif
 		setd getarg(0), getd(getarg(0)) + .@units;
 		getitem 6488,.@units; //Thanks_Invest_Ticket
 		close;
 	case 3:
 		mes .@npc_name$;
-		mes "Canceled.";
+		mes "Cancelado.";
 		close;
 	}
 }
@@ -316,7 +317,7 @@ OnCalculate:
 			case 15: set $2011_agit_invest,21; break; //Prontera|Payon|Al De Baran|Geffen
 		}
 		if ($2011_agit_invest >= 11)
-			donpcevent "Revoting Manager#Invest1::OnStart";
+			donpcevent "Gestor Revoto#Invest1::OnStart";
 		end;
 	} else {
 		setd "$"+.@cas$[.@ele]+"_invest_result",3;
@@ -325,7 +326,7 @@ OnCalculate:
 	}
 	end;
 OnInvest_start:
-	announce "From now on, we are going to start the investments to connect the 'Abyss Gate' in the WOE areas: Valkyrie Realm, Greenwood Lake, Luina, Britoniah.",bc_all,0xFF0000; //FW_NORMAL 10
+	announce "De ahora en adelante, vamos a iniciar las inversiones para conectar la 'Puerta del Abismo' en las áreas WOE: Valkyrie Realm, Greenwood Lake, Luina, Britoniah.",bc_all,0xFF0000; //FW_NORMAL 10
 	set $fund_prt01,0;
 	set $fund_prt02,0;
 	set $fund_prt03,0;
@@ -349,12 +350,12 @@ OnInvest_start:
 	donpcevent "Investment_total#fund00::OnEnable";
 	end;
 OnInvest_stop:
-	announce "We've finished the investments to connect the 'Abyss Gate'.",bc_all,0xFF0000; //FW_NORMAL 10
+	announce "Hemos terminado las inversiones para conectar la 'Puerta del Abismo'.",bc_all,0xFF0000; //FW_NORMAL 10
 	donpcevent "Investment_total#fund00::OnReset";
 	donpcevent "#fund_master::OnCalculate_Election";
 	end;
 OnResult:
-	announce "We've got the results of the investments for the 'Abyss Gate'. You can check through the Investment Status Board in each WOE area.",bc_all,0xFF0000; //FW_NORMAL 10
+	announce "Tenemos los resultados de las inversiones para la 'Puerta del Abismo'. Puedes consultarlo a través del Tablero de Estado de Inversiones en cada área WOE.",bc_all,0xFF0000; //FW_NORMAL 10
 	if ($2011_agit_invest == 4) {
 		set $fund_prt01,0;
 		set $fund_prt02,0;
@@ -391,22 +392,22 @@ OnReset:
 
 prt_gld,2,2,0	script	Investment_total#fund00	844,{
 	callfunc "F_GM_NPC";
-	mes "Is this not working properly?";
+	mes "¿Esto no funciona correctamente?";
 	next;
 	if (callfunc("F_GM_NPC",1854,0) == 1) {
-		mes "If you think the investment timer is dead, please adjust the timer.";
+		mes "Si cree que el cronómetro de inversión está agotado, ajústelo.";
 		next;
-		switch(select("Turn on the timer:Cancel")) {
+		switch(select("Enciende el temporizador:Cancelar")) {
 		case 1:
 			donpcevent "Investment_total#fund00::OnTimerReset";
-			mes "You've turned on the timer.";
+			mes "Has activado el cronómetro.";
 			close;
 		case 2:
-			mes "Canceled.";
+			mes "Cancelado.";
 			close;
 		}
 	} else {
-		mes "I don't need to adjust anything now.";
+		mes "No necesito ajustar nada ahora.";
 		close;
 	}
 
@@ -452,7 +453,7 @@ OnTimer3600000:
 			if ($agit_result_timer % 10 == 5 || $agit_result_timer % 10 == 0 || $agit_result_timer == 58) {
 				set $agit_result_notice, $agit_result_notice+1;
 				donpcevent "Investment_total#fund00::OnVarInit";
-				announce "No. "+$agit_result_notice+" Interim statement is now available. You can check through the Investment Status Board in each WOE area.",bc_all,0xFF0000; //FW_NORMAL 10
+				announce "No."+$agit_result_notice+"La declaración provisional ya está disponible. Puedes consultarlo a través del Tablero de Estado de Inversiones en cada área WOE.",bc_all,0xFF0000; //FW_NORMAL 10
 			}
 
 			donpcevent "Investment_total#fund00::OnTimerReset";
@@ -465,19 +466,19 @@ OnTimer3600000:
 	}
 }
 
-prt_gld,164,98,3	script	Revoting Manager#Invest1	421,{
-	mes "[Revoting Manager]";
-	mes "We are not accepting additional votes.";
-	mes "Please wait for our results announcement.";
+prt_gld,164,98,3	script	Gestor Revoto#Invest1	421,{
+	mes "[Gestor Revoto]";
+	mes "No aceptamos votos adicionales.";
+	mes "Espera nuestro anuncio de resultados.";
 	close;
 OnInit:
 	set .@invest_status, callfunc("F_Invest_Status");
 	if (.@invest_status == 2 && $2011_agit_invest >= 11 && $agit_revoting_timer < 30) {
-		donpcevent "Revoting Manager#Invest2::OnEnable";
+		donpcevent "Gestor Revoto#Invest2::OnEnable";
 		initnpctimer;
 	} else if (.@invest_status == 3 && $2011_agit_invest >= 11)
-		donpcevent "Revoting Manager#Invest1::OnCalculate";
-	donpcevent "Revoting Manager#Invest1::OnDisable";
+		donpcevent "Gestor Revoto#Invest1::OnCalculate";
+	donpcevent "Gestor Revoto#Invest1::OnDisable";
 	end;
 OnCalculate:
 	switch($2011_agit_invest) {
@@ -516,18 +517,18 @@ OnCalculate:
 	set $agit_revoting_timer,0;
 	end;
 OnEnable:
-	enablenpc "Revoting Manager#Invest1";
+	enablenpc "Gestor Revoto#Invest1";
 	end;
 OnDisable:
-	disablenpc "Revoting Manager#Invest1";
+	disablenpc "Gestor Revoto#Invest1";
 	end;
 OnStart:
 	initnpctimer;
-	donpcevent "Revoting Manager#Invest2::OnNotice_on";
+	donpcevent "Gestor Revoto#Invest2::OnNotice_on";
 	end;
 OnEnd:
 	stopnpctimer;
-	disablenpc "Revoting Manager#Invest1";
+	disablenpc "Gestor Revoto#Invest1";
 	end;
 OnTimerReset:
 	initnpctimer;
@@ -536,53 +537,53 @@ OnTimer60000:
 	set .@revote, $agit_revoting_timer;
 	if (.@revote < 30) {
 		set $agit_revoting_timer, $agit_revoting_timer+1;
-		donpcevent "Revoting Manager#Invest1::OnTimerReset";
+		donpcevent "Gestor Revoto#Invest1::OnTimerReset";
 	} else if (.@revote == 30) {
-		announce "Cat Paw Merchant Guild: Now we are going to close the additional vote. We will announce the results soon.",bc_all,0xFF0000; //FW_NORMAL 10
-		donpcevent "Revoting Manager#Invest2::OnDisable";
-		donpcevent "Revoting Manager#Invest1::OnEnable";
+		announce "Gremio Mercader Pata de Gato: Ahora vamos a cerrar la votación adicional. Anunciaremos los resultados pronto.",bc_all,0xFF0000; //FW_NORMAL 10
+		donpcevent "Gestor Revoto#Invest2::OnDisable";
+		donpcevent "Gestor Revoto#Invest1::OnEnable";
 		set $agit_revoting_timer, $agit_revoting_timer+1;
-		donpcevent "Revoting Manager#Invest1::OnTimerReset";
+		donpcevent "Gestor Revoto#Invest1::OnTimerReset";
 	} else if (.@revote == 31) {
-		donpcevent "Revoting Manager#Invest1::OnCalculate";
-		donpcevent "Revoting Manager#Invest1::OnDisable";
+		donpcevent "Gestor Revoto#Invest1::OnCalculate";
+		donpcevent "Gestor Revoto#Invest1::OnDisable";
 		stopnpctimer;
 		end;
 	} else {
-		donpcevent "Revoting Manager#Invest1::OnDisable";
+		donpcevent "Gestor Revoto#Invest1::OnDisable";
 		stopnpctimer;
 	}
 	end;
 }
 
-prt_gld,164,98,3	script	Revoting Manager#Invest2	421,{
+prt_gld,164,98,3	script	Gestor Revoto#Invest2	421,{
 	set .@invest, $2011_agit_invest;
 	if (.@invest < 11) {
-		mes "[Revoting Manager]";
-		mes "No! This is not the time to take a revote.";
+		mes "[Gestor Revoto]";
+		mes "¡No! Este no es el momento de volver a votar.";
 		close2;
-		disablenpc "Revoting Manager#Invest2";
+		disablenpc "Gestor Revoto#Invest2";
 		end;
 	}
 	set .@playtime, checkquest(7349,PLAYTIME);
 	if (.@playtime == 0 || .@playtime == 1) {
-		mes "[Revoting Manager]";
-		mes "You've already participated in the vote.";
-		mes "Please relax and wait for the results.";
+		mes "[Gestor Revoto]";
+		mes "Ya has participado en la votación.";
+		mes "Por favor relájate y espera los resultados.";
 		close;
 	} else if (.@playtime == 2)
 		erasequest 7349;
-	mes "[Revoting Manager]";
-	mes "Would you like to participate in the vote for choosing where to connect the 'Abyss Gate'?";
+	mes "[Gestor Revoto]";
+	mes "¿Te gustaría participar en la votación para elegir dónde conectar la 'Puerta del Abismo'?";
 	next;
-	if(select("Participate in the vote.:Skip for now.") == 2) {
-		mes "[Revoting Manager]";
-		mes "You've canceled the vote.";
+	if(select("Participa en la votación.:Saltar por ahora.") == 2) {
+		mes "[Gestor Revoto]";
+		mes "Has cancelado la votación.";
 		close;
 	}
-	mes "[Revoting Manager]";
-	mes "You can vote once and won't need to invest for your choice.";
-	mes "Plesae choose one WOE area.";
+	mes "[Gestor Revoto]";
+	mes "Puedes votar una vez y no necesitará invertir para elegir.";
+	mes "Por favor elija un área WOE.";
 	next;
 
 	// Create menu.
@@ -599,9 +600,9 @@ prt_gld,164,98,3	script	Revoting Manager#Invest2	421,{
 	}
 	set .@vote, select(implode(.@menu$,":"))-1;
 
-	mes "[Revoting Manager]";
-	mes "You've voted for "+.@menu$[.@vote]+".";
-	mes "Thanks for voting.";
+	mes "[Gestor Revoto]";
+	mes "Has votado por"+.@menu$[.@vote]+".";
+	mes "Gracias por votar.";
 	setquest 7349;
 	setd "$fund_"+.@candidates$[.@vote]+"_extra", getd("$fund_"+.@candidates$[.@vote]+"_extra") + 1;
 	close;
@@ -621,29 +622,29 @@ OnGetCandidates:
 	}
 	return "";
 OnInit:
-	disablenpc "Revoting Manager#Invest2";
+	disablenpc "Gestor Revoto#Invest2";
 	end;
 OnEnable:
-	enablenpc "Revoting Manager#Invest2";
+	enablenpc "Gestor Revoto#Invest2";
 	end;
 OnDisable:
-	disablenpc "Revoting Manager#Invest2";
+	disablenpc "Gestor Revoto#Invest2";
 	stopnpctimer;
 	end;
 OnNotice_on:
 	initnpctimer;
 	end;
 OnTimer5000:
-	announce "Cat Paw Merchant Guild: As no WOE area has reached the maximum investment level to connect the 'Abyss Gate'...",bc_all,0xFF0000; //FW_NORMAL 10
+	announce "Gremio Mercader Pata de Gato: Como ningún área WOE ha alcanzado el nivel máximo de inversión para conectar la 'Puerta del Abismo'...",bc_all,0xFF0000; //FW_NORMAL 10
 	end;
 OnTimer8000:
-	announce "Cat Paw Merchant Guild: We were about to connect the 'Abyss Gate' to the WOE area which invested most.",bc_all,0xFF0000; //FW_NORMAL 10
+	announce "Gremio Mercader Pata de Gato: Estábamos a punto de conectar la 'Puerta del Abismo' con el área WOE en la que se invirtió más.",bc_all,0xFF0000; //FW_NORMAL 10
 	end;
 OnTimer11000:
-	announce "Cat Paw Merchant Guild: However, there were areas which invested the same amount. So we will put them to a vote.",bc_all,0xFF0000; //FW_NORMAL 10
+	announce "Gremio Mercader Pata de Gato: Sin embargo, hubo áreas que invirtieron la misma cantidad. Así que los someteremos a votación.",bc_all,0xFF0000; //FW_NORMAL 10
 	end;
 OnTimer14000:
-	announce "Cat Paw Merchant Guild: Additional votes will be available for 30 minutes. You can vote in Valkyrie Realm.",bc_all,0xFF0000; //FW_NORMAL 10
+	announce "Gremio Mercader Pata de Gato: Los votos adicionales estarán disponibles durante 30 minutos. Puedes votar en Valkyrie Realm.",bc_all,0xFF0000; //FW_NORMAL 10
 	end;
 OnTimer20000:
 	explode(.@candidates$, callsub(OnGetCandidates, $2011_agit_invest),"|");
@@ -657,20 +658,20 @@ OnTimer20000:
 		else if (.@candidates$[.@i] == "prt")
 			set .@choices$[.@i],"Valkyrie Realm";
 	}
-	announce "Cat Paw Merchant Guild: The candidates for the additional vote are... "+implode(.@choices$," vs. ")+".",bc_all,0xFF0000; //FW_NORMAL 10
+	announce "Gremio Mercader Pata de Gato: Los candidatos para la votación adicional son..."+implode(.@choices$,"vs.")+".",bc_all,0xFF0000; //FW_NORMAL 10
 	set $fund_prt_extra,0;
 	set $fund_pay_extra,0;
 	set $fund_gef_extra,0;
 	set $fund_alde_extra,0;
 	set $agit_revoting_timer,0;
-	donpcevent "Revoting Manager#Invest2::OnEnable";
+	donpcevent "Gestor Revoto#Invest2::OnEnable";
 	stopnpctimer;
 	end;
 }
 
 /*
 prtg_cas01,2,2,0	script	Abrai	55,{
-	mes "I should quit my steward job.";
+	mes "Debería dejar mi trabajo de mayordomo.";
 	close;
 OnAgitInvest:
 	switch(callfunc("F_Invest_Status")) {
@@ -696,7 +697,7 @@ OnAgitInvest:
 
 // Realms - Merchant Guilds, Gate Managers, Status Boards
 //============================================================
--	script	Cat Paw Merchant Guild	-1,{
+-	script	Gremio Pata Gato	-1,{
 
 	if (compare(strnpcinfo(4),"alde")) {
 		set .@npc$,"alde";
@@ -722,175 +723,175 @@ OnAgitInvest:
 	set .@n$,"["+.@name$+"]";
 
 	mes .@n$;
-	mes "I'm "+.@name$+", the "+.@intro$+" of the Cat Paw Merchant Guild.";
-	mes "I consult about investments for the Abyss Gate development.";
-	mes "How may I help you?";
+	mes "Soy"+.@name$+", el"+.@intro$+"del Gremio Mercader Pata de Gato.";
+	mes "Consulto sobre inversiones para el desarrollo de Puerta del Abismo.";
+	mes "¿Cómo puedo ayudarte?";
 	next;
-	switch(select("What is the Abyss Gate?:Investing in the gate development?:I want to invest in this area.:Cancel")) {
+	switch(select("¿Qué es la Puerta del Abismo?:¿Invertir en el desarrollo de la puerta?:Quiero invertir en esta área.:Cancelar")) {
 	case 1:
 		mes .@n$;
-		mes "It is only called the Abyss Gate for convenience but it's simply a ^4d4dffgap to another dimension^000000.";
+		mes "Solo se llama Puerta del Abismo por conveniencia, pero es simplemente un ^4d4dffespacio hacia otra dimensión^000000.";
 		next;
 		mes .@n$;
-		mes "More of these gaps are found here and there after Morocc created the Crack of Dimension.";
-		mes "I personally think that the Abyss Gate found recently is part of the past or even from the future.";
+		mes "Se encuentran más de estos huecos aquí y allá después de que Morocc creara la Grieta de la Dimensión.";
+		mes "Personalmente creo que la Puerta del Abismo encontrada recientemente es parte del pasado o incluso del futuro.";
 		next;
 		mes .@n$;
-		mes "It is said that the Abyss Gate forcefully connects to another dimension beyond our world.";
-		mes "Probably because there are those that follow the Emperium's power.";
+		mes "Se dice que la Puerta del Abismo se conecta con fuerza con otra dimensión más allá de nuestro mundo.";
+		mes "Probablemente porque hay quienes siguen el poder del Emperium.";
 		next;
 		mes .@n$;
-		mes "There are a total of 4 Abyss Gates found so far. They all connect to the Agit region overflowing with the Emperium's force.";
+		mes "Hasta ahora se han encontrado un total de 4 puertas del abismo. Todos ellos se conectan a la región Agit rebosante de la fuerza del Emperium.";
 		next;
 		mes .@n$;
-		mes "We named each by dimension beyond the gap.";
-		mes "^4d4dffWay of the Warrior, Hill of the Dead, Winds of the Ancient, and the Hero's Tears.^000000";
-		mes "And all these four gaps are called the ^4d4dffAbyss Gate^000000.";
+		mes "Nombramos a cada uno por dimensión más allá de la brecha.";
+		mes "^4d4dffEl Camino del Guerrero, la Colina de los Muertos, los Vientos de los Antiguos y las Lágrimas del Héroe.^000000";
+		mes "Y estos cuatro espacios se llaman ^4d4dffPuerta del Abismo^000000.";
 		next;
 		mes .@n$;
-		mes "The gap may lead to the past, future or even an unknown world.";
-		mes "The power the Abyss Gate holds is both fearful but sweet";
+		mes "La brecha puede conducir al pasado, al futuro o incluso a un mundo desconocido.";
+		mes "El poder que posee la Puerta del Abismo es a la vez temible pero dulce.";
 		next;
 		mes .@n$;
-		mes "Are you also interested in exploring the Abyss Gate?";
-		mes "Ha ha. You'll need to go through several steps before exploring.";
+		mes "¿También estás interesado en explorar la Puerta del Abismo?";
+		mes "Ja ja. Deberá seguir varios pasos antes de explorar.";
 		next;
 		mes .@n$;
-		mes "If you are interested,";
-		mes "will you take the time to sit down and talk about investing in maintaining the Abyss Gate?";
+		mes "Si estás interesado,";
+		mes "¿Te tomarás el tiempo para sentarte y hablar sobre invertir en el mantenimiento de Puerta del Abismo?";
 		close;
 	case 2:
 		mes .@n$;
-		mes "Are you curious about investing in the Gate development?";
-		mes "What do you want to know about?";
+		mes "¿Tienes curiosidad por invertir en el desarrollo Gate?";
+		mes "¿Qué quieres saber?";
 		next;
-		switch(select("About the Gate?:About investments?:How to invest?:Benefits from investing?")) {
+		switch(select("¿Sobre la puerta?:¿Sobre inversiones?:¿Cómo invertir?:¿Beneficios de invertir?")) {
 		case 1:
 			mes .@n$;
-			mes "The Gate is what it is named after, a door.";
-			mes "A dimensional passageway that connects here to there.";
+			mes "La Puerta es lo que le da nombre, una puerta.";
+			mes "Un pasadizo dimensional que conecta aquí con allá.";
 			next;
 			mes .@n$;
-			mes "The Abyss Gate was created as a very unstable path from beyond the dimensional gap,";
-			mes "therefore traveling through the Gate will need an artificial dimension connection.";
+			mes "La Puerta del Abismo fue creada como un camino muy inestable desde más allá de la brecha dimensional,";
+			mes "por lo tanto, viajar a través de la Puerta necesitará una conexión de dimensión artificial.";
 			next;
 			mes .@n$;
-			mes "Humans are far from having the advanced technology that's needed";
-			mes "but our Cat Paw Merchant Guild holds the high technology to use the Crack of Dimension.";
+			mes "Los humanos están lejos de tener la tecnología avanzada que se necesita";
+			mes "pero nuestro Gremio Mercader Pata de Gato posee la alta tecnología para usar Crack of Dimension.";
 			next;
 			mes .@n$;
-			mes "So we made a proposal.";
-			mes "With the promise of support the Cat Paw Merchant Guild and paying for the immense expense for maintaining the connection with the Gate,";
-			mes "we will make the connection to the Crack of Dimension.";
+			mes "Entonces hicimos una propuesta.";
+			mes "Con la promesa de apoyar al Gremio Mercader Pata de Gato y pagar el inmenso gasto para mantener la conexión con Gate,";
+			mes "haremos la conexión con la Grieta de la Dimensión.";
 			next;
 			mes .@n$;
-			mes "Of course working on the Crack of Dimension is no easy job and it does come with risks.";
-			mes "There are cases where people go missing from traveling between.";
+			mes "Por supuesto, trabajar en Crack of Dimension no es un trabajo fácil y conlleva riesgos.";
+			mes "Hay casos en los que personas desaparecen al viajar entre ellos.";
 			next;
 			mes .@n$;
-			mes "The best maintaining duration is about 4 days";
-			mes "You invest in us and we create the door that connects to the dimensional gap.";
+			mes "La mejor duración de mantenimiento es de unos 4 días.";
+			mes "Tú inviertes en nosotros y nosotros creamos la puerta que conecta con la brecha dimensional.";
 			next;
 			mes .@n$;
-			mes "Doesn't this sound like the perfect win-win proposal?";
+			mes "¿No les parece la propuesta perfecta en la que todos ganan?";
 			close;
 		case 2:
 			mes .@n$;
-			mes "Forcing through the unstable dimensional gap and creating a passageway is very dangerous.";
-			mes "Not to mention the huge resources needed.";
+			mes "Forzar el espacio dimensional inestable y crear un pasillo es muy peligroso.";
+			mes "Sin mencionar los enormes recursos necesarios.";
 			next;
 			mes .@n$;
-			mes "If you take care of the charges and also the danger pay by investing in the Cat Paw Merchant Guild,";
-			mes "we'll create and maintain the gate regardless of the risks.";
+			mes "Si se hace cargo de los cargos y también del pago por peligro invirtiendo en Gremio Mercader Pata de Gato,";
+			mes "Crearemos y mantendremos la puerta independientemente de los riesgos.";
 			next;
 			mes .@n$;
-			mes "But then of course the money involved for the gate costs will be extreme.";
-			mes "It will be easy if you can find investors to share the amount.";
+			mes "Pero entonces, por supuesto, el dinero involucrado en los costos de entrada será enorme.";
+			mes "Será fácil si puede encontrar inversores que compartan la cantidad.";
 			next;
 			mes .@n$;
-			mes "There is a basic charge to start connecting the gate.";
-			mes "Results depend on the how much investment money is collected.";
+			mes "Hay un cargo básico para comenzar a conectar la puerta.";
+			mes "Los resultados dependen de cuánto dinero de inversión se recaude.";
 			next;
 			mes .@n$;
-			mes "The Abyss Gate exists in each Agit region.";
-			mes "Can you imagine how much money and sacrifice our guild will have to go through to develop in all areas?";
+			mes "La Puerta del Abismo existe en cada región Agit.";
+			mes "¿Te imaginas cuánto dinero y sacrificio tendrá que pasar nuestro gremio para desarrollarse en todas las áreas?";
 			next;
 			mes .@n$;
-			mes "This explains the regional competition in investments.";
-			mes "If not enough gate maintenance costs are collected then it is obvious the region with the most investments will receive the benefits";
+			mes "Esto explica la competencia regional en inversiones.";
+			mes "Si no se recaudan suficientes costos de mantenimiento de puertas, entonces es obvio que la región con más inversiones recibirá los beneficios.";
 			next;
 			mes .@n$;
-			mes "If ^4d4dffthe Abyss Gate is successfully connected then the dungeon of the hideout area";
-			mes "will be open to others instead of being guild exclusive^000000 which will be very attractive for investment.";
+			mes "Si ^4d4dffla Puerta del Abismo se conecta con éxito, entonces la mazmorra del área de escondite";
+			mes "estará abierto a otros en lugar de ser exclusivo del gremio^000000, lo que será muy atractivo para la inversión.";
 			next;
 			mes .@n$;
-			mes "But then again, this is only for when the gate is connected.";
+			mes "Pero claro, esto es sólo para cuando la puerta está conectada.";
 			close;
 		case 3:
 			mes .@n$;
-			mes "It's simple.";
-			mes "Visit the branch manager of the ^4d4dffregion you want to invest in during the investment duration^000000 and make your investment.";
+			mes "Es sencillo.";
+			mes "Visite al gerente de sucursal de la ^4d4dffregión en la que desea invertir durante la duración de la inversión^000000 y realice su inversión.";
 			next;
 			mes .@n$;
-			mes "We usually receive ^4d4dffthe common currency here, Zeny^000000.";
-			mes "But since we're talking about supporting our Cat Paw Merchant Guild, you can also invest with items in demand in Malangdo.";
+			mes "Normalmente recibimos ^4d4dffla moneda común aquí, Zeny^000000.";
+			mes "Pero como estamos hablando de apoyar a nuestro Gremio Mercader Pata de Gato, también puedes invertir con artículos en demanda en Malangdo.";
 			next;
 			mes .@n$;
-			mes "Provide the items in need to Namis in Malangdo who is in charge of general affairs in our guild.";
-			mes "Bring back your Investment Certificate to add it to the investment tribute.";
+			mes "Proporcione los artículos necesarios a Namis en Malangdo, quien está a cargo de los asuntos generales de nuestro gremio.";
+			mes "Traiga su Certificado de Inversión para agregarlo al tributo de inversión.";
 			next;
 			mes .@n$;
-			mes "You must visit and invest at the region you want in order for your investment to be counted as a tribute.";
+			mes "Debes visitar e invertir en la región que deseas para que tu inversión cuente como tributo.";
 			close;
 		case 4:
 			mes .@n$;
-			mes "The Abyss Gate is basically contracting and connecting with the castle that owns the Agit;";
-			mes "therefore, we will provide all we have once the costs for connecting and maintaining the gate are sufficient.";
+			mes "La Puerta del Abismo básicamente se contrae y conecta con el castillo propietario del Agit;";
+			mes "por lo tanto, proporcionaremos todo lo que tengamos una vez que los costos de conexión y mantenimiento de la puerta sean suficientes.";
 			next;
 			mes .@n$;
-			mes "In terms of the minimum and maximum costs for the whole work,";
-			mes "if the collected investment ^4d4dffexceeds the minimum costs^000000, we can connect you to the ^4d4dffdeepest layer of an unknown guild dungeon^000000.";
+			mes "En cuanto a los costes mínimos y máximos de toda la obra,";
+			mes "Si la inversión recaudada ^4d4dffexcede los costos mínimos^000000, podemos conectarte con la ^4d4dffcapa más profunda de una mazmorra de gremio desconocida^000000.";
 			next;
 			mes .@n$;
-			mes "If investments exceed the maximum costs, that region will be connected to the";
-			mes "^4d4dffAbyss Gate^000000 regardless of the investment rank which includes the deepest layer of the guild dungeon.";
+			mes "Si las inversiones superan los costes máximos, esa región quedará conectada a la";
+			mes "^4d4dffPuerta del Abismo^000000 independientemente del rango de inversión que incluye la capa más profunda de la mazmorra del gremio.";
 			next;
 			mes .@n$;
-			mes "^ff0000If there is no Agit region that reached the maximum investment, then the region with the";
-			mes "highest investment participation will get the Abyss Gate connected with the investment collected from all regions.^000000";
+			mes "^ff0000Si no hay ninguna región Agit que haya alcanzado la inversión máxima, entonces la región con la";
+			mes "La mayor participación de inversión conectará Puerta del Abismo con la inversión recaudada de todas las regiones.^000000";
 			next;
 			mes .@n$;
-			mes "Once the Abyss Gate is connected, the deepest layer (2F) of the guild dungeon";
-			mes "will be open to all adventurers that participated in the regional investment.";
+			mes "Una vez que la Puerta del Abismo esté conectada, la capa más profunda (2F) de la mazmorra del gremio";
+			mes "Estará abierto a todos los aventureros que participaron en la inversión regional.";
 			next;
 			mes .@n$;
-			mes "Visits to the dungeon will be counted for the next investment for the Agit region";
-			mes "so being in good terms with the guild that claims the Agit castle will be a bonus.";
+			mes "Las visitas a la mazmorra se contarán para la próxima inversión de la región Agit";
+			mes "así que estar en buenos términos con el gremio que reclama el castillo Agit será una ventaja.";
 			next;
 			mes .@n$;
-			mes "By the way, it isn't easy to maintain the connection with the Abyss Gate and investments and reconnection is needed weekly";
-			mes "so please continue your support and investment if you want the power of the unknown.";
+			mes "Por cierto, no es fácil mantener la conexión con Puerta del Abismo y se necesitan inversiones y reconexión semanalmente.";
+			mes "así que continúe con su apoyo e inversión si desea el poder de lo desconocido.";
 			close;
 		}
 	case 3:
 		if (checkweight(1201,1) == 0 || MaxWeight - Weight < 1000) {
-			mes "- Currently you're carrying -";
-			mes "- too many items with you. -";
-			mes "- Please try again after you -";
-			mes "- lose some weight. -";
+			mes "- Actualmente llevas -";
+			mes "- demasiados artículos contigo. -";
+			mes "- Inténtalo de nuevo después de tú -";
+			mes "- perder algo de peso. -";
 			close;
 		}
 		if (countitem(6488) >= 4800) {
 			mes .@n$;
-			mes "You have too many Thank You Tickets to receive any more.";
-			mes "Cannot give you any more tickets. Please use your ticket and come back.";
-			mes "The ticket can be exchanged with various items in Malangdo.";
+			mes "Tienes demasiados tickets de agradecimiento para recibir más.";
+			mes "";
+			mes "El billete se puede canjear por varios artículos en Malangdo.";
 			close;
 		}
 		if (callfunc("F_Invest_Status") != 1) {
 			mes .@n$;
-			mes "We do not receive investments now.";
-			mes "Please come back during the investment duration.";
+			mes "No recibimos inversiones ahora.";
+			mes "Vuelve durante la duración de la inversión.";
 			close;
 		}
 		set .@guild, getcharid(2);
@@ -905,24 +906,24 @@ OnAgitInvest:
 				set .@menu$, .@menu$+"^aaaaaaNot the guild that claimed "+.@castle_name$[.@i]+"^000000:";
 		}
 		mes .@n$;
-		mes "Would you like to invest in the ^4d4dff"+.@realm$+"^000000 region?";
-		mes "If there is a castle occupied already, you will invest in the castle and the guild that is occupying it.";
+		mes "¿Te gustaría invertir en el ^4d4dff?"+.@realm$+"^000000 región?";
+		mes "Si ya hay un castillo ocupado, invertirás en el castillo y en el gremio que lo ocupa.";
 		next;
 		if (.@castles_owned) {
-			set .@i, select(.@menu$+"Cancel");
+			set .@i, select(.@menu$+"Cancelar");
 			if (.@i == 6) {
 				mes .@n$;
-				mes "Canceled.";
+				mes "Cancelado.";
 				close;
 			}
 			if (.@guild != .@owner_id[.@i]) {
 				mes .@n$;
-				mes "The guild that is occupying "+.@castle_name$[.@i]+" is "+.@owner_name$[.@i]+".";
-				mes "Doesn't look like your guild.";
+				mes "El gremio que está ocupando"+.@castle_name$[.@i]+" is "+.@owner_name$[.@i]+".";
+				mes "No se parece a tu gremio.";
 				close;
 			}
 			mes .@n$;
-			mes "Invest under "+.@castle_name$[.@i]+"'s"+.@owner_name$[.@i]+" guild name.";
+			mes "Invierta bajo"+.@castle_name$[.@i]+"'s"+.@owner_name$[.@i]+"nombre del gremio.";
 			callfunc "F_Invest_Abyss","$fund_"+.@npc$+"0"+.@i,.@n$;
 			end;
 		} else {
@@ -932,13 +933,13 @@ OnAgitInvest:
 		}
 	case 4:
 		mes .@n$;
-		mes "Is that so?";
-		mes "Please come back whenever you are interested in investing in the Abyss Gate development.";
+		mes "¿Es eso así?";
+		mes "Vuelve cuando esté interesado en invertir en el desarrollo de Puerta del Abismo.";
 		close;
 	}
 }
 
--	script	Gate Manager#realm	-1,{
+-	script	Admin. Puerta#realm	-1,{
 
 	if (compare(strnpcinfo(4),"alde")) {
 		set .@npc$,"alde";
@@ -965,34 +966,34 @@ OnAgitInvest:
 
 	if (callfunc("F_Invest_Status") != 3) {
 		mes .@n$;
-		mes "There are currently no connected dungeon gates.";
+		mes "Actualmente no hay puertas de mazmorra conectadas.";
 		close;
 	}
 	set .@status, getd("$"+.@npc$+"_invest_result");
 	if (.@status == 3) {
 		mes .@n$;
-		mes "We've successfully connected the Abyss Gate ["+.@gate$+"] with the help from your investment.";
-		mes "The Agit dungeon will be open to everyone with a small entrance fee in "+.@realm$+".";
+		mes "Hemos conectado con éxito la Puerta del Abismo ["+.@gate$+"] con la ayuda de su inversión.";
+		mes "La mazmorra Agit estará abierta a todos con una pequeña tarifa de entrada en"+.@realm$+".";
 		next;
 		mes .@n$;
-		mes "Please visit as often as possible since the entrance fee is saved as an investment for the region.";
-		mes "Do you want to enter the Agit dungeon?";
+		mes "Visítelo con la mayor frecuencia posible, ya que la tarifa de entrada se ahorra como una inversión para la región.";
+		mes "¿Quieres entrar a la mazmorra Agit?";
 		next;
 		set .@i, select(.@realm$+" Dungeon 1F - 10000z:"+.@realm$+" Dungeon 2F - 10000z:Cancel");
 		if (.@i == 3) {
 			mes .@n$;
-			mes "Canceled.";
+			mes "Cancelado.";
 			close;
 		}
 		if (Zeny < 10000) {
 			mes .@n$;
-			mes "I'm collecting a small entrance fee.";
-			mes "Your contribution will be saved for the next investment.";
-			mes "Entrance fee is 10000z.";
+			mes "Estoy cobrando una pequeña tarifa de entrada.";
+			mes "Tu aportación quedará guardada para la próxima inversión.";
+			mes "El precio de la entrada es de 10000z.";
 			close;
 		}
 		mes .@n$;
-		mes "I'm sending you to the "+.@realm$+" Agit Dungeon "+.@i+"F.";
+		mes "te estoy enviando al"+.@realm$+"Agit Mazmorra"+.@i+"F.";
 		set Zeny, Zeny-10000;
 		setd "$fund_"+.@npc$+"_extra", getd("$fund_"+.@npc$+"_extra") + 1;
 		close2;
@@ -1007,19 +1008,19 @@ OnAgitInvest:
 		end;
 	} else if (.@status == 2) {
 		mes .@n$;
-		mes "The "+.@realm$+" Agit Dungeon 2F is now available but since it is not connected with the Abyss Gate,";
-		mes "the Agit dungeon is only accessible to the Agit guild.";
+		mes "El"+.@realm$+"Agit Dungeon 2F ahora está disponible pero como no está conectado con Puerta del Abismo,";
+		mes "la mazmorra Agit solo es accesible para el gremio Agit.";
 		close;
 	} else {
 		mes .@n$;
-		mes .@realm$+" was not chosen to be connected with a gate this time.";
-		mes "Please wait for the next investment duration.";
+		mes .@realm$+"Esta vez no fue elegido para estar conectado con una puerta.";
+		mes "Espera hasta la próxima duración de la inversión.";
 		close;
 	}
 	end;
 }
 
--	script	Investment Status Board	-1,{
+-	script	Tablero Inversion	-1,{
 	set .@invest_status, callfunc("F_Invest_Status");
 	if (.@invest_status == 1) {
 		if (compare(strnpcinfo(4),"alde")) {
@@ -1037,51 +1038,51 @@ OnAgitInvest:
 		}
 		set .@notice, $agit_result_notice;
 		if (.@notice < 1 || .@notice > 12) {
-			mes "There are currently no investment sums available.";
+			mes "Actualmente no hay montos de inversión disponibles.";
 			close;
 		}
-		mes callfunc("F_GetNumSuffix",.@notice)+" total (unit in 10,000z)";
+		mes callfunc("F_GetNumSuffix",.@notice)+"total (unidad en 10.000z)";
 		for(set .@i,1; .@i<=5; set .@i,.@i+1) {
 			set .@map$, .@npc$+"g_cas0"+.@i;
 			set .@fund[.@i], getd("$@vfund_"+.@npc$+"0"+.@i);
-			mes getcastlename(.@map$)+" "+getguildname(getcastledata(.@map$,CD_GUILD_ID))+" Guild: "+.@fund[.@i];
+			mes getcastlename(.@map$)+" "+getguildname(getcastledata(.@map$,CD_GUILD_ID))+"Gremio:"+.@fund[.@i];
 		}
 		set .@fund[0], getd("$@vfund_"+.@npc$+"_extra");
-		mes .@realm$+" normal: "+.@fund[0];
-		mes .@realm$+" Investment Grand Total: "+(.@fund[0]+.@fund[1]+.@fund[2]+.@fund[3]+.@fund[4]+.@fund[5]);
+		mes .@realm$+"normal:"+.@fund[0];
+		mes .@realm$+"Total general de inversión:"+(.@fund[0]+.@fund[1]+.@fund[2]+.@fund[3]+.@fund[4]+.@fund[5]);
 		close;
 	} else if (.@invest_status == 2) {
-		mes "!- Notice -!";
-		mes "No sums are available because the total investment amount is currently being calculated.";
-		mes "Please wait for the announcement of the results.";
+		mes "¡- Aviso -!";
+		mes "No hay sumas disponibles porque actualmente se está calculando el monto total de la inversión.";
+		mes "Espera el anuncio de los resultados.";
 		close;
 	} else if (.@invest_status == 3) {
 		setarray .@invest_result[0], $prt_invest_result,$pay_invest_result,$gef_invest_result,$alde_invest_result;
 		setarray .@invest_region$[0],  "Valkyrie Realm",  "Greenwood Lake",       "Britoniah",            "Luina";
-		mes "!- Investment Results of All Agit Regions -!";
+		mes "!- Resultados de inversión de todas las regiones Agit -!";
 		for(set .@i,0; .@i<4; set .@i,.@i+1) {
 			if (.@invest_result[.@i] == 1)
-				mes "^aaaaaa["+.@invest_region$[.@i]+"] below minimum^000000";
+				mes "^aaaaaa["+.@invest_region$[.@i]+"] por debajo del mínimo^000000";
 			else if (.@invest_result[.@i] == 2) {
-				mes "["+.@invest_region$[.@i]+"] minimum achieved";
-				mes "-> Guild Dungeon Deepest Layer (2F) available";
+				mes "["+.@invest_region$[.@i]+"] mínimo alcanzado";
+				mes "-> Capa más profunda de Guild Dungeon (2F) disponible";
 			} else if (.@invest_result[.@i] == 3) {
-				mes "^4d4dff["+.@invest_region$[.@i]+"] maximum achieved^000000";
-				mes "-> Abyss Gate available";
+				mes "^4d4dff["+.@invest_region$[.@i]+"] máximo alcanzado^000000";
+				mes "-> Puerta del Abismo disponible";
 			} else
-				mes "No data for ["+.@invest_region$[.@i]+"].";
+				mes "No hay datos para ["+.@invest_region$[.@i]+"].";
 		}
 		close;
 	} else {
-		mes "!- Notice -!";
-		mes "No investment information will be announced now.";
+		mes "¡- Aviso -!";
+		mes "No se anunciará ninguna información de inversión ahora.";
 		close;
 	}
 }
 
 // Inside Castles - Gate Managers
 //============================================================
--	script	Gate Manager#castle	-1,{
+-	script	Admin. Puerta#castle	-1,{
 
 	set .@id, atoi(charat(strnpcinfo(2),getstrlen(strnpcinfo(2))-1));
 	if (compare(strnpcinfo(2),"alde")) {
@@ -1100,51 +1101,51 @@ OnAgitInvest:
 
 	set .@GID, getcastledata(strnpcinfo(4),CD_GUILD_ID);
 	if (getcharid(2) != .@GID) {
-		mes "[Gate Manager]";
-		mes "You don't seem to be the member of guild owning this castle.";
-		mes "If you need any help, please visit any of our guild members at "+.@realm$+" Square.";
+		mes "[Admin. Puerta]";
+		mes "No pareces ser miembro del gremio propietario de este castillo.";
+		mes "Si necesita ayuda, visite a cualquiera de los miembros de nuestro gremio en"+.@realm$+"Cuadrado.";
 		close;
 	}
-	mes "[Gate Manager]";
-	mes "Hello, I am the Gate Manager from Cat Paw Merchant Guild warp department.";
-	mes "How may I help you today?";
+	mes "[Admin. Puerta]";
+	mes "Hola, soy el administrador de la puerta del departamento de deformación del gremio Merchant Mercader Pata de Gato.";
+	mes "¿Cómo puedo ayudarte hoy?";
 	next;
-	switch(select("Invest for gate connection:Deepest Layer Dungeon Access:Abyss Gate Access:Cancel")) {
+	switch(select("Invertir para la conexión de la puerta:Acceso a la mazmorra de la capa más profunda:Acceso a la puerta del abismo:Cancelar")) {
 	case 1:
 		if (checkweight(1201,1) == 0 || MaxWeight - Weight < 1000) {
-			mes "[Gate Manager]";
-			mes "You have too many items to receive the Thank You Ticket as a small gift for your investment.";
-			mes "Please come back after making room in your inventory.";
+			mes "[Admin. Puerta]";
+			mes "Tienes demasiados artículos para recibir el Ticket de Agradecimiento como pequeño obsequio por tu inversión.";
+			mes "Vuelve después de hacer espacio en tu inventario.";
 			close;
 		}
 		if (countitem(6488) >= 4800) {
-			mes "[Gate Manager]";
-			mes "You have too many Thank You Tickets to receive any more.";
-			mes "Cannot give you any more tickets. Please use your ticket and come back.";
-			mes "The ticket can be exchanged with various items in Malangdo.";
+			mes "[Admin. Puerta]";
+			mes "Tienes demasiados tickets de agradecimiento para recibir más.";
+			mes "";
+			mes "El billete se puede canjear por varios artículos en Malangdo.";
 			close;
 		}
 		if (callfunc("F_Invest_Status") != 1) {
-			mes "[Gate Manager]";
-			mes "We do not receive investments now.";
-			mes "Please come back during the investment duration.";
+			mes "[Admin. Puerta]";
+			mes "No recibimos inversiones ahora.";
+			mes "Vuelve durante la duración de la inversión.";
 			close;
 		}
 		if (getcharid(2) != .@GID) {
-			mes "[Gate Manager]";
-			mes "You don't seem to be the member of the guild owning this castle.";
-			mes "Please use the normal investment from "+.@realm$+" Square.";
+			mes "[Admin. Puerta]";
+			mes "No pareces ser el miembro del gremio dueño de este castillo.";
+			mes "Utilice la inversión normal de"+.@realm$+"Cuadrado.";
 			close;
 		}
-		mes "[Gate Manager]";
-		mes "Proceed investing under your guild name.";
-		callfunc "F_Invest_Abyss","$fund_"+.@npc$+"0"+.@id,"[Gate Manager]";
+		mes "[Admin. Puerta]";
+		mes "Continúe invirtiendo bajo el nombre de tu gremio.";
+		callfunc "F_Invest_Abyss","$fund_"+.@npc$+"0"+.@id,"[Admin. Puerta]";
 		end;
 	case 2:
 		callsub L_Enter,1,.@realm$,.@npc$;
-		mes "[Gate Manager]";
-		mes "You are interested in exploring the "+.@realm$+" Guild Dungeon Deepest Layer (2F).";
-		mes "Let me guide you. Good luck.";
+		mes "[Admin. Puerta]";
+		mes "Estás interesado en explorar el"+.@realm$+"Capa más profunda de la mazmorra del gremio (2F).";
+		mes "Déjame guiarte. Buena suerte.";
 		close2;
 		if (compare(strnpcinfo(2),"alde")) {
 			switch(.@id) {
@@ -1182,8 +1183,8 @@ OnAgitInvest:
 		end;
 	case 3:
 		callsub L_Enter,2,.@realm$,.@npc$;
-		mes "[Gate Manager]";
-		mes "Let me guide you to the Abyss Gap connected with "+.@realm$+", the Abyss Gate 'Way of the Warrior'.";
+		mes "[Admin. Puerta]";
+		mes "Déjame guiarte a Abyss Gap conectado con"+.@realm$+", la Puerta del Abismo 'Camino del Guerrero'.";
 		close2;
 		if (compare(strnpcinfo(2),"alde")) {
 			switch(.@id) {
@@ -1220,8 +1221,8 @@ OnAgitInvest:
 		}
 		end;
 	case 4:
-		mes "[Gate Manager]";
-		mes "Canceled.";
+		mes "[Admin. Puerta]";
+		mes "Cancelado.";
 		close;
 	}
 	end;
@@ -1233,50 +1234,50 @@ L_Enter:
 		if ((getarg(0) == 1 && .@status == 2) || .@status == 3)
 			return;
 		else {
-			mes "[Gate Manager]";
-			mes getarg(1)+" was not chosen to be connected with a gate this time.";
-			mes "Please wait for the next investment duration.";
+			mes "[Admin. Puerta]";
+			mes getarg(1)+"Esta vez no fue elegido para estar conectado con una puerta.";
+			mes "Espera hasta la próxima duración de la inversión.";
 			close;
 		}
 	} else if (.@invest_status < 3) {
-		mes "[Gate Manager]";
-		mes "There are currently no connected dungeon gates.";
-		mes "A gate will be connected as soon as the investment results are available.";
-		mes "Please wait.";
+		mes "[Admin. Puerta]";
+		mes "Actualmente no hay puertas de mazmorra conectadas.";
+		mes "Se conectará una puerta tan pronto como estén disponibles los resultados de la inversión.";
+		mes "Espera por favor.";
 		close;
 	} else {
-		mes "[Gate Manager]";
-		mes "The gate will disappear soon.";
-		mes "The dungeon is no longer accessible.";
-		mes "Please try again next time.";
+		mes "[Admin. Puerta]";
+		mes "La puerta desaparecerá pronto.";
+		mes "La mazmorra ya no es accesible.";
+		mes "Inténtalo de nuevo la próxima vez.";
 		close;
 	}
 }
 
 // Item Investments :: tooja_namis
 //============================================================
-malangdo,218,126,4	script	Cat Paw Merchants Notice	857,{
-	mes "<< Cat Paw Merchants Notice >>";
-	mes "'^C379CEInvest Unused Items for Prizes!^000000'";
+malangdo,218,126,4	script	Aviso Pata de Gato	857,{
+	mes "<< Aviso de pata de gato Merchants >>";
+	mes "'^C379CE¡Invierta artículos no utilizados para obtener premios!^000000'";
 	next;
-	switch(select("Read Notice:Check Event 1:Check Event 2")) {
+	switch(select("Leer aviso:Verificar evento 1:Verificar evento 2")) {
 	case 1:
-		mes "- Notice -";
-		mes "Hello all Cat Paw Merchants customers! With your love, we Cat Paw Merchants are growing every day. All executives and staff members promise to do our best to further our frontier and development.";
+		mes "- Aviso -";
+		mes "¡Hola a todos los clientes de Mercaderes Pata de Gato! Con tu amor, nosotros Mercaderes Pata de Gato estamos creciendo cada día. Todos los ejecutitú y miembros del personal prometen hacer todo lo posible para ampliar nuestra frontera y nuestro desarrollo.";
 		next;
-		mes "- Event Notice! -";
-		mes " An Event called '^C379CEInvest Unused Items for Prizes!^000000' is under way, where you could exchange unused items in your storage for Investment Certificate of the Cat Paw Merchants.";
+		mes "- ¡Aviso de evento! -";
+		mes "Se está llevando a cabo un evento llamado '^C379CE¡Invierta artículos no utilizados para obtener premios!^000000', donde podrá intercambiar artículos no utilizados en tu almacén por un Certificado de inversión de la pata de gato Merchants.";
 		next;
-		mes "Exchangeable items will be announced on a separate sheet. Thank you for your time.";
-		mes "- From all the employees of Cat Paw Merchants -";
+		mes "Los artículos intercambiables se anunciarán en una hoja aparte. Gracias por tu tiempo.";
+		mes "- De parte de todos los empleados de Mercaderes Pata de Gato -";
 		next;
-		mes "There is a small warning at the bottom.";
+		mes "Hay una pequeña advertencia en la parte inferior.";
 		mes " ";
-		mes "^FF0000This event could be changed or repealed due to the Merchants' situation.^000000";
+		mes "^FF0000Este evento podría cambiarse o revocarse debido a la situación de Merchants.^000000";
 		close;
 	case 2:
-		mes "'^C379CEInvest Unused Items for Prizes!^000000'";
-		mes "There are details of Event 1.";
+		mes "'^C379CE¡Invierta artículos no utilizados para obtener premios!^000000'";
+		mes "Hay detalles del Evento 1.";
 		next;
 		setarray .@event1$[0],
 			"Wings of the Insect Queen","Crown of the Fly King","I hear Dragon Scales are tough 01","The Meaning of the Mother's Nightmare",
@@ -1312,72 +1313,72 @@ malangdo,218,126,4	script	Cat Paw Merchants Notice	857,{
 				case 21: set .@str$,"2 Foolishness of the Blind"; break;
 			}
 			mes "["+.@event1$[.@i-1]+"]";
-			mes .@str$+" for one Cat Paw Merchants Investment Certificate.";
+			mes .@str$+"por un Certificado de Inversión Mercaderes Pata de Gato.";
 			next;
 		}
 	case 3:
-		mes "Look out for the next '^C379CEInvest Unused Items for Prizes!^000000' Event 2!! Coming up real soon!";
+		mes "¡¡Esté atento al próximo evento 2 '^C379CE¡Invierta artículos no utilizados para obtener premios!^000000'!! ¡Próximamente!";
 		close;
 	}
 }
 
 malangdo,218,123,1	script	Namis#invest	545,4,4,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 1000) {
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again after you -";
-		mes "- lose some weight. -";
+		mes "- Actualmente llevas -";
+		mes "- demasiados artículos contigo. -";
+		mes "- Inténtalo de nuevo después de tú -";
+		mes "- perder algo de peso. -";
 		close;
 	}
 	emotion ET_HUK;
 	emotion ET_FRET;
 	emotion ET_ANGER;
 	mes "[Namis]";
-	mes "Purr-Purr-Purrr-Purrrr-Pur~ Meow!!";
-	mes "Wh-- What? How rude. You scared me.";
+	mes "Ronroneo-ronroneo-ronroneo-ronroneo-pur~ ¡¡Miau!!";
+	mes "¿Qu... qué? Qué grosero. Me asustaste.";
 	next;
-	switch(select("What do you need? I'll invest!:What's the purpose of this event?:Were you asleep?")) {
+	switch(select("¿Qué necesitas? ¡Voy a invertir!:¿Cuál es el propósito de este evento?:¿Estabas dormido?")) {
 	case 1:
 		break;
 	case 2:
 		mes "[Namis]";
-		mes "So, another pushover in contract with the Cat Paw Merchants?";
+		mes "Entonces, ¿otro presa fácil en el contrato con Mercaderes Pata de Gato?";
 		next;
-		select("Huh? What! You calling me a pushover?");
+		select("¿Eh? ¡Qué! ¿Me estás llamando presa fácil?");
 		mes "[Namis]";
-		mes "I'll say this just once, so you listen good!";
-		mes "We, the Cat Paw Merchants have planned an event for loyal workers like yourself.";
-		next;
-		mes "[Namis]";
-		mes "Run along to your storage and bring back rotting antiques to us and we'll exchange them for the oh-so valuable 'Cat Paw Merchants Investment Certificate'.";
+		mes "¡Diré esto solo una vez, para que escuches bien!";
+		mes "Nosotros, Mercaderes Pata de Gato, hemos planeado un evento para trabajadores leales como tú.";
 		next;
 		mes "[Namis]";
-		mes "It will be wise for you to do so because the Cat Paw Merchants are doing this at a loss!";
+		mes "Ve a tu almacén y tráenos antigüedades podridas y las cambiaremos por el tan valioso 'Certificado de inversión Mercaderes Pata de Gato'.";
 		next;
 		mes "[Namis]";
-		mes "Details are on the notice.";
+		mes "¡Será prudente que lo hagas porque Mercaderes Pata de Gato lo está haciendo sin pérdidas!";
+		next;
+		mes "[Namis]";
+		mes "Los detalles están en el aviso.";
 		close;
 	case 3:
 		mes "[Namis]";
-		mes "Hick- Slurp-";
-		mes "Remember, human! There's no other cat who works as hard as I do.";
+		mes "Hick- sorber-";
+		mes "¡Recuerda, humano! No hay otro gato que trabaje tan duro como yo.";
 		close;
 	}
 	mes "[Namis]";
-	mes "You must be here to participate in the '^C379CEInvest Unused Items for Prizes!^000000' event of the Cat Paw Merchants.";
+	mes "Debes estar aquí para participar en el evento '^C379CE¡Invierte artículos no utilizados para obtener premios!^000000' de Mercaderes Pata de Gato.";
 	next;
 	mes "[Namis]";
-	mes "So, which event do you wish to participate in?";
+	mes "Entonces, ¿en qué evento deseas participar?";
 	next;
-	switch(select("Not interested:Event 1 Items:Event 2 Items")) {
+	switch(select("No interesado:Artículos del evento 1:Artículos del evento 2")) {
 	case 1:
 		mes "[Namis]";
-		mes "Don't you mess with a busy cat!";
+		mes "¡No te metas con un gato ocupado!";
 		close;
 	case 2:
 		mes "[Namis]";
-		mes "So you're in for Event 1.";
-		mes "Choose from the shown list.";
+		mes "Entonces estás en el Evento 1.";
+		mes "Elige de la lista que se muestra.";
 		next;
 		setarray .@event1$[0],
 			"Wings of the Insect Queen","Crown of the Fly King","I hear Dragon Scales are tough 01","The Meaning of the Mother's Nightmare",
@@ -1411,8 +1412,8 @@ malangdo,218,123,1	script	Namis#invest	545,4,4,{
 		}
 	case 3:
 		mes "[Namis]";
-		mes "Participate in Event 2?";
-		mes "It is not yet in motion. Wait for it!";
+		mes "¿Participar en el Evento 2?";
+		mes "Aún no está en movimiento. ¡Espéralo!";
 		close;
 	}
 	end;
@@ -1426,22 +1427,22 @@ L_Check:
 	}
 	if (countitem(getarg(1)) < getarg(2) || .@items == 1) {
 		mes "[Namis]";
-		mes "You don't have the items?";
-		mes getarg(0)+" exchange for one Cat Paw Merchants Investment Certificate.";
+		mes "¿No tienes los artículos?";
+		mes getarg(0)+"canjee por un certificado de inversión Mercaderes Pata de Gato.";
 		next;
 		mes "[Namis]";
-		mes "Don't bother me and look up the details on the board over there!";
+		mes "¡No me molestes y busca los detalles en el tablero de allí!";
 		close;
 	}
 	mes "[Namis]";
-	mes "'^8E5601"+getarg(4)+" Event^000000'";
-	mes "Seems to be the right items.";
+	mes "'^8E5601"+getarg(4)+"Evento^000000'";
+	mes "Parecen ser los artículos correctos.";
 	mes getarg(3);
-	mes "Oh! Almost forgot. Will you invest?";
+	mes "¡Oh! Casi lo olvido. ¿Invertirás?";
 	next;
-	if(select("Invest:Don't Invest") == 2) {
+	if(select("Invertir:No inviertas") == 2) {
 		mes "[Namis]";
-		mes "Don't you mess with a busy cat!";
+		mes "¡No te metas con un gato ocupado!";
 		close;
 	}
 	delitem getarg(1),getarg(2);
@@ -1449,7 +1450,7 @@ L_Check:
 		delitem getarg(5),getarg(6);
 	getitem 6489,1; //Cats_Invest_Certif
 	mes "[Namis]";
-	mes "Here's your Certificate. Always be grateful to the Merchants for these events!";
+	mes "Aquí está su certificado. ¡Agradezca siempre a los Merchants por estos eventos!";
 	close;
 OnTouch:
 	if (rand(2))
@@ -1461,28 +1462,28 @@ OnTouch:
 
 // Investment Rewards :: tooja_japanki
 //============================================================
-malangdo,215,119,4	script	Thanks Ticket Machine	564,{
+malangdo,215,119,4	script	Maq. Tickets Gracias	564,{
 	if (MaxWeight - Weight < 4500 || checkweight(1201,1) == 0) {
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again after you -";
-		mes "- lose some weight. -";
+		mes "- Actualmente llevas -";
+		mes "- demasiados artículos contigo. -";
+		mes "- Inténtalo de nuevo después de tú -";
+		mes "- perder algo de peso. -";
 		close;
 	}
-	mes "[Vending Machine Notice]";
-	mes "^6815EA1. Don't kick the machine please. @_@";
-	mes "2. You can only insert Invest Thanks Ticket.";
-	mes "3. About the Jelly Box, if you open it, it gives you a random item.";
-	mes "4. Hope you enjoy~^000000";
-	mes "- Mr. Cat, the Machine Owner -";
+	mes "[Aviso sobre máquinas expendedoras]";
+	mes "^6815EA1. No patees la máquina, por favor. @_@";
+	mes "2. Sólo puedes insertar Ticket de Gracias Invest.";
+	mes "3. Acerca de Jelly Box, si la abres, te dará un elemento aleatorio.";
+	mes "4. Espero que lo disfrutes~^000000";
+	mes "- Sr. Cat, el dueño de la máquina -";
 	next;
-	switch(select("Finish:Purchase:Red Paw Jelly Bag (5 Tickets):Black Paw Jelly Bag (50 Tickets)")) {
+	switch(select("Finalizar:Compra:Bolsa de gelatina Pata Roja (5 entradas):Bolsa de gelatina de pata negra (50 entradas)")) {
 	case 1:
 		close;
 	case 2:
-		mes "The Vending Machine is selling items in the following list.";
+		mes "La máquina expendedora vende artículos de la siguiente lista.";
 		next;
-		switch(select("Finish:1 Siege Arrow Quiver A (2 Tickets):1 Siege Arrow Quiver S (2 Tickets):30 White Potion (12 Tickets):30 White Slim Potion (14 Tickets):10 Dark Water (20 Tickets):20 Siege_Violet_Potion (30 Tickets):10 Coldproof Potion (30 Tickets):10 Thunderproof Potion (30 Tickets):10 Earthproof Potion (30 Tickets):10 Fireproof Potion (30 Tickets):10 Elemental Converter[Fire] (30 Tickets):10 Elemental Converter[Water] (30 Tickets):10 Elemental Converter[Wind] (30 Tickets):10 Elemental Converter[Earth] (30 Tickets)")) {
+		switch(select("Finalizar:1 carcaj de flecha de asedio A (2 entradas):1 Carcaj de flecha de asedio S (2 entradas):30 poción blanca (12 boletos):30 poción delgada blanca (14 boletos):10 Agua Oscura (20 Entradas):20 Siege_Violet_Potion (30 entradas):10 pociones resistentes al frío (30 entradas):10 pociones a prueba de truenos (30 entradas):10 pociones a prueba de tierra (30 boletos):10 pociones ignífugas (30 entradas):10 Convertidor elemental[Fuego] (30 entradas):10 Convertidor elemental[Agua] (30 entradas):10 Convertidor elemental[Viento] (30 entradas):10 Convertidor elemental[Tierra] (30 entradas)")) {
 			case 1: close;
 			case 2: callsub L_Purchase,2,12678,1; //Siege_Arrow_Quiver_A
 			case 3: callsub L_Purchase,2,12677,1; //Siege_Arrow_Quiver_S
@@ -1501,10 +1502,10 @@ malangdo,215,119,4	script	Thanks Ticket Machine	564,{
 		}
 		end;
 	case 3:
-		mes "Red Paw Jelly Bag Button chosen. Need to insert 5 ^FF0000Invest Thanks Ticket^000000 and a random item will appear.";
+		mes "Botón Red Paw Jelly Bag elegido. Debes insertar 5 ^FF0000Invest Thanks Ticket^000000 y aparecerá un elemento aleatorio.";
 		next;
 		if (countitem(6488) < 5) {
-			mes "You don't have enough ^FF0000Invest Thanks Ticket^000000 to proceed.";
+			mes "No tienes suficiente ^FF0000Invest Thanks Ticket^000000 para continuar.";
 			close;
 		}
 		delitem 6488,5; //Thanks_Invest_Ticket
@@ -1570,10 +1571,10 @@ malangdo,215,119,4	script	Thanks Ticket Machine	564,{
 		else callsub L_Bag,12016,10; //Speed_Up_Potion
 		end;
 	case 4:
-		mes "Black Paw Jelly Bag Button chosen. Need to insert 50 ^FF0000Invest Thanks Ticket^000000 and a random item will appear.";
+		mes "Botón Black Paw Jelly Bag elegido. Debes insertar 50 ^FF0000Invest Thanks Ticket^000000 y aparecerá un elemento aleatorio.";
 		next;
 		if (countitem(6488) < 50) {
-			mes "You don't have enough ^FF0000Invest Thanks Ticket^000000 to proceed.";
+			mes "No tienes suficiente ^FF0000Invest Thanks Ticket^000000 para continuar.";
 			close;
 		}
 		delitem 6488,50; //Thanks_Invest_Ticket
@@ -1652,21 +1653,21 @@ malangdo,215,119,4	script	Thanks Ticket Machine	564,{
 //callsub L_Purchase,<ticket cost>,<reward ID>,<reward amount>{,<reward name>};
 L_Purchase:
 	if (countitem(6488) < getarg(0)) {
-		mes "You don't have enough ^FF0000Invest Thanks Ticket^000000 to proceed.";
+		mes "No tienes suficiente ^FF0000Invest Thanks Ticket^000000 para continuar.";
 		close;
 	}
 	delitem 6488,getarg(0); //Thanks_Invest_Ticket
 	getitem getarg(1),getarg(2);
-	mes "- Done! -";
+	mes "- ¡Hecho! -";
 	next;
-	mes "The item ^0000FF"+((getargcount() > 3)?getarg(3,""):getitemname(getarg(1)))+"^000000 has been obtained.";
+	mes "El elemento ^0000FF"+((getargcount() > 3)?getarg(3,""):getitemname(getarg(1)))+"Se ha obtenido ^000000.";
 	close;
 
 //callsub L_Bag,<reward ID>,<reward amount>{,<reward name>};
 L_Bag:
 	getitem getarg(0),getarg(1);
-	mes "- Done! -";
+	mes "- ¡Hecho! -";
 	next;
-	mes "The item ^0000FF"+((getargcount() > 2)?getarg(2,""):getitemname(getarg(0)))+"^000000 has been obtained.";
+	mes "El elemento ^0000FF"+((getargcount() > 2)?getarg(2,""):getitemname(getarg(0)))+"Se ha obtenido ^000000.";
 	close;
 }

@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Valkyrie's Gift NPCs
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= L0ne_W0lf
 //===== Current Version: ===================================== 
@@ -15,31 +16,31 @@
 //= 1.1 Added GM management function. [Euphy]
 //============================================================ 
 
-// Original name: "Festival Manager#god_se_fes00"
-yuno,1,1,0	script	Festival Manager#gq_fes0	891,{
+// Original name: "Gestor Festival#god_se_fes00"
+yuno,1,1,0	script	Gestor Festival#gq_fes0	891,{
 	callfunc "F_GM_NPC";
-	mes "[Festival Manager]";
-	mes "I am the festival NPC manager for the God SE quest.";
-	mes "Please enter your password.";
+	mes "[Gestor Festival]";
+	mes "Soy el gestor de NPCs del festival de la misión God SE.";
+	mes "Por favor ingresa tu contraseña.";
 	next;
 	if (callfunc("F_GM_NPC","07godsefes",1) == 0) {
-		mes "[Festival Manager]";
-		mes "Password is incorrect.";
+		mes "[Gestor Festival]";
+		mes "La contraseña es incorrecta.";
 		close;
 	}
-	mes "[Festival Manager]";
-	mes "What would you like to do?";
+	mes "[Gestor Festival]";
+	mes "¿Qué te gustaría hacer?";
 	next;
-	switch(select("Disable festival NPCs:Enable festival NPCs")) {
+	switch(select("Desactivar NPCs del festival:Activar NPCs del festival")) {
 	case 1:
-		mes "[Festival Manager]";
-		mes "Ending festivals and disabling NPCs.";
+		mes "[Gestor Festival]";
+		mes "Terminando festivales y desactivando NPCs.";
 		donpcevent "Rmimi Ravies#gq_fes01::Onover";
 		donpcevent "Rmimi Ravies#gq_fes01::Onover";
 		close;
 	case 2:
-		mes "[Festival Manager]";
-		mes "Resetting festivals and enabling NPCs.";
+		mes "[Gestor Festival]";
+		mes "Reiniciando festivales y activando NPCs.";
 		donpcevent "Rmimi Ravies#gq_fes01::Onover";
 		donpcevent "Rmimi Ravies#gq_fes01::OnEnable";
 		close;
@@ -49,107 +50,107 @@ yuno,1,1,0	script	Festival Manager#gq_fes0	891,{
 yuno,118,192,5	script	Rmimi Ravies#gq_fes01	891,{
 	if (countitem(7840) > 0) {
 		mes "[Rmimi Ravies]";
-		mes "This is the flower.";
-		mes "This is just a formality, but let me check your qualifications.";
+		mes "Esta es la flor.";
+		mes "Esto es solo una formalidad, pero déjame comprobar tus calificaciones.";
 		next;
 		if (is_guild_leader() == true) {
 			mes "[Rmimi Ravies]";
-			mes "Your qualification is verified as a Guild master.";
+			mes "Tu calificación está verificada como maestro del gremio.";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "I wonder if you know what this flower's use is... Let me explain it to you.";
+			mes "Me pregunto si sabes para qué sirve esta flor... Déjame explicártelo.";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "This is the holy flower given by the Wish Maiden in Valkyrie, it can summon certain monsters by certain summoners.";
+			mes "Esta es la flor sagrada dada por Doncella de los Deseos en Valkyrie, puede convocar ciertos monstruos mediante ciertos invocadores.";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "There are only two summoners in this world...";
-			mes "Me and my sister Rhehe...";
+			mes "Sólo hay dos invocadores en este mundo...";
+			mes "Yo y mi hermana Rhehe...";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "We are totllly different, but we can...";
+			mes "Somos totalmente diferentes, pero podemos...";
 			next;
 			mes "[Rmimi Ravies]";
 			mes "...................................";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "Anyway,";
-			mes "Do you want to summon monsters?";
+			mes "De todos modos,";
+			mes "¿Quieres convocar monstruos?";
 			next;
-			switch(select("Do not summon:Summon, please")) {
+			switch(select("no convocar:convoca, por favor")) {
 			case 1:
 				mes "[Rmimi Ravies]";
-				mes "I don't like to be interrupted by others..";
+				mes "No me gusta que los demás me interrumpan...";
 				next;
 				mes "[Rmimi Ravies]";
-				mes "But it's just business.";
+				mes "Pero son sólo negocios.";
 				close;
 			case 2:
 				break;
 			}
 			mes "[Rmimi Ravies]";
-			mes "I will explain to you how to summon monsters.";
-			mes "This flower can summon the monsters 'Valkyrie's Blessing' and 'Valkyrie's Present' for one hour here in Juno.";
+			mes "Te explicaré cómo convocar monstruos.";
+			mes "Esta flor puede convocar a los monstruos 'Valkyrie's Blessing' y 'Valkyrie's Present' durante una hora aquí en Juno.";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "An announcement will be made stating which monster is summoned.";
-			mes "This festival is given by the Wish maiden for all adventurers to enjoy all over the world.";
+			mes "Se anunciará qué monstruo se invoca.";
+			mes "Este festival lo organiza la Doncella de los Deseos para que todos los aventureros lo disfruten en todo el mundo.";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "Now, are you ready to summon monsters?";
+			mes "Ahora, ¿estás listo para invocar monstruos?";
 			next;
-			switch(select("No, I'm not ready now.:Yes! I'm ready for that.")) {
+			switch(select("No, no estoy listo ahora.:¡Sí! Estoy listo para eso.")) {
 			case 1:
 				mes "[Rmimi Ravies]";
-				mes "If you are not ready, why did you come to me?";
+				mes "Si no estás listo, ¿por qué viniste a mí?";
 				next;
 				mes "[Rmimi Ravies]";
-				mes "I'll be waiting until you are ready.";
-				mes "It is just business afterall.";
+				mes "Estaré esperando hasta que estés listo.";
+				mes "Al fin y al cabo, son sólo negocios.";
 				close;
 			case 2:
 				break;
 			}
 			mes "[Rmimi Ravies]";
-			mes "Now we are ready.";
+			mes "Ahora estamos listos.";
 			next;
 			if ($@gqse_festival == 0) {
 				mes "[Rmimi Ravies]";
-				mes "Ok, we would ge started to summon monsters.";
+				mes "Ok, comenzaríamos a convocar monstruos.";
 				delitem 7840,1; //Valkyrie's_Gift
 				next;
 				mes "[Rmimi Ravies]";
-				mes "Have a good time.";
+				mes "Divertirse.";
 				donpcevent "Rmimi Ravies#gq_fes01::OnStart";
 				
-				announce "["+ strcharinfo(0) +"] member of ["+ GetGuildName( getcharid(2) ) +"] is summoning a 'Valkyrie's Present' in 'Juno'.",bc_all,"0x70dbdb";
+				announce "["+ strcharinfo(0) +"] miembro de ["+ GetGuildName( getcharid(2) ) +"] está convocando un 'Valkyrie's Present' en 'Juno'.",bc_all,"0x70dbdb";
 				close;
 			}
 			else {
 				mes "[Rmimi Ravies]";
-				mes "It seems that a Valkyrie's Blessing summoning ritual is already in progress elsewhere.";
+				mes "Parece que el ritual de invocación de Bendición de Valkyrie ya está en progreso en otros lugares.";
 				next;
 				mes "[Rmimi Ravies]";
-				mes "Please try again later.";
+				mes "Por favor inténtalo de nuevo más tarde.";
 				close;
 			}
 		}
 		else {
 			mes "[Rmimi Ravies]";
-			mes "It seems you are not worthy.";
+			mes "Parece que no eres digno.";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "I don't know how you obtained that flower, but if you're not capable of leading others.. then you cannot continue.";
+			mes "No sé cómo obtuviste esa flor, pero si no eres capaz de liderar a otros... entonces no puedes continuar.";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "Too tough?";
-			mes "Well, what can you do, that's part of the job.";
+			mes "¿Demasiado duro?";
+			mes "Bueno, ¿qué puedes hacer? Eso es parte del trabajo.";
 			close;
 		}
 	}
 	else {
 		mes "[Rmimi Ravies]";
-		mes "Don't you have any voucher?";
+		mes "¿No tienes ningún bono?";
 		close;
 	}
 
@@ -172,27 +173,27 @@ OnStart:
 
 Oncall:
 	if (mobcount("yuno","Rmimi Ravies#gq_fes01::OnMyMobDead") < 31) {
-		monster "yuno",0,0,"Valkyrie's Blessing",1083,100,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1951,25,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1952,25,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1953,25,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1954,25,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Prank",1002,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Bendición de Valquiria",1083,100,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1951,25,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1952,25,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1953,25,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1954,25,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Travesura de Valquiria",1002,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
 	}
 	else if (mobcount("yuno","Rmimi Ravies#gq_fes01::OnMyMobDead") > 149) {
-		monster "yuno",0,0,"Valkyrie's Blessing",1083,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1951,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1952,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1953,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1954,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Bendición de Valquiria",1083,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1951,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1952,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1953,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1954,1,"Rmimi Ravies#gq_fes01::OnMyMobDead";
 	}
 	else {
-		monster "yuno",0,0,"Valkyrie's Blessing",1083,50,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1951,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1952,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1953,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Gift",1954,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
-		monster "yuno",0,0,"Valkyrie's Prank",1002,5,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Bendición de Valquiria",1083,50,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1951,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1952,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1953,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Regalo de Valquiria",1954,10,"Rmimi Ravies#gq_fes01::OnMyMobDead";
+		monster "yuno",0,0,"Travesura de Valquiria",1002,5,"Rmimi Ravies#gq_fes01::OnMyMobDead";
 	}
 	end;
 
@@ -206,217 +207,217 @@ OnMyMobDead:
 	end;
 
 OnTimer10000:
-	announce "The summoning ceremony will start in 5 min in Juno.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria comenzará en 5 min en Juno.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer13000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer120000:
-	announce "The summoning ceremony will start in 3 min in Juno.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria comenzará en 3 min en Juno.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer123000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer240000:
-	announce "The summoning ceremony will start in 1 min in Juno.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria comenzará en 1 min en Juno.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer243000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer300000:
-	announce "The first 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El primer 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer303000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer308000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer600000:
-	announce "The second 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El segundo 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::oncall";
 	end;
 
 OnTimer603000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer608000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer900000:
-	announce "The third 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El tercer 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer903000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer908000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1200000:
-	announce "The fourth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El cuarto 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer1203000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1208000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1500000:
-	announce "The fifth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El quinto 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer1503000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1508000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1800000:
-	announce "The sixth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El sexto 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer1803000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1808000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2100000:
-	announce "The seventh 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El séptimo 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer2103000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2108000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2400000:
-	announce "The eighth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El octavo 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer2403000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2408000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2700000:
-	announce "The ninth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El noveno 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer2703000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2708000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3000000:
-	announce "The first0 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El primer 'presente de Valkyrie' ha sido convocado aquí en Juno por la doncella de los deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer3003000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3008000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3300000:
-	announce "The eleventh 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El undécimo 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer3303000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3308000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3600000:
-	announce "The twelfth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El duodécimo 'Presente de Valkyrie' ha sido convocado aquí en Juno por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer3603000:
-	announce "The final ceremony will be performed for 5 minutes.",bc_all,"0x70dbdb";
+	announce "La ceremonia final se realizará durante 5 minutos.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3608000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Juno para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3900000:
-	announce "The entire ceremony is over now, I am sure all of you had fun.",bc_all,"0x70dbdb";
+	announce "Toda la ceremonia ya terminó, estoy seguro de que todos se divirtieron.",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Onover";
 	end;
 }
 
 
-// Original name: "Festival Manager#god_se_fes02"
-rachel,1,1,0	script	Festival Manager#gq_fes2	891,{
+// Original name: "Gestor Festival#god_se_fes02"
+rachel,1,1,0	script	Gestor Festival#gq_fes2	891,{
 	callfunc "F_GM_NPC";
-	mes "[Festival Manager]";
-	mes "I am the festival NPC manager for the God SE quest.";
-	mes "Please enter your password.";
+	mes "[Gestor Festival]";
+	mes "Soy el gestor de NPCs del festival de la misión God SE.";
+	mes "Por favor ingresa tu contraseña.";
 	next;
 	if (callfunc("F_GM_NPC","07godsefes",1) == 0) {
-		mes "[Festival Manager]";
-		mes "Password is incorrect.";
+		mes "[Gestor Festival]";
+		mes "La contraseña es incorrecta.";
 		close;
 	}
-	mes "[Festival Manager]";
-	mes "What would you like to do?";
+	mes "[Gestor Festival]";
+	mes "¿Qué te gustaría hacer?";
 	next;
-	switch(select("Disable festival NPCs:Enable festival NPCs")) {
+	switch(select("Desactivar NPCs del festival:Activar NPCs del festival")) {
 	case 1:
-		mes "[Festival Manager]";
-		mes "Ending festivals and disabling NPCs.";
+		mes "[Gestor Festival]";
+		mes "Terminando festivales y desactivando NPCs.";
 		donpcevent "Rhehe Ravies#gq_fes03::Onover";
 		donpcevent "Rhehe Ravies#gq_fes03::Ondisable";
 		close;
 	case 2:
-		mes "[Festival Manager]";
-		mes "Resetting festivals and enabling NPCs.";
+		mes "[Gestor Festival]";
+		mes "Reiniciando festivales y activando NPCs.";
 		donpcevent "Rhehe Ravies#gq_fes03::Onover";
 		donpcevent "Rhehe Ravies#gq_fes03::OnEnable";
 		close;
@@ -426,111 +427,111 @@ rachel,1,1,0	script	Festival Manager#gq_fes2	891,{
 rachel,132,117,3	script	Rhehe Ravies#gq_fes03	891,{
 	if (countitem(7840) > 0) {
 		mes "[Rhehe Ravies]";
-		mes "A flower!!";
-		mes "Shall we proceed?";
+		mes "¡¡Una flor!!";
+		mes "¿Continuamos?";
 		next;
 		if (is_guild_leader() == true) {
 			mes "[Rhehe Ravies]";
-			mes "Eeeeh, so young and yet you're a guild master? Your guildsmen must be jealous.";
+			mes "Eeeeh, ¿tan joven y aún así eres un maestro de gremio? Tus miembros del gremio deben estar celosos.";
 			next;
 			mes "[Reumimi Ravies]";
-			mes "I'm not sure if you understand the uses for that flower, so I'll briefly explain.";
+			mes "No estoy seguro de que entiendas los usos de esa flor, así que te los explicaré brevemente.";
 			next;
 			mes "[Reumimi Ravies]";
-			mes "That flower has been passed down as a gift from the Valkyrie Wish Maiden herself.";
-			mes "It may be used to summon special monsters through summoners in special areas.";
+			mes "Esa flor ha sido transmitida como regalo de la mismísima Valkyrie Doncella de los Deseos.";
+			mes "Puedes usarse para convocar monstruos especiales a través de invocadores en áreas especiales.";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "There are only two summoners in existence who are capable of using that flower.";
-			mes "One is me, and the other is my twin sister Reumimi.";
+			mes "Sólo existen dos invocadores que son capaces de usar esa flor.";
+			mes "Uno soy yo y el otro es mi hermana gemela Reumimi.";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "Twin sisters, but we do not have much alike, little fingers in front of you ...";
+			mes "Hermanas gemelas, pero no tenemos mucho parecido, deditos delante de ti...";
 			next;
 			mes "[Rhehe Ravies]";
 			mes "..................................";
-			mes ".....Oops! I wasn't supposed to tell anyone...";
+			mes ".....¡Ups! Se suponía que no debía decírselo a nadie...";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "... Hehehe, anyways let's move on.";
-			mes "So do you wish to summon or not!?";
+			mes "... Jejeje, de todos modos sigamos adelante.";
+			mes "¿¡Entonces deseas convocar o no!?";
 			next;
-			switch(select("Do not summon:Summon")) {
+			switch(select("no convocar:Convocar")) {
 			case 1:
 				mes "[Rhehe Ravies]";
-				mes "...*Cries*.";
+				mes "...*Llora*.";
 				next;
 				mes "[Rhehe Ravies]";
-				mes "If you've got no business with me, please don't start a conversation.";
-				mes "If it were my sister, she would've humiliated you for it.";
+				mes "Si no tienes nada que hacer conmigo, por favor no inicies una conversación.";
+				mes "Si fuera mi hermana, te habría humillado por ello.";
 				close;
 			case 2:
 				break;
 			}
 			mes "[Rhehe Ravies]";
-			mes "Okay then, I'll explain a little about the summoning ritual.";
-			mes "Here in Juno, the summoning ritual through the use of that flower will summon Valkyrie's Blessing and Valkyrie's Gift.";
-			mes "The effects of the summoning ritual will last approximately one hour.";
+			mes "Bien entonces, te explicaré un poco sobre el ritual de invocación.";
+			mes "Aquí en Juno, el ritual de invocación mediante el uso de esa flor convocará la Bendición de Valkyrie y el Regalo de Valkyrie.";
+			mes "Los efectos del ritual de invocación durarán aproximadamente una hora.";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "During the summoning ritual, continuous broadcasts will be made.";
-			mes "It is a courtesy of the Valkyrie Wish Maiden, in order to unite adventurers from all over to participate in the festival.";
+			mes "Durante el ritual de invocación se realizarán transmisiones continuas.";
+			mes "Es cortesía de Valkyrie Doncella de los Deseos, con el fin de unir a aventureros de todas partes para participar en el festival.";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "Are you ready to begin the summoning ritual~?";
+			mes "¿Estás listo para comenzar el ritual de invocación~?";
 			next;
-			switch(select("No, not yet.:Yes! I'm ready!")) {
+			switch(select("No, todavía no.:¡Sí! ¡Estoy listo!")) {
 			case 1:
 				mes "[Rhehe Ravies]";
-				mes "You're not even ready, why bother talking to me?";
+				mes "Ni siquiera estás listo, ¿por qué molestarte en hablar conmigo?";
 				next;
 				mes "[Rhehe Ravies]";
-				mes "Oh well, if you've got other things to do then I'll wait.";
-				mes "After all, that's also part of my job.";
+				mes "Bueno, si tienes otras cosas que hacer entonces esperaré.";
+				mes "Después de todo, eso también es parte de mi trabajo.";
 				close;
 			case 2:
 				break;
 			}
 			mes "[Rhehe Ravies]";
-			mes "Very well, then I will check for a reasonable time to begin the summoning ritual.";
+			mes "Muy bien, entonces buscaré un tiempo razonable para comenzar el ritual de invocación.";
 			next;
 			if ($@gqse_festival == 0) {
 				mes "[Rhehe Ravies]";
-				mes "Good! Now seems like a good time, so let's begin!";
+				mes "¡Bien! Ahora parece un buen momento, ¡así que comencemos!";
 				delitem 7840,1; //Valkyrie_Gift
 				next;
 				mes "[Rhehe Ravies]";
-				mes "I hope you enjoy yourself!";
+				mes "¡Espero que lo disfrutes!";
 				donpcevent "Rhehe Ravies#gq_fes03::OnStart";
-				announce "["+ strcharinfo(0) +"] member of ["+ GetGuildName( getcharid(2) ) +"] is summoning a 'Valkyrie's Present' in 'Rachel'.",bc_all,"0x70dbdb";
+				announce "["+ strcharinfo(0) +"] miembro de ["+ GetGuildName( getcharid(2) ) +"] está convocando un 'Valkyrie's Present' en 'Rachel'.",bc_all,"0x70dbdb";
 				close;
 			}
 			else {
 				mes "[Rhehe Ravies]";
-				mes "*Cries*";
-				mes "It doesn't seem like now is a good time.";
+				mes "*llora*";
+				mes "No parece que ahora sea un buen momento.";
 				next;
 				mes "[Rhehe Ravies]";
-				mes "Please try again later.";
+				mes "Por favor inténtalo de nuevo más tarde.";
 				close;
 			}
 		}
 		else {
 			mes "[Rhehe Ravies]";
-			mes "...Seems like you're not in a worthy position for me to talk to?";
+			mes "... ¿Parece que no estás en una posición digna para hablar contigo?";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "I don't know how you obtained that flower, but if you're not capable of leading others.. then you cannot continue.";
+			mes "No sé cómo obtuviste esa flor, pero si no eres capaz de liderar a otros... entonces no puedes continuar.";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "Too tough?";
-			mes "Well, what can you do, that's part of the job.";
+			mes "¿Demasiado duro?";
+			mes "Bueno, ¿qué puedes hacer? Eso es parte del trabajo.";
 			close;
 		}
 	}
 	else {
 		mes "[Rhehe Ravies]";
-		mes "Don't you have anything to give me to prove yourself?";
+		mes "¿No tienes nada que darme para demostrar tu valía?";
 		close;
 	}
 
@@ -553,27 +554,27 @@ OnStart:
 
 Oncall:
 	if (mobcount("rachel","Rhehe Ravies#gq_fes03::OnMyMobDead") < 31) {
-		monster "rachel",0,0,"Valkyrie's Blessing",1083,100,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1951,25,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1952,25,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1953,25,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1954,25,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Prank",1002,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Bendición de Valquiria",1083,100,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1951,25,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1952,25,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1953,25,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1954,25,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Travesura de Valquiria",1002,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
 	}
 	else if (mobcount("rachel","Rhehe Ravies#gq_fes03::OnMyMobDead") > 149) {
-		monster "rachel",0,0,"Valkyrie's Blessing",1083,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1951,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1952,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1953,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1954,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Bendición de Valquiria",1083,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1951,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1952,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1953,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1954,1,"Rhehe Ravies#gq_fes03::OnMyMobDead";
 	}
 	else {
-		monster "rachel",0,0,"Valkyrie's Blessing",1083,50,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1951,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1952,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1953,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Gift",1954,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
-		monster "rachel",0,0,"Valkyrie's Prank",1002,5,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Bendición de Valquiria",1083,50,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1951,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1952,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1953,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Regalo de Valquiria",1954,10,"Rhehe Ravies#gq_fes03::OnMyMobDead";
+		monster "rachel",0,0,"Travesura de Valquiria",1002,5,"Rhehe Ravies#gq_fes03::OnMyMobDead";
 	}
 	end;
 
@@ -587,187 +588,187 @@ OnMyMobDead:
 	end;
 
 OnTimer10000:
-	announce "The summoning ceremony will start in 5 min in Rachel.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria comenzará en 5 min en Rachel.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer13000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer120000:
-	announce "The summoning of Valkyrie's Gift will begin in approximately 3 min in Rachel.",bc_all,"0x70dbdb";
+	announce "La invocación del Regalo de Valkyrie comenzará en aproximadamente 3 minutos en Rachel.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer123000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer240000:
-	announce "The summoning ceremony will start in 1 min in Rachel.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria comenzará en 1 min en Rachel.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer243000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer300000:
-	announce "The first 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El primer 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer303000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer308000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer600000:
-	announce "The second 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El segundo 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer603000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer608000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer900000:
-	announce "The third 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El tercer 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer903000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer908000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1200000:
-	announce "The fourth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El cuarto 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer1203000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1208000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1500000:
-	announce "The fifth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El quinto 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer1503000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1508000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1800000:
-	announce "The sixth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El sexto 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer1803000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1808000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2100000:
-	announce "The seventh 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El séptimo 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer2103000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2108000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2400000:
-	announce "The eighth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El octavo 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer2403000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2408000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2700000:
-	announce "The ninth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El noveno 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer2703000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2708000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3000000:
-	announce "The tenth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El décimo 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer3003000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3008000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3300000:
-	announce "The eleventh 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El undécimo 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer3303000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "La ceremonia de convocatoria se realizará 12 veces en intervalos de cinco minutos durante aproximadamente una hora.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3308000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3600000:
-	announce "The twelfth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "El duodécimo 'Presente de Valkyrie' ha sido convocado aquí en Rachel por la Doncella de los Deseos.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer3603000:
-	announce "The final ceremony will be performed for 5 minutes.",bc_all,"0x70dbdb";
+	announce "La ceremonia final se realizará durante 5 minutos.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3608000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "Por favor, venga a Rachel para encontrarse con la ceremonia de convocatoria.",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3900000:
-	announce "The entire ceremony is over now, I am sure all of you had fun.",bc_all,"0x70dbdb";
+	announce "Toda la ceremonia ya terminó, estoy seguro de que todos se divirtieron.",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Onover";
 	end;
 }

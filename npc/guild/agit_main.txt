@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= War of Emperium Guild Template File
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= L0ne_W0lf
 //===== Current Version: =====================================
@@ -24,7 +25,7 @@
 //=   Spawn guardians when guild castle data is recieved.
 //=
 //= - Enables Kafra Services inside Guild Strongholds.
-//=   Visible Name required: Kafra Employee
+//=   Visible Name required: Empleada Kafra
 //=   Storage, Guild Storage, Teleport Service, Cart rental.
 //=
 //= - Treasure Chest spawning.
@@ -121,12 +122,12 @@ OnAgitBreak:
 	SetCastleData strnpcinfo(2),CD_GUILD_ID, .@GID;
 
 	// Announce that the Emperium is destroyed, and respawn all but new castle-occupants.
-	mapannounce strnpcinfo(2),"The emperium has been destroyed.",bc_map|bc_woe,"0x00CCFF",FW_NORMAL,12;
+	mapannounce strnpcinfo(2),"El Emperium ha sido destruido.",bc_map|bc_woe,"0x00CCFF",FW_NORMAL,12;
 	MapRespawnGuildID strnpcinfo(2),.@GID,6;
 
 	// Refresh castle data, disable Kafra and reset Invest information.
 	donpcevent strnpcinfo(0)+"::OnRecvCastle";
-	disablenpc "Kafra Staff#"+strnpcinfo(2);
+	disablenpc "Empleada Kafra#"+strnpcinfo(2);
 	for( set .@i, CD_INVESTED_ECONOMY; .@i <= CD_ENABLED_KAFRA; set .@i, .@i+1 ) {
 		SetCastleData strnpcinfo(2), .@i, 0;
 	}
@@ -141,7 +142,7 @@ OnAgitBreak:
 	if( agitcheck() )
 		donpcevent "Agit#"+strnpcinfo(2)+"::OnStartArena";
 	sleep 7000;
-	announce "The [" + getcastlename(strnpcinfo(2)) + "] castle has been conquered by the [" + getguildName(.@GID) + "] guild.",bc_all|bc_woe;
+	announce "El castillo [" + getcastlename(strnpcinfo(2)) + "] ha sido conquistado por el gremio [" + getguildName(.@GID) + "].",bc_all|bc_woe;
 	end;
 
 // War of Emperium has ended.
@@ -159,11 +160,11 @@ OnGuildBreak:
 	if (strnpcinfo(0) == "Gld_Agit_Manager") end;
 	// Kill guardians, disable the Kafra, and set owner to 0.
 	killmonster strnpcinfo(2),"Guardian#"+strnpcinfo(2)+"::OnGuardianDied";
-	disablenpc "Kafra Staff#"+strnpcinfo(2);
+	disablenpc "Empleada Kafra#"+strnpcinfo(2);
 	SetCastleData strnpcinfo(2),CD_GUILD_ID,0;
 	// Wait before refreshing guild information.
 	sleep 7000;
-	Announce "Guild Base [" + GetCastleName(strnpcinfo(2)) + "] has been abandoned.",0;
+	Announce "La base del gremio [" + GetCastleName(strnpcinfo(2)) + "] ha sido abandonada.",0;
 	donpcevent strnpcinfo(0)+"::OnRecvCastle";
 	end;
 
@@ -265,10 +266,10 @@ OnRecvCastle:
 			else if (strnpcinfo(2) == "prtg_cas03") { setarray .@emproom[0],16,220; }
 			else if (strnpcinfo(2) == "prtg_cas04") { setarray .@emproom[0],291,14; }
 			else if (strnpcinfo(2) == "prtg_cas05") { setarray .@emproom[0],266,266; }
-			monster strnpcinfo(2),.@emproom[0],.@emproom[1],"Guardian Knight",1268,1;
-			monster strnpcinfo(2),.@emproom[0],.@emproom[1],"Guardian Master",1251,1;
+			monster strnpcinfo(2),.@emproom[0],.@emproom[1],"Caballero Guardián",1268,1;
+			monster strnpcinfo(2),.@emproom[0],.@emproom[1],"Maestro Guardián",1251,1;
 			monster strnpcinfo(2),.@emproom[0],.@emproom[1],"Hatii",1252,1;
-			monster strnpcinfo(2),.@emproom[0],.@emproom[1],"Guardian Knight",1219,1;
+			monster strnpcinfo(2),.@emproom[0],.@emproom[1],"Caballero Guardián",1219,1;
 			monster strnpcinfo(2),.@emproom[0],.@emproom[1],"Raydric Archer",1276,5;
 		}
 		// Add custom Guild Castles here.
@@ -276,8 +277,8 @@ OnRecvCastle:
 			end;
 		}
 		donpcevent "Agit#"+strnpcinfo(2)+"::OnStartArena";
-		// Disable Kafra Staff...
-		disablenpc "Kafra Staff#"+strnpcinfo(2);
+		// Disable Empleada Kafra...
+		disablenpc "Empleada Kafra#"+strnpcinfo(2);
 		end;
 	}
 	else {
@@ -309,14 +310,14 @@ OnRecvCastle:
 		// And load purchased Guardian in castles.
 		donpcevent "Guardian#"+strnpcinfo(2)+"::OnSpawnGuardians";
 		// And display Kafra if purchased.
-		if (GetCastleData(strnpcinfo(2),CD_ENABLED_KAFRA) < 1) disablenpc "Kafra Staff#"+strnpcinfo(2);
+		if (GetCastleData(strnpcinfo(2),CD_ENABLED_KAFRA) < 1) disablenpc "Empleada Kafra#"+strnpcinfo(2);
 	}
 	end;
 }
 
 // WoE : Guild Kafras
 //============================================================
--	script	Kafra Staff#woe::guildkafra	-1,{
+-	script	Empleada Kafra#woe::guildkafra	-1,{
 
 	set .@GID,GetCastleData(strnpcinfo(2),CD_GUILD_ID);
 
@@ -329,7 +330,7 @@ OnRecvCastle:
 		setarray .@coordinates[0],120,39;
 	}
 	else if (compare(strnpcinfo(2),"payg")) {
-		setarray .@destination$[0],"Payon","payon";
+		setarray .@destination$[0],"Payón","payon";
 		setarray .@coordinates[0],70,100;
 	}
 	else if (compare(strnpcinfo(2),"prtg")) {
@@ -343,44 +344,44 @@ OnRecvCastle:
 
 	cutin "kafra_01",2;
 	if (getcharid(2) == .@GID) {
-		mes "[Kafra Employee]";
-		mes "Welcome. ^ff0000" + GetGuildName(.@GID) + "^000000 Member.";
-		mes "The Kafra Corporation will stay with you wherever you go.";
+		mes "[Empleada Kafra]";
+		mes "Bienvenido. ^ff0000" + GetGuildName(.@GID) + "^000000 Miembro.";
+		mes "La Corporación Kafra estará contigo a donde vayas.";
 		next;
-		switch (select("Use Storage:Use Teleport Service:Rent a Pushcart:Cancel")) {
+		switch (select("Usar Almacén:Usar el servicio de teletransporte:Alquilar un Carrito:Cancelar")) {
 		case 1:
 			if(!callfunc("F_CanOpenStorage")){
-				mes "[Kafra Employee]";
-				mes "I'm sorry, but you";
-				mes "need the Novice's";
-				mes "Basic Skill Level 6 to";
-				mes "use the Storage Service.";
+				mes "[Empleada Kafra]";
+				mes "Lo siento, pero";
+				mes "necesitas la Habilidad Básica";
+				mes "de Novato al nivel 6 para";
+				mes "usar el servicio de Almacén.";
 				close2;
 				cutin "",255;
 				end;
 			}
-			mes "[Kafra Employee]";
-			mes "Here, let me open";
-			mes "your Storage for you.";
-			mes "Thank you for using";
-			mes "the Kafra Service.";
+			mes "[Empleada Kafra]";
+			mes "Déjame abrirte";
+			mes "tu Almacén.";
+			mes "Gracias por usar";
+			mes "el Servicio Kafra.";
 			close2;
 			cutin "",255;
 			openstorage;
 			end;
 		case 2:
-			mes "[Kafra Employee]";
-			mes "Please choose";
-			mes "your destination.";
+			mes "[Empleada Kafra]";
+			mes "Elige";
+			mes "tu destino.";
 			next;
 			switch (select(.@destination$+" -> 200z:Cancel")) {
 			case 1:
 				if (Zeny < 200) {
-					mes "[Kafra Employee]";
-					mes "I'm sorry, but you don't have";
-					mes "enough zeny for the Teleport";
-					mes "Service. The fee to teleport";
-					mes "to "+.@destination$+" is 200 zeny.";
+					mes "[Empleada Kafra]";
+					mes "Lo siento, pero no tienes";
+					mes "zeny suficiente para el servicio";
+					mes "de Teletransporte. La tarifa para ir";
+					mes "a "+.@destination$+"es 200 zeny.";
 					close2;
 					cutin "",255;
 					end;
@@ -397,41 +398,41 @@ OnRecvCastle:
 			}
 		case 3:
 			if (BaseClass != Job_Merchant) {
-				mes "[Kafra Employee]";
-				mes "I'm sorry, but the";
-				mes "Pushcart rental service";
-				mes "is only available to Merchants,";
-				mes "Blacksmiths, Master Smiths,";
-				mes "Alchemists, Biochemists,";
-				mes "Mechanics and Geneticists.";
+				mes "[Empleada Kafra]";
+				mes "Lo siento, pero el";
+				mes "alquiler de Carrito";
+				mes "solo está disponible para Mercaderes,";
+				mes "Herreros, Maestro Herreros,";
+				mes "Alquimistas, Bioquímicos,";
+				mes "Mecánicos y Genéticos.";
 				close2;
 				cutin "",255;
 				end;
 			}
 			if (checkcart()) {
-				mes "[Kafra Employee]";
-				mes "You already have";
-				mes "a Pushcart equipped.";
-				mes "Unfortunately, we can't";
-				mes "rent more than one to";
-				mes "each customer at a time.";
+				mes "[Empleada Kafra]";
+				mes "Ya tienes";
+				mes "un Carrito equipado.";
+				mes "Lamentablemente, no podemos";
+				mes "alquilar más de uno a";
+				mes "cada cliente a la vez.";
 				close2;
 				cutin "",255;
 				end;
 			}
-			mes "[Kafra Employee]";
-			mes "The Pushcart rental";
-			mes "fee is 800 zeny. Would";
-			mes "you like to rent a Pushcart?";
+			mes "[Empleada Kafra]";
+			mes "El alquiler de Carrito";
+			mes "cuesta 800 zeny. ¿Te";
+			mes "gustaría alquilar un Carrito?";
 			next;
-			switch (select("Rent a Pushcart.:Cancel")) {
+			switch (select("Alquile un Carrito.:Cancelar")) {
 			case 1:
 				if (Zeny < 800) {
-					mes "[Kafra Employee]";
-					mes "I'm sorry, but you";
-					mes "don't have enough";
-					mes "zeny to pay the Pushcart";
-					mes "rental fee of 800 zeny.";
+					mes "[Empleada Kafra]";
+					mes "Lo siento, pero";
+					mes "no tienes suficiente";
+					mes "zeny para pagar el alquiler";
+					mes "de Carrito de 800 zeny.";
 					close2;
 					cutin "",255;
 					end;
@@ -448,16 +449,16 @@ OnRecvCastle:
 				end;
 			}
 		case 4:
-			mes "[Kafra Employee]";
-			mes "We, here at Kafra Corporation,";
-			mes "are always endeavoring to provide you with the best services. We hope that we meet your adventuring needs and standards of excellence.";
+			mes "[Empleada Kafra]";
+			mes "En la Corporación Kafra,";
+			mes "Siempre nos esforzamos por brindarle los mejores servicios. Esperamos satisfacer sus necesidades de aventuras y estándares de excelencia.";
 			close2;
 			cutin "",255;
 			end;
 		}
 	}
-	mes "[Kafra Employee]";
-	mes "I am instructed to only offer my services to the ^ff0000"+GetGuildName(.@GID)+"^000000 Guild. Please try another Kafra Employee around here. Sorry for the inconvenience.";
+	mes "[Empleada Kafra]";
+	mes "Tengo instrucciones de ofrecer mis servicios solo al gremio ^ff0000"+GetGuildName(.@GID)+"^000000 Gremio. Pruebe con otro Kafra empleado por aquí. Lo siento por los inconvenientes ocasionados.";
 	close2;
 	cutin "",255;
 	end;
@@ -465,7 +466,7 @@ OnRecvCastle:
 
 // WoE : Castle Managers
 //============================================================
--	script	Castle Manager#cm::cm	-1,{
+-	script	Mayordomo#cm::cm	-1,{
 
 	set .@GID,GetCastleData(strnpcinfo(2),CD_GUILD_ID);
 
@@ -606,34 +607,34 @@ OnRecvCastle:
 
 	if (.@GID == 0) {
 		mes "["+strnpcinfo(1)+"]";
-		mes "I have been waiting for a master to fulfill my destiny.";
-		mes "Brave soul... fate will guide you towards your future...";
+		mes "He estado esperando que un maestro cumpla mi destino.";
+		mes "Alma valiente... el destino te guiará hacia tu futuro...";
 		close;
 	}
 	if (is_guild_leader(.@GID) == false) {
 		mes "["+strnpcinfo(1)+"]";
-		mes "No matter how much you pester me, I'll still follow my master ^ff0000"+GetGuildMaster(.@GID)+"^000000. Where are the Guardians?! Send these ruffians away right now!";
+		mes "No importa cuánto me molestes, seguiré a mi maestro ^ff0000"+GetGuildMaster(.@GID)+"^000000. ¿Dónde están los Guardianes? ¡Envía lejos a estos rufianes ahora mismo!";
 		close;
 	}
 	mes "["+strnpcinfo(1)+"]";
-	mes "Welcome. My honorable master, ^ff0000"+strcharinfo(0)+"^000000...";
-	mes "Your humble servent, "+strnpcinfo(1)+", is here to serve you.";
+	mes "Bienvenido. Mi honorable maestro, ^ff0000"+strcharinfo(0)+"^000000...";
+	mes "Tu humilde servidor,"+strnpcinfo(1)+", está aquí para servirle.";
 	next;
-	switch (select("Castle briefing:Invest in commercial growth:Invest in Castle Defenses:Summon Guardian:Hire / Fire a Kafra Employee:Go into Master's room")) {
+	switch (select("Información del castillo:Invertir en crecimiento comercial:Invierta en defensas del castillo:Invocar guardián:Contratar/despedir a un empleado Kafra:Ir a la habitación del Maestro")) {
 	case 1:
 		mes "["+strnpcinfo(1)+"]";
-		mes "I will report the Castle briefing, Master.";
+		mes "Informaré sobre la sesión informativa del Castillo, Maestro.";
 		mes " ";
-		mes "^0000ffNow, the commercial growth level is "+GetCastleData(strnpcinfo(2),CD_CURRENT_ECONOMY)+".";
+		mes "^0000ffAhora, el nivel de crecimiento comercial es"+GetCastleData(strnpcinfo(2),CD_CURRENT_ECONOMY)+".";
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)) {
-			mes " You invested "+GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)+" times in past 1 day.";
+			mes "tu invertiste"+GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)+"veces en el último día.";
 		}
-		mes " Now, the Castle Defense level is "+GetCastleData(strnpcinfo(2),CD_CURRENT_DEFENSE)+".^000000";
+		mes "Ahora, el nivel de Defensa del Castillo es"+GetCastleData(strnpcinfo(2),CD_CURRENT_DEFENSE)+".^000000";
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)) {
-			mes " ^0000ff- You invested "+GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)+" times in past 1 day.^000000";
+			mes "^0000ff- Tú invertiste"+GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)+"veces en el último día.^000000";
 		}
 		mes " ";
-		mes "That's all I have to report, Master.";
+		mes "Eso es todo lo que tengo que informar, Maestro.";
 		close;
 	case 2:
 		set .@Economy,GetCastleData(strnpcinfo(2),CD_CURRENT_ECONOMY);
@@ -662,43 +663,43 @@ OnRecvCastle:
 			set .@eco_invest,.@eco_invest*4;
 		}
 		mes "["+strnpcinfo(1)+"]";
-		mes "If you invest in commercial growth, the quantity of goods made by the guild will increase. Therfore, if you consider our future, investments will be a necessity.";
+		mes "Si inviertes en crecimiento comercial, la cantidad de bienes fabricados por el gremio aumentará. Por tanto, si consideramos nuestro futuro, las inversiones serán una necesidad.";
 		mes " ";
-		mes "Initially, you are able to invest just once but if you pay more money, you will be able to invest twice.";
+		mes "Inicialmente, podrá invertir solo una vez, pero si paga más dinero, podrá invertir dos veces.";
 		if (.@Economy >= 100) {
 			mes " ";
-			mes "^ff0000The commercial growth level of our Castle is at it's highest, 100%. No more investments are needed. Just as I have expected from a great economist like you, Master.^000000";
+			mes "^ff0000El nivel de crecimiento comercial de nuestro Castillo está en su punto más alto, 100%. No se necesitan más inversiones. Tal como esperaba de un gran economista como tú, Maestro.^000000";
 			close;
 		}
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY) >= 2) {
 			mes " ";
-			mes "^ff0000You have already invested twice today. You cannot invest any more.^000000 I expect riches of the guild to grow at a high rate.";
+			mes "^ff0000Ya has invertido dos veces hoy. No puedes invertir más.^000000 Espero que las riquezas del gremio crezcan a un ritmo elevado.";
 			close;
 		}
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY) == 0) {
 			mes " ";
-			mes "The current investment amount required is ^ff0000"+.@eco_invest+"^000000 zeny. Will you invest?";
+			mes "El monto de inversión actual requerido es ^ff0000"+.@eco_invest+"^000000 zeny. ¿Invertirás?";
 		}
 		else {
 			mes " ";
-			mes "You've invested once today... if you wish to invest once more, ^ff0000"+.@eco_invest+"^000000 more zeny will be needed.";
+			mes "Has invertido una vez hoy... si deseas invertir una vez más, ^ff0000"+.@eco_invest+"Se necesitará ^000000 más zeny.";
 		}
 		next;
-		switch (select("Invest in commercial growth:Cancel")) {
+		switch (select("Invertir en crecimiento comercial:Cancelar")) {
 		case 1:
 			if (Zeny < .@eco_invest) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "I'm sorry but there is not enough zeny to invest. You will have to try again when you have the funds, Master.";
+				mes "Lo siento pero no hay suficiente zeny para invertir. Tendrá que volver a intentarlo cuando tenga los fondos, Maestro.";
 				close;
 			}
 			set Zeny, Zeny - .@eco_invest;
 			SetCastleData strnpcinfo(2),CD_INVESTED_ECONOMY,GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)+1;
 			mes "[ "+strnpcinfo(1)+"]";
-			mes "We finished the investment safely. I expect that our growth level will be increased by tomorrow.";
+			mes "Terminamos la inversión de forma segura. Espero que nuestro nivel de crecimiento aumente mañana.";
 			close;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I'll do as you bid, my master... There is no hurry. We will do our best.";
+			mes "Haré lo que me digas, mi amo... No hay prisa. Haremos nuestro mejor esfuerzo.";
 			close;
 		}
 	case 3:
@@ -728,54 +729,54 @@ OnRecvCastle:
 			set .@def_invest,.@def_invest*4;
 		}
 		mes "["+strnpcinfo(1)+"]";
-		mes "If you raise Castle Defenses, the durability of Guardians and the Emperium will increase. Therefore, if you consider our coming battles, some investment in this area will be required.";
+		mes "Si aumentas las defensas del castillo, aumentará la durabilidad de los guardianes y del Emperium. Por lo tanto, si consideramos las próximas batallas, será necesaria alguna inversión en esta área.";
 		mes " ";
-		mes "Originally you can invest just once but if you pay more money, you can invest twice.";
+		mes "Originalmente puedes invertir solo una vez, pero si pagas más dinero, puedes invertir dos veces.";
 		if (.@Defence >= 100) {
 			mes " ";
-			mes "^ff0000But the Castle Defense level of our Castle is at it's highest, 100%. No more investments are needed. Just as I have expected from a great strategist like you, Master.^000000";
+			mes "^ff0000Pero el nivel de Defensa del Castillo de nuestro Castillo está en su punto más alto, 100%. No se necesitan más inversiones. Tal como esperaba de un gran estratega como tú, Maestro.^000000";
 			close;
 		}
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE) >= 2) {
 			mes " ";
-			mes "^ff0000You have already invested twice today. You cannot invest any more.^000000 I expect the Defenses of the guild to grow at a high rate.";
+			mes "^ff0000Ya has invertido dos veces hoy. No puedes invertir más.^000000 Espero que las Defensas del gremio crezcan a un ritmo alto.";
 			close;
 		}
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE) == 0) {
 			mes " ";
-			mes "The current investment amount required is ^ff0000"+.@def_invest+"^000000 zeny. Will you invest?";
+			mes "El monto de inversión actual requerido es ^ff0000"+.@def_invest+"^000000 zeny. ¿Invertirás?";
 		}
 		else {
 			mes " ";
-			mes "You've invested once today... if you wish to invest once more, ^ff0000"+.@def_invest+"^000000 more zeny will be needed.";
+			mes "Has invertido una vez hoy... si deseas invertir una vez más, ^ff0000"+.@def_invest+"Se necesitará ^000000 más zeny.";
 		}
 		next;
-		switch (select("Invest in Castle Defenses.:Cancel")) {
+		switch (select("Invierta en defensas del castillo.:Cancelar")) {
 		case 1:
 			if (Zeny < .@def_invest) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "I'm sorry but there is not enough zeny to invest. You will have to try again when you have the funds, Master.";
+				mes "Lo siento pero no hay suficiente zeny para invertir. Tendrá que volver a intentarlo cuando tenga los fondos, Maestro.";
 				close;
 			}
 			set Zeny, Zeny - .@def_invest;
 			SetCastleData strnpcinfo(2),CD_INVESTED_DEFENSE,GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)+1;
 			mes "[ "+strnpcinfo(1)+"]";
-			mes "We finished the investment safely. I expect that our Castle Defense level will be increased by tomorrow.";
+			mes "Terminamos la inversión de forma segura. Espero que nuestro nivel de Defensa del Castillo aumente mañana.";
 			close;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I'll do as you bid, my master... There is no hurry. We will do our best.";
+			mes "Haré lo que me digas, mi amo... No hay prisa. Haremos nuestro mejor esfuerzo.";
 			close;
 		}
 	case 4:
 		mes "["+strnpcinfo(1)+"]";
-		mes "Will you summon a Guardian? It'll be a protector to defend us loyally.";
-		mes "Please select a guardian to defend us.";
+		mes "¿Convocarás a un guardián? Será un protector que nos defenderá lealmente.";
+		mes "Por favor elige un guardián para defendernos.";
 		next;
 		for( set .@i, 0; .@i <= 7 ; set .@i, .@i+1 ) {
-			if (.@guardiantype[.@i] == 1) { set .@type$,"Guardian Soldier"; }
-			else if (.@guardiantype[.@i] == 2) { set .@type$,"Guardian Archer"; }
-			else { set .@type$,"Guardian Knight"; }
+			if (.@guardiantype[.@i] == 1) { set .@type$,"Soldado Guardián"; }
+			else if (.@guardiantype[.@i] == 2) { set .@type$,"Arquero Guardián"; }
+			else { set .@type$,"Caballero Guardián"; }
 			if (guardianinfo(strnpcinfo(2),.@i,0)) {
 				setarray .@gname$[.@i], .@type$ + " - Implemented (" + guardianinfo(strnpcinfo(2),.@i,2) + "/" + guardianinfo(strnpcinfo(2),.@i,1) + ")";
 			}
@@ -786,23 +787,23 @@ OnRecvCastle:
 		set .@menu$,.@gname$[0]+":"+.@gname$[1]+":"+.@gname$[2]+":"+.@gname$[3]+":"+.@gname$[4]+":"+.@gname$[5]+":"+.@gname$[6]+":"+.@gname$[7];
 		set .@GDnum,select(.@menu$)+9;
 		mes "["+strnpcinfo(1)+"]";
-		mes "Will you summon the chosen guardian? 10,000 zeny are required to summon a Guardian.";
+		mes "¿Convocarás al guardián elegido? Se requieren 10,000 zeny para convocar a un Guardián.";
 		next;
-		switch (select("Summon:Cancel")) {
+		switch (select("Convocar:Cancelar")) {
 		case 1:
 			if (getgdskilllv(.@GID,10002) == 0) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Master, we have not the resources to Summon the Guardian. If you want to accumulate them, you have to learn the Guild skill. We failed to summon the Guardian.";
+				mes "Maestro, no tenemos los recursos para convocar al Guardián. Si quieres acumularlos, debes aprender la habilidad Gremio. No pudimos convocar al Guardián.";
 				close;
 			}
 			if (GetCastleData(strnpcinfo(2),.@GDnum) == 1) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Master, you already have summoned that Guardian. We cannot summon another.";
+				mes "Maestro, ya ha convocado a ese Guardián. No podemos convocar a otro.";
 				close;
 			}
 			if (Zeny < 10000) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Well... I'm sorry but we don't have funds to summon the Guardian. We failed to summon the Guardian.";
+				mes "Bueno... lo siento pero no tenemos fondos para convocar al Guardián. No pudimos convocar al Guardián.";
 				close;
 			}
 			set Zeny, Zeny - 10000;
@@ -813,103 +814,103 @@ OnRecvCastle:
 			else { set .@type,1286; }
 			guardian strnpcinfo(2),.@guardianposx[.@UseGID],.@guardianposy[.@UseGID],getmonsterinfo(.@type, MOB_NAME),.@type,"Guardian#"+strnpcinfo(2)+"::OnGuardianDied",.@UseGID;
 			mes "["+strnpcinfo(1)+"]";
-			mes "We completed the summoning of the Guardian. Our defenses are now increased with it in place.";
+			mes "Completamos la invocación del Guardián. Nuestras defensas ahora aumentan con esto en su lugar.";
 			close;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I did as you ordered. But please remember if you the have money to spare, it'll be better to set it up.";
+			mes "Hice lo que ordenaste. Pero recuerde que si tiene dinero de sobra, será mejor configurarlo.";
 			close;
 		}
 	case 5:
 		if (GetCastleData(strnpcinfo(2),CD_ENABLED_KAFRA) == 1) {
 			mes "["+strnpcinfo(1)+"]";
-			mes "We are currently hiring a Kafra Employee... Do you want to fire the Kafra Employee?";
+			mes "Actualmente estamos contratando a un empleado Kafra... ¿Quieres despedir al empleado Kafra?";
 			next;
-			switch (select("Fire:Cancel")) {
+			switch (select("Fuego:Cancelar")) {
 			case 1:
 				cutin "kafra_01",2;
-				mes "[ Hired Kafra Employee ]";
-				mes "I worked so hard... How can you do that, Master?... Please... Please reconsider... Check it again, Master... Please...";
+				mes "[ Empleada Kafra Contratada ]";
+				mes "Trabajé tan duro... ¿Cómo puede hacer eso, Maestro?... Por favor... Por favor reconsidere... Compruébelo de nuevo, Maestro... Por favor...";
 				next;
-				switch (select("Fire:Cancel")) {
+				switch (select("Fuego:Cancelar")) {
 				case 1:
-					mes "[ Hired Kafra Employee ]";
-					mes "Oh, my goodness! This is nonsense!";
+					mes "[ Empleada Kafra Contratada ]";
+					mes "¡Oh Dios mío! ¡Esto es una tontería!";
 					next;
 					cutin "",255;
 					break;
 				case 2:
-					mes "[ Hired Kafra Employee ]";
-					mes "I'll work hard for you... Thank you!";
+					mes "[ Empleada Kafra Contratada ]";
+					mes "Trabajaré duro para ti... ¡Gracias!";
 					close;
 				}
 				break;
 			case 2:
 				mes "["+strnpcinfo(1)+"]";
-				mes "She worked hard in my opinion. It was a good decision to keep her.";
+				mes "Ella trabajó duro en mi opinión. Fue una buena decisión conservarla.";
 				close;
 			}
-			disablenpc "Kafra Staff#"+strnpcinfo(2);
+			disablenpc "Empleada Kafra#"+strnpcinfo(2);
 			SetCastleData strnpcinfo(2),CD_ENABLED_KAFRA,0;
 			mes "["+strnpcinfo(1)+"]";
 			mes "....";
-			mes "I have discharged the Kafra Employee... But... are you unsatisfied with something?";
+			mes "He despedido al Empleado Kafra... Pero... ¿estás insatisfecho con algo?";
 			close;
 		}
 		mes "["+strnpcinfo(1)+"]";
-		mes "Will you contact the kafra Main Office and Hire a Employee for our Castle?";
-		mes "^ff0000 10,000 zeny is required for their services. ";
+		mes "¿Se comunicará con la oficina principal de kafra y contratará a un empleado para nuestro castillo?";
+		mes "^ff0000 Se requieren 10,000 zeny por sus servicios.";
 		next;
-		switch (select("Hire.:Cancel")) {
+		switch (select("Contratar.:Cancelar")) {
 		case 1:
 			if (getgdskilllv(.@GID,10001) == 0) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Master, we can't hire a Kafra Employee because we don't have a contract with the Kafra Main Office. If you want to obtain a contract with the Kafra Main Office, you will need to learn the Guild skill first.";
+				mes "Maestro, no podemos contratar a un Empleado Kafra porque no tenemos contrato con la Oficina Principal Kafra. Si desea obtener un contrato con la oficina principal Kafra, primero deberá aprender la habilidad Gremio.";
 				close;
 			}
 			if (Zeny < 10000) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Well... I'm sorry but we don't have enough funds to hire a Kafra Employee.";
+				mes "Bueno... lo siento, pero no tenemos fondos suficientes para contratar a un empleado Kafra.";
 				close;
 			}
 			set Zeny, Zeny - 10000;
-			enablenpc "Kafra Staff#"+strnpcinfo(2);
+			enablenpc "Empleada Kafra#"+strnpcinfo(2);
 			SetCastleData strnpcinfo(2),CD_ENABLED_KAFRA,1;
 			mes "["+strnpcinfo(1)+"]";
-			mes "We obtained a contract with the kafra Main Office, and hired a Kafra Employee.";
+			mes "Obtuvimos un contrato con la oficina principal de kafra y contratamos a un empleado Kafra.";
 			next;
 			cutin "kafra_01",2;
-			mes "[ Hired Kafra Employee ]";
-			mes "How do you do? I was dispatched from the Main Office.";
-			mes "I'll do my best to not tarnish the reputation of the Guild.";
+			mes "[ Empleada Kafra Contratada ]";
+			mes "¿Cómo estás? Me enviaron desde la oficina principal.";
+			mes "Haré todo lo posible para no manchar la reputación del Gremio.";
 			next;
 			cutin "",255;
 			mes "["+strnpcinfo(1)+"]";
-			mes "The Contract terms of the hired Kafra Employee are for 1 month and after this term, you will need to pay an additional fee.";
-			mes "It will be useful for our members.";
+			mes "Los términos del contrato del Empleado Kafra contratado son por 1 mes y después de este término, deberá pagar una tarifa adicional.";
+			mes "Será útil para nuestros miembros.";
 			close;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I did as you ordered, but some of our members will be unhappy. It will be better to hire a Kafra Employee quickly.";
+			mes "Hice lo que me ordenaste, pero algunos de nuestros miembros no estarán contentos. Será mejor contratar rápidamente a un empleado Kafra.";
 			close;
 		}
 	case 6:
 		mes "["+strnpcinfo(1)+"]";
-		mes "Do you want to visit the room where our valuables are stored?";
-		mes "That room is restricted to you... you are the only one with access to it.";
+		mes "¿Quieres visitar la sala donde se guardan nuestros objetos de valor?";
+		mes "Esa habitación está restringida a ti... eres el único que tiene acceso a ella.";
 		next;
-		switch (select("Go into Master's room.:Cancel")) {
+		switch (select("Ve a la habitación del Maestro.:Cancelar")) {
 		case 1:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I'll show you the secret path. Follow me...please.";
-			mes "When you want to return here, please press the secret switch.";
+			mes "Te mostraré el camino secreto. Sígame, por favor.";
+			mes "Cuando quieras regresar aquí, presiona el interruptor secreto.";
 			close2;
 			warp strnpcinfo(2),.@masterroom[0],.@masterroom[1];
 			end;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "Goods are produced once a day... if you don't remove them in time, they will not be produced anymore.";
-			mes "Therefore, it will be better if you check up on them from time to time.";
+			mes "Los bienes se producen una vez al día... si no los retira a tiempo, no se producirán más.";
+			mes "Por lo tanto, será mejor que los revises de vez en cuando.";
 			close;
 		}
 	}
@@ -917,13 +918,13 @@ OnRecvCastle:
 
 // WoE : Guild Dungeon Entrances
 //============================================================
--	script	Lever#gd::gdlever	-1,{
+-	script	Palanca#gd::gdlever	-1,{
 
 	set .@GID,GetCastleData(strnpcinfo(2),CD_GUILD_ID);
 
 	if (.@GID == 0) {
-		mes "[Ringing Voice]";
-		mes "'Those who overcome an ordeal shows a great deal of bravery... and will find their way to another ordeal.'";
+		mes "[Voz que suena]";
+		mes "'Aquellos que superan una prueba demuestran una gran valentía... y encontrarán el camino hacia otra prueba'.";
 		close;
 	}
 
@@ -964,20 +965,20 @@ OnRecvCastle:
 		end;
 	}
 
-	mes "[Ringing Voice]";
-	mes "'Only the truly brave can take the test.'";
+	mes "[Voz que suena]";
+	mes "'Sólo los verdaderamente valientes pueden realizar la prueba'.";
 	next;
 	mes " ";
-	mes "There's a small lever. Will you pull it?";
+	mes "Hay una pequeña palanca. ¿La tiras?";
 	next;
-	if(select("Pull.:Don't pull.") == 1) {
+	if(select("Jalar.:No tires.") == 1) {
 		if (getcharid(2) == .@GID) {
 			close2;
 			warp .@destination$,.@coordinates[0],.@coordinates[1];
 			end;
 		}
 		mes " ";
-		mes "Nothing happened.";
+		mes "No pasó nada.";
 		close;
 	}
 	close;
@@ -1270,7 +1271,7 @@ OnClock0001:
 		set .@box,1 << .@i;
 		// Spawn or do not spawn chests if one already exists.
 		if ((getd("$@"+strnpcinfo(2)+"_treasure") & .@box) == 0) {
-			monster strnpcinfo(2),.@treasurex[.@i],.@treasurey[.@i],"Treasure Chest",.@boxid,1,"Treasure#"+strnpcinfo(2)+"::OnTreasureDied"+.@i;
+			monster strnpcinfo(2),.@treasurex[.@i],.@treasurey[.@i],"Treasure Chest",.@boxid,1,"Tesoro#"+strnpcinfo(2)+"::OnTreasureDied"+.@i;
 			setd "$@"+strnpcinfo(2)+"_treasure",getd("$@"+strnpcinfo(2)+"_treasure") | .@box;
 		}
 	}

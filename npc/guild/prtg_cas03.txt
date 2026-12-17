@@ -23,25 +23,25 @@
 	set .@GID, GetCastleData("prtg_cas03",1);
 
 	if (.@GID == 0) {
-		mes "[ Edict of the Divine Rune-Midgarts Kingdom ]";
+		mes "[ Edicto del Sagrado Reino de Rune-Midgarts ]";
 		mes " ";
-		mes "1. Follow the ordinance of The Divine Rune-Midgarts Kingdom, ";
-		mes "We declare that";
-		mes "there is no formal master of this castle.";
+		mes "1. Siguiendo la ordenanza del Sagrado Reino de Rune-Midgarts, ";
+		mes "declaramos que";
+		mes "este castillo no tiene un dueño formal.";
 		mes " ";
-		mes "2. To the one who can ";
-		mes "overcome all trials";
-		mes "and destroy the Emperium,";
-		mes "the king will endow the one with";
-		mes "ownership of this castle.";
+		mes "2. A quien pueda ";
+		mes "superar todas las pruebas";
+		mes "y destruir el Emperium,";
+		mes "el rey le otorgará";
+		mes "la propiedad de este castillo.";
 		close;
 	}
 	if (getcharid(2) == .@GID) {
-		mes "[ Echoing Voice ]";
-		mes "Brave ones...";
-		mes "Do you wish to return to your honorable place?";
+		mes "[ Voz que resuena ]";
+		mes "Valientes...";
+		mes "¿Deseas volver a tu lugar de honor?";
 		next;
-		if(select("Return to the guild castle.:Quit.") == 1) {
+		if(select("Volver al castillo del gremio.:Salir.") == 1) {
 			close2;
 			if (getcharid(2) == GetCastleData("prtg_cas03",1)) {
 				warp "prtg_cas03",181,215;
@@ -51,16 +51,16 @@
 		}
 		close;
 	}
-	mes "[ Edict of the Divine Rune-Midgarts Kingdom ]";
+	mes "[ Edicto del Sagrado Reino de Rune-Midgarts ]";
 	mes " ";
-	mes "1. Follow the ordinance of The Divine Rune-Midgarts Kingdom, ";
-	mes "we approve that this place is in";
-	mes "the private prossession of ^ff0000"+GetGuildName(.@GID)+"^000000 Guild.";
+	mes "1. Siguiendo la ordenanza del Sagrado Reino de Rune-Midgarts, ";
+	mes "aprobamos que este lugar está en";
+	mes "posesión privada del gremio ^ff0000"+GetGuildName(.@GID)+"^000000.";
 	mes " ";
-	mes "2. The guild Master of ^ff0000"+GetGuildName(.@GID)+"^000000 Guild is";
+	mes "2. El maestro del gremio ^ff0000"+GetGuildName(.@GID)+"^000000 es";
 	mes "^ff0000"+GetGuildMaster(.@GID)+"^000000";
-	mes "If there is anyone who objects to this,";
-	mes "prove your strength and honor with a steel blade in your hand.";
+	mes "Si alguien se opone a esto,";
+	mes "prueba tu fuerza y honor con una hoja de acero en la mano.";
 	close;
 
 OnRecvCastlePt03:
@@ -98,11 +98,11 @@ prtg_cas03,165,201,4	duplicate(InsideFlagsPR3)	Fadhgridh#14	722
 //============================================================
 prontera,143,203,2	duplicate(InsideFlagsPR3)	Fadhgridh#15	722
 
-// Kafra Employee
+// Empleada Kafra
 //============================================================
-prtg_cas03,181,215,4	duplicate(guildkafra)	Kafra Staff#prtg_cas03	117
+prtg_cas03,181,215,4	duplicate(guildkafra)	Empleada Kafra#prtg_cas03	117
 
-// Steward
+// Mayordomo
 //============================================================
 prtg_cas03,51,100,4	duplicate(cm)	Sttick#prtg_cas03	55
 
@@ -110,9 +110,9 @@ prtg_cas03,51,100,4	duplicate(cm)	Sttick#prtg_cas03	55
 //============================================================
 prtg_cas03,193,130,0	script	#Lever_PR03	111,{
 	mes " ";
-	mes "There's a small lever. Will you pull it?";
+	mes "Hay una pequeña palanca. ¿La tiras?";
 	next;
-	if(select("Pull.:Do not.") == 1) {
+	if(select("Tirar.:No.") == 1) {
 		close2;
 		warp "prtg_cas03",51,101;
 		end;
