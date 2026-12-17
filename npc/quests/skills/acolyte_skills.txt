@@ -13,98 +13,99 @@
 //= 1.6 Fixed a typo in job check. (Bugreport:1531) [L0ne_W0lf]
 //= 1.7 Updated to latest available official file. [Masao]
 //= 1.8 Fixed JobLevel requirements. [Euphy]
+//= Spanish translation (OzRo).
 //============================================================
 
-prt_church,173,23,4	script	Cleric	79,{
-	mes "[Acolyte Klift]";
-	mes "Ahh . Brothers ! Does the task of";
-	mes "caring for out lost sheep burden";
-	mes "and tire you ?";
-	mes "I am here to assist you.";
+prt_church,173,23,4	script	Clérigo	79,{
+	mes "[Acólito Klift]";
+	mes "Ahh... ¡Hermanos! ¿La tarea de";
+	mes "cuidar a nuestras ovejas perdidas";
+	mes "los agobia y los cansa?";
+	mes "Estoy aquí para ayudarlos.";
 	next;
-	switch (select("^3355FF' About acolyte's hidden ability '^000000 ..:^3355FF' Holy light '^000000 training:End conversation")) {
+	switch (select("^3355FF' Sobre la habilidad oculta del acólito '^000000 ..:^3355FF' Holy Light '^000000 entrenamiento:Terminar conversación")) {
 	case 1:
-		mes "[Acolyte Klift]";
-		mes "Our members of the clergy";
-		mes "naturally learn a skill as";
-		mes "as they mature. As they approach ";
-		mes "their senior years as an acolyte";
-		mes "this special skill.";
+		mes "[Acólito Klift]";
+		mes "Los miembros del clero";
+		mes "aprenden de forma natural una habilidad";
+		mes "conforme maduran. Al acercarse";
+		mes "a sus años avanzados como acólito";
+		mes "aparece esta habilidad especial.";
 		next;
-		mes "[Acolyte Klift]";
-		mes "Faced with great danger and";
-		mes "an endless struggle with evil,";
-		mes "our brethren are much in need of assistance.";
-		mes "^3355FF' Holy Light '^000000 is that skill.";
-		mes "To gain this ability for yourself,";
-		mes "takes some work.";
+		mes "[Acólito Klift]";
+		mes "Ante el gran peligro y";
+		mes "una lucha sin fin contra el mal,";
+		mes "nuestros hermanos necesitan mucha ayuda.";
+		mes "^3355FF' Holy Light '^000000 es esa habilidad.";
+		mes "Para obtenerla tú mismo,";
+		mes "hace falta algo de trabajo.";
 		next;
-		mes "[Acolyte Klift]";
-		mes "To gain the skill, you must find these items.";
+		mes "[Acólito Klift]";
+		mes "Para ganar la habilidad, debes conseguir estos objetos.";
 		mes "^FF33551 Opal^000000";
 		mes "^FF33551 Crystal Blue^000000";
 		mes "^FF33551 Rosary^000000 ";
 		next;
-		mes "[Acolyte Klift]";
-		mes "In order to be able to even use this skill,";
-		mes "one must be have sufficient experience.";
-		mes "^FF3355 Job Level 30^000000";
-		mes "is required to learn this skill.";
+		mes "[Acólito Klift]";
+		mes "Para poder usar siquiera esta habilidad,";
+		mes "debes tener experiencia suficiente.";
+		mes "Se requiere ^FF3355Job Level 30^000000";
+		mes "para aprender esta habilidad.";
 		next;
-		mes "[Acolyte Klift]";
-		mes "As for a priest, because of their";
-		mes "already vast amount of experience,";
-		mes "they are able to gain this skill at any";
+		mes "[Acólito Klift]";
+		mes "En cuanto a un priest, por su";
+		mes "ya vasta experiencia,";
+		mes "puede obtener esta habilidad en cualquier";
 		mes "job level.";
 		close;
 	case 2:
 		if (getskilllv("AL_HOLYLIGHT") == 1) {
-			mes "[Acolyte Klift]";
-			mes "Brother, you already possess";
-			mes "the skill of ` Holy Light '.";
-			mes "You cannot gain a skill you";
-			mes "already possess ..";
-			mes "I pray that you are using";
-			mes "this skill for the work of good . .";
+			mes "[Acólito Klift]";
+			mes "Hermano, ya posees";
+			mes "la habilidad de ` Holy Light '.";
+			mes "No puedes obtener una habilidad que";
+			mes "ya posees...";
+			mes "Rezo para que uses";
+			mes "esta habilidad para el bien...";
 			close;
 		}
 		if ((countitem(727) > 0) && (countitem(991) > 0) && (countitem(2608) > 0) && (JobLevel > 29 || (BaseJob == Job_Priest || BaseJob == Job_Monk)) && (BaseClass == Job_Acolyte)) {
-			mes "[Acolyte Klift]";
-			mes "Your faith has proven worthy";
-			mes "for you to gain the ' Holy Light ' skill.";
-			mes "Your skill is adequate";
-			mes "to use this skill.";
-			mes "Use it wisely. . .";
+			mes "[Acólito Klift]";
+			mes "Tu fe ha demostrado ser digna";
+			mes "de obtener la habilidad ' Holy Light '.";
+			mes "Tu nivel es adecuado";
+			mes "para usar esta habilidad.";
+			mes "Úsala con sabiduría...";
 			next;
 			delitem 727,1; //White_Jewel
 			delitem 991,1; //Crystal_Blue
 			delitem 2608,1; //Rosary
 			skill "AL_HOLYLIGHT",1,SKILL_PERM;
-			mes "[Acolyte Klift]";
-			mes "You now know ' Holy Light '";
-			mes "May you use this skill only in the";
-			mes "best conduct . . . . .";
+			mes "[Acólito Klift]";
+			mes "Ahora conoces ' Holy Light '";
+			mes "Que uses esta habilidad solo con la";
+			mes "mejor conducta...";
 			close;
 		}
-		mes "[Acolyte Klift]";
-		mes "Oh, it is clear. . .";
-		mes "You are not yet ready to";
-		mes "receive the ' Holy Light ' skill.";
+		mes "[Acólito Klift]";
+		mes "Oh, está claro...";
+		mes "Aún no estás listo para";
+		mes "recibir la habilidad ' Holy Light '.";
 		next;
-		mes "[Acolyte Klift]";
-		mes "You should listen carefully to what";
-		mes "is necessary for this skill.";
-		mes "If you listen closely,";
-		mes "you may learn what you lack.";
-		mes "So that you may improve upon yourself.";
+		mes "[Acólito Klift]";
+		mes "Deberías escuchar con atención lo que";
+		mes "se necesita para esta habilidad.";
+		mes "Si escuchas con cuidado,";
+		mes "podrás saber qué te falta.";
+		mes "Así podrás mejorar.";
 		close;
 	case 3:
-		mes "[Acolyte Klift]";
+		mes "[Acólito Klift]";
 		mes ". . . . .";
-		mes "I understand your zeal.";
-		mes "You have much time yet to";
-		mes "practice and gain experience.";
-		mes "Blessings upon you . . . . .";
+		mes "Entiendo tu celo.";
+		mes "Aún te queda mucho tiempo para";
+		mes "practicar y ganar experiencia.";
+		mes "Bendiciones para ti...";
 		close;
 	}
 }

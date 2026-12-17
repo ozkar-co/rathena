@@ -16,56 +16,57 @@
 //===== Additional Comments: =================================
 //= 1.0 First version. [Euphy]
 //=     Original variable names: 2009_hat, 2009_1_hat
+//= Spanish translation (OzRo).
 //============================================================
 
 // Main Quest :: 2010_hat_0405
 //============================================================
 gonryun,149,189,0	script	Yotang#Flower_Of_Fairy	50,{
 	mes "[Yotang]";
-	mes "There lives a fairy on the 3rd floor of Kunlun.";
-	mes "She is so famous for her beauty";
-	mes "that she even got a fan club.";
+	mes "Vive un hada en el tercer piso de Kunlun.";
+	mes "Ella es tan famosa por su belleza";
+	mes "que ella incluso consiguió un club de fans.";
 	next;
 	mes "[Yotang]";
-	mes "Of course, I am the master of the fan club.";
-	mes "How about joining the fairy fan club?";
+	mes "Por supuesto, soy el dueño del club de fans.";
+	mes "¿Qué tal si te unes al club de fans de las hadas?";
 	next;
-	if(select("I'm not that interested!!:I'll join it right away!!") == 1) {
+	if(select("¡No me interesa tanto!:¡Me uniré enseguida!") == 1) {
 		mes "[Yotang]";
-		mes "What! I'm going to tell on you!";
+		mes "¡¡Qué! ¡Voy a delatarte!";
 		close;
 	}
 	if (countitem(7165) > 99 && countitem(7166) > 99 && countitem(745) > 0 && countitem(981) > 0 && countitem(2211) > 0) {
 		mes "[Yotang]";
-		mes "Oh, aren't those....!";
-		mes "the materials for the Flower of Fairy?";
-		mes "Have we met before? You already know everything...";
+		mes "¡Oh, no son esos...!";
+		mes "¿los materiales para la Flor de Hada?";
+		mes "¿Nos hemos conocido antes? Ya lo sabes todo...";
 		next;
 		mes "[Yotang]";
-		mes "Anyway, do you want me to make the Flower of Fairy?";
+		mes "De todos modos, ¿quieres que haga la Flor del Hada?";
 		next;
 		mes "[Yotang]";
-		mes "^FF0000Please be aware that";
-		mes "the refinement on the materials will all disappear";
-		mes "if you once combine those.^000000";
+		mes "Por favor, tenga en cuenta que";
+		mes "la refinación de los materiales desaparecerá por completo";
+		mes "si una vez combinas esos.";
 		next;
-		if(select("No, next time.:Make it right now!!") == 1) {
+		if(select("No, la próxima vez.:¡Hazlo ahora mismo!!") == 1) {
 			mes "[Yotang]";
-			mes "You'll regret it!";
+			mes "¡Lo lamentarás!";
 			close;
 		}
 		callsub L_CheckWeight;
 		mes "[Yotang]";
-		mes "You're speedy!";
-		mes "You deserve to be a master of the fanclub for the next term.";
+		mes "¡Eres rápido!";
+		mes "Mereces ser un maestro del club de fans para el próximo período.";
 		next;
 		emotion ET_SWEAT;
-		mes "Combining... ... ...";
+		mes "Combinando... ... ...";
 		next;
 		if (countitem(7165) > 99 && countitem(7166) > 99 && countitem(745) > 0 && countitem(981) > 0 && countitem(2211) > 0) {
 			callsub L_CheckWeight;
 			mes "[Yotang]";
-			mes "Here, the Flower of Fairy.";
+			mes "Aquí, la Flor del Hada.";
 			delitem 7165,100; //Limpid_Celestial_Robe
 			delitem 7166,100; //Soft_Silk_Cloth
 			delitem 745,1; //Wedding_Bouquet
@@ -75,142 +76,142 @@ gonryun,149,189,0	script	Yotang#Flower_Of_Fairy	50,{
 			emotion ET_BEST;
 			next;
 			mes "[Yotang]";
-			mes "See you on the fan meeting!";
+			mes "¡Nos vemos en la reunión de fans!";
 			close;
 		}
 		mes "[Yotang]";
-		mes "Huh? You don't have enough";
-		mes "materials for it..";
-		mes "Aren't you wearing Bandana?";
-		mes "Check it out!";
+		mes "¿Eh? no tienes suficiente";
+		mes "materiales para ello..";
+		mes "¿No llevas pañuelo?";
+		mes "¡Échale un vistazo!";
 		next;
 		mes "[Yotang]";
-		mes "Bring me all the materials,";
-		mes "if you want to get the Flower of Fairy.";
+		mes "Tráeme todos los materiales,";
+		mes "si quieres conseguir la Flor de Hada.";
 		next;
 		mes "[Yotang]";
-		mes "If you bring me ^0000FF100 Transparent Celestial Robes, 100 Soft Silk Cloth,";
-		mes "1 Wedding Bouquet, 1 Violet Dyestuffs";
-		mes "and ^0000FF1 Bandana^000000 which you can find at a store,";
-		mes "I will make you a ^0000FFFlower of Fairy^000000.";
+		mes "Si me traes ^0000FF100 túnicas celestiales transparentes, 100 telas de seda suave,";
+		mes "1 ramo de novia, 1 colorante violeta";
+		mes "y ^0000FF1 Bandana^000000 que puedes encontrar en una tienda,";
+		mes "Te haré un ^0000FFFlower of Fairy^000000.";
 		close;
 	}
 	mes "[Yotang]";
-	mes "You can meet the fairy soon";
-	mes "for there will be a fan meeting";
-	mes "in the near future.";
-	mes "The Flower of Fairy is necessary";
-	mes "for joining the fan meeting. Everyone wears it.";
+	mes "Puedes conocer a la hada pronto";
+	mes "porque habrá una reunión con fans";
+	mes "en un futuro cercano.";
+	mes "La Flor de Hada es necesaria";
+	mes "por asistir a la reunión de fans. Todos lo usan.";
 	next;
 	mes "[Yotang]";
-	mes "If you bring me some materials";
-	mes "I'll make it for you.";
+	mes "Si me traes algunos materiales";
+	mes "Lo haré por ti.";
 	next;
 	mes "[Yotang]";
-	mes "I need ^0000FF100 Transparent Celestial Robes, 100 Soft Silk Cloth,";
-	mes "1 Wedding Bouquet, 1 Violet Dyestuffs";
-	mes "and ^0000FF1 Bandana^000000 which you can find at a store,";
+	mes "Necesito ^0000FF100 túnicas celestiales transparentes, 100 telas de seda suave,";
+	mes "1 ramo de novia, 1 colorante violeta";
+	mes "y ^0000FF1 Bandana^000000 que puedes encontrar en una tienda,";
 	next;
 	mes "[Yotang]";
-	mes "If you bring me ^0000FF100 Transparent Celestial Robes, 100 Soft Silk Cloth,";
-	mes "1 Wedding Bouquet, 1 Violet Dyestuffs";
-	mes "and ^0000FF1 Bandana^000000 which you can find at a store,";
-	mes "I will make you a ^0000FFFlower of Fairy^000000.";
+	mes "Si me traes ^0000FF100 túnicas celestiales transparentes, 100 telas de seda suave,";
+	mes "1 ramo de novia, 1 colorante violeta";
+	mes "y ^0000FF1 Bandana^000000 que puedes encontrar en una tienda,";
+	mes "Te haré un ^0000FFFlower of Fairy^000000.";
 	next;
 	mes "[Yotang]";
-	mes "^FF0000Please be aware that";
-	mes "the refinement on the materials will all disappear";
-	mes "if you once combine those.^000000";
+	mes "Por favor, tenga en cuenta que";
+	mes "la refinación de los materiales desaparecerá por completo";
+	mes "si una vez combinas esos.";
 	next;
-	if(select("I won't do it.:Here, I have the materials!") == 1) {
+	if(select("No lo haré.:¡Aquí, tengo los materiales!") == 1) {
 		mes "[Yotang]";
-		mes "You'll regret it!";
+		mes "¡Lo lamentarás!";
 		close;
 	}
 	mes "[Yotang]";
-	mes "Huh? Are you kidding me?";
+	mes "¿Eh? ¿Me estás tomando el pelo?";
 	next;
 	mes "[Yotang]";
-	mes "I need ^0000FF100 Transparent Celestial Robes, 100 Soft Silk Cloth,";
-	mes "1 Wedding Bouquet, 1 Violet Dyestuffs";
-	mes "and ^0000FF1 Bandana^000000 which you can find at a store";
-	mes "to make a ^0000FFFlower of Fairy^000000.";
+	mes "Necesito ^0000FF100 túnicas celestiales transparentes, 100 telas de seda suave,";
+	mes "1 ramo de novia, 1 colorante violeta";
+	mes "y ^0000FF1 Bandana^000000 que puedes encontrar en una tienda";
+	mes "hacer un ^0000FFFlower of Fairy^000000.";
 	close;
 
 L_CheckWeight:
 	if (MaxWeight - Weight < 200) {
 		mes "[Yotang]";
-		mes "Your bag is too heavy, isn't it?";
-		mes "Come to me again";
-		mes "after emptying your bag.";
+		mes "Tu bolsa es demasiado pesada, ¿no es así?";
+		mes "Ven a mi otra vez";
+		mes "después de vaciar tu bolsa.";
 		close;
 	}
 	if (checkweight(5437,1) == 0) {
-		mes "- Wait !! -";
-		mes "- You have too many items, so it's -";
-		mes "- impossible to have more. -";
-		mes "- Come to me again -";
-		mes "- after emptying some of it. -";
+		mes "- Esperar !! -";
+		mes "- Tienes demasiados artículos, así que es -";
+		mes "- imposible tener más. -";
+		mes "- Ven a mí otra vez -";
+		mes "- después de vaciar un poco. -";
 		close;
 	}
 	return;
 }
 
-lhz_in02,276,281,1	script	Drunken Man#Necktie	748,{
-	mes "[Drunken Man]";
-	mes "Hey... you wanna fight?!";
+lhz_in02,276,281,1	script	Borracho#Necktie	748,{
+	mes "[Hombre Borracho]";
+	mes "Oye... ¡¿quieres pelear?!";
 	next;
-	mes "He seems to be drunken badly. What should I do?";
+	mes "Parece estar muy borracho. ¿Qué tengo que hacer?";
 	next;
-	if(select("Just ignore him.:Fight!") == 1) {
-		mes "[Drunken Man]";
-		mes "Why are you ignoring me?";
-		mes "Are you afraid of me?";
+	if(select("Simplemente ignóralo.:¡Lucha!") == 1) {
+		mes "[Hombre Borracho]";
+		mes "¿Por qué me estás ignorando?";
+		mes "¿Tienes miedo de mí?";
 		close;
 	}
 	if (BaseLevel < 65) {
-		mes "[Drunken Man]";
-		mes "What... you're weaker than me.";
-		mes "Go and reach the higher level!";
+		mes "[Hombre Borracho]";
+		mes "Qué... eres más débil que yo.";
+		mes "¡Ve y alcanza el nivel más alto!";
 		emotion ET_GO;
 		close;
 	}
-	mes "[Drunken Man]";
-	mes "Hold! I need some armor to wear.";
-	mes "That's it, Necktie, Necktie...";
+	mes "[Hombre Borracho]";
+	mes "¡Sostener! Necesito algo de armadura para usar.";
+	mes "Eso es, Necktie, Necktie...";
 	next;
-	mes "[Drunken Man]";
-	mes "Once I wear the Necktie on my head,";
-	mes "I will be no match for you!";
-	mes "You must be nervous.";
-	mes "Hmm! Where is the Necktie?";
+	mes "[Hombre Borracho]";
+	mes "Una vez que me pongo el Necktie en la cabeza,";
+	mes "¡No seré rival para ti!";
+	mes "Debes estar nervioso.";
+	mes "¡Mmm! ¿Dónde está la corbata?";
 	next;
 	if (countitem(978) > 0 && countitem(7151) > 29 && countitem(1059) > 99 && countitem(7217) > 19) {
-		mes "[Drunken Man]";
-		mes "Oh, you're having the materials for Necktie! give them to me!!";
+		mes "[Hombre Borracho]";
+		mes "¡Ah, ya tienes los materiales para Corbata! dámelos!!";
 		next;
-		if(select("No way!:Here you are.") == 1) {
-			mes "[Drunken Man]";
-			mes "Ohh, you are scared!";
-			mes "I won again!!";
+		if(select("¡De ninguna manera!:Aquí tienes.") == 1) {
+			mes "[Hombre Borracho]";
+			mes "¡Oh, tienes miedo!";
+			mes "¡¡He vuelto a ganar!!";
 			close;
 		}
 		callsub L_CheckWeight;
-		mes "[Drunken Man]";
-		mes "Great, wait for a moment!";
+		mes "[Hombre Borracho]";
+		mes "¡Genial, espera un momento!";
 		next;
-		mes "Combining... ch...ch... ...";
+		mes "Combinando... ch...ch... ...";
 		emotion ET_SWEAT;
 		next;
-		mes "[Drunken Man]";
-		mes "Drunk...drunk.... Zzzzz...";
+		mes "[Hombre Borracho]";
+		mes "Borracho...borracho.... Zzzzz...";
 		emotion ET_QUESTION, playerattached();
 		next;
 		if (countitem(978) > 0 && countitem(7151) > 29 && countitem(1059) > 99 && countitem(7217) > 19) {
 			callsub L_CheckWeight;
-			mes "He zonked out as soon as";
-			mes "he finished it.";
-			mes "Let's just take the Necktie.";
+			mes "Se desmayó tan pronto como";
+			mes "Él lo terminó.";
+			mes "Tomemos la corbata.";
 			delitem 978,1; //Cobaltblue_Dyestuffs
 			delitem 7151,30; //Oil_Paper
 			delitem 1059,100; //Transparent_Cloth
@@ -218,99 +219,99 @@ lhz_in02,276,281,1	script	Drunken Man#Necktie	748,{
 			getitem 5442,1; //Necktie
 			close;
 		}
-		mes "[Drunken Man]";
-		mes "Huh? Where are all the materials gone?";
-		mes "Did you take it back that you're so afraid of me?";
+		mes "[Hombre Borracho]";
+		mes "¿Eh? ¿Dónde se han ido todos los materiales?";
+		mes "¿Te retractaste de que me tienes tanto miedo?";
 		close;
 	}
-	mes "[Drunken Man]";
-	mes "Hey, go and get";
-	mes "^FF00001 Cobaltblue Dyestuff, 30 Oil Papers, 100 Fabrics, 20 Spools^000000!";
+	mes "[Hombre Borracho]";
+	mes "Oye, ve y consigue";
+	mes "^FF00001 colorante azul cobalto, 30 papeles de aceite, 100 telas, 20 carretes^000000!";
 	next;
-	mes "[Drunken Man]";
-	mes "I will beat you off wearing the legendary Necktie!";
+	mes "[Hombre Borracho]";
+	mes "¡Te derrotaré usando la legendaria Corbata!";
 	next;
-	if(select("I won't.:Let's go and get them.") == 1) {
-		mes "[Drunken Man]";
-		mes "Are you dropping out?";
-		mes "Did I win again?";
+	if(select("No lo haré.:Vamos a buscarlos.") == 1) {
+		mes "[Hombre Borracho]";
+		mes "¿Estás abandonando?";
+		mes "¿He vuelto a ganar?";
 		close;
 	}
-	mes "[Drunken Man]";
-	mes "I'm telling you once more";
-	mes "for you might forget it, dumbhead!";
+	mes "[Hombre Borracho]";
+	mes "Te lo digo una vez más";
+	mes "¡porque podrías olvidarlo, cabezón!";
 	next;
-	mes "[Drunken Man]";
-	mes "^FF00001 Cobaltblue Dyestuff, 30 Oil Papers, 100 Fabrics, 20 Spools^000000!";
-	mes "Hurry! I'll be futzing around with others.";
+	mes "[Hombre Borracho]";
+	mes "^FF00001 colorante azul cobalto, 30 papeles de aceite, 100 telas, 20 carretes^000000!";
+	mes "¡Apurarse! Estaré jugando con otros.";
 	emotion ET_GO;
 	close;
 
 L_CheckWeight:
 	if (MaxWeight - Weight < 100) {
-		mes "Necktie is heavier than I thought.";
-		mes "Seems like the very legendary Necktie.";
+		mes "La corbata es más pesada de lo que pensaba.";
+		mes "Parece el famoso Necktie.";
 		close;
 	}
 	if (checkweight(5442,1) == 0) {
-		mes "- Wait !! -";
-		mes "- You have too many items, so it's -";
-		mes "- impossible to have more. -";
-		mes "- Come to me again -";
-		mes "- after emptying some of it. -";
+		mes "- Esperar !! -";
+		mes "- Tienes demasiados artículos, así que es -";
+		mes "- imposible tener más. -";
+		mes "- Ven a mí otra vez -";
+		mes "- después de vaciar un poco. -";
 		close;
 	}
 	return;
 }
 
-comodo,236,164,0	script	Hat Girl#Hair_Brush	69,{
-	mes "[Hat Girl]";
-	mes "Isn't the unique hat much better";
-	mes "than the common hairbands?";
+comodo,236,164,0	script	Chica Sombreros#Hair_Brush	69,{
+	mes "[Chica de Sombreros]";
+	mes "¿No es mucho mejor el sombrero único?";
+	mes "¿que las gomitas de cabello comunes?";
 	next;
-	if(select("I still prefer hairbands!:Hat is the best!") == 1) {
-		mes "[Hat Girl]";
-		mes "Wear your boring hairband for the whole lifetime!";
+	if(select("¡Todavía prefiero las cintas para el cabello!:¡El sombrero es el mejor!") == 1) {
+		mes "[Chica de Sombreros]";
+		mes "¡Usa tu aburrida diadema durante toda la vida!";
 		emotion ET_HNG;
 		close;
 	}
-	mes "[Hat Girl]";
-	mes "You have a good sense!";
-	mes "I thought I would make";
-	mes "a trendy hat.";
+	mes "[Chica de Sombreros]";
+	mes "¡Tienes buen sentido!";
+	mes "Pensé que haría";
+	mes "un sombrero de moda.";
 	next;
-	mes "[Hat Girl]";
-	mes "I will give you an honor,";
-	mes "to be a fashion superstar,";
-	mes "if you bring me the materials for it.";
+	mes "[Chica de Sombreros]";
+	mes "te daré un honor,";
+	mes "ser una superestrella de la moda,";
+	mes "si me traes los materiales para ello.";
 	next;
 	if (countitem(974) > 0 && countitem(975) > 0 && countitem(943) > 49 && countitem(985) > 4 && countitem(1302) > 0) {
-		mes "[Hat Girl]";
-		mes "Oh! you're bringing ^0000FFthe materials for Hair Brush^000000.";
-		mes "Do you want me to make it now?";
+		mes "[Chica de Sombreros]";
+		mes "¡Oh! traes ^0000FFthe materials for Hair Brush^000000.";
+		mes "¿Quieres que lo haga ahora?";
 		next;
-		if(select("I think the hairband is better...:Yes, please make it!") == 1) {
-			mes "[Hat Girl]";
-			mes "Wear your boring hairband for the whole lifetime!";
+		if(select("Creo que la diadema es mejor...:Sí, por favor hazlo!") == 1) {
+			mes "[Chica de Sombreros]";
+			mes "¡Usa tu aburrida diadema durante toda la vida!";
 			emotion ET_HNG;
 			close;
 		}
 		callsub L_CheckWeight;
-		mes "[Hat Girl]";
-		mes "Okay, I'll do it right away!";
+		mes "[Chica de Sombreros]";
+		mes "¡Bien, lo haré enseguida!";
 		next;
-		mes "Ch ch ch... combining...ch ch.";
+		mes "Ch ch ch... combinando...ch ch.";
 		emotion ET_PROFUSELY_SWEAT, playerattached();
 		next;
-		mes "[Hat Girl]";
-		mes "Here, it's done!";
-		mes "Now you're the fashionista!";
+		mes "[Chica de Sombreros]";
+		mes "¡Aquí está!";
+		mes "¡Ahora eres la fashionista!";
 		next;
 		if (countitem(974) > 0 && countitem(975) > 0 && countitem(943) > 49 && countitem(985) > 4 && countitem(1302) > 0) {
 			callsub L_CheckWeight;
 			mes "[" + strcharinfo(0) + "]";
-			mes "I got the Hair Brush.";
-			mes "...but it makes me sad.";
+			mes "Conseguí el cepillo para el pelo.";
+			mes "...pero me pone triste.";
 			delitem 974,1; //Mixture
 			delitem 975,1; //Scarlet_Dyestuffs
 			delitem 943,50; //Solid_Shell
@@ -319,39 +320,39 @@ comodo,236,164,0	script	Hat Girl#Hair_Brush	69,{
 			getitem 5444,1; //Hair_Brush
 			close;
 		}
-		mes "[Hat Girl]";
-		mes "Huh? Don't you want to be";
-		mes "the best fashionista?";
-		mes "You don't have enough materials?";
+		mes "[Chica de Sombreros]";
+		mes "¿Eh? ¿No quieres ser?";
+		mes "¿la mejor fashionista?";
+		mes "¿No tienes suficientes materiales?";
 		close;
 	}
-	mes "[Hat Girl]";
-	mes "To make the latest style ^0000FFHair Brush^000000,";
-	mes "I need ^0000FF1 Mixture, 1 Scarlet Dyestuffs,";
-	mes "50 Solid Shells, 5 Eluniums,^000000";
-	mes "also 1 ^0000FFAxe^000000 with 4 sockets on it.";
+	mes "[Chica de Sombreros]";
+	mes "Para hacer el último estilo ^0000FFHair Brush^000000,";
+	mes "Necesito ^0000FF1 Mezcla, 1 Colorantes Escarlata,";
+	mes "50 conchas sólidas, 5 eluniums,^000000";
+	mes "también 1 ^0000FFAxe^000000 con 4 enchufes en él.";
 	next;
-	mes "[Hat Girl]";
-	mes "What are you doing? Hurry!";
+	mes "[Chica de Sombreros]";
+	mes "¿Qué estás haciendo? ¡Date prisa!";
 	next;
-	mes "[Hat Girl]";
-	mes "Here is one tip for you.";
-	mes "You can easily get Solid Shells and Elunium from the monsters.";
+	mes "[Chica de Sombreros]";
+	mes "Aquí tienes un consejo.";
+	mes "Puedes conseguir fácilmente Cascos Sólidos y Elunium de los monstruos.";
 	close;
 
 L_CheckWeight:
 	if (MaxWeight - Weight < 100) {
-		mes "[Hat Girl]";
-		mes "You're carrying too much stuff.";
-		mes "Come again after emptying your bag.";
+		mes "[Chica de Sombreros]";
+		mes "Estás cargando demasiadas cosas.";
+		mes "Vuelve después de vaciar tu bolso.";
 		close;
 	}
 	if (checkweight(5443,1) == 0) {
-		mes "- Wait !! -";
-		mes "- You have too many items, so it's -";
-		mes "- impossible to have more. -";
-		mes "- Come to me again -";
-		mes "- after emptying some of it. -";
+		mes "- Esperar !! -";
+		mes "- Tienes demasiados artículos, así que es -";
+		mes "- imposible tener más. -";
+		mes "- Ven a mí otra vez -";
+		mes "- después de vaciar un poco. -";
 		close;
 	}
 	return;
@@ -360,50 +361,50 @@ L_CheckWeight:
 alberta,151,78,0	script	Bebete#Baby_Angel	96,{
 	if (isequipped(5074) > 0 || isequipped(2254) > 0 || isequipped(5210) > 0) {
 		if (BaseLevel < 65) {
-			mes "[Bebete]";
-			mes "A fake angel? Go away!";
+			mes "[Bébete]";
+			mes "¿Un ángel falso? ¡Irse!";
 			next;
-			mes "[Bebete]";
-			mes "The real angel";
-			mes "is not as weak as you.";
+			mes "[Bébete]";
+			mes "El verdadero ángel";
+			mes "no es tan débil como tú.";
 			close;
 		}
 		if (isequipped(5443) > 0) {
-			mes "[Bebete]";
-			mes "Oh, the angel came again.";
-			mes "Are you quite satisfied with ^FF0000Statue Of Baby Angel^000000, aren't you?";
+			mes "[Bébete]";
+			mes "Oh, el ángel volvió.";
+			mes "Estás bastante satisfecho con ^FF0000Statue Of Baby Angel^000000, ¿no?";
 			close;
 		}
 		if (countitem(523) > 0 && countitem(916) > 499 && countitem(7292) > 9 && countitem(2282) > 0 && countitem(640) > 0) {
-			mes "[Bebete]";
-			mes "Ah! Hey, angel~ angel~";
+			mes "[Bébete]";
+			mes "¡Ah! Oye, ángel~ ángel~";
 			next;
-			mes "[Bebete]";
-			mes "Please show me the Statue of Baby Angel!";
-			mes "I heard every angel has it!";
+			mes "[Bébete]";
+			mes "¡Por favor, enséñame la Estatua del Ángel del Niño!";
+			mes "¡Escuché que cada ángel lo tiene!";
 			next;
-			select("Statue of Baby Angel?");
-			mes "[Bebete]";
-			mes "Did you lose it?";
-			mes "Do you want me to make it for you?";
+			select("¿Estatua de Baby Angel?");
+			mes "[Bébete]";
+			mes "¿Lo perdiste?";
+			mes "¿Quieres que te lo haga?";
 			next;
-			if(select("No, thanks.:Yes, I want it now.") == 1) {
-				mes "[Bebete]";
-				mes "Oh... it's not easy to make a living!";
+			if(select("No, gracias.:Sí, lo quiero ahora.") == 1) {
+				mes "[Bébete]";
+				mes "¡No es fácil ganarse la vida!";
 				close;
 			}
 			callsub L_CheckWeight;
-			mes "[Bebete]";
-			mes "Wow, you already know all the materials, angel.";
+			mes "[Bébete]";
+			mes "Wow, ya sabes todos los materiales, ángel.";
 			emotion ET_BIGTHROB;
 			next;
-			mes "[Bebete]";
-			mes "You're lucky. I have one statue on going.";
-			mes "So you don't need to wait for long.";
+			mes "[Bébete]";
+			mes "Tienes suerte. Tengo una estatua en proceso.";
+			mes "Así que no necesitas esperar mucho.";
 			next;
 			if (countitem(523) > 0 && countitem(916) > 499 && countitem(7292) > 9 && countitem(2282) > 0 && countitem(640) > 0) {
 				callsub L_CheckWeight;
-				mes "I got the ^FF0000Statue of Baby Angel^000000.";
+				mes "Obtuve el ^FF0000Statue of Baby Angel^000000.";
 				delitem 916,500; //Feather_Of_Birds
 				delitem 523,1; //Holy_Water
 				delitem 7292,10; //Muscovite
@@ -411,96 +412,96 @@ alberta,151,78,0	script	Bebete#Baby_Angel	96,{
 				delitem 640,1; //Shining_Stone
 				getitem 5443,1; //Status_Of_Baby_Angel
 				next;
-				mes "[Bebete]";
-				mes "See you again, my angel~!";
+				mes "[Bébete]";
+				mes "¡Nos vemos de nuevo, mi ángel!";
 				emotion ET_THANKS;
 				next;
 				mes "[" + strcharinfo(0) + "]";
 				mes "... ...";
 				next;
 				mes "[" + strcharinfo(0) + "]";
-				mes "Hmm... I guess I was fooled by that little kid.";
+				mes "Hmm... Supongo que ese niño me engañó.";
 				close;
 			}
-			mes "[Bebete]";
-			mes "Hey, I don't see";
-			mes "any materials in your bag..";
+			mes "[Bébete]";
+			mes "Oye, no veo";
+			mes "cualquier material en tu bolsa..";
 			emotion ET_CRY;
 			close;
 		}
-		mes "[Bebete]";
-		mes "Hey, angel...";
+		mes "[Bébete]";
+		mes "Oye ángel...";
 		next;
-		mes "[Bebete]";
-		mes "Wow, the angel!";
+		mes "[Bébete]";
+		mes "¡Vaya, el ángel!";
 		emotion ET_HUK;
 		next;
-		mes "[Bebete]";
-		mes "Are you a real angel? Have you been to heaven?";
+		mes "[Bébete]";
+		mes "¿Eres un verdadero ángel? ¿Has estado en el cielo?";
 		next;
-		if(select("What bullshit!:Let's keep the childhood innocence!") == 1) {
+		if(select("¡Qué tontería!:¡Mantengamos la inocencia de la infancia!") == 1) {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Angel and heaven? It's all made up! ";
+			mes "¿Ángel y cielo? ¡Está todo inventado!";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "There's nothing. Everything is lie!";
+			mes "No hay nada. ¡Todo es mentira!";
 			emotion ET_KIK, playerattached();
 			next;
-			mes "[Bebete]";
-			mes "You're a devil! a monster! an idiot!";
+			mes "[Bébete]";
+			mes "¡Eres un demonio! ¡un monstruo! ¡un idiota!";
 			emotion ET_OHNO;
 			close;
 		}
 		mes "[" + strcharinfo(0) + "]";
-		mes "Of course. I used to dance with the dragon and zebra";
-		mes "on the vanilla-taste clouds.";
+		mes "Por supuesto. Solía ??bailar con el dragón y la cebra.";
+		mes "en las nubes con sabor a vainilla.";
 		next;
-		mes "[Bebete]";
-		mes "That's just what I've been imagining!";
+		mes "[Bébete]";
+		mes "¡Eso es lo que he estado imaginando!";
 		next;
-		mes "[Bebete]";
-		mes "Please show me the Statue of Baby Angel!";
-		mes "I heard every angel has it!";
+		mes "[Bébete]";
+		mes "¡Por favor, enséñame la Estatua del Ángel del Niño!";
+		mes "¡Escuché que cada ángel lo tiene!";
 		next;
-		mes "[Bebete]";
-		mes "Oops, did you lose it?";
-		mes "Do you want me to make one for you?";
+		mes "[Bébete]";
+		mes "¿Lo perdiste?";
+		mes "¿Quieres que te haga uno?";
 		next;
-		mes "[Bebete]";
-		mes "I made it several times before";
-		mes "for the angels like you.";
+		mes "[Bébete]";
+		mes "Lo hice varias veces antes.";
+		mes "para los ángeles como tú.";
 		next;
-		mes "[Bebete]";
-		mes "I can make it with ^FF0000500 Feather Of Birds, 1 Holy Water, 10 Muscovite, 1 Heaven Ring and 1 Shining Stone^000000.";
+		mes "[Bébete]";
+		mes "Puedo hacerlo con ^FF0000500 Feather Of Birds, 1 Holy Water, 10 Muscovite, 1 Heaven Ring and 1 Shining Stone^000000.";
 		next;
-		mes "[Bebete]";
-		mes "Okay, hurry!";
+		mes "[Bébete]";
+		mes "¡De acuerdo, deprisa!";
 		close;
 	} else {
-		mes "[Bebete]";
-		mes "A fake angel? Go away!!";
+		mes "[Bébete]";
+		mes "¿Un ángel falso? ¡¡Irse!!";
 		next;
-		mes "[Bebete]";
-		mes "The real angel has";
-		mes "the wings on the head!";
+		mes "[Bébete]";
+		mes "El verdadero ángel tiene";
+		mes "¡las alas en la cabeza!";
 		close;
 	}
 	end;
 
 L_CheckWeight:
 	if (MaxWeight - Weight < 600) {
-		mes "[Bebete]";
-		mes "What are you carrying that much, angel?";
-		mes "I can't give you the item";
-		mes "because your bag is too full.";
+		mes "[Bébete]";
+		mes "¿Qué llevas que tanto, ángel?";
+		mes "No puedo darte el artículo";
+		mes "porque tu bolso está demasiado lleno.";
 		close;
 	}
 	if (checkweight(5443,1) == 0) {
-		mes "- Wait !! -";
-		mes "- You have too many items, so it's -";
-		mes "- impossible to have more. -";
-		mes "- Come to me again -";
-		mes "- after emptying some of it. -";
+		mes "- Esperar !! -";
+		mes "- Tienes demasiados artículos, así que es -";
+		mes "- imposible tener más. -";
+		mes "- Ven a mí otra vez -";
+		mes "- después de vaciar un poco. -";
 		close;
 	}
 	return;
@@ -510,102 +511,102 @@ gef_fild07,108,161,4	script	Roda Frog#Frog_Cap	1012,1,1,{
 	if (!.Active) end;
 	if (hat_2009 == 0) {
 		mes "[???]";
-		mes "Hmm..Hm..";
-		mes "It seems my transformation into the child's appearance is successful.";
+		mes "Mmmm..Mmmm..";
+		mes "Parece que mi transformación a la apariencia de un niño es exitosa.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "... ... ... ...";
 		next;
 		mes "[???]";
-		mes "Human! I am here to ask you some help.";
+		mes "¡Humano! Estoy aquí para pedirte ayuda.";
 		next;
 		if (BaseLevel < 65) {
 			mes "[???]";
 			mes "... ... ...";
 			next;
 			mes "[???]";
-			mes "I am the great King Froggie VII!";
+			mes "¡Soy el gran Rey Froggie VII!";
 			next;
-			mes "[King Froggie VII]";
-			mes "but I think you're not strong enough to help us.";
-			mes "Go and train more!";
+			mes "[Rey Ranita VII]";
+			mes "pero creo que no eres lo suficientemente fuerte para ayudarnos.";
+			mes "¡Ve y entrena más!";
 			next;
-			mes "[King Froggie VII]";
-			mes "Over lvl 65 human will be fine for us.";
+			mes "[Rey Ranita VII]";
+			mes "Más de 65 personas estarán bien para nosotros.";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		} else {
 			mes "[???]";
-			mes "I am the great king, Froggie VII..";
-			mes "I need your help!";
+			mes "Soy el gran rey, Froggie VII..";
+			mes "¡Necesito tu ayuda!";
 			next;
-			if(select("Just ignore it.:Let's help him.") == 1) {
+			if(select("Simplemente ignóralo.:Ayudémosle.") == 1) {
 				mes "[" + strcharinfo(0) + "]";
-				mes "Talking frog...";
+				mes "Hablando de rana...";
 				next;
 				mes "[" + strcharinfo(0) + "]";
-				mes "Now I've seen everything.";
+				mes "Ahora lo he visto todo.";
 				next;
-				mes "[King Froggie VII]";
-				mes "Croaking...Croaking...";
+				mes "[Rey Ranita VII]";
+				mes "Croar... Croar...";
 				close2;
 				donpcevent "Roda Frog#Frog_Cap::OnDisable";
 				end;
 			}
 			mes "[" + strcharinfo(0) + "]";
-			mes "What can I help you?";
+			mes "¿En qué puedo ayudarte?";
 			next;
-			mes "[King Froggie VII]";
-			mes "Our great frog race is now endangered because many travellers came here and take our eggs as a kind of souvenirs. I even heard there are many left on the ground here and there, so I need your help. Please bring back ^FF0000100 Spawn^000000.";
+			mes "[Rey Ranita VII]";
+			mes "Nuestra gran carrera de rana está ahora en peligro porque muchos viajeros vinieron aquí y tomaron nuestros huevos como una especie de souvenirs. Incluso escuché que quedan muchos en el suelo aquí y allá, así que necesito tu ayuda. Por favor, trae ^FF0000100 Spawn^000000.";
 			setquest 5000;
 			set hat_2009,1;
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Sure, I will.";
+			mes "Claro que sí.";
 			next;
-			mes "[King Froggie VII]";
-			mes "I will be waiting for you!";
+			mes "[Rey Ranita VII]";
+			mes "¡Te estaré esperando!";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		}
 	} else if (hat_2009 == 1) {
 		if (countitem(908) < 100) {
-			mes "[King Froggie VII]";
-			mes "What are you doing here?";
-			mes "Go and get ^FF0000100 Spawn^000000!";
+			mes "[Rey Ranita VII]";
+			mes "¿Qué estás haciendo aquí?";
+			mes "¡Ve y consigue ^FF0000100 Spawn^000000!";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		} else {
-			mes "[King Froggie VII]";
-			mes "Oh, you brought all of them!";
+			mes "[Rey Ranita VII]";
+			mes "¡Oh, los trajiste a todos!";
 			next;
-			mes "[King Froggie VII]";
-			mes "Thank you so much, " + strcharinfo(0) + ".";
+			mes "[Rey Ranita VII]";
+			mes "Muchas gracias." + strcharinfo(0) + ".";
 			emotion ET_THANKS;
 			next;
-			mes "[King Froggie VII]";
-			mes "By the way, we have another urgent matter. So I would ask you one more help.";
+			mes "[Rey Ranita VII]";
+			mes "Por cierto, tenemos otro asunto urgente. Entonces te pediría una ayuda más.";
 			next;
-			mes "[King Froggie VII]";
-			mes "Frogs are healthy food to the snakes.";
+			mes "[Rey Ranita VII]";
+			mes "Las ranas son alimento saludable para las serpientes.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "I know well.";
+			mes "Lo sé bien.";
 			next;
-			mes "[King Froggie VII]";
-			mes "Well, that's good. Aren't you feel sorry for our race?";
+			mes "[Rey Ranita VII]";
+			mes "Bueno, eso es bueno. ¿No sientes lástima por nuestra raza?";
 			next;
-			mes "[King Froggie VII]";
-			mes "So, I hereby ask you to take revenge on them. Kill ^FF000050 Side Winders^000000 for us.";
+			mes "[Rey Ranita VII]";
+			mes "Por lo tanto, te pido que vengas con ellos. Matar por nosotros.";
 			delitem 908,100; //Spawn
 			changequest 5000,5001;
 			set hat_2009,2;
 			next;
-			mes "[King Froggie VII]";
-			mes "I'll be waiting for your news!";
+			mes "[Rey Ranita VII]";
+			mes "¡Estaré esperando tus noticias!";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
@@ -613,106 +614,106 @@ gef_fild07,108,161,4	script	Roda Frog#Frog_Cap	1012,1,1,{
 	} else if (hat_2009 == 2) {
 		set .@hunting, checkquest(5001,HUNTING);
 		if (.@hunting == 0 || .@hunting == 1) {
-			mes "[King Froggie VII]";
-			mes "I'm waiting for your good news.";
-			mes "It would be a piece of cake for you";
-			mes "to kill ^FF000050 Side Winders^000000. Keep it up!";
+			mes "[Rey Ranita VII]";
+			mes "Estoy esperando tus buenas noticias.";
+			mes "Sería pan comido para ti";
+			mes "matar ^FF000050 Side Winders^000000. ¡Sigue así!";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		} else if (.@hunting == 2) {
 			mes "[" + strcharinfo(0) + "]";
-			mes "I'm back.";
+			mes "Ya estoy de vuelta.";
 			next;
-			mes "[King Froggie VII]";
-			mes "You seemingly killed all the Side Winders!";
+			mes "[Rey Ranita VII]";
+			mes "¡Parece que mataste a todos los Side Winders!";
 			next;
-			mes "[King Froggie VII]";
-			mes "You became an example for the young frogs. Thank you again.";
+			mes "[Rey Ranita VII]";
+			mes "Te convertiste en un ejemplo para las ranas jóvenes. Gracias de nuevo.";
 			emotion ET_THANKS;
 			next;
-			mes "[King Froggie VII]";
-			mes "Therefore, I'm considering adding your outstanding exploit to our frog's history book. But I need your evidence for your work.";
+			mes "[Rey Ranita VII]";
+			mes "Por lo tanto, estoy considerando agregar su explotación excepcional al libro de historia de nuestra rana. Pero necesito tus pruebas para tu trabajo.";
 			next;
-			mes "[King Froggie VII]";
-			mes "Please bring me ^FF0000 100 ^000000 ^FF0000Venom Canines^000000 from the snakes.";
+			mes "[Rey Ranita VII]";
+			mes "Por favor tráeme ^FF0000 100 ^000000 ?T1 de las serpientes.";
 			changequest 5001,5002;
 			set hat_2009,3;
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "I'm happy to be added in the history book. I'll go and get them.";
+			mes "Estoy feliz de que me agreguen al libro de historia. Iré a buscarlos.";
 			next;
-			mes "[King Froggie VII]";
-			mes "Obedient, hard-working... I hope I have a loyal frog like you.";
+			mes "[Rey Ranita VII]";
+			mes "Obediente, trabajadora... Espero tener una rana leal como tú.";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		}
 	} else if (hat_2009 == 3) {
 		if (countitem(937) < 100) {
-			mes "[King Froggie VII]";
-			mes "How about ^FF0000100 Venom Canines^000000?";
-			mes "Hurry, it's a rare opportunity to be added in the frog history book!";
+			mes "[Rey Ranita VII]";
+			mes "¿Qué tal ^FF0000100 Venom Canines^000000?";
+			mes "¡Date prisa, es una oportunidad única de aparecer en el libro de historia de las ranas!";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		} else {
-			mes "[King Froggie VII]";
-			mes "Oh, you brought Venom Canines! Now, I'm able to put you in the frog history book officially.";
+			mes "[Rey Ranita VII]";
+			mes "¡Oh, trajiste a Venom Canines! Ahora puedo incluirte oficialmente en el libro de historia de las ranas.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "That's good for me.";
+			mes "Eso es bueno para mí.";
 			next;
-			mes "[King Froggie VII]";
-			mes "I have a better news!";
+			mes "[Rey Ranita VII]";
+			mes "¡Tengo mejores noticias!";
 			next;
-			mes "[King Froggie VII]";
-			mes "I found a great method to keep our race while I was looking up the history book!";
+			mes "[Rey Ranita VII]";
+			mes "¡Encontré un gran método para mantener nuestra carrera mientras buscaba en el libro de historia!";
 			next;
-			mes "[King Froggie VII]";
-			mes "The answer was in the frog history book. In the old days, the great King Froggie III made a secret medicine enabling us to use a hiding skill from the snakes.";
+			mes "[Rey Ranita VII]";
+			mes "La respuesta fue en el libro de historia de ranas. En los viejos tiempos, el gran rey Froggie III hizo una medicina secreta que nos permite utilizar una habilidad oculta de las serpientes.";
 			next;
-			mes "[King Froggie VII]";
-			mes "I should have known this earlier...";
-			mes "Please get me ^FF000050 Scaled Shells^000000.";
+			mes "[Rey Ranita VII]";
+			mes "Debería haberlo sabido antes...";
+			mes "Por favor, tráeme.";
 			delitem 937,100; //Posionous_Canine
 			changequest 5002,5003;
 			set hat_2009,4;
 			next;
-			mes "[King Froggie VII]";
-			mes "It's not easy to get, but I'm sure you can do it.";
+			mes "[Rey Ranita VII]";
+			mes "No es fácil de conseguir, pero estoy seguro de que puedes hacerlo.";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		}
 	} else if (hat_2009 == 4) {
 		if (countitem(936) < 50) {
-			mes "[King Froggie VII]";
-			mes "Still here? Go and get ^FF000050 Scaled Shells^000000! Please hurry!";
+			mes "[Rey Ranita VII]";
+			mes "¿Sigues aquí? ¡Ve a por ?T0! ¡Por favor, date prisa!";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		} else {
-			mes "[King Froggie VII]";
-			mes "Excellent!";
-			mes "You're like the great King Froggie III in his young days!";
+			mes "[Rey Ranita VII]";
+			mes "¡Excelente!";
+			mes "¡Eres como el gran Rey Froggie III en sus años jóvenes!";
 			next;
-			mes "[King Froggie VII]";
-			mes "You are already the hero for our frogs! If I have a child, I would marry you up with my child.";
+			mes "[Rey Ranita VII]";
+			mes "¡Ya eres el héroe de nuestras ranas! Si tuviera un hijo, te casaría con mi hijo.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Ah... No, thanks.";
-			mes "^FF0000(Are you telling me to marry a frog???)^000000";
+			mes "Ah... No, gracias.";
+			mes "^FF0000¿Me estás diciendo que me case con un sapo???^000000";
 			next;
-			mes "[King Froggie VII]";
-			mes "Thanks to you, the population of frog has increased but we're short of food.";
+			mes "[Rey Ranita VII]";
+			mes "Gracias a ti, la población de rana ha aumentado pero no tenemos comida.";
 			next;
-			mes "[King Froggie VII]";
-			mes "The best food for us is ^FF0000Argiope^000000.";
+			mes "[Rey Ranita VII]";
+			mes "La mejor comida para nosotros es ^FF0000Argiope^000000.";
 			next;
-			mes "[King Froggie VII]";
-			mes "Now, what are you doing, our hero?";
-			mes "Go and get ^FF000050 Argiopes^000000!";
+			mes "[Rey Ranita VII]";
+			mes "Ahora, ¿qué estás haciendo, nuestro héroe?";
+			mes "¡Ve y consigue ^FF000050 Argiopes^000000!";
 			delitem 936,50; //Scales_Shell
 			set hat_2009,5;
 			changequest 5003,5004;
@@ -723,65 +724,65 @@ gef_fild07,108,161,4	script	Roda Frog#Frog_Cap	1012,1,1,{
 	} else if (hat_2009 == 5) {
 		set .@hunting, checkquest(5004,HUNTING);
 		if (.@hunting == 0 || .@hunting == 1) {
-			mes "[King Froggie VII]";
-			mes "My hero, are you going to starve us to death?";
-			mes "Go and bring us ^FF000050 Argiopes^000000!";
+			mes "[Rey Ranita VII]";
+			mes "Mi héroe, ¿nos vas a matar de hambre?";
+			mes "¡Ve y tráenos ^FF000050 Argiopes^000000!";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		} else if (.@hunting == 2) {
-			mes "[King Froggie VII]";
-			mes "I think I saw you a while ago, but now you became the hero for the frogs...";
+			mes "[Rey Ranita VII]";
+			mes "Creo que te vi hace un tiempo, pero ahora te convertiste en el héroe de las ranas...";
 			next;
-			mes "[King Froggie VII]";
-			mes "It was really lucky for me to ask you a favor.";
+			mes "[Rey Ranita VII]";
+			mes "Fue muy afortunado para mí pedirte un favor.";
 			next;
 			if (MaxWeight - Weight < 500) {
-				mes "[King Froggie VII]";
-				mes "I'd like to give you a reward, our hero. But your bag is now too heavy.";
+				mes "[Rey Ranita VII]";
+				mes "Me gustaría darte una recompensa, nuestro héroe. Pero tu bolso ahora pesa demasiado.";
 				close2;
 				donpcevent "Roda Frog#Frog_Cap::OnDisable";
 				end;
 			}
 			if (checkweight(5447,1) == 0) {
-				mes "- Wait !! -";
-				mes "- You have too many items, so it's -";
-				mes "- impossible to have more. -";
-				mes "- Come to me again -";
-				mes "- after emptying some of it. -";
+				mes "- Esperar !! -";
+				mes "- Tienes demasiados artículos, así que es -";
+				mes "- imposible tener más. -";
+				mes "- Ven a mí otra vez -";
+				mes "- después de vaciar un poco. -";
 				close;
 			}
-			mes "[King Froggie VII]";
-			mes "Frogs, do you have any objection";
-			mes "to give our hero, " + strcharinfo(0) + "";
-			mes "a Frog Hat which is one of our precious treasures?";
+			mes "[Rey Ranita VII]";
+			mes "Ranas, ¿tienen alguna objeción?";
+			mes "para darle a nuestro héroe," + strcharinfo(0) + "";
+			mes "¿un Sombrero de Rana que es uno de nuestros tesoros preciados?";
 			next;
-			mes "[Sounds from somewhere]";
-			mes "Croak...croak...";
-			mes "croooooaaaaak~~~";
-			mes "Croak croak";
+			mes "[Sonidos de algún lado]";
+			mes "Croar... croar...";
+			mes "croooooaaaaq~~~";
+			mes "croar croar";
 			next;
-			mes "[King Froggie VII]";
-			mes "Hmm, there is no objection.";
+			mes "[Rey Ranita VII]";
+			mes "Mmmm, no hay ninguna objeción.";
 			next;
-			mes "[King Froggie VII]";
-			mes "I hereby give " + strcharinfo(0) + ", our hero, this Frog Hat.";
+			mes "[Rey Ranita VII]";
+			mes "por la presente doy" + strcharinfo(0) + ", nuestro héroe, este Gorro de Rana.";
 			specialeffect2 EF_MAPPILLAR2;
 			specialeffect2 EF_BLESSING;
 			erasequest 5004;
 			set hat_2009,6;
 			getitem 5447,1; //Frog_Cap
 			next;
-			mes "[King Froggie VII]";
-			mes "You are always welcome.";
-			mes "Visit here at any time.";
+			mes "[Rey Ranita VII]";
+			mes "Siempre eres bienvenido.";
+			mes "Visita aquí en cualquier momento.";
 			close2;
 			donpcevent "Roda Frog#Frog_Cap::OnDisable";
 			end;
 		}
 	} else if (hat_2009 == 6) {
-		mes "[King Froggie VII]";
-		mes "All the frogs in the world, praise " + strcharinfo(0) + ", our eternal hero!";
+		mes "[Rey Ranita VII]";
+		mes "Todas las ranas del mundo, alabanza." + strcharinfo(0) + ", nuestro eterno héroe!";
 		emotion ET_THANKS;
 		close2;
 		donpcevent "Roda Frog#Frog_Cap::OnDisable";
@@ -810,25 +811,25 @@ OnTimer2000:
 	end;
 OnTouch:
 	if (.Active) end;
-	mes "There is a frog. What should I do?";
+	mes "Hay una rana. ¿Qué debo hacer?";
 	next;
-	switch(select("Throw it a stone.:Have a conversation.")) {
+	switch(select("Lánzale una piedra.:Ten una conversación.")) {
 	case 1:
 		donpcevent "Roda Frog#Frog_Cap::OnDisable";
-		mes "Ouch~";
+		mes "Ouch...";
 		close;
 	case 2:
 		donpcevent "Roda Frog#Frog_Cap::OnEnable";
 		if (hat_2009 > 0) {
 			emotion ET_THINK, playerattached();
 			mes "[" + strcharinfo(0) + "]";
-			mes "It's so amazing to see";
-			mes "the frog which transforms itself.";
+			mes "Es tan asombroso ver";
+			mes "la rana que se transforma a sí misma.";
 			close;
 		} else {
 			emotion ET_HUK, playerattached();
 			mes "[" + strcharinfo(0) + "]";
-			mes "Oh my.. the frog transformed into a child...";
+			mes "Madre mía... la rana se transformó en niño...";
 			close;
 		}
 	}
@@ -838,45 +839,45 @@ OnTouch:
 alberta,120,206,3	script	Alonie#Solo_Play_Box	787,{
 	if (hat_1_2009 == 0) {
 		mes "[Alonie]";
-		mes "I am an expert at playing alone.";
-		mes "I'm trying my best to play alone!";
+		mes "Soy un experto en jugar solo.";
+		mes "¡Estoy haciendo todo lo posible para jugar solo!";
 		next;
 		mes "[Alonie]";
-		mes "HuHu, Yapyap!";
-		mes "I can feel your admiration for me.";
-		mes "Wanna be my student?";
+		mes "¡HuHu, yapyap!";
+		mes "Puedo sentir tu admiración por mí.";
+		mes "¿Quieres ser mi estudiante?";
 		next;
-		switch(select("You're out of your mind!:Please let me be your disciple!")) {
+		switch(select("¡Estás fuera de tu mente!:¡Por favor, déjame ser tu discípulo!")) {
 		case 1:
 			mes "[Alonie]";
-			mes "Yes, I'm out of my mind.";
-			mes "Huhu, Yapyap!";
+			mes "Sí, he perdido la cabeza.";
+			mes "¡Huhu, yapyap!";
 			close;
 		case 2:
 			mes "[Alonie]";
-			mes "I can feel you are lack of affection. Okay!";
-			mes "Now, let's start the training!";
+			mes "Puedo sentir tu falta de cariño. ¡Bueno!";
+			mes "¡Ahora comencemos el entrenamiento!";
 			next;
 			mes "[Alonie]";
-			mes "The special training, to play alone in Sphinx Dungeon!";
-			mes "For make it";
-			mes "the fruitful training,";
-			mes "Get around and kill";
-			mes "^FF000020 Zeroms, 20 Requiems^000000!";
-			mes "Hurry!";
+			mes "¡El entrenamiento especial, para jugar solo en Esfinge Dungeon!";
+			mes "para hacerlo";
+			mes "el entrenamiento fructífero,";
+			mes "Muévete y mata";
+			mes "^FF000020 Zeroms, 20 Réquiems^000000!";
+			mes "¡Apurarse!";
 			next;
-			switch(select("What bullshit!:Let's go!")) {
+			switch(select("¡Qué tontería!:¡Vamos!")) {
 			case 1:
 				mes "[Alonie]";
-				mes "Of course, I don't care.";
-				mes "Huhu, Yapyap!";
+				mes "Por supuesto, no me importa.";
+				mes "¡Huhu, yapyap!";
 				close;
 			case 2:
 				mes "[Alonie]";
-				mes "Hurry up, my student.";
-				mes "I am so capricious";
-				mes "so I don't know what I will";
-				mes "give you as a reward!";
+				mes "Date prisa, mi estudiante.";
+				mes "soy tan caprichosa";
+				mes "así que no sé lo que haré";
+				mes "¡darte como recompensa!";
 				setquest 1100;
 				setquest 1101;
 				set hat_1_2009,1;
@@ -886,29 +887,29 @@ alberta,120,206,3	script	Alonie#Solo_Play_Box	787,{
 	} else if (hat_1_2009 == 1) {
 		if (checkquest(1100,HUNTING) == 2 && checkquest(1101,HUNTING) == 2) {
 			mes "[Alonie]";
-			mes "Already finished?";
-			mes "Good, here is the next training";
-			mes "to be a playing-alone expert!";
+			mes "¿Ya terminó?";
+			mes "Bien, aquí tenéis el próximo entrenamiento.";
+			mes "¡ser un experto en jugar solo!";
 			next;
 			mes "[Alonie]";
-			mes "The special training, to play alone at Clock Tower!";
-			mes "For make it";
-			mes "the fruitful training,";
-			mes "Get around and kill";
-			mes "^FF000040 Arclouses and 30 High Orcs^000000!";
+			mes "¡El entrenamiento especial, para jugar solo en la Torre del Reloj!";
+			mes "para hacerlo";
+			mes "el entrenamiento fructífero,";
+			mes "Muévete y mata";
+			mes "^FF000040 Arclouses y 30 Orcos Altos^000000!";
 			next;
-			switch(select("What Bullshit!:Let's go!")) {
+			switch(select("¡Qué tontería!:¡Vamos!")) {
 			case 1:
 				mes "[Alonie]";
-				mes "Of course, I don't care.";
-				mes "Huhu, Yapyap!";
+				mes "Por supuesto, no me importa.";
+				mes "¡Huhu, yapyap!";
 				close;
 			case 2:
 				mes "[Alonie]";
-				mes "Hurry up, my student.";
-				mes "I am so capricious";
-				mes "so I don't know what I will";
-				mes "give you as a reward!";
+				mes "Date prisa, mi estudiante.";
+				mes "soy tan caprichosa";
+				mes "así que no sé lo que haré";
+				mes "¡darte como recompensa!";
 				changequest 1100,1102;
 				changequest 1101,1103;
 				set hat_1_2009,2;
@@ -916,39 +917,39 @@ alberta,120,206,3	script	Alonie#Solo_Play_Box	787,{
 			}
 		} else {
 			mes "[Alonie]";
-			mes "Hmm, it's not enough.";
-			mes "Playing alone is not that easy!";
-			mes "Go and kill";
-			mes "^FF000020 Zeroms, 20 Requiems^000000!";
+			mes "Mmmm, no es suficiente.";
+			mes "Jugar solo no es tan fácil!";
+			mes "ve y mata";
+			mes "^FF000020 Zeroms, 20 Réquiems^000000!";
 			close;
 		}
 	} else if (hat_1_2009 == 2) {
 		if (checkquest(1102,HUNTING) == 2 && checkquest(1103,HUNTING) == 2) {
 			mes "[Alonie]";
-			mes "You're really good at playing alone...!";
-			mes "Are you lonely?";
-			mes "Well, here is the next training";
-			mes "to be a playing-alone expert!";
+			mes "¡Eres realmente bueno jugando solo...!";
+			mes "¿Estás solo?";
+			mes "Bueno, aquí está el próximo entrenamiento";
+			mes "¡ser un experto en jugar solo!";
 			next;
 			mes "[Alonie]";
-			mes "The special training, to play alone in Luoyang!";
-			mes "For make it";
-			mes "the fruitful training,";
-			mes "Get around and kill";
-			mes "^FF000020 Green Maidens and 50 Mao Guais^000000!";
+			mes "¡El entrenamiento especial, para jugar solo en Luoyang!";
+			mes "para hacerlo";
+			mes "el entrenamiento fructífero,";
+			mes "Muévete y mata";
+			mes "^FF000020 doncellas verdes y 50 Mao Guais^000000!";
 			next;
-			switch(select("What Bullshit!:Let's go!")) {
+			switch(select("¡Qué tontería!:¡Vamos!")) {
 			case 1:
 				mes "[Alonie]";
-				mes "Of course, I don't care.";
-				mes "Huhu, Yapyap!";
+				mes "Por supuesto, no me importa.";
+				mes "¡Huhu, yapyap!";
 				close;
 			case 2:
 				mes "[Alonie]";
-				mes "Hurry up, my student.";
-				mes "I am so capricious";
-				mes "so I don't know what I will";
-				mes "give you as a reward!";
+				mes "Date prisa, mi estudiante.";
+				mes "soy tan caprichosa";
+				mes "así que no sé lo que haré";
+				mes "¡darte como recompensa!";
 				changequest 1102,1108;
 				changequest 1103,1105;
 				set hat_1_2009,3;
@@ -956,39 +957,39 @@ alberta,120,206,3	script	Alonie#Solo_Play_Box	787,{
 			}
 		} else {
 			mes "[Alonie]";
-			mes "Hmm, It's not enough.";
-			mes "Playing alone is not that easy!";
-			mes "Go and kill";
-			mes "^FF000040 Arclouses and 30 High Orcs^000000!";
+			mes "Mmm, no es suficiente.";
+			mes "Jugar solo no es tan fácil!";
+			mes "ve y mata";
+			mes "^FF000040 Arclouses y 30 Orcos Altos^000000!";
 			close;
 		}
 	} else if (hat_1_2009 == 3) {
 		if (checkquest(1108,HUNTING) == 2 && checkquest(1105,HUNTING) == 2) {
 			mes "[Alonie]";
-			mes "Great job.";
-			mes "How lonely you are!";
-			mes "Okay, here is the last training";
-			mes "to be a real playing-alone expert!";
+			mes "Gran trabajo.";
+			mes "¡Qué solo estás!";
+			mes "Bien, aquí está el último entrenamiento";
+			mes "¡ser un verdadero experto en jugar solo!";
 			next;
 			mes "[Alonie]";
-			mes "The special training, to play alone in Amatsu Dungeon!";
-			mes "For make it";
-			mes "the fruitful training,";
-			mes "Get around and kill";
-			mes "^FF000020 The Papers and 40 Firelock Soldiers^000000!";
+			mes "El entrenamiento especial, para jugar solo en Amatsu Dungeon!";
+			mes "para hacerlo";
+			mes "el entrenamiento fructífero,";
+			mes "Muévete y mata";
+			mes "^FF000020 Los Papeles y 40 Soldados con Mosquete^000000!";
 			next;
-			switch(select("What Bullshit!:Let's go!")) {
+			switch(select("¡Qué tontería!:¡Vamos!")) {
 			case 1:
 				mes "[Alonie]";
-				mes "Of course, I don't care.";
-				mes "huhu, Yapyap!";
+				mes "Por supuesto, no me importa.";
+				mes "huhu, ¡Yapyap!";
 				close;
 			case 2:
 				mes "[Alonie]";
-				mes "Hurry up, my student!";
-				mes "I am so capricious";
-				mes "so I don't know what I will";
-				mes "give you as a reward!";
+				mes "¡Date prisa, mi estudiante!";
+				mes "soy tan caprichosa";
+				mes "así que no sé lo que haré";
+				mes "¡darte como recompensa!";
 				changequest 1108,1106;
 				changequest 1105,1107;
 				set hat_1_2009,4;
@@ -996,30 +997,30 @@ alberta,120,206,3	script	Alonie#Solo_Play_Box	787,{
 			}
 		} else if (checkquest(1104,HUNTING) == 2 && checkquest(1105,HUNTING) == 2) {
 			mes "[Alonie]";
-			mes "Great job.";
-			mes "How lonely you are!";
-			mes "Okay, here is the last training";
-			mes "to be a real playing-alone expert!";
+			mes "Gran trabajo.";
+			mes "¡Qué solo estás!";
+			mes "Bien, aquí está el último entrenamiento";
+			mes "¡ser un verdadero experto en jugar solo!";
 			next;
 			mes "[Alonie]";
-			mes "The special training, to play alone in Amatsu Dungeon!";
-			mes "For make it";
-			mes "the fruitful training,";
-			mes "Get around and kill";
-			mes "^FF000020 The Papers and 40 Firelock Soldiers^000000!";
+			mes "El entrenamiento especial, para jugar solo en Amatsu Dungeon!";
+			mes "para hacerlo";
+			mes "el entrenamiento fructífero,";
+			mes "Muévete y mata";
+			mes "^FF000020 Los Papeles y 40 Soldados con Mosquete^000000!";
 			next;
-			switch(select("What Bullshit!:Let's go!")) {
+			switch(select("¡Qué tontería!:¡Vamos!")) {
 			case 1:
 				mes "[Alonie]";
-				mes "Of course, I don't care.";
-				mes "huhu, Yapyap!";
+				mes "Por supuesto, no me importa.";
+				mes "huhu, ¡Yapyap!";
 				close;
 			case 2:
 				mes "[Alonie]";
-				mes "Hurry up, my student!";
-				mes "I am so capricious";
-				mes "so I don't know what I will";
-				mes "give you as a reward!";
+				mes "¡Date prisa, mi estudiante!";
+				mes "soy tan caprichosa";
+				mes "así que no sé lo que haré";
+				mes "¡darte como recompensa!";
 				changequest 1104,1106;
 				changequest 1105,1107;
 				set hat_1_2009,4;
@@ -1027,10 +1028,10 @@ alberta,120,206,3	script	Alonie#Solo_Play_Box	787,{
 			}
 		} else {
 			mes "[Alonie]";
-			mes "Hmm, It's not enough.";
-			mes "Playing alone is not that easy!";
-			mes "Go and kill";
-			mes "^FF000020 Green Maidens and 50 Mao Guais^000000!";
+			mes "Mmm, no es suficiente.";
+			mes "Jugar solo no es tan fácil!";
+			mes "ve y mata";
+			mes "^FF000020 doncellas verdes y 50 Mao Guais^000000!";
 			if (checkquest(1104,HUNTING) == 1) {
 				erasequest 1104;
 				setquest 1108;
@@ -1040,19 +1041,19 @@ alberta,120,206,3	script	Alonie#Solo_Play_Box	787,{
 	} else if (hat_1_2009 == 4) {
 		if (MaxWeight - Weight < 300) {
 			mes "[Alonie]";
-			mes "Playing outside with this heavy bag?";
-			mes "You are the real";
-			mes "expert to play alone!";
+			mes "¿Jugando afuera con esta bolsa pesada?";
+			mes "Eres el verdadero";
+			mes "¡experto para jugar solo!";
 			next;
 			mes "[Alonie]";
-			mes "If you want the reward, empty your bag, first!";
+			mes "Si quieres la recompensa, ¡primero vacía tu bolsa!";
 			close;
 		}
 		if (checkquest(1106,HUNTING) == 2 && checkquest(1107,HUNTING) == 2) {
 			mes "[Alonie]";
-			mes "Finally you did it.";
-			mes "My affection-lacked student!";
-			mes "This is the end of your training!";
+			mes "Finalmente lo hiciste.";
+			mes "¡Mi alumna carente de cariño!";
+			mes "¡Este es el final de tu entrenamiento!";
 			next;
 			if (gettime(DT_HOUR) < 12) {
 				set .@item,5448; //Solo_Play_Box1
@@ -1063,24 +1064,24 @@ alberta,120,206,3	script	Alonie#Solo_Play_Box	787,{
 			}
 			if (checkweight(.@item,1) == 0) {
 				mes "[Alonie]";
-				mes "Playing outside with this heavy bag?";
-				mes "You are the real";
-				mes "expert to play alone!";
+				mes "¿Jugando afuera con esta bolsa pesada?";
+				mes "Eres el verdadero";
+				mes "¡experto para jugar solo!";
 				next;
 				mes "[Alonie]";
-				mes "If you want the reward, empty your bag, first!";
+				mes "Si quieres la recompensa, ¡primero vacía tu bolsa!";
 				close;
 			}
 			mes "[Alonie]";
-			mes "Here! The solo play box";
-			mes "the most effective at " + .@time$ + "!";
-			mes "After putting on this box,";
-			mes "you're the best lonely being!";
+			mes "¡Aquí! La caja de juego en solitario";
+			mes "el más eficaz en" + .@time$ + "!";
+			mes "Después de poner esta caja,";
+			mes "¡Eres el mejor ser solitario!";
 			next;
 			mes "[Alonie]";
 			emotion ET_BEST;
-			mes "Fight back your tears!";
-			mes "Huhu, Yapyap!";
+			mes "¡Lucha contra tus lágrimas!";
+			mes "¡Huhu, yapyap!";
 			completequest 1106;
 			completequest 1107;
 			set hat_1_2009,5;
@@ -1088,19 +1089,19 @@ alberta,120,206,3	script	Alonie#Solo_Play_Box	787,{
 			close;
 		} else {
 			mes "[Alonie]";
-			mes "Hmmm, It's not enough.";
-			mes "Playing alone is not that easy thing!";
-			mes "Go and kill";
-			mes "^FF000020 The Papers and 40 Firelock Soldiers^000000!";
+			mes "Mmmm, no es suficiente.";
+			mes "Jugar solo no es tan fácil!";
+			mes "ve y mata";
+			mes "^FF000020 Los Papeles y 40 Soldados con Mosquete^000000!";
 			close;
 		}
 	} else if (hat_1_2009 == 5) {
 		mes "[Alonie]";
-		mes "I am the playing-alone expert.";
-		mes "Always trying my best to play alone!";
+		mes "Soy el experto en jugar solo.";
+		mes "¡Siempre haciendo lo mejor que puedo para jugar solo!";
 		next;
 		mes "[Alonie]";
-		mes "Huhu, Yapyap!";
+		mes "¡Huhu, yapyap!";
 		close;
 	}
 	end;

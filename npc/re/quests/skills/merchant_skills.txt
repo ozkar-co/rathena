@@ -5,78 +5,79 @@
 //- NPC for skills Pushcart Decoration.
 //===== Changelogs: ==========================================
 //= 1.0 First version. [Capuche]
+//= Spanish translation (OzRo).
 //============================================================
 
-alberta,47,37,5	script	Cart Remodel Expert	4_M_REPAIR,{
+alberta,47,37,5	script	Experto Remodelar	4_M_REPAIR,{
 	.@max_skill_lvl = 1;
 	if (cart_remodel == 0) {
 		mes "[Jason]";
-		mes "The original pushcart is beautiful!";
+		mes "¡El carro original es hermoso!";
 		next;
 		mes "[Jason]";
-		mes "The solid grey color pushcart.";
+		mes "El coche de color gris sólido.";
 		next;
 		mes "[Jason]";
-		mes "I can remodel it into new cute designs.";
+		mes "Puedo remodelarlo en nuevos diseños lindos.";
 		next;
-		switch( select( "What is Pushcart Decoration?", "Learn Pushcart Decoration", "End Dialog" ) ) {
+		switch( select( "¿Qué es la decoración de carritos de mano?", "Aprende a decorar carritos de mano", "Terminar diálogo" ) ) {
 		case 1:
 			mes "[Jason]";
-			mes "I would like to completely remodel the poor pushcart.";
+			mes "Me gustaría remodelar completamente el pobre carrito de mano.";
 			next;
 			mes "[Jason]";
-			mes "A little remodel isn't enough, don't you agree?";
+			mes "Una pequeña remodelación no es suficiente, ¿no crees?";
 			next;
 			mes "[Jason]";
-			mes "Therefore I have invented some new designs.";
+			mes "Por lo tanto he inventado algunos nuevos diseños.";
 			next;
 			mes "[Jason]";
-			mes "It is cute and refreshing!";
+			mes "¡Es lindo y refrescante!";
 			close;
 		case 2:
 			if (BaseClass != Job_Merchant) {
 				mes "[Jason]";
-				mes "Why do you want learn Pushcart Decoration? Don't disturb me!";
+				mes "¿Por qué quieres aprender decoración de carretillas? ¡No me molestes!";
 				close;
 			}
 			if (countitem(6606) == 0) {
 				mes "[Jason]";
-				mes "It is difficult to learn the Pushcart Decoration.";
+				mes "Es difícil aprender la decoración del carrito de mano.";
 				next;
 				mes "[Jason]";
-				mes "I will teach you if you bring the ^3131FFCute Cart Remodel Coupon^000000 to me.";
+				mes "Te enseñaré si me traes el ^3131FFCute Cart Remodel Coupon^000000.";
 				close;
 			}
 			mes "[Jason]";
-			mes "You have brought the Cute Cart Remodel Coupon. Are you sure you want to learn Pushcart Decoration?";
+			mes "Trajiste el Cupón de Remodelación del Carrito Lindo. ¿Estás seguro de que quieres aprender Decoración de Carritos?";
 			next;
-			if (select("YES", "NO") == 2) {
+			if (select("SÍ", "NO") == 2) {
 				mes "[Jason]";
-				mes "Come again after you have changed your mind!";
+				mes "¡Vuelve después de haber cambiado de opinión!";
 				close;
 			}
 			mes "[Jason]";
-			mes "Alright! Follow me.";
+			mes "¡Está bien! Sígueme.";
 			next;
 			mes "[Jason]";
-			mes "This design";
-			mes "needs to catch the pushcart...";
+			mes "Este diseño";
+			mes "necesita alcanzar el carrito de mano...";
 			next;
 			mes "[Jason]";
-			mes "This design";
-			mes "needs to catch the pushcart.";
-			mes "Then add this....";
+			mes "Este diseño";
+			mes "necesita alcanzar el carrito.";
+			mes "Entonces agrega esto...";
 			mes "...";
 			next;
 			mes "[Jason]";
-			mes "You are a genius! You have learned it!";
+			mes "¡Eres un genio! ¡Lo has aprendido!";
 			next;
 			mes "[Jason]";
-			mes "Now is your turn to do it.";
-			mes "Press Alt+S to change your pushcart!";
+			mes "Ahora es tu turno de hacerlo.";
+			mes "Presione Alt+S para cambiar su cochecito!";
 			next;
 			mes "[Jason]";
-			mes "This is the new cute design pushcart. You are one of our family now...!";
+			mes "Este es el nuevo coche de diseño lindo. ¡Ahora eres una de nuestras familias!";
 			delitem 6606,1;	// P_Cart_C
 			cart_remodel = 1;
 			skill "MC_CARTDECORATE",1,SKILL_PERM;
@@ -86,67 +87,67 @@ alberta,47,37,5	script	Cart Remodel Expert	4_M_REPAIR,{
 		}
 	}
 	mes "[Jason]";
-	mes "Have you decorated the pushcart?";
+	mes "¿Has decorado el carrito?";
 	next;
-	switch( select( "Is there more to learn?", "I forgot how to decorate my pushcart" ) ) {
+	switch( select( "¿Hay más que aprender?", "Olvidé cómo decorar mi carrito." ) ) {
 	case 1:
 		if (cart_remodel == .@max_skill_lvl) {
 			mes "[Jason]";
-			mes "No. I am still exploring new designs. I will teach you once I have learned it.";
+			mes "No. Todavía estoy explorando nuevos diseños. Te enseñaré una vez que lo haya aprendido.";
 			close;
 		}
 		mes "[Jason]";
-		mes "I have something to teach, do you want to learn?";
+		mes "Tengo algo que enseñar, ¿quieres aprender?";
 		next;
 		mes "[Jason]";
-		mes "I need a ^3131FFCute Cart Remodel Coupon^000000.";
+		mes "Necesito un ^3131FFCute Cart Remodel Coupon^000000.";
 		next;
-		if (select("I want to learn", "No") == 2) {
+		if (select("quiero aprender", "No") == 2) {
 			mes "[Jason]";
-			mes "You can come back anytime.";
+			mes "Puedes regresar en cualquier momento.";
 			close;
 		}
 		if (countitem(6606) < 0) {
 			mes "[Jason]";
-			mes "You don't have any Cute Cart Remodel Coupon?";
+			mes "¿No tienes ningún cupón para remodelar Cute Cart?";
 			close;
 		}
 		mes "[Jason]";
-		mes "Ok, let's begin!";
+		mes "¡Bien, empecemos!";
 		next;
 		mes "[Jason]";
-		mes "Doing it like this is better.";
-		mes "Do that like this as well...";
+		mes "Hacerlo así es mejor.";
+		mes "Hazlo así también...";
 		next;
 		mes "[Jason]";
 		mes "....";
-		mes "Let's do it!";
+		mes "¡Vamos a hacerlo!";
 		next;
 		mes "[Jason]";
-		mes "I have taught you the skill, you can try it now.";
+		mes "Te he enseñado la habilidad, puedes probarla ahora.";
 		delitem 6606,1;	// P_Cart_C
 		cart_remodel++;
 		skill "MC_CARTDECORATE", cart_remodel ,SKILL_PERM;
 		close;
 	case 2:
 		mes "[Jason]";
-		mes "Oh? Let me see.";
+		mes "¿Oh? Déjeme ver.";
 		next;
 		if (BaseClass != Job_Merchant) {
 			mes "[Jason]";
-			mes "Please come again after you can use the pushcart!";
+			mes "¡Por favor, vuelve después de que puedas usar el cochecito!";
 			close;
 		}
 		mes "[Jason]";
-		mes "Do you not remember what I have taught you?";
-		mes "I have taught you this method.";
+		mes "¿No recuerdas lo que te he enseñado?";
+		mes "Te he enseñado este método.";
 		next;
 		mes "[Jason]";
-		mes "You have forgotten?";
-		mes "Let's recall now!";
+		mes "¿Has olvidado?";
+		mes "¡Recordemos ahora!";
 		next;
 		mes "[Jason]";
-		mes "Think carefully, you will remember it again.";
+		mes "Piensa con cuidado, lo recordarás de nuevo.";
 		skill "MC_CARTDECORATE",1,SKILL_PERM;
 		close;
 	}
