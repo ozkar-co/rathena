@@ -13,21 +13,21 @@
 //============================================================ 
 
 -	script	::Airship_Staff_izlude	-1,{
-	mes "[Airship Staff]";
-	mes "Welcome! Would you like";
-	mes "to board the Airship that";
-	mes "departs on the flight which stops";
-	mes "in Juno and Rachel?";
+	mes "[Personal de la Aeronave]";
+	mes "¡Bienvenido! ¿Te gustaría";
+	mes "abordar la Aeronave que";
+	mes "parte en el vuelo con escalas";
+	mes "en Juno y Rachel?";
 	next;
-	if (select("Board the Airship to Juno/Rachel.:Cancel.") == 1) {
-		mes "[Airship Staff]";
-		mes "The boarding fee is";
-		mes "1,200 zeny. However, this";
-		mes "charged is waived if you use";
-		mes "a Free Ticket for Airship. Now,";
-		mes "would you still like to board?";
+	if (select("Abordar la Aeronave a Juno/Rachel.:Cancelar.") == 1) {
+		mes "[Personal de la Aeronave]";
+		mes "La tarifa de abordaje es";
+		mes "de 1,200 zeny. Sin embargo,";
+		mes "esta tarifa se omite si usas";
+		mes "un Boleto Gratis de Aeronave. Ahora,";
+		mes "¿aún quieres abordar?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("Sí:No") == 1) {
 			if (countitem(7311) > 0) {
 				delitem 7311,1; //Free_Flying_Ship_Ticket
 				warp "airplane_01",244,58;
@@ -38,16 +38,16 @@
 				warp "airplane_01",244,58;
 				end;
 			}
-			mes "[Airship Staff]";
-			mes "I'm sorry, but you don't";
-			mes "have 1,200 zeny to pay";
-			mes "for the boarding fee.";
+			mes "[Personal de la Aeronave]";
+			mes "Lo siento, pero no";
+			mes "tienes 1,200 zeny para pagar";
+			mes "la tarifa de abordaje.";
 			close;
 		}
 	}
-	mes "[Airship Staff]";
-	mes "Thank you and";
-	mes "please come again.";
-	mes "Have a good day~";
+	mes "[Personal de la Aeronave]";
+	mes "Gracias y";
+	mes "vuelve pronto.";
+	mes "Que tengas un buen día~";
 	close;
 }
