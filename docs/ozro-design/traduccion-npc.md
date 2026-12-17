@@ -1,6 +1,62 @@
 # Traducción / voz de NPCs OzRo (nota de proyecto)
 
-Estado: **en curso** — reglas para escribir o revisar diálogos custom. No es inventario de lo hecho.
+Estado: **en curso** — reglas + estrategia de trabajo.  
+**No** es inventario de lo hecho: no listar ciudades/archivos “ya / falta”.
+
+## Estrategia
+
+### Unidad de trabajo: paquete de ciudad
+
+Un PR = **una ciudad** (o un hub chico tipo Prontera+Izlude si conviene).  
+El paquete es lo que el jugador lee **estando en esa ciudad**:
+
+| Pieza | Path típico |
+|-------|-------------|
+| NPCs de pueblo | `npc/cities/<ciudad>.txt` |
+| Overrides RE | `npc/re/cities/<ciudad>.txt` (si existe) |
+| Guías | `npc/re/guides/guides_<ciudad>.txt` |
+| Quests ancladas | `npc/quests/quests_<ciudad>.txt` y/o `npc/re/quests/quests_<ciudad>.txt` |
+| Aeropuerto local | `npc/airports/<ciudad>.txt` / `npc/re/airports/…` si aplica |
+
+**Fuera del paquete:** `warps/`, `mobs/`, `mapflag/`, `trash_bin/` (sin diálogo jugable o fuera de alcance).
+
+Cómo saber si falta algo **sin checklist:** abrís el paquete; si el diálogo ya está en español, no se toca. La verdad es el archivo + el juego.
+
+### Orden de oleadas (exposición, no backlog)
+
+No tachar ciudades aquí. El orden es por **dónde pasa el jugador primero**:
+
+1. **Hubs de arranque** — Prontera, Izlude, Payon, Geffen, Morocc, Alberta  
+2. **Mid clásico** — Aldebaran, Juno, Comodo, Lutie, Umbala, Niflheim, …  
+3. **Quest-heavy** — Lighthalzen, Einbroch/Einbech, Rachel, Veins, Hugel, Moscovia, …  
+4. **RE late** — Malaya, Mora, Dewata, Dicastes, Eclage, Malangdo, Rockridge, …
+
+Si un paquete se dispara (p. ej. Lighthalzen / Eclage / Moscovia: miles de `mes` en quests), **partir el PR**:
+
+1. ambiente: `cities` + `guides` (+ airport)  
+2. `quests_*` de esa ciudad
+
+### Después: sueltos
+
+Cuando los hubs y el mid estén cubiertos (o en PRs aparte si urge), revisar lo que **no** cuelga de un `quests_<ciudad>`:
+
+| Cubo | Ejemplos |
+|------|----------|
+| Servicios globales | `kafras/`, airports multi-ciudad, inns/refine en `merchants/` |
+| Other | `npc/other/`, `npc/re/other/` (carteles/Eden ya van por su propio PR cuando toque) |
+| Jobs | `npc/jobs/`, `npc/re/jobs/` (+ idea [17](./17-quests-de-job.md)) |
+| Quests episódicas | seals, Sign, Kiel, `quests_13_*`, arcos sin ciudad dueña |
+| Instances | `npc/instances/`, `npc/re/instances/` |
+| Custom OzRo | `npc/custom/ozro/` — casi todo ya ES; solo nuevos |
+
+### Volumen (orden de magnitud)
+
+Para dimensionar PRs, no para llevar cuenta:
+
+- Paquetes de ciudad (cities + guides + quests ancladas): del orden de **~10⁵** líneas `mes` en total.  
+- Hubs chicos (Izlude / Payon / Geffen): cientos–~1k `mes`. Prontera ~3k.  
+- Monstruos (LHZ, Eclage, Moscovia, Hugel, Ein*): varios miles a ~10k `mes` → partir.  
+- Sueltos gordos: jobs ~25k, episódicas ~30k, other ~10k, instances ~10k, merchants ~8k.
 
 ## Voz
 
