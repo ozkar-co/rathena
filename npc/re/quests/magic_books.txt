@@ -1,5 +1,6 @@
 //===== rAthena Script ======================================= 
 //= Magic Book Seller
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ================================================== 
 //= Masao, Muad_Dib (translation)
 //===== Current Version: ===================================== 
@@ -23,520 +24,520 @@
 
 // Main Quest :: war_book
 //============================================================
-geffen_in,176,105,4	script	Master Velofos	1_M_WIZARD,{
+geffen_in,176,105,4	script	Maestro Velofos	1_M_WIZARD,{
 	if (checkweight(1201,1) == 0) {
-		mes "You're carrying too many items. Please make some room in your bag first.";
+		mes "Estás llevando demasiados objetos. Por favor, haz algo de espacio en tu bolsa primero.";
 		close;
 	}
 	if ((MaxWeight - Weight) < 1000) {
-		mes "You're overweight with items. Please lose some item weight first.";
+		mes "Estás sobrecargado de objetos. Por favor, reduce primero el peso de los objetos.";
 		close;
 	}
 	if ((Upper == 2) && (Class != Job_Baby_Warlock)) {
-		mes "[Master Velofos]";
-		mes "What are you, a baby?";
-		mes "I'm not here to babysit. Get lost!";
+		mes "[Maestro Velofos]";
+		mes "¿Qué eres, un bebé?";
+		mes "No estoy aquí para hacer de niñera. ¡Lárgate!";
 		close;
 	}
 	if ((eaclass()&EAJ_THIRDMASK)!=EAJ_WARLOCK) {
-		mes "[Master Velofos]";
-		mes "Ha ha, are you also seeking new knowledge?";
+		mes "[Maestro Velofos]";
+		mes "Ja ja, ¿también estás buscando nuevos conocimientos?";
 		next;
-		mes "[Master Velofos]";
-		mes "I'm sorry, but my knowledge doesn't concern you.";
+		mes "[Maestro Velofos]";
+		mes "Lo siento, pero mi conocimiento no te concierne.";
 		close;
 	}
 	if (getskilllv(2230) < 1) {
-		mes "[Master Velofos]";
-		mes "Well, you've met all the qualifications except one: you need the Release spell.";
+		mes "[Maestro Velofos]";
+		mes "Bueno, has cumplido con todas las cualificaciones excepto una: necesitas el hechizo Liberar.";
 		next;
-		mes "[Master Velofos]";
-		mes "Learn the spell first. I've got so many things to tell you.";
+		mes "[Maestro Velofos]";
+		mes "Aprende el hechizo primero. Tengo tantas cosas que contarte.";
 		close;
 	}
-	mes "[Master Velofos]";
-	mes "Welcome, my friend.";
-	mes "Congratulations on entering a brand new world of magic.";
+	mes "[Maestro Velofos]";
+	mes "Bienvenido, mi amigo.";
+	mes "Felicitaciones por entrar en un nuevo mundo de magia.";
 	next;
-	mes "[Master Velofos]";
-	mes "We magic practitioners are always thirsty for new knowledge and power.";
+	mes "[Maestro Velofos]";
+	mes "Nosotros, los practicantes de magia, siempre estamos sedientos de nuevo conocimiento y poder.";
 	next;
-	mes "[Master Velofos]";
-	mes "We endure great hardship and pain to achieve what we want. When we finally do, the sense of accomplishment defies description. That's why both you and I have chosen the way of magic.";
+	mes "[Maestro Velofos]";
+	mes "Soportamos grandes dificultades y dolor para lograr lo que queremos. Cuando finalmente lo conseguimos, la sensación de logro no tiene descripción. Por eso tanto tú como yo hemos elegido el camino de la magia.";
 	next;
-	mes "[Master Velofos]";
-	mes "By the way, what brings you to me today?";
+	mes "[Maestro Velofos]";
+	mes "Por cierto, ¿qué me trae hoy?";
 	next;
-	switch (select("Nothing.:Do you know the Reading Spell Book?:What's the Freezing Spell?:Can I have a Magic Book?:Can I use the Reading Spell Book without the Freezing Spell?:About the Ultimate Magic Book")) {
+	switch (select("Nada.:¿Conoces el libro de lectura?:¿Qué es el Hechizo de Congelación?:¿Puedo tener un libro mágico?:¿Puedo usar el libro de lectura sin el Freezing Spell?:Acerca del Libro Mágico Último")) {
 	case 1:
-		mes "[Master Velofos]";
-		mes "Hah! You're silly.";
+		mes "[Maestro Velofos]";
+		mes "¡Ja! Eres tonto.";
 		close;
 	case 2:
-		mes "[Master Velofos]";
-		mes "Reading Spell Book literally means 'read a spell book.' Do you know how to use Magic Books?";
+		mes "[Maestro Velofos]";
+		mes "Leer un libro de hechizos literalmente significa 'leer un libro de hechizos'. ¿Sabes cómo usar libros de magia?";
 		next;
-		switch (select("Yes, I do.:No, I don't.")) {
+		switch (select("Sí, lo hago.:No, no lo hago.")) {
 		case 1:
-			mes "[Master Velofos]";
-			mes "Well then, you don't need an additional lecture.";
+			mes "[Maestro Velofos]";
+			mes "Entonces, no necesitas una clase adicional.";
 			close;
 		case 2:
-			mes "[Master Velofos]";
-			mes "Magic Books are an advanced type of magic scroll. While spells on scrolls disappear after one use, the ones in Magic Books can be cast multiple times.";
+			mes "[Maestro Velofos]";
+			mes "Los Libros Mágicos son un tipo avanzado de pergamino mágico. Mientras que los hechizos en los pergaminos desaparecen después de un uso, los que están en los Libros Mágicos se pueden lanzar múltiples veces.";
 			next;
-			mes "[Master Velofos]";
-			mes "Let's compare a spell on a scroll to a wire. When the wire is used to open a door or do something else, it's bent and crushed, losing its original shape. A spell from a Magic Book is more like a shape memory alloy.";
+			mes "[Maestro Velofos]";
+			mes "Comparémos un hechizo en un pergamino con un alambre. Cuando se usa el alambre para abrir una puerta o hacer otra cosa, se dobla y se aplasta, perdiendo su forma original. Un hechizo de un Libro Mágico es más como una aleación con memoria de forma.";
 			next;
-			mes "[Master Velofos]";
-			mes "Huh, don't you now what shape memory alloy is? Eh, just remember this: a wire made from shape memory alloy restores its shape over time.";
+			mes "[Maestro Velofos]";
+			mes "¿Eh, no sabes lo que es una aleación con memoria de forma? Eh, solo recuerda esto: un alambre hecho de aleación con memoria de forma recupera su forma con el tiempo.";
 			next;
-			mes "[Master Velofos]";
-			mes "Like the alloy, a spell on a Magic Book remains after a use, although reusing the spell has a downtime for its restoration.";
+			mes "[Maestro Velofos]";
+			mes "Al igual que la aleación, un hechizo en un Libro Mágico permanece después de un uso, aunque reutilizar el hechizo tiene un tiempo de recuperación para su restauración.";
 			next;
-			mes "[Master Velofos]";
-			mes "...Oh, I didn't mean to talk for too long. Anyways, you can use Magic Books to cast spells that you've learned. Its concept is different from normal spells.";
+			mes "[Maestro Velofos]";
+			mes "...Oh, no era mi intención hablar mucho tiempo. De todos modos, puedes usar Libros Mágicos para lanzar hechizos que hayas aprendido. Su concepto es diferente al de los hechizos normales.";
 			next;
-			select("What's the difference?");
-			mes "[Master Velofos]";
-			mes "Why do you have to write your existing spells in Magic Books, you asked?";
+			select("¿Cuál es la diferencia?");
+			mes "[Maestro Velofos]";
+			mes "¿Por qué tienes que escribir tus hechizos existentes en los Libros de Magia, preguntaste?";
 			next;
-			mes "[Master Velofos]";
-			mes "That's a good question. It's related to Magic Binding.";
+			mes "[Maestro Velofos]";
+			mes "Esa es una buena pregunta. Está relacionada con la Unión Mágica.";
 			next;
-			mes "[Master Velofos]";
-			mes "You already learned Release, which allows you to hold the energy of the four different elements before the actual casting. Magic Binding is similar to Release.";
+			mes "[Maestro Velofos]";
+			mes "Ya aprendiste Liberación, que te permite retener la energía de los cuatro elementos diferentes antes del lanzamiento real. Vinculación Mágica es similar a Liberación.";
 			next;
-			mes "[Master Velofos]";
-			mes "Since you've learned Release, you're capable of using Magic Binding as well. Well, let's talk about that later.";
+			mes "[Maestro Velofos]";
+			mes "Ya que has aprendido Liberación, también eres capaz de usar Vinculación Mágica. Bueno, hablemos de eso más tarde.";
 			next;
-			mes "[Master Velofos]";
-			mes "You know how to hold an existing spell, and then cast it at a desired timing via Release.";
+			mes "[Maestro Velofos]";
+			mes "Sabes cómo mantener un hechizo existente y luego lanzarlo en el momento deseado mediante Liberar.";
 			next;
-			mes "[Master Velofos]";
-			mes "Carrying the globes of the four elements is also related to Magic Binding.";
+			mes "[Maestro Velofos]";
+			mes "Llevar los globos de los cuatro elementos también está relacionado con Magic Binding.";
 			next;
-			mes "[Master Velofos]";
-			mes "As you know, the four elements are Fire, Water, Wind, and Earth. Being able to employ them freely is the essential principle of magic.";
+			mes "[Maestro Velofos]";
+			mes "Como saben, los cuatro elementos son Fuego, Agua, Viento y Tierra. Ser capaz de emplearlos libremente es el principio esencial de la magia.";
 			next;
-			mes "[Master Velofos]";
-			mes "We Humans use torches to keep fire, fans to blow wind, and bowls to hold water. We also use clay to make earthenware.";
+			mes "[Maestro Velofos]";
+			mes "Nosotros los humanos usamos antorchas para mantener el fuego, abanicos para mover el aire y cuencos para contener agua. También usamos arcilla para hacer cerámica.";
 			next;
-			mes "[Master Velofos]";
-			mes "Those activities may differ from magic, but both are the same in the sense of employing the four elements.";
+			mes "[Maestro Velofos]";
+			mes "Esas actividades pueden diferir de la magia, pero ambas son iguales en el sentido de emplear los cuatro elementos.";
 			next;
-			mes "[Master Velofos]";
-			mes "When you use complex magic spells to summon a storm, drop lightning, or burn an area, that consumes a lot of your energy, both physically and mentally.";
+			mes "[Maestro Velofos]";
+			mes "Cuando usas hechizos mágicos complejos para invocar una tormenta, lanzar rayos o quemar un área, eso consume mucha de tu energía, tanto física como mentalmente.";
 			next;
-			mes "[Master Velofos]";
-			mes "When you fail to bind such powerful magic spells or fail to control them, you can receive irreparable damage to your mind and body.";
+			mes "[Maestro Velofos]";
+			mes "Cuando no logras encadenar con éxito hechizos tan poderosos o no logras controlarlos, puedes recibir daños irreparables en tu mente y cuerpo.";
 			next;
-			mes "[Master Velofos]";
-			mes "That's why we use Magic Books to reduce that burden. It helps summon pre-cast spells while you're focusing on binding their magic power.";
+			mes "[Maestro Velofos]";
+			mes "Es por eso que usamos Libros Mágicos para reducir esa carga. Ayuda a invocar hechizos ya preparados mientras te concentras en enlazar su poder mágico.";
 			next;
-			mes "[Master Velofos]";
-			mes "There's one downside though: Magic Books cannot be used for spells that you haven't learned.";
+			mes "[Maestro Velofos]";
+			mes "Sin embargo, hay un inconveniente: los Libros Mágicos no se pueden usar para hechizos que no hayas aprendido.";
 			next;
-			mes "[Master Velofos]";
-			mes "As I said earlier, spells in Magic Books tend to go back to what they are.";
+			mes "[Maestro Velofos]";
+			mes "Como dije antes, los hechizos en Libros Mágicos tienden a volver a lo que son.";
 			next;
-			mes "[Master Velofos]";
-			mes "That said, as a Circler, you cannot change or create spells in Magic Books.";
+			mes "[Maestro Velofos]";
+			mes "Dicho esto, como Circler, no puedes cambiar ni crear hechizos en los Libros de Magia.";
 			next;
-			mes "[Master Velofos]";
-			mes "Even if you create one, its power will be beyond your capacity.";
+			mes "[Maestro Velofos]";
+			mes "Incluso si tú crea uno, su poder estará más allá de su capacidad.";
 			next;
-			mes "[Master Velofos]";
-			mes "In order to use the Reading Spell Book, you must learn the Freezing Spell to bind magic.";
+			mes "[Maestro Velofos]";
+			mes "Para usar el Libro de Hechizos de Lectura, debes aprender el Hechizo de Congelación para enlazar la magia.";
 			close;
 		}
 	case 3:
-		mes "[Master Velofos]";
-		mes "The Freezing Spell is used for Magic Binding. It helps you to insert a magic spell to a circle.";
+		mes "[Maestro Velofos]";
+		mes "El Hechizo de Congelación se utiliza para la Unión Mágica. Te ayuda a insertar un hechizo en un círculo.";
 		next;
-		mes "[Master Velofos]";
-		mes "Circles of magic work organically with each other. When you use the Freezing Spell to bind a spell, the spell won't activate until you cast the release spell.";
+		mes "[Maestro Velofos]";
+		mes "Círculos de trabajo mágico orgánicamente entre sí. Cuando utilices el Freezing Spell para atar un hechizo, el hechizo no se activará hasta que eches el hechizo de liberación.";
 		next;
-		mes "[Master Velofos]";
-		mes "Of course, binding a spell continuously consumes your mana, but it consumes less mana than conventional magic spells.";
+		mes "[Maestro Velofos]";
+		mes "Por supuesto, vincular un hechizo consume continuamente tu maná, pero consume menos maná que los hechizos mágicos convencionales.";
 		next;
-		mes "[Master Velofos]";
-		mes "Magic Binding becomes more difficult when you use more powerful magic spells.";
+		mes "[Maestro Velofos]";
+		mes "La Vinculación Mágica se vuelve más difícil cuando usas hechizos más poderosos.";
 		next;
-		mes "[Master Velofos]";
-		mes "For weak spells, you can bind two to three of them with your circle. For more powerful spells, maybe one or two is possible.";
+		mes "[Maestro Velofos]";
+		mes "Para hechizos débiles, puedes vincular dos o tres de ellos con tu círculo. Para hechizos más poderosos, tal vez uno o dos sea posible.";
 		next;
-		mes "[Master Velofos]";
-		mes "That all depends on your ability to control your spells. You'll have to try and experience Magic Binding after you first learn it to really understand.";
+		mes "[Maestro Velofos]";
+		mes "Todo depende de tu capacidad para controlar tus hechizos. Tendrás que intentar y experimentar la Vinculación Mágica después de aprenderla por primera vez para realmente entenderla.";
 		close;
 	case 4:
-		mes "[Master Velofos]";
-		mes "I'm sorry, but I only have Magic Books for beginners, but they're obviously not suitable for you. Do you still want one?";
+		mes "[Maestro Velofos]";
+		mes "Lo siento, pero solo tengo Libros Mágicos para principiantes, aunque obviamente no son adecuados para ti. ¿Aún quieres uno?";
 		next;
-		switch (select("Sure thing.:Where can I find advanced books?")) {
+		switch (select("Claro.:¿Dónde puedo encontrar libros avanzados?")) {
 		case 1:
-			mes "[Master Velofos]";
-			mes "Please go talk to [Lea] in the Archive. Tell her that you need one of the Magic Books that I've stored in there.";
+			mes "[Maestro Velofos]";
+			mes "Por favor, ve a hablar con [Lea] en el Archivo. Dile que necesitas uno de los Libros Mágicos que he guardado allí.";
 			next;
-			mes "[Master Velofos]";
-			mes "For your information, she won't give it to you without anything in return. Expect her to ask you for something!";
+			mes "[Maestro Velofos]";
+			mes "Para tu información, ella no te lo dará sin recibir nada a cambio. ¡Espera que te pida algo!";
 			if (wm_book < 1) set wm_book, 1;
 			close;
 		case 2:
-			mes "[Master Velofos]";
-			mes "I'm sorry, but our management has recently decided to limit the availability of Magic Books for Multi Circlers. It's because their numbers are increasing more quickly than we expected.";
+			mes "[Maestro Velofos]";
+			mes "Lo siento, pero nuestra dirección ha decidido recientemente limitar la disponibilidad de los Libros Mágicos para los Multi Circlers. Es porque su número está aumentando más rápido de lo que esperábamos.";
 			next;
-			mes "[Master Velofos]";
-			mes "You could find one if you try hard, but I don't have any with me.";
+			mes "[Maestro Velofos]";
+			mes "Podrías encontrar uno si te esfuerzas, pero no tengo ninguno conmigo.";
 			next;
-			mes "[Master Velofos]";
-			mes "If our management releases the restriction, you'll be the first one to know. Don't worry.";
+			mes "[Maestro Velofos]";
+			mes "Si nuestra gerencia levanta la restricción, tú serás el primero en enterarte. No te preocupes.";
 			close;
 		}
 	case 5:
-		mes "[Master Velofos]";
-		mes "Nothing will happen when you try to bind magic without using Magic Binding because you have nothing to hold magic.";
+		mes "[Maestro Velofos]";
+		mes "Nada ocurrirá cuando intentes vincular magia sin usar la Vinculación Mágica porque no tienes nada para contener la magia.";
 		next;
-		mes "[Master Velofos]";
-		mes "It's like water that needs a bowl to stay in place.";
+		mes "[Maestro Velofos]";
+		mes "Es como agua que necesita un cuenco para mantenerse en su lugar.";
 		next;
-		mes "[Master Velofos]";
-		mes "The problem is when you try to forcefully cast a spell that you haven't learned. It'll definately backfire on you.";
+		mes "[Maestro Velofos]";
+		mes "El problema es cuando intentas lanzar a la fuerza un hechizo que no has aprendido. Definitivamente se volverá en tu contra.";
 		next;
-		mes "[Master Velofos]";
-		mes "Of course, the damage won't be severe: you'll fall asleep or be thrown into confusion. This is all because there's a conflict between your Magic Book and the force of Magic Binding when you're trying to summon and hold a unlearned spell.";
+		mes "[Maestro Velofos]";
+		mes "Por supuesto, el daño no será grave: te dormirás o serás lanzado a la confusión. Todo esto se debe a que hay un conflicto entre tu Libro de Magia y la fuerza de la Unión Mágica cuando intentas invocar y mantener un hechizo no aprendido.";
 		next;
-		mes "[Master Velofos]";
-		mes "Don't try it out just to see what happens for yourself! Falling asleep while casting a spell? There's nothing more humiliating than that to magic practitioners like us.";
+		mes "[Maestro Velofos]";
+		mes "¡No lo intentes solo para ver qué pasa por ti mismo! ¿Se duerme mientras lanza un hechizo? No hay nada más humillante que eso para los practicantes mágicos como nosotros.";
 		close;
 	case 6:
 		if ((BaseLevel > 139) && (getskilllv(2217) > 0 || getskilllv(2213) > 0)) {
 			if (mac_book < 1) {
-				mes "[Master Velofos]";
-				mes "I'm sorry, but could you ask someone else? I'm kind of busy right now.";
+				mes "[Maestro Velofos]";
+				mes "Lo siento, pero ¿podrías preguntar a otra persona? Estoy un poco ocupado ahora mismo.";
 				close;
 			}
 			if (mac_book == 1) {
-				mes "[Master Velofos]";
-				mes "Huh, are you looking for the Ultimate Magic Book? Who sent you?";
+				mes "[Maestro Velofos]";
+				mes "¿Eh, estás buscando el Libro de Magia Definitivo? ¿Quién te envió?";
 				next;
-				select("Ms. Lea.");
-				mes "[Master Velofos]";
-				mes "I'm sorry, but there's not much information left about the Ultimate Magic Book.";
+				select("Sra. Lea.");
+				mes "[Maestro Velofos]";
+				mes "Lo siento, pero no queda mucha información sobre el Libro de Magia Definitivo.";
 				next;
-				mes "[Master Velofos]";
-				mes "A few scholars in the Midgard Continent once tried to collect ancient Magic Books and reproduce that book, but...";
+				mes "[Maestro Velofos]";
+				mes "Unos pocos eruditos del Continente de Midgard trataron de recoger libros mágicos antiguos y reproducir ese libro, pero...";
 				next;
-				select("But what?");
-				mes "[Master Velofos]";
-				mes "Oh yes, perhaps he might know something.";
+				select("¿Pero qué?");
+				mes "[Maestro Velofos]";
+				mes "Oh sí, quizás él podría saber algo.";
 				next;
-				select("Yes, I knew this was coming!");
-				mes "[Master Velofos]";
-				mes "My brother is just like you. He's very interested in recreating the Ultimate Magic Book.";
+				select("¡Sí, sabía que esto iba a venir!");
+				mes "[Maestro Velofos]";
+				mes "Mi hermano es como tú. Está muy interesado en recrear el Libro Mágico Supremo.";
 				next;
-				mes "[Master Velofos]";
-				mes "His name is Galfos.";
-				mes "He's been taking a great interest in the ancient Magic Books.";
+				mes "[Maestro Velofos]";
+				mes "Su nombre es Galfos.";
+				mes "Él ha estado mostrando un gran interés en los antiguos libros de magia.";
 				next;
-				mes "[Master Velofos]";
-				mes "I didn't support him or give him any advice for his research since I thought he'd give on it pretty quickly, but...";
+				mes "[Maestro Velofos]";
+				mes "No lo apoyé ni le di ningún consejo para su investigación ya que pensé que renunciaría bastante rápido, pero...";
 				next;
-				mes "[Master Velofos]";
-				mes "If he's discovered anything useful, maybe it can helpful to you.";
+				mes "[Maestro Velofos]";
+				mes "Si ha descubierto algo útil, tal vez pueda ser útil para ti.";
 				next;
-				select("Where's Galfos now?");
-				mes "[Master Velofos]";
-				mes "I've heard that he's near the Expedition Camp beyond the Dimensional Rift to seek information about the ancient Magic Books.";
+				select("¿Dónde está Galfos ahora?");
+				mes "[Maestro Velofos]";
+				mes "He oído que está cerca del Campamento de la Expedición más allá de la Grieta Dimensional para buscar información sobre los antiguos Libros de Magia.";
 				next;
-				mes "[Master Velofos]";
-				mes "If you want to see him, you should prepare for a long journey.";
+				mes "[Maestro Velofos]";
+				mes "Si quieres verlo, deberías prepararte para un viaje largo.";
 				set mac_book,2;
 				close;
 			}
 			if (mac_book > 1) {
-				mes "[Master Velofos]";
-				mes "Galfos is near the Expedition Camp beyond the Dimensional Rift.";
+				mes "[Maestro Velofos]";
+				mes "Galfos está cerca del Campamento de la Expedición más allá de la Grieta Dimensional.";
 				next;
-				mes "[Master Velofos]";
-				mes "If you want to see him, you should prepare for a long journey.";
+				mes "[Maestro Velofos]";
+				mes "Si quieres verlo, deberías prepararte para un viaje largo.";
 				close;
 			}
 		}
-		mes "[Master Velofos]";
-		mes "Ha ha, I'm sorry, but you should focus on strengthening your body rather than creating Magic Books.";
+		mes "[Maestro Velofos]";
+		mes "Ja ja, lo siento, pero deberías concentrarte en fortalecer tu cuerpo en lugar de crear Libros Mágicos.";
 		close;
 	}
 }
 
 geffen_in,175,112,4	script	Lea	2_F_MAGICMASTER,{
 	if (checkweight(1201,1) == 0) {
-		mes "You're carrying too many items. Please make some room in your bag first.";
+		mes "Estás llevando demasiados objetos. Por favor, haz algo de espacio en tu bolsa primero.";
 		close;
 	}
 	if ((MaxWeight - Weight) < 1000) {
-		mes "You're overweight with items. Please lose some item weight first.";
+		mes "Estás sobrecargado de objetos. Por favor, reduce primero el peso de los objetos.";
 		close;
 	}
 	if (wm_book > 0 && ((eaclass()&EAJ_THIRDMASK)==EAJ_WARLOCK)) {
 		mes "[Lea]";
-		mes "How may I help you?";
+		mes "¿Cómo puedo ayudarle?";
 		next;
-		select("Master Velofos asked me to bring his Magic Book.");
+		select("El Maestro Velofos me pidió que trajera su Libro de Magia.");
 		mes "[Lea]";
-		mes "Are you borrowing a book?";
+		mes "¿Tienes prestado un libro?";
 		next;
-		switch (select("Let me think.:I want the Intermediate Magic Books.:I want the Superior Magic Books.:I want the Ultimate Magic Books.")) {
+		switch (select("Déjame pensar.:Quiero los libros de magia intermedios.:Quiero los Libros de Magia Superior.:Quiero los Libros de Magia Definitivos.")) {
 		case 1:
 			mes "[Lea]";
-			mes "No problem.";
+			mes "No hay problema.";
 			close;
 		case 2:
 			mes "[Lea]";
-			mes "Ah, so you want the Intermediate Magic Books. If you pay a ^4d4dffloan deposit of 100,000z^000000, we will lend you an Intermediate Magic Books.";
+			mes "Ah, así que quieres los Libros de Magia Intermedios. Si pagas un^4d4dffdepósito de préstamo de 100,000z^000000, te prestaremos un Libro de Magia Intermedio.";
 			next;
 			mes "[Lea]";
-			mes "What kind of Magic Book do you want?";
+			mes "¿Qué tipo de libro de magia quieres?";
 			next;
 			set .@i, select("Let me think.:Magic Book (Storm Gust):Magic Book (Lord of Vermillion):Magic Book (Meteor Storm)")-1;
 			mes "[Lea]";
 			if (!.@i) {
-				mes "No problem.";
+				mes "No hay problema.";
 				close;
 			}
 			setarray .@Books[0],100065,100066,100067;
 			if (countitem(.@Books[.@i-1])) {
-				mes "You already have that Magic Book. You can't borrow a new book until you return the current one.";
+				mes "Ya tienes ese Libro Mágico. No puedes pedir prestado un libro nuevo hasta que devuelvas el actual.";
 				next;
 				mes "[Lea]";
-				mes "Don't you know how many others would want the book you already have? It's a bit selfish to want more than one, you know.";
+				mes "¿No sabes cuántos otros querrían el libro que ya tienes? Es un poco egoísta querer más de uno, sabes.";
 				close;
 			}
 			if (Zeny > 99999) {
-				mes "Thank you for your deposit. The book's return date is written on the lending card on the back cover of the book. Please try not to lose or damage the book and avoid paying compensation.";
+				mes "Gracias por su depósito. La fecha de devolución del libro está escrita en la tarjeta de préstamo en la contraportada del libro. Por favor, trate de no perder ni dañar el libro y evite pagar compensación.";
 				next;
 				mes "[Lea]";
-				mes "The Intermediate and Superior Magic Books must be returned upon borrowing the Ultimate Magic Book. Remember that you're just borrowing them, so make sure you take good care of those books.";
+				mes "Los Libros de Magia Intermedio y Superior deben ser devueltos al tomar prestado el Libro de Magia Definitivo. Recuerda que solo los estás tomando prestados, así que asegúrate de cuidar bien esos libros.";
 				Zeny -= 100000;
 				getitem .@Books[.@i-1],1; //WL_MB_SG, WL_MB_LOV, WL_MB_MS
 				close;
 			}
-			mes "The ^4d4dffloan deposit is 100,000z^000000. The deposit has adjusted as the Magic Book has changed.";
+			mes "El depósito del préstamo ^4d4dff es de 100,000z^000000. El depósito se ha ajustado a medida que ha cambiado el Libro Mágico.";
 			close;
 		case 3:
 			mes "[Lea]";
-			mes "Oh, do you want the Superior Magic Books? The policy has been changed to accept loan deposits unconditionally, instead of the existing demanding loan conditions.";
-			mes "The Superior Magic Book ^4d4dffloan deposit is 500,000z^000000.";
+			mes "Oh, ¿quieres los Libros de Magia Superior? La política ha sido cambiada para aceptar depósitos de préstamos incondicionalmente, en lugar de las condiciones de préstamo exigentes existentes.";
+			mes "El depósito en préstamo del Libro de Magia Superior ^4d4dff es de 500,000z^000000.";
 			next;
 			mes "[Lea]";
-			mes "What kind of Magic Book do you want?";
+			mes "¿Qué tipo de libro de magia quieres?";
 			next;
 			set .@i, select("Let me think.:Magic Book (Drain Life):Magic Book (Jack Frost):Magic Book (Earth Strain):Magic Book (Crimson Rock):Magic Book (Chain Lightning)")-1;
 			mes "[Lea]";
 			if (!.@i) {
-				mes "No problem.";
+				mes "No hay problema.";
 				close;
 			}
 			setarray .@Books[0],100068,100069,100070,100071,100072;
 			if (countitem(.@Books[.@i-1])) {
-				mes "You already have that Magic Book. You can't borrow a new book until you return the current one.";
+				mes "Ya tienes ese Libro Mágico. No puedes pedir prestado un libro nuevo hasta que devuelvas el actual.";
 				next;
 				mes "[Lea]";
-				mes "Don't you know how many others would want the book you already have? It's a bit selfish to want more than one, you know.";
+				mes "¿No sabes cuántos otros querrían el libro que ya tienes? Es un poco egoísta querer más de uno, sabes.";
 				close;
 			}
 			if (Zeny > 499999) {
-				mes "Thank you for your deposit. The book's return date is written on the lending card on the back cover of the book. Please try not to lose or damage the book and avoid paying compensation.";
+				mes "Gracias por su depósito. La fecha de devolución del libro está escrita en la tarjeta de préstamo en la contraportada del libro. Por favor, trate de no perder ni dañar el libro y evite pagar compensación.";
 				next;
 				mes "[Lea]";
-				mes "The Intermediate and Superior Magic Books must be returned upon borrowing the Ultimate Magic Book. Remember that you're just borrowing them, so make sure you take good care of those books.";
+				mes "Los Libros de Magia Intermedio y Superior deben ser devueltos al tomar prestado el Libro de Magia Definitivo. Recuerda que solo los estás tomando prestados, así que asegúrate de cuidar bien esos libros.";
 				Zeny -= 500000;
 				getitem .@Books[.@i-1],1; //WL_MB_DL, WL_MB_JF, WL_MB_ES, WL_MB_CR, WL_MB_CL
 				close;
 			}
-			mes "The ^4d4dffloan deposit is 500,000z^000000. The deposit has adjusted as the Magic Book has changed.";
+			mes "El ^4d4dffdepósito del préstamo es de 500,000z^000000. El depósito se ha ajustado a medida que ha cambiado el Libro Mágico.";
 			close;
 		case 4:
 			if ((BaseLevel > 139) && (mac_book < 1) && ((getskilllv(2217) > 0) || (getskilllv(2213) > 0))) {
 				mes "[Lea]";
-				mes "Did... Did you just say the Ultimate Magic Book?";
+				mes "¿Sí? ¿Acabas de decir el Libro Mágico Último?";
 				next;
 				mes "[Lea]";
-				mes "Oh, my....";
-				mes "I can't believe someone actually wants that book.";
+				mes "Oh, dios mío....";
+				mes "No puedo creer que alguien realmente quiera ese libro.";
 				next;
-				select("Please don't say that you don't have it.");
+				select("Por favor, no digas que no lo tienes.");
 				mes "[Lea]";
-				mes "Frankly, I've never even seen the Ultimate Magic Book.";
-				next;
-				mes "[Lea]";
-				mes "You should ask Master Velofos if you want to know more about that book.";
+				mes "Francamente, nunca he visto ni siquiera el Libro Mágico Definitivo.";
 				next;
 				mes "[Lea]";
-				mes "I'm sorry that I can't help you more than that.";
+				mes "Deberías preguntarle al Maestro Velofos si quieres saber más sobre ese libro.";
+				next;
+				mes "[Lea]";
+				mes "Lo siento, no puedo ayudarte más que eso.";
 				set mac_book,1;
 				close;
 			}
 			if ((BaseLevel > 139) && (mac_book > 0) && ((getskilllv(2217) > 0) || (getskilllv(2213) > 0))) {
 				mes "[Lea]";
-				mes "You should ask Master Velofos for some information about that book.";
+				mes "Deberías pedirle al Maestro Velofos información sobre ese libro.";
 				close;
 			}
 			mes "[Lea]";
-			mes "Well... why don't you practice a little longer before that?";
+			mes "Bueno... ¿por qué no practicas un poco más antes de eso?";
 			next;
 			mes "[Lea]";
-			mes "In order to obtain the Ultimate Magic Book, you must reach Level 140 and learn Tetera Bolt and Comet.";
+			mes "Para obtener el Libro de Magia Definitivo, debes alcanzar el Nivel 140 y aprender Rayo Tetera y Cometa.";
 			next;
 			mes "[Lea]";
-			mes "That book can't be used by just anyone, you know?";
+			mes "Ese libro no puede ser usado por cualquiera, ¿sabes?";
 			close;
 		}
 	}
 	mes "[Lea]";
-	mes "Welcome to the Magic Archive. You can read and borrow books from here under certain conditions.";
+	mes "Bienvenido al Archivo Mágico. Aquí puedes leer y tomar prestados libros bajo ciertas condiciones.";
 	close;
 }
 
 mid_camp,255,244,4	script	Galfos	4_M_JOB_WIZARD,{
 	if (checkweight(1201,1) == 0) {
-		mes "You're carrying too many items. Please make some room in your bag first.";
+		mes "Estás llevando demasiados objetos. Por favor, haz algo de espacio en tu bolsa primero.";
 		close;
 	}
 	if ((MaxWeight - Weight) < 1000) {
-		mes "You're overweight with items. Please lose some item weight first.";
+		mes "Estás sobrecargado de objetos. Por favor, reduce primero el peso de los objetos.";
 		close;
 	}
 	if ((Upper == 2) && (Class != Job_Baby_Warlock)) {
 		mes "[Galfos]";
-		mes "What are you, a baby?";
-		mes "I'm not here to babysit. Get lost!";
+		mes "¿Qué eres, un bebé?";
+		mes "No estoy aquí para hacer de niñera. ¡Lárgate!";
 		close;
 	}
 	if ((eaclass()&EAJ_THIRDMASK)!=EAJ_WARLOCK) {
 		mes "[Galfos]";
-		mes "My right arm feels hot while my left arm feels cold. I can never get used to this weird weather!";
+		mes "Mi brazo derecho se siente caliente mientras que mi brazo izquierdo se siente frío. ¡Nunca me puedo acostumbrar a este clima extraño!";
 		close;
 	}
 	if (getskilllv(2230) < 1) {
 		mes "[Galfos]";
-		mes "Ah, I'll get myself in trouble if I stay here any longer. Maybe I'm already in...";
+		mes "Me meteré en problemas si me quedo aquí más tiempo. Tal vez ya estoy en...";
 		close;
 	}
 	if (BaseLevel < 140 || (getskilllv(2217) < 1 && getskilllv(2213) < 1)) {
 		mes "[Galfos]";
-		mes "I'm sorry, but I don't talk to people that aren't even ready for this.";
+		mes "Lo siento, pero no hablo con personas que ni siquiera están listas para esto.";
 		close;
 	}
 	if (mac_book < 2) {
 		mes "[Galfos]";
-		mes "You look strong, but you don't seem to have any business with me.";
+		mes "Te ves fuerte, pero no parece que tengas ningún asunto conmigo.";
 		close;
 	}
 	if (mac_book == 2) {
 		mes "[Galfos]";
-		mes "What brings you to me?";
+		mes "¿Qué te trae a mí?";
 		next;
-		select("I heard that you've studied the Ultimate Magic Book.");
+		select("Escuché que has estudiado el Libro de Magia Definitivo.");
 		mes "[Galfos]";
-		mes "Why, are you interested too?";
-		mes "I didn't know someone would actually take an interest in that book. Yes, I'm studying that magic book. How did you find that out?";
+		mes "¿Por qué, tú también estás interesado?";
+		mes "No sabía que alguien realmente se interesaría en ese libro. Sí, estoy estudiando ese libro de magia. ¿Cómo lo descubriste?";
 		next;
-		select("You're Velof's brother, right?");
+		select("Eres el hermano de Velof, ¿verdad?");
 		mes "[Galfos]";
-		mes "Yes, I'm Galfos, and Velofos is my brother.";
-		next;
-		mes "[Galfos]";
-		mes "Wait a minute,";
-		mes "did the old man recommend me to you?";
-		next;
-		select("That's right.");
-		mes "[Galfos]";
-		mes "Wow!";
-		mes "This is surprising. He never took my research very seriously. I'm glad that he finally changed his mind.";
+		mes "Sí, soy Galfos, y Velofos es mi hermano.";
 		next;
 		mes "[Galfos]";
-		mes "Heh! Your timing couldn't be better: I was looking for a test object.";
+		mes "Espera un minuto,";
+		mes "¿El hombre mayor me recomendó a ti?";
 		next;
-		select("A test object?");
+		select("Así es.");
 		mes "[Galfos]";
-		mes "Frankly, I'm only interested in creating the Ultimate Magic Book.";
-		next;
-		mes "[Galfos]";
-		mes "I'm not good at using magic, not to mention that I prefer fists in fighting. Nevertheless, I find Magic Books to be incredibly intriguing.";
-		next;
-		mes "[Galfos]";
-		mes "The problem is that I can't use the Ultimate Magic Book, even if I made one. That's why I can't really test it on my own.";
+		mes "¡Wow!";
+		mes "Esto es sorprendente. Él nunca tomó mi investigación muy en serio. Me alegra que finalmente haya cambiado de opinión.";
 		next;
 		mes "[Galfos]";
-		mes "That's why I've been waiting for a true magic practitioner like you that can help me test my Ultimate Magic Book.";
+		mes "¡Je! Tu timing no podría ser mejor: estaba buscando un objeto de prueba.";
 		next;
-		select("(What is he talking about?)");
+		select("¿Un objeto de prueba?");
 		mes "[Galfos]";
-		mes "My research is almost done,";
-		mes "and I need to solve one last problem to create the Magic Book.";
-		next;
-		mes "[Galfos]";
-		mes "To make the ancient Ultimate Magic Book, I need an artifact and some spells to fuse into it.";
+		mes "Francamente, solo estoy interesado en crear el Libro Mágico Definitivo.";
 		next;
 		mes "[Galfos]";
-		mes "I've perfectly restored the spells based on the ancient documents, but I still have no information about the necessary artifact.";
+		mes "No soy bueno usando magia, y ni hablar de que prefiero los puños en combate. Sin embargo, encuentro los libros de magia increíblemente intrigantes.";
 		next;
 		mes "[Galfos]";
-		mes "Ah, but there's a silver lining!";
-		next;
-		select("(Now we're getting somewhere!)");
-		mes "[Galfos]";
-		mes "Ha ha...";
-		mes "There's a great archive in El Dicastes, the Capital City of the Evil Giants, where all knowledge in this world is stored.";
+		mes "El problema es que no puedo usar el Libro de Magia Definitivo, incluso si hiciera uno. Por eso no puedo probarlo realmente por mi cuenta.";
 		next;
 		mes "[Galfos]";
-		mes "Maybe that's the place to find some information about the artifact for this Ultimate Magic Book.";
+		mes "Por eso he estado esperando a un verdadero practicante de magia como tú que pueda ayudarme a probar mi Libro de Magia Definitivo.";
+		next;
+		select("(¿De qué está hablando?)");
+		mes "[Galfos]";
+		mes "Mi investigación está casi terminada,";
+		mes "y necesito resolver un último problema para crear el Libro Mágico.";
 		next;
 		mes "[Galfos]";
-		mes "You know what to do, don't you? Find information about the artifact in the El Dicastes archive, using everything in your power.";
+		mes "Para hacer el antiguo Libro de Magia Suprema, necesito un artefacto y algunos hechizos para fusionarlos en él.";
 		next;
 		mes "[Galfos]";
-		mes "Afterwards, create and bring me the artifact. We'll talk about creating the Magic Book afterwards.";
+		mes "He restaurado perfectamente los hechizos basándome en los documentos antiguos, pero todavía no tengo información sobre el artefacto necesario.";
+		next;
+		mes "[Galfos]";
+		mes "Ah, ¡pero hay un forro de plata!";
+		next;
+		select("(¡Ahora estamos llegando a alguna parte!)");
+		mes "[Galfos]";
+		mes "Ja ja...";
+		mes "Hay un gran archivo en El Dicastes, la Ciudad Capital de los Gigantes Malvados, donde se almacena todo el conocimiento de este mundo.";
+		next;
+		mes "[Galfos]";
+		mes "Tal vez ese sea el lugar para encontrar información sobre el artefacto para este Libro de Magia Definitivo.";
+		next;
+		mes "[Galfos]";
+		mes "Sabes lo que tienes que hacer, ¿verdad? Encuentra información sobre el artefacto en el archivo El Dicastes, usando todo lo que esté a tu alcance.";
+		next;
+		mes "[Galfos]";
+		mes "Después, crea y tráeme el artefacto. Hablaremos de crear el Libro Mágico después.";
 		set mac_book,3;
 		close;
 	}
 	if (mac_book == 3) {
 		mes "[Galfos]";
-		mes "You know what to do, don't you? Find information about the artifact in the El Dicastes archive, using everything in your power.";
+		mes "Sabes lo que tienes que hacer, ¿verdad? Encuentra información sobre el artefacto en el archivo El Dicastes, usando todo lo que esté a tu alcance.";
 		next;
 		mes "[Galfos]";
-		mes "Afterwards, create and bring me the artifact. We'll talk about creating the Magic Book afterwards.";
+		mes "Después, crea y tráeme el artefacto. Hablaremos de crear el Libro Mágico después.";
 		close;
 	}
 	if (mac_book == 4) {
 		mes "[Galfos]";
-		mes "Oh, did you find";
-		mes "anything useful?";
+		mes "Oh, ¿encontraste?";
+		mes "¿algo útil?";
 		next;
 		set .@i, select("I've discovered everything about Comet.:I've mastered the zenith of Tetra Vortex.");
 		mes "[Galfos]";
 		if ((.@i == 1 && countitem(100073)) || (.@i == 2 && countitem(100074))) {
-			mes "Are you kidding me? You already have the book!";
+			mes "¿Estás bromeando? ¡Ya tienes el libro!";
 			close;
 		}
 		if ((.@i == 1 && checkquest(12218) == 2) || (.@i == 2 && checkquest(12219) == 2 && checkquest(12220) == 2 && checkquest(12221) == 2 && checkquest(12222) == 2)) {
-			mes "Oh my, I sense incredible energy coming from you. This is great! Now we're ready to make the Ultimate Magic Book.";
+			mes "Oh, siento una energía increíble viniendo de ti. ¡Esto es genial! Ahora estamos listos para hacer el Libro de Magia Definitivo.";
 			next;
 			mes "[Galfos]";
-			mes "There's one problem, though: I'm so broke that I don't even have enough money to buy the tools to make the book.";
+			mes "Sin embargo, hay un problema: estoy tan arruinado que ni siquiera tengo suficiente dinero para comprar las herramientas para hacer el libro.";
 			next;
 			mes "[Galfos]";
-			mes "I need at least ^0000aa500,000 zeny^000000 to buy all the necessary tools. Do you have the money?";
+			mes "Necesito al menos ^0000aa500,000 zeny^000000 para comprar todas las herramientas necesarias. ¿Tienes el dinero?";
 			next;
 			if(select("Wh-what? No!:Sure.") == 1) {
 				mes "[Galfos]";
-				mes "Aw, you don't? It's disappointing, but there's nothing I can do. Come back when you have enough money, okay?";
+				mes "¿No? Es decepcionante, pero no hay nada que pueda hacer. Vuelve cuando tengas suficiente dinero, ¿de acuerdo?";
 				close;
 			}
 			mes "[Galfos]";
 			if (Zeny >= 500000) {
-				mes "Alright then, let's get started!";
+				mes "¡Muy bien, empecemos!";
 				next;
 				specialeffect2 EF_DISPELL;
 				progressbar "ffff00",4;
@@ -544,53 +545,53 @@ mid_camp,255,244,4	script	Galfos	4_M_JOB_WIZARD,{
 				set Zeny, Zeny - 500000;
 				getitem 100072+.@i,1; //WL_MB_CM, WL_MB_TV
 				mes "[Galfos]";
-				mes "Man, I almost lost my control to the incredible magic energy! Here's your Magic Book.";
+				mes "¡Hombre, casi pierdo el control ante la increíble energía mágica! Aquí está tu Libro de Magia.";
 				next;
 				mes "[Galfos]";
-				mes "Thank you for making my dream come true. Feel free to come back if you need another one of these books.";
+				mes "Gracias por hacer realidad mi sueño. No dudes en volver si necesitas otro de estos libros.";
 				close;
 			}
-			mes "Hey, what did I tell you? I can't buy the tools to make the book without money!";
+			mes "Oye, ¿qué te dije? ¡No puedo comprar las herramientas para hacer el libro sin dinero!";
 			close;
 		}
-		mes "Are you sure that you've found something? It doesn't seem like you've learned what we need...";
+		mes "¿Estás seguro de que has encontrado algo? No parece que hayas aprendido lo que necesitamos...";
 		close;
 	}
 	mes "[Galfos]";
-	mes "Is there anything else you need?";
+	mes "¿Necesitas algo más?";
 	close;
 }
 
-dic_in01,25,190,0	script	Mysterious Documents	CLEAR_NPC,{
+dic_in01,25,190,0	script	Docs misteriosos	CLEAR_NPC,{
 	if (isequipped(2782) < 1) {
-		mes "I better not forget to equip my ring.";
+		mes "Será mejor que no olvide equipar mi anillo.";
 		close;
 	}
 	if (ep13_3_invite < 5) {
-		mes "When you approach the documents, an Evil Giant that looks like the archive manager tries to call Guard Galton. You should get out of here quickly.";
+		mes "Cuando te acercas a los documentos, un Gigante Malvado que parece el encargado del archivo intenta llamar al Guardián Galton. Deberías salir de aquí rápidamente.";
 		close;
 	}
 	if (checkquest(12165,PLAYTIME) == 1) {
-		mes "The documents are making you feel nauseous. You should come back later after your stomach settles.";
+		mes "Los documentos te están dando náuseas. Deberías regresar más tarde, después de que tu estómago se calme.";
 		close;
 	}
 	if (checkquest(12165,PLAYTIME) == 2) {
-		mes "You don't feel as nauseous anymore. It should be safe to proceed now.";
+		mes "Ya no te sientes tan mareado. Debería ser seguro continuar ahora.";
 		erasequest 12165;
 		close;
 	}
 	if ((BaseLevel < 140) || (getskilllv(2217) < 1) && (getskilllv(2213) < 1)) {
-		mes "The documents in this container aren't legible. It's no use trying to read them.";
+		mes "Los documentos en este contenedor no son legibles. No tiene sentido intentar leerlos.";
 		close;
 	}
 	specialeffect2 EF_DISPELL;
 	progressbar "ffff00",4;
 	if (mac_book < 3) {
-		mes "You have discovered records about magic, acceleration, and particle waves.";
+		mes "Has descubierto registros sobre magia, aceleración y ondas de partículas.";
 		close;
 	}
 	if (mac_book == 3) {
-		mes "You have discovered records about magic, acceleration, and particle waves. These documents must be the ones that Galfos is looking for.";
+		mes "Has descubierto registros sobre magia, aceleración y ondas de partículas. Estos documentos deben ser los que Galfos está buscando.";
 		set mac_book, 4;
 		close;
 	}
@@ -599,107 +600,107 @@ dic_in01,25,190,0	script	Mysterious Documents	CLEAR_NPC,{
 		if (.@r == 1) {
 			if (getskilllv(2213) > 0) {
 				if (checkquest(12218) == 1) {
-					mes "You already own this document.";
+					mes "Ya eres propietario de este documento.";
 					close;
 				}
-				mes "^660066In order to create the essence of lava, you must refine 40 Burning Hearts at the hottest place on the 2nd floor of the Thor's Volcano Dungeon.^000000";
-				mes "^660066You must do this by using the greatest power in that place. The Humans have used this method to study the acceleration of magic particles since ancient times.^000000";
+				mes "^660066Para crear la esencia de lava, debes refinar 40 Corazones Ardientes en el lugar más caliente del segundo piso de la Mazmorra del Volcán de Thor.^000000";
+				mes "^660066Debes hacer esto usando el mayor poder en ese lugar. Los humanos han utilizado este método para estudiar la aceleración de partículas mágicas desde tiempos antiguos.^000000";
 				next;
-				mes "You have discovered the ^990099Lava Essence Creation Method^000000. Please check your Quest window for more details.";
+				mes "Has descubierto el ^990099Método de Creación de Esencia de Lava^000000. Por favor, consulta tu ventana de Misiones para más detalles.";
 				specialeffect2 EF_STEAL;
 				close2;
 				setquest 12218;
 				end;
 			}
-			mes "Nothing in this document looks useful.";
+			mes "Nada en este documento parece útil.";
 			close;
 		}
 		if (.@r == 2) {
 			if (getskilllv(2217) > 0) {
 				if (checkquest(12219) == 1) {
-					mes "You already own this document.";
+					mes "Ya eres propietario de este documento.";
 					close;
 				}
-				mes "^660066The essence of flame can be refined on stable ground on the 1st floor of the Thor's Volcano Dungeon. 10 Love Coals are necessary to refine the essence.^000000";
-				mes "^660066According to Humans' information, this essence constitutes one of the four natural elements.^000000";
+				mes "^660066La esencia de la llama se puede refinar en un terreno estable en el primer piso de la Mazmorra del Volcán de Thor. Se necesitan 10 Carbones de Amor para refinar la esencia.^000000";
+				mes "^660066Según la información de los humanos, esta esencia constituye uno de los cuatro elementos naturales.^000000";
 				next;
-				mes "You have discovered the ^990099Flame Essence Creation Method^000000. Please check your Quest window for more details.";
+				mes "Has descubierto el ^990099Método de Creación de Esencia de Llama^000000. Por favor, revisa tu ventana de Misiones para más detalles.";
 				specialeffect2 EF_STEAL;
 				close2;
 				setquest 12219;
 				end;
 			}
-			mes "Nothing in this document looks useful.";
+			mes "Nada en este documento parece útil.";
 			close;
 		}
 		if (.@r == 3) {
 			if (getskilllv(2217) > 0) {
 				if (checkquest(12220) == 1) {
-					mes "You already own this document.";
+					mes "Ya eres propietario de este documento.";
 					close;
 				}
-				mes "^660066I succeeded in refining the essence of glacier deep inside the 3rd floor of the Ice Cave. If you'd like to try, prepare 10 Ice Hearts and go to the following location.^000000";
+				mes "^660066Tuve éxito en refinar la esencia del glaciar en lo profundo del tercer piso de la Cueva de Hielo. Si deseas intentarlo, prepara 10 Corazones de Hielo y ve a la siguiente ubicación.^000000";
 				next;
-				mes "You have discovered the ^990099Glacier Essence Creation Method^000000. Please check your Quest window for more details.";
+				mes "Has descubierto el ^990099Método de Creación de Esencia de Glaciar^000000. Por favor, revisa tu ventana de Misiones para más detalles.";
 				specialeffect2 EF_STEAL;
 				close2;
 				setquest 12220;
 				end;
 			}
-			mes "Nothing in this document looks useful.";
+			mes "Nada en este documento parece útil.";
 			close;
 		}
 		if (.@r == 4) {
 			if (getskilllv(2217) > 0) {
 				if (checkquest(12221) == 1) {
-					mes "You already own this document.";
+					mes "Ya eres propietario de este documento.";
 					close;
 				}
-				mes "^660066I was able to refine the essence of fossil from old rocks on the 2nd floor of the Mine Dungeon. So far, that place is the most stable among all the testing grounds.";
-				mes "If you'd like to try, prepare 10 Jubilees and go to the dungeon. Good luck.^000000";
+				mes "^660066Pude refinar la esencia de fósil de las rocas antiguas en el segundo piso de la Mazmorra de la Mina. Hasta ahora, ese lugar es el más estable entre todos los terrenos de prueba.";
+				mes "Si quieres intentarlo, prepara 10 Jubilees y ve a la mazmorra. Buena suerte.^000000";
 				next;
-				mes "You have discovered the ^990099Fossil Essence Creation Method^000000. Please check your Quest window for more details.";
+				mes "Has descubierto el ^990099Método de Creación de Esencias Fósiles^000000. Por favor, revisa tu ventana de Misiones para más detalles.";
 				specialeffect2 EF_STEAL;
 				close2;
 				setquest 12221;
 				end;
 			}
-			mes "Nothing in this document looks useful.";
+			mes "Nada en este documento parece útil.";
 			close;
 		}
 		if (.@r == 5) {
 			if (getskilllv(2217) > 0) {
 				if (checkquest(12222) == 1) {
-					mes "You already own this document.";
+					mes "Ya eres propietario de este documento.";
 					close;
 				}
-				mes "^660066In order to refine the essence of storm, I visited the Hermit's Checkerboard in Kunlun where the spirit of the wind resides.";
-				mes "The refining process was easy, but I had a hard time finding the catalyst, Dragon Teeth.^000000";
+				mes "^660066Para refinar la esencia de la tormenta, visité el Ajedrez del Ermitaño en Kunlun, donde reside el espíritu del viento.";
+				mes "El proceso de refinado fue fácil, pero me costó encontrar el catalizador, Dientes de Dragón.^000000";
 				next;
-				mes "You have discovered the ^990099Storm Essence Creation Method^000000. Please check your Quest window for more details.";
+				mes "Has descubierto el ^990099Método de Creación de la Esencia de Tormenta^000000. Por favor, revisa tu ventana de Misiones para más detalles.";
 				specialeffect2 EF_STEAL;
 				close2;
 				setquest 12222;
 				end;
 			}
-			mes "Nothing in this document looks useful.";
+			mes "Nada en este documento parece útil.";
 			close;
 		}
 		if (.@r == 10) {
-			mes "You suddenly feel sick, and this nausea won't go away easily. You should try finding the documents you need later.";
+			mes "De repente te sientes enfermo, y esta náusea no desaparecerá fácilmente. Deberías intentar buscar los documentos que necesitas más tarde.";
 			setquest 12165;
 			close;
 		}
-		mes "Nothing here looks special.";
+		mes "Nada aquí parece especial.";
 		close;
 	}
-	mes "You no longer need to search this place.";
+	mes "Ya no necesitas buscar en este lugar.";
 	close;
 }
 
 function	script	Magic_Book_Essence	{
 	if (MaxWeight - Weight < 1000) {
-		mes "Please lighten your bag.";
+		mes "Por favor, aligera tu bolsa.";
 		close;
 	}
 	.@item_req = getarg(1);
@@ -710,25 +711,25 @@ function	script	Magic_Book_Essence	{
 		progressbar "ffff00",4;
 		delitem .@item_req,.@req_amount;
 		if (rand(2)) {
-			mes "You have used "+ callfunc("F_InsertPlural",.@req_amount,getitemname(.@item_req)) +" to create ^999900"+ getarg(3) +" Essence^000000.";
+			mes "Has usado"+ callfunc("F_InsertPlural",.@req_amount,getitemname(.@item_req)) +"crear^999900"+ getarg(3) +"Esencia^000000.";
 			next;
-			mes "^008800The "+getarg(3)+" Essence will last permanently, unless there's a problem.^000000";
+			mes "^008800The"+getarg(3)+"La esencia durará permanentemente, a menos que haya un problema.^000000";
 			completequest getarg(0);
 			specialeffect2 EF_LORD;
 			close;
 		}
-		mes "^008888You have failed to refine the essence using "+ callfunc("F_InsertPlural",.@req_amount,getitemname(.@item_req)) +".^000000";
+		mes "^008888Has fallado en refinar la esencia usando"+ callfunc("F_InsertPlural",.@req_amount,getitemname(.@item_req)) +".^000000";
 		close;
 	}
 	if (checkquest(getarg(0)) == 2) {
-		mes "You've already created "+getarg(3)+" Essence in this area.";
+		mes "Ya has creado"+getarg(3)+"Esencia en esta área.";
 		close;
 	}
-	mes "Someone already used this area.";
+	mes "Alguien ya usó esta área.";
 	close;
 }
-thor_v02,163,104,0	script	Powerful Lava Energy#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12218,7097,40,"Lava"; end; }
-thor_v01,185,91,0	script	Powerful Flame Energy#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12219,7098,10,"Flame"; end; }
-ice_dun03,137,148,0	script	Powerful Glacier Energy	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12220,7561,10,"Glacier"; end; }
-ein_dun02,181,124,0	script	Powerful Fossil Energy	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12221,7312,10,"Fossil"; end; }
-gon_dun02,252,198,0	script	Powerful Storm Energy#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12222,7266,10,"Storm"; end; }
+thor_v02,163,104,0	script	Energía lava#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12218,7097,40,"Lava"; end; }
+thor_v01,185,91,0	script	Energía llama#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12219,7098,10,"Flame"; end; }
+ice_dun03,137,148,0	script	Energía glaciar	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12220,7561,10,"Glacier"; end; }
+ein_dun02,181,124,0	script	Energía fósil	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12221,7312,10,"Fossil"; end; }
+gon_dun02,252,198,0	script	Energía tormenta#33	CLEAR_NPC,{ callfunc "Magic_Book_Essence",12222,7266,10,"Storm"; end; }

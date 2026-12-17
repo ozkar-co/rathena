@@ -1,5 +1,6 @@
 //===== rAthena Script =======================================
 //= Thief Class Tutorial and Job Specific Quest
+//= Dialogo jugable: espanol neutro latinoamericano (tuteo).
 //===== By: ==================================================
 //= Fix up by Jukka
 //===== Current Version: =====================================
@@ -21,99 +22,99 @@
 
 // Thief Trainer
 //============================================================
-moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
+moc_ruins,66,164,4	script	Entr. Ladrones#T	4_M_02,{
 	mes "[Yierhan]";
 	if(Class == Job_Novice){
-		mes "Eh...?";
-		mes "A Novice?";
-		mes "Still thinking";
-		mes "what job you're";
-		mes "gonna choose...";
-		mes "Am I right?";
+		mes "¿Eh?";
+		mes "¿Un novato?";
+		mes "Todavía pensando";
+		mes "qué trabajo tienes";
+		mes "voy a elegir...";
+		mes "¿Tengo razón?";
 		next;
 		mes "[Yierhan]";
-		mes "Listen, if you ever decide to become a Thief--a smart choice";
-		mes "I might add--come and talk to me. I'll show you the ropes!";
+		mes "Escucha, si alguna vez decides convertirte en ladrón--una elección inteligente";
+		mes "Podría añadir--ven y habla conmigo. ¡Te mostraré cómo se hace!";
 		close;
 	}
 	else if (BaseClass == Job_Thief && Upper != 2) {
 		if (Class != Job_Thief && tu_thief01 < 8) {
-			mes "Whaaaat are you";
-			mes "doin' here? There's";
-			mes "nothing I can teach you!";
-			mes "You're waaay beyond me!";
+			mes "¿Quuué eres?";
+			mes "¿haciendo aquí? Hay";
+			mes "¡Nada que pueda enseñarte!";
+			mes "¡Estás muy por encima de mí!";
 			next;
 			mes "[Yierhan]";
-			mes "In fact, I think";
-			mes "you're qualified";
-			mes "to teach me some stuff!";
-			mes "Come on! I need new moves!";
+			mes "De hecho, creo";
+			mes "estás calificado";
+			mes "¡enseñarme algunas cosas!";
+			mes "¡Vamos! ¡Necesito nuevos movimientos!";
 			close;
 		}
 		if(tu_thief01 == 0){
-			mes "Heya pal.";
-			mes "I'm Yierhan.";
-			mes "I happen to be";
-			mes "the guy in charge";
-			mes "of training new Thieves.";
+			mes "Hola amigo.";
+			mes "Soy Yierhan.";
+			mes "Resulta que soy";
+			mes "el tipo a cargo";
+			mes "de entrenar a nuevos ladrones.";
 			next;
-			switch(select("Training?:Training? Right now?")){
+			switch(select("¿Entrenamiento?:¿Entrenamiento? ¿Ahora mismo?")){
 			case 1:
 				mes "[Yierhan]";
-				mes "Yeah, training. I mean, this kind of stuff is second nature to some people, but other guys need a little more help. So this is one of those 'just in case' things.";
+				mes "Sí, entrenamiento. Quiero decir, este tipo de cosas es algo natural para algunas personas, pero otros necesitan un poco más de ayuda. Así que esto es una de esas cosas de 'por si acaso'.";
 				next;
 				break;
 			case 2:
 				mes "[Yierhan]";
-				mes "Right now?";
-				mes "Yeah, right now!";
-				mes "But if you're not ready for some reason, I guess I can wait.";
+				mes "¿Ahora mismo?";
+				mes "¡Sí, ahora mismo!";
+				mes "Pero si no estás listo por alguna razón, supongo que puedo esperar.";
 				close;
 			}
 			mes "[Yierhan]";
-			mes "Alright, first of all, Thieves use melee attacks. Well, most of us do. There are a few who like using long range Bows. But all of us are good at bein' fast!";
+			mes "De acuerdo, primero que nada, Thieves usa melee attacks. Bueno, la mayoría de nosotros sí. Hay algunos que les gusta usar Bows de largo alcance. ¡Pero todos somos buenos para ser rápidos!";
 			next;
 			mes "[Yierhan]";
-			mes "So for melee attacks, which stat increases your damage? Come on";
-			mes "now, you should know this if you didn't skip the Novice Training Grounds.";
+			mes "Entonces, para ataques cuerpo a cuerpo, ¿qué atributo aumenta tu daño? Vamos";
+			mes "Ahora, deberías saber esto si no te saltaste los Campos de Entrenamiento para Principiantes.";
 			next;
 			switch(select("^6B8E23INT^000000:^2F4F2FSTR^000000:^23238EDEX^000000")){
 			case 1:
 				mes "[Yierhan]";
-				mes "Say whaaat? ^6B8E23INT^000000 affects magic damage, magic defense and some skills. Thieves don't even work with magic!";
+				mes "¿¡Cómo?! ^6B8E23INT^000000 afecta el daño mágico, la defensa mágica y algunas habilidades. ¡Los ladrones ni siquiera usan magia!";
 				next;
 				mes "[Yierhan]";
-				mes "You musta skipped the Novice Training Grounds altogether! Not that I blame you though. Anyway, it's ^2F4F2FSTR^000000 that increases your attack damage, got it?";
+				mes "¡Debes haber saltado completamente los Campos de Entrenamiento para Novatos! Aunque no te culpo. De todos modos, es ^2F4F2FSTR^000000 lo que aumenta tu daño de ataque, ¿entendido?";
 				next;
 				mes "[Yierhan]";
-				mes "So if you're feeling like the damage you're making is pretty weak, you might want more stat points in ^2F4F2FSTR^000000. How high your raise your own STR is really up to you.";
+				mes "Así que si sientes que el daño que estás causando es bastante débil, podrías querer más puntos de estadísticas en ^2F4F2FFUE^000000. Qué tanto aumentes tu propia FUE depende realmente de ti.";
 				getexp 200,100;
 				break;
 			case 2:
 				mes "[Yierhan]";
-				mes "Yeah, that's right! If you wanna increase your damage, you need";
-				mes "to put some stat points into ^2F4F2FSTR^000000. Increasing STR also increases";
-				mes "your Max Weight Limit too.";
+				mes "¡Sí, eso es correcto! Si quieres aumentar tu daño, necesitas";
+				mes "poner algunos puntos de estadísticas en ^2F4F2FFOR^000000. Aumentar la FOR también aumenta";
+				mes "también tu límite máximo de peso.";
 				next;
 				mes "[Yierhan]";
-				mes "So if you're feeling like the damage you're making is pretty weak, you might want more stat points in ^2F4F2FSTR^000000. How high your raise your own STR is really up to you.";
+				mes "Así que si sientes que el daño que estás causando es bastante débil, podrías querer más puntos de estadísticas en ^2F4F2FFUE^000000. Qué tanto aumentes tu propia FUE depende realmente de ti.";
 				next;
 				mes "[Yierhan]";
-				mes "Sure, ^23238EDEX^000000 and LUK can";
-				mes "also increase your attack damage, but they're insignificant compared to STR. I repeat: ^660000insignificant^000000.";
+				mes "Claro, ^23238EDEX^000000 y LUK pueden";
+				mes "también aumentan tu daño de ataque, pero son insignificantes en comparación con la FUE. Repito: ^660000insignificantes^000000.";
 				getexp 400,200;
 				break;
 			case 3:
 				mes "[Yierhan]";
-				mes "Say whaaat? ^23238EDEX^000000 affects";
-				mes "your attack accuracy, not your damage! Well, unless you're using";
-				mes "a Bow. Otherwise, it increases your damage only by a tiny bit.";
+				mes "¿Quééé? ^23238EDEX^000000 afecta";
+				mes "¡tu precisión de ataque, no tu daño! Bueno, a menos que estés usando";
+				mes "Un arco. De lo contrario, solo aumenta tu daño un poco.";
 				next;
 				mes "[Yierhan]";
-				mes "You musta skipped the Novice Training Grounds altogether! Not that I blame you though. Anyway, it's ^2F4F2FSTR^000000 that increases your attack damage, got it?";
+				mes "¡Debes haber saltado completamente los Campos de Entrenamiento para Novatos! Aunque no te culpo. De todos modos, es ^2F4F2FSTR^000000 lo que aumenta tu daño de ataque, ¿entendido?";
 				next;
 				mes "[Yierhan]";
-				mes "So if you're feeling like the damage you're making is pretty weak, you might want more stat points in ^2F4F2FSTR^000000. How high your raise your own STR is really up to you.";
+				mes "Así que si sientes que el daño que estás causando es bastante débil, podrías querer más puntos de estadísticas en ^2F4F2FFUE^000000. Qué tanto aumentes tu propia FUE depende realmente de ti.";
 				getexp 200,100;
 			}
 			tu_thief01 = 1;
@@ -121,17 +122,17 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 			close;
 		}
 		else if(tu_thief01 == 1){
-			mes "Alright, enough about stats.";
-			mes "You know what? I think I'll just talk to you about the skills that we Thieves use.";
+			mes "Muy bien, basta de estadísticas.";
+			mes "¿Sabes qué? Creo que simplemente te hablaré sobre las habilidades que usamos los Ladrones.";
 			next;
 			mes "[Yierhan]";
-			mes "So level up your skills, learn a few new ones if you want, and";
-			mes "then come back over here.";
+			mes "Así que mejora tus habilidades, aprende algunas nuevas si quieres, y";
+			mes "entonces vuelve por aquí.";
 			tu_thief01 = 2;
 			close;
 		}
 		else if(tu_thief01 == 2){
-			mes "Okay, let me see your skills. You know you gotta change your battle strategy depending on what skills you have, right? Skills are just as important as stats!";
+			mes "Está bien, déjame ver tus habilidades. Sabes que tienes que cambiar tu estrategia de batalla dependiendo de las habilidades que tengas, ¿verdad? ¡Las habilidades son tan importantes como las estadísticas!";
 			next;
 			.@chk_th_skill1 = getskilllv("TF_DOUBLE");
 			.@chk_th_skill2 = getskilllv("TF_MISS");
@@ -142,182 +143,182 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 
 			if(.@chk_th_skill1 == 0 && .@chk_th_skill2 == 0 && .@chk_th_skill3 == 0 && .@chk_th_skill4 == 0 && .@chk_th_skill5 == 0 && .@chk_th_skill6 == 0){
 				mes "[Yierhan]";
-				mes "You haven't learned any skills yet? Come on, it's your skills that'll set you apart from Novices and everyone else!";
+				mes "¿Aún no has aprendido ninguna habilidad? ¡Vamos, son tus habilidades las que te diferenciarán de los Principiantes y de todos los demás!";
 				close;
 			}
 			if(.@chk_th_skill1 > 0){
 				mes "[Yierhan]";
-				mes "Ah, so you've learned";
-				mes "Level "+.@chk_th_skill1+" Double Attack.";
-				mes "Nice! This skill gives you the chance to attack twice in one";
-				mes "attack. Wicked!";
+				mes "Ah, así que has aprendido";
+				mes "Level "+.@chk_th_skill1+"Doble Ataque.";
+				mes "¡Genial! Esta habilidad te da la oportunidad de atacar dos veces en uno";
+				mes "¡Ataque. Malvado!";
 				next;
 				mes "[Yierhan]";
-				mes "It's a Passive skill, so it's always in effect and won't have to use any SP to use it. The higher your Double Attack skill level, the more double attacks you'll do.";
+				mes "Es una habilidad pasiva, por lo que siempre está en efecto y no necesitará usar ningún SP para utilizarla. Cuanto mayor sea el nivel de tu habilidad de Doble Ataque, más ataques dobles realizarás.";
 				next;
 			}
 			if(.@chk_th_skill2 > 0){
 				mes "[Yierhan]";
-				mes "Let's see...";
-				mes "Level "+.@chk_th_skill2+" Increase Dodge?";
-				mes "That increases your Flee Rate, meaning you've got a better chance of dodging attacks from your enemies.";
+				mes "Veamos...";
+				mes "Level "+.@chk_th_skill2+"¿Aumentar esquivar?";
+				mes "Eso aumenta tu Tasa de Evasión, lo que significa que tienes una mejor oportunidad de esquivar los ataques de tus enemigos.";
 				next;
 				mes "[Yierhan]";
-				mes "Just like the Double Attack skill, Increase Dodge is a Passive skill. It won't use SP and it's always in";
-				mes "effect. If you don't like to bruise, this is your skill.";
+				mes "Al igual que la habilidad Doble Ataque, Aumentar Esquiva es una habilidad pasiva. No consume SP y siempre está activa";
+				mes "efecto. Si no te gusta magullarte, esta es tu habilidad.";
 				next;
 			}
 			if(.@chk_th_skill3 > 0){
 				mes "[Yierhan]";
-				mes "Whoa, so you've";
-				mes "got Level "+.@chk_th_skill3+" Steal~";
-				mes "Now that's the skill which gives our job its name! You can't use";
-				mes "it against people, though...";
+				mes "Vaya, así que has";
+				mes "obtuvo nivel"+.@chk_th_skill3+" Steal~";
+				mes "¡Ahora esa es la habilidad que le da nombre a nuestro trabajo! No puedes usar";
+				mes "sin embargo, en contra de la gente...";
 				next;
 				mes "[Yierhan]";
-				mes "But you can use Steal to take items from monsters. If you're lucky, you can get some good items that way. Oh, and Steal doesn't affect monster drop rates.";
+				mes "Pero puedes usar Steal para tomar objetos de monstruos. Si tienes suerte, puedes conseguir algunos buenos artículos de esa manera. Y Steal no afecta las tasas de caída de monstruos.";
 				next;
 			}
 			if(.@chk_th_skill4 > 0){
 				mes "[Yierhan]";
-				mes "You've learned";
+				mes "Has aprendido";
 				mes "Level "+.@chk_th_skill4+" Hiding?";
-				mes "Let's see, you can only learn";
-				mes "that after learning the Steal skill up to a certain level.";
+				mes "Veamos, solo puedes aprender";
+				mes "que después de aprender la habilidad de Robar hasta cierto nivel.";
 				next;
 				mes "[Yierhan]";
-				mes "Of course, you use ";
-				mes "the Hiding skill to hide underground in an emergency, like when you're surrounded by tough enemies. Be careful though...";
+				mes "Por supuesto, usas";
+				mes "la habilidad de Esconderse para ocultarse bajo tierra en una emergencia, como cuando estás rodeado de enemigos fuertes. Ten cuidado, sin embargo...";
 				next;
 				mes "[Yierhan]";
-				mes "Certain monsters will still be able to find you, no matter how well you hide. There are even a few monsters that can flush you out of hiding!";
+				mes "Ciertos monstruos todavía podrán encontrarte, no importa lo bien que te escondas. ¡Incluso hay algunos monstruos que pueden echarte de escondite!";
 				next;
 			}
 			if(.@chk_th_skill5 > 0){
 				mes "[Yierhan]";
-				mes "Alright, I see that you";
-				mes "know Level "+.@chk_th_skill5+" Envenom.";
-				mes "You like being dangerous,";
-				mes "don't you?";
+				mes "Muy bien, te veo";
+				mes "nivel de conocimiento"+.@chk_th_skill5+"Envenenar.";
+				mes "Te gusta ser peligroso,";
+				mes "¿No?";
 				next;
 				mes "[Yierhan]";
-				mes "This attack skill has the chance";
-				mes "to poison your enemy for a set amount of time. While poisoned, an enemy will constantly lose its HP and will have decreased defense.";
+				mes "Esta habilidad de ataque tiene la posibilidad";
+				mes "envenenar a tu enemigo durante un tiempo determinado. Mientras esté envenenado, un enemigo perderá constantemente su HP y tendrá la defensa disminuida.";
 				next;
 				mes "[Yierhan]";
-				mes "Eh, but remember.";
-				mes "If the monster's too strong for you, you might not be able to poison it. So don't go crazy.";
+				mes "Eh, pero recuerda.";
+				mes "Si el monstruo es demasiado fuerte para ti, puede que no puedas envenenarlo. Así que no te vuelvas loco.";
 				next;
 			}
 			if(.@chk_th_skill6 > 0){
 				mes "[Yierhan]";
-				mes "Level "+.@chk_th_skill6+" Detoxify.";
-				mes "If you took the trouble to learn that, you must be the cautious";
-				mes "type or something.";
+				mes "Level "+.@chk_th_skill6+"Desintoxicar.";
+				mes "Si te tomaste la molestia de aprender eso, debes ser el cauteloso";
+				mes "tipo o algo así.";
 				next;
 				mes "[Yierhan]";
-				mes "You can only learn Detoxify";
-				mes "after you learn the Envenom skill. Detoxify allows you to counteract the effects of poison on a target.";
+				mes "Solo puedes aprender a Desintoxicar";
+				mes "después de que aprendas la habilidad Envenom. Desintoxicar te permite contrarrestar los efectos del veneno en un objetivo.";
 				next;
 			}
 			mes "[Yierhan]";
-			mes "Alright, I guess";
-			mes "if you want to know";
-			mes "about any other skills,";
-			mes "I can explain real quick.";
+			mes "Muy bien, supongo.";
+			mes "si quieres saber";
+			mes "sobre cualquier otra habilidad,";
+			mes "Puedo explicar rápido.";
 			tu_thief01 = 3;
 			getexp BaseLevel*30,BaseLevel*15;
 			specialeffect2 EF_HIT5;
 			close;
 		}
 		else if(tu_thief01 == 3){
-			mes "So...";
-			mes "Are there any";
-			mes "skills you want";
-			mes "explained or is this";
-			mes "pretty much stuff you";
-			mes "already know?";
+			mes "Entonces...";
+			mes "¿Hay alguno?";
+			mes "habilidades que quieres";
+			mes "explicado o es esto";
+			mes "bastante cosas tú";
+			mes "¿ya sabes?";
 			while(1){
 				next;
-				switch(select("Double Attack:Increase Dodge:Steal:Hiding:Envenom:Detoxify:I know enough.")) {
+				switch(select("Doble ataque:Aumentar Esquivar:Robar:Escondiéndose:Envenom:Detoxify:Sé suficiente.")) {
 				case 1:
 					mes "[Yierhan]";
-					mes "Just like its name,";
-					mes "Double Attack gives your attacks the chance to be a double attack, two strikes in one blow.";
+					mes "Tal como su nombre,";
+					mes "Doble ataque da a sus ataques la oportunidad de ser un doble ataque, dos huelgas en un solo golpe.";
 					next;
 					mes "[Yierhan]";
-					mes "It's a Passive skill, so it's always in effect and won't have to use any SP to use it. The higher your Double Attack skill level, the more double attacks you'll do.";
+					mes "Es una habilidad pasiva, por lo que siempre está en efecto y no necesitará usar ningún SP para utilizarla. Cuanto mayor sea el nivel de tu habilidad de Doble Ataque, más ataques dobles realizarás.";
 					.@read_d = 1;
 					break;
 				case 2:
 					mes "[Yierhan]";
-					mes "Increase Dodge";
-					mes "gives a nice boost";
-					mes "to your Flee Rate that";
-					mes "the other jobs don't offer.";
-					mes "Why take your lumps when you";
-					mes "can avoid them altogether?";
+					mes "Aumentar Esquivar";
+					mes "da un buen impulso";
+					mes "a tu Tasa de Huida eso";
+					mes "los otros trabajos no ofrecen.";
+					mes "¿Por qué aceptar tus golpes cuando tú";
+					mes "¿puede evitarlos por completo?";
 					next;
 					mes "[Yierhan]";
-					mes "Just like the Double Attack skill, Increase Dodge is a Passive skill. It won't use SP and it's always in";
-					mes "effect. If you don't like to bruise, this is your skill.";
+					mes "Al igual que la habilidad Doble Ataque, Aumentar Esquiva es una habilidad pasiva. No consume SP y siempre está activa";
+					mes "efecto. Si no te gusta magullarte, esta es tu habilidad.";
 					.@read_f = 1;
 					break;
 				case 3:
 					mes "[Yierhan]";
-					mes "Steal is an Active Skill that has the chance of nabbing you some";
-					mes "free items! You can't use it against other people, though.";
+					mes "Robar es una habilidad activa que tiene la posibilidad de conseguirte algo";
+					mes "¡Artículos gratis! Sin embargo, no puedes usarlos contra otras personas.";
 					next;
 					specialeffect2 EF_STEAL;
 					mes "[Yierhan]";
-					mes "But you can use Steal to take items from monsters! If you're lucky, you can get some good items that way. Oh, and Steal doesn't affect monster drop rates.";
+					mes "¡Pero puedes usar Steal para tomar objetos de monstruos! Si tienes suerte, puedes conseguir algunos buenos artículos de esa manera. Y Steal no afecta las tasas de caída de monstruos.";
 					.@read_s = 1;
 					break;
 				case 4:
 					mes "[Yierhan]";
-					mes "Hiding is an active skill where you submerge yourself underground. You can only stay hidden so long, and you can't move, but sometimes it's better than being found!";
+					mes "Esconderse es una habilidad activa donde te sumerges bajo tierra. Solo puedes permanecer oculto por un tiempo limitado, y no puedes moverte, ¡pero a veces es mejor que ser encontrado!";
 					next;
 					mes "[Yierhan]";
-					mes "Of course, you use ";
-					mes "the Hiding skill to hide underground in an emergency, like when you're surrounded by tough enemies. Be careful though...";
+					mes "Por supuesto, usas";
+					mes "la habilidad de Esconderse para ocultarse bajo tierra en una emergencia, como cuando estás rodeado de enemigos fuertes. Ten cuidado, sin embargo...";
 					next;
 					mes "[Yierhan]";
-					mes "Certain monsters will still be able to find you, no matter how well you hide. There are even a few monsters that can flush you out of hiding!";
+					mes "Ciertos monstruos todavía podrán encontrarte, no importa lo bien que te escondas. ¡Incluso hay algunos monstruos que pueden echarte de escondite!";
 					.@read_p = 1;
 					break;
 				case 5:
 					mes "[Yierhan]";
-					mes "Envenom is an offensive Active Skill that every Thief should know. But that's just what I think.";
+					mes "Envenom es una habilidad activa ofensiva que cada cosa debe saber. Pero eso es lo que pienso.";
 					next;
 					mes "[Yierhan]";
-					mes "This attack skill has the chance";
-					mes "to poison your enemy for a set amount of time. While poisoned, an enemy will constantly lose its HP and will have decreased defense.";
-					mes "Remember that.";
+					mes "Esta habilidad de ataque tiene la posibilidad";
+					mes "envenenar a tu enemigo durante un tiempo determinado. Mientras esté envenenado, un enemigo perderá constantemente su HP y tendrá la defensa disminuida.";
+					mes "Recuerda eso.";
 					.@read_h = 1;
 					break;
 				case 6:
 					mes "[Yierhan]";
-					mes "Since Thieves deal";
-					mes "quite a bit with poison,";
-					mes "we've got to have a way";
-					mes "to, well, have a taste";
-					mes "of our own medicine.";
+					mes "Dado que los ladrones hacen";
+					mes "bastante con veneno,";
+					mes "tenemos que tener una manera";
+					mes "para, bueno, probar";
+					mes "de nuestra propia medicina.";
 					next;
 					mes "[Yierhan]";
-					mes "You can learn Detoxify";
-					mes "after you learn the Envenom skill. Detoxify allows you to counteract the effects of poison on a target.";
+					mes "Puedes aprender Detoxify";
+					mes "después de que aprendas la habilidad Envenom. Desintoxicar te permite contrarrestar los efectos del veneno en un objetivo.";
 					.@read_r = 1;
 					next;
 					specialeffect2 EF_DETOXICATION;
 					break;
 				case 7:
 					mes "[Yierhan]";
-					mes "Yeah...";
-					mes "I'm tired of explaining these skills anyway. Let's move on to";
-					mes "the next part of Thief training...";
+					mes "Sí...";
+					mes "Estoy cansado de explicar estas habilidades de todos modos. Pasemos a";
+					mes "la siguiente parte del entrenamiento de ladrón...";
 					next;
 					mes "[Yierhan]";
-					mes "Now that you're such an expert on skills, I want you to level up your skills and come back, got it?";
+					mes "Ahora que eres un experto en habilidades, quiero que mejores tus habilidades y regreses, ¿entendido?";
 					tu_thief01 = 4;
 					specialeffect2 EF_HIT5;
 					.@total = .@read_d + .@read_f + .@read_s + .@read_p + .@read_h + .@read_r;
@@ -328,15 +329,15 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 			}
 		}
 		else if(tu_thief01 == 4){
-			mes "Alright, we studied the skills and you've been practicing a little, right? You better have...";
+			mes "Muy bien, estudiamos las habilidades y has estado practicando un poco, ¿verdad? Será mejor que...";
 			next;
 			mes "[Yierhan]";
-			mes "Alright, now I got some actual fight training I want you to do. Here's a chance for you to figure what skills are best for which situations.";
+			mes "Muy bien, ahora tengo un entrenamiento de combate real que quiero que hagas. Esta es una oportunidad para que tú pueda averiguar qué habilidades son mejores para qué situaciones.";
 			next;
 			mes "[Yierhan]";
-			mes "Go and get me";
-			mes "10 ^ff0000Feather of Birds^000000.";
-			mes "You can go ahead and kill Pickies to get those. It really shouldn't be that hard. Oh, and use this Wing thingee to come back.";
+			mes "Ve y tráeme";
+			mes "10 ^ff0000Pluma de Aves^000000.";
+			mes "Puedes ir y matar a los Pickies para conseguir esos. Realmente no debería ser tan difícil. Ah, y usa este aparato de Ala para volver.";
 			tu_thief01 = 5;
 			savepoint "moc_ruins",80,164,1,1;
 			getitem 602,1; //Wing_Of_Butterfly
@@ -348,56 +349,56 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 		}
 		else if(tu_thief01 == 5 || tu_thief01 == 6){
 			if(countitem(916) < 10){
-				mes "'Ey, you don't have the 10 ^ff0000Feather of Birds^000000 I asked you for! You gotta apply what you know, you know.";
-				mes "Now hurry up and do it!";
+				mes "'¡Oye, no tienes las 10 ^ff0000Plumas de Pájaros^000000 que te pedí! Tienes que aplicar lo que sabes, ya sabes.";
+				mes "¡Ahora date prisa y hazlo!";
 				close2;
 				warp "moc_fild07",203,38;
 				end;
 			}
 			else {
-				mes "Alright...!";
-				mes "Nice work, pal.";
-				mes "Seeing as you got these feathers, you must be really gung-ho about becoming a good Thief.";
+				mes "¡Muy bien!";
+				mes "Buen trabajo, amigo.";
+				mes "Viendo que tienes estas plumas, debes estar realmente entusiasmado por convertirte en un buen ladrón.";
 				next;
 				mes "[Yierhan]";
-				mes "I hope you keep";
-				mes "putting in the work";
-				mes "to get better and better.";
-				mes "Always do your best! Oh,";
-				mes "and do you have any questions?";
+				mes "Espero que sigas";
+				mes "poniendo el esfuerzo";
+				mes "mejorar cada vez más.";
+				mes "¡Siempre haz lo mejor que puedas! Oh,";
+				mes "¿Y tienes alguna pregunta?";
 				next;
 				if(tu_thief01 == 6){
-					switch(select("About those traces...:Nope.")) {
+					switch(select("Sobre esos rastros...:No.")) {
  					case 1:
 						mes "[Yierhan]";
-						mes "You found out, eh?";
-						mes "Well, I didn't really";
-						mes "wanna tell you this, on";
-						mes "account of you bein' a brand";
-						mes "brand new Thief and all, but...";
+						mes "¿Te enteraste, eh?";
+						mes "Bueno, realmente no";
+						mes "quiero decirte esto, en";
+						mes "cuenta de que eres una marca";
+						mes "nuevo ladrón y todo, pero...";
 						next;
 						mes "[Yierhan]";
-						mes "There was this";
-						mes "fight that was in";
-						mes "the Southern part";
-						mes "of this town.";
+						mes "Había esto";
+						mes "pelea que estaba en";
+						mes "la parte sur";
+						mes "de este pueblo.";
 						next;
 						mes "[Yierhan]";
-						mes "Since it happened late at night, only a few people actually know about it. As for me, I stayed late at a guild meeting, so it was";
-						mes "dumb luck that I saw it.";
+						mes "Dado que ocurrió tarde en la noche, solo unas pocas personas realmente lo saben. En cuanto a mí, me quedé hasta tarde en una reunión del gremio, así que fue";
+						mes "pura suerte que lo vi.";
 						next;
 						mes "[Yierhan]";
-						mes "I went back to where the fight happened and I found traces that showed that the guys who were fighting went south.";
+						mes "Regresé al lugar donde ocurrió la pelea y encontré rastros que mostraban que los chicos que estaban peleando se fueron hacia el sur.";
 						next;
 						mes "[Yierhan]";
-						mes "Since poison was used in";
-						mes "the fight, I'm guessing an Assassin was involved, but I can't be too sure. If you wanna check it out, follow the traces of that fight.";
+						mes "Dado que se usó veneno en";
+						mes "la pelea, supongo que un Asesino estuvo involucrado, pero no puedo estar muy seguro. Si quieres investigarlo, sigue las pistas de esa pelea.";
 						next;
 						mes "[Yierhan]";
-						mes "Eh, but be careful";
-						mes "not to get too close";
-						mes "to the poison! That stuff";
-						mes "is pretty strong!";
+						mes "Eh, pero ten cuidado.";
+						mes "no acercarse demasiado";
+						mes "¡al veneno! Esa cosa";
+						mes "¡es bastante fuerte!";
 						tu_thief01 = 8;
 						getitem 1207,1; //Main_Gauche
 						getexp 1000,500;
@@ -405,9 +406,9 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 						close;
 					case 2:
 						mes "[Yierhan]";
-						mes "Good!";
-						mes "Less work for me!";
-						mes "Alright, you better get stronger the next time I see you. Oh, and you can have this stuff. You know, since you're so gangster and all.";
+						mes "¡Bien!";
+						mes "¡Menos trabajo para mí!";
+						mes "De acuerdo, será mejor que te fortalezcas la próxima vez que te vea. Y puedes tener esto. Ya sabes, ya que eres tan gángster y todo eso.";
 						tu_thief01 = 7;
 						getitem 1207,1; //Main_Gauche
 						getexp 500,200;
@@ -416,25 +417,25 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 					}
 				}
 				else {
-					switch(select("It was nice to meet you.:Nope.")) {
+					switch(select("Fue un placer conocerte.:No.")) {
 					case 1:
 						mes "[Yierhan]";
-						mes "Yeah, it was pretty cool just hanging out. Keep fighting";
-						mes "monsters the way you do and";
-						mes "you'll be a great Thief in no time.";
+						mes "Sí, fue bastante genial simplemente pasar el rato. Sigue luchando";
+						mes "monstruos de la manera en que tú lo haces y";
+						mes "Serás un gran ladrón en poco tiempo.";
 						next;
 						mes "[Yierhan]";
-						mes "And since I like";
-						mes "you so much, kid,";
-						mes "you can have this.";
-						mes "Take it, it's yours!";
+						mes "Y desde que me gusta";
+						mes "gracias tanto, niño,";
+						mes "puedes tener esto.";
+						mes "¡Tómalo, es tuyo!";
 						getexp 500,200;
 						break;
 					case 2:
 						mes "[Yierhan]";
-						mes "Good!";
-						mes "Less work for me!";
-						mes "Alright, you better get stronger the next time I see you. Oh, and you can have this stuff. You know, since you're so gangster and all.";
+						mes "¡Bien!";
+						mes "¡Menos trabajo para mí!";
+						mes "De acuerdo, será mejor que te fortalezcas la próxima vez que te vea. Y puedes tener esto. Ya sabes, ya que eres tan gángster y todo eso.";
 						getexp 50,20;
 						break;
 					}
@@ -447,126 +448,126 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 		}
 		else if(tu_thief01 == 7){
 			mes "[Yierhan]";
-			mes "You know...";
-			mes "There was this";
-			mes "fight that was in";
-			mes "the Southern part";
-			mes "of this town.";
+			mes "Ya sabes...";
+			mes "Había esto";
+			mes "pelea que estaba en";
+			mes "la parte sur";
+			mes "de este pueblo.";
 			next;
 			mes "[Yierhan]";
-			mes "Since it happened late at night, only a few people actually know about it. As for me, I stayed late at a guild meeting, so it was";
-			mes "dumb luck that I saw it.";
+			mes "Dado que ocurrió tarde en la noche, solo unas pocas personas realmente lo saben. En cuanto a mí, me quedé hasta tarde en una reunión del gremio, así que fue";
+			mes "pura suerte que lo vi.";
 			next;
 			mes "[Yierhan]";
-			mes "I went back to where the fight happened and I found traces that showed that the guys who were fighting went south.";
+			mes "Regresé al lugar donde ocurrió la pelea y encontré rastros que mostraban que los chicos que estaban peleando se fueron hacia el sur.";
 			next;
 			mes "[Yierhan]";
-			mes "Since poison was used in";
-			mes "the fight, I'm guessing an Assassin was involved, but I can't be too sure. If you wanna check it out, follow the traces of that fight.";
+			mes "Dado que se usó veneno en";
+			mes "la pelea, supongo que un Asesino estuvo involucrado, pero no puedo estar muy seguro. Si quieres investigarlo, sigue las pistas de esa pelea.";
 			next;
 			mes "[Yierhan]";
-			mes "Eh, but be careful";
-			mes "not to get too close";
-			mes "to the poison! That stuff";
-			mes "is pretty strong!";
+			mes "Eh, pero ten cuidado.";
+			mes "no acercarse demasiado";
+			mes "¡al veneno! Esa cosa";
+			mes "¡es bastante fuerte!";
 			next;
 			mes "[Yierhan]";
-			mes "Hey, you might run into";
-			mes "poison, so remember that";
-			mes "Green Herbs and Green Potions";
-			mes "will counteract it. Oh, and keep in mind that Red Gemstones can";
-			mes "be used in poison attacks.";
+			mes "Oye, podrías encontrarte con";
+			mes "veneno, así que recuerda eso";
+			mes "Hierbas Verdes y Pociones Verdes";
+			mes "lo contrarrestará. Oh, y ten en cuenta que las Gemas Rojas pueden";
+			mes "ser utilizado en ataques con veneno.";
 			next;
 			mes "[Yierhan]";
-			mes "Hey, if you do";
-			mes "decide to check it";
-			mes "out, be real careful";
-			mes "other there, okay?";
+			mes "Oye, si lo haces";
+			mes "decidir revisarlo";
+			mes "fuera, ten mucho cuidado";
+			mes "¿otro allí, bien?";
 			tu_thief01 = 8;
 			getexp 200,100;
 			specialeffect2 EF_HIT5;
 			close;
 		}
 		else if(tu_thief01 == 8){
-			mes "Heya pal.";
-			mes "You doin' alright?";
+			mes "Hola amigo.";
+			mes "¿Estás bien?";
 			next;
 			mes "[Yierhan]";
-			mes "Fighting against something";
-			mes "you know nothing about is always risky. Since I've heard there are outsiders around flaunting their power, you better be careful.";
+			mes "Lucha contra algo";
+			mes "Saber nada sobre algo siempre es riesgoso. Desde que escuché que hay forasteros por ahí alardeando de su poder, será mejor que tengas cuidado.";
 			next;
 			mes "[Yierhan]";
-			mes "It's a good policy to just be really careful on your adventures. Look out for monsters and look";
-			mes "out for people! Got it?";
+			mes "Es una buena política simplemente ser muy cuidadoso en tus aventuras. Ten cuidado con los monstruos y mira";
+			mes "¡Cuidado con la gente! ¿Entendido?";
 			close;
 		}
 		else if(tu_thief01 < 26){
-			mes "I heard there was";
-			mes "this one Assassin";
-			mes "that went on a mission";
-			mes "and never returned.";
+			mes "Escuché que había";
+			mes "este Asesino";
+			mes "que fue en una misión";
+			mes "y nunca regresó.";
 			next;
 			mes "[Yierhan]";
-			mes "What's so weird about it was that the Assassin Guild reported that the mission was completed!";
-			mes "I remember hearing that guy";
-			mes "was really good...";
+			mes "¡Lo raro de esto fue que la Guilda de Asesinos informó que la misión estaba completada!";
+			mes "Recuerdo haber escuchado a ese tipo";
+			mes "estuvo realmente bueno...";
 			next;
 			mes "[Yierhan]";
-			mes "Crazy, isn't it?";
-			mes "Anyway, take";
-			mes "care of yourself.";
+			mes "Loco, ¿no?";
+			mes "De todos modos, toma.";
+			mes "cuida de ti mismo.";
 			close;
 		}
 		else if(tu_thief01 == 26){
-			mes "'Ey, did you";
-			mes "complete your mission?";
-			mes "I know, I know, the thing you've gotta do is pretty rough.";
+			mes "'Ey, ¿tú";
+			mes "¿completar tu misión?";
+			mes "Lo sé, lo sé, lo que tienes que hacer es bastante duro.";
 			next;
-			switch(select("I'm still investigating.:Not yet.:Yes, I did.")) {
+			switch(select("Todavía estoy investigando.:Todavía no.:Sí, lo hice.")) {
 			case 1:
 				mes "[Yierhan]";
-				mes "Ah, gotcha. Well, that's understandable. I mean, these things take time, you know?";
+				mes "Ah, te tengo. Eso es comprensible. Quiero decir, estas cosas llevan tiempo, ¿sabes?";
 				close;
 			case 2:
 				mes "[Yierhan]";
-				mes "Yeah...?";
-				mes "That's alright.";
-				mes "I guess these kinds of things require patience. And thinking.";
-				mes "You know, things I'm horrible at.";
+				mes "¿Sí...?";
+				mes "Está bien.";
+				mes "Supongo que este tipo de cosas requiere paciencia. Y pensar.";
+				mes "Ya sabes, cosas en las que soy horrible.";
 				close;
 			case 3:
 				mes "[Yierhan]";
-				mes "Alright...!";
-				mes "So what's up?";
-				mes "Hit me up with";
-				mes "what you know~";
+				mes "¡Muy bien!";
+				mes "¿Qué pasa?";
+				mes "Contáctame con";
+				mes "qué sabes~";
 				next;
-				mes "^3355FFYou explain the results of your investigation to Yierhan and tell him about the scrap of cloth you found on your mission.^000000";
-				next;
-				mes "[Yierhan]";
-				mes "Scrap of cloth?";
-				mes "Huh, alright. Say,";
-				mes "lemme have a looksee.";
+				mes "^3355FFLe explicas los resultados de tu investigación a Yierhan y le cuentas sobre el trozo de tela que encontraste en tu misión.^000000";
 				next;
 				mes "[Yierhan]";
-				mes "Whoa!";
-				mes "You did great.";
-				mes "This is some pretty";
-				mes "important information!";
+				mes "¿Retazo de tela?";
+				mes "Eh, está bien. Dime,";
+				mes "déjame echar un vistazo.";
 				next;
 				mes "[Yierhan]";
-				mes "You see, the pattern on this cloth is sort of like one of the codes Assassins use. And this particular pattern looks like something from one of those higher Assassins.";
+				mes "¡Guau!";
+				mes "Lo hiciste muy bien.";
+				mes "Esto es bastante bonito";
+				mes "¡Información importante!";
 				next;
 				mes "[Yierhan]";
-				mes "I might be able to figure out what happened that night with the new information this cloth might lead me to. Thanks a lot!";
+				mes "Verás, el patrón en esta tela es algo parecido a uno de los códigos que usan los Asesinos. Y este patrón en particular se parece a algo de uno de esos Asesinos superiores.";
 				next;
 				mes "[Yierhan]";
-				mes "From here on,";
-				mes "the higher ups in the";
-				mes "guild will take over this investigation. You did your job perfectly, so it's time for you to hone your skills.";
+				mes "Podría ser capaz de averiguar lo que pasó esa noche con la nueva información a la que este paño podría llevarme. ¡Muchas gracias!";
 				next;
 				mes "[Yierhan]";
-				mes "Hey, this stuff is yours. Think of it as a reward for helping us out. Take care of yourself now~";
+				mes "De aquí en adelante,";
+				mes "los altos mandos en el";
+				mes "El gremio se hará cargo de esta investigación. Hiciste tu trabajo perfectamente, así que es hora de que perfecciones tus habilidades.";
+				next;
+				mes "[Yierhan]";
+				mes "Oye, estas cosas son tuyas. Considéralo como una recompensa por ayudarnos. Cuídate ahora~";
 				tu_thief01 = 27;
 				getitem 2307,1; //Mantle
 				Zeny = Zeny + 5000;
@@ -576,124 +577,124 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 		}
 		else {
 			mes "[Yierhan]";
-			mes "Hey...";
-			mes "You got dreams,";
-			mes "don't you? I know,";
-			mes "it's a bit of a deep";
-			mes "subject I pulled outta";
-			mes "nowhere, but...";
+			mes "Oye...";
+			mes "Tienes sueños,";
+			mes "¿No es así? Lo sé,";
+			mes "es un poco profundo";
+			mes "asunto que saqué";
+			mes "en ninguna parte, pero...";
 			next;
 			mes "[Yierhan]";
-			mes "I just like telling people to follow their dreams. So do it. Life without anything to look forward to is pretty boring, doncha think?";
+			mes "Simplemente me gusta decirle a la gente que siga sus sueños. Así que hazlo. La vida sin nada que esperar es bastante aburrida, ¿no crees?";
 			close;
 		}
 	}
 	else if (BaseClass == Job_Mage && Upper != 2){
 		if(tu_magician01 < 7){
 			mes "[Yierhan]";
-			mes "Heya.";
-			mes "I'm the Thief trainer around here. Sure, it looks like we don't got much in common, but...";
+			mes "Hola.";
+			mes "Soy el entrenador de ladrones por aquí. Claro, parece que no tenemos mucho en común, pero...";
 			next;
 			mes "[Yierhan]";
-			mes "I actually got a few magic using friends here and there. That mystic stuff is waaay over my head, but";
-			mes "I got a lotta respect for it.";
+			mes "De hecho, tengo algunos amigos que usan magia aquí y allá. Esas cosas místicas están muuuy por encima de mi entendimiento, pero";
+			mes "Tengo mucho respeto por ello.";
 			close;
 		}
 		else if(tu_magician01 == 7){
-			mes "Hm...?";
-			mes "That's weird, usually only";
-			mes "Thieves hang around this joint. What's someone like you doing";
-			mes "here? Unless...";
+			mes "Mmm...?";
+			mes "Eso es raro, generalmente solo";
+			mes "Los ladrones rondan este lugar. ¿Qué hace alguien como tú?";
+			mes "¿aquí? A menos que...";
 			next;
-			select("I'm here on behalf of 'Mana.'");
+			select("Estoy aquí en nombre de 'Mana.'");
 			mes "[Yierhan]";
-			mes "Right, you must be the help that Mana sent! You came just at the right time. You see, we found something weird in South Morocc.";
-			next;
-			mes "[Yierhan]";
-			mes "Basically, we found traces of poison that were used in a fight. We were going to investigate it, but we've been swamped with all this other work.";
+			mes "¡Correcto, debes ser la ayuda que Mana envió! Viniste justo en el momento adecuado. Verás, encontramos algo extraño en el sur de Marruecos.";
 			next;
 			mes "[Yierhan]";
-			mes "That's why we've been asking";
-			mes "for help from the Mage Guild. Fortunately, I'm pals with Mana, so...";
+			mes "Básicamente, encontramos rastros de veneno que fueron usados en una pelea. Lo descubrieron.";
 			next;
 			mes "[Yierhan]";
-			mes "Anyway, head over to";
-			mes "South Morocc since it seems to be a good place to start investigating. You'll see what we found right outside the South Morocc gate.";
+			mes "Por eso hemos estado preguntando";
+			mes "para pedir ayuda al Gremio de Magos. Por suerte, soy amigo de Mana, así que...";
+			next;
+			mes "[Yierhan]";
+			mes "De todos modos, cabeza hacia allá.";
+			mes "Sur de Marruecos ya que parece ser un buen lugar para comenzar a investigar. Verás lo que encontramos justo fuera de la puerta del Sur de Marruecos.";
 			tu_magician01 = 8;
 			close;
 		}
 		else if(tu_magician01 < 26){
-			mes "I heard there was";
-			mes "this one Assassin";
-			mes "that went on a mission";
-			mes "and never returned.";
+			mes "Escuché que había";
+			mes "este Asesino";
+			mes "que fue en una misión";
+			mes "y nunca regresó.";
 			next;
 			mes "[Yierhan]";
-			mes "What's so weird about it was that the Assassin Guild reported that the mission was completed!";
-			mes "I remember hearing that guy";
-			mes "was really good...";
+			mes "¡Lo raro de esto fue que la Guilda de Asesinos informó que la misión estaba completada!";
+			mes "Recuerdo haber escuchado a ese tipo";
+			mes "estuvo realmente bueno...";
 			next;
 			mes "[Yierhan]";
-			mes "Be careful, pal.";
-			mes "It seems your";
-			mes "investigation";
-			mes "might be related to";
-			mes "that mysterious Assassin...";
+			mes "Ten cuidado, amigo.";
+			mes "Parece tu";
+			mes "investigación";
+			mes "podría estar relacionado con";
+			mes "ese misterioso Asesino...";
 			close;
 		}
 		else if(tu_magician01 == 26){
-			mes "So how's the";
-			mes "investigation";
-			mes "coming along?";
-			mes "I've been so busy,";
-			mes "I couldn't focus";
-			mes "on it at all...";
+			mes "Entonces, ¿cómo está la";
+			mes "investigación";
+			mes "¿Cómo va?";
+			mes "He estado tan ocupado,";
+			mes "No pude concentrarme";
+			mes "en ello en absoluto...";
 			next;
-			switch(select("I'm still investigating.:I'm not done yet...:Oh, I finished~")) {
+			switch(select("Todavía estoy investigando.:Todavía no he terminado...:Oh, terminé~")) {
 			case 1:
 				mes "[Yierhan]";
-				mes "Ah, gotcha. Well, that's understandable. I mean, these things take time, you know?";
+				mes "Ah, te tengo. Eso es comprensible. Quiero decir, estas cosas llevan tiempo, ¿sabes?";
 				close;
 			case 2:
 				mes "[Yierhan]";
-				mes "Yeah...?";
-				mes "That's alright.";
-				mes "I guess these kinds of things require patience. And thinking.";
-				mes "You know, things I'm horrible at.";
+				mes "¿Sí...?";
+				mes "Está bien.";
+				mes "Supongo que este tipo de cosas requiere paciencia. Y pensar.";
+				mes "Ya sabes, cosas en las que soy horrible.";
 				close;
 			case 3:
 				mes "[Yierhan]";
-				mes "Alright...!";
-				mes "So what's up?";
-				mes "Hit me up with";
-				mes "what you know~";
+				mes "¡Muy bien!";
+				mes "¿Qué pasa?";
+				mes "Contáctame con";
+				mes "qué sabes~";
 				next;
-				mes "^3355FFYou explain the results of your investigation to Yierhan and tell him about the scrap of cloth you found on your mission.^000000";
-				next;
-				mes "[Yierhan]";
-				mes "Scrap of cloth?";
-				mes "Huh, alright. Say,";
-				mes "lemme have a looksee.";
+				mes "^3355FFLe explicas los resultados de tu investigación a Yierhan y le cuentas sobre el trozo de tela que encontraste en tu misión.^000000";
 				next;
 				mes "[Yierhan]";
-				mes "Whoa!";
-				mes "You did great.";
-				mes "This is some pretty";
-				mes "important information!";
+				mes "¿Retazo de tela?";
+				mes "Eh, está bien. Dime,";
+				mes "déjame echar un vistazo.";
 				next;
 				mes "[Yierhan]";
-				mes "You see, the pattern on this cloth is sort of like one of the codes Assassins use. And this particular pattern looks like something from one of those higher Assassins.";
+				mes "¡Guau!";
+				mes "Lo hiciste muy bien.";
+				mes "Esto es bastante bonito";
+				mes "¡Información importante!";
 				next;
 				mes "[Yierhan]";
-				mes "I might be able to figure out what happened that night with the new information this cloth might lead me to. Thanks a lot!";
+				mes "Verás, el patrón en esta tela es algo parecido a uno de los códigos que usan los Asesinos. Y este patrón en particular se parece a algo de uno de esos Asesinos superiores.";
 				next;
 				mes "[Yierhan]";
-				mes "From here on,";
-				mes "the higher ups in the";
-				mes "guild will take over this investigation. You did your job perfectly, so it's time for you to hone your skills.";
+				mes "Podría ser capaz de averiguar lo que pasó esa noche con la nueva información a la que este paño podría llevarme. ¡Muchas gracias!";
 				next;
 				mes "[Yierhan]";
-				mes "Hey, this stuff is yours. Think of it as a reward for helping us out. Right, and I'll let Mana know you did a great job. Take care of yourself now~";
+				mes "De aquí en adelante,";
+				mes "los altos mandos en el";
+				mes "El gremio se hará cargo de esta investigación. Hiciste tu trabajo perfectamente, así que es hora de que perfecciones tus habilidades.";
+				next;
+				mes "[Yierhan]";
+				mes "Oye, estas cosas son tuyas. Piensa en ello como una recompensa por ayudarnos. Bien, y le diré a Mana que hiciste un gran trabajo. Cuídate mucho ahora~";
 				tu_magician01 = 27;
 				Zeny = Zeny + 5000;
 				getexp 5000,2000;
@@ -701,22 +702,22 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 			}
 		}
 		else {
-			mes "Just as I thought,";
-			mes "more than one group";
-			mes "was involved in all this.";
-			mes "Huh. Something real bad";
-			mes "might happen soon...";
+			mes "Tal como pensé,";
+			mes "más de un grupo";
+			mes "estaba involucrado en todo esto.";
+			mes "Eh. Algo realmente malo";
+			mes "podría suceder pronto...";
 			close;
 		}
 	}
-	mes "Some people think";
-	mes "the desert is just a";
-	mes "dangerous, uncomfortable";
-	mes "place where no one wants";
-	mes "to be. But there's all";
-	mes "sorts of great stuff here.";
+	mes "Algunas personas piensan";
+	mes "el desierto es solo un";
+	mes "peligroso, incómodo";
+	mes "lugar donde nadie quiere";
+	mes "ser. Pero está todo";
+	mes "tipos de cosas geniales aquí.";
 	next;
 	mes "[Yierhan]";
-	mes "We got the blazing heat that encourages skimpy outfits, we got... Cacti. We got more sand than the beach. Um... Sandstorms?";
+	mes "Tenemos el calor abrasador que invita a usar ropa ligera, tenemos... Cactus. Tenemos más arena que la playa. Eh... ¿Tormentas de arena?";
 	close;
 }
