@@ -20,26 +20,26 @@
 //= 1.6 Added GM management NPCs. [Euphy]
 //============================================================ 
 
-nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
+nyd_dun02,100,201,3	script	Guardian Yggdrasil	111,8,8,{
 	if (ins_nyd == 0) {
-		mes "A great stone gate stands before you. The sculpture of a terrible dragon spreads its powerful looking wings.";
+		mes "Un gran portal de piedra se alza ante ti. La escultura de un terrible dragón despliega sus alas de aspecto poderoso.";
 		next;
-		mes "Near the bottom of the gate, Laphine tribeswomen have been turned to stone and now look like they are part of the great door.";
+		mes "Cerca de la parte inferior de la puerta, las mujeres de la tribu Laphine han sido convertidas en piedra y ahora parecen formar parte de la gran puerta.";
 		next;
-		switch(select("Move closer to look more carefully.:Step back.")) {
+		switch(select("Acércate para mirar más de cerca.:Da un paso atrás.")) {
 		case 1:
 			specialeffect2 EF_HOLYHIT;
 			pushpc 3,3;
 			if (ep13_1_edq == 14)
 				set ep13_1_edq,15;
-			mes "A mysterious power prevents you from getting too close. It looks like there is something strong beyond the door...";
+			mes "Un poder misterioso te impide acercarte demasiado. Parece que hay algo fuerte más allá de la puerta...";
 			next;
-			mes "Perhaps there's a great hidden secret beyond the gate, beyond expectation.";
+			mes "Quizás haya un gran secreto escondido más allá de la puerta, más allá de la expectativa.";
 			next;
-			mes "It would be better to go back to camp and inform the others and ask for help.";
+			mes "Sería mejor regresar al campamento, informar a los demás y pedir ayuda.";
 			if (ep13_1_edq != 15) {
 				next;
-				mes "You'll have to obtain the others trust in the expendition camp by working hard.";
+				mes "Tendrás que ganarte la confianza de los demás en el campamento de la expedición trabajando duro.";
 			}
 			set ins_nyd,1;
 			close;
@@ -47,41 +47,41 @@ nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 			close;
 		}
 	} else if (ins_nyd == 1) {
-		mes "A mysterious power prevents you from getting too close. It looks like there is something strong beyond the door...";
+		mes "Un poder misterioso te impide acercarte demasiado. Parece que hay algo fuerte más allá de la puerta...";
 		next;
-		mes "Perhaps there's a great hidden secret beyond the gate, beyond expectation.";
+		mes "Quizás haya un gran secreto escondido más allá de la puerta, más allá de la expectativa.";
 		next;
-		mes "It would be better to go back to camp and inform the others and ask for help.";
+		mes "Sería mejor regresar al campamento, informar a los demás y pedir ayuda.";
 		if (ep13_1_edq == 14 || ep13_1_edq == 15) {
 			set ep13_1_edq,15;
 			close;
 		}
 		next;
-		mes "You'll have to obtain the others trust in the expendition camp by working hard.";
+		mes "Tendrás que ganarte la confianza de los demás en el campamento de la expedición trabajando duro.";
 		close;
 	} else if (ins_nyd == 111 || ins_nyd == 112) {
 		specialeffect2 EF_CHANGECOLD;
-		mes "The strange sensation surrounding your body has disappeared";
+		mes "La extraña sensación que rodeaba tu cuerpo ha desaparecido";
 		next;
-		mes "When you touch the stone gate, you hear a commanding voice.";
+		mes "Cuando tocas la puerta de piedra, escuchas una voz autoritaria.";
 		next;
 		mes "[??????]";
-		mes "Wingless one... Our promised words...";
+		mes "Sin alas... Nuestras palabras prometidas...";
 		next;
-		switch(select("'Guardian's spell'!:Take a step back.")) {
+		switch(select("'¡Hechizo del guardián!': Da un paso atrás.")) {
 		case 1:
 			mes "[??????]";
-			mes "Promised words... Guardian's spell... proof of their existence.";
+			mes "Palabras prometidas... hechizo del guardián... prueba de su existencia.";
 			next;
-			mes "[Yggdrasil Gatekeeper]";
-			mes "In the name of Yggdrasiliad, I will accept you as a servant of the Guardian.";
+			mes "[Guardian de Yggdrasil]";
+			mes "En nombre de Yggdrasiliad, te aceptaré como sirviente del Guardián.";
 			next;
 			specialeffect2 EF_CHANGECOLD;
 			set ins_nyd,200;
-			mes "[Yggdrasil Gatekeeper]";
-			mes "I accept your entrance through the Guardian's gate. You are now considered a faithful servant of the Guardian Nidhoggur.";
+			mes "[Guardian de Yggdrasil]";
+			mes "Acepto tu entrada por la puerta del Guardián. Ahora eres considerado un siervo fiel del Guardián Nidhoggur.";
 			next;
-			mes "The voice has disappeared, and the dark power is calming down from behind the stone gate.";
+			mes "La voz ha desaparecido, y el poder oscuro se está calmando detrás de la puerta de piedra.";
 			close;
 		case 2:
 			close;
@@ -94,36 +94,36 @@ nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 		set .@ins_nyd_check,checkquest(3135,PLAYTIME); // 3 Day cooldown
 		set .@ins_nyd_check2,checkquest(3136,PLAYTIME); // 4 Hour play limit
 
-		mes "As I put my hands on the stone gate, a voice sounded from the depth of my heart.";
+		mes "Cuando puse mis manos sobre la puerta de piedra, una voz sonó desde lo más profundo de mi corazón.";
 		next;
 		if (.@ins_nyd_check == -1 && .@ins_nyd_check2 == -1) {
 			if (!instance_check_party(.@party_id,2,70)) {
-				mes "[Yggdrasil Gatekeeper]";
-				mes "Where are the other servants, so you can work together? Each servant cannot be admitted here individually...";
+				mes "[Guardian de Yggdrasil]";
+				mes "¿Dónde están los otros sirvientes, para que puedan trabajar juntos? Cada sirviente no puede ser admitido aquí individualmente...";
 				next;
-				mes "[Yggdrasil Gatekeeper]";
-				mes "Come with at least 1 more servant... Only party leaders can accept admission to Nidhoggur's Nest.";
+				mes "[Guardian de Yggdrasil]";
+				mes "Ven con al menos 1 sirviente más... Solo los líderes del grupo pueden aceptar la entrada al Nido de Nidhoggur.";
 				next;
-				mes "[Yggdrasil Gatekeeper]";
-				mes "And only 1 representative of you needs to talk to me, so don't annoy me...";
+				mes "[Guardian de Yggdrasil]";
+				mes "Y solo 1 representante de ustedes necesita hablar conmigo, así que no me molesten...";
 				close;
 			}
 			if (is_party_leader(.@party_id) == true) {
-				mes "[Yggdrasil Gatekeeper]";
-				mes "The loyal servants of the Guardian... what can I do for you?";
+				mes "[Guardian de Yggdrasil]";
+				mes "Los fieles sirvientes del Guardián... ¿qué puedo hacer por vosotros?";
 				next;
-				switch(select("Please allow me to enter.:I want to go in.:I want to leave.")) {
+				switch(select("Por favor, permíteme entrar.:Quiero entrar.:Quiero salir.")) {
 				case 1:
 					if (instance_create(.@md_name$) < 0) {
-						mes "[Yggdrasil Gatekeeper]";
-						mes "The Guardian seems to wish to be alone. I will go in and check, please wait out here.";
+						mes "[Guardian de Yggdrasil]";
+						mes "El Guardián parece querer estar solo. Voy a entrar y revisar, por favor espera aquí afuera.";
 						close;
 					}
-					mes "[Yggdrasil Gatekeeper]";
-					mes "I've recorded your request, are you ready to go inside?";
+					mes "[Guardian de Yggdrasil]";
+					mes "He registrado tu solicitud, ¿estás listo para entrar?";
 					next;
-					mes "[Yggdrasil Gatekeeper]";
-					mes "If you are ready, I will allow you to enter.";
+					mes "[Guardian de Yggdrasil]";
+					mes "Si estás listo, te permitiré entrar.";
 					close;
 				case 2:
 					goto L_Enter;
@@ -131,39 +131,39 @@ nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 					close;
 				}
 			}
-			mes "[Yggdrasil Gatekeeper]";
-			mes "If you have the dungeon generated already, you can enter it.";
+			mes "[Guardian de Yggdrasil]";
+			mes "Si ya tienes la mazmorra generada, puedes entrar en ella.";
 			next;
-			if(select("I want to go in.:I want to leave.") == 2)
+			if(select("Quiero entrar.:Quiero irme.") == 2)
 				close;
 			goto L_Enter;
 		} else {
 			if (.@ins_nyd_check == 0 || .@ins_nyd_check == 1) {
 				if (ins_nyd2 == 3 || ins_nyd2 == 4) {
-					mes "[Yggdrasil Gatekeeper]";
-					mes "With the defeat of Nidhoggur's Shadow, the roots of the World Tree Yggdrasil are also affected.";
+					mes "[Guardian de Yggdrasil]";
+					mes "Con la derrota de la Sombra de Nidhoggur, las raíces del Árbol del Mundo Yggdrasil también se ven afectadas.";
 					next;
-					mes "[Yggdrasil Gatekeeper]";
-					mes "After Nidhoggur's Shadow disappears, at least 3 days is needed for stabilizing.";
+					mes "[Guardian de Yggdrasil]";
+					mes "Después de que la Sombra de Nidhoggur desaparece, se necesitan al menos 3 días para estabilizarse.";
 					close;
 				}
-				mes "[Yggdrasil Gatekeeper]";
-				mes "If you have the dungeon generated already, you can enter it.";
+				mes "[Guardian de Yggdrasil]";
+				mes "Si ya tienes la mazmorra generada, puedes entrar en ella.";
 				next;
-				if(select("I want to go in.:I want to leave.") == 2)
+				if(select("Quiero entrar.:Quiero irme.") == 2)
 					close;
 				goto L_Enter;
 			} else if (.@ins_nyd_check == 2) {
 				if (.@ins_nyd_check2 == 0 || .@ins_nyd_check2 == 1) {
-					mes "[Yggdrasil Gatekeeper]";
-					mes "The time limit to enter the dungeon has expired. You must wait for the World Tree to stabilize its power before trying to re-enter.";
+					mes "[Guardian de Yggdrasil]";
+					mes "El límite de tiempo para entrar en la mazmorra ha expirado. Debes esperar a que el Árbol del Mundo estabilice su poder antes de intentar volver a entrar.";
 					close;
 				} else if (.@ins_nyd_check2 == 2) {
-					mes "[Yggdrasil Gatekeeper]";
-					mes "The World Tree Yggdrasil has stabilized. Would you like to enter Nidhoggur's Nest again?";
+					mes "[Guardian de Yggdrasil]";
+					mes "El Árbol del Mundo Yggdrasil se ha estabilizado. ¿Te gustaría entrar nuevamente en el Nido de Nidhoggur?";
 					next;
-					mes "[Yggdrasil Gatekeeper]";
-					mes "If you would like to enter again, please register with me.";
+					mes "[Guardian de Yggdrasil]";
+					mes "Si desea participar de nuevo, por favor regístrese conmigo.";
 					erasequest 3135;
 					erasequest 3136;
 					set ins_nyd2,0;
@@ -173,17 +173,17 @@ nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 		}
 		close;
 	} else {
-		mes "A great stone gate stands before you. The sculpture of a terrible dragon spreads its powerful looking wings.";
+		mes "Un gran portal de piedra se alza ante ti. La escultura de un terrible dragón despliega sus alas de aspecto poderoso.";
 		next;
-		mes "Near the bottom of the gate, Laphine tribeswomen have been turned to stone and now look like they are part of the great door.";
+		mes "Cerca de la parte inferior de la puerta, las mujeres de la tribu Laphine han sido convertidas en piedra y ahora parecen formar parte de la gran puerta.";
 		next;
-		switch(select("Move closer to look more carefully.:Step back.")) {
+		switch(select("Acércate para mirar más de cerca.:Da un paso atrás.")) {
 		case 1:
 			specialeffect2 EF_HOLYHIT;
 			pushpc 3,3;
-			mes "A mysterious power prevents you from getting too close. It looks like there is something strong beyond the door...";
+			mes "Un poder misterioso te impide acercarte demasiado. Parece que hay algo fuerte más allá de la puerta...";
 			next;
-			mes "Perhaps there's a great hidden secret beyond the gate, beyond expectation.";
+			mes "Quizás haya un gran secreto escondido más allá de la puerta, más allá de la expectativa.";
 			close;
 		case 2:
 			close;
@@ -194,19 +194,19 @@ nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 L_Enter:
 	switch(instance_enter("Nidhoggur's Nest")) {
 	case IE_OTHER:
-		mes "[Yggdrasil Gatekeeper]";
-		mes "An unknown error has occurred.";
+		mes "[Guardian de Yggdrasil]";
+		mes "Ocurrió un error desconocido.";
 		close;
 	case IE_NOINSTANCE:
-		mes "[Yggdrasil Gatekeeper]";
-		mes "You didn't ask to be admitted... You should accept admission first before entering.";
+		mes "[Guardian de Yggdrasil]";
+		mes "No pediste ser admitido... Deberías aceptar la admisión primero antes de entrar.";
 		close;
 	case IE_NOMEMBER:
-		mes "[Yggdrasil Gatekeeper]";
-		mes "Where are the other servants, so you can work together? Each servant cannot be admitted here individually...";
+		mes "[Guardian de Yggdrasil]";
+		mes "¿Dónde están los otros sirvientes, para que puedan trabajar juntos? Cada sirviente no puede ser admitido aquí individualmente...";
 		close;
 	case IE_OK:
-		mapannounce "nyd_dun02", getpartyname(getcharid(1))+"'s party member "+strcharinfo(0)+" has entered Nidhoggur's Nest.",bc_map,"0x00ff99";
+		mapannounce "nyd_dun02", getpartyname(getcharid(1))+"miembro del grupo"+strcharinfo(0)+"ha entrado en el Nido de Nidhoggur.",bc_map,"0x00ff99";
 		if (checkquest(3135) == -1) setquest 3135;
 		if (checkquest(3136) == -1) setquest 3136;
 		//warp "1@nyd",32,36;
@@ -221,430 +221,430 @@ OnTouch_:
 	end;
 }
 
-mid_camp,271,299,3	script	Historian Magnifier#edq	755,3,3,{
-	mes "[Historian Magniffer]";
+mid_camp,271,299,3	script	Hist. Magnifier#edq	755,3,3,{
+	mes "[Historiador Magniffer]";
 	if (ins_nyd == 1) {
-		mes "Sure, the mainland also has lots of interesting adventures... Hello, I am Magnifier, a historian dispatched from the Prontera royal court.";
+		mes "Claro, el continente también tiene muchas aventuras interesantes... Hola, soy Magnifier, un historiador enviado por la corte real de Prontera.";
 		next;
-		mes "[Historian Magniffer]";
-		mes "Finding another line of work might make for a really worthy job, but only a historian gets to know the world over..";
+		mes "[Historiador Magniffer]";
+		mes "Encontrar otra línea de trabajo podría convertirse en un trabajo realmente valioso, pero solo un historiador llega a conocer el mundo entero..";
 		next;
-		mes "[Historian Magniffer]";
-		mes "How this world is organized... and the way of the future! With our studies of the past and present we can predict what is to come.";
+		mes "[Historiador Magniffer]";
+		mes "Cómo está organizado este mundo... ¡y el camino del futuro! Con nuestros estudios del pasado y del presente podemos predecir lo que está por venir.";
 		next;
-		mes "[Historian Magniffer]";
-		mes "We are expecting a lot from you, expert adventurer. So, if you find anything... just tell me.";
+		mes "[Historiador Magniffer]";
+		mes "Esperamos mucho de ti, aventurero experto. Así que, si encuentras algo... solo dímelo.";
 		close;
 	} else if (ins_nyd == 2) {
-		mes "Does Commander Agip want to talk to me? Let's listen to his story.";
+		mes "¿Quieres el Comandante Agip hablar conmigo? Escuchemos su historia.";
 		next;
-		mes "[Historian Magniffer]";
-		mes "Did you find the cave that the fairy tribes treat as a holy place? You are a really tough cookie. What did you find?";
+		mes "[Historiador Magniffer]";
+		mes "¿Encontraste la cueva que las tribus de hadas consideran un lugar sagrado? Eres realmente duro. ¿Qué encontraste?";
 		next;
-		mes "[Historian Magnifier]";
+		mes "[Historiador Magnifier]";
 		mes "...";
 		next;
 		mes "... ...";
 		next;
-		mes "[Historian Magnifier]";
-		mes "Wait a second... I have a brilliant idea.";
+		mes "[Historiador Magnifier]";
+		mes "Espera un segundo... Tengo una idea brillante.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "Let's see... This book... No... this one...? Hmm... Maybe this...";
+		mes "[Historiador Magnifier]";
+		mes "Veamos... Este libro... No... ¿este...? Mmm... Quizá este...";
 		next;
-		mes "[Historian Magnifier]";
+		mes "[Historiador Magnifier]";
 		mes "...";
 		next;
-		mes "[Historian Magnifier]";
+		mes "[Historiador Magnifier]";
 		mes "... ...";
 		next;
-		mes "[Historian Magnifier]";
-		mes "Oh, here it is! World Tree Yggdrasil and God's tribes... This is their book!";
+		mes "[Historiador Magnifier]";
+		mes "¡Oh, aquí está! El Árbol del Mundo Yggdrasil y las tribus de Dios... ¡Este es su libro!";
 		next;
-		mes "[Historian Magnifier]";
-		mes "Maybe you found the central line to enter into the World Tree Yggdrasil!";
+		mes "[Historiador Magnifier]";
+		mes "¡Quizás encontraste la línea central para entrar en el Árbol del Mundo Yggdrasil!";
 		next;
-		mes "[Historian Magnifier]";
-		mes "If that's true, you've found the greatest discovery since the harnessing of mana. Isn't this exciting?";
+		mes "[Historiador Magnifier]";
+		mes "Si eso es cierto, has encontrado el mayor descubrimiento desde la utilización del maná. ¿No es emocionante?";
 		next;
-		mes "[Historian Magnifier]";
-		mes "But we need a lot more information... Are they refusing you admission?";
+		mes "[Historiador Magnifier]";
+		mes "Pero necesitamos mucha más información... ¿Te están negando la admisión?";
 		next;
-		mes "[Historian Magnifier]";
-		mes "I will send a message to my assistant who is in the Prontera Library. So, help her find more information.";
+		mes "[Historiador Magnifier]";
+		mes "Enviaré un mensaje a mi asistente que está en la Biblioteca de Prontera. Así que, ayúdala a encontrar más información.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "I will definitely help you find a way to enter the World Tree directly so, just believe in me! Okay~!!";
+		mes "[Historiador Magnifier]";
+		mes "Definitivamente te ayudaré a encontrar una manera de entrar directamente al Árbol del Mundo, así que, ¡solo cree en mí! ¡¡Está bien~!!";
 		set ins_nyd,3;
 		close;
 	} else if (ins_nyd == 3) {
-		mes "Why are you standing there? Go to my assistant in the Prontera Library!";
+		mes "¿Por qué estás ahí parado? ¡Ve con mi asistente en la Biblioteca de Prontera!";
 		close;
 	} else if (ins_nyd == 4) {
-		mes "You've come back... Good, how's Naomi? Actually, I don't need to worry about her. She is always cheerful. Haha.";
+		mes "Has vuelto... Bien, ¿cómo está Naomi? En realidad, no necesito preocuparme por ella. Siempre está alegre. Jaja.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "You look like you have a lot on your mind... Your face is full of curiosity and questions.";
+		mes "[Historiador Magnifier]";
+		mes "Parece que tienes mucho en la mente... Tu cara está llena de curiosidad y preguntas.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "So, did you read the whole story that I have prepared?";
+		mes "[Historiador Magnifier]";
+		mes "Entonces, ¿leíste toda la historia que he preparado?";
 		next;
-		switch(select("Not yet.:I read all the stories.")) {
+		switch(select("Todavía no.:Leí todas las historias.")) {
 		case 1:
-			mes "[Historian Magnifier]";
-			mes "Sheesh~ I prepared these stories for you carefully, but you didn't bother to check anything out did you?";
+			mes "[Historiador Magnifier]";
+			mes "¡Vaya~! Preparé estas historias para ti con cuidado, pero no te molestaste en revisar nada, ¿verdad?";
 			next;
-			mes "[Historian Magnifier]";
-			mes "It would be better if you returned after reading all of them. That's very basic data of what we should do for the future.";
+			mes "[Historiador Magnifier]";
+			mes "Sería mejor si regresaras después de leerlos todos. Esos son datos muy básicos de lo que deberíamos hacer para el futuro.";
 			close;
 		case 2:
-			mes "[Historian Magnifier]";
-			mes "Hm, good job. Maybe I don't need to check anything else, right?";
+			mes "[Historiador Magnifier]";
+			mes "Hm, buen trabajo. Tal vez no necesites revisar nada más, ¿verdad?";
 			next;
-			mes "[Historian Magnifier]";
-			mes "I sent you to figure out which basic materials will be needed for the jobs ahead of us. You should bring research reports...";
+			mes "[Historiador Magnifier]";
+			mes "Te envié para averiguar qué materiales básicos se necesitarán para los trabajos que tenemos por delante. Deberías traer informes de investigación...";
 			next;
-			mes "[Historian Magnifier]";
-			mes "You might complain about why I didn't bring any myself... That's because I trust your abilities, don't ever take anything for granted.";
+			mes "[Historiador Magnifier]";
+			mes "Podrías quejarte de por qué no traje ninguno yo mismo... Eso es porque confío en tus habilidades, nunca des nada por sentado.";
 			next;
-			mes "[Historian Magnifier]";
-			mes "But a while ago, while you were tranferring reports from Commander Agip to the mainland, you lost those reports... remember?";
+			mes "[Historiador Magnifier]";
+			mes "Pero hace un tiempo, mientras transferías informes del Comandante Agip al continente, perdiste esos informes... ¿recuerdas?";
 			next;
-			mes "[Historian Magnifier]";
-			mes "So far, nothing's come up... Was it that somebody attacked you?";
+			mes "[Historiador Magnifier]";
+			mes "Hasta ahora, no ha surgido nada... ¿Fue que alguien te atacó?";
 			next;
-			mes "[Historian Magnifier]";
-			mes "Somehow, the truth will come out, but we should be careful of shocking the natives if we go there unannounced and they're not prepared for our arrival.";
+			mes "[Historiador Magnifier]";
+			mes "De algún modo, la verdad saldrá a la luz, pero debemos tener cuidado de sorprender a los nativos si vamos allí sin avisar y no están preparados para nuestra llegada.";
 			next;
-			mes "[Historian Magnifier]";
-			mes "I've talked too much... Anyway, as you know through my report, you've found a great thing!";
+			mes "[Historiador Magnifier]";
+			mes "He hablado demasiado... De todos modos, como sabes por mi informe, ¡has encontrado algo grandioso!";
 			next;
-			mes "[Historian Magnifier]";
-			mes "Firstly, we should find out more about the place. I expect we can, but... we can't do much without help from others.";
+			mes "[Historiador Magnifier]";
+			mes "Primero, deberíamos averiguar más sobre el lugar. Espero que podamos, pero... no podemos hacer mucho sin la ayuda de otros.";
 			next;
-			mes "[Historian Magnifier]";
-			mes "I have heard about recent expeditions of adventurers that have tried to contact the tribes... Have you heard anything about this?";
+			mes "[Historiador Magnifier]";
+			mes "He oído hablar de recientes expediciones de aventureros que han intentado contactar a las tribus... ¿Has oído algo sobre esto?";
 			next;
-			mes "[Historian Magnifier]";
-			mes "Anyway, let's try to contact them first, to be clear about any caves or treasures.";
+			mes "[Historiador Magnifier]";
+			mes "De todos modos, intentemos contactarlos primero, para estar claros sobre cualquier cueva o tesoro.";
 			next;
-			mes "[Historian Magnifier]";
-			mes "For now, you try to contact the Sapha and Laphine tribes, and try to extract information from them.";
+			mes "[Historiador Magnifier]";
+			mes "Por ahora, intenta contactar a las tribus Sapha y Laphine, e intenta obtener información de ellas.";
 			next;
-			mes "[Historian Magnifier]";
-			mes "I'll also keep searching here. If you find anything, come back and let me know.";
+			mes "[Historiador Magnifier]";
+			mes "También seguiré buscando aquí. Si encuentras algo, vuelve y avísame.";
 			set ins_nyd,5;
 			close;
 		}
 	} else if ((ins_nyd == 5) || (ins_nyd == 51) || (ins_nyd == 52)) {
-		mes "Okay, let's try to contact them first, to be clear about any caves or treasures.";
+		mes "Está bien, intentemos contactarlos primero, para aclarar cualquier cueva o tesoro.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "For now, you try to contact the Sapha and Laphine tribes, and try to extract more information.";
+		mes "[Historiador Magnifier]";
+		mes "Por ahora, intenta contactar a las tribus Sapha y Laphine, y trata de obtener más información.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "I'll also keep searching here. If you find anything, come back and let me know.";
+		mes "[Historiador Magnifier]";
+		mes "También seguiré buscando aquí. Si encuentras algo, vuelve y avísame.";
 		close;
 	} else if ((ins_nyd == 61) || (ins_nyd == 62)) {
-		mes "Ah, you've come at a proper time. I found a curious thing while looking for reports from Arunafeltz.";
+		mes "Ah, has llegado en un momento adecuado. Encontré algo curioso mientras buscaba informes de Arunafeltz.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "Right now, we are standing on part of one of the roots of the World Tree Yggdrasil.";
+		mes "[Historiador Magnifier]";
+		mes "En este momento, estamos de pie sobre parte de una de las raíces del Árbol del Mundo Yggdrasil.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "This spot is connected to World Tree by the root. I think we can expect confrontations between the Sapha and Laphine here eventually, don't you think?";
+		mes "[Historiador Magnifier]";
+		mes "Este lugar está conectado al Árbol del Mundo por la raíz. Creo que eventualmente podemos esperar enfrentamientos entre los Sapha y los Laphine aquí, ¿no crees?";
 		next;
-		mes "[Historian Magnifier]";
-		mes "As I expected, the cave is the entrance to go to one of Yggdrasil's roots...";
+		mes "[Historiador Magnifier]";
+		mes "Como esperaba, la cueva es la entrada para ir a una de las raíces de Yggdrasil...";
 		next;
-		mes "[Historian Magnifier]";
-		mes "Did you find anything about the Sapha and Laphine?";
+		mes "[Historiador Magnifier]";
+		mes "¿Encontraste algo sobre los Sapha y Laphine?";
 		next;
 		mes "...";
 		next;
 		mes "... ...";
 		next;
-		mes "[Historian Magnifier]";
-		mes "Both sides act ambiguously, so... I'm getting worried...";
+		mes "[Historiador Magnifier]";
+		mes "Ambos lados actúan de manera ambigua, así que... me estoy preocupando...";
 		next;
-		mes "[Historian Magnifier]";
-		mes "The two tribes have some trouble amongst their top leaders. It's not anything official, but...";
+		mes "[Historiador Magnifier]";
+		mes "Las dos tribus tienen algunos problemas entre sus líderes principales. No es nada oficial, pero...";
 		next;
-		mes "[Historian Magnifier]";
-		mes "Let's report to Commander Agip about the situation so far. Then, we wait on his decision.";
+		mes "[Historiador Magnifier]";
+		mes "Informemos al Comandante Agip sobre la situación hasta ahora. Luego, esperamos su decisión.";
 		set ins_nyd,7;
 		close;
 	} else if ((ins_nyd == 7) || (ins_nyd == 8)) {
-		mes "Report to Commander Hibba Agip about what we have discovered, since time is dependent on his decision.";
+		mes "Informa al comandante Hibba Agip sobre lo que hemos descubierto, ya que el tiempo depende de su decisión.";
 		close;
 	} else if ((ins_nyd == 121) || (ins_nyd == 122) || (ins_nyd == 131) || (ins_nyd == 132) || (ins_nyd ==14)) {
-		mes "So that's how it is... we were right about some parts of it... it's called the Guardian's Nest.";
+		mes "Así que así es... teníamos razón sobre algunas partes de ello... se llama el Nido del Guardián.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "We have gained a large amount of knowledge today, but...";
+		mes "[Historiador Magnifier]";
+		mes "Hemos adquirido una gran cantidad de conocimiento hoy, pero...";
 		next;
-		mes "[Historian Magnifier]";
-		mes "What we have figured out... how is it going to influence mankind? It's so unpredictable...";
+		mes "[Historiador Magnifier]";
+		mes "Lo que hemos descubierto... ¿cómo va a influir en la humanidad? Es tan impredecible...";
 		next;
-		mes "[Historian Magnifier]";
-		mes "This is only the beginning...we will be quite busy from now on.";
+		mes "[Historiador Magnifier]";
+		mes "Esto es solo el comienzo... estaremos bastante ocupados a partir de ahora.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "First, report to Commander Agip, then act according to the situation. Let me organize my research findings...";
+		mes "[Historiador Magnifier]";
+		mes "Primero, informe al Comandante Agip, luego actúe según la situación. Déjame organizar mis hallazgos de investigación...";
 		close;
 	} else {
-		mes "Sure, the mainland also has lots of interesting adventures... Hello, I am Magnifier, a historian dispatched from the Prontera royal court.";
+		mes "Claro, el continente también tiene muchas aventuras interesantes... Hola, soy Magnifier, un historiador enviado por la corte real de Prontera.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "Finding another line of work might make for a really worthy job, but only a historian gets to know the world over..";
+		mes "[Historiador Magnifier]";
+		mes "Encontrar otra línea de trabajo podría convertirse en un trabajo realmente valioso, pero solo un historiador llega a conocer el mundo entero..";
 		next;
-		mes "[Historian Magnifier]";
-		mes "How this world is organized... and the way of the future! With our studies of the past and present we can predict what is to come.";
+		mes "[Historiador Magnifier]";
+		mes "Cómo está organizado este mundo... ¡y el camino del futuro! Con nuestros estudios del pasado y del presente podemos predecir lo que está por venir.";
 		next;
-		mes "[Historian Magnifier]";
-		mes "We are expecting a lot from you, expert adventurer. So, if you find anything... just tell me.";
+		mes "[Historiador Magnifier]";
+		mes "Esperamos mucho de ti, aventurero experto. Así que, si encuentras algo... solo dímelo.";
 		close;
 	}
 }
 
-prt_in,171,94,3	script	Assistant Naomi#edq	893,3,3,{
-	mes "[Assistant Naomi]";
+prt_in,171,94,3	script	Asistente Naomi#edq	893,3,3,{
+	mes "[Asistente Naomi]";
 	set .@name$,strcharinfo(0);
 	if (ins_nyd == 3) {
-		mes "The doctor never ever tries to come back, and there're too many things to do... How can I do it all...";
+		mes "El doctor nunca, nunca intenta volver, y hay demasiadas cosas que hacer... ¿Cómo puedo hacer todo...?";
 		next;
-		mes "[Assistant Naomi]";
-		mes "Hey, you. Please move these books. Put them into shelf 3 row B.";
+		mes "[Asistente Naomi]";
+		mes "Oye, tú. Por favor mueve estos libros. Ponlos en la estantería 3, fila B.";
 		next;
 		mes "["+.@name$+"]";
-		mes "Ah...um..I...am...";
+		mes "Ah...um...yo...estoy...";
 		next;
-		mes "[Assistant Naomi]";
-		mes "Don't you see I am too busy? Don't hesitate. Just do it.";
+		mes "[Asistente Naomi]";
+		mes "¿No ves que estoy demasiado ocupado? No dudes. Solo hazlo.";
 		next;
-		switch(select("Look busy, and take a step back.:Help her just this once.")) {
+		switch(select("Parece ocupado y da un paso atrás.:Ayúdala solo esta vez.")) {
 		case 1:
-			mes "[Assistant Naomi]";
-			mes "Gosh! Where is-? Where did-? Ugh! It's so difficult!";
+			mes "[Asistente Naomi]";
+			mes "¡Vaya! ¿Dónde está-? ¿Dónde fue-? ¡Uf! ¡Es tan difícil!";
 			close;
 		case 2:
-			mes "[Assistant Naomi]";
-			mes "Ah... if you're done moving those, then these should go in shelf 3 row B.";
+			mes "[Asistente Naomi]";
+			mes "Ah... si has terminado de mover esos, entonces estos deberían ir en la estantería 3 fila B.";
 			next;
 			mes "["+.@name$+"]";
-			mes "Ah...I...see...";
+			mes "Ah...yo...veo...";
 			next;
-			mes "[Assistant Naomi]";
-			mes "Now, I am almost done... Who are you? Are you a new assistant to Dr. Magnifier?";
-			next;
-			mes "["+.@name$+"]";
-			mes "He asked me to bring some reports. Didn't he say anything?";
-			next;
-			mes "[Assistant Naomi]";
-			mes "Hmm... I haven't seen him in over a year! What's he doing now?";
+			mes "[Asistente Naomi]";
+			mes "Ahora, casi he terminado... ¿Quién eres? ¿Eres un nuevo asistente del Dr. Magnifier?";
 			next;
 			mes "["+.@name$+"]";
-			mes "He said that he would send a message to you... didn't you get it?";
+			mes "Él me pidió que trajera algunos informes. ¿No dijo nada?";
 			next;
-			mes "[Assistant Naomi]";
-			mes "Message? ...Let's see... I never expected him to write a message...";
+			mes "[Asistente Naomi]";
+			mes "Hmm... ¡No lo he visto en más de un año! ¿Qué está haciendo ahora?";
 			next;
-			mes "[Assistant Naomi]";
-			mes "I will check the mailbox, wait a minute. If you get bored read those books.";
+			mes "["+.@name$+"]";
+			mes "Él dijo que te enviaría un mensaje... ¿no lo recibiste?";
+			next;
+			mes "[Asistente Naomi]";
+			mes "¿Mensaje? ...Veamos... Nunca esperé que él escribiera un mensaje...";
+			next;
+			mes "[Asistente Naomi]";
+			mes "Voy a revisar el buzón, espera un minuto. Si te aburres, lee esos libros.";
 			next;
 			mes "...";
 			next;
 			mes "... ...";
 			next;
-			mes "It's too messy due to lots of stacked books and files. Dr. Magnifier looks like he has a ton of reports.";
+			mes "Está demasiado desordenado debido a muchos libros y archivos apilados. El Dr. Magnifier parece que tiene un montón de informes.";
 			next;
 			mes "["+.@name$+"]";
-			mes "'Birth of the World', 'The Fiction of Odin's Myth', 'God's Battle Then After', 'Dreams of the Tribes'. There are a variety of books...";
+			mes "'Nacimiento del Mundo', 'La Ficción del Mito de Odín', 'La Batalla de Dios y Después', 'Sueños de las Tribus'. Hay una variedad de libros...";
 			next;
 			mes "...";
 			next;
-			mes "[Assistant Naomi]";
-			mes "Oh, sorry I took so long. There was too much mail, so it took me a while to find stuff.";
+			mes "[Asistente Naomi]";
+			mes "Oh, lo siento, tardé tanto. Había demasiado correo, así que me llevó un tiempo encontrar las cosas.";
 			next;
-			mes "[Assistant Naomi]";
-			mes "He has sent me mail over 20 times. I did not know that...";
+			mes "[Asistente Naomi]";
+			mes "Me ha enviado correos más de 20 veces. No lo sabía...";
 			next;
-			mes "[Assistant Naomi]";
-			mes "Ah, here's the message about you. He's said to share the information on research and reports.";
-			next;
-			mes "["+.@name$+"]";
-			mes "What is the Doctor's area of expertise?";
-			next;
-			mes "[Assistant Naomi]";
-			mes "Ever since 5 years ago, he has been curious about how the world started, and so he began his search for the God of creation.";
-			next;
-			mes "[Assistant Naomi]";
-			mes "He researches combat between Odin and the Gods, and about the Gods' origins and life.";
+			mes "[Asistente Naomi]";
+			mes "Ah, aquí está el mensaje acerca de ti. Él dijo que compartiera la información sobre investigación e informes.";
 			next;
 			mes "["+.@name$+"]";
-			mes "So, did he already know that the Rebirth of Satan Morocc has occured before?";
+			mes "¿Cuál es el área de especialización del doctor?";
 			next;
-			mes "[Assistant Naomi]";
-			mes "I can't be sure, but he thought someday it would occur. It broke out earlier than he expected though.";
+			mes "[Asistente Naomi]";
+			mes "Desde hace cinco años, él ha tenido curiosidad sobre cómo comenzó el mundo, y así comenzó su búsqueda del Dios de la creación.";
 			next;
-			mes "["+.@name$+"]";
-			mes "But Rune-Midgarts approved this research?";
-			next;
-			mes "[Assistant Naomi]";
-			mes "Our academics are not a religion. And they too have curiosity about this world's history.";
-			next;
-			mes "[Assistant Naomi]";
-			mes "The combat of Odin vs. the Gods, and the God's sons and their purpose... The Doctor has researched this his whole life.";
+			mes "[Asistente Naomi]";
+			mes "Él investiga el combate entre Odín y los Dioses, y sobre los orígenes y la vida de los Dioses.";
 			next;
 			mes "["+.@name$+"]";
-			mes "But those reports haven't come out yet. Have they?";
+			mes "Entonces, ¿ya sabía él que el Renacimiento de Satanás Morocc había ocurrido antes?";
 			next;
-			mes "[Assistant Naomi]";
-			mes "That's why he sent you here. By the way, this isn't the first time I've heard this.";
-			next;
-			mes "[Assistant Naomi]";
-			mes "After the establishment of the Rune-Midgarts Kingdom and Arunafeltz, the rumors have spread in secret about their tribes, myths, etc.";
-			next;
-			mes "[Assistant Naomi]";
-			mes "Anyway, I should make sure that you read all these books, and I'll just keep doing my work.";
+			mes "[Asistente Naomi]";
+			mes "No puedo estar seguro, pero él pensaba que algún día ocurriría. Sin embargo, estalló antes de lo que él esperaba.";
 			next;
 			mes "["+.@name$+"]";
-			mes "Shouldn't I have filed the books?";
+			mes "¿Pero Rune-Midgarts aprobó esta investigación?";
 			next;
-			mes "[Assistant Naomi]";
-			mes "The Doctor said he will pick up the books through another person. Besides, don't you need the basic information on what to do?";
+			mes "[Asistente Naomi]";
+			mes "Nuestros académicos no son una religión. Y ellos también tienen curiosidad sobre la historia de este mundo.";
 			next;
-			mes "[Assistant Naomi]";
-			mes "Before you go back to the Doctor, you had better read these books. So, I will go back to work.";
+			mes "[Asistente Naomi]";
+			mes "El combate de Odín contra los dioses, y los hijos de los dioses y su propósito... El Doctor ha investigado esto toda su vida.";
+			next;
+			mes "["+.@name$+"]";
+			mes "Pero esos informes aún no han salido. ¿Verdad?";
+			next;
+			mes "[Asistente Naomi]";
+			mes "Por eso te envió aquí. Por cierto, no es la primera vez que escucho esto.";
+			next;
+			mes "[Asistente Naomi]";
+			mes "Después del establecimiento del Reino Rune-Midgarts y Arunafeltz, los rumores se han difundido en secreto sobre sus tribus, mitos, etc.";
+			next;
+			mes "[Asistente Naomi]";
+			mes "De todos modos, debería asegurarme de que leas todos estos libros, y yo simplemente seguiré haciendo mi trabajo.";
+			next;
+			mes "["+.@name$+"]";
+			mes "¿No debería haber archivado los libros?";
+			next;
+			mes "[Asistente Naomi]";
+			mes "El doctor dijo que recogerá los libros a través de otra persona. Además, ¿no necesitas la información básica sobre qué hacer?";
+			next;
+			mes "[Asistente Naomi]";
+			mes "Antes de que vuelvas al médico, será mejor que leas estos libros. Entonces, volveré al trabajo.";
 			set ins_nyd,4;
 			close;
 		}
 	} else if (ins_nyd == 4) {
-		mes "Browse around, to take a look at the books.";
+		mes "Dar un vistazo, para mirar los libros.";
 		next;
-		switch(select("Discovery of Heterogeneity:Report of Indigenous Tribes")) {
+		switch(select("Descubrimiento de la Heterogeneidad: Informe de las Tribus Indígenas")) {
 		case 1:
-			mes "Satan Morocc has known that he didn't resurrect normally or by himself.";
+			mes "Satan Morocc ha sabido que no resucitó normalmente ni por sí mismo.";
 			next;
-			mes "Continuously, adventurers from Rune-Midgarts have attacked him and he is slowly losing his power. He would need more time to resurrect completely.";
+			mes "Continuamente, aventureros de Rune-Midgarts lo han atacado y él está perdiendo su poder lentamente. Necesitaría más tiempo para resucitar completamente.";
 			next;
-			mes "Satan Morocc stopped to destroy the city of Morocc, turning it into a ruined desert, then started to rip the world apart.";
+			mes "Satan Morocc se detuvo para destruir la ciudad de Morocc, convirtiéndola en un desierto en ruinas, luego empezó a destrozar el mundo.";
 			next;
-			mes "Satan Morocc was worried about those who would give chase, so he created Morocc clones to keep watch behind him.";
+			mes "Satan Morocc estaba preocupado por aquellos que lo perseguirían, así que creó clones de Morocc para mantener vigilancia detrás de él.";
 			next;
-			mes "Modeled after Morocc, their appearance made it difficult to go around the time-space gap.";
+			mes "Modelados según Morocc, su apariencia dificultaba atravesar la brecha espacio-temporal.";
 			next;
-			mes "Still the adventurers gave chase. They came from all over the world, trying to approach the Dimensional Gorge.";
+			mes "Aun así, los aventureros dieron persecución. Venían de todas partes del mundo, intentando acercarse a la Garganta Dimensional.";
 			next;
-			mes "The reports of these adventurers have been sent to representatives of all kingdoms, and an expedition team has been created to find out more information.";
+			mes "Los informes de estos aventureros han sido enviados a los representantes de todos los reinos, y se ha creado un equipo de expedición para obtener más información.";
 			next;
-			mes "The scientists of Schwarzwald created a combination metal, using fragments of metals found in the dimensional gorge.";
+			mes "Los científicos de Schwarzwald crearon un metal combinado, usando fragmentos de metales encontrados en la garganta dimensional.";
 			next;
-			mes "The Schwarzwald Republic requested approval to find the source of the new metal, and since Rune-Midgarts couldn't complete the test themselves, they finally accepted.";
+			mes "La República de Schwarzwald solicitó aprobación para encontrar la fuente del nuevo metal, y dado que Rune-Midgarts no podía completar la prueba por sí mismos, finalmente aceptaron.";
 			next;
-			mes "They associated together to gather volunteers. The Assassin Guild was the first to volunteer.";
+			mes "Se asociaron para reunir voluntarios. El Gremio de Asesinos fue el primero en ofrecerse como voluntario.";
 			next;
-			mes "The Assassins have a terrible past with Satan Morocc, so they gathered 18 members to chase him down.";
+			mes "Los Asesinos tienen un pasado terrible con Satan Morocc, por lo que reunieron a 18 miembros para perseguirlo.";
 			next;
-			mes "About 3 hours later, all 18 members returned without any problem, and each man and woman shared the information that they had collected.";
+			mes "Unas 3 horas más tarde, los 18 miembros regresaron sin ningún problema, y cada hombre y mujer compartió la información que habían recopilado.";
 			next;
-			mes "They had discovered another world with a definitively different nature and environment. And indeed, people could also live there.";
+			mes "Habían descubierto otro mundo con una naturaleza y un entorno definitivamente diferentes. Y, de hecho, la gente también podía vivir allí.";
 			next;
-			mes "The most surprising thing is the flow of time. The 18 assassins had stayed for about 2 weeks in there, yet they returned within 3 hours after departing.";
+			mes "Lo más sorprendente es el flujo del tiempo. Los 18 asesinos se habían quedado allí durante unas 2 semanas, y sin embargo regresaron en 3 horas después de partir.";
 			next;
-			mes "The last thing to be tested... was to send adventurers who volunteered to explore the new world.";
+			mes "Lo último que se iba a probar... era enviar aventureros que se ofrecieran como voluntarios para explorar el nuevo mundo.";
 			next;
-			mes "There was a flood of adventurer applications. Lots of volunteers disappeared over the dimensional gorge, and they brought back new data.";
+			mes "Hubo una avalancha de solicitudes de aventureros. Muchos voluntarios desaparecieron por la garganta dimensional, y trajeron nuevos datos.";
 			next;
-			mes "The new world could support 3 completely different eco-systems dependant upon the race of people that lived there.";
+			mes "El nuevo mundo podría soportar 3 ecosistemas completamente diferentes dependiendo de la raza de las personas que vivieran allí.";
 			next;
-			mes "The heterogenous phenomenon needed to be studied thoroughly and carefully in order to under the relationship between thair world and ours.";
+			mes "El fenómeno heterogéneo necesitaba ser estudiado a fondo y con cuidado para entender la relación entre su mundo y el nuestro.";
 			next;
-			mes "Just when it was expected to be impossible to travel into a different world, the first page of a new chapter was opened.";
+			mes "Justo cuando se esperaba que fuera imposible viajar a un mundo diferente, se abrió la primera página de un nuevo capítulo.";
 			close;
 		case 2:
-			mes "Long ago, there wasn't a sun, moon, or stars; just empty earth... and Ymir was born. Then, by making sons, Ymir grew.";
+			mes "Hace mucho tiempo, no había sol, luna ni estrellas; solo tierra vacía... y nació Ymir. Luego, haciendo hijos, Ymir creció.";
 			next;
-			mes "But, his sons grew as well and he was killed by Odin, Vili, and Ve; 3 brothers, Gods, that attacked from different sides.";
+			mes "Pero, sus hijos también crecieron y él fue asesinado por Odín, Vili y Ve; 3 hermanos, dioses, que atacaron desde diferentes lados.";
 			next;
-			mes "At that time of Ymir's fall his blood flooded the world... killing all in it's path.";
+			mes "En ese tiempo de la caída de Ymir, su sangre inundó el mundo... matando a todo a su paso.";
 			next;
-			mes "Only Hvergelmir of the Sapha tribe escaped from this flooding of blood. And he swore vengeance in Jotunheim, which is covered with foggy snow.";
+			mes "Solo Hvergelmir de la tribu Sapha escapó de esta inundación de sangre. Y juró venganza en Jotunheim, que está cubierto de nieve brumosa.";
 			next;
-			mes "Currently, one of the Sapha tribe has been discovered from beyond the Dimensional Gorge.";
+			mes "Actualmente, se ha descubierto a uno de la tribu Sapha más allá del Desfiladero Dimensional.";
 			next;
-			mes "Other than the Sapha tribe, there was another tribe beyond the time-space gap, known as the Laphine.";
+			mes "Aparte de la tribu Sapha, había otra tribu más allá de la brecha espacio-temporal, conocida como la Laphine.";
 			next;
-			mes "The Laphine tribes gathered as well for an expedition to explore the time-space gap and figure out the World Tree's strange symptoms and perharps a cure method.";
+			mes "Las tribus Laphine se reunieron también para una expedición para explorar la brecha espacio-tiempo y averiguar los extraños síntomas del Árbol del Mundo y quizá un método de cura.";
 			next;
-			mes "The Laphine tribe was charged with the management of Yggdrasil, to establish their lands close to Asgard, and to protect the balance of Yggdrasil's magic power.";
+			mes "La tribu Laphine fue encargada de la gestión de Yggdrasil, de establecer sus tierras cerca de Asgard y de proteger el equilibrio del poder mágico de Yggdrasil.";
 			next;
-			mes "The Laphine tribe has never contacted anyone outside of Asgard. But since they found that Yggdrasil's power if weakening...";
+			mes "La tribu Laphine nunca ha contactado a nadie fuera de Asgard. Pero desde que descubrieron que el poder de Yggdrasil se está debilitando...";
 			next;
-			mes "They have declared they will attend to the high courts for the first time in 1000 human years, since the end of the battles of Gods vs. Magicians.";
+			mes "Han declarado que asistirán a los altos tribunales por primera vez en 1000 años humanos, desde el final de las batallas de Dioses contra Magos.";
 			close;
 		}
 	} else {
-		mes "The doctor never ever tries to come back, and there're too many things to do... How can I do it all...";
+		mes "El doctor nunca, nunca intenta volver, y hay demasiadas cosas que hacer... ¿Cómo puedo hacer todo...?";
 		next;
-		mes "[Assistant Naomi]";
-		mes "Don't you see that I'm too busy? Don't dawdle, just go!";
+		mes "[Asistente Naomi]";
+		mes "¿No ves que estoy muy ocupado? ¡No te entretengas, simplemente ve!";
 		close;
 	}
 }
 
 splendide,198,178,3	script	Grumbling Soldier#edq	447,3,3,{
-	mes "[Grumbling Soldier]";
+	mes "[Soldado refunfuñando]";
 	if (isequipped(2782) == 1) {
-		mes "Nowadays, the world has turned unstable. I can't even fly comfortably anymore.";
+		mes "Hoy en día, el mundo se ha vuelto inestable. Ya ni siquiera puedo volar cómodamente.";
 		next;
 		if (ins_nyd == 5) {
-			switch(select("What's with the cave up north?:Who are the Sapha tribesmen?:Hmm. We can talk later.")) {
+			switch(select("¿Qué pasa con la cueva al norte?:¿Quiénes son los miembros de la tribu Sapha?:Hmm. Podemos hablar más tarde.")) {
 			case 1:
-				mes "[Grumbling Soldier]";
-				mes "What? If you wander around there... you might return with injuries.";
+				mes "[Soldado refunfuñando]";
+				mes "¿Qué? Si deambulas por allí... podrías regresar con heridas.";
 				next;
-				mes "[Grumbling Soldier]";
-				mes "I don't know exactly how to explain it, but it's like it has a bad mood. There are lots of terrible monsters there.";
+				mes "[Soldado refunfuñando]";
+				mes "No sé exactamente cómo explicarlo, pero es como si tuviera un mal humor. Hay muchos monstruos terribles allí.";
 				next;
-				mes "[Grumbling Soldier]";
-				mes "They whisper to each other, so... something is there... But I don't care...";
+				mes "[Soldado refunfuñando]";
+				mes "Se susurran el uno al otro, así que... algo hay... Pero no me importa...";
 				next;
-				mes "[Grumbling Soldier]";
-				mes "Might be... those Sapha tribesmen have dug in the cave before... They do have a special talent for digging.";
+				mes "[Soldado refunfuñando]";
+				mes "Podría ser... esos miembros de la tribu Sapha han cavado en la cueva antes... Tienen un talento especial para cavar.";
 				set ins_nyd,51;
 				close;
 			case 2:
-				mes "[Grumbling Soldier]";
-				mes "Oh! It is because of them that we have been living here, a lowdown and dirty city, for over one hundred years.";
+				mes "[Soldado refunfuñando]";
+				mes "¡Oh! Es por ellos que hemos estado viviendo aquí, en una ciudad baja y sucia, durante más de cien años.";
 				next;
-				mes "[Grumbling Soldier]";
-				mes "They don't care if there's trouble with the Yggdrasil.";
+				mes "[Soldado refunfuñando]";
+				mes "No les importa si hay problemas con el Yggdrasil.";
 				next;
-				mes "[Grumbling Soldier]";
-				mes "They are surely full of bad ideas, so... they have destroyed the Yggdrasil's root.";
+				mes "[Soldado refunfuñando]";
+				mes "Seguramente están llenos de malas ideas, así que... han destruido la raíz del Yggdrasil.";
 				next;
-				mes "[Grumbling Soldier]";
-				mes "We are here to make sure that the Sapha don't make things worse.";
+				mes "[Soldado refunfuñando]";
+				mes "Estamos aquí para asegurarnos de que los Sapha no empeoren las cosas.";
 				close;
 			case 3:
 				close;
 			}
 		} else {
-			mes "[Grumbling Soldier]";
-			mes "Nowadays, the world has turned unstable. I can't even fly comfortably anymore.";
+			mes "[Soldado refunfuñando]";
+			mes "Hoy en día, el mundo se ha vuelto inestable. Ya ni siquiera puedo volar cómodamente.";
 			next;
-			mes "[Grumbling Soldier]";
-			mes "What can you expect when Manuk giants start to dig into the world to destroy the Yggdrasil...";
+			mes "[Soldado refunfuñando]";
+			mes "¿Qué puedes esperar cuando los gigantes de Manuk comiencen a cavar en el mundo para destruir el Yggdrasil...";
 			next;
-			mes "[Grumbling Soldier]";
-			mes "And the worst thing is... that strange things are strutting along the streets of the towns...";
+			mes "[Soldado refunfuñando]";
+			mes "Y lo peor es... que cosas extrañas están pavoneándose por las calles de los pueblos...";
 			next;
-			mes "[Grumbling Soldier]";
-			mes "Yes, you... What do you think about the way the government is handling this...?";
+			mes "[Soldado refunfuñando]";
+			mes "Sí, tú... ¿Qué piensas sobre la forma en que el gobierno está manejando esto...?";
 			next;
-			mes "[Grumbling Soldier]";
-			mes "Although they ignore your track record, still, one should be careful...";
+			mes "[Soldado refunfuñando]";
+			mes "Aunque ignoren tu historial, aún así, uno debe tener cuidado...";
 			close;
 		}
 	} else {
@@ -654,54 +654,54 @@ splendide,198,178,3	script	Grumbling Soldier#edq	447,3,3,{
 }
 
 splendide,240,164,3	script	Sighing Soldier#edq	461,3,3,{
-	mes "[Sighing Soldier]";
+	mes "[Soldado suspirando]";
 	if (isequipped(2782) == 1) {
-		mes "When will we be finished with this combat with the Sapha? Ugghhhh...";
+		mes "¿Cuándo terminaremos con este combate con los Sapha? Ugghhhh...";
 		next;
 		if (ins_nyd == 5) {
-			switch(select("What's with the cave up north?:Who are the Sapha tribesmen?:Hmm. We can talk later.")) {
+			switch(select("¿Qué pasa con la cueva al norte?:¿Quiénes son los miembros de la tribu Sapha?:Hmm. Podemos hablar más tarde.")) {
 			case 1:
-				mes "[Sighing Soldier]";
-				mes "Well... I'm not sure, but we have avoided going to that area.";
+				mes "[Soldado suspirando]";
+				mes "Bueno... no estoy seguro, pero hemos evitado ir a esa zona.";
 				next;
-				mes "[Sighing Soldier]";
-				mes "Sometimes, the dispatched researchers hang around here... I feel bad that there's nothing to see... without any reason...";
+				mes "[Soldado suspirando]";
+				mes "A veces, los investigadores enviados se quedan por aquí... Me siento mal porque no hay nada que ver... sin ninguna razón...";
 				next;
-				mes "[Sighing Soldier]";
-				mes "But the command officers make sure that there's something hidden in there.";
+				mes "[Soldado suspirando]";
+				mes "Pero los oficiales al mando se aseguran de que haya algo escondido allí.";
 				next;
-				mes "[Sighing Soldier]";
-				mes "We don't know if the monsters there are strong, so we never checked it out. But on a personal level, nobody wants to go there...";
+				mes "[Soldado suspirando]";
+				mes "No sabemos si los monstruos allí son fuertes, así que nunca lo revisamos. Pero a nivel personal, nadie quiere ir allí...";
 				set ins_nyd,51;
 				close;
 			case 2:
-				mes "[Sighing Soldier]";
-				mes "I don't know what others think about it... but we've had some trouble with our attitude against the Sapha tribes.";
+				mes "[Soldado suspirando]";
+				mes "No sé qué piensan los demás al respecto... pero hemos tenido algunos problemas con nuestra actitud hacia las tribus Sapha.";
 				next;
-				mes "[Sighing Soldier]";
-				mes "We didn't try to solve the problems with talk. We attacked them first.";
+				mes "[Soldado suspirando]";
+				mes "No intentamos resolver los problemas con palabras. Los atacamos primero.";
 				next;
-				mes "[Sighing Soldier]";
-				mes "Maybe... our command officers don't want to accept other species different than us...";
+				mes "[Soldado suspirando]";
+				mes "Tal vez... nuestros oficiales al mando no quieren aceptar a otras especies diferentes a nosotros...";
 				next;
-				mes "[Sighing Soldier]";
-				mes "Don't misunderstand... Recently, we have talked about your particular species and our commanders feel grateful to you.";
+				mes "[Soldado suspirando]";
+				mes "No te malinterpretes... Recientemente, hemos hablado sobre tu especie en particular y nuestros comandantes se sienten agradecidos contigo.";
 				next;
-				mes "[Sighing Soldier]";
-				mes "Anyway... I'm just exhausted during this useless and nerve-wracking situation... Sigh.";
+				mes "[Soldado suspirando]";
+				mes "De todos modos... estoy simplemente exhausto durante esta situación inútil y estresante... Suspiro.";
 				close;
 			case 3:
 				close;
 			}
 		} else {
-			mes "[Sighing Soldier]";
-			mes "When will we be finished with this combat with the Sapha? Ugghhhh...";
+			mes "[Soldado suspirando]";
+			mes "¿Cuándo terminaremos con este combate con los Sapha? Ugghhhh...";
 			next;
-			mes "[Sighing Soldier]";
-			mes "Frankly, I don't think of you or any Sapha is our enemy. Sigh...";
+			mes "[Soldado suspirando]";
+			mes "Francamente, no pienso que tú ni ningún Sapha sean nuestro enemigo. Suspiro...";
 			next;
-			mes "[Sighing Soldier]";
-			mes "Is there no way to resolve this by communicating? There's no meaning in useless combat! Geez.";
+			mes "[Soldado suspirando]";
+			mes "¿No hay manera de resolver esto comunicándose? ¡No tiene sentido el combate inútil! Vaya.";
 			close;
 		}
 	} else {
@@ -710,346 +710,346 @@ splendide,240,164,3	script	Sighing Soldier#edq	461,3,3,{
 	}
 }
 
-spl_in01,109,60,3	script	Commander Lebiordirr#edq	435,3,3,{
-	mes "[Commander Lebiordirr]";
+spl_in01,109,60,3	script	Cmdte Lebiordirr#edq	435,3,3,{
+	mes "[Comandante Lebiordirr]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 51) {
-			mes "Are you...? Are you the one collecting information from my soldiers...?";
+			mes "¿Eres tú...? ¿Eres tú quien está recopilando información de mis soldados...?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "You should be cautious. Our tribe has respected the existence of you humans but...";
+			mes "[Comandante Lebiordirr]";
+			mes "Deberías ser cauteloso. Nuestra tribu ha respetado la existencia de ustedes los humanos, pero...";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "I've taken a great risk in allowing you in here. So be wary.";
+			mes "[Comandante Lebiordirr]";
+			mes "He asumido un gran riesgo al permitirte entrar aquí. Así que ten cuidado.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Don't attract too much attention because that would make your people look bad.";
+			mes "[Comandante Lebiordirr]";
+			mes "No atraigas demasiada atención porque eso haría que tu gente se viera mal.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Now, we don't need to talk much about this, so just go back where you came from.";
+			mes "[Comandante Lebiordirr]";
+			mes "Ahora, no necesitamos hablar mucho sobre esto, así que simplemente vuelve de donde viniste.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Unless you have any messages for me...? Your face says you do...";
+			mes "[Comandante Lebiordirr]";
+			mes "¿A menos que tengas algún mensaje para mí...? Tu cara dice que sí...";
 			next;
-			if(select("No. Nothing. We can talk later.:I intend to stay. For good reasons.")==1) close;
-			mes "[Splendide Guard]";
-			mes "Sir, I can drag this pest out right now.";
+			if(select("No. Nada. Podemos hablar más tarde.: Tengo la intención de quedarme. Por buenas razones.")==1) close;
+			mes "[Guardia Espléndido]";
+			mes "Señor, puedo arrastrar a esta plaga ahora mismo.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "No. Let's hear an explanation. Good? Now, if you want...";
+			mes "[Comandante Lebiordirr]";
+			mes "No. Escuchemos una explicación. ¿Bien? Ahora, si quieres...";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "I have known that, recently, time has broken... so, you're here exploring for a solution, no?";
+			mes "[Comandante Lebiordirr]";
+			mes "He sabido que, recientemente, el tiempo se ha roto... así que, ¿estás aquí explorando una solución, no?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Our tribe has respected you, so just forget about the searching and exploring around here.";
+			mes "[Comandante Lebiordirr]";
+			mes "Nuestra tribu te ha respetado, así que olvídate de buscar y explorar por aquí.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "I heard that you are to search for any treasure in the closed cave to the north.";
+			mes "[Comandante Lebiordirr]";
+			mes "Escuché que debes buscar cualquier tesoro en la cueva cerrada al norte.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "That place is banned by order of the Laphine tribe. So, people can't just go there without permission.";
+			mes "[Comandante Lebiordirr]";
+			mes "Ese lugar está prohibido por orden de la tribu Laphine. Por lo tanto, la gente no puede simplemente ir allí sin permiso.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "If you can't follow this rule, I will stop associating with you and ban all of your people from here.";
+			mes "[Comandante Lebiordirr]";
+			mes "Si no puedes seguir esta regla, dejaré de asociarme contigo y prohibiré la entrada a todas tus personas aquí.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "We still have an unstable relationship with the Sapha, we usually don't worry about outsiders.";
+			mes "[Comandante Lebiordirr]";
+			mes "Todavía tenemos una relación inestable con los Sapha, por lo general no nos preocupamos por los extraños.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Now, if you understand this, inform your friends.";
+			mes "[Comandante Lebiordirr]";
+			mes "Ahora, si entiendes esto, informa a tus amigos.";
 			set ins_nyd,61;
 			close;
 		} else if (ins_nyd == 61) {
-			mes "If you can't follow this rule, I will stop associating with you and ban all of your people from here.";
+			mes "Si no puedes seguir esta regla, dejaré de asociarme contigo y prohibiré la entrada a todas tus personas aquí.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "We still have an unstable relationship with the Sapha, we usually don't worry about outsiders.";
+			mes "[Comandante Lebiordirr]";
+			mes "Todavía tenemos una relación inestable con los Sapha, por lo general no nos preocupamos por los extraños.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Now, if you understand this, inform your friends.";
+			mes "[Comandante Lebiordirr]";
+			mes "Ahora, si entiendes esto, informa a tus amigos.";
 			close;
 		} else if (ins_nyd == 81) {
-			mes "Why have you come back, outsider?";
+			mes "¿Por qué has vuelto, extranjero?";
 			next;
-			select("To ask the Laphines about exploring...");
-			mes "[Commander Lebiordirr]";
-			mes "Exploring what? Choose your words wisely?";
+			select("Preguntar a los Laphines sobre la exploración...");
+			mes "[Comandante Lebiordirr]";
+			mes "¿Explorando qué? ¿Elige tus palabras sabiamente?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Do we not understand each other? What do you want?";
+			mes "[Comandante Lebiordirr]";
+			mes "¿No nos entendemos? ¿Qué quieres?";
 			next;
-			select("I must explore the cave.");
-			mes "[Commander Lebiordirr]";
-			mes "That means... that you are ignoring my warning? Is this your decision or are you just following orders?";
+			select("Debo explorar la cueva.");
+			mes "[Comandante Lebiordirr]";
+			mes "¿Eso significa... que estás ignorando mi advertencia? ¿Es esta tu decisión o solo estás siguiendo órdenes?";
 			next;
-			select("I'm just following orders");
-			mes "[Commander Lebiordirr]";
-			mes "Are you trying to insult me on purpose, outsider?";
+			select("Solo estoy siguiendo órdenes");
+			mes "[Comandante Lebiordirr]";
+			mes "¿Estás tratando de insultarme a propósito, forastero?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Why do you want to explore? It better be a very good reason.";
+			mes "[Comandante Lebiordirr]";
+			mes "¿Por qué quieres explorar? Más te vale que sea una muy buena razón.";
 			next;
-			select("It's about Dr. Magnifier's report...");
-			mes "[Commander Lebiordirr]";
-			mes "So... What do I care about an outsider's report?";
+			select("Se trata del informe del Dr. Magnifier...");
+			mes "[Comandante Lebiordirr]";
+			mes "Entonces... ¿Qué me importa el informe de un externo?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "To protect the Yggdrasil! That's the Laphine's fate. Can you say that about yourself?";
+			mes "[Comandante Lebiordirr]";
+			mes "¡Para proteger el Yggdrasil! Ese es el destino de Laphine. ¿Puedes decir eso sobre ti mismo?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Do you have any proof of your birth with Odin and Yggdrasil's blessings?";
+			mes "[Comandante Lebiordirr]";
+			mes "¿Tienes alguna prueba de tu nacimiento con las bendiciones de Odín y Yggdrasil?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "I shouldn't say anymore. Please don't take this as being rude but, please go now!";
+			mes "[Comandante Lebiordirr]";
+			mes "No debería decir más. Por favor, no tomes esto como grosero, pero ¡por favor vete ahora!";
 			next;
-			select("Then I'll ask the Sapha for help.");
-			mes "[Commander Lebiordirr]";
-			mes "What are you talking about, outsider?";
+			select("Entonces pediré ayuda a los Sapha.");
+			mes "[Comandante Lebiordirr]";
+			mes "¿De qué estás hablando, forastero?";
 			next;
-			mes "[Splendide Guard]";
-			mes "Sir, I can get rid of this rude outsider if you wish?";
+			mes "[Guardia Espléndido]";
+			mes "Señor, ¿puedo deshacerme de este extranjero grosero si tú desea?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "No, wait... The Sapha tribesmen know the meaning of that place? Did you ask to associate with them?";
+			mes "[Comandante Lebiordirr]";
+			mes "No, espera... ¿Los miembros de la tribu Sapha saben el significado de ese lugar? ¿Les pediste asociarte con ellos?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Ah... How tricky... Are you testing us?";
+			mes "[Comandante Lebiordirr]";
+			mes "Ah... Qué complicado... ¿Nos estás poniendo a prueba?";
 			next;
-			mes "[Splendide Guard]";
-			mes "Calm down, sir. I will throw this outsider into prison.";
+			mes "[Guardia Espléndido]";
+			mes "Cálmese, señor. Voy a meter a este forastero en prisión.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "No... No, wait. Ok, I will accept it. I can accept your admission into the Holy Sekos.";
+			mes "[Comandante Lebiordirr]";
+			mes "No... No, espera. Está bien, lo aceptaré. Puedo aceptar tu admisión en los Santos Sekos.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Okay. If you are a servant of the Yggdrasil as you claim to be, I will allow you admission. But I am not responsible for your actions.";
+			mes "[Comandante Lebiordirr]";
+			mes "Está bien. Si eres un sirviente del Yggdrasil como afirmas ser, te permitiré la entrada. Pero no soy responsable de tus acciones.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "And make sure that if you find anything out of the ordinary in there, that you share it with us!";
+			mes "[Comandante Lebiordirr]";
+			mes "¡Y asegúrate de que si encuentras algo fuera de lo común allí, nos lo compartas!";
 			next;
-			select("But of course!");
-			mes "[Commander Lebiordirr]";
-			mes "So... since I have agreed to allow your exploration... Arioss, help them, and take the results.";
+			select("¡Pero por supuesto!");
+			mes "[Comandante Lebiordirr]";
+			mes "Entonces... ya que he aceptado permitir tu exploración... Arioss, ayúdales y toma los resultados.";
 			next;
-			mes "[Aide Arioss]";
-			mes "Sir... are you sure? This is an invasion of the Holy Sekos...";
+			mes "[Ayudante Arioss]";
+			mes "Señor... ¿está seguro? Esto es una invasión del Santo Sekos...";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Invasion is a harsh word. I am allowing them entrance. Better them than a dirty giant. It might just save our lives...";
+			mes "[Comandante Lebiordirr]";
+			mes "Invasión es una palabra fuerte. Les estoy permitiendo la entrada. Mejor ellos que un gigante sucio. Podría salvarnos la vida...";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Here, outsider. Arioss will explain the situation with the giants. Talk with him...";
+			mes "[Comandante Lebiordirr]";
+			mes "Aquí, forastero. Arioss explicará la situación con los gigantes. Habla con él...";
 			set ins_nyd,91;
 			close;
 		} else if ((ins_nyd == 91) || (ins_nyd == 101) || (ins_nyd == 111) || (ins_nyd == 200) || (ins_nyd == 201) || (ins_nyd == 202)) {
-			mes "Outsider. Arioss here will explain the situation with the giants, talk with him...";
+			mes "Forastero. Arioss aquí explicará la situación con los gigantes, habla con él...";
 			close;
 		} else if ((ins_nyd == 72) || (ins_nyd == 82) || (ins_nyd == 92) || (ins_nyd == 102) || (ins_nyd == 112) || (ins_nyd == 122) || (ins_nyd == 132)) {
-			mes "Welcome to the Laphine camp in Splendide, outsider... I am Lebiordirr. I am in charge here.";
+			mes "Bienvenido al campamento Laphine en Splendide, forastero... Soy Lebiordirr. Estoy a cargo aquí.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Be cautious of your actions. We already have lots of problems with the Sapha tribe as it is.";
+			mes "[Comandante Lebiordirr]";
+			mes "Ten cuidado con tus acciones. Ya tenemos muchos problemas con la tribu Sapha tal como están las cosas.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "If you are cautious with your actions, I won't place any harm on you. Fare well.";
+			mes "[Comandante Lebiordirr]";
+			mes "Si eres cauteloso con tus acciones, no te haré ningún daño. Que te vaya bien.";
 			close;
 		} else if (ins_nyd == 203) {
-			mes "I was waiting for you. You came back safe, that's good news. Did you find anything?";
+			mes "Te estaba esperando. Volviste sano y salvo, eso es una buena noticia. ¿Encontraste algo?";
 			next;
-			select("Explain about the guardian Nidhoggur's leave.");
-			mes "[Commander Lebiordirr]";
-			mes "What? The Guardian is not in his nest...?";
+			select("Explica sobre la licencia del guardián Nidhoggur.");
+			mes "[Comandante Lebiordirr]";
+			mes "¿Qué? ¿El Guardián no está en su nido...?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "And because of his disppearance, the Guardian's Shadow is currently destorying the roots of the World Tree...?";
+			mes "[Comandante Lebiordirr]";
+			mes "¿Y debido a su desaparición, la Sombra del Guardián está actualmente destruyendo las raíces del Árbol del Mundo...?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "That's unbelievable. You must be insulting the Guardian's and our pride. I did not provide you with our help for that.";
+			mes "[Comandante Lebiordirr]";
+			mes "Eso es increíble. Debes estar insultando el orgullo de los Guardianes y el nuestro. No te ofrecí nuestra ayuda para eso.";
 			next;
-			mes "[Aide Arioss]";
-			mes "It's not like that, Commander, they speak the truth.";
+			mes "[Ayudante Arioss]";
+			mes "No es así, Comandante, ellos dicen la verdad.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "What are you saying? Arioss, do not forget your place as the Guardian's priest.";
+			mes "[Comandante Lebiordirr]";
+			mes "¿Qué estás diciendo? Arioss, no olvides tu lugar como sacerdote del Guardián.";
 			next;
-			mes "[Aide Arioss]";
-			mes "Even though I have not seen it with my own eyes, this does explain why we lost communication with the great World Tree Yggdrasil.";
+			mes "[Ayudante Arioss]";
+			mes "Aunque no lo he visto con mis propios ojos, esto sí explica por qué perdimos la comunicación con el gran Árbol del Mundo Yggdrasil.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Do not speak of His Highness, the World Tree Yggdrasil's name so lightly.";
+			mes "[Comandante Lebiordirr]";
+			mes "No hables del nombre de Su Alteza, el Árbol del Mundo Yggdrasil, tan a la ligera.";
 			next;
-			select("Pass along World Tree Yggdrasil's words.");
-			mes "[Commander Lebiordirr]";
-			mes "His Highness, the World Tree Yggdrasil, said that?";
+			select("Transmite las palabras del Árbol del Mundo Yggdrasil.");
+			mes "[Comandante Lebiordirr]";
+			mes "¿Su Alteza, el Árbol del Mundo Yggdrasil, dijo eso?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "The reason behind all of this... is not because of the Sapha tribe, but because of the sudden leave of the Guardian? And the Guardian has given up on his identity?";
+			mes "[Comandante Lebiordirr]";
+			mes "La razón detrás de todo esto... no es por la tribu Sapha, sino por la repentina partida del Guardián. ¿Y el Guardián ha renunciado a su identidad?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "This must be reported... reported to the High Priest of Alfheim... Unbelievable.";
+			mes "[Comandante Lebiordirr]";
+			mes "Esto debe ser reportado... reportado al Sumo Sacerdote de Alfheim... Increíble.";
 			next;
-			mes "[Aide Arioss]";
-			mes "Commander... do we need to alert the rest of the tribe...?";
+			mes "[Ayudante Arioss]";
+			mes "Comandante... ¿necesitamos alertar al resto de la tribu...?";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "You don't need to worry about this, Arioss. As commander, I will handle it. You just pretend nothing happened...";
+			mes "[Comandante Lebiordirr]";
+			mes "No necesitas preocuparte por esto, Arioss. Como comandante, yo me encargaré. Tú solo finge que nada pasó...";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Strange one, thank you for your cooperation in such situations... Please forget what has happened today...";
+			mes "[Comandante Lebiordirr]";
+			mes "Extraño, gracias por tu cooperación en tales situaciones... Por favor olvida lo que ha pasado hoy...";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Arioss, please compensate this strange one for the help. I need to go rest...";
+			mes "[Comandante Lebiordirr]";
+			mes "Arioss, por favor compensa a este extraño por la ayuda. Necesito ir a descansar...";
 			next;
-			mes "[Aide Arioss]";
-			mes "Commander...";
+			mes "[Ayudante Arioss]";
+			mes "Comandante...";
 			set ins_nyd,121;
 			close;
 		} else if ((ins_nyd == 121) || (ins_nyd == 131)) {
-			mes "Strange one, thank you for your cooperation in such situations... Please forget what has happened today...";
+			mes "Extraño, gracias por tu cooperación en tales situaciones... Por favor olvida lo que ha pasado hoy...";
 			close;
 		} else {
-			mes "Welcome to the Laphine camp in Splendide, outsider... I am Lebiordirr. I am in charge here.";
+			mes "Bienvenido al campamento Laphine en Splendide, forastero... Soy Lebiordirr. Estoy a cargo aquí.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "Be cautious of your actions. We already have lots of problems with the Sapha tribe as it is.";
+			mes "[Comandante Lebiordirr]";
+			mes "Ten cuidado con tus acciones. Ya tenemos muchos problemas con la tribu Sapha tal como están las cosas.";
 			next;
-			mes "[Commander Lebiordirr]";
-			mes "If you are cautious with your actions, I won't place any harm on you. Fare well.";
+			mes "[Comandante Lebiordirr]";
+			mes "Si eres cauteloso con tus acciones, no te haré ningún daño. Que te vaya bien.";
 			close;
 		}
 	} else {
-		mes "ThusDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee...";
+		mes "AsíDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee...";
 		close;
 	}
 }
 
-spl_in01,104,56,3	script	Aide Arioss#edq	437,3,3,{
-	mes "[Aide Arioss]";
+spl_in01,104,56,3	script	Ayudante Arioss#edq	437,3,3,{
+	mes "[Ayudante Arioss]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 91) {
-			mes "Sigh, since it's Commander Lebiordirr's wish, I will cooperate with you...";
+			mes "Suspiro, dado que es el deseo del Comandante Lebiordirr, cooperaré contigo...";
 			next;
-			mes "[Aide Arioss]";
-			mes "You want to go there to find out exactly what that place is?";
+			mes "[Ayudante Arioss]";
+			mes "¿Quieres ir allí para descubrir exactamente qué es ese lugar?";
 			next;
-			mes "[Aide Arioss]";
-			mes "Alright...it's as you have assumed, a place connecting to the World Tree. It's also the Guardian's Nest.";
+			mes "[Ayudante Arioss]";
+			mes "Está bien... como has supuesto, es un lugar que conecta con el Árbol del Mundo. También es el Nido del Guardián.";
 			next;
-			select("Guardian's Nest?");
-			mes "[Aide Arioss]";
-			mes "Yes, that's the nest of Nidhoggur, the Guardian of the World Tree...";
+			select("¿Nido del Guardián?");
+			mes "[Ayudante Arioss]";
+			mes "Sí, ese es el nido de Nidhoggur, el Guardián del Árbol del Mundo...";
 			next;
-			mes "[Aide Arioss]";
-			mes "Only a marked guardian's servant from the Laphine tribe is allowed to enter.";
+			mes "[Ayudante Arioss]";
+			mes "Solo se permite la entrada al sirviente de un guardián marcado de la tribu Laphine.";
 			next;
-			mes "[Aide Arioss]";
-			mes "That place was initially closed off from the public, but then the giants of the Sapha tribe turned things around...";
+			mes "[Ayudante Arioss]";
+			mes "Ese lugar estaba inicialmente cerrado al público, pero luego los gigantes de la tribu Sapha dieron un giro a la situación...";
 			next;
-			mes "[Aide Arioss]";
-			mes "To obtain more minerals, they started to dig with madness.";
+			mes "[Ayudante Arioss]";
+			mes "Para obtener más minerales, empezaron a cavar con locura.";
 			next;
-			mes "[Aide Arioss]";
-			mes "In the end, they have harmed a part of the World Tree's root that lies very close to their mine, and thus, the World Tree became very ill.";
+			mes "[Ayudante Arioss]";
+			mes "Al final, han dañado una parte de la raíz del Árbol del Mundo que se encuentra muy cerca de su mina, y así, el Árbol del Mundo se enfermó mucho.";
 			next;
-			mes "[Aide Arioss]";
-			mes "After we have arrived here knowing the facts, the World Tree was already in a very bad state due to the many factories built by the Sapha tribe.";
+			mes "[Ayudante Arioss]";
+			mes "Después de que llegamos aquí conociendo los hechos, el Árbol del Mundo ya estaba en un estado muy malo debido a las muchas fábricas construidas por la tribu Sapha.";
 			next;
-			mes "[Aide Arioss]";
-			mes "Even though, for a long time, we have been attacking the Sapha tribe, trying to force them to leave, they are not so easily defeated, leading to this stalemate.";
+			mes "[Ayudante Arioss]";
+			mes "Aunque, durante mucho tiempo, hemos estado atacando a la tribu Sapha, tratando de obligarlos a irse, no son tan fácilmente derrotados, lo que lleva a este punto muerto.";
 			next;
-			mes "[Aide Arioss]";
-			mes "During this time, your people have travelled through the space-time gap to this land.";
+			mes "[Ayudante Arioss]";
+			mes "Durante este tiempo, tu gente ha viajado a través de la brecha espacio-temporal hacia esta tierra.";
 			next;
-			mes "[Aide Arioss]";
-			mes "Because of those many unexpected reasons, the Guardian's nest, which was meant to stay hidden deep underground, has been discovered by your race...";
+			mes "[Ayudante Arioss]";
+			mes "Debido a esas muchas razones inesperadas, el nido del Guardián, que estaba destinado a permanecer oculto en lo profundo del subsuelo, ha sido descubierto por tu raza...";
 			next;
-			mes "[Aide Arioss]";
-			mes "Now you understand how serious this situation is. Because of the Sapha tribe, we are no longer able to approach the Guardian, and seek his teachings of wisdom.";
+			mes "[Ayudante Arioss]";
+			mes "Ahora entiendes lo seria que es esta situación. Debido a la tribu Sapha, ya no podemos acercarnos al Guardián y buscar sus enseñanzas de sabiduría.";
 			next;
-			mes "[Aide Arioss]";
-			mes "It's very insulting to our pride... but if you can help us enter that place again, and speak to the Guardian, maybe we can find a solution...";
+			mes "[Ayudante Arioss]";
+			mes "Es muy insultante para nuestro orgullo... pero si puedes ayudarnos a entrar de nuevo en ese lugar y hablar con el Guardián, tal vez podamos encontrar una solución...";
 			next;
-			mes "[Aide Arioss]";
-			mes "Then we'll leave it to you. As for your request, I will do my best to cooperate.";
+			mes "[Ayudante Arioss]";
+			mes "Entonces lo dejaremos a ti. En cuanto a tu solicitud, haré todo lo posible por cooperar.";
 			next;
-			mes "[Aide Arioss]";
-			mes "I have already told you what you wanted to know... If you need anything else, just let me know.";
+			mes "[Ayudante Arioss]";
+			mes "Ya te he dicho lo que querías saber... Si necesitas algo más, solo házmelo saber.";
 			set ins_nyd,101;
 			close;
 		} else if (ins_nyd == 101) {
-			mes "Ah, you said that there is a strange power blocking the entrance to the Guardian's nest, right?";
+			mes "Ah, dijiste que hay un poder extraño bloqueando la entrada al nido del Guardián, ¿verdad?";
 			next;
-			mes "[Aide Arioss]";
-			mes "That's because only the ones chosen by the Guardian may enter.";
+			mes "[Ayudante Arioss]";
+			mes "Eso es porque solo los elegidos por el Guardián pueden entrar.";
 			next;
-			mes "[Aide Arioss]";
-			mes "We have been the Guardian's servants for generations, and have been protecting the World Tree ever since.";
+			mes "[Ayudante Arioss]";
+			mes "Hemos sido sirvientes del Guardián durante generaciones, y hemos estado protegiendo el Árbol del Mundo desde entonces.";
 			next;
-			mes "[Aide Arioss]";
-			mes "Before we were captured and brought here, there were 3 servants including me. Our task was to heal the World Tree.";
+			mes "[Ayudante Arioss]";
+			mes "Antes de que fuéramos capturados y traídos aquí, había 3 sirvientes incluyendo a mí. Nuestra tarea era sanar el Árbol del Mundo.";
 			next;
-			mes "[Aide Arioss]";
-			mes "One was killed in our last war with the Sapha tribe... and the other has been taken captive.";
+			mes "[Ayudante Arioss]";
+			mes "Uno fue muerto en nuestra última guerra con la tribu Sapha... y el otro ha sido hecho prisionero.";
 			next;
-			mes "[Aide Arioss]";
-			mes "I will give you my proof. Don't worry, I'm just temporarily marking you as a guardian's servant.";
+			mes "[Ayudante Arioss]";
+			mes "Te daré mi prueba. No te preocupes, solo te estoy marcando temporalmente como sirviente de un guardián.";
 			specialeffect2 EF_HOLYHIT;
 			next;
-			mes "[Aide Arioss]";
-			mes "Also, remember this spell, it's needed to open the gate of the Guardian.";
+			mes "[Ayudante Arioss]";
+			mes "Además, recuerda este hechizo, es necesario para abrir la puerta del Guardián.";
 			next;
-			mes "[Aide Arioss]";
-			mes "AnomarDu Ha OdesUdenVer Ie ";
+			mes "[Ayudante Arioss]";
+			mes "AnomarDu Ha OdesUdenVer Ie";
 			next;
-			mes "[Aide Arioss]";
+			mes "[Ayudante Arioss]";
 			mes "remuAlaAsh Mu ModtasAn Yu Dur";
 			next;
-			mes "[Aide Arioss]";
-			mes "TalsehrDur So CyaReMush Di DielAlaWos Ie RuffserIman Ie ";
+			mes "[Ayudante Arioss]";
+			mes "TalsehrDur Así CyaReMush Di DielAlaWos Ie RuffserIman Ie";
 			next;
-			mes "[Aide Arioss]";
-			mes "Go find the fairy guarding the gate, and say this spell.";
+			mes "[Ayudante Arioss]";
+			mes "Ve a encontrar al hada que guarda la puerta, y di este hechizo.";
 			next;
-			mes "[Aide Arioss]";
-			mes "The proof and the spell will confirm that you are one of the Guardian's servants.";
+			mes "[Ayudante Arioss]";
+			mes "La prueba y el hechizo confirmarán que eres uno de los siervos del Guardián.";
 			next;
-			mes "[Aide Arioss]";
-			mes "Please meet the Guardian, and come back with an answer to everything. I believe in you.";
+			mes "[Ayudante Arioss]";
+			mes "Por favor, conoce al Guardián y regresa con una respuesta a todo. Creo en ti.";
 			set ins_nyd,111;
 			close;
 		} else if ((ins_nyd == 101) || (ins_nyd == 111) || (ins_nyd == 200) || (ins_nyd == 201) || (ins_nyd == 202)) {
-			mes "Please meet with the Guardian and take a wise answer from him. I will trust you.";
+			mes "Por favor, reúnase con el Guardián y obtenga de él una respuesta sabia. Confío en usted.";
 			close;
 		} else if ((ins_nyd == 72) || (ins_nyd == 82) || (ins_nyd == 92) || (ins_nyd == 102) || (ins_nyd == 112)) {
 			mes "... ...";
 			next;
-			mes "Not even caring about this a single bit? What a stupid woman...";
+			mes "¿Ni siquiera te importa esto en lo más mínimo? Qué mujer tan estúpida...";
 			close;
 		} else if (ins_nyd == 121) {
-			mes "Things have actually become like this... as priests of the Guardian, it's our responsibility...";
+			mes "Las cosas realmente se han vuelto así... como sacerdotes del Guardián, es nuestra responsabilidad...";
 			next;
-			mes "[Aide Arioss]";
-			mes "I represent the entire Laphine tribe, and show you our gratitude. This must all be very hard for our commander...";
+			mes "[Ayudante Arioss]";
+			mes "Represento a toda la tribu Laphine y le muestro nuestra gratitud. Todo esto debe ser muy difícil para nuestro comandante...";
 			next;
-			mes "[Aide Arioss]";
-			mes "It can't compare with the effort you have put in for us... but please accept our token of friendship.";
+			mes "[Ayudante Arioss]";
+			mes "No puede compararse con el esfuerzo que has puesto por nosotros... pero por favor acepta nuestro símbolo de amistad.";
 			if (checkre(3))
 				getexp 1500000,350000;
 			else
 				getexp 150000,35000;
 			getitem 6081,10; //Splendide_Coin
 			set ins_nyd,131;
-			mes "[Aide Arioss]";
-			mes "If we can help you with anything in the future, we will do all we can to assist you. Once again, thank you.";
+			mes "[Ayudante Arioss]";
+			mes "Si podemos ayudarle con algo en el futuro, haremos todo lo posible por asistirle. Una vez más, gracias.";
 			close;
 		} else if (ins_nyd == 131) {
-			mes "If we can help you with anything in the future, we will do all we can to assist you. Once again, thank you.";
+			mes "Si podemos ayudarle con algo en el futuro, haremos todo lo posible por asistirle. Una vez más, gracias.";
 			close;
 		} else {
 			mes "... ...";
 			next;
-			mes "Never give attention to... um... a blunt woman...";
+			mes "Nunca le prestes atención a... eh... una mujer directa...";
 			close;
 		}
 	} else {
@@ -1061,218 +1061,218 @@ spl_in01,104,56,3	script	Aide Arioss#edq	437,3,3,{
 spl_in01,110,21,0	script	trap#s_edq	-1,10,10,{
 OnTouch_:
 	if ((isequipped(2782) == 1) && (ins_nyd == 51)) {
-		mes "[Splendide Guard]";
-		mes "That man is currently under arrest.";
+		mes "[Guardia Espléndido]";
+		mes "Ese hombre está actualmente bajo arresto.";
 		next;
-		mes "[Splendide Guard]";
-		mes "You'd better behave, Aide Arioss says that different races shall be treated the same way.";
+		mes "[Guardia Espléndido]";
+		mes "Más vale que te comportes, Aide Arioss dice que las diferentes razas deben ser tratadas de la misma manera.";
 		warp "spl_in01",109,58;
 		close;
 	}
 	end;
 }
 
-spl_in01,101,52,5	script	Splendide Guard#1_edq	447,1,1,{
-	mes "[Splendide Guard]";
-	if (isequipped(2782) == 1) mes "This is the Splendide office. Don't act impolitely.";
-	else mes "ThusDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee ";
+spl_in01,101,52,5	script	Splendide Guardia#1_edq	447,1,1,{
+	mes "[Guardia Espléndido]";
+	if (isequipped(2782) == 1) mes "Esta es la oficina de Splendide. No actúes de manera grosera.";
+	else mes "AsíDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee";
 	close;
 }
 
-spl_in01,118,52,3	script	Splendide Guard#2_edq	447,1,1,{
-	mes "[Splendide Guard]";
-	if (isequipped(2782) == 1) mes "This is the Splendide office. Don't act impolitely.";
-	else mes "ThusDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee ";
+spl_in01,118,52,3	script	Splendide Guardia#2_edq	447,1,1,{
+	mes "[Guardia Espléndido]";
+	if (isequipped(2782) == 1) mes "Esta es la oficina de Splendide. No actúes de manera grosera.";
+	else mes "AsíDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee";
 	close;
 }
 
-man_in01,311,57,3	script	Neat Etorr#edq	453,3,3,{
-	mes "[Neat Etorr]";
+man_in01,311,57,3	script	Etorr el Pulcro#edq	453,3,3,{
+	mes "[Etorr el Pulcro]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 52) {
-			mes "Guest from the other world, please excuse our rudeness...";
+			mes "Invitado del otro mundo, por favor disculpe nuestra rudeza...";
 			next;
-			mes "[Neat Etorr]";
-			mes "As the leader of the Sapha tribe, I have something very important to tell you. That is why I asked for you...";
+			mes "[Etorr el Pulcro]";
+			mes "Como líder de la tribu Sapha, tengo algo muy importante que decirte. Por eso te pedí...";
 			next;
-			mes "[Neat Etorr]";
-			mes "Your race has come to this land not long ago through the space-time gap.";
+			mes "[Etorr el Pulcro]";
+			mes "Tu raza ha llegado a esta tierra no hace mucho a través de la brecha espacio-temporal.";
 			next;
-			mes "[Neat Etorr]";
-			mes "You should have already seen what is going on. We have been at war with the Laphine tribe for a very long time.";
+			mes "[Etorr el Pulcro]";
+			mes "Ya deberías haber visto lo que está pasando. Hemos estado en guerra con la tribu Laphine durante mucho tiempo.";
 			next;
-			mes "[Neat Etorr]";
-			mes "Recently, because you do not understand the current situations, you have done some things that I, as a leader, can't ignore any longer.";
+			mes "[Etorr el Pulcro]";
+			mes "Recientemente, debido a que no entiendes las situaciones actuales, has hecho algunas cosas que yo, como líder, ya no puedo ignorar.";
 			next;
-			mes "[Neat Etorr]";
-			mes "I hope that your people will becareful of your actions on this land, and terminate any unnecessary interventions.";
+			mes "[Etorr el Pulcro]";
+			mes "Espero que tu gente tenga cuidado con sus acciones en esta tierra y termine cualquier intervención innecesaria.";
 			next;
-			if(select("Leave quietly.:Don't know what he's talking about, and ask for details.")==1) close;
-			mes "[Manuk Field Elite Soldier]";
-			mes "Are we really just letting these people go after they have stirred up problems on our land?";
+			if(select("Vete en silencio.:No sabe de qué está hablando, y pide detalles.")==1) close;
+			mes "[Soldado de Élite del Campo Manuk]";
+			mes "¿Realmente vamos a dejar que estas personas se vayan después de haber causado problemas en nuestra tierra?";
 			next;
-			mes "[Neat Etorr]";
-			mes "After what happened, I don't think they know what else they can do. Let me explain.";
+			mes "[Etorr el Pulcro]";
+			mes "Después de lo que pasó, no creo que sepan qué más pueden hacer. Permíteme explicar.";
 			next;
-			mes "[Neat Etorr]";
-			mes "For now, we have acknowledged your race, and have been tolerant towards your activities.";
+			mes "[Etorr el Pulcro]";
+			mes "Por ahora, hemos reconocido tu raza y hemos sido tolerantes con tus actividades.";
 			next;
-			mes "[Neat Etorr]";
-			mes "But we have recently started to suspect you of being the Laphine tribe's eyes and ears.";
+			mes "[Etorr el Pulcro]";
+			mes "Pero recientemente hemos empezado a sospechar que eres los ojos y oídos de la tribu Laphine.";
 			next;
-			mes "[Neat Etorr]";
-			mes "Not long ago, We have heard that you have found remains in an abandoned cave in the north, and have been conducting investigations and researches regarding it.";
+			mes "[Etorr el Pulcro]";
+			mes "No hace mucho, hemos escuchado que han encontrado restos en una cueva abandonada en el norte, y han estado realizando investigaciones y estudios al respecto.";
 			next;
-			mes "[Neat Etorr]";
-			mes "We have captured a Laphine tribe priest during the last war, and we have heard that you have had contact with said captive.";
+			mes "[Etorr el Pulcro]";
+			mes "Hemos capturado a un sacerdote de la tribu Laphine durante la última guerra, y hemos escuchado que tú ha tenido contacto con dicho cautivo.";
 			next;
-			mes "[Neat Etorr]";
-			mes "That captive is the only reference for our tribe, so we have taken good care of her. She is related to your current investigation.";
+			mes "[Etorr el Pulcro]";
+			mes "Ese cautivo es la única referencia para nuestra tribu, así que la hemos cuidado bien. Ella está relacionada con su investigación actual.";
 			next;
-			mes "[Neat Etorr]";
-			mes "For your people, who have no direct connections, it is not a place satisfy your curiosity. I hope that you stop your investigations, and mind your own business.";
+			mes "[Etorr el Pulcro]";
+			mes "Para tu gente, que no tiene conexiones directas, no es un lugar para satisfacer tu curiosidad. Espero que detengas tus investigaciones y te ocupes de tus propios asuntos.";
 			next;
-			mes "[Neat Etorr]";
-			mes "If you don't accept our request, then do not expect any cooperations between our races in the future.";
+			mes "[Etorr el Pulcro]";
+			mes "Si no aceptas nuestra petición, no esperes ninguna cooperación entre nuestras razas en el futuro.";
 			next;
-			mes "[Neat Etorr]";
-			mes "Because of the war against the Laphine tribe, everything is a mess. But even then, we cannot allow a foreign race to interfere.";
+			mes "[Etorr el Pulcro]";
+			mes "Debido a la guerra contra la tribu Laphine, todo es un desastre. Pero aun así, no podemos permitir que una raza extranjera interfiera.";
 			next;
-			mes "[Neat Etorr]";
-			mes "You have heard it all, now please report back to your race.";
+			mes "[Etorr el Pulcro]";
+			mes "Lo has oído todo, ahora por favor informa a tu raza.";
 			set ins_nyd,62;
 			close;
 		} else if (ins_nyd == 62) {
-			mes "That captive is the only reference for our tribe, so we have taken good care of her. She is related to your current investigation.";
+			mes "Ese cautivo es la única referencia para nuestra tribu, así que la hemos cuidado bien. Ella está relacionada con su investigación actual.";
 			next;
-			mes "[Neat Etorr]";
-			mes "For your people, who have no direct connections, it is not a place to satisfy your curiosity. I hope that you stop your investigations, and mind your own business.";
+			mes "[Etorr el Pulcro]";
+			mes "Para su gente, que no tiene conexiones directas, no es un lugar para satisfacer su curiosidad. Espero que detenga sus investigaciones y se ocupe de sus propios asuntos.";
 			next;
-			mes "[Neat Etorr]";
-			mes "If you don't accept our request, then do not expect any cooperations between our races in the future.";
+			mes "[Etorr el Pulcro]";
+			mes "Si no aceptas nuestra petición, no esperes ninguna cooperación entre nuestras razas en el futuro.";
 			close;
 		} else if (ins_nyd == 72) {
-			mes "Recently, because you do not understand the current situations, you have done some things that I, as a leader, can't ignore any longer.";
+			mes "Recientemente, debido a que no entiendes las situaciones actuales, has hecho algunas cosas que yo, como líder, ya no puedo ignorar.";
 			next;
-			mes "[Neat Etorr]";
-			mes "I hope that your people will becareful of your actions on this land, and terminate any unnecessary interventions.";
+			mes "[Etorr el Pulcro]";
+			mes "Espero que tu gente tenga cuidado con sus acciones en esta tierra y termine cualquier intervención innecesaria.";
 			close;
 		} else if (ins_nyd == 82) {
-			mes "Do you need me for something, strange one?";
+			mes "¿Me necesitas para algo, extraño?";
 			next;
-			select("Received invitation from the Sapha tribe to cooperate and investigate.");
-			mes "[Neat Etorr]";
-			mes "Cooperate and investigate? What do you mean?";
+			select("Recibí una invitación de la tribu Sapha para cooperar e investigar.");
+			mes "[Etorr el Pulcro]";
+			mes "¿Cooperar e investigar? ¿Qué quieres decir?";
 			next;
-			mes "[Neat Etorr]";
-			mes "It seems like you did not understand what I said. What are you thinking?";
+			mes "[Etorr el Pulcro]";
+			mes "Parece que no entendiste lo que dije. ¿Qué estás pensando?";
 			next;
-			select("Please allow me to investigate the cave.");
-			mes "[Neat Etorr]";
-			mes "From what I can tell, you are disrespecting my request. Is this your intention, or your people's intention?";
+			select("Por favor, permíteme investigar la cueva.");
+			mes "[Etorr el Pulcro]";
+			mes "Por lo que puedo decir, estás faltando al respeto a mi solicitud. ¿Es esta tu intención, o la intención de tu gente?";
 			next;
-			select("It's our intention.");
-			mes "[Neat Etorr]";
-			mes "Ah, it is not an easy decision. You frighten me.";
+			select("Es nuestra intención.");
+			mes "[Etorr el Pulcro]";
+			mes "Ah, no es una decisión fácil. Me asustas.";
 			next;
-			mes "[Neat Etorr]";
-			mes "But may I ask why you want to do this?";
+			mes "[Etorr el Pulcro]";
+			mes "¿Pero puedo preguntar por qué quieres hacer esto?";
 			next;
-			select("Explain Professor Magnifier's theory.");
-			mes "[Neat Etorr]";
-			mes "It's surprising that you are able to obtain such results. We also have a similar theory.";
+			select("Explica la teoría del Profesor Lupa.");
+			mes "[Etorr el Pulcro]";
+			mes "Es sorprendente que puedas obtener tales resultados. Nosotros también tenemos una teoría similar.";
 			next;
-			mes "[Neat Etorr]";
-			mes "At least we also think that we must use the Laphine prisoner to get information.";
+			mes "[Etorr el Pulcro]";
+			mes "Al menos también creemos que debemos usar al prisionero Laphine para obtener información.";
 			next;
-			mes "[Neat Etorr]";
-			mes "This problem has been the root of our conflicts with the Laphine tribe. Of course, it may also be an opportunity to resolve them.";
+			mes "[Etorr el Pulcro]";
+			mes "Este problema ha sido la raíz de nuestros conflictos con la tribu Laphine. Por supuesto, también puede ser una oportunidad para resolverlos.";
 			next;
-			mes "[Neat Etorr]";
-			mes "Therefore, it's more of a reason to depend on our own powers. There is no room for you to interfere. Please give up.";
+			mes "[Etorr el Pulcro]";
+			mes "Por lo tanto, es más una razón para depender de nuestros propios poderes. No hay lugar para que interfieras. Por favor, ríndete.";
 			next;
-			select("Give up request, and ask Laphine tribe for help instead.");
-			mes "[Manuk Field Elite Soldier]";
-			mes "You finally showed your true face. I knew you were a spy from the Laphine tribe!";
+			select("Abandona la petición y pide ayuda a la tribu Laphine en su lugar.");
+			mes "[Soldado de Élite del Campo Manuk]";
+			mes "Por fin mostraste tu verdadero rostro. ¡Sabía que eras un espía de la tribu Laphine!";
 			next;
-			mes "[Neat Etorr]";
-			mes "Ah...you'd go as far as saying that. What good will it do for you, helping the Laphine tribe?";
+			mes "[Etorr el Pulcro]";
+			mes "Ah... llegarías a decir eso. ¿De qué te servirá ayudar a la tribu Laphine?";
 			next;
-			mes "[Neat Etorr]";
-			mes "Those obnoxious dwarves offended our right of living, and are trying to get rid of us.";
+			mes "[Etorr el Pulcro]";
+			mes "Esos enanos odiosos ofendieron nuestro derecho a vivir, y están tratando de deshacerse de nosotros.";
 			next;
-			mes "[Neat Etorr]";
-			mes "The reason we don't allow anyone to enter that site is because it's full of suspicions.";
+			mes "[Etorr el Pulcro]";
+			mes "La razón por la que no permitimos que nadie entre en ese sitio es porque está lleno de sospechas.";
 			next;
-			mes "[Neat Etorr]";
-			mes "Alright, I'll approve of your request, and let you investigate the secret the Laphine tribe has hidden inside the cave.";
+			mes "[Etorr el Pulcro]";
+			mes "Está bien, aprobaré tu solicitud y te permitiré investigar el secreto que la tribu Laphine ha escondido dentro de la cueva.";
 			next;
-			mes "[Neat Etorr]";
-			mes "If you promise to share all of your research results and findings, we will accept your request.";
+			mes "[Etorr el Pulcro]";
+			mes "Si prometes compartir todos tus resultados e investigaciones, aceptaremos tu solicitud.";
 			next;
-			select("Of course.");
-			mes "[Neat Etorr]";
-			mes "Alright, from now on, we will cooperate with you, and allow you to directly communicate with the Laphine prisoner.";
+			select("Por supuesto.");
+			mes "[Etorr el Pulcro]";
+			mes "Está bien, a partir de ahora, cooperaremos contigo y te permitirá comunicarte directamente con el prisionero Laphine.";
 			next;
-			mes "[Manuk Field Elite Soldier]";
-			mes "Commander...are you sure of this? We don't even know if they're friend or foe...";
+			mes "[Soldado de Élite del Campo Manuk]";
+			mes "Comandante... ¿está seguro de esto? Ni siquiera sabemos si son amigos o enemigos...";
 			next;
-			mes "[Neat Etorr]";
-			mes "With just our powers, it's impossible to figure out what the Laphine is up to. I think the past has proven that.";
+			mes "[Etorr el Pulcro]";
+			mes "Con solo nuestros poderes, es imposible averiguar qué está haciendo Laphine. Creo que el pasado lo ha demostrado.";
 			next;
-			mes "[Neat Etorr]";
-			mes "What they're doing right now could potentially lead us to a solution.";
+			mes "[Etorr el Pulcro]";
+			mes "Lo que están haciendo en este momento podría potencialmente llevarnos a una solución.";
 			next;
-			mes "[Neat Etorr]";
-			mes "Strange one, we hope our cooperation will be a good one. Now please go interrogate the Laphine prisoner.";
+			mes "[Etorr el Pulcro]";
+			mes "Extraño, esperamos que nuestra cooperación sea buena. Ahora, por favor ve a interrogar al prisionero Laphine.";
 			set ins_nyd,92;
 			close;
 		} else if ((ins_nyd == 92) || (ins_nyd == 102) || (ins_nyd == 112) || (ins_nyd == 200) || (ins_nyd == 201) || (ins_nyd == 202)) {
-			mes "Strange one, we hope our cooperation will be a good one. Now please go interrogate the Laphine prisoner.";
+			mes "Extraño, esperamos que nuestra cooperación sea buena. Ahora, por favor ve a interrogar al prisionero Laphine.";
 			close;
 		} else if ((ins_nyd == 71) || (ins_nyd == 81) || (ins_nyd == 91) || (ins_nyd == 101) || (ins_nyd == 111) || (ins_nyd == 121) || (ins_nyd == 131)) {
-			mes "Outsider. Welcome to Manuk, the village of the Sapha. I am its representative, Neat Etorr.";
+			mes "Forastero. Bienvenido a Manuk, la aldea de los Sapha. Soy su representante, Neat Etorr.";
 			next;
-			mes "[Neat Etorr]";
-			mes "We are just a small village, nothing special... but rest comfortably.";
+			mes "[Etorr el Pulcro]";
+			mes "Somos solo un pequeño pueblo, nada especial... pero descansa cómodamente.";
 			close;
 		} else if (ins_nyd == 203) {
-			mes "I was waiting for you. It's good that you're safe. Did you find anything?";
+			mes "Te estaba esperando. Es bueno que estés a salvo. ¿Encontraste algo?";
 			next;
-			select("Explain the sudden leave of the Guardian.");
-			mes "[Neat Etorr]";
-			mes "So... that's the nest of the Guardian of the World Tree, the sacred grounds for the Laphine tribe.";
+			select("Explica la repentina ausencia del Guardián.");
+			mes "[Etorr el Pulcro]";
+			mes "Así que... ese es el nido del Guardián del Árbol del Mundo, los terrenos sagrados para la tribu Laphine.";
 			next;
-			mes "[Neat Etorr]";
-			mes "But because of the angry leave of the Guardian, his shadow is wreaking havoc on the World Tree?";
+			mes "[Etorr el Pulcro]";
+			mes "¿Pero debido a la partida enojada del Guardián, su sombra está causando estragos en el Árbol del Mundo?";
 			next;
-			mes "[Neat Etorr]";
-			mes "If what you're saying is true, then there is no more reason for us to continue fighting the Laphine tribe...";
+			mes "[Etorr el Pulcro]";
+			mes "Si lo que dices es cierto, entonces ya no hay razón para que sigamos luchando contra la tribu de las Laphine...";
 			next;
-			mes "[Neat Etorr]";
-			mes "What a huge discovery... So Nidhoggur is no longer the Guardian of the World Tree...?";
+			mes "[Etorr el Pulcro]";
+			mes "Qué gran descubrimiento... Entonces, Nidhoggur ya no es el Guardián del Árbol del Mundo...?";
 			next;
-			mes "[Neat Etorr]";
-			mes "Nidhoggur's Shadow came to exist in this world, and harmed the roots of the World Tree... what a disaster.";
+			mes "[Etorr el Pulcro]";
+			mes "La Sombra de Nidhoggur llegó a existir en este mundo y dañó las raíces del Árbol del Mundo... qué desastre.";
 			next;
-			select("Pass along the World Tree Yggdrasil's message.");
-			mes "[Neat Etorr]";
-			mes "Is that what the priest of the Guardian said?";
+			select("Transmite el mensaje del Árbol del Mundo Yggdrasil.");
+			mes "[Etorr el Pulcro]";
+			mes "¿Eso es lo que dijo el sacerdote del Guardián?";
 			next;
-			mes "[Neat Etorr]";
-			mes "From now on, we need to talk about this with the Laphine tribe.";
+			mes "[Etorr el Pulcro]";
+			mes "De ahora en adelante, necesitamos hablar de esto con la tribu Laphine.";
 			next;
-			mes "[Neat Etorr]";
-			mes "But of course...we don't know if they're reasonable enough...hehe.";
+			mes "[Etorr el Pulcro]";
+			mes "Pero claro... no sabemos si son lo suficientemente razonables... jeje.";
 			next;
-			mes "[Neat Etorr]";
-			mes "This is all we needed from you...What is left is business between us and the Laphine tribe.";
+			mes "[Etorr el Pulcro]";
+			mes "Esto es todo lo que necesitábamos de ti... Lo que queda es asunto entre nosotros y la tribu Laphine.";
 			next;
-			mes "[Neat Etorr]";
-			mes "Thank you for helping us with such a huge problem. You may forget about it now.";
+			mes "[Etorr el Pulcro]";
+			mes "Gracias por ayudarnos con un problema tan grande. Ahora puedes olvidarte de ello.";
 			next;
-			mes "[Neat Etorr]";
-			mes "It's not a lot, but please this as a token of our appreciation.";
+			mes "[Etorr el Pulcro]";
+			mes "No es mucho, pero por favor tome esto como una muestra de nuestro agradecimiento.";
 			if (checkre(3))
 				getexp 1500000,350000;
 			else
@@ -1281,13 +1281,13 @@ man_in01,311,57,3	script	Neat Etorr#edq	453,3,3,{
 			set ins_nyd,132;
 			close;
 		} else if (ins_nyd == 132) {
-			mes "Strange one, thank you for helping us in the time of need. I will never forget your kindness.";
+			mes "Extraño, gracias por ayudarnos en el momento de necesidad. Nunca olvidaré tu amabilidad.";
 			close;
 		} else {
-			mes "Outsider. Welcome to the Manuk village of Sapha. I am its representative, Neat Etorr.";
+			mes "Forastero. Bienvenido al pueblo Manuk de Sapha. Soy su representante, Neat Etorr.";
 			next;
-			mes "[Neat Etorr]";
-			mes "We are just a small village, nothing special... but rest comfortably.";
+			mes "[Etorr el Pulcro]";
+			mes "Somos solo un pequeño pueblo, nada especial... pero descansa cómodamente.";
 			close;
 		}
 	} else {
@@ -1296,205 +1296,205 @@ man_in01,311,57,3	script	Neat Etorr#edq	453,3,3,{
 	}
 }
 
-man_in01,286,61,5	script	Manuk Guard#1_edq	450,1,1,{
-	mes "[Manuk Guard]";
-	if (isequipped(2782) == 1) mes "I'm guarding this Laphine prisoner. Leave me alone.";
+man_in01,286,61,5	script	Manuk Guardia#1_edq	450,1,1,{
+	mes "[Guardia Manuk]";
+	if (isequipped(2782) == 1) mes "Estoy vigilando a este prisionero Laphine. Déjame en paz.";
 	else mes "Klekod Oi Thekd Pheid Okei.";
 	close;
 }
 
-man_in01,295,61,3	script	Manuk Guard#2_edq	450,1,1,{
-	mes "[Manuk Guard]";
-	if (isequipped(2782) == 1) mes "I'm guarding this Laphine prisoner. Leave me alone.";
+man_in01,295,61,3	script	Manuk Guardia#2_edq	450,1,1,{
+	mes "[Guardia Manuk]";
+	if (isequipped(2782) == 1) mes "Estoy vigilando a este prisionero Laphine. Déjame en paz.";
 	else mes "Liek QUekdk Ohei Vue.";
 	close;
 }
 
-man_in01,291,62,3	script	Laphine Prisoner#edq	437,3,3,{
-	mes "[Laphine Prisoner]";
+man_in01,291,62,3	script	Prisionero Laphine#edq	437,3,3,{
+	mes "[Prisionero Laphine]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 5) {
-			mes "You... are not of the Sapha tribe... Are you... an outsider?";
+			mes "Tú... no eres de la tribu Sapha... ¿Eres... un forastero?";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Have you ever come in contact with the Laphine tribe? Have you ever been to Splendide?";
+			mes "[Prisionero Laphine]";
+			mes "¿Alguna vez has estado en contacto con la tribu Laphine? ¿Alguna vez has ido a Splendide?";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Please, talk to my people in Splendide. They will come to help me.";
+			mes "[Prisionero Laphine]";
+			mes "Por favor, habla con mi gente en Splendide. Vendrán a ayudarme.";
 			next;
-			switch(select("What happened to you?:What's in the cave to the north?:Tell me about your tribe.:I will leave you alone.")) {
+			switch(select("¿Qué te pasó?:¿Qué hay en la cueva al norte?:Háblame de tu tribu.:Te dejaré en paz.")) {
 			case 1:
-				mes "[Laphine Prisoner]";
-				mes "During out last battle with the Sapha tribe... they caught me and took me prisoner.";
+				mes "[Prisionero Laphine]";
+				mes "Durante nuestra última batalla con la tribu Sapha... me capturaron y me hicieron prisionero.";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "The Sapha tribe attacked first. They are destroying the World Tree.";
+				mes "[Prisionero Laphine]";
+				mes "La tribu Sapha atacó primero. Están destruyendo el Árbol del Mundo.";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "That's why the war started. But I don't want to fight with the Sapha tribe anymore...";
+				mes "[Prisionero Laphine]";
+				mes "Por eso comenzó la guerra. Pero ya no quiero luchar con la tribu Sapha...";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "If it wasn't for that... I wouldn't survive here...";
+				mes "[Prisionero Laphine]";
+				mes "Si no fuera por eso... no sobreviviría aquí...";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "Please. Bring this news to all of Splendide. Send someone to save me... or they might kill me.";
+				mes "[Prisionero Laphine]";
+				mes "Por favor. Lleva esta noticia a todo Splendide. Envía a alguien para salvarme... o podrían matarme.";
 				close;
 			case 2:
-				mes "[Laphine Prisoner]";
-				mes "There is...";
+				mes "[Prisionero Laphine]";
+				mes "Hay...";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "No... I can't tell you... It's the secret of our tribe...";
+				mes "[Prisionero Laphine]";
+				mes "No... no puedo decírtelo... Es el secreto de nuestra tribu...";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "I just want to say this...if the Sapha tribe intrude that place, we will never forgive them!";
+				mes "[Prisionero Laphine]";
+				mes "Solo quiero decir esto... si la tribu Sapha invade ese lugar, ¡nunca los perdonaremos!";
 				set ins_nyd,52;
 				close;
 			case 3:
-				mes "[Laphine Prisoner]";
-				mes "The Laphines have protected the Yggdrasil World Tree for generations.";
+				mes "[Prisionero Laphine]";
+				mes "Los Laphines han protegido el Árbol del Mundo Yggdrasil durante generaciones.";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "We live in a... different time, different land... we came for an expedition.";
+				mes "[Prisionero Laphine]";
+				mes "Vivimos en un... tiempo diferente, tierra diferente... vinimos por una expedición.";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "After we received reports from our spy about the World Tree's strange symptoms, we recgnized the Manuk's existence.";
+				mes "[Prisionero Laphine]";
+				mes "Después de recibir informes de nuestro espía sobre los extraños síntomas del Árbol del Mundo, reconocimos la existencia del Manuk.";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "They are mining metal, and in so doing, destroying the World Tree's roots...";
+				mes "[Prisionero Laphine]";
+				mes "Están extrayendo metal y, al hacerlo, destruyendo las raíces del Árbol del Mundo...";
 				next;
-				mes "[Laphine Prisoner]";
-				mes "So we dispatched an expedition here. Soonafter, the war with the Sapha began...";
+				mes "[Prisionero Laphine]";
+				mes "Así que enviamos una expedición aquí. Poco después, comenzó la guerra con los Sapha...";
 				close;
 			case 4:
 				close;
 			}
 		} else if (ins_nyd == 92) {
-			mes "The sapha tribe went as far as cooperating with an unknown race?";
+			mes "¿La tribu sapha llegó hasta cooperar con una raza desconocida?";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "What is your purpose? Why do you want to know what that place is?";
+			mes "[Prisionero Laphine]";
+			mes "¿Cuál es tu propósito? ¿Por qué quieres saber qué es ese lugar?";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "lright...it's as you have assumed, a place connecting to the World Tree. It's also the Guardian's Nest.";
+			mes "[Prisionero Laphine]";
+			mes "Está bien... como has supuesto, es un lugar que conecta con el Árbol del Mundo. También es el Nido del Guardián.";
 			next;
-			select("Guardian's Nest?");
-			mes "[Laphine Prisoner]";
-			mes "Yes, that's the nest of Nidhoggur, the Guardian of the World Tree...";
+			select("¿Nido del Guardián?");
+			mes "[Prisionero Laphine]";
+			mes "Sí, ese es el nido de Nidhoggur, el Guardián del Árbol del Mundo...";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Only a marked guardian's servant from the Laphine tribe is allowed to enter.";
+			mes "[Prisionero Laphine]";
+			mes "Solo se permite la entrada al sirviente de un guardián marcado de la tribu Laphine.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "That place was initially closed off from the public, but then the giants of the Sapha tribe turned things around...";
+			mes "[Prisionero Laphine]";
+			mes "Ese lugar estaba inicialmente cerrado al público, pero luego los gigantes de la tribu Sapha dieron un giro a la situación...";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "To obtain more minerals, they started to dig with madness.";
+			mes "[Prisionero Laphine]";
+			mes "Para obtener más minerales, empezaron a cavar con locura.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "In the end, they have harmed a part of the World Tree's root that lies very close to their mine, and thus, the World Tree became very ill.";
+			mes "[Prisionero Laphine]";
+			mes "Al final, han dañado una parte de la raíz del Árbol del Mundo que se encuentra muy cerca de su mina, y así, el Árbol del Mundo se enfermó mucho.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "After we have arrived here knowing the facts, the World Tree was already in a very bad state due to the many factories built by the Sapha tribe.";
+			mes "[Prisionero Laphine]";
+			mes "Después de que llegamos aquí conociendo los hechos, el Árbol del Mundo ya estaba en un estado muy malo debido a las muchas fábricas construidas por la tribu Sapha.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Even though, for a long time, we have been attacking the Sapha tribe, trying to force them to leave, they are not so easily defeated, leading to this stalemate.";
+			mes "[Prisionero Laphine]";
+			mes "Aunque, durante mucho tiempo, hemos estado atacando a la tribu Sapha, tratando de obligarlos a irse, no son tan fácilmente derrotados, lo que lleva a este punto muerto.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "During this time, your people have travelled through the space-time gap to this land.";
+			mes "[Prisionero Laphine]";
+			mes "Durante este tiempo, tu gente ha viajado a través de la brecha espacio-temporal hacia esta tierra.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Because of those many unexpected reasons, the Guardian's nest, which was meant to stay hidden deep underground, has been discovered by your race...";
+			mes "[Prisionero Laphine]";
+			mes "Debido a esas muchas razones inesperadas, el nido del Guardián, que estaba destinado a permanecer oculto en lo profundo del subsuelo, ha sido descubierto por tu raza...";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Now you understand how serious this situation is. Because of the Sapha tribe, we are no longer able to approach the Guardian, and seek his teachings of wisdom.";
+			mes "[Prisionero Laphine]";
+			mes "Ahora entiendes lo seria que es esta situación. Debido a la tribu Sapha, ya no podemos acercarnos al Guardián y buscar sus enseñanzas de sabiduría.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Hmph...even if I don't cooperate, I know you will find other means to get in...";
+			mes "[Prisionero Laphine]";
+			mes "Hmph... incluso si no coopero, sé que encontrarás otros medios para entrar...";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Looking at the current situation of the Laphine tribe, we do not have enough power to surround the Manuk fields, and chase the giants away.";
+			mes "[Prisionero Laphine]";
+			mes "Al observar la situación actual de la tribu Laphine, no tenemos suficiente poder para rodear los campos de Manuk y ahuyentar a los gigantes.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Okay, if it has already become like this, I will help you. There are no dead-ends. If you keep going, you will find a solution.";
+			mes "[Prisionero Laphine]";
+			mes "Está bien, si ya ha llegado a esto, te ayudaré. No hay callejones sin salida. Si sigues adelante, encontrarás una solución.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Even if I don't say anything, my situation will not change.";
+			mes "[Prisionero Laphine]";
+			mes "Aunque no diga nada, mi situación no cambiará.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "I have already told you everything you wanted to hear. If you have any other requests, please let me know.";
+			mes "[Prisionero Laphine]";
+			mes "Ya te he dicho todo lo que querías escuchar. Si tienes alguna otra solicitud, por favor házmelo saber.";
 			set ins_nyd,102;
 			close;
 		} else if (ins_nyd == 102) {
-			mes "Ah, you said that there is a strange power blocking the entrance to the Guardian's nest, right?";
+			mes "Ah, dijiste que hay un poder extraño bloqueando la entrada al nido del Guardián, ¿verdad?";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "That's because only the ones chosen by the Guardian may enter.";
+			mes "[Prisionero Laphine]";
+			mes "Eso es porque solo los elegidos por el Guardián pueden entrar.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "We have been the Guardian's servants for generations, and have been protecting the World Tree ever since.";
+			mes "[Prisionero Laphine]";
+			mes "Hemos sido sirvientes del Guardián durante generaciones, y hemos estado protegiendo el Árbol del Mundo desde entonces.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Before we were captured and brought here, there were 3 servants including me. Our task was to heal the World Tree.";
+			mes "[Prisionero Laphine]";
+			mes "Antes de que fuéramos capturados y traídos aquí, había 3 sirvientes incluyendo a mí. Nuestra tarea era sanar el Árbol del Mundo.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "One was killed in our last war with the Sapha tribe...and I have been taken captive.";
+			mes "[Prisionero Laphine]";
+			mes "Uno fue asesinado en nuestra última guerra con la tribu Sapha... y he sido capturado.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "I will give you my proof. Don't worry, I'm just temporarily marking you as a guardian's servant.";
+			mes "[Prisionero Laphine]";
+			mes "Te daré mi prueba. No te preocupes, solo te estoy marcando temporalmente como sirviente de un guardián.";
 			specialeffect2 EF_HOLYHIT;
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Also, remember this spell, it's needed to open the gate of the Guardian.";
+			mes "[Prisionero Laphine]";
+			mes "Además, recuerda este hechizo, es necesario para abrir la puerta del Guardián.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "AnomarDu Ha OdesUdenVer Ie ";
+			mes "[Prisionero Laphine]";
+			mes "AnomarDu Ha OdesUdenVer Ie";
 			next;
-			mes "[Laphine Prisoner]";
+			mes "[Prisionero Laphine]";
 			mes "remuAlaAsh Mu ModtasAn Yu Dur";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "TalsehrDur So CyaReMush Di DielAlaWos Ie RuffserIman Ie ";
+			mes "[Prisionero Laphine]";
+			mes "TalsehrDur Así CyaReMush Di DielAlaWos Ie RuffserIman Ie";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Go find the fairy guarding the gate, and say this spell.";
+			mes "[Prisionero Laphine]";
+			mes "Ve a encontrar al hada que guarda la puerta, y di este hechizo.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "he proof and the spell will confirm that you are one of the Guardian's servants.";
+			mes "[Prisionero Laphine]";
+			mes "La prueba y el hechizo confirmarán que eres uno de los siervos del Guardián.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Please meet the Guardian, and come back with an answer to everything. And tell the answer to...";
+			mes "[Prisionero Laphine]";
+			mes "Por favor conoce al Guardián, y vuelve con una respuesta a todo. Y di la respuesta a...";
 			set ins_nyd,112;
 			close;
 		} else if ((ins_nyd == 71) || (ins_nyd == 81) || (ins_nyd == 91) || (ins_nyd == 101) || (ins_nyd == 111) || (ins_nyd == 121) || (ins_nyd == 131)) {
 			mes "... ...";
 			next;
-			mes "[Manuk Guard]";
-			mes "Hey, outsider! Step away from the prisoner!";
+			mes "[Guardia Manuk]";
+			mes "¡Oye, forastero! ¡Aléjate del prisionero!";
 			close;
 		} else if (ins_nyd == 112) {
-			mes "Please meet the Guardian, and come back with an answer to everything. And tell the answer to...";
+			mes "Por favor conoce al Guardián, y vuelve con una respuesta a todo. Y di la respuesta a...";
 			close;
 		} else if (ins_nyd == 132) {
-			mes "Yes...I heard your conversation with the Sapha tribe...";
+			mes "Sí... escuché tu conversación con la tribu Sapha...";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "If our tribe were to really trust in the Sapha tribe...I don't know.";
+			mes "[Prisionero Laphine]";
+			mes "Si nuestra tribu realmente confiara en la tribu Sapha... no lo sé.";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Our hatred towards them has already reached an abnormal level...";
+			mes "[Prisionero Laphine]";
+			mes "Nuestro odio hacia ellos ya ha alcanzado un nivel anormal...";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "Those giants...can they really be trusted?";
+			mes "[Prisionero Laphine]";
+			mes "Esos gigantes... ¿realmente se les puede confiar?";
 			next;
-			mes "[Laphine Prisoner]";
-			mes "It's...it's better if you don't believe the one called Etorr...the minds of the Sapha tribe is unpredictable.";
+			mes "[Prisionero Laphine]";
+			mes "Es... es mejor que no creas en el llamado Etorr... las mentes de la tribu Sapha son impredecibles.";
 			close;
 		} else {
 			mes "... ...";
 			next;
-			mes "[Manuk Guard]";
-			mes "Hey, outsider! Step away from the prisoner!";
+			mes "[Guardia Manuk]";
+			mes "¡Oye, forastero! ¡Aléjate del prisionero!";
 			close;
 		}
 	} else {
@@ -1506,11 +1506,11 @@ man_in01,291,62,3	script	Laphine Prisoner#edq	437,3,3,{
 man_in01,282,42,0	script	trap#edq2	-1,10,10,{
 OnTouch_:
 	if ((isequipped(2782) == 1) && (ins_nyd == 52)) {
-		mes "[Manuk Field Elite Soldier]";
-		mes "This is Neat Etorr's order. Please come with us to see him.";
+		mes "[Soldado de Élite del Campo Manuk]";
+		mes "Este es el pedido de Neat Etorr. Por favor, acompáñenos a verlo.";
 		next;
-		mes "[Manuk Field Elite Soldier]";
-		mes "Bring him to Neat Etorr. All soldiers be prepared.";
+		mes "[Soldado de Élite del Campo Manuk]";
+		mes "Llévenlo a Neat Etorr. Todos los soldados estén preparados.";
 		warp "man_in01",311,54;
 		close;
 	}
@@ -1521,148 +1521,148 @@ OnTouch_:
 //============================================================
 1@nyd,213,277,5	script	Murdered Yggdrasilid#1F	437,5,5,{
 	if ('ins_nyd2 == 0) {
-		mes "When a faint light enters your heart, a voice sounds in your head.";
+		mes "Cuando una luz tenue entra en tu corazón, una voz suena en tu cabeza.";
 		next;
-		mes "[World Tree World Tree Yggdrasil]";
-		mes "It's all over... servants of the Guardian... Hurry up and leave this place.";
+		mes "[Árbol del Mundo Árbol del Mundo Yggdrasil]";
+		mes "Todo ha terminado... sirvientes del Guardián... Apresúrense y salgan de este lugar.";
 		next;
 		while(1) {
-			switch(select("Who are you?:What do you mean?")) {
+			switch(select("¿Quién eres?:¿Qué quieres decir?")) {
 			case 1:
-				mes "[World Tree World Tree Yggdrasil]";
-				mes "I... I am the World Tree Yggdrasil, servant of the Guardian of Nidhoggur, as well as the High Priest leading the Laphine Tribe.";
+				mes "[Árbol del Mundo Árbol del Mundo Yggdrasil]";
+				mes "Yo... Yo soy el Árbol del Mundo Yggdrasil, sirviente del Guardián de Nidhoggur, así como el Sumo Sacerdote que dirige la Tribu Laphine.";
 				next;
-				mes "[World Tree World Tree Yggdrasil]";
-				mes "So you're not priestess of the Laphine Tribe... How did you get in? No, there's no time to answer that.";
+				mes "[Árbol del Mundo Árbol del Mundo Yggdrasil]";
+				mes "Así que no eres sacerdotisa de la Tribu Laphine... ¿Cómo entraste? No, no hay tiempo para responder eso.";
 				next;
-				mes "[World Tree World Tree Yggdrasil]";
-				mes "Hurry... and leave... leave this place before it's too late.";
+				mes "[Árbol del Mundo Árbol del Mundo Yggdrasil]";
+				mes "Date prisa... y vete... vete de este lugar antes de que sea demasiado tarde.";
 				next;
 				break;
 			case 2:
-				mes "[World Tree World Tree Yggdrasil]";
-				mes "The guardian... something's wrong with the guardian. I don't know what made him like this.";
+				mes "[Árbol del Mundo Árbol del Mundo Yggdrasil]";
+				mes "El guardián... algo le pasa al guardián. No sé qué lo hizo así.";
 				next;
-				mes "[World Tree World Tree Yggdrasil]";
-				mes "This... this is no longer the nest of the Guardian of the World Tree Yggdrasil.";
+				mes "[Árbol del Mundo Árbol del Mundo Yggdrasil]";
+				mes "Esto... esto ya no es el nido del Guardián del Árbol del Mundo Yggdrasil.";
 				next;
-				mes "[World Tree Yggdrasil]";
-				mes "Darkness took over the Guardian and destroyed all living things... now this place has become the cursed home of monsters.";
+				mes "[Arbol del Mundo Yggdrasil]";
+				mes "La oscuridad se apoderó del Guardián y destruyó a todos los seres vivos... ahora este lugar se ha convertido en el hogar maldito de los monstruos.";
 				next;
-				mes "[World Tree Yggdrasil]";
-				mes "Now the vile Nidhoggur's Shadow is wreaking havoc here...";
+				mes "[Arbol del Mundo Yggdrasil]";
+				mes "Ahora la vil Sombra de Nidhoggur está causando estragos aquí...";
 				next;
-				mes "[World Tree Yggdrasil]";
-				mes "Now's not too late, hurry and get out... tell the Laphine Tribe about this... tell the commanders of Alfheim...";
+				mes "[Arbol del Mundo Yggdrasil]";
+				mes "Ahora no es demasiado tarde, date prisa y sal... cuéntales a la Tribu Laphine sobre esto... cuéntaselo a los comandantes de Alfheim...";
 				next;
-				mes "[World Tree Yggdrasil]";
-				mes "My soul... it has been trapped here. You're the only ones I can trust now.";
+				mes "[Arbol del Mundo Yggdrasil]";
+				mes "Mi alma... ha estado atrapada aquí. Ahora ustedes son los únicos en los que puedo confiar.";
 				next;
 				set .@exit,1;
 			}
 			if (.@exit) break;
 		}
-		select("Nidhoggur's Shadow?");
-		mes "[World Tree Yggdrasil]";
-		mes "The Guardian Nidhoggur... he's not in the nest.";
+		select("¿La sombra de Nidhoggur?");
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "El Guardián Nidhoggur... no está en el nido.";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "He...for some reason abandoned his own shadow, and left.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Él... por alguna razón abandonó su propia sombra y se fue.";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "All that's left, is the ugly Shadow of the Guardian of Nidhoggur...the Shadow that is going mad.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Todo lo que queda, es la fea Sombra del Guardián de Nidhoggur... la Sombra que se está volviendo loca.";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "The Shadow sucked all the nutrients from the World Tree Yggdrasil, and has gone mad when there is nothing more left to obtain. Now, he wants this land.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "La Sombra absorbió todos los nutrientes del Árbol del Mundo Yggdrasil y se volvió loca al no quedar nada más por obtener. Ahora, quiere esta tierra.";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "Once the ugly Shadow leaves here to steal power from the other World Yggdrasil Trees, there will be great destruction. This world will become hell.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Una vez que la fea Sombra se vaya de aquí para robar poder de los otros Árboles Yggdrasil del mundo, habrá gran destrucción. Este mundo se convertirá en un infierno.";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "You must... tell the commanders of Alfheim about this, and come up with a plan. Only them...";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Debes... contarles a los comandantes de Alfheim sobre esto, y idear un plan. Solo a ellos...";
 		next;
-		select("Is there nothing else we can do?");
-		mes "[World Tree Yggdrasil]";
-		mes "With our current powers...it is impossible to defeat the Guardian.";
+		select("¿No hay nada más que podamos hacer?");
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Con nuestros poderes actuales... es imposible derrotar al Guardián.";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "But the one going mad is not the Guardian, but his dark Shadow...maybe we can trap him here...";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Pero el que se está volviendo loco no es el Guardián, sino su oscura Sombra... tal vez podamos atraparlo aquí...";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "Are you willing to accept this mission? Even if it means to pay with your life?";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "¿Estás dispuesto a aceptar esta misión? ¿Incluso si eso significa pagar con tu vida?";
 		next;
-		if(select("Leave it to us.:We can't do it.") == 2)
+		if(select("Déjanoslo a nosotros.:No podemos hacerlo.") == 2)
 			close;
-		mes "[World Tree Yggdrasil]";
-		mes "I thank you deeply for your decision. I will use what is left of my powers to open up the path towards the Guardian's Nest.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Te agradezco profundamente por tu decisión. Usaré lo que queda de mis poderes para abrir el camino hacia el Nido del Guardián.";
 		next;
-		mes "[World Tree Yggdrasil]";
+		mes "[Arbol del Mundo Yggdrasil]";
 		if (is_party_leader() == true) {
-			mes "The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North. The defensive mechanisms of the Sanctuary will start immediately.";
+			mes "El camino hacia el Nido del Guardián está justo más allá de la cascada junto al gran Árbol del Mundo Yggdrasil al Norte. Los mecanismos defensivos del Santuario comenzarán de inmediato.";
 			next;
-			mes "[World Tree Yggdrasil]";
-			mes "Defeat all of Nidhoggur's guardians and go through the waterfall into the nest... and stop Nidhoggur's Shadow there.";
+			mes "[Arbol del Mundo Yggdrasil]";
+			mes "Derrota a todos los guardianes de Nidhoggur y atraviesa la cascada hacia el nido... y detén allí la Sombra de Nidhoggur.";
 			next;
-			mes "[World Tree Yggdrasil]";
-			mes "The gate will open soon. Go defeat all of the guardians... you must kill them all in 30 minutes before the gate opens...";
+			mes "[Arbol del Mundo Yggdrasil]";
+			mes "La puerta se abrirá pronto. Ve a derrotar a todos los guardianes... Debes matarlos a todos en 30 minutos antes de que se abra la puerta...";
 			next;
-			mes "[World Tree Yggdrasil]";
-			mes "30 minutes... that's the limit of my powers. Please hurry.";
+			mes "[Arbol del Mundo Yggdrasil]";
+			mes "30 minutos... ese es el límite de mis poderes. Por favor, apúrate.";
 			next;
-			mes "[World Tree Yggdrasil]";
-			mes "And... Be careful... Be careful of the shadow's power.";
+			mes "[Arbol del Mundo Yggdrasil]";
+			mes "Y... Ten cuidado... Ten cuidado con el poder de la sombra.";
 			'ins_nyd2 = ins_nyd2 = 1;
 			donpcevent instance_npcname("ins_nyd_1f_timer")+"::OnEnable";
 			donpcevent instance_npcname("nyd_call_mon_1")+"::OnEnable";
 			close;
 		} else {
-			mes "The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North. The defensive mechanisms will start immediately.";
+			mes "El camino al Nido del Guardián está justo más allá de la cascada junto al gran Árbol del Mundo Yggdrasil al Norte. Los mecanismos defensivos comenzarán de inmediato.";
 			next;
-			mes "[World Tree Yggdrasil]";
-			mes "Defeat all of Nidhoggur's guardians and go through the waterfall into the nest... and stop Nidhoggur's Shadow there.";
+			mes "[Arbol del Mundo Yggdrasil]";
+			mes "Derrota a todos los guardianes de Nidhoggur y atraviesa la cascada hacia el nido... y detén allí la Sombra de Nidhoggur.";
 			next;
-			mes "[World Tree Yggdrasil]";
-			mes "The gate will open soon. Go defeat all of the guardians... you must kill them all in 30 minutes before the gate opens...";
+			mes "[Arbol del Mundo Yggdrasil]";
+			mes "La puerta se abrirá pronto. Ve a derrotar a todos los guardianes... Debes matarlos a todos en 30 minutos antes de que se abra la puerta...";
 			next;
-			mes "[World Tree Yggdrasil]";
-			mes "30 minutes... that's the limit of my powers. Please hurry.";
+			mes "[Arbol del Mundo Yggdrasil]";
+			mes "30 minutos... ese es el límite de mis poderes. Por favor, apúrate.";
 			next;
-			mes "[World Tree Yggdrasil]";
-			mes "And... Be careful... Be careful of the shadow's power.";
+			mes "[Arbol del Mundo Yggdrasil]";
+			mes "Y... Ten cuidado... Ten cuidado con el poder de la sombra.";
 			close;
 		}
 	} else if ('ins_nyd2 == 1) {
-		mes "[World Tree Yggdrasil]";
-		mes "The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North. The defensive mechanisms will start immediately.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "El camino al Nido del Guardián está justo más allá de la cascada junto al gran Árbol del Mundo Yggdrasil al Norte. Los mecanismos defensivos comenzarán de inmediato.";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "Defeat all of Nidhoggur's guardians and go through the waterfall into the nest... and stop Nidhoggur's Shadow there.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Derrota a todos los guardianes de Nidhoggur y atraviesa la cascada hacia el nido... y detén allí la Sombra de Nidhoggur.";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "The gate will open soon. Go defeat all of the guardians.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "La puerta se abrirá pronto. Ve a derrotar a todos los guardianes.";
 		close;
 	} else if ('ins_nyd2 == 2) {
-		mes "[World Tree Yggdrasil]";
-		mes "The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "El camino al Nido del Guardián está justo más allá de la cascada junto al gran Árbol del Mundo Yggdrasil al Norte.";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "Use your powers... and destroy the vile Shadow...";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Usa tus poderes... y destruye la vil Sombra...";
 		next;
-		mes "[World Tree Yggdrasil]";
-		mes "This is... all I can do for you...";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Esto es... todo lo que puedo hacer por ti...";
 		close;
 	} else {
-		mes "[World Tree Yggdrasil]";
-		mes "Those who want to taint the sacred Sanctuary of the Guardian... Get out.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "Aquellos que quieren manchar el sagrado Santuario del Guardián... Salgan.";
 		warp "mid_camp",100,100;
 	}
 	end;
 
 OnTouch:
 	if ('ins_nyd2 == 0) {
-		mes "What's a woman from the Laphine Tribe doing here...";
+		mes "¿Qué hace una mujer de la tribu Laphine aquí...?";
 		next;
-		mes "What's happening? Let's go check it out.";
+		mes "¿Qué está pasando? Vamos a ver.";
 		close;
 	}
 	end;
@@ -1691,7 +1691,7 @@ OnEnable:
 	monster .@map$,255,255,"Nidhoggur's Guardian#10",2021,1,instance_npcname("nyd_call_mon_1")+"::OnMyMobDead";
 	monster .@map$,225,245,"Nidhoggur's Guardian#11",2021,1,instance_npcname("nyd_call_mon_1")+"::OnMyMobDead";
 	monster .@map$,230,280,"Nidhoggur's Guardian#12",2021,1,instance_npcname("nyd_call_mon_1")+"::OnMyMobDead";
-	mapannounce .@map$, "Nidhoggur's Guardian : Protect the Guardian's Sanctuary. Get rid of the intruders.",bc_map,"0x00ff99";
+	mapannounce .@map$, "Guardián de Nidhoggur: Protege el Santuario del Guardián. Deshazte de los intrusos.",bc_map,"0x00ff99";
 	end;
 
 OnDisable:
@@ -1703,7 +1703,7 @@ OnMyMobDead:
 	set .@map$, instance_mapname("1@nyd");
 	set .@mob_dead_num,mobcount(.@map$, instance_npcname("nyd_call_mon_1")+"::OnMyMobDead");
 	if (.@mob_dead_num < 1) {
-		mapannounce .@map$, "All of Nidhoggur's Guardians have been defeated!",bc_map,"0x00ff99";
+		mapannounce .@map$, "¡Todos los Guardianes de Nidhoggur han sido derrotados!",bc_map,"0x00ff99";
 		donpcevent instance_npcname("ins_nyd_1f_timer")+"::OnDisable";
 		donpcevent instance_npcname("nyd_to2f_warp")+"::OnEnable";
 		'ins_nyd2 = ins_nyd2 = 2;
@@ -1728,23 +1728,23 @@ OnDisable:
 	end;
 
 OnTimer900000:
-	mapannounce instance_mapname("1@nyd"), "World Tree Yggdrasil : There's not much time left. Please hurry.",bc_map,"0xFFFF00";
+	mapannounce instance_mapname("1@nyd"), "Árbol del Mundo Yggdrasil: No queda mucho tiempo. Por favor, apúrate.",bc_map,"0xFFFF00";
 	end;
 
 OnTimer1200000:
-	mapannounce instance_mapname("1@nyd"), "World Tree Yggdrasil : My powers are slowly disappearing. Please hurry.",bc_map,"0xFFFF00";
+	mapannounce instance_mapname("1@nyd"), "Árbol del Mundo Yggdrasil: Mis poderes están desapareciendo lentamente. Por favor, apresúrate.",bc_map,"0xFFFF00";
 	end;
 
 OnTimer1500000:
-	mapannounce instance_mapname("1@nyd"), "World Tree Yggdrasil : I'm... almost at my limit... please hurry up.",bc_map,"0xFFFF00";
+	mapannounce instance_mapname("1@nyd"), "Árbol del Mundo Yggdrasil: Estoy... casi en mi límite... por favor, date prisa.",bc_map,"0xFFFF00";
 	end;
 
 OnTimer1800000:
-	mapannounce instance_mapname("1@nyd"), "World Tree Yggdrasil : You've failed... but I will use what power I have left... to send you out of here.",bc_map,"0xFFFF00";
+	mapannounce instance_mapname("1@nyd"), "Árbol del Mundo Yggdrasil: Has fallado... pero usaré el poder que me queda... para enviarte fuera de aquí.",bc_map,"0xFFFF00";
 	end;
 
 OnTimer1830000:
-	mapannounce instance_mapname("1@nyd"), "Opening of the Gate has failed.",bc_map,"0xFFFF00";
+	mapannounce instance_mapname("1@nyd"), "La apertura de la puerta ha fallado.",bc_map,"0xFFFF00";
 	end;
 
 OnTimer1850000:
@@ -1823,15 +1823,15 @@ OnEnable:
 	end;
 
 OnTimer12000:
-	mapannounce instance_mapname("2@nyd"), "Nidhoggur's Shadow : No more... I can't stand this anymore...",bc_map,"0xFFFF00";
+	mapannounce instance_mapname("2@nyd"), "Sombra de Nidhoggur: No más... Ya no puedo soportar esto...",bc_map,"0xFFFF00";
 	end;
 
 OnTimer15000:
-	mapannounce instance_mapname("2@nyd"), "Nidhoggur's Shadow : I need... I need the World Tree Yggdrasil's powers...",bc_map,"0xFFFF00";
+	mapannounce instance_mapname("2@nyd"), "Sombra de Nidhoggur: Necesito... necesito los poderes del Árbol del Mundo Yggdrasil...",bc_map,"0xFFFF00";
 	end;
 
 OnTimer18000:
-	mapannounce instance_mapname("2@nyd"), "Nidhoggur's Shadow : Destroy... everything...",bc_map,"0xFFFF00";
+	mapannounce instance_mapname("2@nyd"), "Sombra de Nidhoggur: Destruye... todo...",bc_map,"0xFFFF00";
 	stopnpctimer;
 	disablenpc instance_npcname("nyd_2f_enter_broad");
 	end;
@@ -1840,9 +1840,9 @@ OnTimer18000:
 2@nyd,199,178,0	script	nyd_2f_ddr_control	-1,6,6,{
 OnTouch:
 	specialeffect2 EF_HOLYHIT;
-	mes "From below the gorgeous stones, a strange breeze is forming.";
+	mes "Desde abajo de las hermosas piedras, se está formando una brisa extraña.";
 	next;
-	mes "The strange power slowly surrounds your body, the dimension is starting to shift.";
+	mes "El extraño poder rodea lentamente tu cuerpo, la dimensión comienza a cambiar.";
 	close2;
 	warp instance_mapname("2@nyd"),199,255;
 	end;
@@ -1867,7 +1867,7 @@ OnEnable:
 	enablenpc instance_npcname("nyd_2f_boss_enter_call");
 	set .@map$, instance_mapname("2@nyd");
 	monster .@map$,199,327,"Nidhoggur's Shadow",2022,1,instance_npcname("nyd_2f_boss_enter_call")+"::OnMyMobDead";
-	mapannounce .@map$, "Nidhoggur's Shadow : I will devour all of you... you and the World Tree Yggdrasil.",bc_map,"0x00ff99";
+	mapannounce .@map$, "Sombra de Nidhoggur: Me devoraré a todos ustedes... tú y el Árbol del Mundo Yggdrasil.",bc_map,"0x00ff99";
 	//donpcevent instance_npcname("nyd_2f_boss_enter_call")+"::Ongo";
 	initnpctimer;
 	end;
@@ -1883,7 +1883,7 @@ OnWarpColor:
 	set .@map$, instance_mapname("2@nyd");
 	switch(rand(1,4)) {
 	case 1:
-		mapannounce .@map$, "Nidhoggur's Shadow : In this chaos... your blood is just what I need.",bc_map,"0xFFFF00";
+		mapannounce .@map$, "Sombra de Nidhoggur: En este caos... tu sangre es justo lo que necesito.",bc_map,"0xFFFF00";
 		donpcevent instance_npcname("nyd_2f_white")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_yellow")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_green")+"::OnDisable";
@@ -1891,7 +1891,7 @@ OnWarpColor:
 		instance_warpall .@map$,115,278, instance_id();
 		end;
 	case 2:
-		mapannounce .@map$, "Nidhoggur's Shadow : I will freeze every last drop of your blood.",bc_map,"0xFFFF00";
+		mapannounce .@map$, "Sombra de Nidhoggur: Congelaré hasta la última gota de tu sangre.",bc_map,"0xFFFF00";
 		donpcevent instance_npcname("nyd_2f_red")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_yellow")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_green")+"::OnDisable";
@@ -1899,7 +1899,7 @@ OnWarpColor:
 		instance_warpall .@map$,115,373, instance_id();
 		end;
 	case 3:
-		mapannounce .@map$, "Nidhoggur's Shadow : Sleep for eternity in an empty illusion.",bc_map,"0xFFFF00";
+		mapannounce .@map$, "Sombra de Nidhoggur: Duerme por la eternidad en una ilusión vacía.",bc_map,"0xFFFF00";
 		donpcevent instance_npcname("nyd_2f_red")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_white")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_green")+"::OnDisable";
@@ -1907,7 +1907,7 @@ OnWarpColor:
 		instance_warpall .@map$,284,278, instance_id();
 		end;
 	case 4:
-		mapannounce .@map$, "Nidhoggur's Shadow : I'll let you enjoy the pain of dying slowly.",bc_map,"0xFFFF00";
+		mapannounce .@map$, "Sombra de Nidhoggur: Te dejaré disfrutar el dolor de morir lentamente.",bc_map,"0xFFFF00";
 		donpcevent instance_npcname("nyd_2f_red")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_white")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_yellow")+"::OnDisable";
@@ -1920,8 +1920,8 @@ OnWarpColor:
 OnMyMobDead:
 	set .@map$, instance_mapname("2@nyd");
 	if (mobcount(.@map$,instance_npcname("nyd_2f_boss_enter_call")+"::OnMyMobDead") < 1) {
-		mapannounce .@map$, "Nidhoggur's Shadow : World Tree Yggdrasil's guardian... his powers are disappearing...",bc_map,"0x00ff99";
-		donpcevent instance_npcname("World Tree Yggdrasil#2F")+"::OnEnable";
+		mapannounce .@map$, "Sombra de Nidhoggur: Guardián del Árbol del Mundo Yggdrasil... sus poderes están desapareciendo...",bc_map,"0x00ff99";
+		donpcevent instance_npcname("Arbol Mundo Yggdrasil#2F")+"::OnEnable";
 		donpcevent instance_npcname("nyd_2f_boss_enter_call")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_boss_enter_logic")+"::OnDisable";
 		donpcevent instance_npcname("nyd_2f_red_c")+"::OnDisable";
@@ -1955,29 +1955,29 @@ OnTimer180000:
 	end;
 }
 
-2@nyd,202,324,5	script	World Tree Yggdrasil#2F	437,3,3,{
-	mes "[World Tree Yggdrasil]";
-	mes "Thank you. You're the saviour of humans and the Laphine Tribe.";
+2@nyd,202,324,5	script	Arbol Mundo Yggdrasil#2F	437,3,3,{
+	mes "[Arbol del Mundo Yggdrasil]";
+	mes "Gracias. Eres el salvador de los humanos y de la Tribu Laphine.";
 	next;
-	mes "[World Tree Yggdrasil]";
-	mes "You've defeated Nidhoggur's Shadow. But...It's not gone for good. Its powers are merely put to sleep.";
+	mes "[Arbol del Mundo Yggdrasil]";
+	mes "Has derrotado a la Sombra de Nidhoggur. Pero... no ha desaparecido para siempre. Sus poderes simplemente han sido puestos a dormir.";
 	next;
-	mes "[World Tree Yggdrasil]";
-	mes "But you have won us plenty of time. This is great.";
+	mes "[Arbol del Mundo Yggdrasil]";
+	mes "Pero nos has ganado mucho tiempo. Esto es genial.";
 	next;
-	mes "[World Tree Yggdrasil]";
-	mes "Please go and report this to those in charge of Splendide and Manuk.";
+	mes "[Arbol del Mundo Yggdrasil]";
+	mes "Por favor, vaya y reporte esto a los encargados de Splendide y Manuk.";
 	next;
-	mes "[World Tree Yggdrasil]";
-	mes "As you have seen, neither the Sapha tribe nor the Laphine tribe is at fault for the weakening of the World Tree. It's all because of the Guardian's Shadow...";
+	mes "[Arbol del Mundo Yggdrasil]";
+	mes "Como has visto, ni la tribu Sapha ni la tribu Laphine tienen la culpa del debilitamiento del Árbol del Mundo. Todo es por culpa de la Sombra del Guardián...";
 	next;
-	mes "[World Tree Yggdrasil]";
-	mes "The Guardian's insanity...is caused by powers unknown to us... You must tell this to everyone.";
+	mes "[Arbol del Mundo Yggdrasil]";
+	mes "La locura del Guardián... es causada por poderes que nos son desconocidos... Debes decirle esto a todos.";
 	next;
-	mes "[World Tree Yggdrasil]";
-	mes "Now... Allow me to escort you out of the cursed nest.";
+	mes "[Arbol del Mundo Yggdrasil]";
+	mes "Ahora... Permíteme escoltarte fuera del nido maldito.";
 	next;
-	switch(select("Please let me out.:I want to look around for a while.")) {
+	switch(select("Por favor déjame salir. Quiero mirar alrededor por un rato.")) {
 	case 1:
 		'ins_nyd2 = 0;
 		// ins_nyd2 = 0;
@@ -1986,19 +1986,19 @@ OnTimer180000:
 		warp "nyd_dun02",98,196;
 		end;
 	case 2:
-		mes "[World Tree Yggdrasil]";
-		mes "Is that so... I'll be around if you want to leave.";
+		mes "[Arbol del Mundo Yggdrasil]";
+		mes "¿Es así... Estaré por aquí si quieres irte.";
 		close;
 	}
 
 OnInstanceInit:
 OnDisable:
-	disablenpc instance_npcname("World Tree Yggdrasil#2F");
+	disablenpc instance_npcname("Arbol Mundo Yggdrasil#2F");
 	end;
 
 OnEnable:
-	enablenpc instance_npcname("World Tree Yggdrasil#2F");
-	mapannounce instance_mapname("2@nyd"), "World Tree Yggdrasil : You did good. Have everyone go to the Magic Circle in the middle, and get ready for the destruction of the nest.",bc_map,"0x00ff99";
+	enablenpc instance_npcname("Arbol Mundo Yggdrasil#2F");
+	mapannounce instance_mapname("2@nyd"), "Árbol del Mundo Yggdrasil: Lo hiciste bien. Haz que todos vayan al Círculo de Magia en el centro y prepárense para la destrucción del nido.",bc_map,"0x00ff99";
 	end;
 }
 
@@ -2087,7 +2087,7 @@ OnEnable:
 OnMyMobDead:
 	set .@map$, instance_mapname("2@nyd");
 	if (mobcount(.@map$,instance_npcname(strnpcinfo(0))+"::OnMyMobDead") < 1) {
-		mapannounce .@map$, "Nidhoggur's Shadow : You're not bad... but I will be your opponent this time.",bc_map,"0x00ff99";
+		mapannounce .@map$, "Sombra de Nidhoggur: No eres malo... pero esta vez seré tu oponente.",bc_map,"0x00ff99";
 		donpcevent instance_npcname("nyd_2f_boss_enter_logic")+"::OnEnable";
 		donpcevent instance_npcname(strnpcinfo(0))+"::OnDisable";
 		end;
@@ -2187,72 +2187,72 @@ OnMyPingDead:
 //============================================================
 sec_in02,36,167,3	script	Nidhoggur Manager	447,1,1,{
 	callfunc "F_GM_NPC";
-	mes "Enter the password.";
+	mes "Ingrese la contraseña.";
 	next;
 	if (callfunc("F_GM_NPC","1854",1) == 0) {
-		mes "Incorrect password.";
+		mes "Contraseña incorrecta.";
 		close;
 	}
-	mes "What do you need to do?";
+	mes "¿Qué necesitas hacer?";
 	next;
-	switch(select("Reset variables to allow entrance to Nidhoggur:change variable 'ins_nyd':Remove 3 day timer 3135:Confirm variable number")) {
+	switch(select("Restablecer variables para permitir la entrada a Nidhoggur: cambiar variable 'ins_nyd': Eliminar temporizador de 3 días 3135: Confirmar número de variable")) {
 	case 1:
 		set ins_nyd,200;
 		set ins_nyd2,0;
 		erasequest 3135;
-		mes "ins_nyd set to 200 ins_nyd2 set to 0";
-		mes "quest 3135 erased.";
+		mes "ins_nyd establecido en 200 ins_nyd2 establecido en 0";
+		mes "misión 3135 borrada.";
 		close;
 	case 2:
-		mes "Which variable do you want to change?";
+		mes "¿Qué variable quieres cambiar?";
 		next;
 		switch(select("ins_nyd:ins_nyd2")) {
 			case 1: set .@var$,"ins_nyd"; break;
 			case 2: set .@var$,"ins_nyd2"; break;
 		}
-		mes "Input the variable number";
+		mes "Introduzca el número de la variable";
 		next;
 		input .@input;
 		setd .@var$, .@input;
-		mes .@var$+" has been set to "+.@input+" .";
+		mes .@var$+"ha sido configurado a"+.@input+" .";
 		close;
 	case 3:
-		mes "The 3 day timer will be removed when you close this dialog.";
+		mes "El temporizador de 3 días se eliminará cuando cierres este cuadro de diálogo.";
 		next;
 		erasequest 3135;
-		mes "Finished removing Quest Timer.";
+		mes "Se terminó de eliminar el Temporizador de Misiones.";
 		close;
 	case 4:
-		mes "ins_nyd is at "+ins_nyd+".";
-		mes "ins_nyd2 is at "+ins_nyd2+".";
+		mes "ins_nyd está en"+ins_nyd+".";
+		mes "ins_nyd2 está en"+ins_nyd2+".";
 		close;
 	}
 }
 
 nyd_dun02,7,7,2	script	Purification Admin#nyd2	844,2,0,{
 	callfunc "F_GM_NPC";
-	mes "Please enter the password";
+	mes "Por favor, introduce la contraseña";
 	set .@i, callfunc("F_GM_NPC","dragonslayer",1);
 	next;
 	if (.@i == 0) {
-		mes "Enter the password exactly.";
+		mes "Ingrese la contraseña exactamente.";
 		close;
 	}
-	switch(select("Generate Purification Stone:Remove Purification Stone:Turn Entrance NPC OFF:Turn Entrance NPC On:Cancel")) {
+	switch(select("Generar Piedra de Purificación:Eliminar Piedra de Purificación:Apagar NPC de Entrada:Encender NPC de Entrada:Cancelar")) {
 	case 1:
-		mes "Purification stone has been created and will stay on for 30 minutes.";
+		mes "La piedra de purificación ha sido creada y estará activa durante 30 minutos.";
 		donpcevent "Purification Stone#nyd2::OnEnable";
 		close;
 	case 2:
-		mes "The Purification Stone has been destroyed.";
+		mes "La Piedra de Purificación ha sido destruida.";
 		donpcevent "Purification Stone#nyd2::OnDisable";
 		close;
 	case 3:
-		mes "The Yggdrasil Gatekeeper at nyd_dun02 100 201 is now OFF.";
+		mes "El portero de Yggdrasil en nyd_dun02 100 201 ahora está APAGADO.";
 		disablenpc "Yggdrasil Gatekeeper";
 		close;
 	case 4:
-		mes "The Yggdrasil Gatekeeper at nyd_dun02 100 201 is now On.";
+		mes "El portero de Yggdrasil en nyd_dun02 100 201 está ahora activado.";
 		enablenpc "Yggdrasil Gatekeeper";
 		close;
 	case 5:
@@ -2265,7 +2265,7 @@ nyd_dun02,88,195,4	script	Purification Stone#nyd2	406,{
 	erasequest 3136;
 	set ins_nyd,200;
 	set ins_nyd2,0;
-	mes "^0000FFThe records and after-effect related to the Nidhoggur's Nest have been removed. You can generate and enter the dungeon again.^000000";
+	mes "^0000FFLos registros y los efectos posteriores relacionados con el Nido de Nidhoggur han sido eliminados. Puedes generar y entrar en la mazmorra nuevamente.^000000";
 	close;
 OnInit:
 	disablenpc "Purification Stone#nyd2";
@@ -2281,7 +2281,7 @@ OnTimer1000:
 	enablenpc "Purification Stone#nyd2";
 	end;
 OnTimer1740000:
-	mapannounce "nyd_dun02","The Purification Stone will be destroyed in one minute.",bc_map,"0x00FF99",FW_NORMAL,12;
+	mapannounce "nyd_dun02","La Piedra de Purificación será destruida en un minuto.",bc_map,"0x00FF99",FW_NORMAL,12;
 	end;
 OnTimer1800000:
 	disablenpc "Purification Stone#nyd2";

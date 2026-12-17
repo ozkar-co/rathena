@@ -16,12 +16,12 @@
 
 // Instance Creation :: buwaya_dun
 //============================================================
-ma_fild02,312,317,5	script	Guard#buwaya_cave	570,{
+ma_fild02,312,317,5	script	Guardia#buwaya_cave	570,{
 	if (BaseLevel < 130) {
-		mes "[Guard]";
-		mes "People under ^ff0000level 130^000000";
-		mes "cannot enter this place.";
-		mes "This place is dangerous. Please go back.";
+		mes "[Guardia]";
+		mes "Personas bajo el nivel 130";
+		mes "no se puede entrar a este lugar.";
+		mes "Este lugar es peligroso. Por favor, regresa.";
 		close;
 	}
 
@@ -29,36 +29,36 @@ ma_fild02,312,317,5	script	Guard#buwaya_cave	570,{
 	set .@md_name$,"Buwaya Cave";
 
 	if (!.@party_id) {
-		mes "[Guard]";
-		mes "Buwaya is dangerous.";
-		mes "Please come back after you form a";
-		mes "team with other people.";
+		mes "[Guardia]";
+		mes "El buaya es peligroso.";
+		mes "Por favor, vuelve después de que formes un";
+		mes "trabajar en equipo con otras personas.";
 		close;
 	}
 	if (is_party_leader() == true) {
-		mes "[Guard]";
-		mes "This place is dangerous. Please go back.";
-		mes "If you dont have any business here, please go back.";
+		mes "[Guardia]";
+		mes "Este lugar es peligroso. Por favor, regresa.";
+		mes "Si no tienes ningún negocio aquí, por favor regresa.";
 		next;
 		while(1) {
-			switch(select("Why is it so dangerous?:I'm here to hunt down Buwaya.:End conversation.")) {
+			switch(select("¿Por qué es tan peligroso?:Estoy aquí para cazar a Buwaya.:Terminar conversación.")) {
 			case 1:
-				mes "[Guard]";
-				mes "Recently, there has been a case";
-				mes "where villagers have disappeared.";
-				mes "After investigating the tracks, ";
-				mes "we found out the giant monster Buwaya";
-				mes "was responsible.";
+				mes "[Guardia]";
+				mes "Recientemente, ha habido una instancia";
+				mes "donde los aldeanos han desaparecido.";
+				mes "Después de investigar las huellas,";
+				mes "descubrimos al monstruo gigante Buwaya";
+				mes "era responsable.";
 				next;
-				mes "[Guard]";
-				mes "Soldiers and mercenaries have been dispatched to ";
-				mes "hunt down Buwaya, but were never";
-				mes "completely successful.";
+				mes "[Guardia]";
+				mes "Se han enviado soldados y mercenarios a";
+				mes "cazar a Buwaya, pero nunca fueron";
+				mes "completamente exitoso.";
 				next;
-				mes "[Guard]";
-				mes "Buwaya is still kidnapping";
-				mes "the villagers to this day.";
-				mes "Please gather some people to get rid of Buwaya.";
+				mes "[Guardia]";
+				mes "Buwaya todavía está secuestrando";
+				mes "los aldeanos hasta el día de hoy.";
+				mes "Por favor, reúne a algunas personas para deshacerte de Buwaya.";
 				next;
 				break;
 			case 2:
@@ -66,37 +66,37 @@ ma_fild02,312,317,5	script	Guard#buwaya_cave	570,{
 				if (.@playtime == -1) {
 					// fall through
 				} else if (.@playtime == 0 || .@playtime == 1) {
-					mes "[Guard]";
-					mes "Buwaya is still hiding.";
-					mes "Even if you enter now, Buwaya will not come out. ";
-					mes "Please come back later.";
+					mes "[Guardia]";
+					mes "Buwaya todavía se está escondiendo.";
+					mes "Incluso si entras ahora, Buwaya no saldrá.";
+					mes "Por favor, vuelva más tarde.";
 					close;
 				} else {
 					erasequest 4229;
 					// fall through
 				}
 				if (instance_create(.@md_name$) < 0) {
-					mes "[Guard]";
-					mes "Party name is... "+getpartyname(.@party_id)+".";
-					mes "Party leader is... "+strcharinfo(0);
-					mes "^0000ff"+.@md_name$+"^000000 cannot be opened now.";
-					mes "Please try a moment later.";
+					mes "[Guardia]";
+					mes "El nombre del grupo es..."+getpartyname(.@party_id)+".";
+					mes "El líder del grupo es..."+strcharinfo(0);
+					mes "^0000ff"+.@md_name$+"^000000 no se puede abrir ahora.";
+					mes "Por favor, inténtelo un momento más tarde.";
 					close;
 				}
-				mes "[Guard]";
-				mes "I will open up the tunnel to ^0000ff"+.@md_name$+"^000000.";
-				mes "I wish you good luck.";
+				mes "[Guardia]";
+				mes "Abriré el túnel hacia ^0000ff"+.@md_name$+"^000000.";
+				mes "Te deseo buena suerte.";
 				close;
 			case 3:
-				mes "[Guard]";
-				mes "This place is dangerous. You cannot enter.";
+				mes "[Guardia]";
+				mes "Este lugar es peligroso. No puedes entrar.";
 				close;
 			}
 		}
 	} else {
-		mes "[Guard]";
-		mes "Let me talk with the party leader.";
-		mes "Please call forth the leader.";
+		mes "[Guardia]";
+		mes "Déjame hablar con el líder del grupo.";
+		mes "Por favor, llame al líder.";
 		close;
 	}
 }
@@ -105,51 +105,51 @@ ma_fild02,315,323,0	script	Cave Entrance#buwaya	45,2,2,{
 	end;
 OnTouch:
 	if (BaseLevel < 130) {
-		mes "[Guard]";
-		mes "People under ^ff0000level 130^000000";
-		mes "cannot enter this place.";
-		mes "This place is dangerous. Please go back.";
+		mes "[Guardia]";
+		mes "Personas bajo el nivel 130";
+		mes "no se puede entrar a este lugar.";
+		mes "Este lugar es peligroso. Por favor, regresa.";
 		close;
 	}
 	set .@playtime, checkquest(4229,PLAYTIME);
 	if (.@playtime == -1) {
 		// fall through
 	} else if (.@playtime == 0 || .@playtime == 1) {
-		mes "[Guard]";
-		mes "Buwaya is still hiding.";
-		mes "Even if you enter now, Buwaya will not come out.";
-		mes "Please come back later.";
+		mes "[Guardia]";
+		mes "Buwaya todavía se está escondiendo.";
+		mes "Incluso si entras ahora, Buwaya no saldrá.";
+		mes "Por favor, vuelva más tarde.";
 		close;
 	} else {
 		erasequest 4229;
 		// fall through
 	}
-	switch(select("Enter.:Turn back.")) {
+	switch(select("Entrar.:Dar la vuelta.")) {
 	case 1:
 		switch(instance_enter("Buwaya Cave")) {
 		case IE_OTHER:
-			mes "[Guard]";
-			mes "Oh, now is not a good time.";
-			mes "Please try again a moment later.";
+			mes "[Guardia]";
+			mes "Oh, ahora no es un buen momento.";
+			mes "Por favor, inténtelo de nuevo en un momento.";
 			close;
 		case IE_NOINSTANCE:
 		case IE_NOMEMBER:
-			mes "[Guard]";
-			mes "This place is dangerous. Please do not enter.";
+			mes "[Guardia]";
+			mes "Este lugar es peligroso. Por favor, no entre.";
 			close;
 		case IE_OK:
-			mapannounce "ma_fild02",getpartyname(getcharid(1))+" party's "+strcharinfo(0)+" member began hunting Buwaya in Buwaya Cave.",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+			mapannounce "ma_fild02",getpartyname(getcharid(1))+"del grupo"+strcharinfo(0)+"un miembro comenzó a cazar Buwaya en la Cueva Buwaya.",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 			setquest 4229;
 			//warp "1@ma_c",35,57;
 			end;
 		default:
-			mes "- Could not enter due to an unidentified force. -";
+			mes "- No se pudo entrar debido a una fuerza no identificada. -";
 			close;
 		}
 	case 2:
-		mes "[Guard]";
-		mes "You must value your life.";
-		mes "It is better to think carefully before you act.";
+		mes "[Guardia]";
+		mes "Debes valorar tu vida.";
+		mes "Es mejor pensar cuidadosamente antes de actuar.";
 		close;
 	}
 }
@@ -179,25 +179,25 @@ OnTouch:
 }
 
 1@ma_c,29,110,5	script	Kidnapped People#1	575,{
-	mes "[Kidnapped Residents]";
-	mes "Buwaya was running around,";
-	mes "and new people got caught.";
-	mes "We will be stuck in here for the rest of our lives.";
+	mes "[Residentes Secuestrados]";
+	mes "Buwaya estaba corriendo alrededor,";
+	mes "y nuevas personas fueron atrapadas.";
+	mes "Estaremos atrapados aquí por el resto de nuestras vidas.";
 	next;
-	switch(select("Get me outta here!!:Ca...can't escape?")) {
+	switch(select("¡Sácame de aquí!!:¿No... puedo escapar?")) {
 	case 1:
-		mes "[Kidnapped Residents]";
-		mes "We don't have enough power to destroy it but Buwaya has a weakness.";
-		mes "Look at the wall over there.";
-		mes "If you knock there, Buywaya will feel pain and spit you out.";
+		mes "[Residentes Secuestrados]";
+		mes "No tenemos suficiente poder para destruirlo, pero Buwaya tiene una debilidad.";
+		mes "Mira la pared de allá.";
+		mes "Si tocas allí, Buywaya sentirá dolor y te escupirá.";
 		donpcevent instance_npcname("#box_mob_call")+"::OnEnable";
 		close2;
 		disablenpc instance_npcname("Kidnapped People#1");
 		end;
 	case 2:
-		mes "[Kidnapped People]";
-		mes "Somthing is wrong here...";
-		mes "Have you experienced this before?";
+		mes "[Personas secuestradas]";
+		mes "Algo está mal aquí...";
+		mes "¿Has experimentado esto antes?";
 		close;
 	}
 	end;
@@ -211,28 +211,28 @@ OnEnable:
 }
 
 1@ma_c,36,110,5	script	Kidnapped People#2	574,{
-	mes "[Kidnapped Residents]";
-	mes "Ahaa! I wish I had a little more power...";
-	mes "I know its weakness...";
+	mes "[Residentes Secuestrados]";
+	mes "¡Ajá! Ojalá tuviera un poco más de poder...";
+	mes "Conozco su debilidad...";
 	next;
-	switch(select("Tell me.:Do you really know?")) {
+	switch(select("Dime.: ¿Realmente sabes?")) {
 	case 1:
-		mes "[Kidnapped Residents]";
-		mes "Are you sure you can do it...?";
-		mes "Ok, listen carefully,";
-		mes "its weakness is...";
+		mes "[Residentes Secuestrados]";
+		mes "¿Estás seguro de que puedes hacerlo...?";
+		mes "Ok, escucha atentamente,";
+		mes "su debilidad es...";
 		next;
-		mes "[Kidnapped Residents]";
-		mes "...behind us on the walls.";
+		mes "[Residentes Secuestrados]";
+		mes "...detrás de nosotros en las paredes.";
 		sc_start SC_ATKPOTION,60000,45;
 		sc_start SC_MATKPOTION,60000,45;
 		disablenpc instance_npcname("Kidnapped People#2");
 		close;
 	case 2:
-		mes "[Kidnapped Residents]";
-		mes "WHAT?!";
-		mes "Are you ignoring me";
-		mes "because I'm captured in here?";
+		mes "[Residentes Secuestrados]";
+		mes "¿QUÉ?!";
+		mes "¿Me estás ignorando?";
+		mes "¿porque estoy atrapado aquí?";
 		close;
 	}
 	end;
@@ -289,7 +289,7 @@ OnInstanceInit:
 	initnpctimer;
 	end;
 OnTimer30000:
-	mapannounce instance_mapname("1@ma_c"),"Buwaya : I will put you in my treasure box!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@ma_c"),"Buwaya: ¡Te voy a poner en mi caja de tesoros!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 	// Should execute OnTimer33000, but client doesn't render the effect fast enough.
 	for(set .@i,1; .@i<=9; set .@i,.@i+1)
 		donpcevent instance_npcname("#yunobi"+.@i)+"::OnEnable";
@@ -342,19 +342,19 @@ OnInstanceInit:
 	initnpctimer;
 	end;
 OnTimer58000:
-	mapannounce instance_mapname("1@ma_c"),"Buwaya : I had enough with this, let's go till the end!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@ma_c"),"Buwaya: ¡Ya tuve suficiente con esto, vamos hasta el final!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 	end;
 OnTimer61000:
-	mapannounce instance_mapname("1@ma_c"),"Buwaya : This is!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@ma_c"),"¡Cocodrilo: Esto es!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 	end;
 OnTimer62000:
-	mapannounce instance_mapname("1@ma_c"),"Buwaya : This is...MY!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@ma_c"),"Buwaya: ¡Esto es...MÍO!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 	end;
 OnTimer63000:
-	mapannounce instance_mapname("1@ma_c"),"Buwaya : This is...MY...Deadly!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@ma_c"),"Buwaya: ¡Esto es...MÍO...Mortal!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 	end;
 OnTimer64000:
-	mapannounce instance_mapname("1@ma_c"),"Buwaya : This is...MY...Deadly... ATTACK!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@ma_c"),"Buwaya: ¡Este es... MI... Ataque... Mortal!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 	end;
 OnTimer65000:
 	set .@label$, instance_npcname("#bunshin")+"::OnMyMobDead";
@@ -365,7 +365,7 @@ OnTimer65000:
 	areamonster .@map$,72,89,82,99,"Buwaya",2332,1,.@label$;
 	end;
 OnTimer66000:
-	mapannounce instance_mapname("1@ma_c"),"Buwaya : Are you scared?",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+	mapannounce instance_mapname("1@ma_c"),"Buwaya: ¿Tienes miedo?",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 	end;
 OnTimer105000:
 	killmonster instance_mapname("1@ma_c"),instance_npcname("#bunshin")+"::OnMyMobDead";
@@ -397,7 +397,7 @@ OnMyMobDead:
 		donpcevent instance_npcname("#bunshin")+"::OnDisable";
 		donpcevent instance_npcname("#exit_mob")+"::OnDisable";
 		donpcevent instance_npcname("#cave_out")+"::OnEnable";
-		mapannounce .@map$,"Guard : You did great work. Please hurry up and escape to the way you came in!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
+		mapannounce .@map$,"Guardia: Hiciste un gran trabajo. ¡Por favor, apresúrate y escapa por el camino por el que entraste!",bc_map,"0x00ff99"; //FW_NORMAL 12 0 0
 	}
 	end;
 }
@@ -436,9 +436,9 @@ OnEnable:
 	enablenpc instance_npcname("#cave_out");
 	end;
 OnTouch:
-	mes "Would like to go out?";
+	mes "¿Te gustaría salir?";
 	next;
-	if(select("Yes!:No, I will stay.") == 1)
+	if(select("¡Sí!:No, me quedaré.") == 1)
 		warp "ma_fild02",315,315;
 	close;
 }

@@ -19,97 +19,97 @@ ecl_hub01,132,12,3	script	Chief of Staff#tl02	435,{
 	.@md_name$ = "Eclage Interior";
 
 	if (.@party_id == 0 || is_party_leader() == false){
-		mes "-! Warning !-";
-		mes "This current quest will be held at Memorial dungeon.";
-		mes "Only the party leader will enter. Please create your party.";
+		mes "-¡Advertencia!-";
+		mes "Esta búsqueda actual se llevará a cabo en la mazmorra Memorial.";
+		mes "Solo el líder del grupo entrará. Por favor, crea tu partido.";
 		close;
 	}
 	if (ep14_2_mylord == 29) {
 		mes "[Shenime]";
-		mes "This place is set up with lighting for Orb.";
-		mes "If you favor Mayor, you should be cautious here.";
+		mes "Este lugar está equipado con iluminación para Orb.";
+		mes "Si apoyas al alcalde, deberías tener cuidado aquí.";
 		next;
-		switch (select("Enter it.:Forget it.")) {
+		switch (select("Introdúcelo.:Olvídalo.")) {
 		case 1:
 			if (instance_create(.@md_name$) < 0) {
 				mes "[Shenime]";
-				mes "There are some soldiers dispatched by Mayor not too long ago.";
-				mes "I should sure hope that you aren't the disturbance they're looking for, right?";
+				mes "Hay algunos soldados enviados por el alcalde hace no mucho tiempo.";
+				mes "Debería esperar con seguridad que no seas la perturbación que están buscando, ¿verdad?";
 				close;
 			}
 			ecl_interior_time = gettimetick(2) + 20 * 60;
 			mes "[Shenime]";
-			mes "Given the tight internal security, you should prepare yourself.";
-			mes "Wait here for a minute.";
+			mes "Dada la estricta seguridad interna, deberías prepararte.";
+			mes "Espera aquí un minuto.";
 			close;
 		case 2:
 			mes "[Shenime]";
-			mes "It's not an easy task.";
+			mes "No es una tarea fácil.";
 			close;
 		}
 	}
-	mes "[High-level Laphine's]";
-	mes "Hmm? This room?";
-	mes "Never mind. Don't worry about it.";
+	mes "[Laphine de alto nivel]";
+	mes "¿Hmm? ¿Esta habitación?";
+	mes "No importa. No te preocupes por eso.";
 	close;
 }
 
 ecl_hub01,130,15,0	script	It is closed shut.	844,{
 	if (ep14_2_mylord == 29) {
-		mes "This door connects to the plaza's ceiling.";
-		mes "It's also a place where the lighting is set up to make Orb seem more beautiful.";
+		mes "Esta puerta conecta con el techo de la plaza.";
+		mes "También es un lugar donde la iluminación está configurada para hacer que Orb parezca más hermoso.";
 		next;
-		if (select("Enter it.:Forget it.") == 1) {
+		if (select("Introdúcelo.:Olvídalo.") == 1) {
 			.@party_id = getcharid(1);
 			.@md_name$ = "Eclage Interior";
 			if (.@party_id == 0 || is_party_leader() == false) {
-				mes "-! Warning !-";
-				mes "This current quest will be held at Memorial dungeon.";
-				mes "Only the party leader will enter. Please create your party.";
+				mes "-¡Advertencia!-";
+				mes "Esta búsqueda actual se llevará a cabo en la mazmorra Memorial.";
+				mes "Solo el líder del grupo entrará. Por favor, crea tu partido.";
 				close;
 			}
 			if (gettimetick(2) >= ecl_interior_time){
 				mes "[Shenime]";
-				mes "Looks like the soldiers inside are really tense.";
-				mes "It is pretty difficult to guide an outsider like you.";
+				mes "Parece que los soldados dentro están realmente tensos.";
+				mes "Es bastante difícil guiar a un forastero como tú.";
 				close;
 			}
 			switch (instance_enter(.@md_name$)) {
 			case IE_OTHER:
-				mes "An unknown error has occurred.";
+				mes "Ocurrió un error desconocido.";
 				close;
 			case IE_NOINSTANCE:
-				mes "It is closed shut.";
+				mes "Está completamente cerrado.";
 				close;
 			case IE_OK:
-				mapannounce "ecl_hub01",getpartyname(.@party_id) + " Party leader " + strcharinfo(0) + " is entering " + .@md_name$,bc_map,"0x00ff99";
+				mapannounce "ecl_hub01",getpartyname(.@party_id) + "Líder del grupo" + strcharinfo(0) + "está entrando" + .@md_name$,bc_map,"0x00ff99";
 				end;
 			default:
 			}
 		} else
 			close;
 	}
-	mes "This door connects to the plaza's ceiling.";
-	mes "It's also a place where the lighting is set up to make Orb seem more beautiful.";
-	mes "It is closed shut.";
+	mes "Esta puerta conecta con el techo de la plaza.";
+	mes "También es un lugar donde la iluminación está configurada para hacer que Orb parezca más hermoso.";
+	mes "Está completamente cerrado.";
 	close;
 }
 
 1@ecl,58,69,3	script	Shenime#ecl01	435,{
 	mes "[Shenime]";
-	mes "Oh, what's going on here?";
-	mes "They destroyed additional troops that Mayor sent?";
+	mes "Oh, ¿qué está pasando aquí?";
+	mes "¿Destruyeron tropas adicionales que envió el alcalde?";
 	next;
-	select("What...?:I fought monsters off!");
+	select("¿Qué...?: ¡He peleado contra monstruos!");
 	mes "[Shenime]";
-	mes "It doesn't matter.";
-	mes "Your job ends here.";
-	mes "Now you became a betrayer.";
-	mes "Farewell, then!";
+	mes "No importa.";
+	mes "Tu trabajo termina aquí.";
+	mes "Ahora te has convertido en un traidor.";
+	mes "¡Adiós, entonces!";
 	specialeffect EF_BEGINSPELL3;
 	next;
 	mes "[" + strcharinfo(0) + "]";
-	mes "No...way!!!";
+	mes "¡No...puede ser!!!";
 	specialeffect2 EF_LORD;
 	percentheal -99,0;
 	soundeffect "wander_man_move.wav",1;
@@ -154,9 +154,9 @@ OnInstanceInit:
 
 OnEnable:
 	sleep 1000;
-    mapannounce instance_mapname("1@ecl"),"Warning: Abnormal occurrence in the lighting room. Abnormal occurrence in the lighting room.",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+    mapannounce instance_mapname("1@ecl"),"Advertencia: Ocurrencia anormal en la sala de iluminación. Ocurrencia anormal en la sala de iluminación.",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
 	sleep 2000;
-    mapannounce instance_mapname("1@ecl"),"Suspicious Creature: Kerrrrr....krwahhhh!!",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+    mapannounce instance_mapname("1@ecl"),"Criatura Sospechosa: ¡Kerrrrr....krwahhhh!!",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
 	hideoffnpc instance_npcname("Suspicious Creature#5");
 	hideoffnpc instance_npcname("Suspicious Creature#6");
 	hideoffnpc instance_npcname("Suspicious Creature#7");
@@ -168,27 +168,27 @@ OnEnable:
 OnMyMobDead:
 	if (mobcount(instance_mapname("1@ecl"),instance_npcname("#sndmaster")+"::OnMyMobDead") == 0) {
 		donpcevent instance_npcname("Shenime#ecl01")+"::OnEnable";
-		mapannounce instance_mapname("1@ecl"),"Shenime: Good, I got here just in time.",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+		mapannounce instance_mapname("1@ecl"),"Shenime: Bien, llegué aquí justo a tiempo.",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
 	}
 	end;
 
 OnTouch:
 	if ('mob_summoned > 1) end;
-    mes "Upon eliminating the intruders near the Orb, another strange-looking creatures appeared.";
+    mes "Al eliminar a los intrusos cerca del Orbe, aparecieron otras criaturas de aspecto extraño.";
     next;
-    mes "We couldn't communicate with them either, and one of them seemed furious after looking around and finding out that its fellows are defeated.";
+    mes "Tampoco pudimos comunicarnos con ellos, y uno de ellos parecía furioso después de mirar alrededor y descubrir que sus compañeros estaban derrotados.";
     next;
     mes "[" + strcharinfo(0) + "]";
-    mes "They look as if they are incarnation of Morocc.";
-    mes "Is the King of Domons after the Orb?";
-    mes "Or is it just a coincidence?";
+    mes "Parecen como si fueran la encarnación de Morocc.";
+    mes "¿Está el Rey de Domons tras el Orbe?";
+    mes "¿O es solo una coincidencia?";
     next;
-    mes "[Subordinate of the King of Demons]";
-    mes "Kyaarr...Keraahhh!!!";
-    mes "Kkwaaa!";
+    mes "[Subordinado del Rey de los Demonios]";
+    mes "¡Kyaarr...Keraahhh!!!";
+    mes "¡Kkwaaa!";
     next;
-    mes "A battle cannot be avoided!";
-    mes "They will kill me!";
+    mes "¡No se puede evitar una batalla!";
+    mes "¡Me van a matar!";
 	close2;
 	hideonnpc instance_npcname("Suspicious Creature#5");
 	hideonnpc instance_npcname("Suspicious Creature#6");
@@ -218,20 +218,20 @@ OnTouch:
 	if ('mob_summoned > 0) end;
 	.@eclmap$ = instance_mapname("1@ecl");
 	.@eventname$ = instance_npcname("#event");
-	mes "An empty room with nothing inside.";
-	mes "a light is coming out of a circular equipment in the middle of the room.";
+	mes "Una habitación vacía sin nada dentro.";
+	mes "Una luz está saliendo de un equipo circular en el medio de la habitación.";
 	next;
-	mes "[Suspicious Creature]";
-	mes "Keheehehehe......";
+	mes "[Criatura Sospechosa]";
+	mes "Jejejejeje......";
 	next;
-	mes "A group of unidentifiable creatures is approaching threateningly.";
-	mes "They seemed surprised, and although Bifrost's will still holds, it's hard to communicate.";
+	mes "Un grupo de criaturas inidentificables se está acercando de manera amenazante.";
+	mes "Parecían sorprendidos, y aunque la voluntad de Bifrost aún se mantiene, es difícil comunicarse.";
 	next;
-	mes "[Suspicious Creature]";
-	mes "Kyaarr...Ke...Keryarya!!";
+	mes "[Criatura Sospechosa]";
+	mes "¡Kyaarr...Ke...Keryarya!!";
 	next;
-	mes "It seems like they are going to start attacking any minute.";
-	mes "We cannot help fighting them!";
+	mes "Parece que van a empezar a atacar en cualquier momento.";
+	mes "¡No podemos evitar luchar contra ellos!";
 	close2;
 	hideonnpc instance_npcname("Suspicious Creature#1");
 	hideonnpc instance_npcname("Suspicious Creature#2");
@@ -258,87 +258,87 @@ OnMyMobDead:
 
 1@ecl,148,97,3	script	Avant#	618,{
 	mes "[Avant]";
-	mes "Hey, look who's here!";
-	mes "You're a friend of my son, right?";
-	mes "What a strange chance it is that has brought us together here!";
+	mes "¡Oye, mira quién está aquí!";
+	mes "Eres amigo de mi hijo, ¿verdad?";
+	mes "¡Qué extraña casualidad es la que nos ha reunido aquí!";
 	cutin "avant01",1;
 	next;
 	mes "[Avant]";
-	mes "Did something happen to you?";
-	mes "There was a subtle and magical echo to it.";
-	mes "Immediately after that, you were thrown here.";
+	mes "¿Te pasó algo?";
+	mes "Tenía un eco sutil y mágico.";
+	mes "Inmediatamente después de eso, fuiste arrojado aquí.";
 	next;
-	if (select("It's all because of you!:Shenime said...") == 1) {
+	if (select("¡Es todo por tu culpa!: dijo Shenime...") == 1) {
 		mes "[Avant]";
-		mes "I don't understand a word you're saying.";
-		mes "Can't you organize your story? Don't you know 'five W's and one H' rule?";
+		mes "No entiendo ni una palabra de lo que estás diciendo.";
+		mes "¿No puedes organizar tu historia? ¿No conoces la regla de 'cinco W y una H'?";
 		next;
 	}
 	mes "[Avant]";
-	mes "Ooh...so that's what happened.";
-	mes "So you're saying that Shenime was after the Orb?";
+	mes "Oh... así que eso fue lo que pasó.";
+	mes "¿Entonces estás diciendo que Shenime estaba detrás del Orbe?";
 	next;
 	mes "[Avant]";
-	mes "hehehe...hahahhaha ahahahahha";
-	mes "Well, well...did he get me, too?";
-	mes "Me, Avant, of all the people?! Hahahaha!";
+	mes "jejeje...jajajaja ajajajajja";
+	mes "Bueno, bueno... ¿me atrapó a mí también?";
+	mes "¿¡Yo, Avant, de todas las personas?! ¡Jajajaja!";
 	cutin "avant02",1;
 	next;
-	select("What do you mean?");
+	select("¿Qué quieres decir?");
 	mes "[Avant]";
-	mes "I was doing a research on the power of the Orb on my own.";
-	mes "But Shenime just urged me persistently.";
+	mes "Estaba haciendo una investigación sobre el poder del Orbe por mi cuenta.";
+	mes "Pero Shenime simplemente me instó persistentemente.";
 	cutin "avant01",1;
 	next;
 	mes "[Avant]";
-	mes "I started from thinking about the beauty of the Orb and went on to wondering what kind of power is accumulated inside the Orb...";
-	mes "and I started questioning the principle of the Orb's power since we all benefit from it.";
+	mes "Empecé pensando en la belleza del Orbe y continué preguntándome qué tipo de poder se acumula dentro del Orbe...";
+	mes "y empecé a cuestionar el principio del poder del Orbe, ya que todos nos beneficiamos de él.";
 	next;
 	mes "[Avant]";
-	mes "All Laphines think of the Orb as something natural as air and water, but he was the first one to make me perceive it differently and investigate its origin.";
-	mes "Right...Shenime. He excited my curiosity on purpose.";
+	mes "Todos los Laphines piensan en el Orbe como algo tan natural como el aire y el agua, pero él fue el primero en hacerme percibirlo de manera diferente e investigar su origen.";
+	mes "Claro... Shenime. Despertó mi curiosidad a propósito.";
 	next;
 	mes "[Avant]";
-	mes "Stimulate a person who wasn't aware of air and water, and make him recognize and carry on investigating!";
-	mes "Well, well...isn't that interesting!";
+	mes "¡Estimula a una persona que no estaba al tanto del aire y el agua, y haz que los reconozca y continúe investigando!";
+	mes "¡Vaya, vaya... eso no es interesante!";
 	cutin "avant02",1;
 	next;
 	mes "[Avant]";
-	mes "Ha...hahaha...";
-	mes "...I'm so angry about the fact that I just realized how he used me, but what's even worse is that I've done something horrible to our people.";
-	mes "I think I'm pretty irritated now.";
+	mes "Ja...jajaja...";
+	mes "...Estoy tan enojado por el hecho de que acabo de darme cuenta de cómo él me usó, pero lo que es aún peor es que he hecho algo horrible a nuestra gente.";
+	mes "Creo que ahora estoy bastante irritado.";
 	next;
-	select("You had a conscience?");
+	select("¿Tenías conciencia?");
 	mes "[Avant]";
-	mes "What kind of a person do you think I am, seriously!";
-	mes "Is it because of my sons?";
-	mes "Well, then, I can't blame you too much.";
+	mes "¡Qué tipo de persona crees que soy, en serio!";
+	mes "¿Es por mis hijos?";
+	mes "Bueno, entonces, no puedo culparte demasiado.";
 	cutin "avant01",1;
 	next;
 	mes "[Avant]";
 	mes "...Bah.";
-	mes "It's no fun.";
-	mes "It's not fun anymore. I'm no longer interested in you.";
+	mes "No es divertido.";
+	mes "Ya no es divertido. Ya no estoy interesado en ti.";
 	next;
 	mes "[Avant]";
 	mes "......";
-	mes "Seems like there's a visitor.";
+	mes "Parece que hay un visitante.";
 	next;
 	cutin "minuel01",4;
 	mes "[Minuel]";
-	mes "" + strcharinfo(0) + "Sir,";
-	mes "Although you're detained on suspicion of being responsible for the recent incident in the lighting room,";
-	mes "there are some witnesses to prove your innocence.";
+	mes "" + strcharinfo(0) + "Señor,";
+	mes "Aunque estás detenido por sospecha de ser responsable del reciente incidente en la sala de iluminación,";
+	mes "hay algunos testigos que pueden probar tu inocencia.";
 	next;
 	mes "[Minuel]";
-	mes "I don't know the details,";
-	mes "but I also believe you're not guilty.";
-	mes "I'll move you to the treatment room since this seems like a severe wound.";
+	mes "No conozco los detalles,";
+	mes "pero también creo que no eres culpable.";
+	mes "Te trasladaré a la sala de tratamiento ya que esto parece una herida grave.";
 	next;
 	mes "[Minuel]";
-	mes "I don't think it's a big deal.";
-	mes "...hopefully.";
-	mes "Let's go. I'll guide you.";
+	mes "No creo que sea un gran problema.";
+	mes "...esperemos.";
+	mes "Vamos. Te guiaré.";
 	close2;
 	cutin "",255;
 	warp "1@ecl",146,29;
@@ -347,122 +347,122 @@ OnMyMobDead:
 	
 1@ecl,148,29,3	script	Loki#ecl01	512,{
 	mes "[Loki]";
-	mes "It seems like this guy next to me has a lot more to say than I do.";
-	mes "Why don't you explain to him first?";
+	mes "Parece que este tipo a mi lado tiene mucho más que decir que yo.";
+	mes "¿Por qué no le explicas a él primero?";
 	close;
 }	
 	
 1@ecl,147,30,3	script	Nydhog#ecl01	510,{
-	mes "[Guardian Nydhog]";
-	mes "I think you should talk to Hisie first.";
+	mes "[Guardián Nydhog]";
+	mes "Creo que deberías hablar con Hisie primero.";
 	close;
 }
 	
 1@ecl,144,27,5	script	Hisie#ecl01	623,{
 	cutin "hisie01",0;
 	mes "[Hisie]";
-	mes "Can you tell me exactly what happened?";
+	mes "¿Puedes decirme exactamente qué pasó?";
 	next;
-	select("I fought with monsters.");
+	select("Luché con monstruos.");
 	cutin "hisie03",0;
 	mes "[Hisie]";
-	mes "Monsters? Subordinates of Morocc?";
-	mes "What you were trying to kill were our soldiers, the Laphines!!";
-	mes "What on earth happened there?";
+	mes "¿Monstruos? ¿Subordinados de Morocc?";
+	mes "¡Lo que estabas tratando de matar eran nuestros soldados, los Laphines!";
+	mes "¿Qué diablos pasó allí?";
 	npcskill "AL_HEAL",9,99,80;
 	next;
 	cutin "",255;
 	mes "[Loki]";
-	mes "It's because of this.";
-	mes "" + strcharinfo(0) + "It was inside the body of -";
-	mes "This is how powerful Shenime is.";
+	mes "Es por esto.";
+	mes "" + strcharinfo(0) + "Estaba dentro del cuerpo de -";
+	mes "Así de poderoso es Shenime.";
 	next;
-	mes "On Loki's palm, there rested a small, thin, and dried piece of thorn.";
+	mes "En la palma de Loki, descansaba un pequeño, delgado y seco trozo de espina.";
 	next;
 	cutin "hisie03",0;
 	mes "[Hisie]";
-	mes "Shenime, the Chief of Staff?";
-	mes "Why is he related to this?";
+	mes "¿Shenime, el Jefe de Estado Mayor?";
+	mes "¿Por qué está relacionado con esto?";
 	npcskill "AL_HEAL",9,99,80;
 	next;
 	cutin "",255;
 	mes "[Loki]";
-	mes "Shenime is one of the subordinates of Morocc.";
-	mes "His power enbales him to control another person directly or mentally influence that person indirectly through a part of his body.";
+	mes "Shenime es uno de los subordinados de Morocc.";
+	mes "Su poder le permite controlar a otra persona directamente o influir mentalmente en esa persona de manera indirecta a través de una parte de su cuerpo.";
 	next;
-	select("Now that I think about it...");
+	select("Ahora que lo pienso...");
 	mes "[" + strcharinfo(0) + "]";
-	mes "Right before coming here, Shenime reached his hand out to me and I felt a spark when I held his hand.";
-	mes "I thought it was just my imagination and ignored it...maybe that's when he...";
+	mes "Justo antes de venir aquí, Shenime me extendió la mano y sentí una chispa cuando la sostuve.";
+	mes "Pensé que era solo mi imaginación y lo ignoré... quizá fue entonces cuando él...";
 	next;
 	mes "[Nydhog]";
-	mes "You're probably right.";
-	mes "They use wicked tricks.";
-	mes "This thorn here probably has clouded your judgement.";
+	mes "Probablemente tengas razón.";
+	mes "Usan trucos malvados.";
+	mes "Esta espina aquí probablemente ha nublado tu juicio.";
 	next;
 	cutin "hisie03",0;
 	mes "[Hisie]";
-	mes "So you're saying that he deceived us all?";
-	mes "The Chief of Staff is a Laphine who stayed with us for a long time! He can't be...";
+	mes "¿Entonces estás diciendo que él nos engañó a todos?";
+	mes "¡El Jefe de Personal es un Laphine que se quedó con nosotros durante mucho tiempo! ¡No puede ser...";
 	npcskill "AL_HEAL",9,99,80;
 	next;
 	cutin "",255;
 	mes "[Loki]";
-	mes "He might have been under the influence for a good while.";
-	mes "Anyway, this guy is not guilty.";
-	mes "I can prove it.";
+	mes "Él podría haber estado bajo la influencia durante bastante tiempo.";
+	mes "De todos modos, este tipo no es culpable.";
+	mes "Puedo probarlo.";
 	next;
 	mes "[Nydhog]";
-	mes "I swear by the name of the guardian of Yggdrasil, too.";
-	mes "" + strcharinfo(0) + "- will by no means do such a thing.";
+	mes "También juro por el nombre del guardián de Yggdrasil.";
+	mes "" + strcharinfo(0) + "- de ninguna manera hará tal cosa.";
 	next;
 	cutin "hisie02",0;
 	mes "[Hisie]";
-	mes "Hah...";
-	mes "But things got out of control.";
-	mes "I didn't expect this.";
+	mes "Ja...";
+	mes "Pero las cosas se salieron de control.";
+	mes "No esperaba esto.";
 	next;
-	select("What happened to the Orb?");
+	select("¿Qué le pasó al Orbe?");
 	mes "[Hisie]";
-	mes "The inner core is stolen.";
-	mes "Nobody knows that the Orb's inner core is gone,";
-	mes "and that's why Karr didn't make it here.";
+	mes "El núcleo interno ha sido robado.";
+	mes "Nadie sabe que el núcleo interior del Orbe ha desaparecido,";
+	mes "y por eso Karr no llegó aquí.";
 	npcskill "AL_HEAL",9,99,80;
 	next;
 	mes "[Hisie]";
-	mes "And what's more, several soldiers are injured because of you.";
-	mes "None of them died fortunately, but most of them are wounded severely.";
-	mes "The situation is not very good right now.";
+	mes "Y además, varios soldados están heridos por tu culpa.";
+	mes "Afortunadamente, ninguno de ellos murió, pero la mayoría está gravemente herida.";
+	mes "La situación no es muy buena en este momento.";
 	next;
 	cutin "",255;
 	mes "[Loki]";
-	mes "Someone has to take the responsibility here then.";
-	mes "In all probablility," + strcharinfo(0) + "it will be you.";
+	mes "Entonces alguien tiene que asumir la responsabilidad aquí.";
+	mes "Con toda probabilidad," + strcharinfo(0) + "serás tú.";
 	next;
 	cutin "hisie02",0;
 	mes "[Hisie]";
-	mes "......these two gentlemen here cleared up all charges related to the Orb,";
-	mes "but both you and Karr won't be able to avoid your responsibility.";
-	mes "you'll have to catch Shenime.";
+	mes "......estos dos caballeros aquí aclararon todos los cargos relacionados con el Orbe,";
+	mes "pero tanto tú como Karr no podrán evitar su responsabilidad.";
+	mes "tendrás que atrapar a Shenime.";
 	npcskill "AL_HEAL",9,99,80;
 	next;
 	cutin "hisie01",0;
 	mes "[Hisie]";
-	mes "It seems like you've rested enough. Let's get going.";
-	mes "Karr is waiting for you.";
-	mes "What will you two do?";
+	mes "Parece que has descansado lo suficiente. Vamos a ponernos en marcha.";
+	mes "Karr te está esperando.";
+	mes "¿Qué harán ustedes dos?";
 	next;
 	cutin "",255;
 	mes "[Loki]";
-	mes "Don't worry about us.";
-	mes "Our target is Morocc, the King of Demons.";
-	mes "It's good enough that we found an evidence here.";
+	mes "No te preocupes por nosotros.";
+	mes "Nuestro objetivo es Morocc, el Rey de los Demonios.";
+	mes "Es suficientemente bueno que hayamos encontrado una evidencia aquí.";
 	next;
 	cutin "hisie01",0;
 	mes "[Hisie]";
-	mes "Thank you for your help.";
-	mes "We will take off now.";
-	mes "Let's go." + strcharinfo(0) + ".";
+	mes "Gracias por tu ayuda.";
+	mes "Despegaremos ahora.";
+	mes "Vamos." + strcharinfo(0) + ".";
 	ep14_2_mylord = 30;
 	changequest 7450,7451;
 	close2;

@@ -99,34 +99,34 @@ OnEvent05:
 	.@cot$ = instance_npcname("Cotnes#171_os_0");
 	cutin "ep162_rds01",2;
 	mes "[Ridsh]";
-	mes "Oh?";
-	mes "What are you doing here?";
-	npctalk "Ridsh : Oh? What are you doing here.";
+	mes "¿Oh?";
+	mes "¿Qué estás haciendo aquí?";
+	npctalk "Ridsh: ¿Oh? ¿Qué estás haciendo aquí?";
 	next;
 	cutin "ep162_rds05",2;
 	mes "[Ridsh]";
-	mes "We're in trouble~~";
-	mes "We can't have anyone know we're here~~";
-	npctalk "Ridsh : We're in trouble~~ We can't have anyone know we're here~~";
+	mes "Estamos en problemas~~";
+	mes "No podemos dejar que nadie sepa que estamos aquí~~";
+	npctalk "Ridsh: Estamos en problemas~~ No podemos dejar que nadie sepa que estamos aquí~~";
 	next;
 	hideoffnpc .@dien$;
 	hideoffnpc .@cot$;
 	cutin "ep162_dn03",2;
 	mes "[Dien]";
-	mes "The adventurer is here too!";
-	mes "Why are you scared!";
-	npctalk "Dien : The adventurer is here too!  Why are you scared!",.@dien$;
+	mes "¡El aventurero también está aquí!";
+	mes "¡¿Por qué tienes miedo?!";
+	npctalk "Dien: ¡El aventurero también está aquí! ¿Por qué tienes miedo?",.@dien$;
 	next;
 	mes "[Dien]";
-	mes "Hello " + strcharinfo(0) + ".";
+	mes "Hola" + strcharinfo(0) + ".";
 	sleep2 2000;
 	cutin "ep162_dn01",2;
-	mes "We've came here to do something... It was too troublesome to tell the youngsters.";
-	npctalk "Dien : We've came here to do something... It was too troublesome to tell the youngsters.",.@dien$;
+	mes "Hemos venido aquí a hacer algo... Era demasiado problemático contárselo a los jóvenes.";
+	npctalk "Dien: Hemos venido aquí para hacer algo... Era demasiado problemático decírselo a los jóvenes.",.@dien$;
 	next;
 	mes "[Dien]";
-	mes "If you keep it a secret that you saw us...";
-	npctalk "Dien : If you keep it a secret that you saw us...",.@dien$;
+	mes "Si mantienes en secreto que nos viste...";
+	npctalk "Dien: Si lo mantienes en secreto que nos viste...",.@dien$;
 	sleep2 1000;
 	specialeffect EF_BLASTMINEBOMB,AREA,instance_npcname("#171_os_warp_1");
 	sleep2 600;
@@ -136,32 +136,32 @@ OnEvent05:
 	next;
 	cutin "ep162_rds04",2;
 	mes "[Ridsh]";
-	mes "Sister~~";
-	mes "What are you talking about, I don't see the adventurer!";
-	npctalk "Ridsh : Sister~~ What are you talking about, I don't see the adventurer!";
+	mes "Hermana~~";
+	mes "¿De qué estás hablando? ¡No veo al aventurero!";
+	npctalk "Ridsh: Hermana~~ ¿De qué estás hablando? ¡No veo al aventurero!";
 	next;
 	cutin "ep162_ctn01",2;
 	mes "[Cotnes]";
 	mes "Oh~";
-	mes "Yeah?";
-	mes "I don't see the adventurer either~";
-	npctalk "Cotnes : Oh~ Yeah? I don't see the adventurer either~",.@cot$;
+	mes "¿Sí?";
+	mes "Yo tampoco veo al aventurero~";
+	npctalk "Cotnes: ¿Oh~ Sí? Yo tampoco veo al aventurero~",.@cot$;
 	next;
 	mes "[Cotnes]";
-	mes "So what now?";
-	mes "We're already inside.";
-	npctalk "Cotnes : So what now? We're already inside.",.@cot$;
+	mes "¿Y ahora qué?";
+	mes "Ya estamos adentro.";
+	npctalk "Cotnes: ¿Y ahora qué? Ya estamos adentro.",.@cot$;
 	next;
 	cutin "ep162_rds05",2;
 	mes "[Ridsh]";
-	mes "It can't be helped~~";
-	mes "We have to go with the adventurer.";
-	npctalk "Ridsh : It can't be helped~~ We have to go with the adventurer.";
+	mes "No se puede evitar~~";
+	mes "Tenemos que ir con el aventurero.";
+	npctalk "Ridsh: No se puede evitar~~ Tenemos que ir con el aventurero.";
 	next;
 	cutin "ep162_dn01",2;
 	mes "[Dien]";
-	mes "It's dangerous, so please come with us.";
-	npctalk "Dien :  It's dangerous so please come with us.",.@dien$;
+	mes "Es peligroso, así que por favor ven con nosotros.";
+	npctalk "Dien: Es peligroso, así que por favor ven con nosotros.",.@dien$;
 	close2;
 	cutin "",255;
 	if ('seal_os == 0) {
@@ -172,16 +172,16 @@ OnEvent05:
 }
 
 1@os_b,212,41,0	script	Suspicious Device#171_os	4_ENERGY_BLUE,{
-	mes "- There is a pipe going through the floor. -";
+	mes "- Hay una tubería que atraviesa el piso. -";
 	next;
-	if (select("Crush it.:Put it down.") == 2) {
-		mes "- Nothing happened. -";
+	if (select("Aplástalo.:Déjalo.") == 2) {
+		mes "- No pasó nada. -";
 		close;
 	}
-	mes "- The machine stopped with a strange noise when the pipe was broken. -";
+	mes "- La máquina se detuvo con un ruido extraño cuando la tubería se rompió. -";
 	specialeffect EF_BLASTMINEBOMB;
 	close2;
-	mapannounce 'map$,"Ridsh : Alright! Let's move up along the railroad tracks!",bc_map,0xFF0000;
+	mapannounce 'map$,"Ridsh: ¡Está bien! ¡Vamos a avanzar por las vías del tren!",bc_map,0xFF0000;
 	if ('seal_os == 1) {
 		'seal_os = 2;
 		donpcevent instance_npcname("#171_sealedos_control") + "::OnEvent02";
@@ -194,11 +194,11 @@ OnEvent05:
 
 OnSummon00:
 	.@event$ = instance_npcname(strnpcinfo(0))+"::OnMobKill";
-	npctalk "Cotnes : Over here~~.",instance_npcname("Dien#171_os_1");
+	npctalk "Cotnes: Por aquí~~.",instance_npcname("Dien#171_os_1");
 	sleep 1000;
-	npctalk "Dien : Oh my... what a surprise!",instance_npcname("Dien#171_os_1");
+	npctalk "Dien: ¡Oh Dios mío... qué sorpresa!",instance_npcname("Dien#171_os_1");
 	sleep 1000;
-	npctalk "Dien : We will take care of this side. Please take care of the disgusting ones there!",instance_npcname("Dien#171_os_1");
+	npctalk "Dien: Nos encargaremos de este lado. ¡Por favor, ocúpate de los repugnantes de allí!",instance_npcname("Dien#171_os_1");
 	monster 'map$,205,46,"Dolor",20361,1,.@event$;
 	monster 'map$,200,45,"Twin Caput",20365,1,.@event$;
 	end;
@@ -208,7 +208,7 @@ OnMobKill:
 	if (!mobcount('map$,.@event$)) {
 		disablenpc();
 		enablenpc instance_npcname("Suspicious Device#171_os");
-		mapannounce 'map$,"Ridsh : Turn off the device at the bottom, while we deal with the enemies.",bc_map,0xFF0000;
+		mapannounce 'map$,"Ridsh: Apaga el dispositivo en el fondo, mientras nos ocupamos de los enemigos.",bc_map,0xFF0000;
 	}
 	end;
 }
@@ -216,41 +216,41 @@ OnMobKill:
 1@os_b,112,108,5	script	Dien#171_os_2	4_F_DIENE,{
 	cutin "ep162_dn01",2;
 	mes "[Dien]";
-	mes "Oh my! What's that thing in the front?";
+	mes "¡Oh, Dios mío! ¿Qué es esa cosa en el frente?";
 	close3;
 }
 
-1@os_b,115,112,3	script	Dangerous-Looking Device#s_os_0	1_SHADOW_NPC,3,3,{
+1@os_b,115,112,3	script	Disp. Peligroso#s_os_0	1_SHADOW_NPC,3,3,{
 	end;
 
 OnTouch:
 	mes "[Dien]";
-	mes "Oh my! I think it's precise device that's placed here in the abandoned mine.";
+	mes "¡Oh, Dios mío! Creo que es un dispositivo preciso que está colocado aquí en la mina abandonada.";
 	next;
 	mes "[Dien]";
-	mes "If you don't break the machine on the other side, we will not be able pass it!";
+	mes "¡Si no rompes la máquina del otro lado, no podremos pasarla!";
 	next;
 	mes "[Dien]";
-	mes "It's dangerous to go through right now, so let's turn around and go where the device is!";
+	mes "¡Es peligroso pasar ahora mismo, así que demos la vuelta y vayamos a donde está el dispositivo!";
 	close2;
 	warp 'map$,115,104;
 	sleep2 2000;
-	npctalk "Dien : If you don't break the machine on the other side, we will not be able pass it!",instance_npcname("Dien#171_os_2");
+	npctalk "Dien: ¡Si no rompes la máquina del otro lado, no podremos pasarla!",instance_npcname("Dien#171_os_2");
 	end;
 }
 
-1@os_b,115,126,3	duplicate(Dangerous-Looking Device#s_os_0)	Dangerous-Looking Device#s_os_1	1_SHADOW_NPC,3,3
-1@os_b,115,144,3	duplicate(Dangerous-Looking Device#s_os_0)	Dangerous-Looking Device#s_os_2	1_SHADOW_NPC,3,3
+1@os_b,115,126,3	duplicate(Disp. Peligroso#s_os_0)	Disp. Peligroso#s_os_1	1_SHADOW_NPC,3,3
+1@os_b,115,144,3	duplicate(Disp. Peligroso#s_os_0)	Disp. Peligroso#s_os_2	1_SHADOW_NPC,3,3
 
 1@os_b,137,107,0	script	Thick Wire#171_os_0	4_ENERGY_BLUE,{
 	.@id = atoi(replacestr(strnpcinfo(2),"171_os_",""));
 	'lock += 1;
 	disablenpc();
-	disablenpc instance_npcname("Dangerous-Looking Device#s_os_" + .@id);
+	disablenpc instance_npcname("Disp. Peligroso#s_os_" + .@id);
 	if ('lock < 3)
-		mapannounce 'map$,"Ridsh : The device hasn't turned off yet. Please take a look above for me.",bc_map,0xFF0000;
+		mapannounce 'map$,"Ridsh: El dispositivo todavía no se ha apagado. Por favor, échale un vistazo arriba por mí.",bc_map,0xFF0000;
 	else {
-		mapannounce 'map$,"Ridsh : Great! The road is open. Let's move along the railroad tracks!",bc_map,0xFF0000;
+		mapannounce 'map$,"¡Ridsh: Genial! La carretera está abierta. ¡Sigamos por las vías del tren!",bc_map,0xFF0000;
 		if ('seal_os == 2) {
 			'seal_os = 3;
 			donpcevent instance_npcname("#171_sealedos_control") + "::OnEvent03";
@@ -265,9 +265,9 @@ OnTouch:
 1@os_b,122,212,5	script	Dien#171_os_3	4_F_DIENE,{
 	cutin "ep162_dn01",2;
 	mes "[Dien]";
-	mes "Oh!";
-	mes "If you go to the right, I think you can go back on the railroad without having to break the door.";
-	npctalk "Dien : Oh! If you go to the right, I think you can go back on the railroad without having to break the door";
+	mes "¡Oh!";
+	mes "Si vas a la derecha, creo que puedes volver por el ferrocarril sin tener que romper la puerta.";
+	npctalk "Dien: ¡Oh! Si vas a la derecha, creo que puedes volver por el ferrocarril sin tener que romper la puerta";
 	if (!'unlocked)
 		donpcevent instance_npcname("#171_sealedos_control") + "::OnEvent04";
 	close3;
@@ -276,15 +276,15 @@ OnTouch:
 1@os_b,114,217,0	script	Cotnes#171_os_2	4_F_COATNEIS,{
 	cutin "ep162_ctn01",2;
 	mes "[Cotnes]";
-	mes "Oh, is this gate too hard?";
-	mes "It will take some time to break it~";
-	npctalk "Cotnes : Oh, is this gate too hard? It will take some time to break it.";
+	mes "Oh, ¿es esta puerta demasiado difícil?";
+	mes "Tomará algún tiempo romperlo~";
+	npctalk "Cotnes: Oh, ¿es esta puerta demasiado dura? Tomará algo de tiempo romperla.";
 	next;
 	cutin "ep162_dn01",2;
 	mes "[Dien]";
-	mes "Oh!";
-	mes "If you go to the right, I think you can go back on the railroad without having to break the door.";
-	npctalk "Dien : Oh! If you go to the right, I think you can go back on the railroad without having to break the door";
+	mes "¡Oh!";
+	mes "Si vas a la derecha, creo que puedes volver por el ferrocarril sin tener que romper la puerta.";
+	npctalk "Dien: ¡Oh! Si vas a la derecha, creo que puedes volver por el ferrocarril sin tener que romper la puerta";
 	if (!'unlocked)
 		donpcevent instance_npcname("#171_sealedos_control") + "::OnEvent04";
 	close3;
@@ -295,8 +295,8 @@ OnTouch:
 		end;
 	cutin "ep162_rds04",2;
 	mes "[Ridsh]";
-	mes "Argh!";
-	npctalk "Ridsh : Argh!";
+	mes "¡Argh!";
+	npctalk "Ridsh: ¡Argh!";
 	next;
 	.@est$ = instance_npcname("Est#171_os_0");
 	hideoffnpc .@est$;
@@ -308,72 +308,72 @@ OnTouch:
 	cutin "ep162_est01",2;
 	mes "[Est]";
 	mes "Oh...";
-	mes "I'm in a hurry, what are you doing here?";
-	npctalk "Est : I'm in a hurry, what are you doing here?",.@est$;
+	mes "Tengo prisa, ¿qué haces aquí?";
+	npctalk "Est: Tengo prisa, ¿qué estás haciendo aquí?",.@est$;
 	disablenpc instance_npcname("#171_sos_dummy_7");
 	next;
 	cutin "ep162_est02",2;
 	mes "[Est]";
-	mes "Please go back and enjoy your tea gracefully.";
-	npctalk "Est : Please go back and enjoy your tea gracefully.",.@est$;
+	mes "Por favor, vuelve y disfruta tu té con gracia.";
+	npctalk "Est: Por favor, regrese y disfrute de su té con gracia.",.@est$;
 	next;
 	cutin "ep162_rds02",2;
 	mes "[Ridsh]";
-	mes "Huh!";
-	mes "How did you sneak in here anyway?";
-	npctalk "Ridsh : Huh! How did you sneak in here anyway?";
+	mes "¡Eh!";
+	mes "¿Cómo lograste colarte aquí de todos modos?";
+	npctalk "Ridsh: ¡Eh! ¿Cómo te colaste aquí de todos modos?";
 	next;
 	cutin "ep162_est02",2;
 	mes "[Est]";
-	mes "This is only a surveillance routine.";
-	mes "If you close your eyes for a second, you may run into an accident.";
-	npctalk "Est : This is only a surveillance routine.",.@est$;
+	mes "Esto es solo una rutina de vigilancia.";
+	mes "Si cierras los ojos por un segundo, podrías tener un accidente.";
+	npctalk "Est: Esto es solo una rutina de vigilancia.",.@est$;
 	sleep2 2000;
-	npctalk "Est : If you close your eyes for a second, you may run into an accident.",.@est$;
+	npctalk "Est: Si cierras los ojos por un segundo, podrías tener un accidente.",.@est$;
 	next;
 	cutin "ep162_rds02",2;
 	mes "[Ridsh]";
-	mes "What makes you think we need your help?";
-	npctalk "Ridsh : What makes you think we need your help?";
+	mes "¿Qué te hace pensar que necesitamos tu ayuda?";
+	npctalk "Ridsh: ¿Qué te hace pensar que necesitamos tu ayuda?";
 	next;
 	cutin "ep162_est02",2;
 	mes "[Est]";
-	mes "Didn't you just did now?";
-	mes "I don't think I heard that wrong. Did I?";
+	mes "¿No lo hiciste justo ahora?";
+	mes "No creo que haya oído eso mal. ¿O sí?";
 	next;
 	disablenpc instance_npcname("Cotnes#171_os_2");
 	.@cot$ = instance_npcname("Cotnes#171_os_3");
 	hideoffnpc .@cot$;
 	cutin "ep162_ctn01",2;
 	mes "[Cotnes]";
-	mes "You two really~";
-	mes "Please stop fighting.";
-	npctalk "Cotnes : You two really~ Please stop fighting.",.@cot$;
+	mes "Ustedes dos realmente~";
+	mes "Por favor, deja de pelear.";
+	npctalk "Cotnes: Ustedes dos de verdad~ Por favor, dejen de pelear.",.@cot$;
 	next;
 	disablenpc instance_npcname("Dien#171_os_3");
 	.@dien$ = instance_npcname("Dien#171_os_4");
 	hideoffnpc .@dien$;
 	cutin "ep162_dn03",2;
 	mes "[Dien]";
-	mes "How do you always fight like that?";
-	npctalk "Dien : How do you always fight like that?",.@dien$;
+	mes "¿Cómo es que siempre peleas así?";
+	npctalk "Dien: ¿Cómo es que siempre peleas así?",.@dien$;
 	next;
 	cutin "ep162_ctn01",2;
 	mes "[Cotnes]";
-	mes "I'm so excited about this~ I'm getting old and I'm tired of fighting.";
-	npctalk "Cotnes : I'm so excited about this~ I'm getting old and I'm tired of fighting.",.@cot$;
+	mes "Estoy tan emocionado por esto~ Me estoy haciendo viejo y estoy cansado de luchar.";
+	npctalk "Cotnes: Estoy tan emocionado por esto~ Me estoy haciendo viejo y estoy cansado de luchar.",.@cot$;
 	next;
 	cutin "ep162_dn03",1;
 	mes "[Dien]";
-	mes "Is that so?";
-	npctalk "Dien : Is that so?",.@dien$;
+	mes "¿Es así?";
+	npctalk "Dien: ¿Es eso así?",.@dien$;
 	next;
 	cutin "ep162_ctn01",2;
 	mes "[Cotnes]";
-	mes "Yeah~";
-	mes "I'm tired of fighting, let's go back to work.";
-	mes "The road is open now.";
-	npctalk "Cotnes : Yeah~ I'm tired of fighting, let's go back to work. The road is open now.",.@cot$;
+	mes "Sí~";
+	mes "Estoy cansado de luchar, volvamos al trabajo.";
+	mes "La carretera está abierta ahora.";
+	npctalk "Cotnes: Sí~ Estoy cansado de luchar, volvamos al trabajo. La carretera está abierta ahora.",.@cot$;
 	close2;
 	cutin "",255;
 	if ('seal_os == 3) {
@@ -388,16 +388,16 @@ OnTouch:
 		end;
 	cutin "ep162_dn03",2;
 	mes "[Dien]";
-	mes "Finally..";
-	mes "If you cross this door...";
+	mes "Finalmente..";
+	mes "Si cruzas esta puerta...";
 	next;
 	cutin "ep162_est01",2;
 	mes "[Est]";
-	mes "Let's head back now before they gather more troops.";
+	mes "Volvamos ahora antes de que reúnan más tropas.";
 	next;
 	cutin "ep162_dn03",2;
 	mes "[Dien]";
-	mes "Excuse me.";
+	mes "Disculpe.";
 	next;
 	cutin "ep162_est01",2;
 	mes "[Est]";
@@ -405,33 +405,33 @@ OnTouch:
 	next;
 	cutin "ep162_rds01",2;
 	mes "[Ridsh]";
-	mes "Why?";
+	mes "¿Por qué?";
 	next;
 	cutin "ep162_dn03",2;
 	mes "[Dien]";
-	mes "Oh my, oh my!";
-	mes "What should we do!";
+	mes "¡Oh Dios mío, oh Dios mío!";
+	mes "¡Qué deberíamos hacer!";
 	next;
 	cutin "ep162_rds04",2;
 	mes "[Ridsh]";
-	mes "Why, what's going on?";
+	mes "¿Por qué, qué pasa?";
 	next;
 	cutin "ep162_dn03",2;
 	mes "[Dien]";
-	mes "I think I've left it.";
+	mes "Creo que lo he dejado.";
 	next;
 	cutin "ep162_rds01",2;
 	mes "[Ridsh]";
-	mes "Left what?";
+	mes "¿Izquierda qué?";
 	next;
 	cutin "ep162_dn03",2;
 	mes "[Dien]";
-	mes "My protection charm!";
-	mes "I get nervous if I don't have it with me.";
+	mes "¡Mi amuleto de protección!";
+	mes "Me pongo nervioso si no lo tengo conmigo.";
 	next;
 	cutin "ep162_rds04",2;
 	mes "[Ridsh]";
-	mes "You've been fine so far without it?!";
+	mes "¿Has estado bien hasta ahora sin ello?!";
 	next;
 	cutin "ep162_dn03",2;
 	mes "[Dien]";
@@ -439,38 +439,38 @@ OnTouch:
 	next;
 	cutin "ep162_rds01",2;
 	mes "[Ridsh]";
-	mes "Ah... Sorry..";
-	mes "Alright.";
+	mes "Ah... Lo siento..";
+	mes "Está bien.";
 	next;
 	mes "[Ridsh]";
-	mes "While we open the last door, would you mind going back to ^FF0000Clana Nemieri^000000?";
+	mes "Mientras abrimos la última puerta, ¿te importaría volver a ^FF0000Clana Nemieri^000000?";
 	next;
 	mes "[Ridsh]";
-	mes "I have to contact a few people anyway, and Dien won't go anywhere until she gets her protection charm.";
+	mes "De todos modos, tengo que contactar a algunas personas, y Dien no irá a ningún lado hasta que consiga su amuleto de protección.";
 	next;
 	mes "[Ridsh]";
-	mes "Sister, tell me where it is.";
+	mes "Hermana, dime dónde está.";
 	next;
 	cutin "ep162_dn02",2;
 	mes "[Dien]";
-	mes "Oh!";
-	mes "Thank you so much for that";
+	mes "¡Oh!";
+	mes "Muchas gracias por eso";
 	next;
 	mes "[Dien]";
-	mes "It's hard for me to get it back because it's far...";
-	mes "Please do me a favor.";
+	mes "Me cuesta recuperarlo porque está lejos...";
+	mes "Por favor, hazme un favor.";
 	next;
 	cutin "ep162_dn01",2;
 	mes "[Dien]";
-	mes "^FF0000Go back to my room and look for a chest on the left side of the window, near a vase.";
+	mes "Vuelve a mi habitación y busca un cofre en el lado izquierdo de la ventana, cerca de un jarrón.";
 	next;
 	mes "[Dien]";
-	mes "It should be easy to get since we're here.";
+	mes "Debería ser fácil de conseguir ya que estamos aquí.";
 	next;
 	cutin "ep162_rds05",2;
 	mes "[Ridsh]";
-	mes "Oh!";
-	mes "Shouldn't we tell them where we are?";
+	mes "¡Oh!";
+	mes "¿No deberíamos decirles dónde estamos?";
 	if (isbegin_quest(11600) == 1) {
 		completequest 11600;
 		setquest 11601;
@@ -489,22 +489,22 @@ OnInstanceInit:
 1@os_b,260,363,5	script	Cotnes#171_os_4	4_F_COATNEIS,{
 	cutin "ep162_ctn01",2;
 	mes "[Cotnes]";
-	mes "It's good sometimes to take a quick walk like this~";
+	mes "A veces es bueno dar un paseo rápido como este~";
 	close3;
 }
 
 1@os_b,262,362,4	script	Est#171_os_1	4_F_ESTLOVELOY,{
 	cutin "ep162_est01",2;
 	mes "[Est]";
-	mes "I eager to explore the area beyond here.";
+	mes "Estoy ansioso por explorar el área más allá de aquí.";
 	close3;
 }
 
 1@os_b,261,358,3	script	Ridsh#171_os_3	4_F_LEEDSH,{
 	cutin "ep162_rds01",2;
 	mes "[Ridsh]";
-	mes "I'm tired!";
-	mes "I want to go home.";
+	mes "¡Estoy cansado!";
+	mes "Quiero ir a casa.";
 	close3;
 }
 
@@ -524,8 +524,8 @@ OnTouch:
 		if (!'unlocked) {
 			cutin "ep162_dn01",2;
 			mes "[Dien]";
-			mes "It would be better to just go around the door.";
-			npctalk "Dien : It would be better to just go around the door.",instance_npcname("Dien#171_os_4"),bc_map;
+			mes "Sería mejor simplemente rodear la puerta.";
+			npctalk "Dien: Sería mejor simplemente rodear la puerta.",instance_npcname("Dien#171_os_4"),bc_map;
 			close2;
 			cutin "",255;
 		}

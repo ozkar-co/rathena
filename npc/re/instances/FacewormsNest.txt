@@ -11,67 +11,67 @@
 // Timeless Item Quests
 // The Owner Of Old Ring
 //============================================================
-payon,157,54,5	script	An Old Woman#pa0829	8_F_GRANDMOTHER,{
+payon,157,54,5	script	Una anciana#pa0829	8_F_GRANDMOTHER,{
 	if (!checkweight(1201,1)) {
-		mes "You have too many kind of belongings. Let's try again after reducing the kind of items.";
+		mes "Tienes demasiados tipos de pertenencias. Intentemos de nuevo después de reducir la cantidad de tipos de artículos.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "Your belongings are too heavy to continue. Let's try again after reducing the weight.";
+		mes "Tus pertenencias son demasiado pesadas para continuar. Intentemos de nuevo después de reducir el peso.";
 		close;
 	}
 	if (BaseLevel < 140) {
 		mes "[Jeum-sun]";
-		mes "I am still living in the memory. Make more memories...";
+		mes "Todavía estoy viviendo en la memoria. Haz más recuerdos...";
 		next;
 		mes "[Jeum-sun]";
-		mes "Oh are you level 140 yet? I won't talk to any weak adventurers.";
+		mes "Oh, ¿ya eres nivel 140? No hablaré con aventureros débiles.";
 		close;
 	}
 	switch( checkquest(12326,PLAYTIME) ) {
 	case -1:
 		mes "[Jeum-sun]";
-		mes "When I was a young girl many years ago there was a man who I had crush on. I didn't know to tell him how I felt...";
+		mes "Cuando era una niña joven hace muchos años, había un hombre del que estaba enamorada. No sabía cómo decirle lo que sentía...";
 		next;
 		mes "[Jeum-sun]";
-		mes "I used to tease his Peco Peco and wanted him to notice that I was interested. This went on and on for a while.";
+		mes "Solía burlarme de su Peco Peco y quería que él notara que yo estaba interesado. Esto continuó durante un tiempo.";
 		next;
 		mes "[Jeum-sun]";
-		mes "Then we started dating somehow. It's still embarrasing to talk about it.";
+		mes "Entonces de alguna manera empezamos a salir. Todavía es embarazoso hablar de ello.";
 		next;
 		mes "[Jeum-sun]";
-		mes "Anyway, we got married when we became old enough to marry. He used to say sorry for not being able to afford to buy a ring for me.";
+		mes "De todos modos, nos casamos cuando tuvimos la edad suficiente para casarnos. Él solía pedir perdón por no poder permitirse comprarme un anillo.";
 		next;
 		mes "[Jeum-sun]";
-		mes "It has been 40 years since we were married and he still says ^0000ff'Darling~ Do you want to have a ring?'^000000.";
+		mes "Han pasado 40 años desde que nos casamos y él todavía dice 'Cariño~ ¿Quieres tener un anillo?'";
 		next;
 		mes "[Jeum-sun]";
-		mes "I told him.. What good is a ring for an old lady?";
+		mes "Le dije.. ¿De qué sirve un anillo para una anciana?";
 		next;
 		mes "[Jeum-sun]";
-		mes "I should have stopped him. I still remember his face early.";
+		mes "Debería haberlo detenido. Todavía recuerdo su rostro temprano.";
 		next;
-		select("What happened to him?");
+		select("¿Qué le pasó?");
 		mes "[Jeum-sun]";
-		mes "He had not came back since he left home to buy a ring.";
+		mes "No había regresado desde que salió de casa para comprar un anillo.";
 		next;
-		mes "^0000ffThe old lady turned her face down with reddened eyes.^000000";
+		mes "La anciana bajó la cara con los ojos enrojecidos.";
 		if (countitem(6650)) {// Shabby_Ring
 			next;
-			if (select("Stop talking.:Show the ring from the Faceworm's Nest.") == 2) {
+			if (select("Deja de hablar.:Muestra el anillo del Nido del Gusano Facial.") == 2) {
 				mes "[Jeum-sun]";
-				mes "What about this ring?";
+				mes "¿Qué hay de este anillo?";
 				next;
 				mes "[Jeum-sun]";
-				mes "Oh... Darling~";
+				mes "Oh... Cariño~";
 				next;
-				mes "^0000ffThe lady read an inscription inside the ring and started weeping.";
-				mes "[Jeum-sun, my darling flower]^000000";
+				mes "La dama leyó una inscripción dentro del anillo y comenzó a llorar.";
+				mes "[Jeum-sun, mi querida flor]^000000";
 				next;
-				mes "^0000ffYou sense a warm energy emanating. Maybe this is the wish of the man who made this ring.^000000";
+				mes "Sientes que emana una energía cálida. Tal vez este sea el deseo del hombre que hizo este anillo.";
 				specialeffect EF_SPHERE;
 				next;
-				mes "The warm energy has inspired you with strength.";
+				mes "La energía cálida te ha inspirado con fuerza.";
 				delitem 6650,1;// Shabby_Ring
 				setquest 12326;// The owner of old ring
 				getexp 70000,55000;
@@ -80,10 +80,10 @@ payon,157,54,5	script	An Old Woman#pa0829	8_F_GRANDMOTHER,{
 		close;
 	case 0:
 	case 1:
-		mes "The lady keeps crying over and over holding a ring. It seems to be no use talking to her right now.";
+		mes "La señora sigue llorando una y otra vez mientras sostiene un anillo. Parece que hablar con ella en este momento no sirve de nada.";
 		close;
 	case 2:
-		mes "Sadly, this woman does not seem to remember the past because of abrupt emotional changes. Let's talk carefully and listen to her story.";
+		mes "Tristemente, esta mujer no parece recordar el pasado debido a cambios emocionales abruptos. Hablemos con cuidado y escuchemos su historia.";
 		erasequest 12326;
 		close;
 	}
@@ -93,52 +93,52 @@ payon,157,54,5	script	An Old Woman#pa0829	8_F_GRANDMOTHER,{
 //============================================================
 payon,161,54,3	script	Exotic Merchant#pa0829	4W_M_03,{
 	if (!checkweight(1201,1)) {
-		mes "You have too many types of belongings. Let's try again after reducing the types of items.";
+		mes "Tienes demasiados tipos de pertenencias. Intentemos de nuevo después de reducir los tipos de objetos.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "Your belongings are too heavy to continue. Let's try again after reducing the weight.";
+		mes "Tus pertenencias son demasiado pesadas para continuar. Intentemos de nuevo después de reducir el peso.";
 		close;
 	}
 	if (BaseLevel < 140) {
 		mes "[Sergio]";
-		mes "Fortune or fame is not important. The most important thing is family.";
+		mes "La fortuna o la fama no son importantes. Lo más importante es la familia.";
 		next;
 		mes "[Sergio]";
-		mes "Are you at least level 140 yet?";
+		mes "¿Ya estás al menos en el nivel 140?";
 		close;
 	}
 	switch( checkquest(12327,PLAYTIME) ) {
 	case -1:
 		mes "[Sergio]";
-		mes "I have a blurry memory of when I used to travel with my father's armed-merchant group.";
+		mes "Tengo un recuerdo borroso de cuando solía viajar con el grupo armado de comerciantes de mi padre.";
 		next;
 		mes "[Sergio]";
-		mes "I vaguely remember everyone of the group were scattered after being attacked by a giant snake-like creature.";
+		mes "Recuerdo vagamente que todos del grupo se dispersaron después de ser atacados por una criatura gigante parecida a una serpiente.";
 		next;
 		mes "[Sergio]";
-		mes "I had lost my family at that time. I do not clearly remember even their faces.";
+		mes "Había perdido a mi familia en ese momento. Ni siquiera recuerdo claramente sus rostros.";
 		next;
 		mes "[Sergio]";
-		mes "Now I've made my own armed-merchant group and got my life back. But the memory of my past keeps haunting me.";
+		mes "Ahora he creado mi propio grupo de comerciantes armados y he recuperado mi vida. Pero el recuerdo de mi pasado sigue persiguiéndome.";
 		next;
 		mes "[Sergio]";
-		mes "I just stopped by this town to possibly find a record of my family and the armed-merchant group but so far I've found nothing.";
+		mes "Solo pasé por este pueblo para posiblemente encontrar un registro de mi familia y del grupo de comerciantes armados, pero hasta ahora no he encontrado nada.";
 		if (countitem(6652)) {
 			next;
-			if (select("Stop talking.:Show him the Old Photo Album") == 2) {
+			if (select("Deja de hablar.:Muéstrale el álbum de fotos antiguo") == 2) {
 				mes "[Sergio]";
-				mes "Yes! I remembered. This is the one who used to work for my father's armed-merchant group.";
+				mes "¡Sí! Lo recordé. Este es el que solía trabajar para el grupo de comerciantes armados de mi padre.";
 				next;
 				mes "[Sergio]";
-				mes "Oh my... There are other pictures here too...";
+				mes "Oh Dios mío... Hay otras fotos aquí también...";
 				next;
-				mes "^0000ffA smile of lonely satisfaction spreads over the face of Sergio while looking at a photo album.^000000";
+				mes "Una sonrisa de satisfacción solitaria se extiende por el rostro de Sergio mientras mira un álbum de fotos.";
 				next;
-				mes "^0000ffA gentle energy surrounds Sergio.^000000";
+				mes "Una energía suave rodea a Sergio.";
 				specialeffect EF_SPHERE;
 				next;
-				mes "You are touched by seeing the satisfaction on Sergio's face.";
+				mes "Te conmueve ver la satisfacción en el rostro de Sergio.";
 				delitem 6652,1;// Aged_Photo_Album
 				setquest 12327;// The memory of old photo album
 				getexp 70000,55000;
@@ -147,10 +147,10 @@ payon,161,54,3	script	Exotic Merchant#pa0829	4W_M_03,{
 		close;
 	case 0:
 	case 1:
-		mes "Sergio keeps looking at the photo album. Let's leave him alone.";
+		mes "Sergio sigue mirando el álbum de fotos. Dejémoslo solo.";
 		close;
 	case 2:
-		mes "You can talk to Sergio again when you pick up a new photo album from the Faceworm's Nest.";
+		mes "Puedes hablar con Sergio de nuevo cuando recojas un nuevo álbum de fotos en el Nido del Gusano Facial.";
 		erasequest 12327;
 		close;
 	}
@@ -160,53 +160,53 @@ payon,161,54,3	script	Exotic Merchant#pa0829	4W_M_03,{
 //============================================================
 payon,161,50,1	script	Strong Looking Man#pa829	4_M_ORIENT01,{
 	if (!checkweight(1201,1)) {
-		mes "You have too many types of belongings. Let's try again after reducing the types of items.";
+		mes "Tienes demasiados tipos de pertenencias. Intentemos de nuevo después de reducir los tipos de objetos.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "Your belongings are too heavy to continue. Let's try again after reducing the weight.";
+		mes "Tus pertenencias son demasiado pesadas para continuar. Intentemos de nuevo después de reducir el peso.";
 		close;
 	}
 	if (BaseLevel < 140) {
 		mes "[Dol-Seoi]";
-		mes "What can I do for you?";
+		mes "¿Qué puedo hacer por usted?";
 		next;
 		mes "[Dol-Seoi]";
-		mes "Are you at least level 140 yet?";
+		mes "¿Ya estás al menos en el nivel 140?";
 		close;
 	}
 	switch( checkquest(12328,PLAYTIME) ) {
 	case -1:
 		mes "[Dol-Seoi]";
-		mes "I used to be a servant to a very wealthy lady. She was always kind to me but she suffered from a severe cough that wouldn't go away unless she took a special pill.";
+		mes "Solía ser sirviente de una dama muy adinerada. Siempre fue amable conmigo, pero sufría de una tos severa que no desaparecía a menos que tomara una píldora especial.";
 		next;
 		mes "[Dol-Seoi]";
-		mes "I used to get the pill from a group of armed-merchants but I heard that they were attacked by a snake and that's when I couldn't get any more pills.";
+		mes "Solía obtener la pastilla de un grupo de comerciantes armados, pero escuché que fueron atacados por una serpiente y fue entonces cuando ya no pude conseguir más pastillas.";
 		next;
 		mes "[Dol-Seoi]";
-		mes "I searched everywhere but no one could get that pill for me so eventually my lady passed away. If it wasn't for that slithering...";
+		mes "Busqué por todas partes, pero nadie pudo conseguir esa pastilla para mí, así que eventualmente mi mujer falleció. Si no fuera por ese reptil...";
 		next;
-		select("Do you want to revenge?");
+		select("¿Quieres vengarte?");
 		mes "[Dol-Seoi]";
-		mes "Well...";
+		mes "Bueno...";
 		next;
 		mes "[Dol-Seoi]";
-		mes "Yes... But, I have nothing to do with that snake. I am just a worthless servant who once served for my lady.";
+		mes "Sí... Pero, no tengo nada que ver con esa serpiente. Solo soy un sirviente inútil que una vez sirvió a mi señora.";
 		next;
-		mes "^0000ffYou catch a glimpse of complicated rage and sorrow in his eyes.^000000";
+		mes "Atrapás un vistazo de ira y tristeza complicadas en sus ojos.";
 		if (countitem(6653)) {
 			next;
-			if (select("Stop talking.:Show him the Old Pill.") == 2) {
+			if (select("Deja de hablar.:Muéstrale la Vieja Píldora.") == 2) {
 				mes "[Dol-Seoi]";
-				mes "Wait! Where did you get this?";
+				mes "¡Espera! ¿De dónde sacaste esto?";
 				next;
-				select("I killed a snake...");
+				select("Maté a una serpiente...");
 				mes "[Dol-Seoi]";
-				mes "This pill... My lady, if I had this pill...";
+				mes "Esta pastilla... Mi dama, si tuviera esta pastilla...";
 				next;
-				mes "^0000ffHe begins to weep like a wounded Muka. She must have meant a lot to him...^000000";
+				mes "^0000ffÉl empieza a llorar como un Muka herido. Debe haber significado mucho para él...^000000";
 				next;
-				mes "^0000ffI feel gentle energy around Dol-Seoi.^000000";
+				mes "Siento una energía suave alrededor de Dol-Seoi.";
 				specialeffect EF_SPHERE;
 				delitem 6653,1;// Aged_Tablet
 				setquest 12328;// Dol-Seoi's Sorrow
@@ -216,10 +216,10 @@ payon,161,50,1	script	Strong Looking Man#pa829	4_M_ORIENT01,{
 		close;
 	case 0:
 	case 1:
-		mes "Dol-Seoi is standing absent-mindedly clutching the Old Pill. Let's leave him alone now.";
+		mes "Dol-Seoi está de pie, distraído, aferrándose a la Vieja Píldora. Dejémoslo solo ahora.";
 		close;
 	case 2:
-		mes "You can talk to Dol-Seoi again if you get another Old Pill from the Faceworm's Nest.";
+		mes "Puedes hablar con Dol-Seoi de nuevo si consigues otra Píldora Vieja del Nido del Gusano Facial.";
 		erasequest 12328;
 		close;
 	}
@@ -227,13 +227,13 @@ payon,161,50,1	script	Strong Looking Man#pa829	4_M_ORIENT01,{
 
 // Keaton's Bracelet
 //============================================================
-payon,139,68,4	script	A dreary man#pa0829	4_M_NFDEADMAN,{
+payon,139,68,4	script	Hombre sombrio#pa0829	4_M_NFDEADMAN,{
 	if (!checkweight(1201,1)) {
-		mes "You have too many types of belongings. Let's try again after reducing the types of items.";
+		mes "Tienes demasiados tipos de pertenencias. Intentemos de nuevo después de reducir los tipos de objetos.";
 		close;
 	}
 	if (MaxWeight - Weight < 1000) {
-		mes "Your belongings are too heavy to continue. Let's try again after reducing the weight.";
+		mes "Tus pertenencias son demasiado pesadas para continuar. Intentemos de nuevo después de reducir el peso.";
 		close;
 	}
 	if (BaseLevel < 140) {
@@ -241,35 +241,35 @@ payon,139,68,4	script	A dreary man#pa0829	4_M_NFDEADMAN,{
 		mes "...";
 		next;
 		mes "[Keaton]";
-		mes "Unless you're level 140, I won't have a real conversation with you.";
+		mes "A menos que tengas nivel 140, no tendré una conversación real contigo.";
 		close;
 	}
 	switch( checkquest(12329,PLAYTIME) ) {
 	case -1:
-		mes "^0000ffIt looks like a dead soul but you don't feel maliciousness from it. His thoughts have been delivered piece by piece so it isn't easy to understand.^000000";
+		mes "Parece un alma muerta, pero no sientes malicia de ella. Sus pensamientos han sido entregados pedazo por pedazo, así que no es fácil de entender.";
 		next;
 		mes "^999999[Keaton]";
-		mes "Keaton... Not good at speaking.^000000";
+		mes "Keaton... No es bueno hablando.";
 		next;
 		mes "^999999[Keaton]";
-		mes "Keaton has died long time ago. Keaton is not bad.^000000";
+		mes "Keaton murió hace mucho tiempo. Keaton no es malo.";
 		next;
 		mes "^999999[Keaton]";
-		mes "Keaton... Need bracelet, that is important. Keaton's friend gave the bracelet.^000000";
+		mes "Keaton... Necesita la pulsera, eso es importante. El amigo de Keaton dio la pulsera.";
 		next;
 		mes "^999999[Keaton]";
-		mes "Keaton, will go after a snake to find a bracelet. The bad snake killed keaton.^000000";
+		mes "Keaton irá tras una serpiente para encontrar una pulsera. La serpiente mala mató a Keaton.";
 		if (countitem(6651)) {
 			next;
-			if (select("Stop talking.:Show him the Rusty Bracelet.") == 2) {
+			if (select("Deja de hablar.:Muéstrale la Pulsera Oxidada.") == 2) {
 				mes "^999999[Keaton]";
-				mes "It is the bracelet of Keaton!!^000000";
+				mes "¡Es la pulsera de Keaton!!^000000";
 				specialeffect EF_MAPPILLAR2;
 				next;
 				mes "^999999[Keaton]";
-				mes "Keaton...glad. Defeat bad snake!!^000000";
+				mes "Keaton... contento. ¡Derrota a la serpiente mala!!^000000";
 				next;
-				mes "^0000ffKeaton seems to shine brighter.^000000";
+				mes "^0000ffParece que Keaton brilla más.^000000";
 				delitem 6651,1;// Rusted_Bracalet
 				setquest 12329;// Keaton's Bracelet
 				getexp 70000,55000;
@@ -278,10 +278,10 @@ payon,139,68,4	script	A dreary man#pa0829	4_M_NFDEADMAN,{
 		close;
 	case 0:
 	case 1:
-		mes "Keaton's soul seems to be smiling. Best to give him whatever peace he can have for now.";
+		mes "El alma de Keaton parece estar sonriendo. Es mejor darle la paz que pueda tener por ahora.";
 		close;
 	case 2:
-		mes "Keaton is very sad maybe it is because the bracelet was broken. Bring him any other Rusty Bracelets found in the Faceworm's Nest.";
+		mes "Keaton está muy triste, tal vez sea porque se rompió la pulsera. Tráele cualquier otra Pulsera Oxidada que encuentres en el Nido del Gusano Facial.";
 		erasequest 12329;
 		close;
 	}
@@ -290,22 +290,22 @@ payon,139,68,4	script	A dreary man#pa0829	4_M_NFDEADMAN,{
 dali,83,67,5	script	Old Sign#1	4_BOARD3,{
 	.@face_name$ = $120719_str_face$;
 	.@face_timer  = $120719_num_face;
-	.@face_member = $120903_num_face;
+	.@face_miembro = $120903_num_face;
 	.@time_m = .@face_timer / 60;
 	.@time_s = .@face_timer - (.@time_m * 60);
 	if (.@face_name$ == "") {
-		mes "There's no sign because no one updates the record.";// Custom text
+		mes "No hay señal porque nadie actualiza el registro.";// Custom text
 		close;
 	}
 	if (.@face_timer < 60)
 		.@time_txt$ = callfunc( "F_InsertPlural", .@time_s, "Second" );
 	else
 		.@time_txt$ = callfunc( "F_InsertPlural", .@time_m, "Minute" ) + " " + callfunc( "F_InsertPlural", .@time_s, "Second" );
-	if (.@face_member > 0)
-		.@string$ =  " with ^ff0044" + .@face_member + " party " + ( .@face_member > 1 ? "members" : "members" )  + "^000000";
-	mes "-- Faceworm's Nest Records --";
-	mes "Best time belongs to adventurer ^ff0044" + .@face_name$ + "^000000" + .@string$ + ".";
-	mes "Current record time is ^0000ff" + .@time_txt$ + "^000000.";
+	if (.@face_miembro > 0)
+		.@string$ =  "con ^ff0044" + .@face_miembro + "fiesta" + ( .@face_miembro > 1 ? "miembros" : "miembros" )  + "^000000";
+	mes "-- Discos Nido de Gusano Facial --";
+	mes "El mejor tiempo pertenece al aventurero ^ff0044" + .@face_name$ + "^000000" + .@string$ + ".";
+	mes "El tiempo récord actual es ^0000ff" + .@time_txt$ + "^000000.";
 	close;
 
 OnInit:
@@ -320,24 +320,24 @@ OnInit:
 
 dali,80,60,4	script	Magic Scholar	4_M_SAGE_C,{
 	if (BaseLevel < 140) {
-		mes "[Magic Scholar]";
-		mes "You are not qualified enough to enter here. How about visiting other places until you become level 140.";
+		mes "[Erudito Mágico]";
+		mes "No estás lo suficientemente calificado para entrar aquí. ¿Qué tal si visitas otros lugares hasta que alcances el nivel 140?";
 		close;
 	}
 	.@party_id = getcharid(1);
 	.@md_name$ = "Faceworm's Nest";
 	if (.@party_id < 1) {
-		mes "[Magic Scholar]";
-		mes "You don't have a party? Please come back again after creating a party even if you've come alone.";
+		mes "[Erudito Mágico]";
+		mes "¿No tienes un grupo? Por favor, vuelve después de crear un grupo, incluso si has venido solo.";
 		close;
 	}
 	switch( checkquest(12325,PLAYTIME) ) {
 	case -1:
 		if (is_party_leader() == true) {
-			mes "[Magic Scholar]";
-			mes "What can I do for you?";
+			mes "[Erudito Mágico]";
+			mes "¿Qué puedo hacer por usted?";
 			next;
-			switch( select("Reserve Faceworm's Nest:What are you doing here?:Stop Talking.") ) {
+			switch( select("Reserva el Nido de Faceworm: ¿Qué estás haciendo aquí?: Deja de hablar.") ) {
 			case 1:
 				switch( instance_create(.@md_name$) ) {
 				case -3:
@@ -346,44 +346,44 @@ dali,80,60,4	script	Magic Scholar	4_M_SAGE_C,{
 				case -4:
 				case -2:
 				case -1:
-					mes "[Magic Scholar]";
-					mes "Oops, my hands are slip off. It is required to activate the craks again.";
+					mes "[Erudito Mágico]";
+					mes "Ups, mis manos se resbalaron. Es necesario activar los frenos nuevamente.";
 					close;
 				}
-				mes "[Magic Scholar]";
-				mes "The spaces are under control.";
-				mes "Please wait for a minute.";
+				mes "[Erudito Mágico]";
+				mes "Los espacios están bajo control.";
+				mes "Por favor espera un minuto.";
 				close;
 			case 2:
 				break;
 			case 3:
-				mes "[Magic Scholar]";
-				mes "Okay, I got it. Please come back again if you change your mind.";
+				mes "[Erudito Mágico]";
+				mes "Está bien, lo entiendo. Por favor, vuelve si cambias de opinión.";
 				close;
 			}
 		}
-		mes "[Magic Scholar]";
-		mes "I am researching the dimensional cracks in space here.";
+		mes "[Erudito Mágico]";
+		mes "Estoy investigando las grietas dimensionales en el espacio aquí.";
 		next;
-		mes "[Magic Scholar]";
-		mes "My research is to stabilize the space here with magic to utilize it for dimensional travel.";
+		mes "[Erudito Mágico]";
+		mes "Mi investigación es estabilizar el espacio aquí con magia para utilizarlo en viajes dimensionales.";
 		next;
-		mes "[Magic Scholar]";
-		mes "This particular crack in space goes to a memory of the past. Many adventurers have been in there but no one will tell me what is in there...";
+		mes "[Erudito Mágico]";
+		mes "Esta grieta particular en el espacio conduce a un recuerdo del pasado. Muchos aventureros han estado allí, pero nadie me dirá qué hay allí...";
 		next;
-		mes "[Magic Scholar]";
-		mes "And there's this strange sign here that records names and times on it which I can only assume belongs to those adventurers.";
+		mes "[Erudito Mágico]";
+		mes "Y hay este extraño cartel aquí que registra nombres y horarios en él, que solo puedo suponer que pertenece a esos aventureros.";
 		next;
-		mes "[Magic Scholar]";
-		mes "Anyways, I can activate the passage for you if you're a party leader.";
+		mes "[Erudito Mágico]";
+		mes "De todos modos, puedo activar el pasaje para ti si eres líder del grupo.";
 		close;
 	case 0:
 	case 1:
-		mes "[Magic Scholar]";
-		mes "The crack in time is not safe enough to pass back and forth. Please come back again if the after effect timer has passed.";
+		mes "[Erudito Mágico]";
+		mes "La grieta en el tiempo no es lo suficientemente segura para pasar de un lado a otro. Por favor, regresa si el temporizador de efectos posteriores ha pasado.";
 		close;
 	case 2:
-		mes "^0000ffThe trace of dimensional space travelling has disappeared. You can now move between dimensions.^000000";
+		mes "^0000ffLa huella del viaje a través del espacio dimensional ha desaparecido. Ahora puedes moverte entre dimensiones.^000000";
 		erasequest 12325;
 		close;
 	}
@@ -391,45 +391,45 @@ dali,80,60,4	script	Magic Scholar	4_M_SAGE_C,{
 
 dali,72,55,4	script	Interdimensional Device	CLEAR_NPC,{
 	if (BaseLevel < 140) {
-		mes "[Interdimensional Device]";
-		mes "Your power level is not high enough to travel the space. Please come back again when you reach at least level 140.";
+		mes "[Dispositivo Interdimensional]";
+		mes "Tu nivel de poder no es lo suficientemente alto para viajar por el espacio. Por favor, vuelve cuando alcances al menos el nivel 140.";
 		close;
 	}
 	.@party_id = getcharid(1);
 	.@md_name$ = "Faceworm's Nest";
 	if (.@party_id < 1) {
-		mes "[Interdimensional Device]";
-		mes "No party? Please come back again after creating a party even if you've come alone.";
+		mes "[Dispositivo Interdimensional]";
+		mes "¿No hay grupo? Por favor, vuelve después de crear un grupo, incluso si has venido solo.";
 		close;
 	}
 	switch( checkquest(12325,PLAYTIME) ) {
 	case -1:
 		switch( instance_enter(.@md_name$) ) {
 		case IE_OTHER:
-			mes "[Interdimensional Device]";
-			mes "An unknown error has occurred.";
+			mes "[Dispositivo Interdimensional]";
+			mes "Ocurrió un error desconocido.";
 			close;
 		case IE_NOINSTANCE:
-			mes "[Interdimensional Device]";
-			mes "The passage for space travel is not activated yet.";
+			mes "[Dispositivo Interdimensional]";
+			mes "El pasaje para viajar al espacio aún no está activado.";
 			close;
 		case IE_NOMEMBER:// Custom text
-			mes "[Interdimensional Device]";
-			mes "You are not allowed to access the device.";
+			mes "[Dispositivo Interdimensional]";
+			mes "No se le permite acceder al dispositivo.";
 			close;
 		case IE_OK:
-			mapannounce "dali", getpartyname(.@party_id) + " party's party member " + strcharinfo(0) + " enters " + .@md_name$ + ".",bc_map,"0x00ff99";
+			mapannounce "dali", getpartyname(.@party_id) + "miembro del grupo del grupo" + strcharinfo(0) + "entra" + .@md_name$ + ".",bc_map,"0x00ff99";
 			setquest 12325;// Faceworm's Nest after-effects
 			//warp "1@face",112,374;
 			end;
 		}
 	case 0:
 	case 1:
-		mes "[Interdimensional Device]";
-		mes "Traces of recent space travel have been detected. Access is denied.";
+		mes "[Dispositivo Interdimensional]";
+		mes "Se han detectado rastros de viajes espaciales recientes. El acceso está denegado.";
 		close;
 	case 2:
-		mes "^0000ffThe trace of dimensional space travelling has disappeared. You can now move between dimensions.^000000";
+		mes "^0000ffLa huella del viaje a través del espacio dimensional ha desaparecido. Ahora puedes moverte entre dimensiones.^000000";
 		erasequest 12325;
 		close;
 	}
@@ -441,34 +441,34 @@ dali,72,55,4	script	Interdimensional Device	CLEAR_NPC,{
 1@face,110,348,6	script	Chaos#0	4_M_CHAOS,{
 	cutin "h_chaos01",2;
 	if (is_party_leader() == false) {
-		mes "[Chaos]";
-		mes "I do not know what this is about, but I'm talking to your leader so please wait for a while ok?";
+		mes "[Caos]";
+		mes "No sé de qué se trata esto, pero estoy hablando con tu líder, así que por favor espera un momento, ¿ok?";
 		close2;
 		cutin "",255;
 		end;
 	}
 	.@account_id = getcharid(3);
 	.@player_name$ = strcharinfo(0);
-	mes "[Chaos]";
-	mes "Really? I didn't know that a bounty hunter was coming here.";
-	npctalk "Chaos: Really? I didn't know that a bounty hunter was coming here.";
+	mes "[Caos]";
+	mes "¿De verdad? No sabía que un cazarrecompensas venía aquí.";
+	npctalk "Caos: ¿De verdad? No sabía que un cazarrecompensas iba a venir aquí.";
 	next;
-	select("Wait! It's a misunderstanding.");
+	select("¡Espera! Es un malentendido.");
 	cutin "",255;
 	mes "[" + .@player_name$ + "]";
-	mes "No! I think you're mistaken! We are not bounty hunters...";
-	unittalk .@account_id, .@player_name$ + ": No! I think you're mistaken! We are not bounty hunters...";
+	mes "¡No! ¡Creo que estás equivocado! No somos cazarrecompensas...";
+	unittalk .@account_id, .@player_name$ + ": ¡No! ¡Creo que estás equivocado! No somos cazarrecompensas...";
 	next;
 	cutin "h_chaos01",2;
-	mes "[Chaos]";
-	mes "No, No need to make an excuse... The faceworm belongs to nobody.";
-	npctalk "Chaos: No, No need to make an excuse... The faceworm belongs to nobody.";
+	mes "[Caos]";
+	mes "No, no hay necesidad de inventar una excusa... El gusano de cara no pertenece a nadie.";
+	npctalk "Caos: No, no hay necesidad de dar una excusa... El gusano de cara no pertenece a nadie.";
 	next;
-	select("Faceworm?");
+	select("¿Gusano de cara?");
 	cutin "",255;
 	mes "[" + .@player_name$ + "]";
-	mes "Faceworm? I've never heard about it.";
-	unittalk .@account_id, .@player_name$ + ": Faceworm? I've never heard about it.";
+	mes "¿Faceworm? Nunca había oído hablar de ello.";
+	unittalk .@account_id, .@player_name$ + ": ¿Gusano de cara? Nunca había oído hablar de eso.";
 	close2;
 	donpcevent instance_npcname("Chaos#01") + "::OnStart";
 	end;
@@ -482,30 +482,30 @@ OnStart:
 	hideoffnpc instance_npcname("Chaos#01");
 	hideonnpc instance_npcname("Chaos#0");
 	sleep 5000;
-	npctalk "Chaos: Hahaha, you really never heard about it? Faceworm is the name of a monster which has recently showed up in this area.";
+	npctalk "Caos: Jajaja, ¿realmente nunca habías oído hablar de ello? Faceworm es el nombre de un monstruo que ha aparecido recientemente en esta zona.";
 	sleep 5000;
-	npctalk "Chaos: I don't care. I would not care as long as you don't disturb me.";
+	npctalk "Caos: No me importa. No me importaría mientras no me molestes.";
 	sleep 5000;
-	npctalk "Iris: Ah~ A gentle breeze~", .@iris_name$;
+	npctalk "Iris: Ah~ Una brisa suave~", .@iris_name$;
 	sleep 3000;
-	npctalk "Iris: Hehe, the weather has been great. I'm so happy~", .@iris_name$;
+	npctalk "Iris: Jeje, el clima ha sido genial. ¡Estoy tan feliz~", .@iris_name$;
 	sleep 3000;
-	npctalk "Iris: How about you Chaos?", .@iris_name$;
+	npctalk "Iris: ¿Y tú, Chaos?", .@iris_name$;
 	sleep 3000;
-	npctalk "Chaos: It will only be for the time being.";
+	npctalk "Caos: Solo será por el momento.";
 	sleep 3000;
-	npctalk "Chaos: A black wind has started blowing.";
+	npctalk "Caos: Un viento negro ha comenzado a soplar.";
 	sleep 4000;
-	npctalk "Chaos: Iris! I feel like faceworms are around here. Maybe, the queen's nest is in the deepest side of this forest!";
+	npctalk "Caos: ¡Iris! Siento que hay gusanos de cara por aquí. ¡Tal vez, el nido de la reina esté en la parte más profunda de este bosque!";
 	sleep 5000;
-	npctalk "Iris: Ahah~ Let's take care of it as always like usual ok?", .@iris_name$;
+	npctalk "Iris: Ahah~ Vamos a encargarnos de ello como siempre, ¿vale?", .@iris_name$;
 	sleep 3000;
-	npctalk "Chaos: Yes, let's take care of it and go back. Hey, adventurers. Watch out! I'm sure lots of faceworms will be here soon.";
+	npctalk "Caos: Sí, encarguémonos de ello y volvamos. ¡Oye, aventureros! ¡Cuidado! Estoy seguro de que pronto habrá muchos gusanos de cara aquí.";
 	sleep 6000;
 	hideonnpc instance_npcname("Chaos#01");
 	hideonnpc instance_npcname("Iris#0");
 	donpcevent instance_npcname("#fwormcontrol1") + "::OnStart";
-	mapannounce 'map_name$, "Faceworm time attack has started. Faster kill times gives a higher percentage of rewards.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "El ataque cronometrado de Faceworm ha comenzado. Matar más rápido otorga un mayor porcentaje de recompensas.",bc_map,"0xffffff";
 	donpcevent instance_npcname("#fwormprize1") + "::OnStart";
 	end;
 OnInstanceInit:
@@ -516,7 +516,7 @@ OnInstanceInit:
 1@face,116,346,3	script	Iris#0	4_F_IRIS,{
 	cutin "h_iris02",2;
 	mes "[Iris]";
-	mes "Sorry~ I enjoy a gentle breeze so talk to me next time.";
+	mes "Lo siento~ Disfruto de una brisa suave, así que háblame la próxima vez.";
 	close2;
 	cutin "",255;
 	end;
@@ -534,14 +534,14 @@ OnStart:
 	end;
 OnMyMobDead:
 	.@mob_dead_num = mobcount( 'map_name$, instance_npcname("#fwormcontrol1") +"::OnMyMobDead" );
-	mapannounce 'map_name$, "There " + ( .@mob_dead_num > 1 ? "are" : "is" ) + " " + callfunc( "F_InsertPlural", .@mob_dead_num, "faceworm" ) + " still alive.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "Allí" + ( .@mob_dead_num > 1 ? "son" : "es" ) + " " + callfunc( "F_InsertPlural", .@mob_dead_num, "gusano de cara" ) + "todavía vivo.",bc_map,"0xffffff";
 	if (.@mob_dead_num < 3)
 		initnpctimer;
 	end;
 OnTimer1000:
 	killmonster 'map_name$, instance_npcname("#fwormcontrol1") + "::OnMyMobDead";
 	donpcevent instance_npcname("#fwormboss1") + "::OnStart";
-	mapannounce 'map_name$, "A giant faceworm has suddenly appeared.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "Un gusano gigante con cara ha aparecido de repente.",bc_map,"0xffffff";
 	stopnpctimer;
 	end;
 OnInstanceInit:
@@ -588,7 +588,7 @@ OnMyMobDead:
 		hideoffnpc instance_npcname("Chaos#1");
 		hideoffnpc instance_npcname("Iris#1");
 		donpcevent instance_npcname("#fwormboss12") + "::OnEnd";
-		mapannounce 'map_name$, "A hole appears after killing the dark faceworm.",bc_map,"0xffffff";
+		mapannounce 'map_name$, "Aparece un agujero después de matar al gusano de cara oscura.",bc_map,"0xffffff";
 		stopnpctimer;
 	}
 	end;
@@ -641,7 +641,7 @@ S_Heal:
 	if (.@dfacehp > .@r_hpp2)
 		.@dfacehp = .@r_hpp2;
 	setunitdata 'BOSS[1], UMOB_HP, .@dfacehp;
-	mapannounce 'map_name$, "Dark faceworm absorbs the energy of " + getarg(0) + " unbroken eggs recovering " + .@r_hpp + " energy.",bc_map,"0xff00ee";
+	mapannounce 'map_name$, "El gusano de cara oscura absorbe la energía de" + getarg(0) + "huevos enteros recuperándose" + .@r_hpp + "energía.",bc_map,"0xff00ee";
 	return;
 
 OnEnd:
@@ -681,25 +681,25 @@ OnInstanceInit:
 1@face,120,97,6	script	Chaos#1	4_M_CHAOS,{
 	cutin "h_chaos01",2;
 	if (is_party_leader() == false) {
-		mes "[Chaos]";
-		mes "I do not know what this is about, but I'm talking to your leader so please wait for a while ok?";
+		mes "[Caos]";
+		mes "No sé de qué se trata esto, pero estoy hablando con tu líder, así que por favor espera un momento, ¿ok?";
 		close2;
 		cutin "",255;
 		end;
 	}
-	mes "[Chaos]";
-	mes "Wow, you're fast enough to follow me.";
-	npctalk "Chaos: Wow, you're fast enough to follow me.";
+	mes "[Caos]";
+	mes "Wow, eres lo suficientemente rápido para seguirme.";
+	npctalk "Caos: Vaya, eres lo suficientemente rápido para seguirme.";
 	next;
-	select("The big one, just right before...");
+	select("El grande, justo antes...");
 	cutin "",255;
 	mes "[" + strcharinfo(0) + "]";
-	mes "The big one just right before we saw is a boss here?";
-	unittalk getcharid(3), strcharinfo(0) + ": The big one just right before we saw is a boss here?";
+	mes "¿El grande que justo vimos antes es un jefe aquí?";
+	unittalk getcharid(3), strcharinfo(0) + ": ¿El grande que justo vimos antes es un jefe aquí?";
 	next;
 	cutin "h_chaos01",2;
-	mes "[Chaos]";
-	mes "No~~ It can't be the faceworm queen.";
+	mes "[Caos]";
+	mes "No~~ No puede ser la reina gusano de cara.";
 	close2;
 	donpcevent instance_npcname("Chaos#11") + "::OnStart";
 	cutin "",255;
@@ -716,26 +716,26 @@ OnStart:
 	.@iris_name$ = instance_npcname("Iris#1");
 	hideoffnpc instance_npcname("Chaos#11");
 	hideonnpc instance_npcname("Chaos#1");
-	npctalk "Chaos: No~~ It can't be the faceworm queen.";
+	npctalk "Caos: No~~ No puede ser la reina gusano de cara.";
 	sleep 4000;
-	npctalk "Chaos: The one we just saw before is a mutant faceworm.";
+	npctalk "Caos: El que acabamos de ver antes es un gusano facial mutante.";
 	sleep 5000;
-	npctalk "Chaos: Wait! The dead faceworm's castoff skin might be useful.";
+	npctalk "Caos: ¡Espera! La piel desprendida del gusano facial muerto podría ser útil.";
 	sleep 3000;
-	npctalk "Iris: But, if the fight takes too long. The scales might be damaged. They'll be worthless!", .@iris_name$;
+	npctalk "Iris: Pero, si la pelea tarda demasiado. Las escamas podrían dañarse. ¡Serían inútiles!", .@iris_name$;
 	sleep 5000;
-	npctalk "Iris: I heard that skillful hunters are good at taking the scales off super fast.", .@iris_name$;
+	npctalk "Iris: Escuché que los cazadores hábiles son buenos quitando las escamas muy rápido.", .@iris_name$;
 	sleep 6000;
-	npctalk "Iris: Chaos, are you any good at it?", .@iris_name$;
+	npctalk "Iris: Caos, ¿eres bueno en eso?", .@iris_name$;
 	sleep 3000;
-	npctalk "Chaos: No... Not at all! I use Magnum Break only, so the scales will probably get burned...";
+	npctalk "Caos: ¡No... Para nada! Yo solo uso Magnum Break, así que probablemente las escamas se quemarán...";
 	sleep 3000;
-	npctalk "Iris: Useless Chaos.", .@iris_name$;
+	npctalk "Iris: Caos inútil.", .@iris_name$;
 	sleep 3000;
-	npctalk "Chaos: Besides, the one we are looking for is not here. I will go back first, so take care of the rest ok?";
+	npctalk "Caos: Además, el que estamos buscando no está aquí. Yo volveré primero, así que encárgate del resto, ¿ok?";
 	sleep 5000;
 	hideonnpc instance_npcname("Chaos#11");
-	npctalk "Iris: Chaos! Are you leaving me alone?", .@iris_name$;
+	npctalk "Iris: ¡Caos! ¿Me vas a dejar sola?", .@iris_name$;
 	sleep 3000;
 	hideonnpc .@iris_name$;
 	donpcevent instance_npcname("#fwormcontrol2") + "::OnStart";
@@ -749,7 +749,7 @@ OnInstanceInit:
 1@face,129,97,3	script	Iris#1	4_F_IRIS,{
 	cutin "h_iris02",2;
 	mes "[Iris]";
-	mes "Chaos is a good friend even though he's only able to use Magnum Break...";
+	mes "El Caos es un buen amigo aunque solo pueda usar Rompemuros...";
 	close2;
 	cutin "",255;
 	end;
@@ -770,14 +770,14 @@ OnStart:
 	end;
 OnMyMobDead:
 	.@mob_dead_num = mobcount( 'map_name$,instance_npcname("#fwormcontrol2") +"::OnMyMobDead" );
-	mapannounce 'map_name$, "There " + ( .@mob_dead_num > 1 ? "are" : "is" ) + " " + callfunc( "F_InsertPlural", .@mob_dead_num, "faceworm" ) + " still alive.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "Allí" + ( .@mob_dead_num > 1 ? "son" : "es" ) + " " + callfunc( "F_InsertPlural", .@mob_dead_num, "gusano de cara" ) + "todavía vivo.",bc_map,"0xffffff";
 	if (.@mob_dead_num < 3)
 		initnpctimer;
 	end;
 OnTimer1000:
 	killmonster 'map_name$, instance_npcname("#fwormcontrol2") + "::OnMyMobDead";
 	donpcevent instance_npcname("#fwormboss2") + "::OnStart";
-	mapannounce 'map_name$, "A giant faceworm has suddenly appeared.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "Un gusano gigante con cara ha aparecido de repente.",bc_map,"0xffffff";
 	stopnpctimer;
 	end;
 OnInstanceInit:
@@ -824,7 +824,7 @@ OnMyMobDead:
 		hideoffnpc instance_npcname("Chaos#2");
 		hideoffnpc instance_npcname("Iris#2");
 		donpcevent instance_npcname("#fwormboss22") + "::OnEnd";
-		mapannounce 'map_name$, "You hear something loud in the south. It must be the nest of the one we just got rid of.",bc_map,"0xffffff";
+		mapannounce 'map_name$, "Escuchas algo fuerte en el sur. Debe ser el nido de aquel del que nos acabamos de deshacer.",bc_map,"0xffffff";
 		stopnpctimer;
 	}
 	end;
@@ -897,15 +897,15 @@ OnInstanceInit:
 1@face,153,113,7	script	Chaos#2	4_M_CHAOS,{
 	cutin "h_chaos01",2;
 	if (is_party_leader() == false) {
-		mes "[Chaos]";
-		mes "I do not know what this is about, but I'm talking to your leader so please wait for a while ok?";
+		mes "[Caos]";
+		mes "No sé de qué se trata esto, pero estoy hablando con tu líder, así que por favor espera un momento, ¿ok?";
 		close2;
 		cutin "",255;
 		end;
 	}
-	mes "[Chaos]";
-	mes "You're pretty good! But you have to be careful from now on. This narrow canyon seems to be full of dangers.";
-	npctalk "Chaos: You're pretty good! But you have to be careful from now on. This narrow canyon seems to be full of dangers.";
+	mes "[Caos]";
+	mes "¡Eres bastante bueno! Pero debes tener cuidado de ahora en adelante. Este cañón estrecho parece estar lleno de peligros.";
+	npctalk "Caos: ¡Eres bastante bueno! Pero debes tener cuidado de ahora en adelante. Este cañón estrecho parece estar lleno de peligros.";
 	close2;
 	donpcevent instance_npcname("Chaos#22") + "::OnStart";
 	cutin "",255;
@@ -922,9 +922,9 @@ OnStart:
 	hideoffnpc instance_npcname("Chaos#22");
 	hideonnpc instance_npcname("Chaos#2");
 	sleep 4000;
-	npctalk "Iris: I do not feel good here. Let's get outta here right now Chaos!", instance_npcname("Iris#2");
+	npctalk "Iris: No me siento bien aquí. ¡Salgamos de aquí ahora mismo, Caos!", instance_npcname("Iris#2");
 	sleep 4000;
-	npctalk "Chaos: Ok, let's get out of here. Carefully follow me!";
+	npctalk "Caos: Ok, salgamos de aquí. ¡Sígueme con cuidado!";
 	sleep 4000;
 	hideonnpc instance_npcname("Chaos#22");
 	hideonnpc instance_npcname("Iris#2");
@@ -939,7 +939,7 @@ OnInstanceInit:
 1@face,160,113,1	script	Iris#2	4_F_IRIS,{
 	cutin "h_iris01",2;
 	mes "[Iris]";
-	mes "This canyon. I am not feeling good here. I don't want to stay anymore.";
+	mes "Este cañón. No me siento bien aquí. No quiero quedarme más.";
 	close2;
 	cutin "",255;
 	end;
@@ -957,14 +957,14 @@ OnStart:
 	end;
 OnMyMobDead:
 	.@mob_dead_num = mobcount('map_name$,instance_npcname("#fwormcontrol3") + "::OnMyMobDead");
-	mapannounce 'map_name$, "There " + ( .@mob_dead_num > 1 ? "are" : "is" ) + " " + callfunc( "F_InsertPlural", .@mob_dead_num, "faceworm" ) + " still alive.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "Allí" + ( .@mob_dead_num > 1 ? "son" : "es" ) + " " + callfunc( "F_InsertPlural", .@mob_dead_num, "gusano de cara" ) + "todavía vivo.",bc_map,"0xffffff";
 	if (.@mob_dead_num < 3)
 		initnpctimer;
 	end;
 OnTimer1000:
 	killmonster 'map_name$, instance_npcname("#fwormcontrol3") + "::OnMyMobDead";
 	donpcevent instance_npcname("#fwormboss3") + "::OnStart";
-	mapannounce 'map_name$, "A giant faceworm has suddenly appeared.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "Un gusano gigante con cara ha aparecido de repente.",bc_map,"0xffffff";
 	stopnpctimer;
 	end;
 OnInstanceInit:
@@ -1008,7 +1008,7 @@ OnMyMobDead:
 		enablenpc instance_npcname("#fwormexit3");
 		enablenpc instance_npcname("#chaoson");
 		donpcevent instance_npcname("#fwormboss32") + "::OnEnd";
-		mapannounce 'map_name$, "You hear the pile of stones collapsing. This might be a gateway to go to other spaces.",bc_map,"0xffffff";
+		mapannounce 'map_name$, "Escuchas el montón de piedras colapsando. Esto podría ser una puerta para ir a otros espacios.",bc_map,"0xffffff";
 		stopnpctimer;
 	}
 	end;
@@ -1021,7 +1021,7 @@ OnHeal01:
 	if (.@dfacehp > .@r_hpp2)
 		.@dfacehp = .@r_hpp2;
 	setunitdata 'BOSS[3], UMOB_HP, .@dfacehp;
-	mapannounce 'map_name$, "Dark faceworm has dropped a sack of fatal poison and recovers " + .@r_hpp + " amount of energy.",bc_map,"0x66ff00";
+	mapannounce 'map_name$, "El gusano de cara oscura ha dejado caer un saco de veneno fatal y se recupera" + .@r_hpp + "cantidad de energía.",bc_map,"0x66ff00";
 	end;
 OnInstanceInit:
 	hideonnpc instance_npcname("#fwormboss3");
@@ -1088,7 +1088,7 @@ OnInstanceInit:
 	end;
 OnTouch_:
 	disablenpc instance_npcname("#chaoson");
-	donpcevent instance_npcname("#announcer1") + "::OnStart";
+	donpcevent instance_npcname("#announcer1") + "::AlIniciar";
 	end;
 OnInstanceInit:
 	disablenpc instance_npcname("#chaoson");
@@ -1098,9 +1098,9 @@ OnInstanceInit:
 1@face,1,10,7	script	#announcer1	CLEAR_NPC,{
 	end;
 OnStart:
-	mapannounce 'map_name$, "The voice of Chaos: Hey adventurers, you should be careful! Avoid the poison!",bc_map,"0xffff00";
+	mapannounce 'map_name$, "La voz del Caos: ¡Oigan aventureros, deberían tener cuidado! ¡Eviten el veneno!",bc_map,"0xffff00";
 	sleep 6000;
-	mapannounce 'map_name$, "The voice of Chaos: We are looking for another nest so let me know if you find anything.",bc_map,"0xffff00";
+	mapannounce 'map_name$, "La voz del Caos: Estamos buscando otro nido, así que avísame si encuentras algo.",bc_map,"0xffff00";
 	donpcevent instance_npcname("#fwormcontrol4") + "::OnStart";
 	donpcevent instance_npcname("#fwormcontrol42") + "::OnStart";
 	donpcevent instance_npcname("#fwormprize4") + "::OnStart";
@@ -1121,14 +1121,14 @@ OnStart:
 	end;
 OnMyMobDead:
 	.@mob_dead_num = mobcount('map_name$,instance_npcname("#fwormcontrol4") + "::OnMyMobDead");
-	mapannounce 'map_name$, "There " + ( .@mob_dead_num > 1 ? "are" : "is" ) + " " + callfunc( "F_InsertPlural", .@mob_dead_num, "faceworm" ) + " still alive.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "Allí" + ( .@mob_dead_num > 1 ? "son" : "es" ) + " " + callfunc( "F_InsertPlural", .@mob_dead_num, "gusano de cara" ) + "todavía vivo.",bc_map,"0xffffff";
 	if (.@mob_dead_num < 3)
 		initnpctimer;
 	end;
 OnTimer1000:
 	killmonster 'map_name$, instance_npcname("#fwormcontrol4") + "::OnMyMobDead";
 	donpcevent instance_npcname("#fwormboss4") + "::OnStart";
-	mapannounce 'map_name$, "You hear something screaming to the west.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "Escuchas algo gritar hacia el oeste.",bc_map,"0xffffff";
 	stopnpctimer;
 	end;
 OnInstanceInit:
@@ -1194,7 +1194,7 @@ OnMyMobDead:
 		hideoffnpc instance_npcname("Iris#4");
 		enablenpc instance_npcname("#chaoson2");
 		donpcevent instance_npcname("#fwormboss42") + "::OnEnd";
-		mapannounce 'map_name$, "You hear the pile of stones collapsing. I think another gateway is found.",bc_map,"0xffffff";
+		mapannounce 'map_name$, "Escuchas el montón de piedras colapsar. Creo que se ha encontrado otra puerta.",bc_map,"0xffffff";
 		stopnpctimer;
 	}
 	end;
@@ -1292,8 +1292,8 @@ OnInstanceInit:
 
 1@face,208,149,7	script	Chaos#4	4_M_CHAOS,{
 	cutin "h_chaos01",2;
-	mes "[Chaos]";
-	mes "Hew. This puddle is weird.";
+	mes "[Caos]";
+	mes "Uf. Este charco es raro.";
 	close2;
 	cutin "",255;
 	end;
@@ -1302,49 +1302,49 @@ OnStart:
 	.@iris$ = instance_npcname("Iris#4");
 	.@chaos5$ = instance_npcname("Chaos#5");
 	sleep 2000;
-	npctalk "Chaos: Iris, what is this puddle for?";
+	npctalk "Caos: Iris, ¿para qué es este charco?";
 	sleep 3000;
-	npctalk "Iris: Well, I think it is too big to be the nest of a faceworm.", .@iris$;
+	npctalk "Iris: Bueno, creo que es demasiado grande para ser el nido de un gusano facial.", .@iris$;
 	sleep 4000;
-	npctalk "Chaos: Hmm, okay, should I go down there and check it out?";
+	npctalk "Caos: Hmm, está bien, ¿debería bajar allí y revisarlo?";
 	sleep 3000;
-	npctalk "Iris: Chaos! Cut the crap.", .@iris$;
+	npctalk "Iris: ¡Caos! Deja de decir tonterías.", .@iris$;
 	sleep 3000;
-	npctalk "Chaos: Why not? It doesn't even look that dangerous!";
+	npctalk "Caos: ¿Por qué no? ¡Ni siquiera parece tan peligroso!";
 	sleep 5000;
 	hideonnpc instance_npcname("Chaos#4");
 	sleep 3000;
-	npctalk "Iris: Arrghh, Chaos you're such a troublemaker.", .@iris$;
+	npctalk "Iris: Arrghh, Chaos, eres un creador de problemas.", .@iris$;
 	sleep 6000;
-	npctalk "Chaos: Ugh! Arrgh!! What is this?", .@chaos5$;
+	npctalk "Caos: ¡Ugh! ¡Arrgh!! ¿Qué es esto?", .@chaos5$;
 	sleep 2000;
-	npctalk "Iris: Chaos! What is it?", .@iris$;
+	npctalk "Iris: ¡Caos! ¿Qué es?", .@iris$;
 	sleep 2000;
-	npctalk "Chaos: Ah", .@chaos5$;
+	npctalk "Caos: Ah", .@chaos5$;
 	sleep 100;
-	npctalk "Chaos: Argh", .@chaos5$;
+	npctalk "Caos: Argh", .@chaos5$;
 	sleep 100;
-	npctalk "Chaos: Argghh", .@chaos5$;
+	npctalk "Caos: Argghh", .@chaos5$;
 	sleep 100;
-	npctalk "Chaos: Argghhhhh", .@chaos5$;
+	npctalk "Caos: Argghhhhh", .@chaos5$;
 	sleep 100;
-	npctalk "Chaos: Argghhhhhhh", .@chaos5$;
+	npctalk "Caos: ¡Argghhhhhhh!", .@chaos5$;
 	sleep 100;
-	npctalk "Chaos: Argghhhhhhhhh", .@chaos5$;
+	npctalk "Caos: Argghhhhhhhhh", .@chaos5$;
 	sleep 100;
-	npctalk "Chaos: Argghhhhhhhhhhh!!", .@chaos5$;
+	npctalk "Caos: ¡Argghhhhhhhhhhh!!", .@chaos5$;
 	sleep 5000;
 	hideoffnpc instance_npcname("Chaos#4");
 	sleep 3000;
-	npctalk "Chaos: Damn, I was close to being eaten alive.";
+	npctalk "Caos: Maldición, estuve a punto de ser devorado vivo.";
 	sleep 3000;
-	npctalk "Iris: I asked you what happened dummy!", .@iris$;
+	npctalk "Iris: ¡Te pregunté qué pasó, tonto!", .@iris$;
 	sleep 3000;
-	npctalk "Chaos: Uhh, the faceworm queen is crawling up now and it looks like really pissed off. So let's, uh, get outta here.";
+	npctalk "Caos: Eh, la reina de los gusanos de cara está subiendo ahora y parece realmente enojada. Así que vamos, eh, salgamos de aquí.";
 	sleep 6000;
 	hideonnpc instance_npcname("Chaos#4");
 	sleep 1000;
-	npctalk "Iris: Chaos you idiot!!", .@iris$;
+	npctalk "Iris: ¡Caos, idiota!!", .@iris$;
 	specialeffect EF_DUSTSTORM,AREA, .@chaos5$;
 	specialeffect EF_MAPPILLAR2,AREA, .@chaos5$;
 	sleep 5000;
@@ -1361,7 +1361,7 @@ OnInstanceInit:
 1@face,220,149,1	script	Iris#4	4_F_IRIS,{
 	cutin "h_iris01",2;
 	mes "[Iris]";
-	mes "Something seems fishy around here. It's dangerous.";
+	mes "Algo parece sospechoso por aquí. Es peligroso.";
 	close2;
 	cutin "",255;
 	end;
@@ -1373,7 +1373,7 @@ OnInstanceInit:
 
 1@face,1,4,3	script	#fwormboss5	CLEAR_NPC,{
 	if (callfunc("F_GM_NPC",1854,0) == 1) {
-		mes "" + mobcount('map_name$,instance_npcname("#fwormboss5") + "::OnMyMobDead");
+		mes "" + mobcount('map_name$,instance_npcname("#fwormboss5") + "::EnMiMobMuerto");
 		close;
 	}
 	end;
@@ -1402,9 +1402,9 @@ S_Heal:
 		.@dfacehp = .@r_hpp2;
 	setunitdata 'BOSS[5], UMOB_HP, .@dfacehp;
 	if (.@type == 5)
-		mapannounce 'map_name$, "The Faceworm Queen has dropped a sack of fatal poison and recovers " + .@r_hpp + " amount of energy.",bc_map,"0x66ff00",FW_NORMAL,14;
+		mapannounce 'map_name$, "La Reina Gusano Facial ha dejado caer un saco de veneno fatal y se recupera" + .@r_hpp + "cantidad de energía.",bc_map,"0x66ff00",FW_NORMAL,14;
 	else
-		mapannounce 'map_name$, "The Faceworm Queen absorbs the energy of " + .@type + " unbroken " + ( .@type > 1 ? "eggs" : "egg" ) + " and recovers " + .@r_hpp + " amount of energy.",bc_map,"0x66ff00",FW_NORMAL,14;
+		mapannounce 'map_name$, "La Reina Gusano de Cara absorbe la energía de" + .@type + "intacto" + ( .@type > 1 ? "huevos" : "huevo" ) + "y se recupera" + .@r_hpp + "cantidad de energía.",bc_map,"0x66ff00",FW_NORMAL,14;
 	end;
 OnDamage:
 	getunitdata 'BOSS[5],.@arr;
@@ -1414,7 +1414,7 @@ OnDamage:
 	if (.@dfacehp < 5000000)
 		.@dfacehp = 5000000;
 	setunitdata 'BOSS[5], UMOB_HP, .@dfacehp;
-	mapannounce 'map_name$, "Chaos deals " + .@dr_hpp + " deadly damage hit points!!",bc_map,"0xffff33",FW_NORMAL,17;
+	mapannounce 'map_name$, "El caos reparte" + .@dr_hpp + "¡puntos de golpe de daño mortal!!",bc_map,"0xffff33",FW_NORMAL,17;
 	end;
 OnBerserk2:
 	getunitdata 'BOSS[5],.@arr;
@@ -1425,7 +1425,7 @@ OnBerserk2:
 	'BOSS[5] = $@mobid[0];
 	setunitdata 'BOSS[5], UMOB_HP, 'BOSS_HP;
 	// monster 'map_name$,1,6,"Faceworm Queen's Life",2915,1,instance_npcname("#fwormboss5") + "::OnMyMobDead";
-	mapannounce 'map_name$, "The faceworm rages recovering " + .@MOB_HP2 + " and its attack power is increased.",bc_map,"0xff8888",FW_NORMAL,13;
+	mapannounce 'map_name$, "El gusano de cara se enfurece recuperándose" + .@MOB_HP2 + "y su poder de ataque se incrementa.",bc_map,"0xff8888",FW_NORMAL,13;
 	end;
 OnBerserk:
 	getunitdata 'BOSS[5],.@arr;
@@ -1437,7 +1437,7 @@ OnBerserk:
 		// monster 'map_name$,1,6,"Faceworm Queen's Life",2915,1,instance_npcname("#fwormboss5") + "::OnMyMobDead";
 		'BOSS_HP = .@arr[UMOB_HP];
 		donpcevent instance_npcname("#fwormboss50") + "::OnCalm";
-		mapannounce 'map_name$, "It is too far away from the nest. The Faceworm Queen begins raging.",bc_map,"0xff3333",FW_NORMAL,15;
+		mapannounce 'map_name$, "Está demasiado lejos del nido. La Reina Gusano de Cara empieza a enfurecerse.",bc_map,"0xff3333",FW_NORMAL,15;
 	}
 	end;
 OnCalm:
@@ -1455,22 +1455,22 @@ OnChange:
 	if (.@chan_f >= 10)
 		end;
 	if (.@chan_f > 0 && .@chan_f < 3) {
-		.@element$ = "wind";
+		.@element$ = "viento";
 		.@mob_id = 2535;
 	}
 	else if (.@chan_f > 2 && .@chan_f < 5) {
-		.@element$ = "earth";
+		.@element$ = "tierra";
 		.@mob_id = 2533;
 	}
 	else if (.@chan_f > 4 && .@chan_f < 7) {
-		.@element$ = "water";
+		.@element$ = "agua";
 		.@mob_id = 2534;
 	}
 	else if (.@chan_f > 6 && .@chan_f < 10) {
-		.@element$ = "its original";
+		.@element$ = "su original";
 		.@mob_id = 2529;
 	}
-	mapannounce 'map_name$, "Faceworm Queen is trying to shed its skin to " + .@element$ + " attribute.",bc_map,"0xffffff";
+	mapannounce 'map_name$, "La Reina Gusano de Cara está tratando de mudar su piel para" + .@element$ + "atributo.",bc_map,"0xffffff";
 	sleep 1000;
 	if (unitexists('BOSS[5]) == false)
 		stopnpctimer;
@@ -1486,7 +1486,7 @@ OnChange:
 OnWarning:
 	getunitdata 'BOSS[5],.@arr;
 	if (.@arr[UMOB_X] < 190 || .@arr[UMOB_X] > 230 || .@arr[UMOB_Y] < 135 || .@arr[UMOB_Y] > 175)
-		mapannounce 'map_name$, "Please do not go farther from the nest. The Faceworm Queen can be violent.",bc_map,"0xff5555",FW_NORMAL,15;
+		mapannounce 'map_name$, "Por favor, no te alejes más del nido. La Reina Gusano de Cara puede ser violenta.",bc_map,"0xff5555",FW_NORMAL,15;
 	end;
 OnEnd:
 	killmonster 'map_name$, instance_npcname("#fwormboss5") + "::OnMyMobDead";
@@ -1612,16 +1612,16 @@ OnSupport_2:
 	.@chan_f = rand(1,.@sup_m);
 	if (.@chan_f > 0 && .@chan_f < 3) {
 		donpcevent instance_npcname("#chaos_north") + "::OnStart";
-		mapannounce 'map_name$, "The voice of Chaos: Hey! Lure it to the north! I will beat it!",bc_map,"0xff44aa",FW_NORMAL,14;
+		mapannounce 'map_name$, "La voz del Caos: ¡Oye! ¡Atráelo hacia el norte! ¡Yo lo venceré!",bc_map,"0xff44aa",FW_NORMAL,14;
 	} else if (.@chan_f > 2 && .@chan_f < 5) {
 		donpcevent instance_npcname("#chaos_south") + "::OnStart";
-		mapannounce 'map_name$, "The voice of Chaos: Hey! Lure it to the south! I will beat it!",bc_map,"0xff44aa",FW_NORMAL,14;
+		mapannounce 'map_name$, "La voz del Caos: ¡Oye! ¡Atráelo hacia el sur! ¡Yo lo venceré!",bc_map,"0xff44aa",FW_NORMAL,14;
 	} else if (.@chan_f > 4 && .@chan_f < 7) {
 		donpcevent instance_npcname("#chaos_east") + "::OnStart";
-		mapannounce 'map_name$, "The voice of Chaos: Hey! Lure it to the east! I will beat it!",bc_map,"0xff44aa",FW_NORMAL,14;
+		mapannounce 'map_name$, "La voz del Caos: ¡Oye! ¡Atráelo hacia el este! ¡Yo lo venceré!",bc_map,"0xff44aa",FW_NORMAL,14;
 	} else if (.@chan_f > 6 && .@chan_f < 9) {
 		donpcevent instance_npcname("#chaos_west") + "::OnStart";
-		mapannounce 'map_name$, "The voice of Chaos: Hey! Lure it to the west! I will beat it!",bc_map,"0xff44aa",FW_NORMAL,14;
+		mapannounce 'map_name$, "La voz del Caos: ¡Oye! ¡Atráelo hacia el oeste! ¡Yo lo venceré!",bc_map,"0xff44aa",FW_NORMAL,14;
 	}
 	end;
 }
@@ -1637,7 +1637,7 @@ OnTouch_:
 			donpcevent instance_npcname("#fwormboss5") + "::OnDamage";
 		}
 		else
-			npctalk "Chaos: You can't even manage to lure the queen to me?";
+			npctalk "Caos: ¿Ni siquiera puedes lograr atraer a la reina hacia mí?";
 	}
 	disablenpc instance_npcname("#chaos_north");
 	donpcevent instance_npcname("Chaos#north") + "::OnEnd";
@@ -1668,7 +1668,7 @@ OnTouch_:
 			donpcevent instance_npcname("#fwormboss5") + "::OnDamage";
 		}
 		else
-			npctalk "Chaos: Hey~ We are partners. You can't just keep running alone!";
+			npctalk "Chaos: ¡Oye~ Somos socios. ¡No puedes seguir corriendo solo!";
 	}
 	disablenpc instance_npcname("#chaos_south");
 	donpcevent instance_npcname("Chaos#south") + "::OnEnd";
@@ -1699,7 +1699,7 @@ OnTouch_:
 			donpcevent instance_npcname("#fwormboss5") + "::OnDamage";
 		}
 		else
-			npctalk "Chaos: Lure and bring it with you, I can't beat it alone!";
+			npctalk "Caos: ¡Atréelo y tráelo contigo, no puedo vencerlo solo!";
 	}
 	disablenpc instance_npcname("#chaos_east");
 	donpcevent instance_npcname("Chaos#east") + "::OnEnd";
@@ -1730,7 +1730,7 @@ OnTouch_:
 			donpcevent instance_npcname("#fwormboss5") + "::OnDamage";
 		}
 		else
-			npctalk "Chaos: Why'd you leave the queen behind? Our lives are at stake here. Pull it together!";
+			npctalk "Caos: ¿Por qué dejaste a la reina atrás? Nuestras vidas están en juego aquí. ¡Cálmate!";
 	}
 	disablenpc instance_npcname("#chaos_west");
 	donpcevent instance_npcname("Chaos#west") + "::OnEnd";
@@ -1961,8 +1961,8 @@ OnInstanceInit:
 
 1@face,209,159,6	script	Chaos#6	4_M_CHAOS,{
 	cutin "h_chaos01",2;
-	mes "[Chaos]";
-	mes "Hmm.. You are pretty good, I am impressed.";
+	mes "[Caos]";
+	mes "Hmm... Eres bastante bueno, estoy impresionado.";
 	close2;
 	cutin "",255;
 	end;
@@ -1976,23 +1976,23 @@ OnStart:
 	hideoffnpc instance_npcname("Chaos#6");
 	hideoffnpc .@iris$;
 	sleep 2000;
-	npctalk "Chaos: Phew... That was quite a long fight.";
+	npctalk "Caos: Uf... Esa fue una pelea bastante larga.";
 	sleep 3000;
-	npctalk "Iris: But that is not the one we were looking for.", .@iris$;
+	npctalk "Iris: Pero ese no es el que estábamos buscando.", .@iris$;
 	sleep 4000;
-	npctalk "Chaos: We can't help it. Our equipment is damaged so we should retreat for now.";
+	npctalk "Caos: No podemos evitarlo. Nuestro equipo está dañado, así que deberíamos retirarnos por ahora.";
 	sleep 3000;
-	npctalk "Iris: Yes, I feel bad that we could not see the Faceworm King. But luckily we weren't hurt.", .@iris$;
+	npctalk "Iris: Sí, me siento mal de que no hayamos podido ver al Rey Gusano Facial. Pero afortunadamente no nos lastimamos.", .@iris$;
 	sleep 3000;
-	npctalk "Chaos: So... Hey, you over there! You're not too shabby.";
+	npctalk "Caos: Así que... ¡Hola, tú de allá! No estás nada mal.";
 	sleep 3000;
-	npctalk "Chaos: Today's hunting is all yours, I won't touch it.";
+	npctalk "Caos: La caza de hoy es toda tuya, no la tocaré.";
 	sleep 3000;
-	npctalk "Chaos: Ahah~ I hoped that there would be some treasure that the merchant prince dropped...";
+	npctalk "Caos: Ahah~ Esperaba que hubiera algún tesoro que el príncipe comerciante hubiera dejado caer...";
 	sleep 3000;
-	npctalk "Iris: Chaos, I am getting tired. Let's go back to the village.", .@iris$;
+	npctalk "Iris: Caos, me estoy cansando. Volvamos al pueblo.", .@iris$;
 	sleep 3000;
-	npctalk "Chaos: Sorry, shall we go?";
+	npctalk "Caos: Lo siento, ¿vamos?";
 	sleep 3000;
 	hideonnpc instance_npcname("Chaos#6");
 	hideonnpc .@iris$;
@@ -2006,7 +2006,7 @@ OnInstanceInit:
 1@face,220,159,4	script	Iris#6	4_F_IRIS,{
 	cutin "h_iris02",2;
 	mes "[Iris]";
-	mes "That was dangerous. Hehehe...";
+	mes "Eso fue peligroso. Jejeje...";
 	close2;
 	cutin "",255;
 	end;
@@ -2017,10 +2017,10 @@ OnInstanceInit:
 }
 
 1@face,215,159,4	script	Dimensional Device#6	PORTAL,{
-	mes "[Dimensional Device]";
-	mes "Your time is finished here. You may look arround or go leave. What do you want to do?";
+	mes "[Dispositivo Dimensional]";
+	mes "Tu tiempo aquí ha terminado. Puedes mirar alrededor o irte. ¿Qué quieres hacer?";
 	next;
-	if (select("Stop:Return to Dimensional Gap") == 2)
+	if (select("Detener: Regresar a la Brecha Dimensional") == 2)
 		warp "dali",85,62;
 	end;
 
@@ -2164,7 +2164,7 @@ OnT_s2:
 	.@face_timer = $120719_num_face;
 	if (!.@face_timer)
 		.@face_timer = 3600;
-	.@face_member = getmapusers('map_name$) - 1;
+	.@face_miembro = getmapusers('map_name$) - 1;
 	.@winner_name$ = '120903_str_face$;
 	.@current_timer = getnpctimer(0) / 1000;
 	if (.@current_timer < 1)
@@ -2176,21 +2176,21 @@ OnT_s2:
 	else
 		.@time_txt$ = callfunc( "F_InsertPlural", .@time_m, "Minute" ) + " " + callfunc( "F_InsertPlural", .@time_s, "Second" );
 	if (.@current_timer >= .@face_timer)
-		mapannounce 'map_name$, "A time of " + .@time_txt$ + " has been recorded on the board. But it did not beat the best record.",bc_map,"0xffff33";
+		mapannounce 'map_name$, "Un tiempo de" + .@time_txt$ + "ha sido registrado en el tablero. Pero no superó el mejor récord.",bc_map,"0xffff33";
 	else {
-		if (!.@face_member)
-			announce .@winner_name$ + " beat the best record for completing the Faceworm's Nest (" + .@time_txt$ + ").",bc_all,"0xffff33",FW_NORMAL,15;
+		if (!.@face_miembro)
+			announce .@winner_name$ + "superar el mejor récord por completar el Nido del Gusano de Cara (" + .@time_txt$ + ").",bc_all,"0xffff33",FW_NORMAL,15;
 		else
-			announce .@winner_name$ + " with " + .@face_member + " party " + ( .@face_member > 1 ? "members" : "members" ) + " beat the best record for completing the Faceworm's Nest (" + .@time_txt$ + ").",bc_all,"0xffff33",FW_NORMAL,15;
+			announce .@winner_name$ + "con" + .@face_miembro + "fiesta" + ( .@face_miembro > 1 ? "miembros" : "miembros" ) + "superar el mejor récord por completar el Nido del Gusano de Cara (" + .@time_txt$ + ").",bc_all,"0xffff33",FW_NORMAL,15;
 		$120719_str_face$ = .@winner_name$;
 		$120719_num_face = .@current_timer;
-		$120903_num_face = .@face_member;
+		$120903_num_face = .@face_miembro;
 	}
 	end;
 OnT_s3:
 	for ( .@i = 1; .@i <= 27; ++.@i ) {
 		if (rand(1,100) > 50)
-			hideoffnpc instance_npcname( "Merchant Prince's Box#" + .@i );
+			hideoffnpc instance_npcname( "Caja Princ. Merc.#" + .@i );
 	}
 	end;
 OnTimer3600000:
@@ -2213,7 +2213,7 @@ OnInstanceInit:
 		.@time_txt$ = callfunc( "F_InsertPlural", .@time_s, "Second" );
 	else
 		.@time_txt$ = callfunc( "F_InsertPlural", .@time_m, "Minute" ) + " " + callfunc( "F_InsertPlural", .@time_s, "Second" );
-	mapannounce 'map_name$, "The actual time for the battle at this stage remaining is " + .@time_txt$ + ".",bc_map,"0xffff33";
+	mapannounce 'map_name$, "El tiempo real restante para la batalla en esta etapa es" + .@time_txt$ + ".",bc_map,"0xffff33";
 
 	getmapxy .@map$, .@x, .@y, BL_NPC;
 	stopnpctimer;
@@ -2571,7 +2571,7 @@ OnInstanceInit:
 
 // Instance Treasures :: in_face_t
 //============================================================
-1@face,183,314,3	script	Merchant Prince's Box#1	4_TREASURE_BOX,{
+1@face,183,314,3	script	Caja Princ. Merc.#1	4_TREASURE_BOX,{
 	specialeffect EF_COIN;
 	hideonnpc instance_npcname(strnpcinfo(0));
 	initnpctimer;
@@ -2709,48 +2709,48 @@ OnInstanceInit:
 	hideonnpc instance_npcname(strnpcinfo(0));
 	end;
 }
-1@face,164,343,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#2	4_TREASURE_BOX
-1@face,31,364,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#3	4_TREASURE_BOX
-1@face,26,290,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#4	4_TREASURE_BOX
-1@face,56,269,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#5	4_TREASURE_BOX
-1@face,80,213,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#6	4_TREASURE_BOX
-1@face,51,174,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#7	4_TREASURE_BOX
-1@face,261,62,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#8	4_TREASURE_BOX
-1@face,70,36,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#9	4_TREASURE_BOX
-1@face,182,51,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#10	4_TREASURE_BOX
-1@face,128,139,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#11	4_TREASURE_BOX
-1@face,108,232,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#12	4_TREASURE_BOX
-1@face,117,303,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#13	4_TREASURE_BOX
-1@face,134,294,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#14	4_TREASURE_BOX
-1@face,152,159,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#15	4_TREASURE_BOX
-1@face,177,208,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#16	4_TREASURE_BOX
-1@face,260,220,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#17	4_TREASURE_BOX
-1@face,216,357,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#18	4_TREASURE_BOX
-1@face,310,263,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#19	4_TREASURE_BOX
-1@face,307,158,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#20	4_TREASURE_BOX
-1@face,307,56,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#21	4_TREASURE_BOX
-1@face,240,64,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#22	4_TREASURE_BOX
-1@face,214,90,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#23	4_TREASURE_BOX
-1@face,237,108,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#24	4_TREASURE_BOX
-1@face,284,165,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#25	4_TREASURE_BOX
-1@face,184,363,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#26	4_TREASURE_BOX
-1@face,48,220,3	duplicate(Merchant Prince's Box#1)	Merchant Prince's Box#27	4_TREASURE_BOX
+1@face,164,343,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#2	4_TREASURE_BOX
+1@face,31,364,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#3	4_TREASURE_BOX
+1@face,26,290,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#4	4_TREASURE_BOX
+1@face,56,269,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#5	4_TREASURE_BOX
+1@face,80,213,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#6	4_TREASURE_BOX
+1@face,51,174,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#7	4_TREASURE_BOX
+1@face,261,62,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#8	4_TREASURE_BOX
+1@face,70,36,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#9	4_TREASURE_BOX
+1@face,182,51,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#10	4_TREASURE_BOX
+1@face,128,139,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#11	4_TREASURE_BOX
+1@face,108,232,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#12	4_TREASURE_BOX
+1@face,117,303,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#13	4_TREASURE_BOX
+1@face,134,294,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#14	4_TREASURE_BOX
+1@face,152,159,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#15	4_TREASURE_BOX
+1@face,177,208,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#16	4_TREASURE_BOX
+1@face,260,220,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#17	4_TREASURE_BOX
+1@face,216,357,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#18	4_TREASURE_BOX
+1@face,310,263,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#19	4_TREASURE_BOX
+1@face,307,158,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#20	4_TREASURE_BOX
+1@face,307,56,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#21	4_TREASURE_BOX
+1@face,240,64,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#22	4_TREASURE_BOX
+1@face,214,90,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#23	4_TREASURE_BOX
+1@face,237,108,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#24	4_TREASURE_BOX
+1@face,284,165,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#25	4_TREASURE_BOX
+1@face,184,363,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#26	4_TREASURE_BOX
+1@face,48,220,3	duplicate(Caja Princ. Merc.#1)	Caja Princ. Merc.#27	4_TREASURE_BOX
 
 // Instance GM Function :: in_face_ad
 //==========================================
 1@face,1,1,3	script	#forestspirit1	CLEAR_NPC,{
 	if (callfunc("F_GM_NPC",1854,0) == 1) {
-		mes "[Time Manager]";
-		mes "What time would you like to return?";
+		mes "[Administrador de Tiempo]";
+		mes "¿A qué hora te gustaría regresar?";
 		next;
-		switch( select("Cancel:1st Stage Start:2nd Stage Start:3rd Stage Start:4th Stage Start:Boss Start:Treasures")) {
+		switch( select("Cancelar:Inicio de la 1.ª Etapa:Inicio de la 2.ª Etapa:Inicio de la 3.ª Etapa:Inicio de la 4.ª Etapa:Inicio del Jefe:Tesoros")) {
 		case 1:
 			break;
 		case 2:
 			hideonnpc instance_npcname("Chaos#0");
 			hideonnpc instance_npcname("Iris#0");
 			donpcevent instance_npcname("#fwormcontrol1") + "::OnStart";
-			mapannounce 'map_name$, "Faceworm time attack has started. Faster kill times gives a higher percentage of rewards.",bc_map,"0xffffff";
+			mapannounce 'map_name$, "El ataque cronometrado de Faceworm ha comenzado. Matar más rápido otorga un mayor porcentaje de recompensas.",bc_map,"0xffffff";
 			donpcevent instance_npcname("#globaltimer22") + "::OnT_s";
 			donpcevent instance_npcname("#fwormprize1") + "::OnStart";
 			warp 'map_name$,110,348;
@@ -2760,7 +2760,7 @@ OnInstanceInit:
 			enablenpc instance_npcname("#fwormexit1");
 			hideoffnpc instance_npcname("Chaos#1");
 			hideoffnpc instance_npcname("Iris#1");
-			mapannounce 'map_name$, "A hole appears after killing the dark faceworm.",bc_map,"0xffffff";
+			mapannounce 'map_name$, "Aparece un agujero después de matar al gusano de cara oscura.",bc_map,"0xffffff";
 			warp 'map_name$,127,95;
 			break;
 		case 4:
@@ -2768,14 +2768,14 @@ OnInstanceInit:
 			enablenpc instance_npcname("#fwormexit2");
 			hideoffnpc instance_npcname("Chaos#2");
 			hideoffnpc instance_npcname("Iris#2");
-			mapannounce 'map_name$, "You hear something loud in the south. It must be the nest of the one we just got rid of.",bc_map,"0xffffff";
+			mapannounce 'map_name$, "Escuchas algo fuerte en el sur. Debe ser el nido de aquel del que nos acabamos de deshacer.",bc_map,"0xffffff";
 			warp 'map_name$,156,117;
 			break;
 		case 5:
 			enablenpc instance_npcname("#fwormenter3");
 			enablenpc instance_npcname("#fwormexit3");
 			enablenpc instance_npcname("#chaoson");
-			mapannounce 'map_name$, "You hear the pile of stones collapsing. This might be a gateway to go to other spaces.",bc_map,"0xffffff";
+			mapannounce 'map_name$, "Escuchas el montón de piedras colapsando. Esto podría ser una puerta para ir a otros espacios.",bc_map,"0xffffff";
 			warp 'map_name$,261,170;
 			break;
 		case 6:
@@ -2784,7 +2784,7 @@ OnInstanceInit:
 			hideoffnpc instance_npcname("Chaos#4");
 			hideoffnpc instance_npcname("Iris#4");
 			enablenpc instance_npcname("#chaoson2");
-			mapannounce 'map_name$, "You hear the pile of stones collapsing. I think another gateway is found.",bc_map,"0xffffff";
+			mapannounce 'map_name$, "Escuchas el montón de piedras colapsar. Creo que se ha encontrado otra puerta.",bc_map,"0xffffff";
 			warp 'map_name$,210,145;
 			break;
 		case 7:
@@ -2798,12 +2798,12 @@ OnInstanceInit:
 }
 
 1@face,3,1,3	script	#forestspiritboss1	CLEAR_NPC,{
-	mes "" + getmapusers('map_name$) + " people.";
+	mes "" + getmapusers('map_name$) + "gente.";
 	if (callfunc("F_GM_NPC",1854,0) == 1) {
-		mes "[Boss Manager]";
-		mes "What time would you like to return?";
+		mes "[Jefe Gerente]";
+		mes "¿A qué hora te gustaría regresar?";
 		next;
-		switch( select("Cancel:1st Boss:2nd Boss:3rd Boss:4th Boss:Final Boss")) {
+		switch( select("Cancelar:Primer Jefe:Segundo Jefe:Tercer Jefe:Cuarto Jefe:Jefe Final")) {
 		case 1:
 			break;
 		case 2:

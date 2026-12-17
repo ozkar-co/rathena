@@ -11,8 +11,8 @@
 verus01,153,155,5	script	Temporary Dimension-mov#pa0829_01	PORTAL,{
 	.@party_id = getcharid(1);
 	if (.@party_id == 0) {
-		mes "[Temporary Dimension-mover]";
-		mes "Do you not have a companion to join you? Organize your party even if traveling alone.";
+		mes "[Movedor de dimensión temporal]";
+		mes "¿No tienes un compañero que te acompañe? Organiza tu grupo aunque viajes solo.";
 		close;
 	}
 	switch( checkquest(12347,PLAYTIME) ) {
@@ -20,26 +20,26 @@ verus01,153,155,5	script	Temporary Dimension-mov#pa0829_01	PORTAL,{
 		switch( instance_enter("Central Laboratory") ) {
 		case IE_NOMEMBER:
 		case IE_NOINSTANCE:
-			mes "[Temporary Dimension-mover]";
-			mes "The passage for dimensional moving has not been vitalized.";
+			mes "[Movedor de dimensión temporal]";
+			mes "El pasaje para el movimiento dimensional no ha sido vitalizado.";
 			close;
 		case IE_OTHER:
-			mes "[Temporary Dimension-mov]";
-			mes "Unknown Error.";
+			mes "[Dimensión Temporal-mov]";
+			mes "Error desconocido.";
 			close;
 		case IE_OK:
-			mapannounce "verus01", "" + strcharinfo(0) + " of the party, " + getpartyname(.@party_id) + ", is entering Central Laboratory.",bc_map,"0x00FF99";
+			mapannounce "verus01", "" + strcharinfo(0) + "del grupo," + getpartyname(.@party_id) + ", está entrando en el Laboratorio Central.",bc_map,"0x00FF99";
 			setquest 12347;// Trace of Laboratory Access
 			end;
 		}
 		end;
 	case 0:
 	case 1:
-		mes "[Temporary Dimension-mover]";
-		mes "There are remaining traces of the last event. Access denied.";
+		mes "[Movedor de dimensión temporal]";
+		mes "Quedan rastros del último evento. Acceso denegado.";
 		close;
 	case 2:
-		mes "^0000ffUse of Dimension-mover seems possible.^000000";
+		mes "^0000ffEl uso del transportador de dimensiones parece posible.^000000";
 		erasequest 12347;// Trace of Laboratory Access
 		close;
 	}
@@ -47,69 +47,69 @@ verus01,153,155,5	script	Temporary Dimension-mov#pa0829_01	PORTAL,{
 
 verus01,149,155,5	script	Civilization Explorer#pa0829_01	4_LGTSCIENCE,{
 	if (BaseLevel < 135) {
-		mes "[Civilization Explorer]";
-		mes "Well... I don't know if you can come in handy, it seems that there is still a gap!";
+		mes "[Explorador de Civilizaciones]";
+		mes "Bueno... no sé si puedes ser útil, ¡parece que todavía hay un vacío!";
 		next;
-		mes "[Civilization Explorer]";
-		mes "When you become stronger, come back to me. You should be almost level 135!";
+		mes "[Explorador de Civilizaciones]";
+		mes "Cuando te vuelvas más fuerte, vuelve a mí. ¡Deberías estar casi en el nivel 135!";
 		close;
 	}
-	mes "^ff0000Taming monsters will impede progress in this dungeon. Please take note of this.^000000";
+	mes "Domar monstruos impedirá el progreso en esta mazmorra. Por favor, tome nota de esto.";
 	next;
-	mes "[Civilization Explorer]";
+	mes "[Explorador de Civilizaciones]";
 	switch( isbegin_quest(12346) ) {
 	case 0:
-		mes "There are a lot of interesting things about the ancient civilizations in this area.";
+		mes "Hay muchas cosas interesantes sobre las civilizaciones antiguas en esta área.";
 		next;
-		mes "[Civilization Explorer]";
-		mes "Observing the soil strata it is estimated to be 500 to 600 years old!";
-		mes "But many of the excavated objects here already far surpass our current technology.";
+		mes "[Explorador de Civilizaciones]";
+		mes "¡Observando los estratos del suelo se estima que tiene entre 500 y 600 años!";
+		mes "Pero muchos de los objetos excavados aquí ya superan con creces nuestra tecnología actual.";
 		next;
-		mes "[Civilization Explorer]";
-		mes "A lot of undefined terms are found in the recovered records as well.";
+		mes "[Explorador de Civilizaciones]";
+		mes "Muchos términos indefinidos también se encuentran en los registros recuperados.";
 		next;
-		select("What kind of unknown terms?");
-		mes "[Civilization Explorer]";
-		mes "^0000ffMother Computer^000000 or, ^0000ff LSI Chip^000000 Or, and what else. ^0000ffChicken^000000?";
+		select("¿Qué tipo de términos desconocidos?");
+		mes "[Explorador de Civilizaciones]";
+		mes "^0000ffComputadora Madre^000000 o, ^0000ff Chip LSI^000000 O, y qué más. ^0000ff¿Pollo^000000?";
 		next;
-		mes "[Civilization Explorer]";
-		mes "Mm that's right. There definitely was the word Chicken. I don't know what kind of combination of technology that may be...";
+		mes "[Explorador de Civilizaciones]";
+		mes "Mm, eso es correcto. Definitivamente estaba la palabra Pollo. No sé qué tipo de combinación de tecnología podría ser...";
 		next;
-		mes "[Civilization Explorer]";
-		mes "It is referrenced in the records of people who seem to 'root' amongst the many traces of technology.";
+		mes "[Explorador de Civilizaciones]";
+		mes "Se hace referencia a ello en los registros de personas que parecen 'hurgar' entre los muchos rastros de tecnología.";
 		next;
-		if (select( "It is not a topic I would be interested in.", "Interesting. Have there been any results?" ) == 1) {
-			mes "[Civilization Explorer]";
-			mes "Unfortunate.";
+		if (select( "No es un tema que me interese.", "Interesante. ¿Ha habido algún resultado?" ) == 1) {
+			mes "[Explorador de Civilizaciones]";
+			mes "Desafortunado.";
 			close;
 		}
-		mes "[Civilization Explorer]";
-		mes "My aim is to research the use of technology related to the relevant times. Even though what I have found out so far is insignificant.";
+		mes "[Explorador de Civilizaciones]";
+		mes "Mi objetivo es investigar el uso de la tecnología relacionada con los tiempos relevantes. Aunque lo que he descubierto hasta ahora es insignificante.";
 		next;
-		mes "[Civilization Explorer]";
-		mes "If I had it my way I would use the dimension mover to see for myself but there's too much work. Besides I am not an adventurer...";
+		mes "[Explorador de Civilizaciones]";
+		mes "Si fuera por mí, usaría el desplazador de dimensiones para verlo por mí mismo, pero hay demasiado trabajo. Además, no soy un aventurero...";
 		next;
-		mes "[Civilization Explorer]";
-		mes "By any chance, would you interested in traveling to the past?";
+		mes "[Explorador de Civilizaciones]";
+		mes "¿Por casualidad, estarías interesado en viajar al pasado?";
 		next;
-		mes "[Civilization Explorer]";
-		mes "Even better if you show me around if you find an interesting object.";
+		mes "[Explorador de Civilizaciones]";
+		mes "Mucho mejor si me muestras alrededor si encuentras un objeto interesante.";
 		next;
-		if (select( "Not interested.", "Ok." ) == 1) {
-			mes "[Civilization Explorer]";
-			mes "Unfortunate.";
+		if (select( "No interesado.", "Ok." ) == 1) {
+			mes "[Explorador de Civilizaciones]";
+			mes "Desafortunado.";
 			close;
 		}
-		mes "[Civilization Explorer]";
-		mes "You are an adventurer. Tell me what you decide to do.";
+		mes "[Explorador de Civilizaciones]";
+		mes "Eres un aventurero. Dime qué decides hacer.";
 		if (isbegin_quest(12346) == 0)
 			setquest 12346;// Strange Ancient Science
 		break;
 	case 1:
-		mes "How can I assist you?";
+		mes "¿Cómo puedo ayudarte?";
 		break;
 	case 2:
-		mes "What do you want to do this time?";
+		mes "¿Qué quieres hacer esta vez?";
 		break;
 	}
 	next;
@@ -117,36 +117,36 @@ verus01,149,155,5	script	Civilization Explorer#pa0829_01	4_LGTSCIENCE,{
 		completequest 12346;
 	.@party_id = getcharid(1);
 	if (.@party_id == 0) {
-		mes "[Civilization Explorer]";
-		mes "Please talk to me after composing a party of 1 or more, or after joining a party.";
+		mes "[Explorador de Civilizaciones]";
+		mes "Por favor, habla conmigo después de formar un grupo de 1 o más personas, o después de unirte a un grupo.";
 		close;
 	}
 	switch( checkquest(12347,PLAYTIME) ) {
 	case -1:
 		if (is_party_leader() == false) {
-			mes "[Civilization Explorer]";
-			mes "Ah. You aren't the party leader. Take me to your leader! Or perhaps take your leader to me.";
+			mes "[Explorador de Civilizaciones]";
+			mes "Ah. No eres el líder del grupo. ¡Llévame a tu líder! O quizás lleva a tu líder a mí.";
 			close;
 		}
-		if (select( "Produce a crack of time", "Cancel" ) == 2)
+		if (select( "Producir una grieta en el tiempo", "Cancelar" ) == 2)
 			close;
 		if (instance_create("Central Laboratory") < 1) {
-			mes "Party: " + getpartyname( getcharid(1) ) + "";
-			mes "Leader: " + getpartyleader( getcharid(1) ) + "";
-			mes "^0000ffCentral Laboratory ^000000 - Unknown Error";
+			mes "Grupo:" + getpartyname( getcharid(1) ) + "";
+			mes "Líder:" + getpartyleader( getcharid(1) ) + "";
+			mes "^0000ffLaboratorio Central ^000000 - Error Desconocido";
 			close;
 		}
-		mes "[Civilization Explorer]";
-		mes "When the crack of time opens take a breath and speak again.";
+		mes "[Explorador de Civilizaciones]";
+		mes "Cuando se abra la grieta del tiempo, respira y habla de nuevo.";
 		close;
 	case 0:
 	case 1:
-		mes "[Civilization Explorer]";
+		mes "[Explorador de Civilizaciones]";
 		mes "Ah, oh no.";
-		mes "There are some remaining aftereffects of dimensional travel. We cannot travel again in this condition.";
+		mes "Hay algunos efectos residuales restantes del viaje dimensional. No podemos viajar de nuevo en este estado.";
 		close;
 	case 2:
-		mes "^0000ffAll the traces of entering the central laboratory have been erased. Speaking with the Civilization Explorer seems possible.^000000";
+		mes "Todos los rastros de haber ingresado al laboratorio central han sido borrados. Parece posible hablar con el Explorador de Civilizaciones.";
 		erasequest 12347;// Trace of Laboratory Access
 		close;
 	}
@@ -155,30 +155,30 @@ verus01,149,155,5	script	Civilization Explorer#pa0829_01	4_LGTSCIENCE,{
 // Entrance
 1@lab,104,34,4	script	Probationary researcher#pa0829	4_LGTSCIENCE,{
 	if ('switch_enabled == 1) {
-		mes "[Probationary researcher]";
-		mes "The entrance door is already open.";
+		mes "[Investigador en periodo de prueba]";
+		mes "La puerta de entrada ya está abierta.";
 		close;
 	}
 	if (is_party_leader() == false) {
-		mes "[Probationary researcher]";
-		mes "Please hold. I am speaking with the guide about whether or not you have been authorized.";
+		mes "[Investigador en periodo de prueba]";
+		mes "Por favor, espere. Estoy hablando con el guía sobre si se le ha autorizado o no.";
 		close;
 	}
-	mes "[Probationary researcher]";
-	mes "Are you participating as assistants to the experiments of research project 32001?";
+	mes "[Investigador en periodo de prueba]";
+	mes "¿Están participando como asistentes en los experimentos del proyecto de investigación 32001?";
 	next;
-	if (select( "Yes.", "No." ) == 2) {
-		mes "[Probationary researcher]";
-		mes "It seems you're in the wrong laboratory. Please exit and ask for help.";
+	if (select( "Sí.", "No." ) == 2) {
+		mes "[Investigador en periodo de prueba]";
+		mes "Parece que estás en el laboratorio equivocado. Por favor, sal y pide ayuda.";
 		close;
 	}
-	mes "[Probationary researcher]";
-	mes "We need about 5 seconds of time. Confirming access code.";
+	mes "[Investigador en periodo de prueba]";
+	mes "Necesitamos aproximadamente 5 segundos de tiempo. Confirmando el código de acceso.";
 	close2;
 	sleep 3000;
-	npctalk "Probationary researcher : The access code matches. I will open the door.";
+	npctalk "Investigador en periodo de prueba: El código de acceso coincide. Abriré la puerta.";
 	sleep 6000;
-	npctalk "Probationary researcher : You may now enter. Please note that you cannot open the door from the other side.";
+	npctalk "Investigador en periodo de prueba: Puede entrar ahora. Tenga en cuenta que no puede abrir la puerta desde el otro lado.";
 	if ('switch_enabled == 0) {
 		'switch_enabled = 1;
 		enablenpc instance_npcname("lab_warp#1");
@@ -237,10 +237,10 @@ OnInstanceInit:
 1@lab,37,37,3	script	Switch1#	CLEAR_NPC,{
 	.@num = charat( strnpcinfo(1),6 );
 	setarray .@position$[0], "OFF", "ON";
-	mes "[Switch " + .@num + "]";
-	mes "The switch is currently in the " + .@position$[ 'switch_position[.@num] ] + " position. What will you do?";
+	mes "[Interruptor" + .@num + "]";
+	mes "El interruptor está actualmente en el" + .@position$[ 'switch_position[.@num] ] + "posición. ¿Qué harás?";
 	next;
-	'switch_position[.@num] = !( select( "ON","OFF" ) - 1 );
+	'switch_position[.@num] = !( select( "ENCENDIDO","OFF" ) - 1 );
 	close;
 }
 1@lab,39,37,3	duplicate(Switch1#)	Switch2#	CLEAR_NPC
@@ -256,15 +256,15 @@ OnInstanceInit:
 		'switch_position[5] + "" + 'switch_position[6] + "" + 'switch_position[7] + "" + 'switch_position[8];
 	.@current_code = strtol( .@string$,2 );
 	.@code = (gettime(DT_MONTH) + gettime(DT_DAYOFMONTH)) * 5;
-	npctalk "Today's access code " + .@code + ", currently entered code " + .@current_code + ".";
+	npctalk "Código de acceso de hoy" + .@code + ", código ingresado actualmente" + .@current_code + ".";
 	sleep 6000;
 	if ('code_found > 0)
-		npctalk "The door is already open.";
+		npctalk "La puerta ya está abierta.";
 	else if (.@current_code != .@code)
-		npctalk "The code is incorrect. Please try again.";
+		npctalk "El código es incorrecto. Por favor, inténtalo de nuevo.";
 	else {
 		'code_found = 1;
-		npctalk "The code is correct. Opening door.";
+		npctalk "El código es correcto. Abriendo la puerta.";
 		enablenpc instance_npcname("lab_warp#4");
 		enablenpc instance_npcname("lab_warp#5");
 		enablenpc instance_npcname("DR Silvia#pa0829");
@@ -281,20 +281,20 @@ OnInstanceInit:
 
 1@lab,45,32,3	script	Senior researcher#pa082	4_LGTSCIENCE,{
 	if ('code_found > 0) {
-		mes "[Senior Researcher]";
-		mes "The door is open so you may now enter. Please note that you cannot open the door from the other side.";
+		mes "[Investigador Senior]";
+		mes "La puerta está abierta, así que ahora puedes entrar. Ten en cuenta que no puedes abrir la puerta desde el otro lado.";
 		close;
 	}
 	.@code = (gettime(DT_MONTH) + gettime(DT_DAYOFMONTH)) * 5;
-	mes "[Senior Researcher]";
-	mes "It seems you are here to participate in the particle acceleration experiment.";
+	mes "[Investigador Senior]";
+	mes "Parece que estás aquí para participar en el experimento de aceleración de partículas.";
 	next;
-	mes "[Senior Researcher]";
-	mes "Today's access code is ^0000ff" + .@code + "^000000.";
-	mes "The code needs to be entered as a binary number. Use the switches behind me to enter it.";
+	mes "[Investigador Senior]";
+	mes "El código de acceso de hoy es ^0000ff" + .@code + "^000000.";
+	mes "El código necesita ser ingresado como un número binario. Usa los interruptores detrás de mí para ingresarlo.";
 	next;
-	mes "[Senior Researcher]";
-	mes "After entering the code press the main button near the entrance.";
+	mes "[Investigador Senior]";
+	mes "Después de ingresar el código, presione el botón principal cerca de la entrada.";
 	for ( .@i = 1; .@i <= 8; ++.@i )
 		specialeffect EF_STEAL, AREA, instance_npcname("Switch" + .@i + "#");
 	close2;
@@ -319,46 +319,46 @@ OnStop:
 
 // Experiments
 1@lab,81,84,7	script	DR Silvia#pa0829	4_F_SCIENCE,{
-	mes "[DR Silvia]";
-	mes "After the experiment I want to go home and enjoy an ice cold beer and some fried chicken.";
+	mes "[DRA. Silvia]";
+	mes "Después del experimento quiero ir a casa y disfrutar de una cerveza bien fría y algo de pollo frito.";
 	next;
-	mes "[DR Silvia]";
-	mes "I haven't been home for almost 2 years.";
+	mes "[DRA. Silvia]";
+	mes "No he estado en casa durante casi 2 años.";
 	next;
-	mes "^0000ffSilvia is looking at the particle accelerator device with a very exhausted look.^000000";
+	mes "Silvia está mirando el dispositivo del acelerador de partículas con una mirada muy agotada.";
 	close;
 }
 
 1@lab,80,87,7	script	DR Federico#pa0829	4_LGTSCIENCE,{
 	mes "[DR Federico]";
-	mes "This device is more amazing the more I look at. There has never been a particle accelerator made in this scale.";
+	mes "Este dispositivo es más asombroso cuanto más lo miro. Nunca se ha hecho un acelerador de partículas a esta escala.";
 	next;
 	mes "[DR Federico]";
-	mes "With this size I wonder if it's possible to create a small scale black hole...";
+	mes "Con este tamaño me pregunto si es posible crear un agujero negro a pequeña escala...";
 	next;
 	mes "[DR Federico]";
-	mes "Ah, I was just talking. Such an event is closer to a disaster than an experiment haha.";
+	mes "Ah, solo estaba hablando. Un evento así está más cerca de un desastre que de un experimento jaja.";
 	close;
 }
 
 1@lab,80,90,6	script	DR Artemia#pa0829	4_F_SCIENCE,{
 	mes "[DR Artemia]";
-	mes "Look, reality doesn't like it when you grab a piece of string and give it a tug.";
+	mes "Mira, a la realidad no le gusta cuando agarras un pedazo de cuerda y le das un tirón.";
 	next;
 	mes "[DR Artemia]";
-	mes "A dimensional distortion can happen with such a powerful particle acceleration.";
+	mes "Una distorsión dimensional puede ocurrir con una aceleración de partículas tan poderosa.";
 	next;
 	mes "[DR Artemia]";
-	mes "I have a bad feeling about this because... Nature finds a way.";
+	mes "Tengo un mal presentimiento sobre esto porque... la naturaleza siempre encuentra un camino.";
 	close;
 }
 
 1@lab,81,93,6	script	DR Vincent#pa0829	4_LGTSCIENCE,{
 	mes "[DR Vincent]";
-	mes "The machine is perfect. Nothing will go wrong!";
+	mes "La máquina es perfecta. ¡Nada saldrá mal!";
 	next;
 	mes "[DR Vincent]";
-	mes "Artemia worries too much. Anyway I'm going on a trip after the experiment.";
+	mes "Artemia se preocupa demasiado. De todos modos, me voy de viaje después del experimento.";
 	close;
 }
 
@@ -393,90 +393,90 @@ OnStart:
 	'gen_13$ = instance_npcname("#gen_13");
 	'gen_14$ = instance_npcname("#gen_14");
 
-	npctalk "Federico : Let us get started. Hm... Are you ready Dr. Fresa?", 'federico$;
+	npctalk "Federico: Vamos a empezar. Mm... ¿Está listo, Dr. Fresa?", 'federico$;
 	sleep 5000;
-	npctalk "Artemia : Probably making final confirmation checks. An experiment of this scope needs such caution.", 'artemia$;
+	npctalk "Artemia: Probablemente esté haciendo las comprobaciones finales de confirmación. Un experimento de esta magnitud necesita tal precaución.", 'artemia$;
 	sleep 6000;
-	npctalk "Silvia : Care is needed for operating a finished product for the first experiment.", 'silvia$;
+	npctalk "Silvia: Se necesita cuidado al operar un producto terminado para el primer experimento.", 'silvia$;
 	sleep 4000;
-	npctalk "Vincent : Ah, I hope we can finish quickly so I can go eat chicken.", 'vincent$;
+	npctalk "Vincent: Ah, espero que podamos terminar rápido para que pueda ir a comer pollo.", 'vincent$;
 	sleep 3000;
-	npctalk "Silvia : Ah! I like that too! Call me when you go.", 'silvia$;
+	npctalk "Silvia: ¡Ah! ¡A mí también me gusta eso! Llámame cuando vayas.", 'silvia$;
 	sleep 6000;
-	mapannounce 'map_name$, "?????: Ah, ah, one two one two, mic test.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "?????: Ah, ah, uno dos uno dos, prueba de micrófono.", bc_map,0x00ff77;
 	sleep 2000;
-	npctalk "Federico : She's here.", 'federico$;
+	npctalk "Federico: Ella está aquí.", 'federico$;
 	sleep 2500;
-	mapannounce 'map_name$, "?????: Chief director Lona Fresa of project particle accelerator.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "?????: Directora principal Lona Fresa del proyecto acelerador de partículas.", bc_map,0x00ff77;
 	sleep 5000;
-	mapannounce 'map_name$, "Lona Fresa : Current time " + gettime(DT_MONTH) + " Month " + gettime(DT_DAYOFMONTH) + " Day 25 minutes after 10.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Hora actual" + gettime(DT_MONTH) + "Mes" + gettime(DT_DAYOFMONTH) + "Día 25 minutos después de las 10.", bc_map,0x00ff77;
 	sleep 5000;
-	mapannounce 'map_name$, "Lona Fresa : Testing the effects of particle acceleration on its surroundings in an open space.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Probando los efectos de la aceleración de partículas en su entorno en un espacio abierto.", bc_map,0x00ff77;
 	sleep 5000;
-	npctalk "Artemia : Aah... I really don't like this experiment.", 'artemia$;
+	npctalk "Artemia: Aah... Realmente no me gusta este experimento.", 'artemia$;
 	sleep 3000;
-	mapannounce 'map_name$, "Lona Fresa : Starting the experiment. Chief researcher Dr. Federico, Artemia, Silvia, Vincent and assistant researchers.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Iniciando el experimento. Investigador principal Dr. Federico, Artemia, Silvia, Vincent y asistentes de investigación.", bc_map,0x00ff77;
 	sleep 5000;
 	'bool_event = true;
 	donpcevent instance_npcname("#npc_con03") + "::OnStart";
-	npctalk "Artemia : Let us start~", 'artemia$;
+	npctalk "Artemia: Empecemos~", 'artemia$;
 	sleep 3000;
-	npctalk "Vincent : Starting rotation of generator.", 'vincent$;
+	npctalk "Vincent: Iniciando la rotación del generador.", 'vincent$;
 	sleep 3000;
-	npctalk "Federico : Generator rotation fixed at 10000 RPM.", 'federico$;
+	npctalk "Federico: Rotación del generador fijada a 10000 RPM.", 'federico$;
 	sleep 2500;
-	npctalk "Silvia : Voltage is still within the tolerance band.", 'silvia$;
+	npctalk "Silvia: El voltaje sigue dentro de la banda de tolerancia.", 'silvia$;
 	sleep 3000;
-	mapannounce 'map_name$, "Lona Fresa : This experiment is for the creation of new material that hasn't existed before.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Este experimento es para la creación de nuevo material que no ha existido antes.", bc_map,0x00ff77;
 	sleep 5000;
-	mapannounce 'map_name$, "Lona Fresa : Recorders make sure to make detailed records of the catalyst bed's reaction when it is installed to the accelerator.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Los registradores deben asegurarse de hacer registros detallados de la reacción del lecho catalítico cuando se instala en el acelerador.", bc_map,0x00ff77;
 	sleep 6000;
-	npctalk "Artemia : Contacting catalyst bed number 1.", 'artemia$;
+	npctalk "Artemia: Contactando el lecho catalizador número 1.", 'artemia$;
 	sleep 9000;
-	npctalk "Silvia : Generator voltage unstable. Still within tolerance band.", 'silvia$;
+	npctalk "Silvia: Voltaje del generador inestable. Aún dentro del rango de tolerancia.", 'silvia$;
 	sleep 3000;
 	donpcevent instance_npcname("#npc_con03") + "::OnStart2";
 	sleep 2000;
-	npctalk "Silvia : Detecting heat close to the tolerance band between the catalyst bed and the accelerator!", 'silvia$;
+	npctalk "Silvia: ¡Detectando calor cerca de la banda de tolerancia entre el lecho catalítico y el acelerador!", 'silvia$;
 	sleep 5000;
-	npctalk "Vincent : Accelerator is heating.", 'vincent$;
+	npctalk "Vincent: El acelerador se está calentando.", 'vincent$;
 	sleep 5000;
 	npctalk "Vincent: 320c.", 'vincent$;
 	sleep 5000;
-	npctalk "Vincent : 670c It's heating up too fast!", 'vincent$;
+	npctalk "Vincent: 670c ¡Se está calentando demasiado rápido!", 'vincent$;
 	sleep 3000;
-	npctalk "Vincent : Broke through 1000c!!!! Dr. Fresa! We have to momentarily stop the device!", 'vincent$;
+	npctalk "Vincent: ¡¡Superamos los 1000?°C!!!! ¡Dr. Fresa! ¡Tenemos que detener el dispositivo momentáneamente!", 'vincent$;
 	sleep 3000;
-	mapannounce 'map_name$, "Lona Fresa : It is fine.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Está bien.", bc_map,0x00ff77;
 	sleep 5000;
-	npctalk "Silvia : It is not a simple problem. The temperature has far exceeded the predicted numbers!", 'silvia$;
+	npctalk "Silvia: No es un problema simple. ¡La temperatura ha superado con creces los números previstos!", 'silvia$;
 	sleep 3000;
-	mapannounce 'map_name$, "Lona Fresa : This problem was predicted. Maintain current state.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Este problema fue predicho. Mantener el estado actual.", bc_map,0x00ff77;
 	sleep 3000;
-	npctalk "Artemia :  But at least.. I will have chicken later.", 'artemia$;
+	npctalk "Artemia: Pero al menos... tendré pollo más tarde.", 'artemia$;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: Receiving changed circumstance through main server. Detecting dimensional distortion between particle accelerator and catalyst.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Recibiendo circunstancias cambiadas a través del servidor principal. Detectando distorsión dimensional entre el acelerador de partículas y el catalizador.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 3000;
-	npctalk "Artemia : Dr. Fresa! It's a dangerous situation of Mother Computer. Shut down the main power!", 'artemia$;
+	npctalk "Artemia: ¡Dr. Fresa! Es una situación peligrosa de la Computadora Madre. ¡Apaga la corriente principal!", 'artemia$;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: Alert. New unidentified creature approaching from demi-plane.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Alerta. Nueva criatura no identificada acercándose desde el demi-plano.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 3000;
-	npctalk "Vincent : What is going on. Somebody turn off that computer!", 'vincent$;
+	npctalk "Vincent: ¿Qué está pasando? ¡Alguien apague esa computadora!", 'vincent$;
 	sleep 3000;
-	mapannounce 'map_name$, "MA-4885: A new organism will be soon transmitted from the demi-plane.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Un nuevo organismo será transmitido pronto desde el demi-plano.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: 5 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 5 segundos restantes", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 4 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 4 segundos restantes", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 3 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 3 segundos restantes", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 2 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 2 segundos restantes", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 1 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 1 segundo restante", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
 	donpcevent instance_npcname("#npc_con05") + "::OnStart";
-	mapannounce 'map_name$, "MA-4885: Unidentifiable creature discovered. Temporarily shutting down main power.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Criatura no identificable descubierta. Apagando temporalmente la energía principal.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 3000;
 	'bool_event = false;
 	end;
@@ -511,17 +511,17 @@ OnStart:
 
 	monster 'map_name$,90,88, "Unidentified creature",.@mob_id,1, instance_npcname("#npc_con05") + "::OnMyMobDead";
 	sleep 3000;
-	npctalk "Artemia : What... what is that?!", 'artemia$;
+	npctalk "Artemia: ¿Qué... qué es eso?!", 'artemia$;
 	sleep 3000;
-	npctalk "Silvia : It isn't reacting to us. Maybe it can't see us?", 'silvia$;
+	npctalk "Silvia: No está reaccionando a nosotros. ¿Quizás no puede vernos?", 'silvia$;
 	sleep 5000;
-	npctalk "Vincent : But it is hostile to the project assistants! What is that creature!?", 'vincent$;
+	npctalk "Vincent: ¡Pero es hostil con los asistentes del proyecto! ¿Qué es esa criatura?", 'vincent$;
 	sleep 5000;
-	npctalk "Vincent : I can't move my body! I think space is frozen!", 'vincent$;
+	npctalk "Vincent: ¡No puedo mover mi cuerpo! ¡Creo que el espacio está congelado!", 'vincent$;
 	end;
 
 OnMyMobDead:
-	mapannounce 'map_name$, "MA-4885: Unidentified creature eliminated. Restarting device.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Criatura no identificada eliminada. Reiniciando dispositivo.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	if (mobcount( 'map_name$, instance_npcname("#npc_con05") + "::OnMyMobDead" ) < 1)
 		initnpctimer;
 	end;
@@ -538,56 +538,56 @@ OnTimer1000:
 	end;
 OnStart:
 	sleep 9000;
-	npctalk "Artemia: MA-4885!! On who's order are you restarting! Stop!!", 'artemia$;
+	npctalk "Artemia: ¡MA-4885!! ¡Bajo la orden de quién estás reiniciando! ¡Alto!!", 'artemia$;
 	sleep 3000;
-	mapannounce 'map_name$, "MA-4885: Unrecognized command.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Comando no reconocido.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 6000;
-	npctalk "Artemia: Dr. Fresa!! We have to stop! This is too dangerous!", 'artemia$;
+	npctalk "Artemia: ¡Dr. Fresa!! ¡Tenemos que detenernos! ¡Esto es demasiado peligroso!", 'artemia$;
 	sleep 3000;
 	mapannounce 'map_name$, "Lona Fresa : ......", bc_map,0x00ff77;
 	sleep 3000;
-	npctalk "Vincent: Fresa! We don't have time! Turn off the computer!!", 'vincent$;
+	npctalk "Vincent: ¡Fresa! ¡No tenemos tiempo! ¡Apaga la computadora!!", 'vincent$;
 	sleep 3000;
-	mapannounce 'map_name$, "MA-4885: Restarting particle acceleration procedure.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Reiniciando el procedimiento de aceleración de partículas.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 3000;
 	'bool_event = true;
 	donpcevent instance_npcname("#npc_con03") + "::OnStart";
-	npctalk "Silvia : Fresa! Make a decision!", 'silvia$;
+	npctalk "Silvia: ¡Fresa! ¡Toma una decisión!", 'silvia$;
 	sleep 3000;
 	mapannounce 'map_name$, "Lona Fresa : ......", bc_map,0x00ff77;
 	sleep 6000;
-	mapannounce 'map_name$, "Lona Fresa : Current time 20 minutes past 11. Momentarily postpone experiment.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Hora actual 20 minutos pasadas las 11. Posponer el experimento momentáneamente.", bc_map,0x00ff77;
 	sleep 6000;
-	mapannounce 'map_name$, "MA-4885: Access denied. Cannot understand command.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Acceso denegado. No se puede entender el comando.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 3000;
 	donpcevent instance_npcname("#npc_con03") + "::OnStart2";
 	sleep 2000;
-	mapannounce 'map_name$, "Lona Fresa : Mother Comp MA-4885. I am your Chief director Dr. Fresa. Cease current progress.", bc_map,0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Madre Comp MA-4885. Soy su directora principal, Dra. Fresa. Cese el progreso actual.", bc_map,0x00ff77;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: Access denied. Cannot understand command.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Acceso denegado. No se puede entender el comando.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 5000;
-	npctalk "Federico : Damnit! Something else is coming!!", 'federico$;
+	npctalk "Federico: ¡Maldita sea! ¡Viene algo más!", 'federico$;
 	sleep 2500;
-	mapannounce 'map_name$, "MA-4885: Alert. New unidentified creature approaching from demi-plane.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Alerta. Nueva criatura no identificada acercándose desde el demi-plano.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 3000;
-	npctalk "Vincent : Oh... damnit. This is why you shouldn't install the newest CPU.", 'vincent$;
+	npctalk "Vincent: Oh... maldición. Por esto no deberías instalar la CPU más nueva.", 'vincent$;
 	sleep 3000;
-	npctalk "Federico : Ah... my body...can't move. Damn", 'federico$;
+	npctalk "Federico: Ah... mi cuerpo... no puede moverse. Maldición", 'federico$;
 	sleep 4000;
-	mapannounce 'map_name$, "MA-4885: A new organism will be soon transmitted from the demi-plane.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Un nuevo organismo será transmitido pronto desde el demi-plano.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: 5 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 5 segundos restantes", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 4 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 4 segundos restantes", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 3 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 3 segundos restantes", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 2 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 2 segundos restantes", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 1 seconds remaining", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: 1 segundo restante", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 1000;
 	donpcevent instance_npcname("#npc_con07") + "::OnStart";
-	mapannounce 'map_name$, "MA-4885: Unidentifiable creature discovered. Temporarily shutting down main power.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Criatura no identificable descubierta. Apagando temporalmente la energía principal.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 3000;
 	'bool_event = false;
 	end;
@@ -621,23 +621,23 @@ OnStart:
 
 	monster 'map_name$,90,88, "Unidentified creature",.@mob_id,1, instance_npcname("#npc_con07") + "::OnMyMobDead";
 	sleep 6000;
-	npctalk "Silvia: Same as the last time. It seems to have no interest in us.", 'silvia$;
+	npctalk "Silvia: Igual que la última vez. Parece no tener interés en nosotros.", 'silvia$;
 	sleep 4000;
-	npctalk "Vincent: Let's completely shut down the mother computer while the main power is temporarily off!", 'vincent$;
+	npctalk "Vincent: ¡Apaguemos completamente la computadora madre mientras la energía principal está temporalmente apagada!", 'vincent$;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: Answering question. This space is currently stuck in a distorted phase.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Respondiendo a la pregunta. Este espacio está actualmente atrapado en una fase distorsionada.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: Direct interaction between the demi-plane creature and this world's organisms will be possible after the phase has been balanced.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: La interacción directa entre la criatura del demi-plano y los organismos de este mundo será posible después de que la fase haya sido equilibrada.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: Conducting calculations to restore balance to distorted phase. Please wait a moment.", bc_map,0xFFFF00,FW_NORMAL,13;
+	mapannounce 'map_name$, "MA-4885: Realizando cálculos para restaurar el equilibrio a la fase distorsionada. Por favor, espere un momento.", bc_map,0xFFFF00,FW_NORMAL,13;
 	sleep 5000;
-	npctalk "Artemia: What is that crazy clump of metal saying? It is saying we aren't in the same phase as those monster like things?", 'artemia$;
+	npctalk "Artemia: ¿Qué está diciendo ese loco montón de metal? ¿Está diciendo que no estamos en la misma fase que esas cosas parecidas a monstruos?", 'artemia$;
 	sleep 4000;
-	npctalk "Federico: Aah, I guess we should hope that Mother computer doesn't make the right calculations.", 'federico$;
+	npctalk "Federico: Aah, supongo que deberíamos esperar que la computadora madre no haga los cálculos correctos.", 'federico$;
 	end;
 
 OnMyMobDead:
-	mapannounce 'map_name$, "MA-4885: Unidentified creature eliminated. Phase adjustment failed. Restarting relevant procedure.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Criatura no identificada eliminada. Ajuste de fase fallido. Reiniciando el procedimiento correspondiente.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	if (mobcount( 'map_name$, instance_npcname("#npc_con07") + "::OnMyMobDead" ) < 1)
 		initnpctimer;
 	end;
@@ -654,81 +654,81 @@ OnTimer1000:
 	end;
 OnStart:
 	sleep 13000;
-	mapannounce 'map_name$, "Lona Fresa: Mother Computer MA-4885. Looks like you are trying to synchronize the other dimension and this world.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Computadora Madre MA-4885. Parece que estás tratando de sincronizar la otra dimensión y este mundo.", bc_map, 0x00ff77;
 	sleep 6000;
-	mapannounce 'map_name$, "MA-4885: That is correct.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Eso es correcto.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 6000;
-	npctalk "Artemia: Dr. Fresa!! This ridiculous event is completely unrelated to our original experiment!", 'artemia$;
+	npctalk "Artemia: ¡Dr. Fresa!! ¡Este evento ridículo no tiene ninguna relación con nuestro experimento original!", 'artemia$;
 	sleep 6000;
-	mapannounce 'map_name$, "Lona Fresa: I have fully realized that.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Me he dado cuenta completamente de eso.", bc_map, 0x00ff77;
 	sleep 6000;
-	npctalk "Silvia: Can we not shut down main power completely?", 'silvia$;
+	npctalk "Silvia: ¿Podemos no apagar completamente la energía principal?", 'silvia$;
 	sleep 6000;
-	mapannounce 'map_name$, "MA-4885: Restarting particle acceleration procedure.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Reiniciando el procedimiento de aceleración de partículas.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
 	'bool_event = true;
 	donpcevent instance_npcname("#npc_con03") + "::OnStart";
-	mapannounce 'map_name$, "Lona Fresa: " + gettime(DT_MONTH) + " Month " + gettime(DT_DAYOFMONTH) + " Day. Current time 38 minutes past 11 temporarily terminating particle accelerator project.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa:" + gettime(DT_MONTH) + "Mes" + gettime(DT_DAYOFMONTH) + "Día. Hora actual 38 minutos pasadas las 11, terminando temporalmente el proyecto del acelerador de partículas.", bc_map, 0x00ff77;
 	sleep 6000;
-	mapannounce 'map_name$, "Lona Fresa: Ending record with reasons of Mother Computer malfunction and overheating of accelerator.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Finalizando registro con razones de mal funcionamiento de la Computadora Madre y sobrecalentamiento del acelerador.", bc_map, 0x00ff77;
 	sleep 5000;
-	npctalk "Silvia : Alright! Now Dr. Fresa just has to shut down the power.", 'silvia$;
+	npctalk "¡Silvia: Bien! Ahora el Dr. Fresa solo tiene que cortar la electricidad.", 'silvia$;
 	sleep 6000;
-	mapannounce 'map_name$, "Lona Fresa: Cutting off power to Mother Computer MA-4885.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Cortando la energía a la Computadora Madre MA-4885.", bc_map, 0x00ff77;
 	sleep 6000;
-	mapannounce 'map_name$, "MA-4885: Suspending operation of all equipment as per Administrator request.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Suspendiendo la operación de todo el equipo según la solicitud del Administrador.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: .....command... ----!!!  Zizip... ---!! -- following command ----- !! Zizip.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: .....comando... ----!!! Zizip... ---!! -- siguiente comando ----- !! Zizip.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
 	'bool_event = false;
-	npctalk "Artemia : Whew... is it over?", 'artemia$;
+	npctalk "Artemia: Uf... ¿ha terminado?", 'artemia$;
 	sleep 6000;
-	mapannounce 'map_name$, "Lona Fresa: Completed shut down of Mother computer MA-4885. Confirm equipment suspension.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Apagado completo de la computadora madre MA-4885. Confirme la suspensión del equipo.", bc_map, 0x00ff77;
 	sleep 5000;
-	npctalk "Silvia: Looks like it's over.", 'silvia$;
+	npctalk "Silvia: Parece que se acabó.", 'silvia$;
 	sleep 4000;
-	npctalk "Federico: Plant initialization is the best.", 'federico$;
+	npctalk "Federico: La inicialización de plantas es la mejor.", 'federico$;
 	sleep 4000;
-	mapannounce 'map_name$, "Lona Fresa: Recording all experiment progress and terminating at current point.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Registrando todo el progreso del experimento y finalizando en el punto actual.", bc_map, 0x00ff77;
 	sleep 5000;
-	mapannounce 'map_name$, "Lona Fresa: The final experiment failure is unfortunate. But I will promise a more perfect experiment next time.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: El fracaso del experimento final es desafortunado. Pero prometo un experimento más perfecto la próxima vez.", bc_map, 0x00ff77;
 	sleep 5000;
-	mapannounce 'map_name$, "Lona Fresa: Good work everybody.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Buen trabajo a todos.", bc_map, 0x00ff77;
 	sleep 5000;
-	npctalk "Artemia: It seems to be over.", 'artemia$;
+	npctalk "Artemia: Parece que se acabó.", 'artemia$;
 	sleep 5000;
-	npctalk "Federico: I thought it was Fresa's dogmatic experiment. But it was a problem with the mother comp.", 'federico$;
+	npctalk "Federico: Pensé que era el experimento dogmático de Fresa. Pero era un problema con la computadora madre.", 'federico$;
 	sleep 5500;
-	npctalk "Silvia: Let's just calm down. And get out of this dreadful laboratory.", 'silvia$;
+	npctalk "Silvia: Calmémonos. Y salgamos de este horrible laboratorio.", 'silvia$;
 	sleep 5000;
-	npctalk "Vincent : By the way... I still can't move so what is going on?", 'vincent$;
+	npctalk "Vincent: Por cierto... todavía no puedo moverme, ¿qué está pasando?", 'vincent$;
 	sleep 5000;
 	'bool_event = true;
 	donpcevent instance_npcname("#npc_con03") + "::OnStart";
 	donpcevent instance_npcname("#npc_con03") + "::OnStart3";
 	sleep 2000;
-	mapannounce 'map_name$, "MA-4885: CODE NAME - DESCENT", bc_map, 0xff0000,FW_NORMAL,16,0;
+	mapannounce 'map_name$, "MA-4885: NOMBRE EN CLAVE - DESCENSO", bc_map, 0xff0000,FW_NORMAL,16,0;
 	sleep 5000;
-	npctalk "Federico : What? Wasn't this the initialization stage?", 'federico$;
+	npctalk "Federico: ¿Qué? ¿No era esta la etapa de inicialización?", 'federico$;
 	sleep 2500;
-	mapannounce 'map_name$, "MA-4885: Starting final phase transformation.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Iniciando la transformación de la fase final.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 3000;
-	npctalk "Silvia : It's all over.", 'silvia$;
+	npctalk "Silvia: Se acabó.", 'silvia$;
 	sleep 5500;
-	mapannounce 'map_name$, "MA-4885: A new organism will be soon transmitted from the demi-plane.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Un nuevo organismo será transmitido pronto desde el demi-plano.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: 5 seconds remaining", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: 5 segundos restantes", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 4 seconds remaining", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: 4 segundos restantes", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 3 seconds remaining", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: 3 segundos restantes", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 2 seconds remaining", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: 2 segundos restantes", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 1000;
-	mapannounce 'map_name$, "MA-4885: 1 second remaining", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: 1 segundo restante", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 1000;
 	donpcevent instance_npcname("#npc_con10") + "::OnStart";
-	mapannounce 'map_name$, "MA-4885: Temporarily shutting down main power for syntonization with transformed phase.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Apagando temporalmente la alimentación principal para la sintonización con fase transformada.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 3000;
 	'bool_event = false;
 	end;
@@ -762,13 +762,13 @@ OnStart:
 	else if (.@boss_call <= 105)	.@mob_id = 1090;	// MASTERING
 
 	monster 'map_name$,90,88, "Unidentified creature",.@mob_id,1, instance_npcname("#npc_con10") + "::OnMyMobDead";
-	mapannounce 'map_name$, "MA-4885: Final phase transformation process.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Proceso de transformación de fase final.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: This world will be summoned to the demi-plane after the phase interference phenomenon with creature fades.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Este mundo será convocado al demi-plano después de que el fenómeno de interferencia de fase con la criatura desaparezca.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
 	end;
 OnMyMobDead:
-	mapannounce 'map_name$, "MA-4885: Phase synchronization completed before creature is eliminated. Starting dimensional travel.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Sincronización de fase completada antes de que la criatura sea eliminada. Iniciando viaje dimensional.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	if (mobcount( 'map_name$, instance_npcname("#npc_con10") + "::OnMyMobDead" ) < 1)
 		initnpctimer;
 	end;
@@ -786,52 +786,52 @@ OnStart:
 	'bool_event = true;
 	donpcevent instance_npcname("#npc_con03") + "::OnStart";
 	sleep 12000;
-	mapannounce 'map_name$, "MA-4885: Conducting calculations to restore balance to distorted phase. Please wait a moment.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Realizando cálculos para restaurar el equilibrio a la fase distorsionada. Por favor, espere un momento.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
-	npctalk "Federico : Mother comp is conducting a tremendous experiment going beyond what we thought of.", 'federico$;
+	npctalk "Federico: Mother comp está llevando a cabo un experimento tremendo que va más allá de lo que pensábamos.", 'federico$;
 	sleep 2500;
-	npctalk "Vincent : Seems more magnanimous than we are. Fresa!!! Are you listening? Sound the alarm!", 'vincent$;
+	npctalk "Vincent: Parece más magnánimo que nosotros. ¡Fresa! ¿Estás escuchando? ¡Da la alarma!", 'vincent$;
 	sleep 5000;
-	npctalk "Vincent : We should at least evacuate the people in the other labs.", 'vincent$;
+	npctalk "Vincent: Deberíamos al menos evacuar a las personas en los otros laboratorios.", 'vincent$;
 	sleep 5000;
-	mapannounce 'map_name$, "Lona Fresa: But ... you.", bc_map, 0x00ff77;
+	mapannounce 'map_name$, "Lona Fresa: Pero ... tú.", bc_map, 0x00ff77;
 	sleep 5000;
-	npctalk "Silvia : Gee, I don't know what will happen but I am curious about shifting dimensions. Don't mind me!", 'silvia$;
+	npctalk "Silvia: Vaya, no sé qué pasará, pero tengo curiosidad por cambiar de dimensiones. ¡No me hagas caso!", 'silvia$;
 	sleep 5000;
-	npctalk "Artemia : Dimension moving while experimenting on new material production. Got caught up in a different level of an experiment.", 'artemia$;
+	npctalk "Artemia: Dimensión moviéndose mientras experimentaba con la producción de nuevos materiales. Se involucró en un nivel diferente de un experimento.", 'artemia$;
 	sleep 5000;
-	mapannounce 'map_name$, "Alarm System : Alert! Alert! Class 1 alert issued from the Particle Laboratory. All researchers evacuate to the bunker.", bc_map, 0xff0000,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "Sistema de Alarma: ¡Alerta! ¡Alerta! Se emitió una alerta de Clase 1 desde el Laboratorio de Partículas. Todos los investigadores evacúen al búnker.", bc_map, 0xff0000,FW_NORMAL,13,0;
 	sleep 5000;
-	mapannounce 'map_name$, "Alarm System : I repeat. Class 1 alert issued from the Particle Laboratory. All researchers evacuate to the bunker.", bc_map, 0xff0000,FW_NORMAL,13,0;
-	npctalk "Federico : Is this how it feels to move dimensions. How strange...", 'federico$;
+	mapannounce 'map_name$, "Sistema de Alarma: Repito. Alerta de Clase 1 emitida desde el Laboratorio de Partículas. Todos los investigadores evacúen al búnker.", bc_map, 0xff0000,FW_NORMAL,13,0;
+	npctalk "Federico: ¿Así se siente mover dimensiones? Qué extraño...", 'federico$;
 	sleep 4000;
 	specialeffect EF_SUI_EXPLOSION, AREA, 'federico$;
 	disablenpc 'federico$;
-	mapannounce 'map_name$, "MA-4885: Dimension move at 20% progress. There could be dimensional interference with certain creatures. Please be aware.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Movimiento dimensional al 20% de progreso. Podría haber interferencia dimensional con ciertas criaturas. Por favor, téngalo en cuenta.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	donpcevent instance_npcname("#npc_con03") + "::OnStart2";
-	npctalk "Vincent : I wonder if the others evacuated?", 'vincent$;
+	npctalk "Vincent: Me pregunto si los demás evacuaron?", 'vincent$;
 	sleep 5000;
 	specialeffect EF_SUI_EXPLOSION, AREA, 'vincent$;
 	disablenpc 'vincent$;
-	npctalk "Silvia : Ah...... I should be seeing this while having chicken and beer...", 'silvia$;
+	npctalk "Silvia : Ah...... Debería estar viendo esto mientras tomo pollo y cerveza...", 'silvia$;
 	sleep 5000;
 	specialeffect EF_SUI_EXPLOSION, AREA, 'silvia$;
 	disablenpc 'silvia$;
-	mapannounce 'map_name$, "MA-4885: Dimension move at 78% progress. Most of the dimension encroached by demi-plane.", bc_map, 0xffff00,FW_NORMAL,13,0;
-	npctalk "Artemia : Ha... whose going to eat the chicken now?", 'artemia$;
+	mapannounce 'map_name$, "MA-4885: Movimiento de dimensión al 78 % de progreso. La mayor parte de la dimensión invadida por el demi-plano.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	npctalk "Artemia: Ja... ¿quién va a comer el pollo ahora?", 'artemia$;
 	sleep 5000;
 	specialeffect EF_SUI_EXPLOSION, AREA, 'artemia$;
 	disablenpc 'artemia$;
 	donpcevent instance_npcname("#npc_con03") + "::OnStart3";
 	sleep 10000;
 	'bool_event = false;
-	mapannounce 'map_name$, "MA-4885: Dimension move 100% completed. Welcome to the demi-plane dimension.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Movimiento de dimensión 100% completado. Bienvenido a la dimensión del demi-plano.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: A gateway possible for contact with the demi-plane open at 3 o'clock of the laboratory.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Una puerta posible para el contacto con el demiplano abierta a las 3 en punto del laboratorio.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: Cannot guarantee what kind of dimension will be met due to the instability of the gateway...", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: No se puede garantizar qué tipo de dimensión se cumplirá debido a la inestabilidad de la pasarela...", bc_map, 0xffff00,FW_NORMAL,13,0;
 	sleep 5000;
-	mapannounce 'map_name$, "MA-4885: If there are any surviving organisms I wish you luck. I hope to see you again.", bc_map, 0xffff00,FW_NORMAL,13,0;
+	mapannounce 'map_name$, "MA-4885: Si hay algún organismo sobreviviente, les deseo suerte. Espero verlos de nuevo.", bc_map, 0xffff00,FW_NORMAL,13,0;
 	enablenpc instance_npcname("lab_warp#end");
 	end;
 }
@@ -943,10 +943,10 @@ OnStart3:
 1@lab,1,1,3	script	#adsw_	CLEAR_NPC,{
 	if (callfunc("F_GM_NPC",1854,0,0,2000) < 1)
 		end;
-	mes "[Time Administrator]";
-	mes "Which time do you want to go?";
+	mes "[Administrador de Tiempo]";
+	mes "¿A qué hora quieres ir?";
 	next;
-	switch( select( "Cancel", "1 start", "2 start", "3 start", "4 start" ) ) {
+	switch( select( "Cancelar", "1 inicio", "2 empezar", "3 comenzar", "4 comenzar" ) ) {
 	case 1:
 		close;
 	case 2:
@@ -970,8 +970,8 @@ verus01,1,5,5	script	Laboratory Administrator#pa0829_01	CLEAR_NPC,{
 		warp "prontera",100,100;
 		end;
 	}
-	mes "[Laboratory Administrator]";
-	mes "All handled well!";
+	mes "[Administrador de Laboratorio]";
+	mes "¡Todo manejado bien!";
 	close2;
 	if (isbegin_quest(12347) > 0)
 		erasequest 12347;
