@@ -618,7 +618,7 @@ prt_church,100,128,4	script	Obispo#w::Bishop#w	60,{
 						mes "Que el amor que compartas";
 						mes "crecen cada día que pasa.";
 						next;
-						mapannounce "prt_church","It's the marriage proposal from the groom, Mr. " + strcharinfo(0) + "...",bc_map;
+						mapannounce "prt_church","Es la propuesta de matrimonio del novio, el Sr. " + strcharinfo(0) + "...",bc_map;
 						mes "[Vomars]";
 						mes "Hasta el final del";
 						mes "mundo, que te quedes";
@@ -643,7 +643,7 @@ prt_church,100,128,4	script	Obispo#w::Bishop#w	60,{
 						mes "tus votos de boda.";
 						mes "Si ella se presenta...";
 						close2;
-						mapannounce "prt_church","The groom, Mr. " + strcharinfo(0) + ", has made his vows to Miss " + $@wed_bride$ + "...",bc_map;
+						mapannounce "prt_church","El novio, el Sr. " + strcharinfo(0) + ", ha hecho sus votos a la Srta. " + $@wed_bride$ + "...",bc_map;
 						cutin "",255;
 						end;
 					}
@@ -688,7 +688,7 @@ prt_church,100,128,4	script	Obispo#w::Bishop#w	60,{
 							mes "Que el amor que compartas";
 							mes "crecen cada día que pasa.";
 							next;
-							mapannounce "prt_church","Let's hear what the bride, Miss "+$@wed_bride$+", has to say...",bc_map;
+							mapannounce "prt_church","Escuchemos lo que tiene que decir la novia, la Srta. "+$@wed_bride$+"...",bc_map;
 							mes "[Vomars]";
 							mes "Miss "+$@wed_bride$+"...";
 							mes "¿Juras quedarte?";
@@ -698,7 +698,7 @@ prt_church,100,128,4	script	Obispo#w::Bishop#w	60,{
 							next;
 							if (select("^FF0000No.^000000:I do.") == 1) {
 								cutin "wedding_bomars03",2;
-								mapannounce "prt_church","Next couple, please proceed...",bc_map;
+								mapannounce "prt_church","Siguiente pareja, por favor avancen...",bc_map;
 								mes "[Vomars]";
 								mes "So "+$@wed_groom$;
 								mes "no es el que tú";
@@ -732,7 +732,7 @@ prt_church,100,128,4	script	Obispo#w::Bishop#w	60,{
 										//Switch Script progression back to Bride
 										attachrid(getcharid(3,$@wed_bride$));
 										cutin "wedding_bomars02",2;
-										mapannounce "prt_church","I now pronounce you, "+$@wed_groom$+" and "+$@wed_bride$+", husband and wife.",bc_map;
+										mapannounce "prt_church","Ahora los declaro, "+$@wed_groom$+" y "+$@wed_bride$+", marido y mujer.",bc_map;
 										mes "[Vomars]";
 										mes "Por el poder invertido";
 										mes "in me as Royal Bishop of";
@@ -766,7 +766,7 @@ prt_church,100,128,4	script	Obispo#w::Bishop#w	60,{
 							}
 							else {
 								cutin "wedding_bomars03",2;
-								mapannounce "prt_church","Alas! "+$@wed_bride$+" has rejected "+$@wed_groom$+"'s marriage proposal!",bc_map;
+								mapannounce "prt_church","¡Ay! "+$@wed_bride$+" ha rechazado la propuesta de matrimonio de "+$@wed_groom$+"!",bc_map;
 								mes "[Vomars]";
 								mes "Parece que";
 								mes "Has cambiado tu";
@@ -844,7 +844,7 @@ OnReset:
 	end;
 
 OnTimer180000:
-	mapannounce "prt_church","You've responded too slowly... Next couple, please proceed.",bc_map;
+	mapannounce "prt_church","Has respondido demasiado lento... Siguiente pareja, por favor avancen.",bc_map;
 	donpcevent "Bishop#w::OnReset";
 	stopnpctimer;
 	end;
@@ -885,7 +885,7 @@ prt_church,28,178,4	script	The King of Rune-Midgarts	108,{
 	case 2:
 		donpcevent "Bishop#w::OnStop";
 		donpcevent "Bishop#w::OnReset";
-		mapannounce "prt_church","You've responded too slowly... Next couple, please proceed.",bc_map;
+		mapannounce "prt_church","Has respondido demasiado lento... Siguiente pareja, por favor avancen.",bc_map;
 		mes "[Wedding Switch]";
 		mes "El Obispo Vomars NPC";
 		mes "ahora ha sido reactivado.";
