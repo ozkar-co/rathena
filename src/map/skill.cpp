@@ -875,7 +875,8 @@ bool skill_isNotOk( uint16 skill_id, map_session_data& sd ){
 		case ALL_GLASTHEIM_RECALL:
 		case ALL_THANATOS_RECALL:
 		case ALL_LIGHTHALZEN_RECALL:
-			if(mapdata->getMapFlag(MF_NOWARP)) {
+			// nowarp: official Warp Portal block. noteleport: OzRo — treat TP-locked maps the same.
+			if(mapdata->getMapFlag(MF_NOWARP) || mapdata->getMapFlag(MF_NOTELEPORT)) {
 				clif_skill_teleportmessage( sd, NOTIFY_MAPINFO_CANT_TP );
 				return true;
 			}
