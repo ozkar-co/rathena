@@ -1,0 +1,400 @@
+//===== OzRo =================================================
+//= Aldric, académico del Salón de Honor
+//= Valkyrie 53,33 - artes de oficio (skills de quest)
+//= Concede el set de F_GetPlatinumSkills si acierta la prueba.
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+valkyrie,53,33,3	script	Aldric#Valkyrie	ACADEMY_MASTER,{
+	mes "[Aldric]";
+	mes "En este salón se recuerdan";
+	mes "las artes de cada oficio.";
+	mes "Si las reconoces, vuelven";
+	mes "a tus manos.";
+	next;
+
+	if (callsub(S_Missing) == 0) {
+		mes "[Aldric]";
+		mes "Esas artes ya viven en ti.";
+		mes "No hay nada que deba";
+		mes "despertar de nuevo.";
+		close;
+	}
+
+	mes "[Aldric]";
+	mes "Te haré unas preguntas";
+	mes "sobre las artes de tu camino.";
+	mes "Si las recuerdas, las";
+	mes "devolveré a tu memoria.";
+	next;
+	.@menu = prompt("Acepto la prueba:Ahora no");
+	if (.@menu == 255)
+		end;
+	if (.@menu == 2) {
+		mes "[Aldric]";
+		mes "Cuando quieras recordar,";
+		mes "aquí estaré.";
+		close;
+	}
+
+	.@ok = callsub(S_Quiz);
+	if (.@ok == 0) {
+		mes "[Aldric]";
+		mes "Ese no es el arte que";
+		mes "buscas. Vuelve cuando la";
+		mes "memoria esté más clara.";
+		close;
+	}
+
+	callfunc "F_GetPlatinumSkills";
+	specialeffect2 EF_BLESSING;
+	mes "[Aldric]";
+	mes "Las reconoces. Que esas";
+	mes "artes te acompañen otra vez.";
+	close;
+
+S_Missing:
+	if (getskilllv("NV_FIRSTAID") < 1)
+		return 1;
+	switch (BaseClass) {
+	case Job_Novice:
+		if (Class != Job_Super_Novice && getskilllv("NV_TRICKDEAD") < 1)
+			return 1;
+		break;
+	case Job_Swordman:
+		if (getskilllv("SM_MOVINGRECOVERY") < 1 || getskilllv("SM_FATALBLOW") < 1 || getskilllv("SM_AUTOBERSERK") < 1)
+			return 1;
+		break;
+	case Job_Mage:
+		if (getskilllv("MG_ENERGYCOAT") < 1)
+			return 1;
+		break;
+	case Job_Archer:
+		if (getskilllv("AC_MAKINGARROW") < 1 || getskilllv("AC_CHARGEARROW") < 1)
+			return 1;
+		break;
+	case Job_Acolyte:
+		if (getskilllv("AL_HOLYLIGHT") < 1)
+			return 1;
+		break;
+	case Job_Merchant:
+		if (getskilllv("MC_CARTREVOLUTION") < 1 || getskilllv("MC_CHANGECART") < 1 || getskilllv("MC_LOUD") < 1)
+			return 1;
+		if (PACKETVER >= 20150826 && getskilllv("MC_CARTDECORATE") < 1)
+			return 1;
+		break;
+	case Job_Thief:
+		if (getskilllv("TF_SPRINKLESAND") < 1 || getskilllv("TF_BACKSLIDING") < 1 || getskilllv("TF_PICKSTONE") < 1 || getskilllv("TF_THROWSTONE") < 1)
+			return 1;
+		break;
+	}
+	switch (BaseJob) {
+	case Job_Knight:
+		if (getskilllv("KN_CHARGEATK") < 1)
+			return 1;
+		break;
+	case Job_Priest:
+		if (getskilllv("PR_REDEMPTIO") < 1)
+			return 1;
+		break;
+	case Job_Wizard:
+		if (getskilllv("WZ_SIGHTBLASTER") < 1)
+			return 1;
+		break;
+	case Job_Blacksmith:
+		if (getskilllv("BS_UNFAIRLYTRICK") < 1 || getskilllv("BS_GREED") < 1)
+			return 1;
+		break;
+	case Job_Hunter:
+		if (getskilllv("HT_PHANTASMIC") < 1)
+			return 1;
+		break;
+	case Job_Assassin:
+		if (getskilllv("AS_SONICACCEL") < 1 || getskilllv("AS_VENOMKNIFE") < 1)
+			return 1;
+		break;
+	case Job_Crusader:
+		if (getskilllv("CR_SHRINK") < 1)
+			return 1;
+		break;
+	case Job_Monk:
+		if (getskilllv("MO_KITRANSLATION") < 1 || getskilllv("MO_BALKYOUNG") < 1)
+			return 1;
+		break;
+	case Job_Sage:
+		if (getskilllv("SA_CREATECON") < 1 || getskilllv("SA_ELEMENTWATER") < 1 || getskilllv("SA_ELEMENTGROUND") < 1 || getskilllv("SA_ELEMENTFIRE") < 1 || getskilllv("SA_ELEMENTWIND") < 1)
+			return 1;
+		break;
+	case Job_Rogue:
+		if (getskilllv("RG_CLOSECONFINE") < 1)
+			return 1;
+		break;
+	case Job_Alchemist:
+		if (getskilllv("AM_BIOETHICS") < 1)
+			return 1;
+		break;
+	case Job_Bard:
+		if (getskilllv("BA_PANGVOICE") < 1)
+			return 1;
+		break;
+	case Job_Dancer:
+		if (getskilllv("DC_WINKCHARM") < 1)
+			return 1;
+		break;
+	}
+	return 0;
+
+S_Ask:
+	mes "[Aldric]";
+	mes getarg(0);
+	if (getarg(1) != "")
+		mes getarg(1);
+	next;
+	.@pick = prompt(getarg(2));
+	if (.@pick == 255)
+		end;
+	return (.@pick == getarg(3));
+
+S_Quiz:
+	switch (BaseJob) {
+	case Job_Knight:
+		return callsub(S_QKnight);
+	case Job_Crusader:
+		return callsub(S_QCrusader);
+	case Job_Wizard:
+		return callsub(S_QWizard);
+	case Job_Sage:
+		return callsub(S_QSage);
+	case Job_Priest:
+		return callsub(S_QPriest);
+	case Job_Monk:
+		return callsub(S_QMonk);
+	case Job_Blacksmith:
+		return callsub(S_QBlacksmith);
+	case Job_Alchemist:
+		return callsub(S_QAlchemist);
+	case Job_Hunter:
+		return callsub(S_QHunter);
+	case Job_Bard:
+		return callsub(S_QBard);
+	case Job_Dancer:
+		return callsub(S_QDancer);
+	case Job_Assassin:
+		return callsub(S_QAssassin);
+	case Job_Rogue:
+		return callsub(S_QRogue);
+	}
+	switch (BaseClass) {
+	case Job_Novice:
+		if (Class == Job_Super_Novice)
+			return callsub(S_QFirstAid);
+		return callsub(S_QNovice);
+	case Job_Swordman:
+		return callsub(S_QSwordman);
+	case Job_Mage:
+		return callsub(S_QMage);
+	case Job_Archer:
+		return callsub(S_QArcher);
+	case Job_Acolyte:
+		return callsub(S_QAcolyte);
+	case Job_Merchant:
+		return callsub(S_QMerchant);
+	case Job_Thief:
+		return callsub(S_QThief);
+	}
+	return callsub(S_QFirstAid);
+
+S_QFirstAid:
+	if (!callsub(S_Ask, "¿Qué hace First Aid?", "", "Recupera un poco de HP:Aumenta el SP al máximo:Revive a un aliado caído:Cura el veneno", 1))
+		return 0;
+	if (!callsub(S_Ask, "¿A quién se aplica First Aid?", "", "Al propio cuerpo:A un aliado lejano:A un monstruo:Al carrito", 1))
+		return 0;
+	if (!callsub(S_Ask, "First Aid gasta...", "", "Un poco de SP:Una flecha:Una gema azul:Nada de SP ni HP", 1))
+		return 0;
+	return 1;
+
+S_QNovice:
+	if (!callsub(S_Ask, "¿Qué hace First Aid?", "", "Recupera un poco de HP:Aumenta el SP al máximo:Revive a un aliado caído:Cura el veneno", 1))
+		return 0;
+	if (!callsub(S_Ask, "¿Para qué sirve Play Dead?", "", "Fingir la muerte ante el enemigo:Volar sobre el mapa:Abrir el almacén:Cambiar de oficio", 1))
+		return 0;
+	if (!callsub(S_Ask, "Play Dead se corta si...", "", "Vuelves a usar Play Dead:Te quedas quieto un rato:Hablas con un NPC:Cierras el inventario", 1))
+		return 0;
+	return 1;
+
+S_QSwordman:
+	if (!callsub(S_Ask, "Moving HP Recovery permite...", "", "Recuperar HP mientras caminas:Atacar más rápido al correr:Curar a todo el grupo:Ignorar el peso", 1))
+		return 0;
+	if (!callsub(S_Ask, "Fatal Blow acompaña a Bash", "de nivel alto. ¿Qué provoca?", "Puede aturdir al enemigo:Roba zeny:Cambia el arma de mano:Invoca un peco", 1))
+		return 0;
+	if (!callsub(S_Ask, "Auto Berserk se activa cuando...", "", "Tu HP está muy bajo:Entras a una ciudad:Subes de Job:Equipas un escudo", 1))
+		return 0;
+	return 1;
+
+S_QMage:
+	if (!callsub(S_Ask, "Energy Coat crea...", "", "Una barrera con tu SP:Un muro de fuego:Un clon de hielo:Un portal a Geffen", 1))
+		return 0;
+	if (!callsub(S_Ask, "La fuerza de Energy Coat", "depende sobre todo de...", "El SP que te queda:Las flechas del carcaj:El zeny en la bolsa:El número de cartas", 1))
+		return 0;
+	if (!callsub(S_Ask, "¿Qué hace First Aid?", "", "Recupera un poco de HP:Lanza una bola de fuego:Teletransporta a Prontera:Invoca un familiar", 1))
+		return 0;
+	return 1;
+
+S_QArcher:
+	if (!callsub(S_Ask, "Arrow Crafting sirve para...", "", "Fabricar flechas con materiales:Encantar el arco con fuego:Domesticar un halcón:Poner trampas", 1))
+		return 0;
+	if (!callsub(S_Ask, "Charge Arrow dispara...", "", "Una andanada que empuja:Una flecha curativa:Una red al suelo:Un grito de guerra", 1))
+		return 0;
+	if (!callsub(S_Ask, "¿Qué hace First Aid?", "", "Recupera un poco de HP:Aumenta DEX para siempre:Crea un arco nuevo:Llama al halcón", 1))
+		return 0;
+	return 1;
+
+S_QAcolyte:
+	if (!callsub(S_Ask, "Holy Light lanza...", "", "Luz sagrada contra el mal:Agua bendita al suelo:Un escudo de tierra:Un canto de guerra", 1))
+		return 0;
+	if (!callsub(S_Ask, "Holy Light es un ataque...", "", "Mágico de elemento sagrado:Físico de arco:De veneno a distancia:De fuego en área", 1))
+		return 0;
+	if (!callsub(S_Ask, "¿Qué hace First Aid?", "", "Recupera un poco de HP:Resucita a todo el grupo:Quita maldiciones:Bendice el arma", 1))
+		return 0;
+	return 1;
+
+S_QMerchant:
+	if (!callsub(S_Ask, "Cart Revolution golpea...", "usando el carrito.", "En un área alrededor del blanco:Solo a un aliado:A todos en la ciudad:Al propio mercader", 1))
+		return 0;
+	if (!callsub(S_Ask, "Crazy Uproar anima al grupo", "y aumenta...", "STR y ATK:Solo la velocidad:El peso máximo:La tasa de drop", 1))
+		return 0;
+	if (PACKETVER >= 20150826) {
+		if (!callsub(S_Ask, "Change Cart y su variante", "sirven para...", "Cambiar el aspecto del carrito:Vender más caro:Invocar un peco:Abrir una tienda", 1))
+			return 0;
+	} else {
+		if (!callsub(S_Ask, "Change Cart sirve para...", "", "Cambiar el aspecto del carrito:Vender más caro:Invocar un peco:Abrir una tienda", 1))
+			return 0;
+	}
+	return 1;
+
+S_QThief:
+	if (!callsub(S_Ask, "Sprinkle Sand lanza arena", "a la cara del enemigo y...", "Puede cegar y dañar:Cura al ladrón:Abre cofres:Cambia el clima", 1))
+		return 0;
+	if (!callsub(S_Ask, "Back Slide te mueve...", "", "Varias celdas hacia atrás:Hasta el save point:Detrás de un aliado:Al techo del mapa", 1))
+		return 0;
+	if (!callsub(S_Ask, "Pick Stone y Throw Stone:", "", "Recoges una piedra y la lanzas:Fabricas flechas:Creas gemas:Pescas en el río", 1))
+		return 0;
+	return 1;
+
+S_QKnight:
+	if (!callsub(S_Ask, "Charge Attack golpea más", "fuerte cuando el enemigo...", "Está más lejos de ti:Está dormido:Es no-muerto:Lleva un carrito", 1))
+		return 0;
+	if (!callsub(S_Ask, "Si el enemigo está más lejos,", "Charge Attack tarda...", "Más en prepararse:Menos SP:Nada, es instantáneo:Un turno de grupo", 1))
+		return 0;
+	if (!callsub(S_Ask, "Fatal Blow, arte de la", "espada, puede...", "Aturdir con Bash alto:Robar zeny:Crear flechas:Bendecir al grupo", 1))
+		return 0;
+	return 1;
+
+S_QCrusader:
+	if (!callsub(S_Ask, "Shrink solo tiene efecto", "si también usas...", "Auto Guard:Grand Cross:Spear Quicken:Holy Light", 1))
+		return 0;
+	if (!callsub(S_Ask, "Con Shrink y Auto Guard,", "al bloquear un golpe...", "Puedes empujar al monstruo:Te teletransportas:Ganas zeny:Invocas un peco", 1))
+		return 0;
+	if (!callsub(S_Ask, "Auto Berserk, arte de la", "espada, entra cuando...", "Tu HP está muy bajo:Entras a Prontera:Terminas un chat:Equipas un yelmo", 1))
+		return 0;
+	return 1;
+
+S_QWizard:
+	if (!callsub(S_Ask, "Sight Blaster invoca...", "", "Una bola de fuego a tu alrededor:Un muro de hielo:Un clon de sombra:Un portal a Geffen", 1))
+		return 0;
+	if (!callsub(S_Ask, "Cuando un enemigo se acerca,", "Sight Blaster...", "Lo golpea y lo empuja:Lo cura:Lo duerme:Lo convierte en aliado", 1))
+		return 0;
+	if (!callsub(S_Ask, "Energy Coat, arte del mago,", "te cubre con...", "Una barrera según tu SP:Un aura de veneno:Un escudo de madera:Un manto de invisibilidad", 1))
+		return 0;
+	return 1;
+
+S_QSage:
+	if (!callsub(S_Ask, "Create Elemental Converter", "fabrica...", "Convertidores elementales:Flechas de plata:Pociones rojas:Cartas de monstruo", 1))
+		return 0;
+	if (!callsub(S_Ask, "Elemental Change intenta...", "", "Cambiar el elemento del monstruo:Cambiar tu oficio:Abrir el almacén:Curar al grupo", 1))
+		return 0;
+	if (!callsub(S_Ask, "Los Elemental Change usan...", "", "Un convertidor del elemento:Una flecha cualquiera:Una piedra del suelo:Un carrito vacío", 1))
+		return 0;
+	return 1;
+
+S_QPriest:
+	if (!callsub(S_Ask, "Redemptio te sacrifica para...", "", "Revivir a aliados cercanos:Matar a un jefe:Abrir un warp:Crear agua bendita", 1))
+		return 0;
+	if (!callsub(S_Ask, "Tras Redemptio, los aliados", "que reviven recuperan...", "Parte de su HP:Todo el SP y el zeny:Un oficio nuevo:Un carrito", 1))
+		return 0;
+	if (!callsub(S_Ask, "Holy Light, arte del acólito,", "es un ataque...", "Mágico de luz sagrada:De arco a distancia:De veneno:De fuego en área", 1))
+		return 0;
+	return 1;
+
+S_QMonk:
+	if (!callsub(S_Ask, "Spiritual Bestowment pasa...", "", "Esferas espirituales a un aliado:Zeny a un mercader:Flechas a un cazador:Cartas a un cofre", 1))
+		return 0;
+	if (!callsub(S_Ask, "Excruciating Palm golpea con", "la palma y...", "Empuja a quienes rodean al blanco:Cura al monje:Crea un portal:Invoca esferas nuevas", 1))
+		return 0;
+	if (!callsub(S_Ask, "Holy Light, arte del acólito,", "lanza...", "Luz sagrada contra el mal:Arena a los ojos:Una piedra:Una flecha fantasma", 1))
+		return 0;
+	return 1;
+
+S_QBlacksmith:
+	if (!callsub(S_Ask, "Greed recoge del suelo...", "", "Los objetos cercanos:Solo zeny de otros:Monstruos pequeños:El carrito ajeno", 1))
+		return 0;
+	if (!callsub(S_Ask, "Greed no puede usarse en...", "", "Ciudades y ciertos mapas:Campos abiertos:Mazmorras:El Salón de Honor", 1))
+		return 0;
+	if (!callsub(S_Ask, "Dubious Salesmanship reduce...", "", "El zeny que gasta Mammonite:El peso del yunque:El precio de las pociones:La espera del refine", 1))
+		return 0;
+	return 1;
+
+S_QAlchemist:
+	if (!callsub(S_Ask, "Bioethics es la base para...", "", "Crear un Homunculus:Forjar un arma:Domesticar un halcón:Abrir una tienda", 1))
+		return 0;
+	if (!callsub(S_Ask, "Cart Revolution, arte del", "mercader, necesita...", "Un carrito:Un arco:Un libro:Un peco", 1))
+		return 0;
+	if (!callsub(S_Ask, "Crazy Uproar sube al grupo...", "", "STR y ATK:Solo INT:El Job Level:La fama de guild", 1))
+		return 0;
+	return 1;
+
+S_QHunter:
+	if (!callsub(S_Ask, "Phantasmic Arrow dispara...", "", "Una flecha mágica sin carcaj:Una trampa de oso:Un halcón:Una red", 1))
+		return 0;
+	if (!callsub(S_Ask, "Charge Arrow, arte del", "arquero, sirve para...", "Disparar y empujar al blanco:Curar al halcón:Fabricar flechas:Poner trampas", 1))
+		return 0;
+	if (!callsub(S_Ask, "Arrow Crafting convierte...", "", "Materiales en flechas:Flechas en zeny:Arcos en lanzas:Pieles en capas", 1))
+		return 0;
+	return 1;
+
+S_QBard:
+	if (!callsub(S_Ask, "Pang Voice lanza un grito", "que provoca...", "Caos en el enemigo:Sueño en el grupo:Ceguera propia:Silencio en la ciudad", 1))
+		return 0;
+	if (!callsub(S_Ask, "Pang Voice no funciona", "contra...", "Jefes:Plantas:Insectos:No-muertos comunes", 1))
+		return 0;
+	if (!callsub(S_Ask, "Arrow Crafting, arte del", "arquero, sirve para...", "Fabricar flechas:Afinar el laúd:Invocar un lobo:Crear pociones", 1))
+		return 0;
+	return 1;
+
+S_QDancer:
+	if (!callsub(S_Ask, "Charming Wink hace que el", "blanco...", "Deje de atacarte un rato:Te siga a la ciudad:Suelte todo el zeny:Cambie de elemento", 1))
+		return 0;
+	if (!callsub(S_Ask, "Charming Wink acierta más", "cuando tu nivel es...", "Mayor que el del blanco:Igual a cero:Menor que 10:Igual al del mapa", 1))
+		return 0;
+	if (!callsub(S_Ask, "Charge Arrow, arte del", "arquero, dispara...", "Una andanada que empuja:Un beso mágico:Una trampa:Un látigo de fuego", 1))
+		return 0;
+	return 1;
+
+S_QAssassin:
+	if (!callsub(S_Ask, "Sonic Acceleration mejora...", "", "Sonic Blow:Cloaking:Enchant Poison:Grimtooth", 1))
+		return 0;
+	if (!callsub(S_Ask, "Venom Knife se lanza a", "distancia y puede...", "Envenenar al enemigo:Curar al asesino:Crear un carrito:Invocar un clon", 1))
+		return 0;
+	if (!callsub(S_Ask, "Back Slide, arte del ladrón,", "te mueve...", "Hacia atrás para alejarte:Hasta el save point:Detrás del tanque:Al aire", 1))
+		return 0;
+	return 1;
+
+S_QRogue:
+	if (!callsub(S_Ask, "Close Confine inmoviliza...", "", "Al enemigo y también a ti:Solo al grupo:A todos en la ciudad:Al carrito", 1))
+		return 0;
+	if (!callsub(S_Ask, "Mientras dura Close Confine,", "tu Flee...", "Aumenta:Baja a cero:Se vuelve HIT:No cambia nunca", 1))
+		return 0;
+	if (!callsub(S_Ask, "Sprinkle Sand, arte del", "ladrón, puede...", "Cegar y dañar:Curar veneno:Crear flechas:Abrir el banco", 1))
+		return 0;
+	return 1;
+}
