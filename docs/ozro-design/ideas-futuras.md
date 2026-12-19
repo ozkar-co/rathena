@@ -38,6 +38,9 @@ Si una idea crece, se mueve a su propio archivo y se borra de aquí.
 | Blessed Ores / lore extra de minerals | Opcional; el eje vivo es Blessing por monedas + Enriched pendiente ([refinado](./refinado-y-monedas-ozro.md)) |
 | Pergaminos de skill craftables | Reducir doble cuenta |
 | Simplificar UI (quitar barter, etc.) | Evaluar sin tocar client si se puede |
+| Wet Card Album en quest repetible | Ruleta de álbumes: 30% Old Card Album, 10% Mystical, 10% cada álbum de slot salvo arma, 0.01% Golden Seal. No va a la tienda de tickets; queda como faucet extra de álbumes. |
+| Cartas y álbumes sellados | Sealed Seal Card I/II/III, Sealed Boss Card Album, Sealed Wet Card, álbumes sellados de Dracula/Beelzebub. Dan cartas selladas, fuera del archivo. Reservados para quests custom. |
+| Manuales fuera de la tienda de tickets | La tienda de Juno vende solo 30 min: novato +200% (7803, nv<=40), combate +25/+50/+100 (14532, 12208, 35007) y oficio +25/+50/+100 (14606, 14592, 35008). El porcentaje es el bonus del servidor (`SC_EXPBOOST` / `SC_JEXPBOOST` val1), no el “150%” o “3x” del cliente viejo. Para quests futuras, estas variantes ya existen y no se venden: 15 min +100% (100351) y +200% (12411); 60 min +50% (12312), +60% (12872), +100% (14533, 100352 con velocidad 10 min, 101474) y +200% (100081, 101475); 30 min +300% (14545); oficio +35% 60 min (14765). Copias del +50% 30 min: 12263, 12439, 12495. Cajas fuera de tienda: 13696 (10x 14533), 13758 (20x 14545). No hay oficio de 15 min, ni oficio +100% de 15/60 min, ni combate +200% de 30 min salvo el de novato, ni combate +150% de bonus (el +50% es el antiguo “150% EXP”). `Job_Manual25_24h` (22929) no tiene script. |
 
 ---
 
