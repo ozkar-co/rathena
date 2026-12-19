@@ -34,7 +34,6 @@ Si una idea crece, se mueve a su propio archivo y se borra de aquí.
 | Idea | Notas |
 |------|--------|
 | Resurrect con costo de item | Caro, no prohibitivo |
-| Extra storage (`openstorage2`) con OzRo coins | |
 | Blessed Ores / lore extra de minerals | Opcional; el eje vivo es Blessing por monedas + Enriched pendiente ([refinado](./refinado-y-monedas-ozro.md)) |
 | Pergaminos de skill craftables | Reducir doble cuenta |
 | Simplificar UI (quitar barter, etc.) | Evaluar sin tocar client si se puede |
