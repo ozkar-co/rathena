@@ -14,7 +14,7 @@ Depósito extra (`openstorage2`), aparte del de Kafra. Se abre en las terminales
 | Lorenz | `4_EP16_WOLF` (`10128`) | Una posición a la vez, en `airplane` o `airplane_01`. Visible para todo el servidor. |
 | Maleta | `4_EP19_SUITCASE` (`10459`) | Aeropuertos. Siempre visibles. Colores extra: sprites nuevos, pendientes. |
 | Depósito | `4_STEELBOX` (`10249`) | `airport` / `y_airport` / `lhz_airport`, `16,53` y `52,53`, mirando al sureste (dir. 5). |
-| Cerrajero | por definir | Aeropuerto de Lighthalzen (`lhz_airport`). Siempre está. |
+| Cerrajero | por definir | `lhz_airport` `120,43`. Siempre está. |
 
 `y_airport` y `lhz_airport` son alias de `airport`. `airplane_01` es alias de `airplane`. Las celdas `16,53` y `52,53` pisan suelo transitable, contra el muro norte de cada sala.
 
@@ -22,7 +22,7 @@ Capacidad inicial: **200**. Más adelante **400** y **800**, con otras quests. E
 
 Progreso por **cuenta**.
 
-Cutins: Lorenz y el cerrajero, cuando toque implementar. Ahora solo diseño.
+Siguiente paso de arte: elegir sprites de maletas y NPCs, extraerlos para editarlos, y generar cutins de Lorenz y del cerrajero.
 
 ---
 
@@ -50,9 +50,7 @@ En diálogo **no** se mencionan precios, ni que la llave se gasta, ni jerga de s
 8. Lorenz agradece, explica el almacenamiento y entrega una llave.
 9. El jugador agradece. Lorenz indica que el cerrajero de Lighthalzen tiene más, si hace falta.
 
-Atajo ya hablado: sobornar al cerrajero con **1 moneda de oro** abre el mismo derecho a comprar, sin hacer la quest. Las llaves de ese camino cuestan el doble. El diálogo de juego no recita esas cifras.
-
-La quest no se repite: una vez hecha, o sobornada, la cuenta ya puede comprar llaves.
+La quest no se repite: una vez hecha, la cuenta compra llaves al precio de quest. El soborno abre el mismo derecho a comprar; esa ruta está abajo.
 
 ---
 
@@ -76,7 +74,7 @@ La correcta se elige al azar al empezar la búsqueda, por cuenta.
 
 Ocultar solo esa maleta, y solo para quien la encontró. Al salir y volver al mapa, el cloak por personaje se cae solo: encaja con “ahora es otra maleta”. No usar cloak para el resto del diseño.
 
-Posiciones: lista provisional abajo. Afinar en juego.
+Posiciones: lista aprobada abajo.
 
 ---
 
@@ -100,90 +98,64 @@ Hace falta tabla SQL propia, ID en `inter_server.yml` y NPC con `openstorage2`. 
 
 ---
 
-## Posiciones candidatas (afinar con warp)
+## Posiciones
 
-Celdas transitables en el GAT. Pueden chocar con el decorado 3D: hay que mirarlas en el cliente.
+`@warp airplane x y` y `@warp airplane_01 x y`. Las dos naves usan las mismas celdas de Lorenz.
 
-`@warp airplane x y` y `@warp airplane_01 x y`. Las dos naves comparten plano; no todos los NPC coinciden.
+### Lorenz — aprobadas en cliente
 
-### Lorenz — cabina principal
+Mismas celdas en `airplane` y `airplane_01`. El reloj elige una de esta lista.
 
-| Celda | Nota |
-|-------|------|
-| `36,75` | Noroeste, pasillo |
-| `57,78` | Centro-norte |
-| `78,75` | Noreste; en el nacional queda cerca de Zerta |
-| `40,78` | Norte, lado Kaci/Clarice |
-| `70,78` | Norte, lado Zerta |
-| `52,84` | Fondo norte |
-| `75,84` | Fondo norte-este |
-| `66,87` | Fondo norte; en el nacional cerca de la familia Umbala |
-| `36,54` | Oeste medio |
-| `42,66` | Oeste, pasillo |
-| `45,66` | Pasillo oeste |
-| `54,66` | Centro |
-| `60,60` | Centro |
-| `60,66` | Centro |
-| `51,48` | Centro-sur |
-| `55,45` | Centro-sur |
-| `72,48` | Este medio |
-| `75,60` | Este |
-| `84,54` | Este, borde |
-| `42,42` | Suroeste |
-| `63,36` | Sur; cerca de Aanos / Shimizu |
-| `75,39` | Sur-este |
-| `78,45` | Sureste |
+Cabina: `57,78` `70,78` `52,84` `75,84` `45,66` `54,66` `60,60` `60,66` `51,48` `55,45` `72,48` `75,60` `84,54` `42,42` `63,36` `78,45` `79,39`
 
-### Lorenz — paso y proa
+Paso y proa: `104,76` `226,40` `237,45` `231,60`
 
-| Celda | Mapa | Nota |
-|-------|------|------|
-| `96,60` | ambas | Pasillo hacia proa |
-| `102,75` | ambas | Cerca del warp; en internacional el warp de cubierta está cerca |
-| `228,48` | ambas | Proa, sala baja oeste |
-| `237,45` | ambas | Proa, sala baja centro |
-| `246,48` | ambas | Proa, sala baja este; en internacional cerca del capitán |
-| `231,60` | ambas | Proa; en nacional cerca de Hallen |
-| `228,156` | ambas | Cabina alta oeste, cerca del piloto |
-| `231,150` | ambas | Cabina alta sur |
-| `234,153` | nacional | Cabina alta centro; en internacional cerca del capitán |
+### Maletas — aprobadas en `airport`
 
-Evitar: asientos de pasajeros ya puestos, personal, salidas y warps.
+Celdas tomadas en cliente. Mismo plano en `y_airport` y `lhz_airport`; el personal no coincide.
 
-### Maletas — aeropuerto (mismo plano en las 3 terminales)
+Salas: `10,47` `18,38` `24,43` `32,47` `39,42` `36,33` `30,23` `49,33` `57,37` `23,25` `36,18`
 
-| Celda | Nota |
-|-------|------|
-| `14,50` | Sala izquierda, norte |
-| `18,50` | Sala izquierda, norte-este |
-| `13,45` | Sala izquierda, oeste |
-| `14,28` | Sala izquierda, sur |
-| `22,24` | Sala izquierda, junto a la salida |
-| `50,50` | Sala derecha, norte |
-| `54,50` | Sala derecha, norte-este |
-| `48,45` | Sala derecha, oeste |
-| `55,42` | Sala derecha, centro |
-| `50,36` | Sala derecha, medio |
-| `54,28` | Sala derecha, sur |
-| `50,24` | Sala derecha, junto a la salida |
-| `128,38` | Hall, oeste del mostrador |
-| `156,38` | Hall, este del mostrador |
-| `130,55` | Hall de llegadas, oeste |
-| `156,55` | Hall de llegadas, este |
+Hall: `164,41` `191,33` `170,42` `154,43` `142,29` `138,34` `118,43` `96,42` `85,32` `113,34` `126,22` `138,45`
+
+`138,34` salió dos veces en el cliente; queda una sola.
 
 No usar `16,53` ni `52,53`: ahí van los `steelbox`.
 
 ### Cerrajero — `lhz_airport`
 
-Candidatas de hall, lejos del personal: `120,36`, `164,36`, `135,28`, `151,28`.
+Aprobado en cliente: `120,43`.
+
+---
+
+## Cerrajero
+
+Vende llaves del almacenamiento aeroportuario. El servicio es solo para **clientes distinguidos**: quien ya hizo la quest de Lorenz, o quien recorrió el soborno.
+
+Sin ese derecho, el diálogo se niega. No menciona precios, ni que la llave se gasta, ni el reloj interno.
+
+### Soborno
+
+Progreso por cuenta.
+
+1. Hablar **10** veces. Siempre la misma negativa: el servicio es solo para clientes distinguidos.
+2. Tras la décima, el diálogo cambia apenas: *quizás podamos hacer algo*. Así durante **6 horas**. No dice nada del plazo ni del soborno.
+3. Pasadas esas 6 horas, ofrece ayudar a cambio de **1 moneda de oro**.
+4. Si acepta y entrega la moneda, la cuenta puede comprar llaves. Ese camino cobra el doble.
+
+Si mientras tanto se completa la quest de Lorenz, esa ruta tiene prioridad y cancela el soborno.
+
+Si ya recorrió el soborno y después completa la quest, pasa al precio de quest.
 
 ---
 
 ## Pendiente
 
-- Afinar celdas de Lorenz, maletas y cerrajero en el cliente.
-- Duración del reloj.
+- Revisar si las maletas de `airport` sirven igual en `y_airport` y `lhz_airport`.
+- Dirección del cerrajero.
+- Duración del reloj de Lorenz.
 - Nombre y sprite del cerrajero.
-- Cuántas maletas y si habrá colores distintos.
+- Sprites de maletas y NPCs: elegirlos, extraerlos y editarlos.
+- Cuántas maletas visibles a la vez, y si habrá colores distintos.
 - IDs de quest e ítems.
-- Cutins, al implementar.
+- Cutins de Lorenz y del cerrajero.
