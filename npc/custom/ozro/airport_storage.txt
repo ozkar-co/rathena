@@ -1,0 +1,841 @@
+//===== OzRo ================================================
+//= Almacenamiento de aeropuerto
+//= Lorenz (aeronaves) + maletas + steelbox + Renato
+//= Extra storage ID 1, tabla airport_storage, llave 35009
+//= Progreso por cuenta. Latin-1. tuteo.
+//= Cutins: ozro_lorenz / ozro_cerrajero
+//= Sprites: 19992 Lorenz, 19993 Renato, maletas 19994-19998/19900-19905
+//============================================================
+
+// --- Control del reloj de Lorenz (hide global) ---
+-	script	OzRo_AirCtrl	-1,{
+OnInit:
+	callsub S_HideAll;
+	callsub S_ShowOne;
+	$ozro_lz_on = 1;
+	initnpctimer;
+	end;
+
+OnTimer2400000:
+	if ($ozro_lz_on) {
+		callsub S_HideAll;
+		$ozro_lz_on = 0;
+		stopnpctimer;
+		initnpctimer;
+	}
+	end;
+
+OnTimer1200000:
+	if (!$ozro_lz_on) {
+		callsub S_ShowOne;
+		$ozro_lz_on = 1;
+		stopnpctimer;
+		initnpctimer;
+	}
+	end;
+
+S_HideAll:
+	hideonnpc "Lorenz#P00";
+	hideonnpc "Lorenz#P01";
+	hideonnpc "Lorenz#P02";
+	hideonnpc "Lorenz#P03";
+	hideonnpc "Lorenz#P04";
+	hideonnpc "Lorenz#P05";
+	hideonnpc "Lorenz#P06";
+	hideonnpc "Lorenz#P07";
+	hideonnpc "Lorenz#P08";
+	hideonnpc "Lorenz#P09";
+	hideonnpc "Lorenz#P10";
+	hideonnpc "Lorenz#P11";
+	hideonnpc "Lorenz#P12";
+	hideonnpc "Lorenz#P13";
+	hideonnpc "Lorenz#P14";
+	hideonnpc "Lorenz#P15";
+	hideonnpc "Lorenz#P16";
+	hideonnpc "Lorenz#P17";
+	hideonnpc "Lorenz#P18";
+	hideonnpc "Lorenz#P19";
+	hideonnpc "Lorenz#P20";
+	hideonnpc "Lorenz#Q00";
+	hideonnpc "Lorenz#Q01";
+	hideonnpc "Lorenz#Q02";
+	hideonnpc "Lorenz#Q03";
+	hideonnpc "Lorenz#Q04";
+	hideonnpc "Lorenz#Q05";
+	hideonnpc "Lorenz#Q06";
+	hideonnpc "Lorenz#Q07";
+	hideonnpc "Lorenz#Q08";
+	hideonnpc "Lorenz#Q09";
+	hideonnpc "Lorenz#Q10";
+	hideonnpc "Lorenz#Q11";
+	hideonnpc "Lorenz#Q12";
+	hideonnpc "Lorenz#Q13";
+	hideonnpc "Lorenz#Q14";
+	hideonnpc "Lorenz#Q15";
+	hideonnpc "Lorenz#Q16";
+	hideonnpc "Lorenz#Q17";
+	hideonnpc "Lorenz#Q18";
+	hideonnpc "Lorenz#Q19";
+	hideonnpc "Lorenz#Q20";
+	return;
+
+S_ShowOne:
+	.@n = rand(42);
+	$ozro_lz_i = .@n;
+	if (.@n == 0) hideoffnpc "Lorenz#P00";
+	if (.@n == 1) hideoffnpc "Lorenz#P01";
+	if (.@n == 2) hideoffnpc "Lorenz#P02";
+	if (.@n == 3) hideoffnpc "Lorenz#P03";
+	if (.@n == 4) hideoffnpc "Lorenz#P04";
+	if (.@n == 5) hideoffnpc "Lorenz#P05";
+	if (.@n == 6) hideoffnpc "Lorenz#P06";
+	if (.@n == 7) hideoffnpc "Lorenz#P07";
+	if (.@n == 8) hideoffnpc "Lorenz#P08";
+	if (.@n == 9) hideoffnpc "Lorenz#P09";
+	if (.@n == 10) hideoffnpc "Lorenz#P10";
+	if (.@n == 11) hideoffnpc "Lorenz#P11";
+	if (.@n == 12) hideoffnpc "Lorenz#P12";
+	if (.@n == 13) hideoffnpc "Lorenz#P13";
+	if (.@n == 14) hideoffnpc "Lorenz#P14";
+	if (.@n == 15) hideoffnpc "Lorenz#P15";
+	if (.@n == 16) hideoffnpc "Lorenz#P16";
+	if (.@n == 17) hideoffnpc "Lorenz#P17";
+	if (.@n == 18) hideoffnpc "Lorenz#P18";
+	if (.@n == 19) hideoffnpc "Lorenz#P19";
+	if (.@n == 20) hideoffnpc "Lorenz#P20";
+	if (.@n == 21) hideoffnpc "Lorenz#Q00";
+	if (.@n == 22) hideoffnpc "Lorenz#Q01";
+	if (.@n == 23) hideoffnpc "Lorenz#Q02";
+	if (.@n == 24) hideoffnpc "Lorenz#Q03";
+	if (.@n == 25) hideoffnpc "Lorenz#Q04";
+	if (.@n == 26) hideoffnpc "Lorenz#Q05";
+	if (.@n == 27) hideoffnpc "Lorenz#Q06";
+	if (.@n == 28) hideoffnpc "Lorenz#Q07";
+	if (.@n == 29) hideoffnpc "Lorenz#Q08";
+	if (.@n == 30) hideoffnpc "Lorenz#Q09";
+	if (.@n == 31) hideoffnpc "Lorenz#Q10";
+	if (.@n == 32) hideoffnpc "Lorenz#Q11";
+	if (.@n == 33) hideoffnpc "Lorenz#Q12";
+	if (.@n == 34) hideoffnpc "Lorenz#Q13";
+	if (.@n == 35) hideoffnpc "Lorenz#Q14";
+	if (.@n == 36) hideoffnpc "Lorenz#Q15";
+	if (.@n == 37) hideoffnpc "Lorenz#Q16";
+	if (.@n == 38) hideoffnpc "Lorenz#Q17";
+	if (.@n == 39) hideoffnpc "Lorenz#Q18";
+	if (.@n == 40) hideoffnpc "Lorenz#Q19";
+	if (.@n == 41) hideoffnpc "Lorenz#Q20";
+	return;
+}
+
+// --- Lorenz ---
+airplane,57,78,4	script	Lorenz#P00	19992,{
+
+	cutin "ozro_lorenz",2;
+	mes "[Lorenz]";
+
+	if (#ozro_aq >= 3) {
+		mes "Otra vez de viaje. El depósito";
+		mes "del aeropuerto me ahorra";
+		mes "estos sustos.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	if (#ozro_aq == 2) {
+		mes "Esa es. Reconocería esta";
+		mes "maleta en cualquier terminal.";
+		next;
+		mes "[Lorenz]";
+		mes "Gracias. Siempre la pierdo,";
+		mes "y siempre aparece en algún";
+		mes "aeropuerto.";
+		next;
+		mes "[Lorenz]";
+		mes "Por eso dejo lo importante";
+		mes "en el almacenamiento de";
+		mes "las terminales. Nunca lo";
+		mes "pierdo de verdad: me espera";
+		mes "en destino.";
+		next;
+		mes "[Lorenz]";
+		mes "Toma una de mis llaves.";
+		mes "Así lo compruebas tú mismo.";
+		mes "Los cofres de metal están";
+		mes "en las salas de Einbroch,";
+		mes "Juno y Lighthalzen.";
+		next;
+		mes "[Lorenz]";
+		mes "Si necesitas otra llave,";
+		mes "Renato está siempre en el";
+		mes "aeropuerto de Lighthalzen.";
+		if (checkweight(35009,1) == 0) {
+			next;
+			mes "[Lorenz]";
+			mes "Trae menos peso encima";
+			mes "y te la entrego.";
+			close2;
+			cutin "",255;
+			end;
+		}
+		getitem 35009,1;
+		#ozro_aq = 3;
+		#ozro_aid = 0;
+		#ozro_arn = 0;
+		#ozro_arw = 0;
+		#ozro_arb = 0;
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	if (#ozro_aq == 1) {
+		mes "Sigue buscando, por favor.";
+		mes "Tiene que estar en algún";
+		mes "aeropuerto: Einbroch, Juno";
+		mes "o Lighthalzen.";
+		next;
+		mes "[Lorenz]";
+		mes "La mía es "+callfunc("F_OzRo_AirColor$", #ozro_aid)+".";
+		mes "Hay varias parecidas.";
+		mes "Fíjate bien.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	mes "Otra vez se me perdió.";
+	mes "Viajo tanto que ya no sé";
+	mes "en qué vuelo dejé la maleta.";
+	next;
+	mes "[Lorenz]";
+	mes "No aparece conmigo, y no";
+	mes "sé en qué terminal quedó.";
+	mes "Siempre termina en algún";
+	mes "aeropuerto.";
+	next;
+	.@m = prompt("Te ayudo a buscarla.:Ahora no puedo.");
+	if (.@m == 255 || .@m == 2) {
+		mes "[Lorenz]";
+		mes "Si cambias de idea, aquí";
+		mes "sigo... en algún vuelo.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	#ozro_aq = 1;
+	#ozro_aid = rand(1,72);
+	mes "[Lorenz]";
+	mes "Gracias. Mira las salas y";
+	mes "el hall de las terminales.";
+	mes "Hay muchas maletas ajenas.";
+	next;
+	mes "[Lorenz]";
+	mes "La mía es "+callfunc("F_OzRo_AirColor$", #ozro_aid)+".";
+	mes "Aunque veas dos iguales,";
+	mes "solo una es la mía.";
+	close2;
+	cutin "",255;
+	end;
+}
+airplane,70,78,4	duplicate(Lorenz#P00)	Lorenz#P01	19992
+airplane,52,84,4	duplicate(Lorenz#P00)	Lorenz#P02	19992
+airplane,75,84,4	duplicate(Lorenz#P00)	Lorenz#P03	19992
+airplane,45,66,4	duplicate(Lorenz#P00)	Lorenz#P04	19992
+airplane,54,66,4	duplicate(Lorenz#P00)	Lorenz#P05	19992
+airplane,60,60,4	duplicate(Lorenz#P00)	Lorenz#P06	19992
+airplane,60,66,4	duplicate(Lorenz#P00)	Lorenz#P07	19992
+airplane,51,48,4	duplicate(Lorenz#P00)	Lorenz#P08	19992
+airplane,55,45,4	duplicate(Lorenz#P00)	Lorenz#P09	19992
+airplane,72,48,4	duplicate(Lorenz#P00)	Lorenz#P10	19992
+airplane,75,60,4	duplicate(Lorenz#P00)	Lorenz#P11	19992
+airplane,84,54,4	duplicate(Lorenz#P00)	Lorenz#P12	19992
+airplane,42,42,4	duplicate(Lorenz#P00)	Lorenz#P13	19992
+airplane,63,36,4	duplicate(Lorenz#P00)	Lorenz#P14	19992
+airplane,78,45,4	duplicate(Lorenz#P00)	Lorenz#P15	19992
+airplane,79,39,4	duplicate(Lorenz#P00)	Lorenz#P16	19992
+airplane,104,76,4	duplicate(Lorenz#P00)	Lorenz#P17	19992
+airplane,226,40,4	duplicate(Lorenz#P00)	Lorenz#P18	19992
+airplane,237,45,4	duplicate(Lorenz#P00)	Lorenz#P19	19992
+airplane,231,60,4	duplicate(Lorenz#P00)	Lorenz#P20	19992
+airplane_01,57,78,4	duplicate(Lorenz#P00)	Lorenz#Q00	19992
+airplane_01,70,78,4	duplicate(Lorenz#P00)	Lorenz#Q01	19992
+airplane_01,52,84,4	duplicate(Lorenz#P00)	Lorenz#Q02	19992
+airplane_01,75,84,4	duplicate(Lorenz#P00)	Lorenz#Q03	19992
+airplane_01,45,66,4	duplicate(Lorenz#P00)	Lorenz#Q04	19992
+airplane_01,54,66,4	duplicate(Lorenz#P00)	Lorenz#Q05	19992
+airplane_01,60,60,4	duplicate(Lorenz#P00)	Lorenz#Q06	19992
+airplane_01,60,66,4	duplicate(Lorenz#P00)	Lorenz#Q07	19992
+airplane_01,51,48,4	duplicate(Lorenz#P00)	Lorenz#Q08	19992
+airplane_01,55,45,4	duplicate(Lorenz#P00)	Lorenz#Q09	19992
+airplane_01,72,48,4	duplicate(Lorenz#P00)	Lorenz#Q10	19992
+airplane_01,75,60,4	duplicate(Lorenz#P00)	Lorenz#Q11	19992
+airplane_01,84,54,4	duplicate(Lorenz#P00)	Lorenz#Q12	19992
+airplane_01,42,42,4	duplicate(Lorenz#P00)	Lorenz#Q13	19992
+airplane_01,63,36,4	duplicate(Lorenz#P00)	Lorenz#Q14	19992
+airplane_01,78,45,4	duplicate(Lorenz#P00)	Lorenz#Q15	19992
+airplane_01,79,39,4	duplicate(Lorenz#P00)	Lorenz#Q16	19992
+airplane_01,104,76,4	duplicate(Lorenz#P00)	Lorenz#Q17	19992
+airplane_01,226,40,4	duplicate(Lorenz#P00)	Lorenz#Q18	19992
+airplane_01,237,45,4	duplicate(Lorenz#P00)	Lorenz#Q19	19992
+airplane_01,231,60,4	duplicate(Lorenz#P00)	Lorenz#Q20	19992
+
+// --- Color de la maleta de Lorenz ---
+function	script	F_OzRo_AirColor$	{
+	.@id = getarg(0);
+	if (.@id < 1 || .@id > 72) return "de viaje";
+	.@n = .@id - 1;
+	.@map = .@n / 24;
+	.@cell = .@n % 24;
+	.@shift = 0;
+	if (.@map == 1) .@shift = 4;
+	if (.@map == 2) .@shift = 8;
+	.@c = (.@cell / 2 + .@shift) % 12;
+	if (.@c == 0) return "la original";
+	if (.@c == 1) return "roja";
+	if (.@c == 2) return "burdeos";
+	if (.@c == 3) return "naranja";
+	if (.@c == 4) return "amarilla";
+	if (.@c == 5) return "oliva";
+	if (.@c == 6) return "verde";
+	if (.@c == 7) return "azul";
+	if (.@c == 8) return "azul marino";
+	if (.@c == 9) return "violeta";
+	if (.@c == 10) return "gris";
+	if (.@c == 11) return "marrón";
+	return "de viaje";
+}
+
+// --- Maletas ---
+function	script	F_OzRo_Maleta	{
+	.@id = getarg(0);
+	if (#ozro_aq != 1) {
+		mes "[Maleta]";
+		mes "Equipaje ajeno.";
+		mes "Mejor no tocarlo.";
+		close;
+	}
+	if (.@id != #ozro_aid) {
+		mes "[Maleta]";
+		mes "No es la que buscas.";
+		close;
+	}
+	mes "[Maleta]";
+	mes "Esta sí. Es la de Lorenz.";
+	mes "Te la llevas con cuidado.";
+	close2;
+	cloakonnpcself;
+	#ozro_aq = 2;
+	end;
+}
+
+airport,10,47,4	script	Maleta#E00	10459,{
+	callfunc "F_OzRo_Maleta",1;
+	end;
+}
+airport,18,38,4	script	Maleta#E01	10459,{
+	callfunc "F_OzRo_Maleta",2;
+	end;
+}
+airport,24,43,4	script	Maleta#E02	19994,{
+	callfunc "F_OzRo_Maleta",3;
+	end;
+}
+airport,32,47,4	script	Maleta#E03	19994,{
+	callfunc "F_OzRo_Maleta",4;
+	end;
+}
+airport,39,42,4	script	Maleta#E04	19995,{
+	callfunc "F_OzRo_Maleta",5;
+	end;
+}
+airport,36,33,4	script	Maleta#E05	19995,{
+	callfunc "F_OzRo_Maleta",6;
+	end;
+}
+airport,30,23,4	script	Maleta#E06	19996,{
+	callfunc "F_OzRo_Maleta",7;
+	end;
+}
+airport,49,33,4	script	Maleta#E07	19996,{
+	callfunc "F_OzRo_Maleta",8;
+	end;
+}
+airport,57,37,4	script	Maleta#E08	19997,{
+	callfunc "F_OzRo_Maleta",9;
+	end;
+}
+airport,23,25,4	script	Maleta#E09	19997,{
+	callfunc "F_OzRo_Maleta",10;
+	end;
+}
+airport,36,18,4	script	Maleta#E10	19998,{
+	callfunc "F_OzRo_Maleta",11;
+	end;
+}
+airport,12,42,4	script	Maleta#E11	19998,{
+	callfunc "F_OzRo_Maleta",12;
+	end;
+}
+airport,164,41,4	script	Maleta#E12	19905,{
+	callfunc "F_OzRo_Maleta",13;
+	end;
+}
+airport,191,33,4	script	Maleta#E13	19905,{
+	callfunc "F_OzRo_Maleta",14;
+	end;
+}
+airport,170,42,4	script	Maleta#E14	19900,{
+	callfunc "F_OzRo_Maleta",15;
+	end;
+}
+airport,154,43,4	script	Maleta#E15	19900,{
+	callfunc "F_OzRo_Maleta",16;
+	end;
+}
+airport,142,29,4	script	Maleta#E16	19901,{
+	callfunc "F_OzRo_Maleta",17;
+	end;
+}
+airport,138,34,4	script	Maleta#E17	19901,{
+	callfunc "F_OzRo_Maleta",18;
+	end;
+}
+airport,118,43,4	script	Maleta#E18	19902,{
+	callfunc "F_OzRo_Maleta",19;
+	end;
+}
+airport,96,42,4	script	Maleta#E19	19902,{
+	callfunc "F_OzRo_Maleta",20;
+	end;
+}
+airport,85,32,4	script	Maleta#E20	19903,{
+	callfunc "F_OzRo_Maleta",21;
+	end;
+}
+airport,113,34,4	script	Maleta#E21	19903,{
+	callfunc "F_OzRo_Maleta",22;
+	end;
+}
+airport,126,22,4	script	Maleta#E22	19904,{
+	callfunc "F_OzRo_Maleta",23;
+	end;
+}
+airport,138,45,4	script	Maleta#E23	19904,{
+	callfunc "F_OzRo_Maleta",24;
+	end;
+}
+y_airport,10,47,4	script	Maleta#Y00	19997,{
+	callfunc "F_OzRo_Maleta",25;
+	end;
+}
+y_airport,18,38,4	script	Maleta#Y01	19997,{
+	callfunc "F_OzRo_Maleta",26;
+	end;
+}
+y_airport,24,43,4	script	Maleta#Y02	19998,{
+	callfunc "F_OzRo_Maleta",27;
+	end;
+}
+y_airport,32,47,4	script	Maleta#Y03	19998,{
+	callfunc "F_OzRo_Maleta",28;
+	end;
+}
+y_airport,39,42,4	script	Maleta#Y04	19905,{
+	callfunc "F_OzRo_Maleta",29;
+	end;
+}
+y_airport,36,33,4	script	Maleta#Y05	19905,{
+	callfunc "F_OzRo_Maleta",30;
+	end;
+}
+y_airport,30,23,4	script	Maleta#Y06	19900,{
+	callfunc "F_OzRo_Maleta",31;
+	end;
+}
+y_airport,49,33,4	script	Maleta#Y07	19900,{
+	callfunc "F_OzRo_Maleta",32;
+	end;
+}
+y_airport,57,37,4	script	Maleta#Y08	19901,{
+	callfunc "F_OzRo_Maleta",33;
+	end;
+}
+y_airport,23,25,4	script	Maleta#Y09	19901,{
+	callfunc "F_OzRo_Maleta",34;
+	end;
+}
+y_airport,36,18,4	script	Maleta#Y10	19902,{
+	callfunc "F_OzRo_Maleta",35;
+	end;
+}
+y_airport,12,42,4	script	Maleta#Y11	19902,{
+	callfunc "F_OzRo_Maleta",36;
+	end;
+}
+y_airport,164,41,4	script	Maleta#Y12	19903,{
+	callfunc "F_OzRo_Maleta",37;
+	end;
+}
+y_airport,191,33,4	script	Maleta#Y13	19903,{
+	callfunc "F_OzRo_Maleta",38;
+	end;
+}
+y_airport,170,42,4	script	Maleta#Y14	19904,{
+	callfunc "F_OzRo_Maleta",39;
+	end;
+}
+y_airport,154,43,4	script	Maleta#Y15	19904,{
+	callfunc "F_OzRo_Maleta",40;
+	end;
+}
+y_airport,142,29,4	script	Maleta#Y16	10459,{
+	callfunc "F_OzRo_Maleta",41;
+	end;
+}
+y_airport,138,34,4	script	Maleta#Y17	10459,{
+	callfunc "F_OzRo_Maleta",42;
+	end;
+}
+y_airport,118,43,4	script	Maleta#Y18	19994,{
+	callfunc "F_OzRo_Maleta",43;
+	end;
+}
+y_airport,96,42,4	script	Maleta#Y19	19994,{
+	callfunc "F_OzRo_Maleta",44;
+	end;
+}
+y_airport,85,32,4	script	Maleta#Y20	19995,{
+	callfunc "F_OzRo_Maleta",45;
+	end;
+}
+y_airport,113,34,4	script	Maleta#Y21	19995,{
+	callfunc "F_OzRo_Maleta",46;
+	end;
+}
+y_airport,126,22,4	script	Maleta#Y22	19996,{
+	callfunc "F_OzRo_Maleta",47;
+	end;
+}
+y_airport,138,45,4	script	Maleta#Y23	19996,{
+	callfunc "F_OzRo_Maleta",48;
+	end;
+}
+lhz_airport,10,47,4	script	Maleta#L00	19901,{
+	callfunc "F_OzRo_Maleta",49;
+	end;
+}
+lhz_airport,18,38,4	script	Maleta#L01	19901,{
+	callfunc "F_OzRo_Maleta",50;
+	end;
+}
+lhz_airport,24,43,4	script	Maleta#L02	19902,{
+	callfunc "F_OzRo_Maleta",51;
+	end;
+}
+lhz_airport,32,47,4	script	Maleta#L03	19902,{
+	callfunc "F_OzRo_Maleta",52;
+	end;
+}
+lhz_airport,39,42,4	script	Maleta#L04	19903,{
+	callfunc "F_OzRo_Maleta",53;
+	end;
+}
+lhz_airport,36,33,4	script	Maleta#L05	19903,{
+	callfunc "F_OzRo_Maleta",54;
+	end;
+}
+lhz_airport,30,23,4	script	Maleta#L06	19904,{
+	callfunc "F_OzRo_Maleta",55;
+	end;
+}
+lhz_airport,49,33,4	script	Maleta#L07	19904,{
+	callfunc "F_OzRo_Maleta",56;
+	end;
+}
+lhz_airport,57,37,4	script	Maleta#L08	10459,{
+	callfunc "F_OzRo_Maleta",57;
+	end;
+}
+lhz_airport,23,25,4	script	Maleta#L09	10459,{
+	callfunc "F_OzRo_Maleta",58;
+	end;
+}
+lhz_airport,36,18,4	script	Maleta#L10	19994,{
+	callfunc "F_OzRo_Maleta",59;
+	end;
+}
+lhz_airport,12,42,4	script	Maleta#L11	19994,{
+	callfunc "F_OzRo_Maleta",60;
+	end;
+}
+lhz_airport,164,41,4	script	Maleta#L12	19995,{
+	callfunc "F_OzRo_Maleta",61;
+	end;
+}
+lhz_airport,191,33,4	script	Maleta#L13	19995,{
+	callfunc "F_OzRo_Maleta",62;
+	end;
+}
+lhz_airport,170,42,4	script	Maleta#L14	19996,{
+	callfunc "F_OzRo_Maleta",63;
+	end;
+}
+lhz_airport,154,43,4	script	Maleta#L15	19996,{
+	callfunc "F_OzRo_Maleta",64;
+	end;
+}
+lhz_airport,142,29,4	script	Maleta#L16	19997,{
+	callfunc "F_OzRo_Maleta",65;
+	end;
+}
+lhz_airport,138,34,4	script	Maleta#L17	19997,{
+	callfunc "F_OzRo_Maleta",66;
+	end;
+}
+lhz_airport,118,43,4	script	Maleta#L18	19998,{
+	callfunc "F_OzRo_Maleta",67;
+	end;
+}
+lhz_airport,96,42,4	script	Maleta#L19	19998,{
+	callfunc "F_OzRo_Maleta",68;
+	end;
+}
+lhz_airport,85,32,4	script	Maleta#L20	19905,{
+	callfunc "F_OzRo_Maleta",69;
+	end;
+}
+lhz_airport,113,34,4	script	Maleta#L21	19905,{
+	callfunc "F_OzRo_Maleta",70;
+	end;
+}
+lhz_airport,126,22,4	script	Maleta#L22	19900,{
+	callfunc "F_OzRo_Maleta",71;
+	end;
+}
+lhz_airport,138,45,4	script	Maleta#L23	19900,{
+	callfunc "F_OzRo_Maleta",72;
+	end;
+}
+
+// --- Depósitos ---
+airport,16,53,5	script	Deposito#E1	10249,{
+	mes "[Depósito]";
+	if (!callfunc("F_CanOpenStorage")) {
+		mes "Hace falta la habilidad";
+		mes "básica de Novice a nivel 6.";
+		close;
+	}
+	if (countitem(35009) < 1) {
+		mes "Un cofre de metal, cerrado.";
+		mes "No parece de uso público.";
+		close;
+	}
+	mes "El cerrojo cede.";
+	close2;
+	delitem 35009,1;
+	if (!openstorage2(1))
+		getitem 35009,1;
+	end;
+}
+airport,52,53,5	script	Deposito#E2	10249,{
+	mes "[Depósito]";
+	if (!callfunc("F_CanOpenStorage")) {
+		mes "Hace falta la habilidad";
+		mes "básica de Novice a nivel 6.";
+		close;
+	}
+	if (countitem(35009) < 1) {
+		mes "Un cofre de metal, cerrado.";
+		mes "No parece de uso público.";
+		close;
+	}
+	mes "El cerrojo cede.";
+	close2;
+	delitem 35009,1;
+	if (!openstorage2(1))
+		getitem 35009,1;
+	end;
+}
+y_airport,16,53,5	script	Deposito#Y3	10249,{
+	mes "[Depósito]";
+	if (!callfunc("F_CanOpenStorage")) {
+		mes "Hace falta la habilidad";
+		mes "básica de Novice a nivel 6.";
+		close;
+	}
+	if (countitem(35009) < 1) {
+		mes "Un cofre de metal, cerrado.";
+		mes "No parece de uso público.";
+		close;
+	}
+	mes "El cerrojo cede.";
+	close2;
+	delitem 35009,1;
+	if (!openstorage2(1))
+		getitem 35009,1;
+	end;
+}
+y_airport,52,53,5	script	Deposito#Y4	10249,{
+	mes "[Depósito]";
+	if (!callfunc("F_CanOpenStorage")) {
+		mes "Hace falta la habilidad";
+		mes "básica de Novice a nivel 6.";
+		close;
+	}
+	if (countitem(35009) < 1) {
+		mes "Un cofre de metal, cerrado.";
+		mes "No parece de uso público.";
+		close;
+	}
+	mes "El cerrojo cede.";
+	close2;
+	delitem 35009,1;
+	if (!openstorage2(1))
+		getitem 35009,1;
+	end;
+}
+lhz_airport,16,53,5	script	Deposito#L5	10249,{
+	mes "[Depósito]";
+	if (!callfunc("F_CanOpenStorage")) {
+		mes "Hace falta la habilidad";
+		mes "básica de Novice a nivel 6.";
+		close;
+	}
+	if (countitem(35009) < 1) {
+		mes "Un cofre de metal, cerrado.";
+		mes "No parece de uso público.";
+		close;
+	}
+	mes "El cerrojo cede.";
+	close2;
+	delitem 35009,1;
+	if (!openstorage2(1))
+		getitem 35009,1;
+	end;
+}
+lhz_airport,52,53,5	script	Deposito#L6	10249,{
+	mes "[Depósito]";
+	if (!callfunc("F_CanOpenStorage")) {
+		mes "Hace falta la habilidad";
+		mes "básica de Novice a nivel 6.";
+		close;
+	}
+	if (countitem(35009) < 1) {
+		mes "Un cofre de metal, cerrado.";
+		mes "No parece de uso público.";
+		close;
+	}
+	mes "El cerrojo cede.";
+	close2;
+	delitem 35009,1;
+	if (!openstorage2(1))
+		getitem 35009,1;
+	end;
+}
+
+// --- Renato ---
+lhz_airport,120,43,4	script	Renato	19993,{
+	cutin "ozro_cerrajero",2;
+	mes "[Renato]";
+
+	if (#ozro_aq >= 3) {
+		#ozro_arn = 0;
+		#ozro_arw = 0;
+		#ozro_arb = 0;
+		mes "Cliente distinguido.";
+		mes "Si necesitas llaves, aquí estoy.";
+		next;
+		.@m = prompt("Quiero llaves.:Nada, gracias.");
+		if (.@m != 1) {
+			mes "[Renato]";
+			mes "Cuando quieras.";
+			close2;
+			cutin "",255;
+			end;
+		}
+		close2;
+		cutin "",255;
+		callshop "LlavesAeropuertoQ",1;
+		end;
+	}
+
+	if (#ozro_arb) {
+		mes "Ya nos entendimos.";
+		mes "Si necesitas llaves, aquí estoy.";
+		next;
+		.@m = prompt("Quiero llaves.:Nada, gracias.");
+		if (.@m != 1) {
+			mes "[Renato]";
+			mes "Cuando quieras.";
+			close2;
+			cutin "",255;
+			end;
+		}
+		close2;
+		cutin "",255;
+		callshop "LlavesAeropuertoB",1;
+		end;
+	}
+
+	// Tras la décima negativa: ventana de 6 horas.
+	if (#ozro_arn >= 10) {
+		if (#ozro_arw > 0 && gettimetick(2) >= #ozro_arw + 21600) {
+			mes "Si de verdad lo necesitas,";
+			mes "quizás pueda ayudarte.";
+			next;
+			.@m = prompt("Pedir ayuda.:Ahora no.");
+			if (.@m != 1) {
+				mes "[Renato]";
+				mes "Como quieras.";
+				close2;
+				cutin "",255;
+				end;
+			}
+			mes "[Renato]";
+			mes "Trae una moneda de oro";
+			mes "y vemos qué se puede hacer.";
+			next;
+			if (countitem(35002) < 1) {
+				mes "[Renato]";
+				mes "Sin esa moneda no hay trato.";
+				close2;
+				cutin "",255;
+				end;
+			}
+			.@m = prompt("Entregar la moneda.:Mejor no.");
+			if (.@m != 1) {
+				mes "[Renato]";
+				mes "Como quieras.";
+				close2;
+				cutin "",255;
+				end;
+			}
+			delitem 35002,1;
+			#ozro_arb = 1;
+			mes "[Renato]";
+			mes "Bien. Ahora sí puedo";
+			mes "prepararte llaves.";
+			close2;
+			cutin "",255;
+			end;
+		}
+		mes "Quizás podamos hacer algo.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	mes "Este servicio es solo para";
+	mes "clientes distinguidos.";
+	#ozro_arn += 1;
+	if (#ozro_arn == 10)
+		#ozro_arw = gettimetick(2);
+	close2;
+	cutin "",255;
+	end;
+}
+
+-	shop	LlavesAeropuertoQ	-1,35009:10000
+-	shop	LlavesAeropuertoB	-1,35009:20000
+

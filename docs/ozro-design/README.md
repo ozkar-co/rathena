@@ -11,7 +11,6 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 |---------|-----|
 | [20-npc-cutins.md](./20-npc-cutins.md) | Cutin en **todos** los NPCs custom (playbook) |
 | [21-balance-misiones-caza.md](./21-balance-misiones-caza.md) | Curva EXP de caza; Rastreadores premium **hecho**; resto alineación pendiente |
-| [22-almacenamiento-aeropuerto.md](./22-almacenamiento-aeropuerto.md) | Extra storage en aeropuertos; quest de Lorenz |
 | [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Pendiente: Enriched / HD / Ascua física |
 | [traduccion-npc.md](./traduccion-npc.md) | Voz ES + estrategia por **paquete de ciudad** (sin inventario) |
 
