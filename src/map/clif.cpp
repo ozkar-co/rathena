@@ -10337,7 +10337,17 @@ void clif_viewequip_ack( const map_session_data& sd, const map_session_data& tsd
 	p->headpalette = tsd.vd.look[LOOK_HAIR_COLOR];
 	p->bodypalette = tsd.vd.look[LOOK_CLOTHES_COLOR];
 #if PACKETVER_MAIN_NUM >= 20180801 || PACKETVER_RE_NUM >= 20180801 || PACKETVER_ZERO_NUM >= 20180808
+	// Clients before 2023-12-20 use body2 as a costume index (0/1).
+	// LOOK_BODY2 stores the job id; sending it makes the client load costume_<job>.
+#if PACKETVER >= 20231220 && !defined(PACKETVER_ZERO)
 	p->body2 = tsd.vd.look[LOOK_BODY2];
+#else
+	if( tsd.vd.look[LOOK_BODY2] > JOB_SECOND_JOB_START && tsd.vd.look[LOOK_BODY2] < JOB_SECOND_JOB_END ){
+		p->body2 = 1;
+	}else{
+		p->body2 = 0;
+	}
+#endif
 #endif
 	p->sex = tsd.vd.sex;
 
