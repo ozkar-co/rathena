@@ -1,0 +1,91 @@
+//===== OzRo ================================================
+//= Caja de madera - destruye un tipo de objeto del inventario
+//= geffen 175,98 | sprite 4_WOODBOX
+//= Cuenta tipos, no cantidades. Borra todas las existencias
+//= no equipadas de ese objeto.
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+geffen,175,98,4	script	Caja de madera	4_WOODBOX,{
+	mes "Una misteriosa caja de madera.";
+	next;
+	mes "Poner un objeto adentro.";
+	next;
+
+	callsub S_List;
+	if (.@n == 0) {
+		mes "Una misteriosa caja de madera.";
+		close;
+	}
+	if (.@n > 10) {
+		mes "Tienes demasiados objetos.";
+		close;
+	}
+
+	.@menu$ = "";
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@i > 0) .@menu$ = .@menu$ + ":";
+		.@menu$ = .@menu$ + .@label$[.@i];
+	}
+	.@sel = select(.@menu$);
+	.@id = .@ids[.@sel - 1];
+
+	mes "Una misteriosa caja de madera.";
+	mes "Desaparecerán todas las";
+	mes "unidades de ese objeto.";
+	mes "No se puede recuperar.";
+	next;
+	if (select("Meterlo:Sacarlo") == 2) {
+		mes "Una misteriosa caja de madera.";
+		close;
+	}
+
+	.@amt = callsub(S_Amount, .@id);
+	if (.@amt < 1) {
+		mes "Una misteriosa caja de madera.";
+		close;
+	}
+
+	delitem .@id, .@amt;
+	if (callsub(S_Amount, .@id) > 0) {
+		mes "Una misteriosa caja de madera.";
+		close;
+	}
+
+	$CajaMaderaTipos += 1;
+	#CAJA_MADERA_TIPOS += 1;
+
+	mes "El objeto desaparece";
+	mes "misteriosamente sin dejar rastro.";
+	close;
+
+S_List:
+	deletearray .@ids[0], getarraysize(.@ids);
+	deletearray .@label$[0], getarraysize(.@label$);
+	.@n = 0;
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_equip[.@i]) continue;
+		.@id = @inventorylist_id[.@i];
+		.@dup = 0;
+		for (.@j = 0; .@j < .@n; .@j++) {
+			if (.@ids[.@j] == .@id) { .@dup = 1; break; }
+		}
+		if (.@dup) continue;
+		.@ids[.@n] = .@id;
+		.@label$[.@n] = replacestr(getitemname(.@id), ":", " ");
+		.@n++;
+	}
+	return;
+
+S_Amount:
+	.@id = getarg(0);
+	.@amt = 0;
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_equip[.@i]) continue;
+		if (@inventorylist_id[.@i] != .@id) continue;
+		.@amt += @inventorylist_amount[.@i];
+	}
+	return .@amt;
+}
