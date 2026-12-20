@@ -1,0 +1,175 @@
+//===== OzRo ================================================
+//= Heraldo Real - warp a mazmorras de gremio
+//= prt_cas 178,89 | 1 Moneda de Bronce (35004)
+//= WoE suspendida: no arranca sola; si queda activa, se cierra.
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+-	script	WoE_Suspendida	-1,{
+	end;
+
+OnInit:
+OnAgitInit:
+OnAgitInit2:
+OnAgitInit3:
+	if (agitcheck())
+		AgitEnd;
+	if (agitcheck2())
+		AgitEnd2;
+	if (agitcheck3())
+		agitend3;
+	end;
+}
+
+prt_cas,178,89,4	script	Heraldo Real	4_M_CRU,{
+	mes "[Heraldo Real]";
+	mes "Los estandartes de los";
+	mes "castillos están quietos.";
+	next;
+	mes "[Heraldo Real]";
+	mes "Su Majestad suspendió la";
+	mes "Guerra del Emperium.";
+	mes "Quiere decidir, con calma,";
+	mes "qué será de esas fortalezas.";
+	next;
+	mes "[Heraldo Real]";
+	mes "Hasta entonces, las";
+	mes "mazmorras de gremio siguen";
+	mes "abiertas a quien se atreva.";
+	next;
+	mes "[Heraldo Real]";
+	mes "Por orden de la corona,";
+	mes "puedo enviarte a cualquiera";
+	mes "de esas zonas.";
+	mes "El viaje cuesta una";
+	mes "^0000FFMoneda de Bronce^000000.";
+	next;
+
+	switch (select("Llévame a una mazmorra.:Háblame de los castillos.:Nada, gracias.")) {
+	case 1:
+		callsub S_NeedCoin;
+		callsub S_PickZone;
+		end;
+	case 2:
+		mes "[Heraldo Real]";
+		mes "Los castillos de Prontera,";
+		mes "Geffen, Payon y Aldebaran";
+		mes "guardaban las mazmorras";
+		mes "de cada gremio dueño.";
+		next;
+		mes "[Heraldo Real]";
+		mes "También hay sendas en";
+		mes "Arunafeltz, Schwarzwald,";
+		mes "Gloria y Kafragaten.";
+		next;
+		mes "[Heraldo Real]";
+		mes "Mientras el rey delibera,";
+		mes "esas puertas ya no dependen";
+		mes "de un estandarte.";
+		mes "Basta el sello del viaje.";
+		close;
+	case 3:
+		mes "[Heraldo Real]";
+		mes "Que la espera del rey";
+		mes "no te encuentre desprevenido.";
+		close;
+	}
+	end;
+
+S_NeedCoin:
+	if (countitem(35004) > 0)
+		return;
+	mes "[Heraldo Real]";
+	mes "El sello del viaje pide";
+	mes "una ^0000FFMoneda de Bronce^000000.";
+	mes "Vuelve cuando la tengas.";
+	close;
+
+S_PickZone:
+	mes "[Heraldo Real]";
+	mes "¿A qué zona quieres ir?";
+	next;
+	switch (select("Valkyrie (Prontera):Britoniah (Geffen):Baldur (Payon):Luina (Aldebaran):Arunafeltz:Schwarzwald:Gloria:Kafragaten:Mejor no.")) {
+	case 1:
+		callsub S_PickClassic, "Valkyrie", "gld_dun03", 46, 34, "gld_dun03_2", 46, 34, "gld2_prt", 140, 132;
+		return;
+	case 2:
+		callsub S_PickClassic, "Britoniah", "gld_dun04", 41, 234, "gld_dun04_2", 41, 234, "gld2_gef", 152, 118;
+		return;
+	case 3:
+		callsub S_PickClassic, "Baldur", "gld_dun01", 119, 20, "gld_dun01_2", 119, 20, "gld2_pay", 147, 155;
+		return;
+	case 4:
+		callsub S_PickClassic, "Luina", "gld_dun02", 39, 161, "gld_dun02_2", 39, 161, "gld2_ald", 147, 155;
+		return;
+	case 5:
+		callsub S_Confirm, "la mazmorra de Arunafeltz", "arug_dun01", 199, 195;
+		return;
+	case 6:
+		callsub S_Confirm, "la mazmorra de Schwarzwald", "schg_dun01", 200, 124;
+		return;
+	case 7:
+		callsub S_Confirm, "la mazmorra de Gloria", "teg_dun01", 46, 34;
+		return;
+	case 8:
+		callsub S_Confirm, "la mazmorra de Kafragaten", "teg_dun02", 26, 160;
+		return;
+	case 9:
+		mes "[Heraldo Real]";
+		mes "Como quieras.";
+		close;
+	}
+	return;
+
+S_PickClassic:
+	.@name$ = getarg(0);
+	mes "[Heraldo Real]";
+	mes "En " + .@name$ + " hay más de";
+	mes "un camino bajo tierra.";
+	mes "¿Cuál eliges?";
+	next;
+	switch (select(.@name$ + ": primer piso:" + .@name$ + ": segundo piso:Salón del Abismo:Volver.")) {
+	case 1:
+		callsub S_Confirm, .@name$ + ", primer piso", getarg(1), getarg(2), getarg(3);
+		return;
+	case 2:
+		callsub S_Confirm, .@name$ + ", segundo piso", getarg(4), getarg(5), getarg(6);
+		return;
+	case 3:
+		callsub S_Confirm, "el Salón del Abismo de " + .@name$, getarg(7), getarg(8), getarg(9);
+		return;
+	case 4:
+		callsub S_PickZone;
+		return;
+	}
+	return;
+
+S_Confirm:
+	.@label$ = getarg(0);
+	.@map$ = getarg(1);
+	.@x = getarg(2);
+	.@y = getarg(3);
+
+	callsub S_NeedCoin;
+	mes "[Heraldo Real]";
+	mes "Destino:";
+	mes .@label$;
+	mes "El sello es una";
+	mes "^0000FFMoneda de Bronce^000000.";
+	mes "¿Hago el envío?";
+	next;
+	if (select("Sí, envíame.:Ahora no.") == 2) {
+		mes "[Heraldo Real]";
+		mes "Cuando quieras, aquí estaré.";
+		close;
+	}
+
+	callsub S_NeedCoin;
+	delitem 35004, 1;
+	mes "[Heraldo Real]";
+	mes "El sello queda cobrado.";
+	mes "Que vuelvas entero.";
+	close2;
+	warp .@map$, .@x, .@y;
+	end;
+}
