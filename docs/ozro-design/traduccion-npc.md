@@ -114,6 +114,13 @@ Tres artefactos separados:
 3. Si una línea habla al diseñador, borrarla y reescribir el beat.
 4. Review = brief: actualizar ficha, luego diálogo nuevo.
 
+## Script
+
+- `callsub` **no hereda** las variables `.@` del llamador. Dentro del sub, `.@` empieza vacío (0 / `""`).
+- Si el sub necesita un valor, releerlo ahí o pasarlo como argumento y leerlo con `getarg`.
+- No calcular un contador, fecha o flag en el cuerpo del NPC y usarlo después dentro de un `callsub`.
+- `.@` asignadas **dentro** del mismo sub sí valen para ese sub.
+
 ## Items y sistemas
 
 - Preferir el `Name` del `item_db` en español si existe.

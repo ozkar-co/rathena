@@ -3,6 +3,7 @@
 //= Si el personaje murio en las ultimas 24 horas, una vez al
 //= dia puede recibir una hoja o un token. Crear el sello de
 //= la bendicion pide un Amulet y 3 monedas de plata.
+//= callsub no hereda .@ del llamador: releer dentro del sub.
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
@@ -14,10 +15,6 @@ OnPCDieEvent:
 }
 
 prontera,274,352,3	script	Ludovico	1_M_PASTOR,{
-	.@deaths = PC_DIE_COUNTER;
-	.@global = $OZRO_DEATHS_TOTAL;
-	.@today = gettime(DT_YYYYMMDD);
-
 	callsub S_Talk;
 	callsub S_Gift;
 
@@ -105,6 +102,7 @@ S_Talk:
 	return;
 
 S_Gift:
+	.@today = gettime(DT_YYYYMMDD);
 	if (LUDOVICO_GIFT == .@today)
 		return;
 	if (LUDOVICO_DEATH < 1)
@@ -135,6 +133,7 @@ S_Gift:
 	return;
 
 S_Deaths:
+	.@deaths = PC_DIE_COUNTER;
 	mes "[Ludovico]";
 	if (.@deaths == 0) {
 		mes "Tu hilo de vida sigue";
@@ -178,6 +177,7 @@ S_Deaths:
 	return;
 
 S_Realm:
+	.@global = $OZRO_DEATHS_TOTAL;
 	mes "[Ludovico]";
 	mes "En todo el reino he";
 	mes "contado ^FF0000" + .@global + " ecos^000000.";
