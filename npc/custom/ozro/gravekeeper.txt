@@ -1,57 +1,269 @@
 //===== OzRo Script ==========================================
 //= Ludovico el Sepulturero + contador global de muertes
-//===== Description: =========================================
-//= Narra las muertes del personaje y estadísticas del reino.
+//= Si el personaje murio en las ultimas 24 horas, una vez al
+//= dia puede recibir una hoja o un token. Crear el sello de
+//= la bendicion pide un Amulet y 3 monedas de plata.
+//= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
 -	script	ozro_death_tracker	-1,{
 OnPCDieEvent:
 	set $OZRO_DEATHS_TOTAL, $OZRO_DEATHS_TOTAL + 1;
+	set LUDOVICO_DEATH, gettimetick(2);
 	end;
 }
 
 prontera,274,352,3	script	Ludovico	1_M_PASTOR,{
-
 	.@deaths = PC_DIE_COUNTER;
 	.@global = $OZRO_DEATHS_TOTAL;
+	.@today = gettime(DT_YYYYMMDD);
 
-	mes "^FF0000[Ludovico el Sepulturero]^000000";
-	mes "Cada vez que un alma se separa de su vasija, deja un eco frío en este mundo.";
-	mes "Yo soy quien escucha esos ecos.";
+	callsub S_Talk;
+	callsub S_Gift;
+
 	next;
-
-	switch (select("Mis muertes", "Ecos del reino", "Irme")) {
+	switch (select("Háblame de mis caídas.", "¿Qué ecos oyes?", "Quiero el sello.", "Me voy.")) {
 	case 1:
-		mes "^FF0000[Ludovico]^000000";
-		if (.@deaths == 0) {
-			mes "Tu hilo de vida es notablemente fuerte, viajero.";
-			mes "Ni un solo nudo, ni una sola ruptura.";
-			mes "Que los dioses lo mantengan así.";
-		} else if (.@deaths <= 10) {
-			mes "Tu destino está marcado por la lucha y la perseverancia.";
-			mes "Veo el peso de ^FF0000" + .@deaths + " muertes^000000 sobre tus hombros.";
-			mes "No te avergüences. Cada retorno del abismo es una victoria.";
-		} else if (.@deaths <= 50) {
-			mes "Has caído muchas veces, y aún así sigues en pie.";
-			mes "Llevas ^FF0000" + .@deaths + " muertes^000000 en tu registro.";
-			mes "Los veteranos saben que el abismo también enseña.";
-		} else {
-			mes "Por los dioses... ^FF0000" + .@deaths + " muertes^000000.";
-			mes "Tu alma conoce el camino de vuelta mejor que nadie.";
-			mes "Hela misma debe reconocerte al ver llegar.";
-		}
+		callsub S_Deaths;
 		break;
 	case 2:
-		mes "^FF0000[Ludovico]^000000";
-		mes "En todo el reino he contado ^FF0000" + .@global + " ecos de muerte^000000.";
-		mes "Cada caída de un aventurero deja huella en la tierra.";
-		if (.@global == 0)
-			mes "Aún no he sentido ninguna... un tiempo de paz, quizás.";
+		callsub S_Realm;
 		break;
 	case 3:
-		mes "^FF0000[Ludovico]^000000";
-		mes "Que tu hilo de vida se mantenga firme, viajero.";
+		callsub S_Blessing;
+		break;
+	case 4:
+		mes "[Ludovico]";
+		mes "Que el camino te sea";
+		mes "más largo que la tumba.";
 		break;
 	}
 	close;
+
+S_Talk:
+	mes "[Ludovico]";
+	mes "Otra vez por aquí.";
+	mes "La tierra de Prontera";
+	mes "guarda más ecos de los";
+	mes "que la gente cree.";
+	next;
+	mes "[Ludovico]";
+	mes "Cuando un cuerpo cae,";
+	mes "el alma no se va del todo.";
+	mes "Deja un frío en el aire.";
+	mes "Yo lo escucho, aunque";
+	mes "nadie más lo note.";
+	next;
+	mes "[Ludovico]";
+	mes "Algunos vuelven.";
+	mes "Otros no.";
+	next;
+	mes "[Ludovico]";
+	mes "Y hay quienes vuelven";
+	mes "tantas veces que ya no";
+	mes "saben si el camino de";
+	mes "ida o el de vuelta es";
+	mes "el verdadero.";
+	next;
+	mes "[Ludovico]";
+	mes "Dime, viajero.";
+	mes "¿Qué sientes cuando la";
+	mes "muerte te alcanza?";
+	next;
+	switch (select("Me asusta.", "Ya casi no me inmuta.", "Prefiero no hablar de eso.")) {
+	case 1:
+		mes "[Ludovico]";
+		mes "Bien. El miedo todavía";
+		mes "te ata a este lado.";
+		mes "Quien deja de temerle";
+		mes "empieza a caminar hacia";
+		mes "ella sin darse cuenta.";
+		break;
+	case 2:
+		mes "[Ludovico]";
+		mes "Eso dicen muchos, al";
+		mes "principio. Luego el frío";
+		mes "vuelve, y descubren que";
+		mes "la costumbre no es paz.";
+		mes "Solo es silencio.";
+		break;
+	case 3:
+		mes "[Ludovico]";
+		mes "Está bien. No todos";
+		mes "pueden mirarla de frente.";
+		mes "Yo la miro todos los días.";
+		mes "Alguien tiene que hacerlo.";
+		break;
+	}
+	next;
+	mes "[Ludovico]";
+	mes "Yo entierro lo que queda.";
+	mes "Cuento lo que se fue.";
+	mes "Y a veces, si el hilo";
+	mes "todavía tiembla, puedo";
+	mes "hacer algo más.";
+	return;
+
+S_Gift:
+	if (LUDOVICO_GIFT == .@today)
+		return;
+	if (LUDOVICO_DEATH < 1)
+		return;
+	if (gettimetick(2) - LUDOVICO_DEATH > 86400)
+		return;
+
+	.@win = rand(100) < 10;
+	.@gift = .@win ? 7621 : 610;
+	next;
+	mes "[Ludovico]";
+	if (!checkweight(.@gift, 1)) {
+		mes "Tengo algo para ti,";
+		mes "pero vas demasiado";
+		mes "cargado.";
+		return;
+	}
+	set LUDOVICO_GIFT, .@today;
+	getitem .@gift, 1;
+	if (.@win) {
+		mes "Mira, encontré esto.";
+		mes "Que la bendición de";
+		mes "Sigfried te acompañe.";
+	} else {
+		mes "Esto creo que te será";
+		mes "útil.";
+	}
+	return;
+
+S_Deaths:
+	mes "[Ludovico]";
+	if (.@deaths == 0) {
+		mes "Tu hilo de vida sigue";
+		mes "entero. Ni un nudo, ni";
+		mes "una ruptura.";
+		next;
+		mes "[Ludovico]";
+		mes "No te envanezcas.";
+		mes "La primera caída siempre";
+		mes "llega cuando uno cree";
+		mes "que ya entendió el camino.";
+	} else if (.@deaths <= 10) {
+		mes "Veo el peso de ^FF0000" + .@deaths + " muertes^000000";
+		mes "sobre tus hombros.";
+		next;
+		mes "[Ludovico]";
+		mes "No te avergüences.";
+		mes "Cada retorno del abismo";
+		mes "deja una marca, y también";
+		mes "una enseñanza.";
+	} else if (.@deaths <= 50) {
+		mes "Has caído muchas veces,";
+		mes "y aun así sigues en pie.";
+		mes "Llevas ^FF0000" + .@deaths + " muertes^000000.";
+		next;
+		mes "[Ludovico]";
+		mes "Los veteranos saben que";
+		mes "el abismo también enseña.";
+		mes "Lo difícil es no volverse";
+		mes "sordo a esa lección.";
+	} else {
+		mes "Por los dioses...";
+		mes "^FF0000" + .@deaths + " muertes^000000.";
+		next;
+		mes "[Ludovico]";
+		mes "Tu alma conoce el camino";
+		mes "de vuelta mejor que nadie.";
+		mes "Hela misma debe reconocerte";
+		mes "al verte llegar.";
+	}
+	return;
+
+S_Realm:
+	mes "[Ludovico]";
+	mes "En todo el reino he";
+	mes "contado ^FF0000" + .@global + " ecos^000000.";
+	mes "Cada caída deja huella";
+	mes "en la tierra.";
+	if (.@global == 0) {
+		next;
+		mes "[Ludovico]";
+		mes "Aún no he sentido";
+		mes "ninguna. Un tiempo de";
+		mes "paz, quizás. O un";
+		mes "silencio antes de algo.";
+	} else {
+		next;
+		mes "[Ludovico]";
+		mes "A veces el número me";
+		mes "pesa. No porque yo caiga,";
+		mes "sino porque cada eco";
+		mes "fue alguien que creyó";
+		mes "que volvería a casa.";
+	}
+	return;
+
+S_Blessing:
+	mes "[Ludovico]";
+	if (LUDOVICO_KAIZEL == 0) {
+		mes "La muerte no siempre";
+		mes "se lleva el cuerpo.";
+		mes "A veces el hilo puede";
+		mes "atarse otra vez.";
+		next;
+		mes "[Ludovico]";
+		mes "Yo sé cómo crear ese";
+		mes "sello. No es un milagro";
+		mes "barato, ni eterno.";
+		next;
+	} else {
+		mes "El sello que te di ya";
+		mes "se habrá enfriado.";
+		mes "Puedo crear otro.";
+		next;
+	}
+	mes "[Ludovico]";
+	mes "Necesito un amuleto.";
+	mes "De esos que llaman a";
+	mes "los muertos.";
+	mes "Crear el sello vale";
+	mes "3 monedas de plata.";
+	next;
+	if (select("Aquí tienes lo que pides.", "Todavía no.") == 2) {
+		mes "[Ludovico]";
+		mes "Cuando estés listo.";
+		mes "El sello no se hace";
+		mes "con las manos vacías.";
+		return;
+	}
+
+	if (countitem(609) < 1) {
+		mes "[Ludovico]";
+		mes "No traes el amuleto.";
+		return;
+	}
+	if (countitem(35003) < 3) {
+		mes "[Ludovico]";
+		mes "Faltan monedas de plata";
+		mes "para crear el sello.";
+		return;
+	}
+
+	delitem 609, 1;
+	delitem 35003, 3;
+	if (!checkweight(35011, 1)) {
+		getitem 609, 1;
+		getitem 35003, 3;
+		mes "[Ludovico]";
+		mes "Vas demasiado cargado";
+		mes "para llevar el sello.";
+		return;
+	}
+
+	getitem 35011, 1;
+	set LUDOVICO_KAIZEL, 1;
+	mes "[Ludovico]";
+	mes "El sello está hecho.";
+	mes "Guárdalo. Cuando el";
+	mes "cuerpo caiga, quizá el";
+	mes "hilo todavía aguante.";
+	return;
 }
