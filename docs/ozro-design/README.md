@@ -11,8 +11,8 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 |---------|-----|
 | [20-npc-cutins.md](./20-npc-cutins.md) | Cutin en **todos** los NPCs custom (playbook) |
 | [21-balance-misiones-caza.md](./21-balance-misiones-caza.md) | Curva EXP de caza; Rastreadores premium **hecho**; resto alineación pendiente |
-| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Pendiente: Enriched / HD / Ascua física |
-| [traduccion-npc.md](./traduccion-npc.md) | Voz ES + estrategia por **paquete de ciudad** (sin inventario) |
+| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Pendiente: Enriched / HD in-game; Ascua física |
+| [traduccion-npc.md](./traduccion-npc.md) | Voz ES + residuales de la oleada de traducción |
 
 ## Ideas grandes (desarrolladas, no arrancadas)
 
@@ -20,9 +20,9 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 |---------|-----|
 | [13-mercado-items-raros.md](./13-mercado-items-raros.md) | Entrada/salida de ítems raros (tasador a **repensar** + vía cara) |
 | [15-vendedor-viajero.md](./15-vendedor-viajero.md) | Stock limitado de keys / rarezas; relacionado con 13 |
-| [16-eventos-automaticos.md](./16-eventos-automaticos.md) | Eventos automáticos + OzCoin + calendario |
-| [17-quests-de-job.md](./17-quests-de-job.md) | Traducir/facilitar quests de job |
-| [19-woe-gve-castillos.md](./19-woe-gve-castillos.md) | Reemplazo WoE → GvE (no prioridad) |
+| [16-eventos-automaticos.md](./16-eventos-automaticos.md) | Eventos automáticos + recompensa + calendario |
+| [17-quests-de-job.md](./17-quests-de-job.md) | Residuales ES, balance y prueba SE/SR. 1-1 renewal se queda en un paso |
+| [19-woe-gve-castillos.md](./19-woe-gve-castillos.md) | Reemplazo WoE → GvE. WoE ya está suspendida; el Heraldo cubre GD |
 
 ## Ideas pequeñas / más adelante
 
@@ -34,5 +34,5 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 
 1. Al **terminar** algo: borrar su bloque/archivo de aquí; no dejar “referencia corta”.
 2. Ideas nuevas chicas → `ideas-futuras.md`. Cambios grandes con diseño propio → archivo aparte.
-3. `trash_bin/` = inspiración Hercules (no port automático). Recuperar solo piezas concretas.
+3. `trash_bin/` = archivo de scripts sacados del juego (Hercules, eventos custom, pre-re). Recuperar solo piezas concretas.
 4. Roadmap de ejecución: se define **después** de esta purga, aparte.

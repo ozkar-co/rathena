@@ -1,6 +1,6 @@
 # Vendedor Viajero
 
-**Estado:** `pendiente`  
+**Estado:** `pendiente` (no implementado; listas T1–T3 siguen siendo el borrador)  
 **Contexto:** reemplazo del mercado de bots y de la idea de autotrade. El servidor es cooperativo y con pocos jugadores, así que el mercado se resuelve con NPCs viajeros, stock limitado y precios anclados a la taxonomía.
 
 **Relacionado:** [13-mercado-items-raros.md](./13-mercado-items-raros.md) (entrada/salida de rarezas; tasador a repensar)

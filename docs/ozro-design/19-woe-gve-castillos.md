@@ -1,12 +1,21 @@
 # Reemplazo de WoE: castillos GvE
 
-Documento de trabajo. **No es prioridad.** Idea general cerrada; implementación por etapas, empezando por un v1 mínimo para probar mecánicas.
+Documento de trabajo. Idea general cerrada; implementación por etapas, empezando por un v1 mínimo para probar mecánicas.
 
-Estado: `pendiente` (diseño general definido).
+Estado: `pendiente` (diseño general definido). **WoE clásica, SE y TE ya están suspendidas.**
+
+## Estado actual (2026-12-20)
+
+- Controladores apagados: `agit_controller.txt`, `agit_start_se.txt`, `agit_start_te.txt`.
+- `npc/custom/ozro/gd_herald.txt` cierra cualquier agit que haya quedado activo.
+- El **Heraldo Real** en Prontera (`prt_cas 178,89`) warpea a las Guild Dungeons por **1 Moneda de Bronce**. Eso cubre el acceso a GD mientras no hay dueño de castillo.
+- Castillos y mapflags GvG siguen cargados. No hay loop de conquista ni cofres de asedio.
+
+El Heraldo es un parche de acceso. El diseño de abajo sigue siendo el reemplazo de la WoE.
 
 ## Problema
 
-Con pocos jugadores y una sola guild, la WoE clásica (GvG por Emperium) no tiene sentido. Igual se quiere conservar el valor de **castillos**: hub de guild, Guild Dungeon, cofres, Kafra, guardians e inversión — sin regalarlo.
+Con pocos jugadores y una sola guild, la WoE clásica (GvG por Emperium) no tiene sentido. Ya está apagada. Igual se quiere conservar el valor de **castillos**: hub de guild, Guild Dungeon, cofres, Kafra, guardians e inversión — sin regalarlo.
 
 ## Idea central
 
