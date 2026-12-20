@@ -7,59 +7,13 @@
 //============================================================
 
 geffen,175,98,4	script	Caja de madera	4_WOODBOX,{
+	mes "[Caja de madera]";
 	mes "Una misteriosa caja de madera.";
 	next;
+	mes "[Caja de madera]";
 	mes "Poner un objeto adentro.";
 	next;
 
-	callsub S_List;
-	if (.@n == 0) {
-		mes "Una misteriosa caja de madera.";
-		close;
-	}
-	if (.@n > 10) {
-		mes "Tienes demasiados objetos.";
-		close;
-	}
-
-	.@menu$ = "";
-	for (.@i = 0; .@i < .@n; .@i++) {
-		if (.@i > 0) .@menu$ = .@menu$ + ":";
-		.@menu$ = .@menu$ + .@label$[.@i];
-	}
-	.@sel = select(.@menu$);
-	.@id = .@ids[.@sel - 1];
-
-	mes "Una misteriosa caja de madera.";
-	mes "Desaparecerán todas las";
-	mes "unidades de ese objeto.";
-	mes "No se puede recuperar.";
-	next;
-	if (select("Meterlo:Sacarlo") == 2) {
-		mes "Una misteriosa caja de madera.";
-		close;
-	}
-
-	.@amt = callsub(S_Amount, .@id);
-	if (.@amt < 1) {
-		mes "Una misteriosa caja de madera.";
-		close;
-	}
-
-	delitem .@id, .@amt;
-	if (callsub(S_Amount, .@id) > 0) {
-		mes "Una misteriosa caja de madera.";
-		close;
-	}
-
-	$CajaMaderaTipos += 1;
-	#CAJA_MADERA_TIPOS += 1;
-
-	mes "El objeto desaparece";
-	mes "misteriosamente sin dejar rastro.";
-	close;
-
-S_List:
 	deletearray .@ids[0], getarraysize(.@ids);
 	deletearray .@label$[0], getarraysize(.@label$);
 	.@n = 0;
@@ -76,10 +30,44 @@ S_List:
 		.@label$[.@n] = replacestr(getitemname(.@id), ":", " ");
 		.@n++;
 	}
-	return;
 
-S_Amount:
-	.@id = getarg(0);
+	if (.@n == 0) {
+		mes "[Caja de madera]";
+		mes "Una misteriosa caja de madera.";
+		close;
+	}
+	if (.@n > 10) {
+		mes "[Caja de madera]";
+		mes "Tienes demasiados objetos.";
+		close;
+	}
+
+	.@menu$ = "";
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@i > 0) .@menu$ = .@menu$ + ":";
+		.@menu$ = .@menu$ + .@label$[.@i];
+	}
+	.@menu$ = .@menu$ + ":Mejor no.";
+	.@sel = select(.@menu$);
+	if (.@sel > .@n) {
+		mes "[Caja de madera]";
+		mes "Una misteriosa caja de madera.";
+		close;
+	}
+	.@id = .@ids[.@sel - 1];
+
+	mes "[Caja de madera]";
+	mes "Una misteriosa caja de madera.";
+	mes "Desaparecerán todas las";
+	mes "unidades de ese objeto.";
+	mes "No se puede recuperar.";
+	next;
+	if (select("Meterlo:Sacarlo") == 2) {
+		mes "[Caja de madera]";
+		mes "Una misteriosa caja de madera.";
+		close;
+	}
+
 	.@amt = 0;
 	getinventorylist;
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
@@ -87,5 +75,32 @@ S_Amount:
 		if (@inventorylist_id[.@i] != .@id) continue;
 		.@amt += @inventorylist_amount[.@i];
 	}
-	return .@amt;
+	if (.@amt < 1) {
+		mes "[Caja de madera]";
+		mes "Una misteriosa caja de madera.";
+		close;
+	}
+
+	delitem .@id, .@amt;
+
+	.@left = 0;
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		if (@inventorylist_equip[.@i]) continue;
+		if (@inventorylist_id[.@i] != .@id) continue;
+		.@left += @inventorylist_amount[.@i];
+	}
+	if (.@left > 0) {
+		mes "[Caja de madera]";
+		mes "Una misteriosa caja de madera.";
+		close;
+	}
+
+	$CajaMaderaTipos += 1;
+	#CAJA_MADERA_TIPOS += 1;
+
+	mes "[Caja de madera]";
+	mes "El objeto desaparece";
+	mes "misteriosamente sin dejar rastro.";
+	close;
 }
