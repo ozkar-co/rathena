@@ -293,4 +293,5 @@ Contrato de diseño a adoptar: anclas 25/90/150 → derivar %/kill → escalar p
 - Snapshot 2026-12-10; regenerar números si cambian rewards o tablas EXP antes de tocar scripts.
 - Rastreadores (2026-12-11): tier premium 2× curva + ~1M zeny + CD 8h; validar en juego con 5× base / 3× quest.
 - Alineación global bounty/Eden/repetibles a la curva sigue pendiente. El 2026-12-20 solo se corrigió lo roto: Eden 26–40 (todo el tablón pagaba ~1.000), Pupa/Fabre, Demon Pungus, Marin, Grove y Lasagna 140–160. El resto se dejó como estaba para poder comparar.
+- El mismo día, los rangos Eden que pagaban plano se separaron por dificultad (HP, DEF y cantidad de kills), dejando el centro de cada rango cerca del pago anterior. 11–25 y 41–55 ya variaban y no se tocaron. En 71–85 la variación queda dentro de la banda que ya tenía cada zona, para no recentrar el rango entero.
 - Desde 2026-12-20 cada bounty cobrada da además **1–10 cash points** según BaseLevel (1 al nv. 1, 10 desde nv. 175). Eso no cambia la curva de EXP; regenerar el snapshot si se tocan BaseExp de bounty.
