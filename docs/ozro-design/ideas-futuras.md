@@ -57,6 +57,7 @@ Si una idea crece, se mueve a su propio archivo y se borra de aquí.
 | Mercado bots / ragnabots | Deprecado |
 | Crimson / Marcus como port | Oficiales bastan; lore solo inspiración |
 | Hunting Missions (rescate trash_bin) | Reescrito in-game (Liora/Othman); no portar el script viejo |
+| Pruebas de primer job pre-re | Descartado. El 1-1 renewal se queda en un paso; los archivos pre-re siguen en `trash_bin/` |
 | Amuleto de recovery de Ludovico | Descartado. No se implementa. |
 
 ---

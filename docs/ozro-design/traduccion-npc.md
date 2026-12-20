@@ -1,7 +1,7 @@
 # Traducción / voz de NPCs OzRo (nota de proyecto)
 
-Estado: **en curso** — reglas + estrategia de trabajo.  
-**No** es inventario de lo hecho: no listar ciudades/archivos “ya / falta”.
+Estado: **en curso** — reglas + residuales. La oleada por paquete de ciudad, jobs, quests e instancias **ya está en juego**.  
+**No** es inventario de lo hecho: no listar ciudades/archivos “ya / falta”. Quedan líneas sueltas en inglés o mal partidas; se corrigen en el archivo, no aquí.
 
 ## Estrategia
 
@@ -44,7 +44,7 @@ Cuando los hubs y el mid estén cubiertos (o en PRs aparte si urge), revisar lo 
 |------|----------|
 | Servicios globales | `kafras/`, airports multi-ciudad, inns/refine en `merchants/` |
 | Other | `npc/other/`, `npc/re/other/` (carteles/Eden ya van por su propio PR cuando toque) |
-| Jobs | `npc/jobs/`, `npc/re/jobs/` (+ idea [17](./17-quests-de-job.md)) |
+| Jobs | `npc/jobs/`, `npc/re/jobs/` (+ residuales y balance en [17](./17-quests-de-job.md)). El 1-1 renewal se queda en un paso |
 | Quests episódicas | seals, Sign, Kiel, `quests_13_*`, arcos sin ciudad dueña |
 | Instances | `npc/instances/`, `npc/re/instances/` |
 | Custom OzRo | `npc/custom/ozro/` — casi todo ya ES; solo nuevos |

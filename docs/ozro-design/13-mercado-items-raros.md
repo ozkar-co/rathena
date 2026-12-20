@@ -1,6 +1,6 @@
 # Ítems raros: entrada / salida (tasador + ecosistema)
 
-**Estado:** `repensar`  
+**Estado:** `repensar` (nada de esto está en juego: ni tasador ni viajero)  
 **Relacionado:** [15-vendedor-viajero.md](./15-vendedor-viajero.md)
 
 > **Garrett** ya cubre chatarra / mesa diaria de compra. Esto **no** es Garrett.  

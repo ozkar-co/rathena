@@ -1,18 +1,18 @@
 //===== OzRo ================================================
-//= Donato - cambista de monedas OzRo
+//= Luca - cambista de monedas OzRo
 //= alberta_in 19,17, suroeste
 //= Solo hacia abajo: oro -> 5 plata, plata -> 5 bronce,
 //= bronce -> 18.000 zeny. Puede cambiar varias a la vez.
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
-alberta_in,19,17,3	script	Donato	4_M_MANAGER,{
-	mes "[Donato]";
+alberta_in,19,17,3	script	Luca	1_M_04,{
+	mes "[Luca]";
 	mes "Cambio monedas. Solo";
 	mes "hacia abajo. No deshago";
 	mes "ningún trato.";
 	next;
-	mes "[Donato]";
+	mes "[Luca]";
 	mes "El cambio de plaza es";
 	mes "diez. Yo pago cinco.";
 	mes "Una de bronce sale a";
@@ -30,7 +30,7 @@ alberta_in,19,17,3	script	Donato	4_M_MANAGER,{
 		callsub S_Bronze;
 		end;
 	case 4:
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "Como quieras.";
 		close;
 	}
@@ -45,61 +45,61 @@ S_Coins:
 	.@have = countitem(.@from);
 
 	if (.@have < 1) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "No traes monedas de";
 		mes .@from$ + ".";
 		close;
 	}
 
-	mes "[Donato]";
+	mes "[Luca]";
 	mes "Tienes " + .@have + " de";
 	mes .@from$ + ". ¿Cuántas";
 	mes "cambias?";
 	next;
 	input .@n;
 	if (.@n < 1) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "Entonces no hay trato.";
 		close;
 	}
 	if (.@n > .@have) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "No tienes tantas.";
 		close;
 	}
 
 	.@give = .@n * .@rate;
 	if (countitem(.@to) > 30000 - .@give) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "No te caben tantas";
 		mes "monedas de " + .@to$ + ".";
 		close;
 	}
 	if (!checkweight(.@to, .@give)) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "Vas demasiado cargado.";
 		close;
 	}
 
-	mes "[Donato]";
+	mes "[Luca]";
 	mes "Por " + .@n + " de " + .@from$;
 	mes "te doy " + .@give + " de";
 	mes .@to$ + ".";
 	mes "¿Cerramos el trato?";
 	next;
 	if (select("Sí.:No.") == 2) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "Cuando quieras.";
 		close;
 	}
 
 	if (countitem(.@from) < .@n) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "Esas monedas ya no están.";
 		close;
 	}
 	if (countitem(.@to) > 30000 - .@give || !checkweight(.@to, .@give)) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "Ahora no puedes cargar";
 		mes "el cambio.";
 		close;
@@ -107,62 +107,62 @@ S_Coins:
 
 	delitem .@from, .@n;
 	getitem .@to, .@give;
-	mes "[Donato]";
+	mes "[Luca]";
 	mes "Listo. No hay vuelta.";
 	close;
 
 S_Bronze:
 	.@have = countitem(35004);
 	if (.@have < 1) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "No traes monedas de";
 		mes "bronce.";
 		close;
 	}
 
-	mes "[Donato]";
+	mes "[Luca]";
 	mes "Tienes " + .@have + " de";
 	mes "bronce. ¿Cuántas";
 	mes "cambias?";
 	next;
 	input .@n;
 	if (.@n < 1) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "Entonces no hay trato.";
 		close;
 	}
 	if (.@n > .@have) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "No tienes tantas.";
 		close;
 	}
 
 	.@pay = .@n * 18000;
 	if (Zeny > MAX_ZENY - .@pay) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "No puedes cargar tanto";
 		mes "zeny.";
 		close;
 	}
 
-	mes "[Donato]";
+	mes "[Luca]";
 	mes "Por " + .@n + " de bronce";
 	mes "te doy " + .@pay + " zeny.";
 	mes "¿Cerramos el trato?";
 	next;
 	if (select("Sí.:No.") == 2) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "Cuando quieras.";
 		close;
 	}
 
 	if (countitem(35004) < .@n) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "Esas monedas ya no están.";
 		close;
 	}
 	if (Zeny > MAX_ZENY - .@pay) {
-		mes "[Donato]";
+		mes "[Luca]";
 		mes "No puedes cargar tanto";
 		mes "zeny.";
 		close;
@@ -170,7 +170,7 @@ S_Bronze:
 
 	delitem 35004, .@n;
 	Zeny += .@pay;
-	mes "[Donato]";
+	mes "[Luca]";
 	mes "Listo. No hay vuelta.";
 	close;
 }
