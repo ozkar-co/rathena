@@ -1,6 +1,6 @@
 # Balance EXP de misiones de caza
 
-**Estado:** curva bounty/Eden/repetibles aún `pendiente` de alineación global; **Rastreadores** ya usan un tier premium (2026-12-11).  
+**Estado:** estabilización suave aplicada el 2026-12-20 (huecos y picos). La alineación global a la curva **no** se aplicó: el cambio habría sido demasiado grande. **Rastreadores** siguen en tier premium (2026-12-11).
 **Fecha del análisis:** 2026-12-10 (curva); Rastreadores actualizados 2026-12-11.  
 **Referencia visual:** canvas `hunt-missions-balance` (sesión de diseño)
 
@@ -292,5 +292,5 @@ Contrato de diseño a adoptar: anclas 25/90/150 → derivar %/kill → escalar p
 
 - Snapshot 2026-12-10; regenerar números si cambian rewards o tablas EXP antes de tocar scripts.
 - Rastreadores (2026-12-11): tier premium 2× curva + ~1M zeny + CD 8h; validar en juego con 5× base / 3× quest.
-- Alineación global bounty/Eden/repetibles sigue pendiente.
+- Alineación global bounty/Eden/repetibles a la curva sigue pendiente. El 2026-12-20 solo se corrigió lo roto: Eden 26–40 (todo el tablón pagaba ~1.000), Pupa/Fabre, Demon Pungus, Marin, Grove y Lasagna 140–160. El resto se dejó como estaba para poder comparar.
 - Desde 2026-12-20 cada bounty cobrada da además **1–10 cash points** según BaseLevel (1 al nv. 1, 10 desde nv. 175). Eso no cambia la curva de EXP; regenerar el snapshot si se tocan BaseExp de bounty.
