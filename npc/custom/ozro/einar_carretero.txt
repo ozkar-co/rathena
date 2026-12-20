@@ -1,6 +1,6 @@
 //===== OzRo ================================================
 //= Einar el Carretero - faucet diario campos RM
-//= Ventanas 00:00, 09:00 y 12:00 | 30 min drops | fases pre/evento/post
+//= Ventanas 09:00, 12:00, 15:00, 18:00 y 00:00 | 30 min drops | fases pre/evento/post
 //= Presente: 1h antes, evento, 1h despues. Resto: oculto.
 //= Prop: Carreta rota (4_EP18_WAGON) junto a Einar
 //============================================================
@@ -54,9 +54,9 @@ S_Phase:
 	// 0 ausente | 1 pre (1h) | 2 evento (30m) | 3 post (1h)
 	// La ventana de las 00:00 empieza a verse a las 23:00 del dia anterior.
 	.@t = gettime(3) * 60 + gettime(2);
-	setarray .@start[0], 0, 9 * 60, 12 * 60;
+	setarray .@start[0], 0, 9 * 60, 12 * 60, 15 * 60, 18 * 60;
 	.@i = 0;
-	while (.@i < 3) {
+	while (.@i < 5) {
 		.@s = .@start[.@i];
 		.@pre = .@s - 60;
 		if (.@pre < 0) {
@@ -125,18 +125,24 @@ S_Pulse:
 OnClock2300:
 OnClock0800:
 OnClock1100:
+OnClock1400:
+OnClock1700:
 	callsub S_Show;
 	end;
 
 OnClock0000:
 OnClock0900:
 OnClock1200:
+OnClock1500:
+OnClock1800:
 	callsub S_Pulse;
 	end;
 
 OnClock0030:
 OnClock0930:
 OnClock1230:
+OnClock1530:
+OnClock1830:
 	$OzRo_CoinUntil = 0;
 	announce "Parece que ya no quedan monedas por encontrar; alguien las habrá recogido todas.",bc_all,0xFFD27F;
 	callsub S_Show;
@@ -145,6 +151,8 @@ OnClock1230:
 OnClock0130:
 OnClock1030:
 OnClock1330:
+OnClock1630:
+OnClock1930:
 	callsub S_Hide;
 	end;
 
