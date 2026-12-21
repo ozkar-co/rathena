@@ -1,8 +1,9 @@
 //===== OzRo Script ==========================================
 //= Ludovico el Sepulturero + contador global de muertes
-//= Si el personaje murio en las ultimas 24 horas, una vez al
-//= dia puede recibir una hoja o un token. Crear el sello de
-//= la bendicion pide un Amulet y 3 monedas de plata.
+//= El primer encuentro de la cuenta entrega una hoja o un token.
+//= Despues, una vez al dia por cuenta, y solo si ese personaje
+//= tiene muertes nuevas. Crear el sello de la bendicion pide un
+//= Amulet y 3 monedas de plata.
 //= callsub no hereda .@ del llamador: releer dentro del sub.
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
@@ -103,12 +104,27 @@ S_Talk:
 
 S_Gift:
 	.@today = gettime(DT_YYYYMMDD);
-	if (LUDOVICO_GIFT == .@today)
+	.@deaths = PC_DIE_COUNTER;
+
+	// Reclamos viejos eran por personaje; pasarlos a la cuenta.
+	if (#LUDOVICO_GIFT == 0 && LUDOVICO_GIFT > 0)
+		set #LUDOVICO_GIFT, LUDOVICO_GIFT;
+
+	.@first = (#LUDOVICO_GIFT < 1);
+	if (#LUDOVICO_GIFT == .@today)
 		return;
-	if (LUDOVICO_DEATH < 1)
+
+	// Primera visita de este personaje, si la cuenta ya cobro:
+	// anotar muertes actuales. Las viejas no cuentan como nuevas.
+	if (!LUDOVICO_SEEN_OK) {
+		if (!.@first) {
+			set LUDOVICO_SEEN, .@deaths;
+			set LUDOVICO_SEEN_OK, 1;
+			return;
+		}
+	} else if (!.@first && .@deaths <= LUDOVICO_SEEN) {
 		return;
-	if (gettimetick(2) - LUDOVICO_DEATH > 86400)
-		return;
+	}
 
 	.@win = rand(100) < 10;
 	.@gift = .@win ? 7621 : 610;
@@ -120,7 +136,10 @@ S_Gift:
 		mes "cargado.";
 		return;
 	}
+	set #LUDOVICO_GIFT, .@today;
 	set LUDOVICO_GIFT, .@today;
+	set LUDOVICO_SEEN, .@deaths;
+	set LUDOVICO_SEEN_OK, 1;
 	getitem .@gift, 1;
 	if (.@win) {
 		mes "Mira, encontré esto.";

@@ -1129,8 +1129,6 @@ lasagna,224,126,5	script	Sanadora Haru#doram07t::Healer Haru#doram07t	4_DR_M_02,
 			mes "[Sanadora Haru]";
 			mes "Vamos. ¡Deprisa!";
 			close2;
-			if (lasagna_quest[0] == 7 && Class == Job_Summoner)
-				npctalk "Hola. Newbie Doram. Háblame.", "Hypnotist#doram08t", bc_self;
 			end;
 		}
 		if (isbegin_quest(7718) == 1) {
@@ -1224,62 +1222,63 @@ OnInit:
 	end;
 }
 
-lasagna,222,123,5	script	Hipnotista#doram08t::Hypnotist#doram08t	4_CAT_MERMASTER,{
-	if (Class != Job_Summoner) {
-		mes "[Hipnotista]";
-		mes "¡Oh! ¡Así que eres el famoso humano del que todos hablan!";
-		mes "¿Pero por qué tu pelo es desigual?";
-		next;
-		mes "[Hipnotista]";
-		mes "¿Has venido con una enfermedad de la piel o algo así?";
-		mes "Este sanador junto a mí es muy bueno. ¡Deberías pedirle que lo eche un vistazo!";
-		next;
-		mes "[Hipnotista]";
-		mes "Eres muy grande y ese tipo de pelo pobre no va bien contigo...";
-		mes "Debe haber sido mucho trabajo.";
-		close;
-	}
-	mes "[Hipnotista]";
-	mes "Estoy dando hipnosis a los jóvenes para su futuro.";
-	next;
-	if (BaseLevel > 49) {
-		mes "[Hipnotista]";
-		mes "Debiste haber pasado por aquí.";
-		close;
-	}
-	mes "[Hipnotista]";
-	mes "Si no te gusta una habilidad que acabas de aprender, puedo reiniciarla para ti.";
-	next;
-	mes "[Hipnotista]";
-	mes "^4d4dffHasta el nivel 49, tus habilidades y estado se pueden reiniciar en cualquier momento que quieras.^000000";
-	next;
-	.@s = select( "Reiniciar las estadísticas.", "Reiniciar la habilidad." );
-	if (Weight > 0) {
-		mes "[Hipnotista]";
-		mes "Tus objetos pueden perderse, así que asegúrate de hacerte pesar ^FF00000^000000.";
-		next;
-		mes "[Hipnotista]";
-		mes "El Grupo de Comercio Pata de Gato es responsable del almacén, así que deje sus objetos a ellos.";
-		close;
-	}
-	if (.@s == 1) {
-		resetstatus();
-		mes "[Hipnotista]";
-		mes "¡Su estado se ha restablecido con éxito!";
-		next;
-		mes "[Hipnotista]";
-		mes "No lo hago por la experiencia. Así que deberías averiguar tu propio estado antes.";
-		close;
-	}
-	resetskill();
-	mes "[Hipnotista]";
-	mes "¡Tu habilidad se ha restaurado con éxito!";
-	next;
-	mes "[Hipnotista]";
-	mes "Reiniciaré las habilidades y los estatus sin cargo sólo cuando tu nivel se queda a 49 o abajo.";
-	mes "Antes de eso, te aconsejo que practiques con muchas habilidades de diversas maneras, para ayudarte a decidir lo que quieras.";
-	close;
-}
+// OzRo: Hipnotista Doram desactivado; reset custom (Canalizadora Mística)
+//lasagna,222,123,5	script	Hipnotista#doram08t::Hypnotist#doram08t	4_CAT_MERMASTER,{
+//	if (Class != Job_Summoner) {
+//		mes "[Hipnotista]";
+//		mes "¡Oh! ¡Así que eres el famoso humano del que todos hablan!";
+//		mes "¿Pero por qué tu pelo es desigual?";
+//		next;
+//		mes "[Hipnotista]";
+//		mes "¿Has venido con una enfermedad de la piel o algo así?";
+//		mes "Este sanador junto a mí es muy bueno. ¡Deberías pedirle que lo eche un vistazo!";
+//		next;
+//		mes "[Hipnotista]";
+//		mes "Eres muy grande y ese tipo de pelo pobre no va bien contigo...";
+//		mes "Debe haber sido mucho trabajo.";
+//		close;
+//	}
+//	mes "[Hipnotista]";
+//	mes "Estoy dando hipnosis a los jóvenes para su futuro.";
+//	next;
+//	if (BaseLevel > 49) {
+//		mes "[Hipnotista]";
+//		mes "Debiste haber pasado por aquí.";
+//		close;
+//	}
+//	mes "[Hipnotista]";
+//	mes "Si no te gusta una habilidad que acabas de aprender, puedo reiniciarla para ti.";
+//	next;
+//	mes "[Hipnotista]";
+//	mes "^4d4dffHasta el nivel 49, tus habilidades y estado se pueden reiniciar en cualquier momento que quieras.^000000";
+//	next;
+//	.@s = select( "Reiniciar las estadísticas.", "Reiniciar la habilidad." );
+//	if (Weight > 0) {
+//		mes "[Hipnotista]";
+//		mes "Tus objetos pueden perderse, así que asegúrate de hacerte pesar ^FF00000^000000.";
+//		next;
+//		mes "[Hipnotista]";
+//		mes "El Grupo de Comercio Pata de Gato es responsable del almacén, así que deje sus objetos a ellos.";
+//		close;
+//	}
+//	if (.@s == 1) {
+//		resetstatus();
+//		mes "[Hipnotista]";
+//		mes "¡Su estado se ha restablecido con éxito!";
+//		next;
+//		mes "[Hipnotista]";
+//		mes "No lo hago por la experiencia. Así que deberías averiguar tu propio estado antes.";
+//		close;
+//	}
+//	resetskill();
+//	mes "[Hipnotista]";
+//	mes "¡Tu habilidad se ha restaurado con éxito!";
+//	next;
+//	mes "[Hipnotista]";
+//	mes "Reiniciaré las habilidades y los estatus sin cargo sólo cuando tu nivel se queda a 49 o abajo.";
+//	mes "Antes de eso, te aconsejo que practiques con muchas habilidades de diversas maneras, para ayudarte a decidir lo que quieras.";
+//	close;
+//}
 
 lasagna,230,127,3	script	Vigilante Aglio#doram09	HIDDEN_WARP_NPC,{
 	if (lasagna_quest[0] == 9) {
