@@ -1,0 +1,500 @@
+//===== rAthena Script ======================================= 
+//= Episode 12 Socket Enchant NPC
+//===== By: ================================================== 
+//= Gepard
+//===== Current Version: ===================================== 
+//= 1.1a
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= [Official Conversion]
+//= Adds slots to selected weapons and armor.
+//===== Additional Comments: ================================= 
+//= 1.0 First version.
+//= 1.1 Duplicates now spawn from floating NPCs. [L0ne_W0lf]
+//= 1.1a Added 'disable_items' command. [Euphy]
+//============================================================ 
+
+-	script	Leablem#dummy::SocketEnchant2	-1,{
+	if (checkweight(1201,1) == 0)
+	{
+		mes "- ¡Espera un minuto!";
+		mes "- Actualmente llevas -";
+		mes "- demasiados artículos contigo.";
+		mes "- Inténtalo de nuevo -";
+		mes "- después de perder peso.";
+		close;
+	}
+	mes "[Leablem]";
+	mes "Buen día. Mi nombre es Leablem,";
+	mes "y soy un técnico que se especializa en";
+	mes "añadir ranuras a armas y armaduras.";
+	mes "Puede ser muy difícil a veces, pero me gusta";
+	mes "lo que hago, y enorgulleceme.";
+	next;
+	mes "[Leablem]";
+	mes "He aprendido la mayoría de las cosas de mi hermano, Seyablem,";
+	mes "pero creo que todavía tengo mucho que aprender.";
+	mes "Así que por favor entienda que mis servicios de tragaperras son limitados,";
+	mes "a diferencia de mi hermano Seyablem.";
+	next;
+	mes "[Leablem]";
+	mes "Mi hermano no estaba tan feliz de enseñarme.";
+	mes "sus habilidades porque estaba preocupado por sus habilidades";
+	mes "Ya no sería único. Sin embargo, hizo lo mejor que pudo.";
+	mes "para enseñarme.";
+	next;
+	mes "[Leablem]";
+	mes "Gracias a él, he aprendido muchas cosas.";
+	mes "No estoy muy seguro.";
+	mes "en probar muchas cosas diferentes,";
+	mes "Pero haré lo que sea";
+	mes "Puedo hacerlo por ahora.";
+	next;
+	mes "[Leablem]";
+	mes "De hecho, hay una cosa";
+	mes "que mi hermano no quiere que lo haga.";
+	mes "No quiero molestarlo, así que... saltemos esa parte.";
+	mes "¡No diré más!";
+	next;
+	mes "[Leablem]";
+	mes "De todos modos, ¿tienes equipo?";
+	mes "¿Qué quieres añadir a las ranuras?";
+	mes "Mi cargo de servicio, los materiales,";
+	mes "y la oportunidad de éxito depende de";
+	mes "el artículo específico en el que estoy trabajando.";
+	next;
+	switch(select("Weapon:Armadura:Sobre esa cosa que saltaste:Más información:Quit"))
+	{
+		case 1:
+			mes "[Leablem]";
+			mes "¿Weapon, dijiste? Claro, no hay problema.";
+			mes "Las armas se dividen en 4 clases diferentes";
+			mes "dependiendo de la dificultad del trabajo.";
+			mes "La clase C es la más fácil, y la clase S es la más dura.";
+			mes "¿Qué clase te gustaría probar?";
+			next;
+			switch(select("C:B:A:S"))
+			{
+				case 1:
+					mes "[Leablem]";
+					mes "Clase C, ya veo.";
+					mes "¿Qué clase de arma tienes?";
+					next;
+					switch(select("Libro de la Madre Tierra:Libro de Billows:Libro de Gust of Wind:Libro del Sol Blazing"))
+					{
+						case 1: callfunc "Func_Socket2",1554,1569,40,66,200,1010,10;
+						case 2: callfunc "Func_Socket2",1553,1568,40,66,200,1010,10;
+						case 3: callfunc "Func_Socket2",1556,1571,40,66,200,1010,10;
+						case 4: callfunc "Func_Socket2",1555,1570,40,66,200,1010,10;
+					}
+				case 2:
+					mes "[Leablem]";
+					mes "Has elegido la clase media B.";
+					mes "¿Qué clase de arma tienes?";
+					next;
+					switch(select("Orcish Axe:Scimiter:Spike"))
+					{
+						case 1: callfunc "Func_Socket2",1304,1309,40,66,200,984,1;
+						case 2: callfunc "Func_Socket2",1113,1114,40,66,200,984,1;
+						case 3: callfunc "Func_Socket2",1523,1538,40,61,300,984,1;
+					}
+				case 3:
+					mes "[Leablem]";
+					mes "¿Una clase? Parece que quieres demasiado. Pero no hay problema.";
+					mes "¿Qué clase de arma tienes?";
+					next;
+					switch(select("Dragon Killer:Katar of Quaking:Katar of Raging Blaze:Katar of Frozen Icicle:Katar of Piercing Wind:Golden Mace:Oriental Lute:Golpe de la reina:Espectral Spear:Gae Bolg:Schweizersabel"))
+					{
+						case 1:  callfunc "Func_Socket2",13001,13030,40,61,500,984,2;
+						case 2:  callfunc "Func_Socket2", 1257, 1276,40,66,500,984,2;
+						case 3:  callfunc "Func_Socket2", 1258, 1277,40,66,500,984,2;
+						case 4:  callfunc "Func_Socket2", 1256, 1275,40,66,500,984,2;
+						case 5:  callfunc "Func_Socket2", 1259, 1278,40,66,500,984,2;
+						case 6:  callfunc "Func_Socket2", 1524, 1539,40,61,500,984,2;
+						case 7:  callfunc "Func_Socket2", 1918, 1922,40,61,500,984,2;
+						case 8:  callfunc "Func_Socket2", 1970, 1976,40,61,500,984,2;
+						case 9:  callfunc "Func_Socket2", 1477, 1479,40,56,500,984,2;
+						case 10: callfunc "Func_Socket2", 1474, 1480,40,56,500,984,2;
+						case 11: callfunc "Func_Socket2", 1167, 1178,40,61,500,984,2;
+					}
+				case 4:
+					mes "[Leablem]";
+					mes "¿Qué, Clase S? Dios mío, ¿en serio? *Tremble*";
+					mes "¿Qué arma de clase S te gustaría hacer una ranura?!";
+					next;
+					switch(select("Zephyrus:Mailbreaker:Dragon Slayer:Swordbreaker:Assasin Dagger:Grand Cross:Executioner"))
+					{
+						case 1: callfunc "Func_Socket2",1468, 1481,40,51,1000,984,5,999,10;
+						case 2: callfunc "Func_Socket2",1225,13032,40,51,1000,984,5,999,10;
+						case 3: callfunc "Func_Socket2",1166, 1180,40,51,1000,984,5,999,10;
+						case 4: callfunc "Func_Socket2",1224,13031,40,51,1000,984,5,999,10;
+						case 5: callfunc "Func_Socket2",1232,13033,40,51,1000,984,5,999,10;
+						case 6: callfunc "Func_Socket2",1528, 1540,40,51,1000,984,5,999,10;
+						case 7: callfunc "Func_Socket2",1169, 1179,40,51,1000,984,5,999,10;
+					}
+			}
+		case 2:
+			mes "[Leablem]";
+			mes "Armor, ¿dijo? Claro, no hay problema.";
+			mes "Los armaduras se dividen en 4 clases diferentes";
+			mes "dependiendo de la dificultad del trabajo.";
+			mes "La clase C es la más fácil, y la clase S es la más dura.";
+			mes "¿Qué clase te gustaría probar?";
+			next;
+			switch(select("C:B:A:S"))
+			{
+				case 1:
+					mes "[Leablem]";
+					mes "Clase C, ya veo.";
+					mes "¿Qué clase de armadura tienes?";
+					next;
+					switch(select("girasol:Ph.D Hat:Gran Ribbon:Boys Cap"))
+					{
+						case 1: callfunc "Func_Socket2",2253,5351,40,66,100,999,3;
+						case 2: callfunc "Func_Socket2",5012,5347,40,66,100,999,3;
+						case 3: callfunc "Func_Socket2",2244,5348,40,66,100,999,5;
+						case 4: callfunc "Func_Socket2",5016,5349,40,66,100,999,5;
+					}
+				case 2:
+					mes "[Leablem]";
+					mes "Has elegido la clase media B.";
+					mes "¿Qué clase de armadura tienes?";
+					next;
+					switch(select("Skull Ring:Altos tacones"))
+					{
+						case 1: callfunc "Func_Socket2",2609,2715,40,61,300,999,5;
+						case 2: callfunc "Func_Socket2",2409,2432,40,61,300,999,5;
+					}
+				case 3:
+					mes "[Leablem]";
+					mes "¿Una clase? Parece que quieres demasiado. Pero no hay problema.";
+					mes "¿Qué clase de armadura tienes?";
+					next;
+					switch(select("Pirate Bandana:Botas de cuero negro"))
+					{
+						case 1: callfunc "Func_Socket2",2287,5350,50,61,500,985,1; // 50,61 - it's not a typo
+						case 2: callfunc "Func_Socket2",2425,2434,40,51,500,985,1;
+						//case 3: callfunc "Func_Socket2",15053,15056,x,x,x,x,x;	// Special Ninja Suit (Needs more info)
+					}
+				case 4:
+					mes "[Leablem]";
+					mes "¿Qué, Clase S? Dios mío, ¿en serio? *Tremble*";
+					mes "¿Qué armadura de clase S te gustaría hacer una ranura?";
+					next;
+					switch(select("Mage Coat:Santa Robe:Misión Sagrada:Ropa interior:Pantie"))
+					{
+						case 1: callfunc "Func_Socket2",2334,2372,40,51,1000,985,1; // Mage Coat has 10% success chance
+						case 2: callfunc "Func_Socket2",2327,2373,45,51,1000,985,1; // the rest has 5%
+						case 3: callfunc "Func_Socket2",2111,2128,45,51,1000,985,1;
+						case 4: callfunc "Func_Socket2",2522,2523,45,51,1000,985,1;
+						case 5: callfunc "Func_Socket2",2339,2371,45,51,1000,985,1;
+					}
+			}
+		case 3:
+			mes "[Leablem]";
+			mes "No es nada especial, pero piensa";
+			mes "- No, no.";
+			mes "No quiero molestar a mi hermano,";
+			mes "Así que será mejor que lo olvide.";
+			next;
+			mes "[Leablem]";
+			mes "Ese servicio tiene una gran oportunidad de éxito,";
+			mes "pero requiere un montón de materiales y un cargo de servicio de alta calidad.";
+			mes "Dudo mucho que alguien realmente quiera usar";
+			mes "el servicio, aunque lo abra.";
+			next;
+			mes "[Leablem]";
+			mes "...Ummm...";
+			next;
+			mes "[Leablem]";
+			mes ".............";
+			next;
+			mes "[Leablem]";
+			mes ".............";
+			next;
+			mes "[Leablem]";
+			mes "Pareces interesado en usar ese servicio.";
+			mes "Si quieres, al menos puedo contártelo.";
+			mes "Pero debes prometer mantener esto en secreto.";
+			mes "Si mi hermano descubre lo que voy a decirte,";
+			mes "¡Me va a dar una paliza!";
+			next;
+			mes "[Leablem]";
+			mes "Este servicio especial tiene un 90% de posibilidades de éxito,";
+			mes "pero requiere 2 Oro y 2cientos millones de zeny:";
+			mes "Puedo añadir ranuras al Sombrero del Dios Sol.";
+			next;
+			mes "[Leablem]";
+			mes "Mi hermano dijo que, incluso desde tiempos antiguos, está prohibido modificar ese sombrero.";
+			mes "Pero creo que los humanos son demasiado curiosos para no";
+			mes "experimento, especialmente cuando está prohibido.";
+			mes "No quiero que mi hermano me grite. Eso es todo.";
+			next;
+			switch(select("Use the Service","Quit"))
+			{
+				case 1:
+					mes "[Leablem]";
+					mes ".................";
+					next;
+					mes "[Leablem]";
+					mes ".................";
+					next;
+					mes "[Leablem]";
+					mes "¿Qué? ¡No!";
+					mes "Dándome esa mirada sucia";
+					mes "¡No me obligará a hacerlo!";
+					mes "¡No, dije que no! ¡No es no! ¡No!";
+					next;
+					mes "[Leablem]";
+					mes "¡No lo haré! ¡No!";
+					next;
+					mes "[Leablem]";
+					mes "No puedo hacerlo...";
+					next;
+					mes "[Leablem]";
+					mes "No puedo... Es...";
+					next;
+					mes "[Leablem]";
+					mes ".................";
+					next;
+					mes "[Leablem]";
+					mes "Umm...";
+					next;
+					mes "[Leablem]";
+					mes "Eres tan persistente. Vale, te haré una excepción.";
+					mes "No se lo digas a nadie,";
+					mes "especialmente mi hermano. ¿Lo prometes?";
+					next;
+					mes "[Leablem]";
+					mes "Está bien, por favor tráeme.";
+					mes "^FF00002 Oro, 200 millones de zeny... el cargo de servicio...";
+					mes "^FF0000y un sombrero del Dios Sol.";
+					mes "@@@@@ Usted sabe que su oportunidad de éxito es el 90% con esto, ¿no?^000000";
+					mes "No tenemos tiempo para perder,";
+					mes "Así que vamos al negocio de inmediato.";
+					next;
+					if ((Zeny > 199999999) && (countitem(969) > 1) && (countitem(5022) > 0))
+					{
+						mes "[Leablem]";
+						mes "¿Empezamos ahora?";
+						mes "Reza a tus dioses por buena suerte.";
+						next;
+						set .@a, rand(1,100);
+						if ((.@a > 4) && (.@a < 95))
+						{
+							specialeffect EF_LORD;
+							mes "[Leablem]";
+							mes "¡Excelente! Wow, supongo que la oportunidad de éxito del 90% es verdad!";
+							mes "Mira, la ranura se agregó en el lugar perfecto.";
+							mes "Felicitaciones.";
+							delitem 5022,1; //Helm_Of_Sun
+							delitem 969,2; //Gold
+							set Zeny, Zeny - 200000000;
+							getitem 5353,1; //Helm_Of_Sun_
+							next;
+							mes "[Leablem]";
+							mes "Esta es la primera y última vez que haré esto por ti.";
+							mes "No se lo digas a nadie.";
+							mes "sobre esto. ¿De acuerdo?";
+							close;
+						}
+						else
+						{
+							specialeffect EF_SUI_EXPLOSION;
+							mes "[Leablem]";
+							mes "Wah! ¡Dios mío, hemos fallado!";
+							mes "Dios mío, supongo que tuvimos la peor suerte...";
+							mes "¿Qué debemos hacer? ... Por eso";
+							mes "¡No quería hacerlo en primer lugar!";
+							delitem 5022,1; //Helm_Of_Sun
+							delitem 969,2; //Gold
+							set Zeny, Zeny - 200000000;
+							next;
+							mes "[Leablem]";
+							mes "No, ¡nunca me pidas que vuelva a hacer algo tan arriesgado!";
+							mes "Bah.";
+							close;
+						}
+					}
+					else
+					{
+						mes "[Leablem]";
+						mes "Umm...";
+						next;
+						mes "[Leablem]";
+						mes "No tienes suficientes materiales.";
+						mes "¿Por qué me pediste que lo intentara?";
+						mes "No voy a hacer esto otra vez por ti,";
+						mes "incluso si trae suficientes materiales. Bah.";
+						close;
+					}
+				case 2:
+					mes "[Leablem]";
+					mes "No se lo digas a nadie.";
+					mes "sobre lo que te dije. ¿De acuerdo?";
+					close;
+			}
+		case 4:
+			mes "[Leablem]";
+			mes "¿Quieres saber más información?";
+			mes "Bueno, no creo que haya algo";
+			mes "que necesitas saber específicamente.";
+			mes "Pero al menos puedo darte una propina.";
+			next;
+			mes "[Leablem]";
+			mes "Los técnicos de tragaperras en cada ciudad";
+			mes "proporcionar diferentes oportunidades de éxito tragaperras";
+			mes "dependiendo del nivel de actualización de su equipo.";
+			mes "No sé si es verdad,";
+			mes "pero puedo ver la diferencia en cada pueblo.";
+			next;
+			mes "[Leablem]";
+			mes "Por ejemplo, un técnico de tragaperras en una ciudad";
+			mes "proporciona una mayor oportunidad de éxito";
+			mes "equipos en niveles más altos de actualización,";
+			mes "mientras que un técnico en otra ciudad tiene más";
+			mes "éxito en niveles de actualización más bajos.";
+			next;
+			mes "[Leablem]";
+			mes "Cuando no se agrega una ranura, el equipo";
+			mes "queda dañado. Se puede pagar para intentar salvarlo.";
+			mes "Trato de tener éxito, pero...";
+			mes "ranurar es un trabajo complicado.";
+			next;
+			mes "[Leablem]";
+			mes "Hay algo importante que necesitas tener cuidado.";
+			mes "@@@@@ Trate de no llevar dos equipos idénticos";
+			mes "^FF0000contigo cuando agregue ranuras.";
+			mes "@@@@@ De lo contrario, las ranuras se pueden añadir a uno de los elementos elegidos aleatoriamente,";
+			mes "^FF0000y en el peor de los casos, usted puede perder un elemento que es más valioso para usted.@^000000@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@";
+			next;
+			mes "[Leablem]";
+			mes "Espero que esta información sea útil para usted.";
+			mes "Gracias.";
+			close;
+		case 5:
+			mes "[Leablem]";
+			mes "Muy bien, entonces.";
+			close;
+	}
+}
+
+lighthalzen,96,137,3	duplicate(SocketEnchant2)	Leablem#lhz	86
+morocc,270,159,3	duplicate(SocketEnchant2)	Leablem#moc	86
+
+function	script	Func_Socket2	{
+	.@item_id = getarg(0);
+	.@zeny_req = getarg(4);
+	setarray .@item_req[0], getarg(5), getarg(7,0);
+	setarray .@req_amount[0], getarg(6), getarg(8,0);
+
+	disable_items;
+	mes "[Leablem]";
+	if (.@item_req[1] != 0 && .@req_amount[1] != 0)
+	{
+		mes getitemname(.@item_id) +"... Okay, then you need to bring me";
+		mes "@@@@@"+ (.@zeny_req >= 1000 ? (.@zeny_req /1000 +",000") : .@zeny_req) +",000 zeny as service charge,";
+		mes "@@@@@"+ .@req_amount[0] +"ea "+ getitemname(.@item_req[0]) +" and "+ .@req_amount[1] +"ea "+ getitemname(.@item_req[1]) +".";
+		mes "@@@@@ Por supuesto, necesitas un"+ getitemname(.@item_id) +".^000000";
+	}
+	else
+	{
+		mes getitemname(.@item_id) +"? Okay, then you need to bring me";
+		mes "^FF0000"+ (.@zeny_req >= 1000 ? (.@zeny_req/1000 +",000") : .@zeny_req) +",000 zeny as service charge and "+ .@req_amount[0] +" "+ getitemname(.@item_req[0]) + (.@req_amount[0] > 1 && .@item_req[0] != 999 ? "s":"") +" as the requirement.";
+		mes "@@@@ Por supuesto, no olvides traerme un"+ getitemname(.@item_id) +".";
+		mes "@@@@@ Usted debe tener todos los elementos.^000000@";
+	}
+	next;
+	mes "[Leablem]";
+	mes "¿Ya los trajiste a todos?";
+	mes "Para tu información, si no creas una ranura,";
+	mes "se cobran los materiales y el zeny. El equipo queda dañado, y puedes pagar otra vez para intentar salvarlo.";
+	mes "También recuerde, si el"+ ((getiteminfo(.@item_id, ITEMINFO_LOCATIONS)&EQP_HAND_R) ? "weapon" : "armor") +" has been upgraded, and has been inserted with a card,";
+	mes "los perderás aunque tengas éxito en crear una ranura.";
+	next;
+	switch(select("Pida la creación de la ranura.:Prueba la próxima vez."))
+	{
+		case 1:
+			if ((Zeny >= .@zeny_req*1000) && countitem(.@item_req[0]) >= .@req_amount[0] && countitem(getarg(7,512)) >= .@req_amount[1] && countitem(.@item_id) > 0)// if there's no .@req_amount[0] and .@req_amount[1] provided, check itemcount against 0 (we still need a valid item ID though)
+			{
+				mes "[Leablem]";
+				mes "¡Muy bien, que empiece el trabajo!";
+				mes "Será mejor que rece por un resultado exitoso.";
+				next;
+				set .@a, rand(1,100);
+				if ((.@a > getarg(2)) && (.@a < getarg(3)))
+				{
+					specialeffect EF_LORD;
+					mes "[Leablem]";
+					mes "Genial, parece tener éxito.";
+					mes "Se ve bastante bien hecho. ¡Enhorabuena!";
+					delitem .@item_id,1;
+					delitem .@item_req[0],.@req_amount[0];
+					if (.@item_req[1] != 0 && .@req_amount[1] != 0)
+						delitem .@item_req[1],.@req_amount[1];
+					Zeny = Zeny - .@zeny_req *1000;
+					getitem getarg(1),1;
+					next;
+					mes "[Leablem]";
+					mes "¡Hasta luego, amigo!";
+					close;
+				}
+				else
+				{
+					specialeffect EF_SUI_EXPLOSION;
+					mes "[Leablem]";
+					mes "Lo siento mucho, falló.";
+					mes "El equipo quedó dañado, pero todavía se puede intentar salvar.";
+					delitem .@item_req[0],.@req_amount[0];
+					if (.@item_req[1] != 0 && .@req_amount[1] != 0)
+						delitem .@item_req[1],.@req_amount[1];
+					Zeny = Zeny - .@zeny_req *1000;
+					next;
+					mes "[Leablem]";
+					mes "Puedo intentar salvar lo que queda del equipo.";
+					mes "El intento cuesta la misma tarifa: ^FF0000"+ (.@zeny_req >= 1000 ? (.@zeny_req /1000 +",000") : .@zeny_req) +",000 zeny^000000.";
+					mes "Si sale bien, conservas el equipo. Si falla, se pierde.";
+					next;
+					if (select("Intentar salvarlo:Dejarlo perder") == 1)
+					{
+						if (Zeny < .@zeny_req *1000)
+						{
+							mes "[Leablem]";
+							mes "No tienes el zeny para intentarlo. El equipo se pierde.";
+							delitem .@item_id,1;
+							close;
+						}
+						Zeny = Zeny - .@zeny_req *1000;
+						if (rand(1,100) <= 50)
+						{
+							specialeffect EF_REPAIRWEAPON;
+							mes "[Leablem]";
+							mes "Tuve suerte. El equipo se salvó.";
+							close;
+						}
+						specialeffect EF_SUI_EXPLOSION;
+						mes "[Leablem]";
+						mes "No pude salvarlo. El equipo se perdió.";
+						delitem .@item_id,1;
+						close;
+					}
+					mes "[Leablem]";
+					mes "Entonces el equipo se pierde.";
+					delitem .@item_id,1;
+					close;
+				}
+			}
+			else
+			{
+				mes "[Leablem]";
+				mes "¿Eres estúpido o qué? ¡No trajiste todos los artículos necesarios!";
+				mes "¡Traiganlos rápido!";
+				close;
+			}
+		case 2:
+			mes "[Leablem]";
+			mes "Nos vemos la próxima vez.";
+			close;
+	}
+}

@@ -1,0 +1,390 @@
+//===== rAthena Script =======================================
+//= Episode 11.1 Socket Enchant NPC
+//===== By: ==================================================
+//= rAthena Dev Team
+//===== Current Version: =====================================
+//= 2.0a
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Adds slots to selected weapons and armor.
+//===== Additional Comments: =================================
+//= 0.1a added missing L_No: to 2 funcs [Lupus]
+//= 0.1b Removed duplicates [Toms]
+//= 0.2 Added missing next;'s [Evera]
+//= 0.3 Fixed Zweihander[+] id [Lupus]
+//= 1.0 Fixed ingredients check [Lupus]
+//= 1.1 Updated to official. [SinSloth]
+//= 1.1b Optimized/cleaned [ultramage]
+//= 1.2 Fixed some typos and a nasty bug. [SinSloth]
+//= 1.3 Fixed a wrong item ID with Sphinx Hat. [SinSloth]
+//= 1.4 Corrected NPC names to fall within proper restrictions. [L0ne_W0lf]
+//= 1.5 Removed Ontouch trigger area from NPCs. [L0ne_W0lf]
+//= 1.6 Replaced effect numerics with constants. [Samuray22]
+//= 1.7 Adjusted prices on some armor and weapons. [L0ne_W0lf]
+//= 1.8 Added missing Gae Bolg and Dragon Slayer. [Kisuka]
+//= 1.9 Moved Episode 12 items to separate NPC.
+//=     Some cleanup & optimization. [Gepard]
+//= 2.0 Duplicates now spawn from floating NPCs. [L0ne_W0lf]
+//= 2.0a Added 'disable_items' command. [Euphy]
+//============================================================
+
+-	script	Seiyablem#dummy::SocketEnchant	-1,{
+	if (checkweight(1201,1) == 0)
+	{
+		mes "- ¡Espera un minuto!";
+		mes "- Actualmente llevas -";
+		mes "- demasiados artículos contigo.";
+		mes "- Inténtalo de nuevo -";
+		mes "- después de perder peso.";
+		close;
+	}
+	mes "[Seiyablem]";
+	mes "Soy un ingeniero que se especializa en agregar Ranuras a Armas y Armaduras normales.";
+	mes "Mi cuota de servicio, los materiales necesarios y la posibilidad de éxito dependen del artículo específico en el que estoy trabajando.";
+	next;
+	mes "[Seiyablem]";
+	mes "Agregar Ranuras puede parecer simple, pero es mucho más complicado de lo que parece.";
+	mes "Si te interesa mi servicio, házmelo saber.";
+	next;
+	switch(select("Añadir Ranura a Armada:Añadir Ranura a Armadura:Slot Attempt Info:Cancelar"))
+	{
+		case 1:
+			mes "[Seiyablem]";
+			mes "¿Quieres añadir una Ranura a un arma?";
+			mes "categorizo las armas por su dificultad en agregar una Ranura, Clase C siendo más fácil y Clase S la más difícil.";
+			mes "¿Qué clase te gustaría probar?";
+			next;
+			switch(select("Clase C:Clase B:Una clase:Clase"))
+			{
+				case 1:
+					mes "[Seiyablem]";
+					mes "Clase C, ¿eh?";
+					mes "Ahora, sólo puedo actualizar ciertos equipos en esa clase, así que por favor elija uno de los siguientes elementos, por lo que podemos intentar añadir una Ranura a ella.";
+					next;
+					switch(select("Trident:Rope:Violin"))
+					{
+						case 1: callfunc "Func_Socket",1460,1461,40,66,200,1010,10;
+						case 2: callfunc "Func_Socket",1950,1951,40,66,200,1010,10;
+						case 3: callfunc "Func_Socket",1901,1902,40,66,200,1010,10;
+					}
+				case 2:
+					mes "[Seiyablem]";
+					mes "¿Una clase B?";
+					mes "Muy bien, esta es la categoría promedio de equipos.";
+					mes "Por favor, elija el arma al que le gustaría que tratara de añadir una Ranura.";
+					next;
+					switch(select("Cadena:Gladius:Bow Gakkung:Pike:Haedonggum:Lute:Wire:Waghnakh:Arbalest Bow"))
+					{
+						case 1: callfunc "Func_Socket",1519,1520,40,61,300,1010,10;
+						case 2: callfunc "Func_Socket",1219,1220,40,61,300, 984, 1,999,5;
+						case 3: callfunc "Func_Socket",1714,1716,40,61,300, 984, 2,999,5;
+						case 4: callfunc "Func_Socket",1407,1408,40,61,200,1010,10;
+						case 5: callfunc "Func_Socket",1123,1128,40,61,300, 984, 2,999,5;
+						case 6: callfunc "Func_Socket",1905,1906,40,61,300,1011,10;
+						case 7: callfunc "Func_Socket",1954,1955,40,61,300,1011,10;
+						case 8: callfunc "Func_Socket",1801,1802,40,61,300,1010,10;
+						case 9: callfunc "Func_Socket",1713,1715,40,61,300, 984, 2,999,5;
+					}
+				case 3:
+					mes "[Seiyablem]";
+					mes "Una clase.";
+					mes "¡Esto es un territorio de alto riesgo!";
+					mes "Muy bien, ¿qué arma te gustaría que intentara agregar una Ranura?";
+					next;
+					switch(select("Hunter Bow:Rod de Survivor( INT):Zweihander:Flamberge:Infiltrator:Ballista:Stunner:Berserk:Claymore"))
+					{
+						case 1: callfunc "Func_Socket",1718,1726,40,61,500,984,2,999,10;
+						case 2: callfunc "Func_Socket",1619,1620,40,61,500,984,5,999,10;
+						case 3: callfunc "Func_Socket",1168,1171,40,61,800,984,5,999,10;
+						case 4: callfunc "Func_Socket",1129,1149,40,61,500,984,2,999,10;
+						case 5: callfunc "Func_Socket",1261,1266,40,61,700,984,5,999,10;
+						case 6: callfunc "Func_Socket",1722,1727,40,61,500,984,5,999,10;
+						case 7: callfunc "Func_Socket",1522,1532,40,61,500,984,2,999,10;
+						case 8: callfunc "Func_Socket",1814,1816,40,61,500,984,5,999,10;
+						case 9: callfunc "Func_Socket",1163,1172,40,61,500,984,2,999,10; // NPC says "5 Oridecon" (Aegis) but takes only 2
+					}
+				case 4:
+					mes "[Seiyablem]";
+					mes "Espera, espera, espera...";
+					mes "¿Clase S? Muy bien...";
+					mes "Sería un milagro si pudiera sacar esto.";
+					mes "Vale . ¿ Cuál arma trataremos de agregar una Ranura a?";
+					next;
+					switch(select("Gungnir:Cuchillo de veneno:Ice Pick:Sucsamad:Ginnungagap:Cutlas:Crescent Scythe:Rod(DEX) de Survivor"))
+					{
+						case 1: callfunc "Func_Socket", 1413, 1418,40,51,1000,984,5,999,10;
+						case 2: callfunc "Func_Socket", 1239,13016,40,51,1000,984,5,999,10;
+						case 3: callfunc "Func_Socket", 1230,13017,40,51,2000,984,5,999,10;
+						case 4: callfunc "Func_Socket", 1236,13018,40,51,1000,984,5,999,10;
+						case 5: callfunc "Func_Socket",13002,13019,40,51,1000,984,5,999,10;
+						case 6: callfunc "Func_Socket", 1135,13400,40,51,1000,984,5,999,10;
+						case 7: callfunc "Func_Socket", 1466, 1476,40,51,1000,984,5,999,10;
+						case 8: callfunc "Func_Socket", 1617, 1618,40,51,2000,984,5,999,10;
+					}
+			}
+		case 2:
+			mes "[Seiyablem]";
+			mes "Armor, ¿dijo?";
+			mes "Claro, no hay problema.";
+			mes "La armadura se divide en 4 clases diferentes, dependiendo de la dificultad del trabajo.";
+			mes "C Class es el más fácil, y S Class es el más duro.";
+			mes "¿Qué clase te gustaría probar?";
+			next;
+			switch(select("Clase C:Clase B:Una clase:Clase"))
+			{
+				case 1:
+					mes "[Seiyablem]";
+					mes "Armadura de Clase C, ¿eh?";
+					mes "Suena razonable.";
+					mes "¿Qué armadura le gustaría intentar agregar una Ranura?";
+					next;
+					switch(select("Mantle:Coquetear con el Cofre.:Circlet:Biretta"))
+					{
+						case 1: callfunc "Func_Socket",2307,2308,40,66,200,999,3;
+						case 2: callfunc "Func_Socket",2309,2310,40,66,200,999,3;
+						case 3: callfunc "Func_Socket",2232,2233,40,66,200,999,3;
+						case 4: callfunc "Func_Socket",2216,2217,40,66,200,999,3;
+					}
+				case 2:
+					mes "[Seiyablem]";
+					mes "Has elegido la clase media B.";
+					mes "¿Qué clase de armadura tienes?";
+					next;
+					switch(select("Espejo Shield:Chain Mail:Saint Robe:Silk Robe:La suma de los:Zapatos:Muffler:Guardia:Buckler:Escudo:Bongun Hat"))
+					{
+						case 1:  callfunc "Func_Socket",2107,2108,40,61,250,999,5;
+						case 2:  callfunc "Func_Socket",2314,2315,40,61,250,999,5;
+						case 3:  callfunc "Func_Socket",2325,2326,40,61,300,999,5;
+						case 4:  callfunc "Func_Socket",2321,2322,40,61,300,999,5;
+						case 5:  callfunc "Func_Socket",2405,2406,40,61,300,999,5;
+						case 6:  callfunc "Func_Socket",2403,2404,40,61,300,999,5;
+						case 7:  callfunc "Func_Socket",2503,2504,40,61,300,999,5;
+						case 8:  callfunc "Func_Socket",2101,2102,40,61,300,999,5;
+						case 9:  callfunc "Func_Socket",2103,2104,40,61,300,999,5;
+						case 10: callfunc "Func_Socket",2105,2106,40,61,250,999,5;
+						case 11: callfunc "Func_Socket",5046,5168,40,61,250,999,5;
+					}
+				case 3:
+					mes "[Seiyablem]";
+					mes "Una clase.";
+					mes "¡Esto es un territorio de alto riesgo!";
+					mes "Muy bien, ¿qué armadura te gustaría que intentara agregar una Ranura?";
+					next;
+					switch(select("Gemmed Sallet:Sombrero de bolsillo:Libro de memoria:Tights:Armadura de placa de legión:Placa completa:Ropa fina:Greaves:Coif:Manteau:Helm:Ninja Suit:Orc Helm:Antiguo Cabo:Monk Hat:Engranaje de oro:Broche:Munak Hat"))
+					{
+						case 1:  callfunc "Func_Socket",2230,2231,40,61,400,985,1;
+						case 2:  callfunc "Func_Socket",5114,5120,40,61,400,985,1;
+						case 3:  callfunc "Func_Socket",2109,2121,40,61,400,985,1;
+						case 4:  callfunc "Func_Socket",2330,2331,40,61,400,985,1;
+						case 5:  callfunc "Func_Socket",2341,2342,40,61,400,985,1;
+						case 6:  callfunc "Func_Socket",2316,2317,40,61,400,985,1;
+						case 7:  callfunc "Func_Socket",2335,2336,40,61,400,985,1;
+						case 8:  callfunc "Func_Socket",2411,2412,40,61,400,985,1;
+						case 9:  callfunc "Func_Socket",5092,5093,40,61,400,985,1;
+						case 10: callfunc "Func_Socket",2505,2506,40,61,400,985,1;
+						case 11: callfunc "Func_Socket",2228,2229,40,61,400,985,1;
+						case 12: callfunc "Func_Socket",2337,2359,40,61,400,985,1;
+						case 13: callfunc "Func_Socket",2299,5157,40,61,400,985,1;
+						case 14: callfunc "Func_Socket",2507,2525,40,61,400,985,1;
+						case 15: callfunc "Func_Socket",2251,5158,40,61,400,985,1;
+						case 16: callfunc "Func_Socket",2246,5159,40,61,400,985,1;
+						case 17: callfunc "Func_Socket",2605,2625,40,61,400,985,1;
+						case 18: callfunc "Func_Socket",2264,5167,40,61,300,985,1;
+					}
+				case 4:
+					mes "[Seiyablem]";
+					mes "¿Clase S?";
+					mes "¿Estás seguro de esto?";
+					mes "Muy bien... Avísame la Armadura a la que te gustaría añadir una Ranura, y diré lo que necesito para probarla.";
+					next;
+					switch(select("Majestic Goat:Banda picante:Bone Helm:Corsair:Corona:Tiara:Sombrero de esfinge:Robe of Cast:Pendientes:Anillo:Bow Thimble"))
+					{
+						case 1:  callfunc "Func_Socket",2256,5160,40,51,2000,985,2;
+						case 2:  callfunc "Func_Socket",2258,5161,40,51,2000,985,2;
+						case 3:  callfunc "Func_Socket",5017,5162,40,51,2000,985,2;
+						case 4:  callfunc "Func_Socket",5019,5163,40,51,2000,985,2;
+						case 5:  callfunc "Func_Socket",2235,5165,40,51,2000,985,2;
+						case 6:  callfunc "Func_Socket",2234,5164,40,51,2000,985,2;
+						case 7:  callfunc "Func_Socket",5053,5166,40,51,1000,985,2;
+						case 8:  callfunc "Func_Socket",2343,2360,40,51,1000,985,2;
+						case 9:  callfunc "Func_Socket",2602,2622,40,51,1000,985,2;
+						case 10: callfunc "Func_Socket",2601,2621,40,51,1000,985,2;
+						case 11: callfunc "Func_Socket",2619,2671,40,51,1000,985,2;
+					}
+			}
+		case 3:
+			mes "[Seiyablem]";
+			mes "Bueno, realmente no he refinado el arte de la Adición de Ranura.";
+			mes "Es tan complicado que estaría mintiendo si te dijera que sabía cada factor que afectó el proceso.";
+			mes "Aún así, noto algunas tendencias...";
+			next;
+			mes "[Seiyablem]";
+			mes "En algunas ciudades, los intentos de adición de ranura son más exitosos para el equipo con menos actualizaciones.";
+			mes "En otras ciudades, lo contrario es cierto.";
+			mes "¿No es realmente peculiar?";
+			next;
+			mes "[Seiyablem]";
+			mes "También hay algo muy importante que deberías saber.";
+			mes "Si me pides que añada una Ranura a algo, asegúrate de que no tienes múltiples de ella en tu inventario.";
+			next;
+			mes "[Seiyablem]";
+			mes "Aquí hay un ejemplo: si usted tiene un +7 Manteau y un Manteau normal en su inventario, entonces escogeré aleatoriamente uno de ellos para mi intento de Adición de Ranura.";
+			mes "Sólo recuerda tener cuidado.";
+			next;
+			mes "[Seiyablem]";
+			mes "Una vez más, @@0@only lleva uno de los equipos a los que quieres que añada un Slot@1@@@@@@@@@@@.";
+			mes "Todos los demás equipos con el mismo nombre deben colocarse en su Kafra Storage, ¿entendido?";
+			close;
+		case 4:
+			mes "[Seiyablem]";
+			mes "Tranquilo, aventurero.";
+			mes "Si alguna vez quieres intentar agregar una Ranura a algunos de tus equipos, vuelve y házmelo saber.";
+			mes "Seeya";
+			close;
+	}
+}
+
+function	script	Func_Socket	{
+	.@item_id = getarg(0);
+	.@zeny_req = getarg(4);
+	setarray .@item_req[0], getarg(5), getarg(7,0);
+	setarray .@req_amount[0], getarg(6), getarg(8,0);
+
+	disable_items;
+	mes "[Seiyablem]";
+	mes "Usted quiere agregar una Ranura a un"+ getitemname(.@item_id) +"?";
+	mes "Muy bien, por favor tráeme^FF0000"+ .@req_amount[0] +" "+ getitemname(.@item_req[0]) + (.@req_amount[0] > 1 && .@item_req[0] != 999 ? "s":"") +"^000000, "+ (.@item_req[1] != 0 && .@req_amount[1] != 0 ? ("^FF0000"+ .@req_amount[1] +" "+ getitemname(.@item_req[1]) + (.@req_amount[1] > 1 && .@item_req[1] != 999 ? "s":"") + "^000000 ") : "") + "and my ^FF0000" + (.@zeny_req >= 1000 ? (.@zeny_req /1000 +",000") : .@zeny_req) +",000 zeny^000000 service fee.";
+	mes "Ah, y no olvides traer eso"+ getitemname(.@item_id) +"!";
+	next;
+	mes "[Seiyablem]";
+	if (getiteminfo(.@item_id, ITEMINFO_LOCATIONS) & EQP_HAND_R) // weapon
+	{
+		mes "Puedo intentar añadir una ranura ahora si usted tiene los artículos necesarios y zeny.";
+		mes "Sin embargo, deberías saber que hay una posibilidad de que pueda fallar.";
+		mes "Por lo tanto, necesito darte una advertencia justa...";
+		next;
+		mes "[Seiyablem]";
+		mes "Si este intento falla, el arma queda dañada. Puedes pagar otra vez para intentar salvarla: la mitad de las veces se conserva.";
+	}
+	else // armor
+	{
+		mes "Si usted tiene todos los materiales requeridos, mi tarifa de servicio zeny y el Armor, entonces podemos seguir adelante con el intento de la Adición de la Ranura.";
+		mes "Pero antes de eso, debo advertirle del riesgo.";
+		next;
+		mes "[Seiyablem]";
+		mes "Si este intento falla, la armadura queda dañada. Puedes pagar otra vez para intentar salvarla: la mitad de las veces se conserva.";
+	}
+	mes "¿Todavía quieres intentar añadir una Ranura?";
+	next;
+	switch(select("Attempt Slot Addition:Cancelar"))
+	{
+		case 1:
+			if ((Zeny >= .@zeny_req*1000) && countitem(.@item_req[0]) >= .@req_amount[0] && countitem(getarg(7,512)) >= .@req_amount[1] && countitem(.@item_id) > 0)// if there's no getarg(7) and getarg(8) provided, check itemcount against 0 (we still need a valid item ID though)
+			{
+				mes "[Seiyablem]";
+				mes "¡Muy bien, que empiece el trabajo!";
+				mes "Será mejor que rece por un resultado exitoso.";
+				next;
+				set .@a, rand(1,100);
+				if ((.@a > getarg(2)) && (.@a < getarg(3)))
+				{
+					specialeffect getarg(3) == 51 ? EF_LORD : EF_SANCTUARY; // only S Class items have Lord of Vermillion effect
+					mes "[Seiyablem]";
+					mes "Genial, parece tener éxito.";
+					mes "Se ve bastante bien hecho. ¡Enhorabuena!";
+					delitem .@item_id,1;
+					delitem .@item_req[0],.@req_amount[0];
+					if (.@item_req[1] != 0 && .@req_amount[1] != 0)
+						delitem .@item_req[1],.@req_amount[1];
+					Zeny = Zeny - .@zeny_req *1000;
+					getitem getarg(1),1;
+					next;
+					mes "[Seiyablem]";
+					mes "¡Hasta luego, amigo!";
+					close;
+				}
+				else
+				{
+					specialeffect EF_SUI_EXPLOSION;
+					mes "[Seiyablem]";
+					mes "Lo siento mucho, falló.";
+					mes "El equipo quedó dañado, pero todavía se puede intentar salvar.";
+					delitem .@item_req[0],.@req_amount[0];
+					if (.@item_req[1] != 0 && .@req_amount[1] != 0)
+						delitem .@item_req[1],.@req_amount[1];
+					Zeny = Zeny - .@zeny_req *1000;
+					next;
+					mes "[Seiyablem]";
+					mes "Puedo intentar salvar lo que queda del equipo.";
+					mes "El intento cuesta la misma tarifa: ^FF0000"+ (.@zeny_req >= 1000 ? (.@zeny_req /1000 +",000") : .@zeny_req) +",000 zeny^000000.";
+					mes "Si sale bien, conservas el equipo. Si falla, se pierde.";
+					next;
+					if (select("Intentar salvarlo:Dejarlo perder") == 1)
+					{
+						if (Zeny < .@zeny_req *1000)
+						{
+							mes "[Seiyablem]";
+							mes "No tienes el zeny para intentarlo. El equipo se pierde.";
+							delitem .@item_id,1;
+							close;
+						}
+						Zeny = Zeny - .@zeny_req *1000;
+						if (rand(1,100) <= 50)
+						{
+							specialeffect EF_REPAIRWEAPON;
+							mes "[Seiyablem]";
+							mes "Tuve suerte. El equipo se salvó.";
+							close;
+						}
+						specialeffect EF_SUI_EXPLOSION;
+						mes "[Seiyablem]";
+						mes "No pude salvarlo. El equipo se perdió.";
+						delitem .@item_id,1;
+						close;
+					}
+					mes "[Seiyablem]";
+					mes "Entonces el equipo se pierde.";
+					delitem .@item_id,1;
+					close;
+				}
+			}
+			else
+			{
+				mes "[Seiyablem]";
+				mes "Me gustaría seguir adelante con este intento de adición de ranura, pero te estas perdiendo algunas cosas.";
+				mes "¿Seguro que tienes el equipo, los materiales necesarios y el zeny?";
+				close;
+			}
+		case 2:
+			mes "[Seiyablem]";
+			mes "¿Necesitas tiempo para pensarlo?";
+			mes "Bien, puedo entenderlo.";
+			mes "Sólo recuerda que la vida no es divertida si siempre lo estás jugando seguro";
+			close;
+	}
+}
+
+payon,140,151,5	duplicate(SocketEnchant)	Seiyablem#pay	84
+prt_in,33,70,5	duplicate(SocketEnchant)	Seiyablem#prt	84
+
+-	script	Joven#dummy::SocketMan	-1,{
+	mes "[Joven]";
+	mes "Estoy considerando convertirme en un ingeniero de Slotting.";
+	mes "Es un nuevo campo donde puedes añadir Ranuras al equipo, y sería genial si pudiera trabajar en una carrera tan lucrativa.";
+	next;
+	mes "[Joven]";
+	mes "Hay un gran elemento de suerte involucrado en la adición exitosa de Ranuras de lo que puedo entender.";
+	mes "A veces fallas, pero si eres súper afortunado, puedes añadir dos Ranuras.";
+	mes "Loco. ¿Eh?";
+	next;
+	mes "[Joven]";
+	mes "Pero no te emociones demasiado.";
+	mes "Sólo ciertos equipos pueden manejar la adición de dos Ranuras adicionales.";
+	mes "Hay mucho más que tengo que aprender antes de que pueda ser un aprendiz...";
+	close;
+}
+
+prt_in,31,57,1	duplicate(SocketMan)	Joven#prt::Young Man#prt	97
+payon,143,143,7	duplicate(SocketMan)	Joven#pay::Young Man#pay	97

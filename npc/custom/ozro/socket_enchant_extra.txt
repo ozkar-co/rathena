@@ -1,0 +1,162 @@
+//===== OzRo ================================================
+//= Tecnico de ranuras para piezas que Seiyablem y Leablem no trabajan
+//= Payon 236,199 y Lighthalzen lhz_in02 281,35
+//= Si falla, ofrece salvar el equipo: misma tarifa y 50% de exito
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+-	script	Veablem#dummy::SocketEnchantOz	-1,{
+	if (checkweight(1201,1) == 0) {
+		mes "- Espera un minuto!";
+		mes "- Llevas demasiados articulos.";
+		mes "- Vuelve cuando tengas menos peso.";
+		close;
+	}
+	mes "[Veablem]";
+	mes "Mis hermanos trabajan las piezas de siempre.";
+	mes "Yo me ocupo de equipos que ellos no tocan.";
+	mes "Si el intento falla, puedo cobrar otra vez para intentar salvar lo que quede.";
+	next;
+	switch(select("Arma:Armadura:Cabeza:Accesorio:Como funciona:Cancelar")) {
+	case 1:
+		mes "[Veablem]";
+		mes "Que arma quieres intentar?";
+		next;
+		switch(select("Orc Archer Bow:Divine Cross:Ice Falchion:Fireblend")) {
+		case 1: callfunc "Func_Socket3",1734,18115,40,61,500,984,2,999,10; // 20%, 500.000
+		case 2: callfunc "Func_Socket3",2001,2017,40,51,1000,984,5,999,10; // 10%, 1.000.000
+		case 3: callfunc "Func_Socket3",1131,13436,40,51,3000,984,5,999,10; // 10%, 3.000.000
+		case 4: callfunc "Func_Socket3",1133,13435,40,51,3000,984,5,999,10; // 10%, 3.000.000
+		}
+	case 2:
+		mes "[Veablem]";
+		mes "Que armadura o calzado?";
+		next;
+		switch(select("Goibne's Armor:Goibne's Helm:Goibne's Spaulders:Goibne's Greaves:Vidar's Boots")) {
+		case 1: callfunc "Func_Socket3",2354,15170,40,51,1000,985,2;
+		case 2: callfunc "Func_Socket3",5128,19043,40,51,1000,985,2;
+		case 3: callfunc "Func_Socket3",2520,2599,40,51,1000,985,2;
+		case 4: callfunc "Func_Socket3",2419,2493,40,51,1000,985,2;
+		case 5: callfunc "Func_Socket3",2418,2489,40,51,1000,985,2;
+		}
+	case 3:
+		mes "[Veablem]";
+		mes "Que pieza de cabeza?";
+		next;
+		switch(select("Sunglasses:Binoculars:Morrigane's Helm")) {
+		case 1: callfunc "Func_Socket3",2201,2202,40,66,100,999,3; // 25%, 100.000
+		case 2: callfunc "Func_Socket3",2296,19088,40,61,400,985,1;
+		case 3: callfunc "Func_Socket3",5127,19044,40,51,1000,985,2;
+		}
+	case 4:
+		mes "[Veablem]";
+		mes "Que accesorio?";
+		next;
+		switch(select("Shinobi Sash:Vesper Core 01:Vesper Core 02:Vesper Core 03:Vesper Core 04:Spiritual Ring:Critical Ring:Bowman Scarf:Icarus Wings:Pocket Watch:Cursed Star")) {
+		case 1: callfunc "Func_Socket3",2654,28350,40,61,400,985,1;
+		case 2: callfunc "Func_Socket3",2659,28302,40,51,1000,985,2;
+		case 3: callfunc "Func_Socket3",2660,28303,40,51,1000,985,2;
+		case 4: callfunc "Func_Socket3",2661,28304,40,51,1000,985,2;
+		case 5: callfunc "Func_Socket3",2662,28305,40,51,1000,985,2;
+		case 6: callfunc "Func_Socket3",2677,28432,40,51,1500,985,2;
+		case 7: callfunc "Func_Socket3",2616,2943,40,51,1500,985,2;
+		case 8: callfunc "Func_Socket3",2727,28348,40,51,1000,985,1;
+		case 9: callfunc "Func_Socket3",2726,28347,40,51,1000,985,1;
+		case 10: callfunc "Func_Socket3",2717,2971,40,51,1000,985,1;
+		case 11: callfunc "Func_Socket3",2748,28349,40,51,1000,985,1;
+		}
+	case 5:
+		mes "[Veablem]";
+		mes "Trae un solo ejemplar del equipo, los materiales y el zeny.";
+		mes "Si acierto, el equipo sale con ranura, pero pierde refine y cartas.";
+		mes "Si fallo, se cobran materiales y tarifa. El equipo queda danado.";
+		mes "Entonces puedes pagar la misma tarifa otra vez: la mitad de las veces se salva.";
+		mes "Ice Falchion y Fireblend pasan a 3 ranuras y ganan MATK. Por eso cuestan 3.000.000.";
+		close;
+	case 6:
+		mes "[Veablem]";
+		mes "Cuando quieras.";
+		close;
+	}
+}
+
+payon,236,199,3	duplicate(SocketEnchantOz)	Veablem#pay	85
+lhz_in02,281,35,5	duplicate(SocketEnchantOz)	Veablem#lhz	85
+
+function	script	Func_Socket3	{
+	.@item_id = getarg(0);
+	.@zeny_req = getarg(4);
+	setarray .@item_req[0], getarg(5), getarg(7,0);
+	setarray .@req_amount[0], getarg(6), getarg(8,0);
+
+	disable_items;
+	mes "[Veablem]";
+	mes "Para "+getitemname(.@item_id)+" necesito:";
+	mes "^FF0000"+.@req_amount[0]+" "+getitemname(.@item_req[0])+"^000000"+((.@item_req[1] != 0 && .@req_amount[1] != 0) ? " y ^FF0000"+.@req_amount[1]+" "+getitemname(.@item_req[1])+"^000000" : "")+".";
+	mes "Tarifa: ^FF0000"+(.@zeny_req >= 1000 ? (.@zeny_req/1000+",000") : .@zeny_req)+",000 zeny^000000.";
+	mes "Si fallo, los materiales y la tarifa se cobran igual.";
+	next;
+	if (select("Intentar:Cancelar") == 2) {
+		mes "[Veablem]";
+		mes "Cuando quieras.";
+		close;
+	}
+	if ((Zeny < .@zeny_req*1000) || (countitem(.@item_req[0]) < .@req_amount[0]) || (countitem(getarg(7,512)) < .@req_amount[1]) || (countitem(.@item_id) < 1)) {
+		mes "[Veablem]";
+		mes "Te falta el equipo, los materiales o el zeny.";
+		close;
+	}
+	mes "[Veablem]";
+	mes "Alla voy.";
+	next;
+	set .@a, rand(1,100);
+	if ((.@a > getarg(2)) && (.@a < getarg(3))) {
+		specialeffect EF_SANCTUARY;
+		mes "[Veablem]";
+		mes "Listo. Quedo con ranura.";
+		delitem .@item_id,1;
+		delitem .@item_req[0],.@req_amount[0];
+		if (.@item_req[1] != 0 && .@req_amount[1] != 0)
+			delitem .@item_req[1],.@req_amount[1];
+		Zeny = Zeny - .@zeny_req*1000;
+		getitem getarg(1),1;
+		close;
+	}
+	specialeffect EF_SUI_EXPLOSION;
+	mes "[Veablem]";
+	mes "Fallo. El equipo quedo danado.";
+	delitem .@item_req[0],.@req_amount[0];
+	if (.@item_req[1] != 0 && .@req_amount[1] != 0)
+		delitem .@item_req[1],.@req_amount[1];
+	Zeny = Zeny - .@zeny_req*1000;
+	next;
+	mes "[Veablem]";
+	mes "Puedo intentar salvar lo que queda.";
+	mes "Cuesta la misma tarifa: ^FF0000"+(.@zeny_req >= 1000 ? (.@zeny_req/1000+",000") : .@zeny_req)+",000 zeny^000000.";
+	mes "La mitad de las veces se conserva.";
+	next;
+	if (select("Intentar salvarlo:Dejarlo perder") == 2) {
+		mes "[Veablem]";
+		mes "Entonces el equipo se pierde.";
+		delitem .@item_id,1;
+		close;
+	}
+	if (Zeny < .@zeny_req*1000) {
+		mes "[Veablem]";
+		mes "No tienes el zeny para intentarlo. El equipo se pierde.";
+		delitem .@item_id,1;
+		close;
+	}
+	Zeny = Zeny - .@zeny_req*1000;
+	if (rand(1,100) <= 50) {
+		specialeffect EF_REPAIRWEAPON;
+		mes "[Veablem]";
+		mes "Tuve suerte. El equipo se salvo.";
+		close;
+	}
+	specialeffect EF_SUI_EXPLOSION;
+	mes "[Veablem]";
+	mes "No pude salvarlo. El equipo se perdio.";
+	delitem .@item_id,1;
+	close;
+}
