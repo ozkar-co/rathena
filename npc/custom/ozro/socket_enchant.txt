@@ -266,7 +266,7 @@ function	script	Func_Socket	{
 		mes "Por lo tanto, necesito darte una advertencia justa...";
 		next;
 		mes "[Seiyablem]";
-		mes "Si este intento falla, el arma queda dañada. Puedes pagar otra vez para intentar salvarla: la mitad de las veces se conserva.";
+		mes "Si este intento falla, a veces el arma se salva y a veces se rompe.";
 	}
 	else // armor
 	{
@@ -274,7 +274,7 @@ function	script	Func_Socket	{
 		mes "Pero antes de eso, debo advertirle del riesgo.";
 		next;
 		mes "[Seiyablem]";
-		mes "Si este intento falla, la armadura queda dañada. Puedes pagar otra vez para intentar salvarla: la mitad de las veces se conserva.";
+		mes "Si este intento falla, a veces la armadura se salva y a veces se rompe.";
 	}
 	mes "¿Todavía quieres intentar añadir una Ranura?";
 	next;
@@ -309,43 +309,22 @@ function	script	Func_Socket	{
 				{
 					specialeffect EF_SUI_EXPLOSION;
 					mes "[Seiyablem]";
-					mes "Lo siento mucho, falló.";
-					mes "El equipo quedó dañado, pero todavía se puede intentar salvar.";
+					mes "Lo siento, falló.";
+					mes "Estas cosas a veces pasan.";
 					delitem .@item_req[0],.@req_amount[0];
 					if (.@item_req[1] != 0 && .@req_amount[1] != 0)
 						delitem .@item_req[1],.@req_amount[1];
 					Zeny = Zeny - .@zeny_req *1000;
 					next;
 					mes "[Seiyablem]";
-					mes "Puedo intentar salvar lo que queda del equipo.";
-					mes "El intento cuesta la misma tarifa: ^FF0000"+ (.@zeny_req >= 1000 ? (.@zeny_req /1000 +",000") : .@zeny_req) +",000 zeny^000000.";
-					mes "Si sale bien, conservas el equipo. Si falla, se pierde.";
-					next;
-					if (select("Intentar salvarlo:Dejarlo perder") == 1)
+					if (rand(1,100) <= 50)
 					{
-						if (Zeny < .@zeny_req *1000)
-						{
-							mes "[Seiyablem]";
-							mes "No tienes el zeny para intentarlo. El equipo se pierde.";
-							delitem .@item_id,1;
-							close;
-						}
-						Zeny = Zeny - .@zeny_req *1000;
-						if (rand(1,100) <= 50)
-						{
-							specialeffect EF_REPAIRWEAPON;
-							mes "[Seiyablem]";
-							mes "Tuve suerte. El equipo se salvó.";
-							close;
-						}
-						specialeffect EF_SUI_EXPLOSION;
-						mes "[Seiyablem]";
-						mes "No pude salvarlo. El equipo se perdió.";
-						delitem .@item_id,1;
+						specialeffect EF_REPAIRWEAPON;
+						mes "Pero mira, logré salvar el objeto.";
 						close;
 					}
-					mes "[Seiyablem]";
-					mes "Entonces el equipo se pierde.";
+					specialeffect EF_SUI_EXPLOSION;
+					mes "Lastimosamente el objeto se rompió.";
 					delitem .@item_id,1;
 					close;
 				}

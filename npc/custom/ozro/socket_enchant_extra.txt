@@ -1,7 +1,7 @@
 //===== OzRo ================================================
 //= Tecnico de ranuras para piezas que Seiyablem y Leablem no trabajan
 //= Payon 236,199 y Lighthalzen lhz_in02 281,35
-//= Si falla, ofrece salvar el equipo: misma tarifa y 50% de exito
+//= Si falla, a veces se salva el equipo y a veces se rompe
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
@@ -15,7 +15,7 @@
 	mes "[Veablem]";
 	mes "Mis hermanos trabajan las piezas de siempre.";
 	mes "Yo me ocupo de equipos que ellos no tocan.";
-	mes "Si el intento falla, puedo cobrar otra vez para intentar salvar lo que quede.";
+	mes "Si el intento falla, a veces el equipo se salva y a veces se rompe.";
 	next;
 	switch(select("Arma:Armadura:Cabeza:Accesorio:Como funciona:Cancelar")) {
 	case 1:
@@ -70,7 +70,7 @@
 		mes "Trae un solo ejemplar del equipo, los materiales y el zeny.";
 		mes "Si acierto, el equipo sale con ranura, pero pierde refine y cartas.";
 		mes "Si fallo, se cobran materiales y tarifa. El equipo queda danado.";
-		mes "Entonces puedes pagar la misma tarifa otra vez: la mitad de las veces se salva.";
+		mes "Estas cosas a veces pasan: el equipo puede salvarse o romperse.";
 		mes "Ice Falchion y Fireblend pasan a 3 ranuras y ganan MATK. Por eso cuestan 3.000.000.";
 		close;
 	case 6:
@@ -124,39 +124,20 @@ function	script	Func_Socket3	{
 	}
 	specialeffect EF_SUI_EXPLOSION;
 	mes "[Veablem]";
-	mes "Fallo. El equipo quedo danado.";
+	mes "Fallo. Estas cosas a veces pasan.";
 	delitem .@item_req[0],.@req_amount[0];
 	if (.@item_req[1] != 0 && .@req_amount[1] != 0)
 		delitem .@item_req[1],.@req_amount[1];
 	Zeny = Zeny - .@zeny_req*1000;
 	next;
 	mes "[Veablem]";
-	mes "Puedo intentar salvar lo que queda.";
-	mes "Cuesta la misma tarifa: ^FF0000"+(.@zeny_req >= 1000 ? (.@zeny_req/1000+",000") : .@zeny_req)+",000 zeny^000000.";
-	mes "La mitad de las veces se conserva.";
-	next;
-	if (select("Intentar salvarlo:Dejarlo perder") == 2) {
-		mes "[Veablem]";
-		mes "Entonces el equipo se pierde.";
-		delitem .@item_id,1;
-		close;
-	}
-	if (Zeny < .@zeny_req*1000) {
-		mes "[Veablem]";
-		mes "No tienes el zeny para intentarlo. El equipo se pierde.";
-		delitem .@item_id,1;
-		close;
-	}
-	Zeny = Zeny - .@zeny_req*1000;
 	if (rand(1,100) <= 50) {
 		specialeffect EF_REPAIRWEAPON;
-		mes "[Veablem]";
-		mes "Tuve suerte. El equipo se salvo.";
+		mes "Pero mira, logre salvar el objeto.";
 		close;
 	}
 	specialeffect EF_SUI_EXPLOSION;
-	mes "[Veablem]";
-	mes "No pude salvarlo. El equipo se perdio.";
+	mes "Lastimosamente el objeto se rompio.";
 	delitem .@item_id,1;
 	close;
 }
