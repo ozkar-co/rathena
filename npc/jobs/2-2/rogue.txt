@@ -790,7 +790,7 @@ in_rogue,376,23,1	script	Sr. Smith#rg::Mr. Smith#rg	57,{
 				mes "Ah, quizás quieras recordar la contraseña si quieres conocerlo. No deja entrar a nadie a su casa sin la contraseña.";
 				next;
 				mes "[Sr. Smith]";
-				mes "La contraseña es^0000FFAragham nunca acaparado los elementos de actualización^000000.";
+				mes "La contraseña es ^0000FFAragham nunca acaparó elementos de actualización^000000.";
 				next;
 				mes "[Sr. Smith]";
 				mes "Bueno, te deseo suerte. Su lugar no está tan lejos de aquí, así que regresa lo antes posible. Ser rápido... Ese es el espíritu del Pícaro.";
@@ -829,7 +829,7 @@ in_rogue,376,23,1	script	Sr. Smith#rg::Mr. Smith#rg	57,{
 				mes "Sin embargo, tiene magníficas habilidades empresariales. Y también le encanta el juego. Una vez que lo conozcas, se encargará de tu entrenamiento de Rogue muy bien.";
 				next;
 				mes "[Sr. Smith]";
-				mes "Ah, quizás quieras recordar la contraseña para conocerlo en persona. La contraseña es ^0000FFAntonio doesn't enjoy destroying upgrade items^000000.";
+				mes "Ah, quizás quieras recordar la contraseña para conocerlo en persona. La contraseña es ^0000FFAntonio no disfruta destruyendo elementos de actualización^000000.";
 				close;
 			case 3:
 				set ROGUE_Q,11;
@@ -861,7 +861,7 @@ in_rogue,376,23,1	script	Sr. Smith#rg::Mr. Smith#rg	57,{
 				mes "Nuestro líder ha sido capaz de conseguir que se una a nuestro gremio, y su mente brillante ha sido un activo para nosotros. Una vez que lo conozcas, se encargará de tu entrenamiento de Rogue muy bien.";
 				next;
 				mes "[Sr. Smith]";
-				mes "Ah, quizás quieras recordar la contraseña para conocerlo en persona. La contraseña es ^0000FFMy father never hoarded upgrade items^000000.";
+				mes "Ah, quizás quieras recordar la contraseña para conocerlo en persona. La contraseña es ^0000FFMi padre nunca acaparó elementos de actualización^000000.";
 				close;
 			}
 		}
@@ -887,7 +887,7 @@ in_rogue,376,23,1	script	Sr. Smith#rg::Mr. Smith#rg	57,{
 			mes "Dirígete un campo hacia el este y entra al edificio que está al sur de la Fortaleza Sandarman para encontrarte con Aragham Junior.";
 			next;
 			mes "[Sr. Smith]";
-			mes "La contraseña es^0000FFAragham nunca acaparado los elementos de actualización^000000.";
+			mes "La contraseña es ^0000FFAragham nunca acaparó elementos de actualización^000000.";
 			close;
 		}
 		else if (ROGUE_Q == 10) {
@@ -905,7 +905,7 @@ in_rogue,376,23,1	script	Sr. Smith#rg::Mr. Smith#rg	57,{
 			mes "Antonio Júnior.";
 			next;
 			mes "[Sr. Smith]";
-			mes "La contraseña es^0000FF'Antonio no disfruta destruyendo los elementos de actualización'^000000.";
+			mes "La contraseña es ^0000FF'Antonio no disfruta destruyendo elementos de actualización'^000000.";
 			close;
 		}
 		else if (ROGUE_Q == 11) {
@@ -919,7 +919,7 @@ in_rogue,376,23,1	script	Sr. Smith#rg::Mr. Smith#rg	57,{
 			mes "Ve al campo al sur de la Fortaleza Sandarman, que está de camino a Marruecos desde aquí, para encontrarte con Hollgrehenn Junior.";
 			next;
 			mes "[Sr. Smith]";
-			mes "La contraseña es^0000FFMi padre nunca acaparaba los elementos de actualización^000000.";
+			mes "La contraseña es ^0000FFMi padre nunca acaparó elementos de actualización^000000.";
 			close;
 		}
 		else if (ROGUE_Q > 11) {
@@ -1023,7 +1023,7 @@ OnTouch_:
 	mes "¿Quién se atrevería a";
 	mes "entrometido en mi territorio.";
 	next;
-	switch(select("Mi padre:Aragham:Aragón:Directiva» Legolas")) {
+	switch(select("Mi padre:Aragham:Aragon:Legolas")) {
 	case 1:
 		mes "[" + strcharinfo(0) + "]";
 		mes "Mi padre";
@@ -1035,40 +1035,40 @@ OnTouch_:
 		break;
 	case 3:
 		mes "[" + strcharinfo(0) + "]";
-		mes "Aragón";
+		mes "Aragon";
 		break;
 	case 4:
 		mes "[" + strcharinfo(0) + "]";
-		mes "Directiva» Legolas";
+		mes "Legolas";
 		break;
 	}
-	switch(select("no:no:nunca:alguna vez")) {
-	case 1: mes "did not"; break;
-	case 2: mes "didn't"; break;
+	switch(select("no hizo:no lo hizo:nunca:alguna vez")) {
+	case 1: mes "no hizo"; break;
+	case 2: mes "no lo hizo"; break;
 	case 3:
 		mes "nunca";
 		set .@rogue_t,.@rogue_t+10;
 		break;
-	case 4: mes "ever"; break;
+	case 4: mes "alguna vez"; break;
 	}
-	switch(select("acumular:acaparados:esconder:tomó:llevar")) {
-	case 1: mes "hoard"; break;
+	switch(select("acaparar:acaparó:esconder:tomó:tomar")) {
+	case 1: mes "acaparar"; break;
 	case 2:
-		mes "acaparados";
+		mes "acaparó";
 		set .@rogue_t,.@rogue_t+10;
 		break;
-	case 3: mes "hide"; break;
-	case 4: mes "took"; break;
-	case 5: mes "take"; break;
+	case 3: mes "esconder"; break;
+	case 4: mes "tomó"; break;
+	case 5: mes "tomar"; break;
 	}
-	switch(select("artículos de actualización.:forja objetos.:refinar el artículo.:elemento de actualización.")) {
+	switch(select("elementos de actualización.:elementos de forja.:elemento de refinación.:elemento de actualización.")) {
 	case 1:
-		mes "artículos de actualización.";
+		mes "elementos de actualización.";
 		set .@rogue_t,.@rogue_t+10;
 		break;
-	case 2: mes "forging items."; break;
-	case 3: mes "refining item."; break;
-	case 4: mes "upgrade item."; break;
+	case 2: mes "elementos de forja."; break;
+	case 3: mes "elemento de refinación."; break;
+	case 4: mes "elemento de actualización."; break;
 	}
 	next;
 	if (.@rogue_t > 30) {
@@ -1093,7 +1093,7 @@ OnTouch_:
 	mes "¿Quién se atrevería a";
 	mes "entrometido en mi territorio.";
 	next;
-	switch(select("Mi padre:Aragham:Aragón:Directiva» Legolas")) {
+	switch(select("Mi padre:Aragham:Aragon:Legolas")) {
 	case 1:
 		mes "[" + strcharinfo(0) + "]";
 		mes "Mi padre";
@@ -1105,40 +1105,40 @@ OnTouch_:
 		break;
 	case 3:
 		mes "[" + strcharinfo(0) + "]";
-		mes "Aragón";
+		mes "Aragon";
 		break;
 	case 4:
 		mes "[" + strcharinfo(0) + "]";
-		mes "Directiva» Legolas";
+		mes "Legolas";
 		break;
 	}
-	switch(select("no:no:nunca:alguna vez")) {
-	case 1: mes "did not"; break;
-	case 2: mes "didn't"; break;
+	switch(select("no hizo:no lo hizo:nunca:alguna vez")) {
+	case 1: mes "no hizo"; break;
+	case 2: mes "no lo hizo"; break;
 	case 3:
 		mes "nunca";
 		set .@rogue_t,.@rogue_t+10;
 		break;
-	case 4: mes "ever"; break;
+	case 4: mes "alguna vez"; break;
 	}
-	switch(select("acumular:acepta:esconder:tomó:acaparados")) {
-	case 1: mes "hoard"; break;
-	case 2: mes "takes"; break;
-	case 3: mes "hide"; break;
-	case 4: mes "took"; break;
+	switch(select("acaparar:toma:esconder:tomó:acaparó")) {
+	case 1: mes "acaparar"; break;
+	case 2: mes "toma"; break;
+	case 3: mes "esconder"; break;
+	case 4: mes "tomó"; break;
 	case 5:
-		mes "acaparados";
+		mes "acaparó";
 		set .@rogue_t,.@rogue_t+10;
 		break;
 	}
-	switch(select("artículos de actualización.:forja objetos.:refinar el artículo.:elemento de actualización.")) {
+	switch(select("elementos de actualización.:elementos de forja.:elemento de refinación.:elemento de actualización.")) {
 	case 1:
-		mes "artículos de actualización.";
+		mes "elementos de actualización.";
 		set .@rogue_t,.@rogue_t+10;
 		break;
-	case 2: mes "forging items."; break;
-	case 3: mes "refining item."; break;
-	case 4: mes "upgrade item."; break;
+	case 2: mes "elementos de forja."; break;
+	case 3: mes "elemento de refinación."; break;
+	case 4: mes "elemento de actualización."; break;
 	}
 	next;
 	if (.@rogue_t > 30) {
@@ -1163,10 +1163,10 @@ OnTouch_:
 	mes "¿Quién se atrevería a";
 	mes "entrometido en mi territorio.";
 	next;
-	switch(select("Antonio:Aragham:Antonio:Hollgrehenn")) {
+	switch(select("Antoine:Aragham:Antonio:Hollgrehenn")) {
 	case 1:
 		mes "[" + strcharinfo(0) + "]";
-		mes "Antonio";
+		mes "Antoine";
 		break;
 	case 2:
 		mes "[" + strcharinfo(0) + "]";
@@ -1182,34 +1182,34 @@ OnTouch_:
 		mes "Hollgrehenn"; 
 		break;
 	}
-	switch(select("disfruta:no disfruta:gustos:no le gusta")) {
-	case 1: mes "enjoys"; break;
+	switch(select("disfruta:no disfruta:le gusta:no le gusta")) {
+	case 1: mes "disfruta"; break;
 	case 2:
 		mes "no disfruta";
 		set .@rogue_t,.@rogue_t+10;
 		break;
-	case 3: mes "likes"; break;
-	case 4: mes "doesn't like"; break;
+	case 3: mes "le gusta"; break;
+	case 4: mes "no le gusta"; break;
 	}
-	switch(select("daños y perjuicios:destruir:fijación:forjado")) {
-	case 1: mes "damaging"; break;
+	switch(select("dañando:destruyendo:reparando:forjando")) {
+	case 1: mes "dañando"; break;
 	case 2:
-		mes "destruir";
+		mes "destruyendo";
 		set .@rogue_t,.@rogue_t+10;
 		break;
-	case 3: mes "fixing"; break;
-	case 4: mes "forging"; break;
+	case 3: mes "reparando"; break;
+	case 4: mes "forjando"; break;
 	}
-	switch(select("artículo de forja.:refinando artículos.:artículos de actualización.:artículos refinados.:artículos actualizados.:artículos falsificados.")) {
-	case 1: mes "forging item."; break;
-	case 2: mes "refining items."; break;
+	switch(select("elemento de forja.:elementos de refinación.:elementos de actualización.:elementos refinados.:elementos actualizados.:elementos forjados.")) {
+	case 1: mes "elemento de forja."; break;
+	case 2: mes "elementos de refinación."; break;
 	case 3:
-		mes "artículos de actualización.";
+		mes "elementos de actualización.";
 		set .@rogue_t,.@rogue_t+10;
 		break;
-	case 4: mes "refined items."; break;
-	case 5: mes "upgraded items."; break;
-	case 6: mes "forged items."; break;
+	case 4: mes "elementos refinados."; break;
+	case 5: mes "elementos actualizados."; break;
+	case 6: mes "elementos forjados."; break;
 	}
 	next;
 	if (.@rogue_t > 30) {
