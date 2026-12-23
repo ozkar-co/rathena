@@ -7,10 +7,10 @@
 //===== Changelog: ===========================================
 //= 1.0 First version. [Capuche]
 //= 1.1 ES + travel redesign: hub Juno (gem+zeny), soda gate/bribe,
-//=     free return to Juno. City assistants lore-only.
+//=     free return to Juno. City assistants warp to Juno for 1 soda.
 //============================================================
 
--	shop	market_soda	-1,1000374:50000
+-	shop	market_soda	-1,1000374:20000
 
 // 1 soda to start a hunt (gate). close if missing.
 function	script	F_JunoSodaGate	{
@@ -146,7 +146,7 @@ S_Menu:
 }
 
 
-// Asistentes fuera de Juno: lore + invitan a la sede (sin TP).
+// Asistentes fuera de Juno: lore + viaje a la sede por 1 soda.
 function	script	F_JunoCityAssist	{
 	.@who$ = getarg(0);
 	.@npc_name$ = "[" + strnpcinfo(1) + "]";
@@ -160,7 +160,7 @@ function	script	F_JunoCityAssist	{
 	mes "Soy " + .@who$ + ". Coordinamos examinadores por toda la República de Schwartzvald.";
 	mes "La sede principal está en Juno. Allá te darán más información.";
 	next;
-	switch( select( "Cuéntame más.", "¿Cómo puedo ayudar?", "Hasta luego." ) ) {
+	switch( select( "Cuéntame más.", "¿Cómo puedo ayudar?", "Llévame a Juno.", "Hasta luego." ) ) {
 	case 1:
 		mes .@npc_name$;
 		mes "Los Examinadores de Mapas recorren campos y rutas midiendo poblaciones.";
@@ -177,6 +177,19 @@ function	script	F_JunoCityAssist	{
 		mes "Pobres: trabajan todo el día con sed.";
 		close;
 	case 3:
+		if (countitem(1000374) < 1) {
+			mes .@npc_name$;
+			mes "El viaje a la sede pide 1 " + .@item_name$ + ".";
+			mes "Hay una máquina expendedora aquí al lado.";
+			close;
+		}
+		delitem 1000374,1;	// Brilliant_Soda
+		mes .@npc_name$;
+		mes "Gracias. Te dejo junto a Avery, en la sede de Juno.";
+		close2;
+		warp "yuno",177,175;
+		end;
+	case 4:
 		mes .@npc_name$;
 		mes "Gracias por tu interés. Que el camino te sea claro.";
 		close;
