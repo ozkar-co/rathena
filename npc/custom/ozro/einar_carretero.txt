@@ -10,7 +10,6 @@ alberta,38,243,5	script	Carreta rota#einar	4_EP18_WAGON,{
 }
 
 alberta,37,240,4	script	Einar el Carretero	85,{
-	callsub S_EnsureDayMap;
 	.@phase = callsub(S_Phase);
 
 	if (.@phase == 0) {
@@ -41,7 +40,7 @@ alberta,37,240,4	script	Einar el Carretero	85,{
 	case 1:
 		mes "[Einar el Carretero]";
 		mes "Si se me cayeron... seguro que los monstruos del camino se las quedaron.";
-		mes "Hoy pasé cerca de ^0000FF"+$OzRo_CoinMap$+"^000000. Si encuentras algo... bueno, ya no es mío.";
+		mes "Pasé cerca de ^0000FF"+$OzRo_CoinMap$+"^000000. Si encuentras algo... bueno, ya no es mío.";
 		close;
 	case 2:
 		mes "[Einar el Carretero]";
@@ -90,11 +89,7 @@ S_ApplyVisibility:
 		callsub S_Show;
 	return;
 
-S_EnsureDayMap:
-	.@day = gettime(7) * 512 + gettime(6) * 32 + gettime(5);
-	if ($OzRo_CoinDay == .@day && $OzRo_CoinMap$ != "")
-		return;
-	$OzRo_CoinDay = .@day;
+S_PickMap:
 	setarray .@maps$[0],
 		"prt_fild00","prt_fild01","prt_fild02","prt_fild03","prt_fild04",
 		"prt_fild05","prt_fild06","prt_fild07","prt_fild08","prt_fild09",
@@ -111,12 +106,11 @@ S_EnsureDayMap:
 		"mjolnir_11","mjolnir_12",
 		"cmd_fild01","cmd_fild02","cmd_fild03","cmd_fild04","cmd_fild06",
 		"cmd_fild08","cmd_fild09";
-	.@idx = .@day % getarraysize(.@maps$);
-	$OzRo_CoinMap$ = .@maps$[.@idx];
+	$OzRo_CoinMap$ = .@maps$[rand(getarraysize(.@maps$))];
 	return;
 
 S_Pulse:
-	callsub S_EnsureDayMap;
+	callsub S_PickMap;
 	$OzRo_CoinUntil = gettimetick(2) + 1800;
 	announce "Parece que un mercader ha perdido algunas monedas; serán del primero que las encuentre.",bc_all,0xFFD27F;
 	callsub S_Show;
@@ -168,7 +162,8 @@ OnNPCKillEvent:
 	end;
 
 OnInit:
-	callsub S_EnsureDayMap;
+	if (callsub(S_Phase) == 2 && $OzRo_CoinMap$ == "")
+		callsub S_PickMap;
 	callsub S_ApplyVisibility;
 	end;
 }

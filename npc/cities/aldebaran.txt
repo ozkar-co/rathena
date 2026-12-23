@@ -1052,7 +1052,7 @@ aldeba_in,79,161,7	script	Empleada Kafra#reserve1::Kafra Employee#reserve1	4_F_K
 	mes "Aquí puedes usar ^7D0781de 100p a 3000p^000000.";
 	next;
 	mes "[Empleada Kafra]";
-	if ((MaxWeight - Weight) < 11000) {
+	if ((MaxWeight - Weight) < 30000) {
 		mes "Um, pero no creo";
 		mes "que puedas cargar";
 		mes "mucho ahora mismo.";
@@ -1065,7 +1065,7 @@ aldeba_in,79,161,7	script	Empleada Kafra#reserve1::Kafra Employee#reserve1	4_F_K
 		mes "tus cosas en el almacén";
 		mes "Kafra. Para usar este";
 		mes "servicio, te pedimos que";
-		mes "tengas unas ^FF00001.100^000000 unidades libres";
+		mes "tengas unas ^FF00003.000^000000 unidades libres";
 		mes "de peso en tu inventario.";
 		close;
 	}
@@ -1077,21 +1077,27 @@ aldeba_in,79,161,7	script	Empleada Kafra#reserve1::Kafra Employee#reserve1	4_F_K
 	mes "¿Por qué te gustaría";
 	mes "canjearlos?";
 	next;
-	setarray .@select_price[0], 516, 100,7, 200,15, 300,25, 400,35, 500,50, 600,60, 700,75, 800,85, 900,100, 1000;// <item_id>,<points required>,<item quantity>
-	.@s = select( "100 = Potato 7 ea", "200 = Potato 15 ea", "300 = Potato 25 ea", "400 = Potato 35 ea", "500 = Potato 50 ea", "600 = Potato 60 ea", "700 = Potato 75 ea",
-		"800 = Potato 85 ea", "900 = Potato 100 ea", "1000 = ¡1.ª oportunidad de lotería!", "Siguientes artículos", "Cancelar" );
+	setarray .@shop_id[0], 7060,7059,7060,7059,7060,7059,7060,7059,7060;
+	setarray .@shop_qty[0], 1,1,4,4,6,6,9,9,12;
+	setarray .@shop_pts[0], 100,200,300,400,500,600,700,800,900,1000;
+	.@s = select( "100p = 1 Ticket de Transporte", "200p = 1 Ticket de Almacen", "300p = 4 Tickets de Transporte", "400p = 4 Tickets de Almacen", "500p = 6 Tickets de Transporte", "600p = 6 Tickets de Almacen", "700p = 9 Tickets de Transporte",
+		"800p = 9 Tickets de Almacen", "900p = 12 Tickets de Transporte", "1000p = 1.a loteria", "Siguientes articulos", "Cancelar" );
 	if (.@s == 11) {
-		setarray .@select_price[0], 501, 1100,7, 1300,15, 1500,25, 1700,35, 1900,50, 2100,60, 2300,75, 2500,85, 2800,100, 3000;
-		.@s = select( "1100 = Red Potion 7 ea:1300 = Red Potion 15 ea:1500 = Red Potion 25 ea:1700 = Red Potion 35 ea:1900 = Red Potion 50 ea:2100 = Red Potion 60 ea:" +
-			"2300 = Red Potion 75 ea:2500 = Red Potion 85 ea:2800 = Red Potion 100 ea:3000 = ¡2.ª oportunidad de lotería!::Cancelar" );
+		setarray .@shop_id[0], 1084,12211,1084,12211,1084,12211;
+		setarray .@shop_qty[0], 1,1,2,2,3,4;
+		setarray .@shop_pts[0], 1100,1300,1500,1700,1900,2000,3000;
+		.@s = select( "1100p = 1 Kafra Pass:1300p = 1 Kafra Card:1500p = 2 Kafra Pass:1700p = 2 Kafra Card:1900p = 3 Kafra Pass:2000p = 4 Kafra Card:3000p = 2.a loteria:Cancelar" );
 		.@choose_sub_select = 1;
+		.@cancel = 8;
+		.@lottery = 7;
+	} else {
+		.@cancel = 12;
+		.@lottery = 10;
 	}
-	if (.@s != 12) {// cancel
+	if (.@s != .@cancel) {
 		mes "[Empleada Kafra]";
-		.@index_points = .@s * 2 - 1;
-		.@index_quantity = .@s * 2;
-		if (.@total < .@select_price[.@index_points]) {
-			.@points = .@select_price[.@index_points] - .@total;
+		if (.@total < .@shop_pts[.@s-1]) {
+			.@points = .@shop_pts[.@s-1] - .@total;
 			mes "Lo siento, pero no tienes";
 			mes "suficientes Puntos de Reserva";
 			mes "Especial para canjear esta";
@@ -1099,7 +1105,7 @@ aldeba_in,79,161,7	script	Empleada Kafra#reserve1::Kafra Employee#reserve1	4_F_K
 			mes "^0000FF"+ .@points +"^000000 puntos más.";
 			close;
 		}
-		.@total = .@total - .@select_price[.@index_points];
+		.@total = .@total - .@shop_pts[.@s-1];
 		mes "Después de recibir esta";
 		mes "recompensa, te quedarán";
 		mes "^AC0000"+ .@total +"^000000 Puntos de Reserva";
@@ -1109,12 +1115,12 @@ aldeba_in,79,161,7	script	Empleada Kafra#reserve1::Kafra Employee#reserve1	4_F_K
 		next;
 		if (select( "Canjear.", "Cancelar" ) == 1) {
 			RESRVPTS = .@total;
-			if (.@s < 10)
-				getitem .@select_price[0], .@select_price[.@index_quantity];
+			if (.@s < .@lottery)
+				getitem .@shop_id[.@s-1], .@shop_qty[.@s-1];
 			else {
 				mes "[Empleada Kafra]";
 				if (.@choose_sub_select == 0) {
-					mes "^0000FF¡1.ª oportunidad de lotería!!^000000";
+					mes "^0000FF1.a loteria^000000";
 					mes "Es hora de poner a prueba";
 					mes "tu suerte. ¡Prepárate!";
 				}
@@ -1139,7 +1145,6 @@ aldeba_in,79,161,7	script	Empleada Kafra#reserve1::Kafra Employee#reserve1	4_F_K
 					mes "un número del 1 al 5.";
 					next;
 				}
-				.@choose_prize = rand(1,20);
 				while( .@input != .@random_while ) {
 					.@sound_word = rand(1,3);
 					if (.@sound_word == 1) {
@@ -1158,95 +1163,13 @@ aldeba_in,79,161,7	script	Empleada Kafra#reserve1::Kafra Employee#reserve1	4_F_K
 					.@random_while++;
 				}
 				mes "[Empleada Kafra]";
-				if (.@choose_sub_select == 0) {
-					mes "Ooh, ¡salió algo!";
-					mes "Veamos";
-					mes "qué ganaste~";
-					mes "¡Oh cielos, es...!";
-					next;
-					mes "[Empleada Kafra]";
-					if (.@choose_prize <= 10) {
-						getitem 516,100;// Sweet_Potato
-						mes "¿Hm? ¿¿Cuarto premio??";
-						mes "¡¡Sacaste el 4.º premio!!";
-						mes "Bueno, no está tan mal.";
-						mes "¡Son 100 Potatoes!";
-						mes "Cuando las cortas y las fríes, quedan geniales";
-						mes "para picar con tus amigos~";
-					}
-					else if (.@choose_prize <= 15) {
-						getitem 602,4;// Wing_Of_Butterfly
-						mes "¡Es el tercer premio!";
-						mes "4 Butterfly Wings~";
-						mes "Cuando estés en problemas,";
-						mes "solo agita una de estas";
-						mes "para llevarte lejos...";
-						mes "A tu lugar seguro.";
-					}
-					else if (.@choose_prize <= 19) {
-						getitem 2403,1;// Shoes
-						mes "¡Segundo premio!";
-						mes "¡Un par de Shoes nuevo";
-						mes "y brillante! Su diseño elegante";
-						mes "y su durabilidad tienen nuestra";
-						mes "máxima recomendación. Esperamos";
-						mes "que disfrutes tus zapatos nuevos~";
-					}
-					else if (.@choose_prize == 20) {
-						getitem 2328,1;// Wooden_Mail
-						mes "¡Whoa...!";
-						mes "¡Primer premio!";
-						mes "¡Tu propio";
-						next;
-						mes "set de Wooden Mail!";
-						mes "¡Hoy debe ser tu";
-						mes "día de suerte, aventurero!";
-					}
-				}
-				else {
-					mes "Parece que";
-					mes "salió algo.";
-					mes "¿Qué será?";
-					mes "Ooh, acabas de ganar...";
-					next;
-					mes "[Empleada Kafra]";
-					if (.@choose_prize <= 10) {
-						getitem 501,100;// Red_Potion
-						mes "¿¿C-cuarto premio...??";
-						mes "Boooo! 100 Red Potions.";
-						mes "Espera... En realidad está bastante";
-						mes "bien. ¡Yuuujuu~! Ahora puedes";
-						mes "parecer un gran apostador";
-						mes "compartiéndolas con tus amigos!";
-					}
-					else if (.@choose_prize <= 16) {
-						getitem 2201,1;// Sunglasses
-						mes "¡Tercer premio!";
-						mes "¡Tu propio par";
-						mes "de Sunglasses elegantes!";
-						mes "Te dan ventaja en";
-						mes "la guerra por lucir cool,";
-						mes "o cuando juegas póker~";
-					}
-					else if (.@choose_prize <= 19) {
-						getitem 2226,1;// Cap
-						mes "¡Segundo premio!";
-						mes "¿Un... Cap? Hmmm,";
-						mes "tienen bastante buena";
-						mes "Defensa, pero no estoy tan";
-						mes "segura de lo a la moda que";
-						mes "está este sombrero. Bueno...";
-					}
-					else if (.@choose_prize == 20) {
-						getitem 505,3;// Blue_Potion
-						mes "¡Oh wow...!";
-						mes "¡Primer premio!";
-						mes "3 Blue Potions~";
-						mes "Con suficientes de estas,";
-						mes "puedes usar tus habilidades";
-						mes "con un poco más de libertad~";
-					}
-				}
+				mes "Ooh, ¡salió algo!";
+				mes "Veamos qué ganaste~";
+				next;
+				if (.@choose_sub_select == 0)
+					callfunc "F_KafraReservePrize", 1;
+				else
+					callfunc "F_KafraReservePrize", 2;
 			}
 			next;
 		}
@@ -1275,13 +1198,13 @@ aldeba_in,88,161,3	script	Empleada Kafra#reserve2::Kafra Employee#reserve2	4_F_K
 	next;
 	if (select( "Sí, quiero","Tal vez la próxima vez" ) == 1) {
 		mes "[Empleada Kafra]";
-		if ((MaxWeight - Weight) < 11000) {
+		if ((MaxWeight - Weight) < 30000) {
 			mes "....Ay, cielos... ¿Qué cargas tantas cosas...?";
 			mes "No creo que puedas guardar los objetos que recibas~";
 			next;
 			mes "[Empleada Kafra]";
 			mes "Lo siento~ pero~";
-			mes "Por favor, visita el almacén Kafra y guarda tus objetos hasta que tengas espacio libre de ^0000FF1100^000000 y vuelve.";
+			mes "Por favor, visita el almacén Kafra y guarda tus objetos hasta que tengas espacio libre de ^0000FF3000^000000 y vuelve.";
 			mes "Lamento las molestias~";
 			close;
 		}
@@ -1323,130 +1246,7 @@ aldeba_in,88,161,3	script	Empleada Kafra#reserve2::Kafra Employee#reserve2	4_F_K
 			mes "^FF0000¡Oh, cielos! ¡Es!!^000000";
 			next;
 			mes "[Empleada Kafra]";
-			.@choose_prize = rand(1,20);
-			if (.@s == 1) {
-				if (.@choose_prize < 15) {
-					getitem 501,150;// Red_Potion
-					mes "¡Qué lástima!";
-					mes "¡¡Sacaste el 4.º premio!!";
-					mes "El premio es ^00FF00150 Red Potions~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "Whoa~ ¡150 pociones! Es suficiente para compartir con tus amigos~";
-				}
-				else if (.@choose_prize < 18) {
-					getitem 645,15;// Center_Potion
-					mes "¡El 3.º~~";
-					mes "¡El 3.er premio!";
-					mes "El premio es ^00FF0015 Concentration Potion~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "Siempre usamos esto cuando necesitamos concentrarnos en algo.";
-					mes "Sin embargo, una sobredosis no es buena para el cuerpo~";
-				}
-				else if (.@choose_prize < 20) {
-					getitem 505,3;// Blue_Potion
-					mes "¡El 2.º~~";
-					mes "¡El 2.º premio~~";
-					mes "El premio es ^00FF003 Blue Potions~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "Prueba estas cuando tu poder espiritual esté bajo~";
-				}
-				else if (.@choose_prize == 20) {
-					getitem 608,1;// Seed_Of_Yggdrasil
-					mes "¡Whoa~!! ¡El primero... ¡El primero!!!";
-					mes "¡Felicidades~~ Sacaste el 1.er premio~";
-					mes "El premio es ^00FF001 Yggdrasil Seed~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "Creo que gastaste toda la suerte en esta oportunidad de lotería~";
-				}
-			}
-			else if (.@s == 2) {
-				if (.@choose_prize < 15) {
-					getitem 504,10;// White_Potion
-					mes "¡Qué lástima!";
-					mes "¡¡Sacaste el 4.º premio!!";
-					mes "El premio es ^00FF0010 White Potions~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "¡La mejor entre las pociones! Úsala antes de caer desmayado~";
-				}
-				else if (.@choose_prize < 18) {
-					getitem 656,15;// Awakening_Potion
-					mes "¡El 3.º~~";
-					mes "¡El 3.er premio!";
-					mes "El premio es ^00FF0015 Awakening Potions~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "¡Una poción de despertar es mejor que una de concentración!";
-					mes "Una sobredosis no es buena para el cuerpo~";
-				}
-				else if (.@choose_prize < 20) {
-					getitem 657,10;// Berserk_Potion
-					mes "¡El 2.º~~";
-					mes "¡El 2.º premio~~";
-					mes "El premio es ^00FF0010 Berserk Potions~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "Una sobredosis puede causar locura~";
-				}
-				else if (.@choose_prize == 20) {
-					getitem 608,1;// Seed_Of_Yggdrasil
-					getitem 607,1;// Yggdrasilberry
-					mes "¡Whoa~!! ¡El primero... ¡El primero!!!";
-					mes "¡Felicidades~~ Sacaste el 1.er premio~";
-					mes "El premio es ^00FF001 Yggdrasilberry~^000000";
-					mes "El premio es ^00FF001 Yggdrasil Seed~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "Creo que gastaste toda la suerte en esta oportunidad de lotería~";
-				}
-			}
-			else if (.@s == 3) {
-				if (.@choose_prize < 15) {
-					getitem 504,30;// White_Potion
-					mes "¡Qué lástima!";
-					mes "¡¡Sacaste el 4.º premio!!";
-					mes "El premio es ^00FF0030 White Potions~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "¡La mejor entre las pociones! Úsala antes de caer desmayado~";
-				}
-				else if (.@choose_prize < 18) {
-					getitem 505,10;// Blue_Potion
-					mes "¡El 3.º~~";
-					mes "¡El 3.er premio!";
-					mes "El premio es ^00FF0010 Blue Potions~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "Prueba estas cuando tu poder espiritual esté bajo~";
-				}
-				else if (.@choose_prize < 20) {
-					getitem 608,1;// Seed_Of_Yggdrasil
-					getitem 526,10;// Royal_Jelly
-					mes "¡El 2.º~~";
-					mes "¡El 2.º premio~~";
-					mes "El premio es ^00FF001 Yggdrasil Seed~^000000";
-					mes "El premio es ^00FF0010 Royal Jellies~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "¡Qué set de regalos~";
-					mes "Son comida muy saludable, así que~";
-				}
-				else if (.@choose_prize == 20) {
-					getitem 607,3;// Yggdrasilberry
-					getitem 608,2;// Seed_Of_Yggdrasil
-					mes "¡Whoa~!! ¡El primero... ¡El primero!!!";
-					mes "¡Felicidades~~ Sacaste el 1.er premio~";
-					mes "El premio es ^00FF003 Yggdrasilberries~^000000";
-					mes "El premio es ^00FF002 Yggdrasil Seeds~^000000";
-					next;
-					mes "[Empleada Kafra]";
-					mes "Creo que gastaste toda la suerte en esta oportunidad de lotería~";
-				}
-			}
+			callfunc "F_KafraReservePrize", .@s + 2;
 			mes "¡Felicidades~~";
 			close;
 		}
@@ -1456,6 +1256,53 @@ aldeba_in,88,161,3	script	Empleada Kafra#reserve2::Kafra Employee#reserve2	4_F_K
 	mes "Junta más~ y más~ puntos de reserva especial~";
 	mes "Gracias por usar los servicios de Kafra Corporation~~";
 	close;
+}
+
+
+// Kafra reserve lottery prize
+// Weights: alta 70, media 25, baja 10, super baja 2
+function	script	F_KafraReservePrize	{
+	.@lv = getarg(0);
+	if (.@lv == 1) { setarray .@w[1], 70, 2, 0, 0; }
+	else if (.@lv == 2) { setarray .@w[1], 70, 25, 2, 0; }
+	else if (.@lv == 3) { setarray .@w[1], 10, 25, 10, 2; }
+	else if (.@lv == 4) { setarray .@w[1], 10, 10, 25, 10; }
+	else { setarray .@w[1], 0, 10, 25, 25; }
+	.@total = .@w[1] + .@w[2] + .@w[3] + .@w[4];
+	.@roll = rand(.@total);
+	if (.@roll < .@w[1]) .@tier = 1;
+	else if (.@roll < .@w[1] + .@w[2]) .@tier = 2;
+	else if (.@roll < .@w[1] + .@w[2] + .@w[3]) .@tier = 3;
+	else .@tier = 4;
+
+	if (.@tier == 1) {
+		setarray .@ids[0], 7060, 7059, 1084;
+		setarray .@qtys[0], 3, 5, 10;
+		.@id = .@ids[rand(3)];
+		.@qty = .@qtys[rand(3)];
+	}
+	else if (.@tier == 2) {
+		setarray .@ids[0], 12211, 5020, 2640;
+		setarray .@qtys[0], 1, 2, 3, 5;
+		.@id = .@ids[rand(3)];
+		.@qty = .@qtys[rand(4)];
+	}
+	else if (.@tier == 3) {
+		setarray .@ids[0], 20371, 19711, 31372;
+		.@id = .@ids[rand(3)];
+		.@qty = 1;
+	}
+	else {
+		.@id = 5340 + rand(6);
+		.@qty = 1;
+	}
+	getitem .@id, .@qty;
+	mes "[Empleada Kafra]";
+	if (.@qty > 1)
+		mes "Ganaste ^0000FF" + .@qty + " " + getitemname(.@id) + "^000000.";
+	else
+		mes "Ganaste ^0000FF" + getitemname(.@id) + "^000000.";
+	return;
 }
 
 // Inside Clock Tower
