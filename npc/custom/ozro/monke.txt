@@ -1,9 +1,11 @@
 /*=========================================================
 Item Gambler - Macaco
-by Ozcodex
+by Ozcodex (modificado)
 ===========================================================
 Description:
-Exchanges Banana, Apple, or Cacao for random fruits
+Exchanges Banana, Apple, or Cacao for random fruits.
+Bajo cierta probabilidad, toma TODOS los items del inventario
+y devuelve Strawberry con variación +5% / -3%.
 ===========================================================
 Compatibility:
 Optimised for rAthena emulator.
@@ -11,6 +13,7 @@ Optimised for rAthena emulator.
 Changelog:
 v1.0 - First version.
 v2.0 - Improved logic with better interaction flow.
+v3.0 - Added "all items" mode with Strawberry reward (+5%/-3%).
 =========================================================*/
 
 prt_fild03,203,41,3	script	Macaco	YOYO,{
@@ -35,6 +38,53 @@ prt_fild03,203,41,3	script	Macaco	YOYO,{
 		mes "eek eek... uuh uuh";
 		close;
 	}
+	
+	// =====================================================
+	// NUEVO: Probabilidad de agarrar TODOS los items
+	// =====================================================
+	set .@all_items_chance, rand(1, 100);
+	
+	if (.@all_items_chance <= 15) { // 15% de probabilidad
+		// Calcular total de frutas que tiene el jugador
+		set .@total_fruits, .@has_banana + .@has_apple + .@has_cacao;
+		
+		mes .npc_name$;
+		mes "* el macaco se vuelve loco y agarra TODAS tus frutas *";
+		mes "OOH OOH UUH UUH AAAH!";
+		next;
+		
+		// Eliminar todos los items
+		if (.@has_banana > 0) delitem "Banana", .@has_banana;
+		if (.@has_apple > 0)  delitem "Apple", .@has_apple;
+		if (.@has_cacao > 0)  delitem "Cacao", .@has_cacao;
+		
+		mes .npc_name$;
+		mes "* mastica felizmente " + .@total_fruits + " frutas *";
+		mes "ooh ooh... uh uh";
+		next;
+		
+		// Calcular recompensa: variación entre -3% y +5%
+		// rand(-3, 5) da un porcentaje entre -3 y +5
+		set .@percent, rand(-3, 5);
+		// Calcular cantidad: total * (100 + percent) / 100
+		set .@reward_amount, (.@total_fruits * (100 + .@percent)) / 100;
+		
+		// Asegurar mínimo 1
+		if (.@reward_amount < 1) set .@reward_amount, 1;
+		
+		set .@reward_plural$, (.@reward_amount == 1) ? "" : "s";
+		
+		mes .npc_name$;
+		mes "* te ofrece " + .@reward_amount + " Strawberry" + .@reward_plural$ + " *";
+		mes "ooh ooh... uh uh";
+		
+		getitem "Strawberry", .@reward_amount;
+		close;
+	}
+	
+	// =====================================================
+	// Lógica original (intercambio normal)
+	// =====================================================
 	
 	// El macaco elige una fruta aleatoria que el jugador tiene
 	setarray .@items$[1], "Banana", "Apple", "Cacao";
