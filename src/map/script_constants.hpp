@@ -8778,6 +8778,7 @@
 	export_constant_npc(JT_4_OZRO_MALETA_VIOLETA);
 	export_constant_npc(JT_4_OZRO_MALETA_GRIS);
 	export_constant_npc(JT_4_OZRO_MALETA_MARRON);
+	export_constant_npc(JT_4_OZRO_MAURO);
 	export_constant_npc(JT_4_F_VACATION_MIRIAM);
 	export_constant_npc(JT_1_CLB_DT_HICCUP);
 	export_constant_npc(JT_1_CLB_DT_ASTRID);

@@ -1,0 +1,150 @@
+//===== OzRo ================================================
+//= Mauro - seminarista en Prontera
+//= prontera 238,313, suroeste
+//= Empty Bottle + 1000z -> Holy Water, hasta 100 por vez
+//= Enviado por el padre Vomars
+//= View: 4_OZRO_MAURO (19989) sprite ozro_mauro
+//= Cutin: ozro_mauro
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+prontera,238,313,3	script	Seminarista	4_OZRO_MAURO,{
+	disable_items;
+
+	cutin "ozro_mauro",2;
+	mes "[Mauro]";
+	mes "La paz sea contigo.";
+	mes "Soy Mauro, seminarista de la iglesia.";
+	next;
+	mes "[Mauro]";
+	mes "El padre Vomars me mandó aquí,";
+	mes "a las puertas del santuario.";
+	mes "Bendigo agua para quien vive";
+	mes "o viaja por Rune-Midgarts.";
+	next;
+	mes "[Mauro]";
+	mes "Si traes una Empty Bottle,";
+	mes "la lleno de Holy Water.";
+	mes "La ofrenda es de 1.000 zeny";
+	mes "por cada botella.";
+	mes "Puedo bendecir hasta cien";
+	mes "de una sola vez.";
+	next;
+
+	.@start = prompt("Bendice mis botellas.:Ahora no.");
+	if (.@start == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@start == 2) {
+		mes "[Mauro]";
+		mes "Cuando lo necesites, aquí estaré.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	.@have = countitem(713);
+	if (.@have < 1) {
+		mes "[Mauro]";
+		mes "No traes ninguna Empty Bottle.";
+		mes "Sin el frasco no puedo entregarte el agua.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	.@max = (.@have > 100) ? 100 : .@have;
+
+	mes "[Mauro]";
+	if (.@have == 1)
+		mes "Tienes una Empty Bottle.";
+	else
+		mes "Tienes " + .@have + " Empty Bottle.";
+	if (.@have > 100)
+		mes "De una vez puedo con cien.";
+	mes "¿Cuántas quieres que bendiga?";
+	next;
+	.@ok = input(.@n, 1, .@max);
+	if (.@ok != 0 || .@n < 1 || .@n > .@max) {
+		mes "[Mauro]";
+		mes "Dime un número entre 1 y " + .@max + ".";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	.@cost = .@n * 1000;
+
+	mes "[Mauro]";
+	if (.@n == 1)
+		mes "Será una Holy Water.";
+	else
+		mes "Serán " + .@n + " Holy Water.";
+	if (.@n == 1)
+		mes "Tomo una Empty Bottle";
+	else
+		mes "Tomo " + .@n + " Empty Bottle";
+	mes "y " + F_InsertComma(.@cost) + " zeny.";
+	mes "¿Seguimos?";
+	next;
+	.@go = prompt("Sí, por favor.:Mejor no.");
+	if (.@go == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@go == 2) {
+		mes "[Mauro]";
+		mes "Como quieras.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	if (countitem(713) < .@n) {
+		mes "[Mauro]";
+		mes "Esas botellas ya no están.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	if (Zeny < .@cost) {
+		mes "[Mauro]";
+		mes "La ofrenda es de " + F_InsertComma(.@cost) + " zeny.";
+		mes "Vuelve cuando puedas cubrirla.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	if (countitem(523) > 30000 - .@n) {
+		mes "[Mauro]";
+		mes "No te caben más Holy Water.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	delitem 713, .@n;
+	Zeny -= .@cost;
+	if (!checkweight(523, .@n)) {
+		getitem 713, .@n;
+		Zeny += .@cost;
+		mes "[Mauro]";
+		mes "Vas demasiado cargado.";
+		mes "Aligera el peso y vuelve.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	getitem 523, .@n;
+	specialeffect2 EF_BLESSING;
+	mes "[Mauro]";
+	if (.@n == 1)
+		mes "Listo. Que esta agua te acompañe.";
+	else
+		mes "Listo. Que estas aguas te acompañen.";
+	close2;
+	cutin "",255;
+	end;
+}
