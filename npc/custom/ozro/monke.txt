@@ -4,8 +4,10 @@ by Ozcodex (modificado)
 ===========================================================
 Description:
 Exchanges Banana, Apple, or Cacao for random fruits.
-Bajo cierta probabilidad, toma TODOS los items del inventario
-y devuelve Strawberry con variación +5% / -3%.
+The monkey takes a random amount between 1 and what the
+player has. Reward quantity follows NPC buy value, with
+a small variance, so the trade stays near the same price.
+On a rare roll, it grabs every fruit and pays in Strawberries.
 ===========================================================
 Compatibility:
 Optimised for rAthena emulator.
@@ -14,23 +16,24 @@ Changelog:
 v1.0 - First version.
 v2.0 - Improved logic with better interaction flow.
 v3.0 - Added "all items" mode with Strawberry reward (+5%/-3%).
+v4.0 - Take 1..held amount; payout by commercial value.
 =========================================================*/
 
 prt_fild03,203,41,3	script	Macaco	YOYO,{
-	
+
 	/*-----------------------------------------------------
 	Script Variables
 	-----------------------------------------------------*/
 	.@has_banana = countitem("Banana");
 	.@has_apple = countitem("Apple");
 	.@has_cacao = countitem("Cacao");
-	
+
 	mes .npc_name$;
 	mes "hoo hoo uuh uuh";
 	mes "uuh ooh huu oo uuh";
 	mes "* sonidos aleatorios de macaco *";
 	next;
-	
+
 	// Verificar si el jugador tiene items
 	if (.@has_banana == 0 && .@has_apple == 0 && .@has_cacao == 0) {
 		mes .npc_name$;
@@ -38,69 +41,53 @@ prt_fild03,203,41,3	script	Macaco	YOYO,{
 		mes "eek eek... uuh uuh";
 		close;
 	}
-	
+
 	// =====================================================
-	// NUEVO: Probabilidad de agarrar TODOS los items
+	// Probabilidad de agarrar TODOS los items
 	// =====================================================
 	set .@all_items_chance, rand(1, 100);
-	
+
 	if (.@all_items_chance <= 15) { // 15% de probabilidad
-		// Calcular total de frutas que tiene el jugador
 		set .@total_fruits, .@has_banana + .@has_apple + .@has_cacao;
-		
+		set .@value, (.@has_banana * .banana_price) + (.@has_apple * .apple_price) + (.@has_cacao * .cacao_price);
+
 		mes .npc_name$;
 		mes "* el macaco se vuelve loco y agarra TODAS tus frutas *";
 		mes "OOH OOH UUH UUH AAAH!";
 		next;
-		
-		// Eliminar todos los items
+
 		if (.@has_banana > 0) delitem "Banana", .@has_banana;
 		if (.@has_apple > 0)  delitem "Apple", .@has_apple;
 		if (.@has_cacao > 0)  delitem "Cacao", .@has_cacao;
-		
+
 		mes .npc_name$;
 		mes "* mastica felizmente " + .@total_fruits + " frutas *";
 		mes "ooh ooh... uh uh";
 		next;
-		
-		// Calcular recompensa: variación entre -3% y +5%
-		// rand(-3, 5) da un porcentaje entre -3 y +5
-		set .@percent, rand(-3, 5);
-		// Calcular cantidad: total * (100 + percent) / 100
-		set .@reward_amount, (.@total_fruits * (100 + .@percent)) / 100;
-		
-		// Asegurar mínimo 1
-		if (.@reward_amount < 1) set .@reward_amount, 1;
-		
-		set .@reward_plural$, (.@reward_amount == 1) ? "" : "s";
-		
-		mes .npc_name$;
-		mes "* te ofrece " + .@reward_amount + " Strawberry" + .@reward_plural$ + " *";
-		mes "ooh ooh... uh uh";
-		
-		getitem "Strawberry", .@reward_amount;
+
+		callsub S_GiveReward, .@value, "Strawberry";
 		close;
 	}
-	
+
 	// =====================================================
-	// Lógica original (intercambio normal)
+	// Intercambio normal
 	// =====================================================
-	
+
 	// El macaco elige una fruta aleatoria que el jugador tiene
 	setarray .@items$[1], "Banana", "Apple", "Cacao";
 	setarray .@has_item[1], .@has_banana, .@has_apple, .@has_cacao;
-	
+	setarray .@item_price[1], .banana_price, .apple_price, .cacao_price;
+
 	set .@available_items, 0;
 	setarray .@available_idx[0], 0, 0, 0;
-	
+
 	for (set .@i, 1; .@i <= 3; set .@i, .@i + 1) {
 		if (.@has_item[.@i] > 0) {
 			set .@available_items, .@available_items + 1;
 			setarray .@available_idx[.@available_items], .@i;
 		}
 	}
-	
-	// El macaco elige aleatoriamente una de las frutas disponibles
+
 	if (.@available_items == 1) {
 		set .@selected_idx, .@available_idx[1];
 	} else {
@@ -108,57 +95,47 @@ prt_fild03,203,41,3	script	Macaco	YOYO,{
 	}
 	set .@item_name$, .@items$[.@selected_idx];
 	set .@item_count, .@has_item[.@selected_idx];
-	
-	// El macaco mira la fruta fijamente
+	set .@taken_price, .@item_price[.@selected_idx];
+
 	setarray .@verbs$[0], "fijamente", "sabrosamente", "gustosamente", "atentamente", "codiciadamente", "apetitosamente", "intensamente", "hipnóticamente";
 	set .@verb_idx, rand(0, 7);
 	set .@verb$, .@verbs$[.@verb_idx];
-	
+
 	mes .npc_name$;
 	mes "* mira " + .@verb$ + " tu " + .@item_name$ + " *";
 	mes "uuh uuh... ooh ooh!";
 	next;
-	
-	// Usuario decide si ofrecerla
+
 	mes .npc_name$;
 	mes "El macaco quiere tu " + .@item_name$ + ".";
 	mes "¿Qué haces?";
 	set .@player_choice, select("Ofrecerle tu " + .@item_name$, "Cambiar de idea");
-	
+
 	if (.@player_choice == 2) {
 		mes "* se aleja molesto *";
 		mes "eeek eeek!";
 		close;
 	}
-	
-	// El usuario ofrece la fruta
+
 	next;
 	mes .npc_name$;
 	mes "Le muestras tu " + .@item_name$ + " al macaco";
 	next;
-	
-	// Seleccionar cantidad aleatoria (1-20)
-	set .@amount_offered, rand(1, 20);
-	
-	// Asegurar que no se quita mas de lo que el jugador tiene
-	if (.@amount_offered > .@item_count) {
-		set .@amount_offered, .@item_count;
-	}
-	
-	// Variable para plural
+
+	// Toma entre 1 y todo lo que el jugador tiene de esa fruta
+	set .@amount_offered, rand(1, .@item_count);
+
 	set .@plural$, (.@amount_offered == 1) ? "" : "s";
-	
+
 	mes .npc_name$;
 	mes "* arranca ferozmente " + .@amount_offered + " " + .@item_name$ + .@plural$ + " de tu mano *";
-	
+
 	delitem .@item_name$, .@amount_offered;
 	next;
-	
-	// Decisión aleatoria: intercambiar o lanzar excremento
+
 	set .@refuse_chance, rand(1, 100);
-	
+
 	if (.@refuse_chance <= 10) {
-		// 10% de probabilidad de rehusarse
 		mes .npc_name$;
 		mes "* el macaco te mira feo *";
 		mes "AAAH AAAH EEEK!";
@@ -169,41 +146,73 @@ prt_fild03,203,41,3	script	Macaco	YOYO,{
 		mes "* el macaco se burla de ti *";
 		close;
 	}
-	
-	// Intercambio exitoso
+
 	mes .npc_name$;
 	mes "* el macaco salta de alegría *";
 	mes "OOH OOH UUH UUH!";
 	next;
-	
-	// Calcular cantidad de recompensa (alrededor de lo que se dio, pero variable)
-	set .@variance, rand(-5, 5); // Varianza entre -5 y +5
-	set .@reward_amount, .@amount_offered + .@variance;
-	
-	if (.@reward_amount < 2) set .@reward_amount, 2;
-	if (.@reward_amount > 30) set .@reward_amount, 30;
-	
-	// Elegir fruta aleatoria de recompensa
+
 	setarray .@reward_items$[0], "Strawberry", "Grape", "Lemon";
 	set .@reward_idx, rand(0, 2);
 	set .@reward_item$, .@reward_items$[.@reward_idx];
-	
-	// Variable para plural de recompensa
+	set .@value, .@amount_offered * .@taken_price;
+
+	callsub S_GiveReward, .@value, .@reward_item$;
+	close;
+
+
+	/*-----------------------------------------------------
+	Paga frutas segun el valor comercial de lo que tomo.
+	Variacion de -10% a +10%. El resto fraccionario se
+	resuelve al azar para no redondear siempre hacia arriba.
+	-----------------------------------------------------*/
+S_GiveReward:
+	set .@value, getarg(0);
+	set .@reward_item$, getarg(1);
+	set .@reward_price, getiteminfo(.@reward_item$, ITEMINFO_BUY);
+
+	if (.@reward_price < 1) {
+		mes .npc_name$;
+		mes "* busca frutas y no encuentra nada *";
+		mes "eek...";
+		return;
+	}
+
+	set .@percent, rand(-10, 10);
+	set .@payout, (.@value * (100 + .@percent)) / 100;
+	if (.@payout < 0)
+		set .@payout, 0;
+
+	set .@reward_amount, .@payout / .@reward_price;
+	set .@remainder, .@payout % .@reward_price;
+	if (.@remainder > 0 && rand(1, .@reward_price) <= .@remainder)
+		set .@reward_amount, .@reward_amount + 1;
+
+	if (.@reward_amount < 1) {
+		mes .npc_name$;
+		mes "* se come las frutas y se va tan campante *";
+		mes "ooh ooh... uh uh";
+		return;
+	}
+
 	set .@reward_plural$, (.@reward_amount == 1) ? "" : "s";
-	
+
 	mes .npc_name$;
 	mes "* mastica felizmente y te ofrece " + .@reward_amount + " " + .@reward_item$ + .@reward_plural$ + " *";
 	mes "ooh ooh... uh uh";
-	
+
 	getitem .@reward_item$, .@reward_amount;
-	close;
-	
-	
+	return;
+
+
 	/*-----------------------------------------------------
 	Configuration
 	-----------------------------------------------------*/
 	OnInit:
 		.npc_name$ = "[^0000FFMacaco^000000]";
+		.banana_price = getiteminfo("Banana", ITEMINFO_BUY);
+		.apple_price = getiteminfo("Apple", ITEMINFO_BUY);
+		.cacao_price = getiteminfo("Cacao", ITEMINFO_BUY);
 		end;
-	
+
 }
