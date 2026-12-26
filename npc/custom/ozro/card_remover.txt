@@ -1,17 +1,10 @@
-//===== rAthena Script =======================================
-//= Card Removal NPC
-//===== By: ==================================================
-//= TyrNemesis^
-//===== Current Version: =====================================
-//= 1.2a
-//===== Compatible With: =====================================
-//= rAthena Project
-//===== Description: =========================================
-//= Removes cards from equipped items.
-//===== Additional Comments: =================================
-//= 1.0 First version. [TyrNemesis^]
-//= 1.2 Optimized and fixed getequipname menu. [Kisuka]
-//= 1.2a Added 'disable_items' command. [Euphy]
+//===== OzRo ================================================
+//= Vieja Anciana - removedora de cartas
+//= Prontera interior (prt_in 28,73)
+//= Ritual de siempre: puede fallar. Ritual seguro: no falla,
+//= pide 2 monedas de oro ademas del zeny y los materiales.
+//= Encoding: Latin-1 (ISO-8859-1)
+//= Original: TyrNemesis^, Kisuka, Euphy
 //============================================================
 
 prt_in,28,73,4	script	Vieja Anciana#eAcustom	78,{
@@ -19,6 +12,8 @@ prt_in,28,73,4	script	Vieja Anciana#eAcustom	78,{
 	set .zenycost,200000;    // costo base de los servicios removedor de cartas (en Zeny)
 	set .percardcost,25000;  // costo por carta de los servicios removedor de cartas (en Zeny)
 	set .faildestroy,1;      // el removedor de cartas debe tener chance de fallar y destruir items? (1=si, 0=no)
+	set .goldcost,2;         // monedas de oro del ritual seguro
+	set .goldid,35002;       // Moneda de Oro OzRo
 
 	disable_items;
 	mes "[Vieja Anciana]";
@@ -51,6 +46,7 @@ prt_in,28,73,4	script	Vieja Anciana#eAcustom	78,{
 			close;
 		}
 		set .@cardcount,getequipcardcnt(.@part);
+		set .@zeny,.zenycost+(.@cardcount * .percardcost);
 		
 		if (!checkweight(1202,(.@cardcount+1))) { 
 			mes "^3355FFUn momento!";
@@ -62,37 +58,82 @@ prt_in,28,73,4	script	Vieja Anciana#eAcustom	78,{
 			close;
 		}
 		mes "[Vieja Anciana]";
-		mes "Este item tiene " + .@cardcount + " cartas compuestas en el. Para realizar mi magia, necesitare " + (.zenycost+(.@cardcount * .percardcost)) + " zeny, una ^0000FFMigaja de Estrella^000000, y una ^0000FFPiedra Preciosa Amarilla^000000.";
+		mes "Este item tiene " + .@cardcount + " cartas compuestas en el. El ritual de siempre pide " + .@zeny + " zeny, una ^0000FFMigaja de Estrella^000000 y una ^0000FFPiedra Preciosa Amarilla^000000.";
 		next;
-		if(select("Muy bien. Hazlo.:Mejor no.") == 2) {
+		mes "[Vieja Anciana]";
+		mes "Hay otro camino, mas caro. Si cubres los gastos con " + .goldcost + " monedas de oro, el ritual no falla. El zeny y los materiales siguen igual.";
+		next;
+		set .@choice$, "Ritual de siempre.:Ritual seguro (" + .goldcost + " monedas de oro).:Mejor no.";
+		switch(select(.@choice$)) {
+		case 1:
+			set .@safe,0;
+			break;
+		case 2:
+			set .@safe,1;
+			break;
+		case 3:
 			mes "[Vieja Anciana]";
 			mes "Muy bien. Vuelve cuando busques mis servicios.";
 			close;
 		}
-		if((zeny < (.zenycost+(.@cardcount * .percardcost))) || (countitem(1000) < 1) || (countitem(715) < 1)) {
+		if((zeny < .@zeny) || (countitem(1000) < 1) || (countitem(715) < 1) || (.@safe && countitem(.goldid) < .goldcost)) {
 			mes "[Vieja Anciana]";
 			mes "No tienes todos los items que requiero para hacer mi magia, niño. Vuelve cuando los tengas.";
 			close;
 		}
-		mes "[Vieja Anciana]";
-		mes "Antes de comenzar, debo advertirte... este proceso podría fallar. Si fallo, podría destruir las cartas, el ítem o ambos. No otorgo reembolsos. Dicho esto, que es mas importante para ti: Las cartas, o el item?";
-		next;
-		switch(select("Cambié de opinión.:El ítem.:Las cartas.")) {
-		case 1:
+		if(.@safe) {
 			mes "[Vieja Anciana]";
-			mes "Muy bien. Vuelve cuando busques mis servicios.";
+			mes "Muy bien. Con esas monedas cubro los gastos, y esta vez no hay riesgo de fallo. ¿Comienzo?";
+			next;
+			if(select("Sí, comienza.:Mejor no.") == 2) {
+				mes "[Vieja Anciana]";
+				mes "Muy bien. Vuelve cuando busques mis servicios.";
+				close;
+			}
+		} else {
+			mes "[Vieja Anciana]";
+			mes "Antes de comenzar, debo advertirte... este proceso podría fallar. Si fallo, podría destruir las cartas, el ítem o ambos. No otorgo reembolsos. Dicho esto, que es mas importante para ti: Las cartas, o el item?";
+			next;
+			switch(select("Cambié de opinión.:El ítem.:Las cartas.")) {
+			case 1:
+				mes "[Vieja Anciana]";
+				mes "Muy bien. Vuelve cuando busques mis servicios.";
+				close;
+			case 2:
+				set .@failtype,1;
+				break;
+			case 3:
+				set .@failtype,2;
+			}
+		}
+		if(!getequipisequiped(.@part) || getequipcardcnt(.@part) != .@cardcount) {
+			mes "[Vieja Anciana]";
+			mes "Ese ítem ya no esta como lo vi. Vuelve cuando lo lleves puesto.";
 			close;
-		case 2:
-			set .@failtype,1;
-			break;
-		case 3:
-			set .@failtype,2;
+		}
+		if((zeny < .@zeny) || (countitem(1000) < 1) || (countitem(715) < 1) || (.@safe && countitem(.goldid) < .goldcost)) {
+			mes "[Vieja Anciana]";
+			mes "No tienes todos los items que requiero para hacer mi magia, niño. Vuelve cuando los tengas.";
+			close;
+		}
+		if (!checkweight(1202,(.@cardcount+1))) {
+			mes "[Vieja Anciana]";
+			mes "Vas demasiado cargado. Guarda tus cosas y vuelve.";
+			close;
 		}
 		mes "[Vieja Anciana]";
 		mes "Muy bien. Comenzare.";
-		set Zeny, Zeny - (.zenycost+(.@cardcount * .percardcost));
+		set Zeny, Zeny - .@zeny;
 		delitem 1000,1; //Stardust Crumb
 		delitem 715,1; //Yellow Gemstone
+		if(.@safe) {
+			delitem .goldid,.goldcost;
+			next;
+			successremovecards .@part;
+			mes "[Vieja Anciana]";
+			mes "El proceso fue un éxito. Aquí están tus cartas y tu ítem. Adiós.";
+			close;
+		}
 		
 		// Reemplaza las constantes en las siguientes 3 lineas con valores de chance de fallo definidos en refine_db.txt
 		// Primer valor = Chance de fallo total (item y cartas destruidas)
@@ -143,6 +184,9 @@ prt_in,28,73,4	script	Vieja Anciana#eAcustom	78,{
 	case 2:
 		mes "[Vieja Anciana]";
 		mes "Cobro una tarifa fija de "+callfunc("F_InsertComma",.zenycost)+" zeny, más "+callfunc("F_InsertComma",.percardcost)+" zeny por cada carta que remuevo del ítem. Ademas, necesito un Star Crumb y un Yellow Gemstone para hacer mi magia.";
+		next;
+		mes "[Vieja Anciana]";
+		mes "Si no quieres arriesgar el ítem ni las cartas, el ritual seguro pide ademas " + .goldcost + " monedas de oro. Ese no falla.";
 		close;
 	case 3:
 		mes "[Vieja Anciana]";
