@@ -1,6 +1,7 @@
 //===== rAthena Script =======================================
 //= Hall of Abyss - Core Scripts
 //= Dialogo jugable: espanol neutro latinoamericano (tuteo).
+//= OzRo: anuncios globales silenciados; WoE suspendida.
 //===== By: ==================================================
 //= Euphy
 //===== Current Version: =====================================
@@ -326,7 +327,8 @@ OnCalculate:
 	}
 	end;
 OnInvest_start:
-	announce "De ahora en adelante, vamos a iniciar las inversiones para conectar la 'Puerta del Abismo' en las áreas WOE: Valkyrie Realm, Greenwood Lake, Luina, Britoniah.",bc_all,0xFF0000; //FW_NORMAL 10
+	// OzRo: WoE suspendida
+	// announce "De ahora en adelante, vamos a iniciar las inversiones para conectar la 'Puerta del Abismo' en las áreas WOE: Valkyrie Realm, Greenwood Lake, Luina, Britoniah.",bc_all,0xFF0000; //FW_NORMAL 10
 	set $fund_prt01,0;
 	set $fund_prt02,0;
 	set $fund_prt03,0;
@@ -350,12 +352,14 @@ OnInvest_start:
 	donpcevent "Investment_total#fund00::OnEnable";
 	end;
 OnInvest_stop:
-	announce "Hemos terminado las inversiones para conectar la 'Puerta del Abismo'.",bc_all,0xFF0000; //FW_NORMAL 10
+	// OzRo: WoE suspendida
+	// announce "Hemos terminado las inversiones para conectar la 'Puerta del Abismo'.",bc_all,0xFF0000; //FW_NORMAL 10
 	donpcevent "Investment_total#fund00::OnReset";
 	donpcevent "#fund_master::OnCalculate_Election";
 	end;
 OnResult:
-	announce "Tenemos los resultados de las inversiones para la 'Puerta del Abismo'. Puedes consultarlo a través del Tablero de Estado de Inversiones en cada área WOE.",bc_all,0xFF0000; //FW_NORMAL 10
+	// OzRo: WoE suspendida
+	// announce "Tenemos los resultados de las inversiones para la 'Puerta del Abismo'. Puedes consultarlo a través del Tablero de Estado de Inversiones en cada área WOE.",bc_all,0xFF0000; //FW_NORMAL 10
 	if ($2011_agit_invest == 4) {
 		set $fund_prt01,0;
 		set $fund_prt02,0;
@@ -453,7 +457,8 @@ OnTimer3600000:
 			if ($agit_result_timer % 10 == 5 || $agit_result_timer % 10 == 0 || $agit_result_timer == 58) {
 				set $agit_result_notice, $agit_result_notice+1;
 				donpcevent "Investment_total#fund00::OnVarInit";
-				announce "No."+$agit_result_notice+"La declaración provisional ya está disponible. Puedes consultarlo a través del Tablero de Estado de Inversiones en cada área WOE.",bc_all,0xFF0000; //FW_NORMAL 10
+				// OzRo: WoE suspendida
+				// announce "No."+$agit_result_notice+"La declaración provisional ya está disponible. Puedes consultarlo a través del Tablero de Estado de Inversiones en cada área WOE.",bc_all,0xFF0000; //FW_NORMAL 10
 			}
 
 			donpcevent "Investment_total#fund00::OnTimerReset";
@@ -539,7 +544,8 @@ OnTimer60000:
 		set $agit_revoting_timer, $agit_revoting_timer+1;
 		donpcevent "Revoting Manager#Invest1::OnTimerReset";
 	} else if (.@revote == 30) {
-		announce "Gremio Mercader Pata de Gato: Ahora vamos a cerrar la votación adicional. Anunciaremos los resultados pronto.",bc_all,0xFF0000; //FW_NORMAL 10
+		// OzRo: WoE suspendida
+		// announce "Gremio Mercader Pata de Gato: Ahora vamos a cerrar la votación adicional. Anunciaremos los resultados pronto.",bc_all,0xFF0000; //FW_NORMAL 10
 		donpcevent "Revoting Manager#Invest2::OnDisable";
 		donpcevent "Revoting Manager#Invest1::OnEnable";
 		set $agit_revoting_timer, $agit_revoting_timer+1;
@@ -635,16 +641,20 @@ OnNotice_on:
 	initnpctimer;
 	end;
 OnTimer5000:
-	announce "Gremio Mercader Pata de Gato: Como ningún área WOE ha alcanzado el nivel máximo de inversión para conectar la 'Puerta del Abismo'...",bc_all,0xFF0000; //FW_NORMAL 10
+	// OzRo: WoE suspendida
+	// announce "Gremio Mercader Pata de Gato: Como ningún área WOE ha alcanzado el nivel máximo de inversión para conectar la 'Puerta del Abismo'...",bc_all,0xFF0000; //FW_NORMAL 10
 	end;
 OnTimer8000:
-	announce "Gremio Mercader Pata de Gato: Estábamos a punto de conectar la 'Puerta del Abismo' con el área WOE en la que se invirtió más.",bc_all,0xFF0000; //FW_NORMAL 10
+	// OzRo: WoE suspendida
+	// announce "Gremio Mercader Pata de Gato: Estábamos a punto de conectar la 'Puerta del Abismo' con el área WOE en la que se invirtió más.",bc_all,0xFF0000; //FW_NORMAL 10
 	end;
 OnTimer11000:
-	announce "Gremio Mercader Pata de Gato: Sin embargo, hubo áreas que invirtieron la misma cantidad. Así que los someteremos a votación.",bc_all,0xFF0000; //FW_NORMAL 10
+	// OzRo: WoE suspendida
+	// announce "Gremio Mercader Pata de Gato: Sin embargo, hubo áreas que invirtieron la misma cantidad. Así que los someteremos a votación.",bc_all,0xFF0000; //FW_NORMAL 10
 	end;
 OnTimer14000:
-	announce "Gremio Mercader Pata de Gato: Los votos adicionales estarán disponibles durante 30 minutos. Puedes votar en Valkyrie Realm.",bc_all,0xFF0000; //FW_NORMAL 10
+	// OzRo: WoE suspendida
+	// announce "Gremio Mercader Pata de Gato: Los votos adicionales estarán disponibles durante 30 minutos. Puedes votar en Valkyrie Realm.",bc_all,0xFF0000; //FW_NORMAL 10
 	end;
 OnTimer20000:
 	explode(.@candidates$, callsub(OnGetCandidates, $2011_agit_invest),"|");
@@ -658,7 +668,8 @@ OnTimer20000:
 		else if (.@candidates$[.@i] == "prt")
 			set .@choices$[.@i],"Valkyrie Realm";
 	}
-	announce "Gremio Mercader Pata de Gato: Los candidatos para la votación adicional son..."+implode(.@choices$,"vs.")+".",bc_all,0xFF0000; //FW_NORMAL 10
+	// OzRo: WoE suspendida
+	// announce "Gremio Mercader Pata de Gato: Los candidatos para la votación adicional son..."+implode(.@choices$,"vs.")+".",bc_all,0xFF0000; //FW_NORMAL 10
 	set $fund_prt_extra,0;
 	set $fund_pay_extra,0;
 	set $fund_gef_extra,0;
