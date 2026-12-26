@@ -1,0 +1,184 @@
+//===== OzRo ================================================
+//= Intro Remote Island
+//= Lumin, acólita y marinero. Sin academia.
+//= Quest 70403: 2 Wood (6008) de Willow 35013
+//= Lumin: 5 Novice Potion (569), una vez
+//= Acólita: heal, espera 180 s
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+//== Lumin ===================================================
+int_land,73,100,3	script	Lumin	4_M_NOV_RUMIN,{
+	cutin "nov_lumin01",0;
+
+	if (isbegin_quest(70403) == 2) {
+		mes "[Lumin]";
+		mes ".....";
+		mes "Que te vaya bien.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	if (ozro_isla_lumin) {
+		mes "[Lumin]";
+		mes ".....";
+		mes "Los sauces. La madera.";
+		mes "El marinero espera al suroeste.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	mes "[Lumin]";
+	mes ".............";
+	mes "..?";
+	next;
+	mes "[Lumin]";
+	mes "No recuerdo cómo llegué aquí.";
+	mes "El capitán me llamó Lumin.";
+	next;
+	mes "[Lumin]";
+	mes "La tormenta partió el barco.";
+	mes "Casi todos llegamos a esta isla.";
+	next;
+	mes "[Lumin]";
+	mes "Hay otro casco al suroeste.";
+	mes "Todavía no puede zarpar.";
+	next;
+	mes "[Lumin]";
+	mes "Toma estas pociones.";
+	mes "Los Porings de aquí sueltan";
+	mes "manzanas y hierbas rojas.";
+	next;
+	mes "[Lumin]";
+	mes "Los sauces tienen madera.";
+	mes "El marinero la necesita.";
+	next;
+
+	if (!checkweight(569,5)) {
+		mes "[Lumin]";
+		mes "Llevas demasiado peso.";
+		mes "Deja espacio y vuelve.";
+		close2;
+		cutin "",255;
+		end;
+	}
+
+	getitem 569,5;
+	setquest 70403;
+	ozro_isla_lumin = 1;
+	mes "[Lumin]";
+	mes "Cinco. Úsalas si te hieren.";
+	close2;
+	cutin "",255;
+	end;
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(70403) == 0" );
+	end;
+}
+
+int_land01,73,100,3	duplicate(Lumin)	Lumin#01	4_M_NOV_RUMIN
+int_land02,73,100,3	duplicate(Lumin)	Lumin#02	4_M_NOV_RUMIN
+int_land03,73,100,3	duplicate(Lumin)	Lumin#03	4_M_NOV_RUMIN
+int_land04,73,100,3	duplicate(Lumin)	Lumin#04	4_M_NOV_RUMIN
+
+//== Acólita =================================================
+int_land,80,99,3	script	Acólita	4_F_ACOLYTE,{
+	if (ozro_isla_heal > gettimetick(2)) {
+		mes "[Acólita]";
+		mes "Todavía estoy reuniendo";
+		mes "la plegaria.";
+		mes "Descansa un poco y vuelve.";
+		close;
+	}
+
+	mes "[Acólita]";
+	mes "Que la luz te acompañe.";
+	mes "Si los sauces te hirieron,";
+	mes "puedo curarte.";
+	next;
+	specialeffect2 EF_HEAL2;
+	percentheal 100,100;
+	ozro_isla_heal = gettimetick(2) + 180;
+	mes "[Acólita]";
+	mes "Ya estás mejor.";
+	mes "Ve con cuidado.";
+	close;
+}
+
+int_land01,80,99,3	duplicate(Acólita)	Acólita#01	4_F_ACOLYTE
+int_land02,80,99,3	duplicate(Acólita)	Acólita#02	4_F_ACOLYTE
+int_land03,80,99,3	duplicate(Acólita)	Acólita#03	4_F_ACOLYTE
+int_land04,80,99,3	duplicate(Acólita)	Acólita#04	4_F_ACOLYTE
+
+//== Marinero ================================================
+int_land,58,69,5	script	Marinero	4W_SAILOR,{
+	if (isbegin_quest(70403) == 2) {
+		mes "[Marinero]";
+		mes "El casco ya está listo.";
+		next;
+		.@go = prompt("Zarpar a Izlude.:Quedarme un rato.");
+		if (.@go == 255 || .@go == 2) {
+			mes "[Marinero]";
+			mes "Aquí estaré.";
+			close;
+		}
+		callsub S_Sail;
+		end;
+	}
+
+	if (isbegin_quest(70403) == 0) {
+		mes "[Marinero]";
+		mes "Todavía no zarpamos.";
+		mes "Habla con Lumin, junto al";
+		mes "desembarco. Él te explica.";
+		close;
+	}
+
+	if (countitem(6008) < 2) {
+		mes "[Marinero]";
+		mes "El casco necesita madera.";
+		mes "Los sauces de la isla la";
+		mes "sueltan. Tráeme 2.";
+		close;
+	}
+
+	delitem 6008,2;
+	completequest 70403;
+	mes "[Marinero]";
+	mes "Con esto alcanza.";
+	mes "El barco ya puede salir.";
+	next;
+	.@go = prompt("Zarpar a Izlude.:Quedarme un rato.");
+	if (.@go == 255 || .@go == 2) {
+		mes "[Marinero]";
+		mes "Aquí estaré.";
+		close;
+	}
+	callsub S_Sail;
+	end;
+
+S_Sail:
+	mes "[Marinero]";
+	mes "Rumbo a Izlude.";
+	close2;
+	.@dest$ = "izlude";
+	if (strnpcinfo(3) == "int_land01") .@dest$ = "izlude_a";
+	else if (strnpcinfo(3) == "int_land02") .@dest$ = "izlude_b";
+	else if (strnpcinfo(3) == "int_land03") .@dest$ = "izlude_c";
+	else if (strnpcinfo(3) == "int_land04") .@dest$ = "izlude_d";
+	warp .@dest$,196,209;
+	savepoint .@dest$,128,142,1,1;
+	return;
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(70403) == 1" );
+	end;
+}
+
+int_land01,58,69,5	duplicate(Marinero)	Marinero#01	4W_SAILOR
+int_land02,58,69,5	duplicate(Marinero)	Marinero#02	4W_SAILOR
+int_land03,58,69,5	duplicate(Marinero)	Marinero#03	4W_SAILOR
+int_land04,58,69,5	duplicate(Marinero)	Marinero#04	4W_SAILOR
