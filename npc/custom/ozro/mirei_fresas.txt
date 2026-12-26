@@ -1,0 +1,74 @@
+//===== OzRo ================================================
+//= Mirei - arquera de Payon, pastel gigante de fresas
+//= pay_arche 105,112
+//= Quest 70402: 100 Spore, 100 Boa, 100 Yoyo + 1000 Strawberry
+//= Recompensa: Strawberry Hat (18589), una vez
+//= Sprite: arquera con Strawberry Hat (mob 35012 / mob_avail)
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+pay_arche,105,112,4	script	Mirei	35012,{
+	mes "[Mirei]";
+	if (ozro_mirei_hat) {
+		mes "El pastel ya está en el horno. Todavía huele a fresa por toda la aldea.";
+		mes "Si ves al macaco de los monjes, no le robes las frutas. Bastante hizo.";
+		close;
+	}
+
+	if (checkquest(70402) == -1) {
+		mes "¿Tú también vienes por el pastel? Todavía no. Me faltan fresas. Muchas.";
+		next;
+		mes "[Mirei]";
+		mes "Quiero uno tan grande que se vea desde el palacio.";
+		mes "Las del mercado están tibias. Yo las quiero de bosque, de las que sueltan los Spore, las Boas y esos Yoyo ladrones.";
+		next;
+		mes "[Mirei]";
+		mes "Caza 100 Spore, 100 Boa y 100 Yoyo.";
+		mes "Y tráeme 1000 fresas. Sin eso no hay sombrero ni pastel.";
+		next;
+		mes "[Mirei]";
+		mes "Ah, y si te faltan fresas... cerca de la aldea de los monjes, en los campos de Prontera, hay un macaco.";
+		mes "Cambia frutas por frutas. A veces se pone generoso y suelta fresas.";
+		next;
+		if (select("Te ayudo:Ahora no") == 2) {
+			mes "[Mirei]";
+			mes "Como quieras. El horno espera.";
+			close;
+		}
+		setquest 70402;
+		mes "[Mirei]";
+		mes "Bien. Spore y Boas andan por los bosques de Payon. Los Yoyo, por esos campos de Prontera.";
+		mes "No vuelvas con las manos vacías.";
+		close;
+	}
+
+	.@spore = checkquest(70402, HUNTING);
+	.@fresas = countitem(578);
+	mes "¿Cómo va la caza? El horno no se enciende solo.";
+	mes "Fresas: " + .@fresas + " / 1000.";
+	next;
+
+	if (.@spore != 2 || .@fresas < 1000) {
+		mes "[Mirei]";
+		if (.@spore != 2)
+			mes "Todavía faltan Spore, Boas o Yoyo. Revisa el registro de la misión.";
+		if (.@fresas < 1000)
+			mes "Y las fresas no llegan a mil. El macaco de los monjes puede sacarte de apuro.";
+		close;
+	}
+
+	if (!checkweight(18589, 1)) {
+		mes "[Mirei]";
+		mes "Traes demasiado peso. Deja espacio y vuelve por el sombrero.";
+		close;
+	}
+
+	delitem 578, 1000;
+	getitem 18589, 1;
+	completequest 70402;
+	ozro_mirei_hat = 1;
+	mes "[Mirei]";
+	mes "¡Mil! Y la caza hecha. Toma este sombrero. Lo tejí entre tanda y tanda.";
+	mes "Ahora sí: el pastel más grande de Payon.";
+	close;
+}
