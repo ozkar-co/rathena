@@ -1842,7 +1842,7 @@ OnTouch:
 	if ($20110808_vko04 == 0) {
 		mes "Actualmente no hay ninguna trampa instalada. ¿Quieres instalar una trampa?";
 		next;
-		switch(select("Instala una trampa.:")) {
+		switch(select("Instala una trampa.:No la instales.")) {
 		case 1:
 			set .@reset_p, job_kagero_lp - 1;
 			set job_kagero_lp,1;
@@ -2010,7 +2010,7 @@ job_ko,127,125,4	script	Joe Leopardo Rojo#ko::Red Leopard Joe#ko	730,{
 		callsub L_Weapon,":";
 		end;
 	} else if (.@ko_test_03_1 == 1 && .@ko_test_03_2 == 0 && (.@ko_test_03_3 == 1 || .@ko_test_03_4 == 1) && .@ko_test_03_5 == 0) {
-		callsub L_Weapon,":Yes, I'm done.";
+		callsub L_Weapon,":Sí, ya terminé.";
 		if (countitem(13074)) {
 			mes "[Red Leopard Joe]";
 			mes "Hmm... Interesante... ¿Es una daga con forma de Kunai?";
@@ -2049,7 +2049,7 @@ job_ko,127,125,4	script	Joe Leopardo Rojo#ko::Red Leopard Joe#ko	730,{
 		mes "[Red Leopard Joe]";
 		mes "¿Obtuviste un resultado exitoso?";
 		next;
-		switch(select("Aún no.::De hecho...")) {
+		switch(select("Aún no.:Aquí está.:De hecho...")) {
 		case 1:
 			mes "[Red Leopard Joe]";
 			mes "Al principio no es fácil obtener un resultado satisfactorio.";
@@ -2187,7 +2187,7 @@ L_Weapon:
 	mes "[Red Leopard Joe]";
 	mes "¿Terminaste de hacer el prototipo de las nuevas armas?";
 	next;
-	switch(select("¿Herramientas de artesanía?:No tengo suficientes materiales.:¿Cómo esperas que haga un arma?")) {
+	switch(select("¿Herramientas de artesanía?:No tengo suficientes materiales.:¿Cómo esperas que haga un arma?" + getarg(0))) {
 	case 1:
 		specialeffect EF_GUIDEDATTACK,AREA,"Crafting Tools#ko_01";
 		mes "[Red Leopard Joe]";
@@ -2313,7 +2313,7 @@ job_ko,131,124,0	script	Herramientas de fabricación#ko_01::Crafting Tools#ko_01	
 	next;
 	mes "Lo siguiente es reafirmar el metal derretido vertiéndolo en un molde. ¿Qué forma de molde usarás?";
 	next;
-	switch(select(":Molde Shuriken")) {
+	switch(select("Molde de daga:Molde Shuriken")) {
 	case 1:
 		set .@weapon_who,0;
 		mes "Vertió el metal derretido en el molde de la daga.";
@@ -2333,7 +2333,7 @@ job_ko,131,124,0	script	Herramientas de fabricación#ko_01::Crafting Tools#ko_01	
 	while(1) {
 		mes "¿Y ahora qué?";
 		next;
-		if (callsub(L_ForgeWeapon,":Final Touches") == 0)
+		if (callsub(L_ForgeWeapon,":Toques finales") == 0)
 			break;
 	}
 	set .@boll_02, @job_ko_forge;
@@ -2383,7 +2383,7 @@ L_CheckMaterials:
 	return;
 
 L_ForgeWeapon:
-	set .@i, select("Muele el arma:Templar el arma");
+	set .@i, select("Muele el arma:Templar el arma" + getarg(0));
 	switch (.@i) {
 	case 1:
 		specialeffect2 EF_DETOXICATION;

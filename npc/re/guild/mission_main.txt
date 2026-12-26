@@ -57,7 +57,7 @@ function calcjobexp;
 	mes "Proporcionamos misiones y misiones diarias que puedes completar en la región de" + .region$[.@zoneid] + ".";
 	mes "Hay misiones diarias sencillas, así como misiones que debes completar únicamente durante las horas de asedio. Así que piénsalo~";
 	next;
-	switch(select("Conquistador")){
+	switch(select("Conquista de " + .region$[.@zoneid], "Misiones diarias de las mazmorras del gremio", "Sobre las misiones", "No lo necesito.")){
 		case 1: // Conquering.
 			.@gid = getcharid(2);
 			if(.@gid && is_guild_leader() == true){
@@ -86,7 +86,7 @@ function calcjobexp;
 						mes "Según ^4d4dffel número de fortalezas que tu gremio haya conquistado en este mismo momento,^000000 te daré una recompensa.";
 						mes "¿Quieres comprobarlo ahora mismo? Eres consciente de que ^4d4dffel número puede cambiar incluso mientras hablamosmos,^000000 ¿verdad?";
 						next;
-						if(select("Volveré más tarde.") == 1){
+						if(select("Volveré más tarde.:Comprobémoslo ahora mismo.") == 1){
 							mes .@npcname$;
 							mes "Bien. La vida se trata de sincronización.";
 							mes "Vuelve cuando más brille.";
@@ -179,7 +179,7 @@ function calcjobexp;
 					mes "¿Mmm? Parece que aún no has completado la misión...";
 					mes "¿Hay algún problema?";
 					next;
-					if(select("No.") == 1){
+					if(select("No.:Abandonar la misión.") == 1){
 						mes .@npcname$;
 						mes "No estoy seguro de cuánto tiempo podrás usar la mazmorra del gremio, pero buena suerte.";
 						close;
@@ -216,7 +216,7 @@ function calcjobexp;
 					else
 						mes "A cambio te daré puntos de experiencia.";
 					next;
-					if(select("Acéptalo.") == 1){
+					if(select("Acéptalo.:Recházalo.") == 1){
 						mes .@npcname$;
 						mes "La entrada a la mazmorra del gremio está restringida. Pero tampoco es que no puedas encontrar una manera de llegar allí.";
 						mes "Rezaré por tu éxito en la lucha contra esos monstruos.";

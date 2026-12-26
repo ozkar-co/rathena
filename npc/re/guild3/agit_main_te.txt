@@ -221,7 +221,7 @@ OnMyMobDead:
 		mes "Bienvenido. ^ff0000" + .@guildname$ + "^000000 Miembro.";
 		mes "La Corporación Kafra estará contigo a donde vayas.";
 		next;
-		switch( select("Usar Almacén") ) {
+		switch( select("Usar Almacén:Usar el servicio de teletransporte:Alquilar un Carrito:Cancelar") ) {
 		case 1:
 			if (getskilllv("NV_BASIC") > 5) {
 				mes "[Empleada Kafra]";
@@ -267,7 +267,7 @@ OnMyMobDead:
 				mes "cuesta 800 zeny. ¿Te";
 				mes "gustaría alquilar un Carrito?";
 				next;
-				if (select("Alquilar un Carrito") == 1) {
+				if (select("Alquilar un Carrito:Cancelar") == 1) {
 					if (Zeny < 800) {
 						mes "[Empleada Kafra]";
 						mes "Lo siento, pero";
@@ -352,7 +352,7 @@ function GuardianData;
 	mes "Bienvenido. Mi honorable maestro, ^ff0000"+strcharinfo(0)+"^000000...";
 	mes "Tu humilde servidor,"+strnpcinfo(1)+", está aquí para servirle.";
 	next;
-	switch( select("Información del castillo") ) {
+	switch( select("Información del castillo:Invertir en crecimiento comercial:Invertir en defensas del castillo:Invocar guardián:Contratar/despedir a un empleado Kafra:Ir a la habitación del Maestro") ) {
 	case 1:
 		.@economy_today = getcastledata(.@map$,CD_INVESTED_ECONOMY);
 		.@defense_today = getcastledata(.@map$,CD_INVESTED_DEFENSE);
@@ -401,7 +401,7 @@ function GuardianData;
 		mes .@npc_name$;
 		mes "¿Convocarás al guardián elegido? Se requieren 10,000 zeny para convocar a un Guardián.";
 		next;
-		if (select("Convocar") == 2) {
+		if (select("Convocar:Cancelar") == 2) {
 			mes .@npc_name$;
 			mes "Hice lo que ordenaste. Pero recuerde que si tiene dinero de sobra, será mejor configurarlo.";
 			close;
@@ -427,7 +427,7 @@ function GuardianData;
 		if (getcastledata(.@map$,CD_ENABLED_KAFRA) == 1) {
 			mes "Actualmente estamos contratando a un empleado Kafra... ¿Quieres despedir al empleado Kafra?";
 			next;
-			if (select("Fuego") == 2) {
+			if (select("Fuego:Cancelar") == 2) {
 				mes .@npc_name$;
 				mes "Ella trabajó duro en mi opinión. Fue una buena decisión conservarla.";
 				close;
@@ -436,7 +436,7 @@ function GuardianData;
 			mes "[ Empleada Kafra Contratada ]";
 			mes "Trabajé tan duro... ¿Cómo puede hacer eso, Maestro?... Por favor... Por favor reconsidere... Compruébelo de nuevo, Maestro... Por favor...";
 			next;
-			if (select("Fuego") == 2) {
+			if (select("Fuego:Cancelar") == 2) {
 				mes "[ Empleada Kafra Contratada ]";
 				mes "Trabajaré duro para ti... ¡Gracias!";
 				close3;
@@ -455,7 +455,7 @@ function GuardianData;
 		mes "¿Se comunicará con la oficina principal de kafra y contratará a un empleado para nuestro castillo?";
 		mes "^ff0000 Se requieren 10,000 zeny por sus servicios.";
 		next;
-		if (select("Contratar.") == 2) {
+		if (select("Contratar.:Cancelar") == 2) {
 			mes .@npc_name$;
 			mes "Hice lo que me ordenaste, pero algunos de nuestros miembros no estarán contentos. Será mejor contratar rápidamente a un empleado Kafra.";
 			close;
@@ -496,7 +496,7 @@ function GuardianData;
 		mes "Por favor asegúrese de recordar eso siempre, Maestro.";
 		mes "Entonces, para mejorar nuestro gremio, debes encontrar tiempo para recolectarlo.";
 		next;
-		switch( select("Ve a la habitación del Maestro.") ) {
+		switch( select("Ve a la habitación del Maestro.:Cancelar") ) {
 		case 1:
 			mes .@npc_name$;
 			mes "Te mostraré el camino secreto. Sígame, por favor.";
@@ -546,7 +546,7 @@ S_Invest:
 	else
 		mes "Has invertido una vez hoy... si deseas invertir una vez más, ^ff0000"+.@cost_invest+"Se necesitará ^000000 más zeny.";
 	next;
-	switch( select("Comprar") ) {
+	switch( select( "Invertir en "+ getarg(3) +".", "Cancelar" ) ) {
 	case 1:
 		mes .@npc_name$;
 		if (Zeny < .@cost_invest) {
@@ -710,7 +710,7 @@ OnSpawnGuardians:
 	mes " ";
 	mes "Hay una pequeña palanca. ¿La tiras?";
 	next;
-	if (select("Jalar.") == 1) {
+	if (select("Jalar.:No tires.") == 1) {
 		if (.@guild_id == getcharid(2)) {
 			.@npc_map$ = strnpcinfo(4);
 			if (compare( .@npc_map$,"te_alde" )) {
@@ -746,7 +746,7 @@ OnSpawnGuardians:
 	mes " ";
 	mes "Hay una pequeña palanca. ¿La tiras?";
 	next;
-	if ( select("Jalar.") == 1 ) {
+	if ( select("Jalar.:No tires.") == 1 ) {
 		.@map$ = strnpcinfo(4);
 		if (.@map$ == "te_aldecas1") setarray .@coord[0],218,176;
 		else if (.@map$ == "te_aldecas2") setarray .@coord[0],51,179;
@@ -1092,7 +1092,7 @@ function	script	F_flag_woe_TE	{
 		mes "Valientes...";
 		mes "¿Deseas volver a tu lugar de honor?";
 		next;
-		if (select("Regresa al castillo del gremio.") == 1) {
+		if (select("Regresa al castillo del gremio.:Salir.") == 1) {
 			if (jobcanentermap(.@castle$) == 0) {
 				mes "Las clases de trabajo terciario y los usuarios con niveles ampliados no pueden participar en Training Siege Battles.";
 				close;
@@ -1145,7 +1145,7 @@ prt_gld,1,4,0	script	#Enterance Button prt	CLEAR_NPC,{
 	}
 	mes "¿Qué quieres hacer con la deformación con destino a Gloria?";
 	next;
-	switch( select("Ábrelo") ) {
+	switch( select("Ábrelo:Ciérralo:Cancelar:Objeto de alquiler proporcionado") ) {
 	case 1:
 		mes "Abriendo la urdimbre.";
 		enablenpc "to_gloria";
@@ -1172,7 +1172,7 @@ alde_gld,1,4,0	script	#Enterance Button ald	CLEAR_NPC,{
 	}
 	mes "¿Qué quieres hacer con la deformación con destino a Kafragarten?";
 	next;
-	switch( select("Ábrelo") ) {
+	switch( select("Ábrelo:Ciérralo:Cancelar") ) {
 	case 1:
 		mes "Abriendo la urdimbre.";
 		enablenpc "to_kafragarten";
@@ -1196,7 +1196,7 @@ sec_in02,20,20,0	script	Guia de Prueba::Test Guide	CLEAR_NPC,{
 	}
 	mes "Proporcionamos los elementos materiales necesarios para probar TE.";
 	next;
-	switch( select("Materiales para Hervor") ) {
+	switch( select("Materiales para Hervor:Materiales para Jormungand") ) {
 	case 1:
 		getitem 6595,2;// Hammer_Of_Velund
 		getitem 6596,1;// Anvil_Of_Velund

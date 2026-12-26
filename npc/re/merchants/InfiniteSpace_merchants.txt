@@ -62,7 +62,7 @@ cmd_fild07,57,275,5	script	Tasador de Artefactos#pa0829_01::Artifact Appraiser#p
 	mes "[Aplausos de artefactos]";
 	mes "Elige el tipo de equipo que quieras comprar. Puedes comprar tantos como quieras, siempre y cuando tengas" + getitemname(.@stone_id) + ".";
 	next;
-	switch (select("Cancelarar:Armadores:")) {
+	switch (select("Cancelar:Armas:Armaduras")) {
 		case 1:
 			mes "[Aplausos de artefactos]";
 			mes "Por favor, vuelve cuando quieras.";
@@ -78,7 +78,7 @@ cmd_fild07,57,275,5	script	Tasador de Artefactos#pa0829_01::Artifact Appraiser#p
 			.@price = 50;
 			break;
 	}
-	.@menu$ = "Cancelarar:";
+	.@menu$ = "Cancelar:";
 	for (.@i = 0; .@i < getarraysize(.@equip_id); .@i++)
 		.@menu$ += getitemname(.@equip_id[.@i]) + ":";
 	.@s = select(.@menu$) - 1;
@@ -93,7 +93,7 @@ cmd_fild07,57,275,5	script	Tasador de Artefactos#pa0829_01::Artifact Appraiser#p
 			mes "[Aplausos de artefactos]";
 			mes "Necesitas ^0000FF" + .@price + "^000000 " + getitemname(.@stone_id) + " to purchase the " + getitemname(.@equip_id[.@s]) + "~";
 			next;
-			if (select("Cancelarar:Compra") == 1) {
+			if (select("Cancelar:Compra") == 1) {
 				mes "[Aplausos de artefactos]";
 				mes "Por favor, vuelve cuando quieras.";
 				close;
@@ -149,7 +149,7 @@ cmd_fild07,60,275,3	script	Mejorador Artefactos#pa0829_01::Artifact Enhancer#pa0
 			mes "[ Mejorador Artefactos]";
 			mes "Por favor seleccione el equipo que desea encantar.";
 			next;
-			switch (select("Cancelarar:Armadura:Zapatos:Gargo:Helm")) {
+			switch (select("Cancelar:Arma:Armadura:Zapatos:Prenda:Casco")) {
 				case 1:
 					mes "[ Mejorador Artefactos]";
 					mes "Entonces ven a visitarme cuando quieras encantar el equipo.";
@@ -252,7 +252,7 @@ cmd_fild07,60,275,3	script	Mejorador Artefactos#pa0829_01::Artifact Enhancer#pa0
 			mes "[ Mejorador Artefactos]";
 			mes "Por favor seleccione el equipo que desea encantar.";
 			next;
-			switch (select("Cancelarar:Armadura:Zapatos:Gargo:Helm")) {
+			switch (select("Cancelar:Arma:Armadura:Zapatos:Prenda:Casco")) {
 				case 1:
 					mes "[ Mejorador Artefactos]";
 					mes "Entonces ven a visitarme cuando quieras encantar el equipo.";

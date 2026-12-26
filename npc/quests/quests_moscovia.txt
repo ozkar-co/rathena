@@ -1681,7 +1681,7 @@ mosk_fild01,86,104,3	script	Extraño anciano#npc::Aged Stranger#npc	4_M_GUSLIMAN,
 	mes "O si quieres, puedo enviarte de vuelta.";
 	mes "al continente. ¿Qué será?";
 	next;
-	if(select("Mira alrededor. Vuelve al continente.") == 1) {
+	if(select("Mira alrededor.:Vuelve al continente.") == 1) {
 		mes "[Extraño anciano]";
 		mes "Bueno, bueno... Haz lo que quieras.";
 		mes "Si es así, descansaré.";
@@ -1892,7 +1892,7 @@ mosk_in,131,92,3	script	Zar Alexsay III#npc::Csar Alexsay III#npc	4_M_RUSKING,7,
 		mes "Nadie duda de ti.";
 		next;
 		if (countitem(7762) > 39) {
-			if(select("Enséñale los Pestles de Yaga. No hagas nada.") == 1) {
+			if(select("Enséñale los Pestles de Yaga.:No hagas nada.") == 1) {
 				mes "[" + strcharinfo(0) + "]";
 				mes "Sí, aquí estás.";
 				next;
@@ -2188,7 +2188,7 @@ mosk_in,131,92,3	script	Zar Alexsay III#npc::Csar Alexsay III#npc	4_M_RUSKING,7,
 			mes "instrumento. Tan misterioso... ¡Oye!";
 			mes "¿Puedes tocarlo?";
 			next;
-			if(select("Puedo jugar.") == 1) {
+			if(select("Puedo tocarlo.:No puedo tocarlo.") == 1) {
 				mes "[Zar Alexsay III]";
 				mes "¡Puedes jugarlo!";
 				mes "¡Bien, juega ahora mismo!";
@@ -2430,7 +2430,7 @@ OnTouch:
 	mes "Nadie duda de ti.";
 	next;
 	if (countitem(7762) > 39) {
-		if(select("Enséñale los Pestles de Yaga. No hagas nada.") == 1) {
+		if(select("Enséñale los Pestles de Yaga.:No hagas nada.") == 1) {
 			mes "[" + strcharinfo(0) + "]";
 			mes "Sí, aquí estás.";
 			next;
@@ -2608,7 +2608,7 @@ OnTouch:
 	mes "["+strcharinfo(0)+"]";
 	mes "¿Parar en la isla de ballenas?";
 	next;
-	if(select("Ve a Whale Island.") == 1) {
+	if(select("Ve a Whale Island.:Quédate aquí.") == 1) {
 		if (isequipped(2707)) {
 			soundeffect "mos_gusli2.wav",0;
 			mes "- Lentamente, tus manos están en la";
@@ -2771,7 +2771,7 @@ function	script	F_MOS_1	{
 	mes "[Anna]";
 	mes "Dios...............";
 	next;
-	if(select("Hable con ella.") == 2) {
+	if(select("Habla con ella.:Solo pasa de largo.") == 2) {
 		mes "[Gallina]";
 		mes "Me preocupa que esté haciendo problemas en algún lugar...";
 		close;
@@ -3506,7 +3506,7 @@ mosk_in,141,212,3	script	Dueño del bar#mos::Pub Owner#mos	4_M_RUSBALD,{
 		mes "Aunque Tú puede ser un aventurero experimentado, se ve tan joven.";
 		mes "Te recomiendo estas bebidas. ¿A cuál vas a tomar?";
 		next;
-		.@j = select("Leche - 1000z:Sticky  jugo de hierba - 1000z ¡Todos son caros!") - 1;
+		.@j = select("Leche - 1000z:Jugo de hierba pegajosa - 1000z:¡Todos son caros!") - 1;
 		if (.@j == 2) {
 			mes "[Dueño del bar]";
 			mes "Hahahaha, demasiado para ti eh baratoskate.";
@@ -3926,7 +3926,7 @@ mosk_in,211,259,5	script	Larissa#mos_01	4_F_RUSWOMAN2,{
 				mes "[Larissa]";
 				mes "¿Qué debo hacer con la harina de trigo?";
 				next;
-				switch(select("Apágalo. Pásalo a través de un tamiz.: Presiona con tu puño.")) {
+				switch(select("Dale la vuelta.:Pásala por un tamiz.:Presiónala con el puño.")) {
 					case 1:
 						mes "[Larissa]";
 						mes "¡Dios mío! ¿Qué estás haciendo ahora?";
@@ -3948,7 +3948,7 @@ mosk_in,211,259,5	script	Larissa#mos_01	4_F_RUSWOMAN2,{
 				mes "Y luego estoy agregando un huevo, leche y una poción blanca.";
 				mes "¿Qué sigue?";
 				next;
-				if(select("Mételo con gran velocidad. Haz lo mismo que ella dijo.") == 1) {
+				if(select("Revuélvelo muy rápido.:Haz lo mismo que ella dijo.") == 1) {
 					mes "[Larissa]";
 					mes "No, no tienes que hacerlo así. No subirá correctamente si lo mueves demasiado rápido.";
 				} else {
@@ -4297,7 +4297,7 @@ mosk_in,215,46,5	script	Baba Yaga, la Horrible::Baba Yaga, the Horrible	4_F_BABA
 			mes "Puedo usar la magia";
 			mes "impide que el invierno regrese. ¿Me ayudarás?";
 			next;
-			if(select("Vale, lo haré. No me gusta.") == 1) callsub S_BY_1;
+			if(select("Vale, lo haré.:No, no me gusta.") == 1) callsub S_BY_1;
 			mes "[Baba Yaga, la Horrible]";
 			mes "Heeeek,";
 			mes "Solo necesito un poco de ayuda .. Es muy poco.";
@@ -4329,7 +4329,7 @@ mosk_in,215,46,5	script	Baba Yaga, la Horrible::Baba Yaga, the Horrible	4_F_BABA
 		mes "No es mejor para ti.";
 		mes "¿que lastimarme?";
 		next;
-		if(select("Ok, dime la historia. Déjame pensar...") == 1) {
+		if(select("Ok, dime la historia.:Déjame pensar...") == 1) {
 			mes "[Baba Yaga, la Horrible]";
 			mes "Por supuesto, créeme.";
 			mes "Es tan complicado que no puedo";
@@ -4349,7 +4349,7 @@ mosk_in,215,46,5	script	Baba Yaga, la Horrible::Baba Yaga, the Horrible	4_F_BABA
 			mes "Puedo usar la magia";
 			mes "impide que el invierno regrese. ¿Me ayudarás?";
 			next;
-			if(select("Vale, lo haré. No me gusta.") == 1) callsub S_BY_1;
+			if(select("Vale, lo haré.:No, no me gusta.") == 1) callsub S_BY_1;
 			mes "[Baba Yaga, la Horrible]";
 			mes "Heeeeek,";
 			mes "Solo necesito un poco de ayuda .. Es muy poco.";
@@ -4373,7 +4373,7 @@ mosk_in,215,46,5	script	Baba Yaga, la Horrible::Baba Yaga, the Horrible	4_F_BABA
 		mes "[Baba Yaga, la Horrible]";
 		mes "¿Cambiaste de opinión?";
 		next;
-		if(select("Ok, vamos a intentarlo. - Déjame pensar más...") == 1) callsub S_BY_1;
+		if(select("Ok, vamos a intentarlo.:Déjame pensar más...") == 1) callsub S_BY_1;
 		mes "[Baba Yaga, la Horrible]";
 		mes "Piensas más...";
 		mes "¿Qué quieres de mí?";
@@ -4416,7 +4416,7 @@ mosk_in,215,46,5	script	Baba Yaga, la Horrible::Baba Yaga, the Horrible	4_F_BABA
 		mes "un pegamento, no, para lanzar un hechizo";
 		mes "10 Sticky Mucus...";
 		next;
-		if(select("¿Estás seguro? ¿Quieres que te mate?") == 1) {
+		if(select("...¿Estás seguro?:¿Un pegamento? ¡¿Quieres que te mate?!") == 1) {
 			mes "[Baba Yaga, la Horrible]";
 			mes "Sí, sí, estoy seguro. ¿Por qué no confías en mí?";
 			next;
@@ -5204,7 +5204,7 @@ mosk_in,221,43,0	script	#bowl	HIDDEN_NPC,{
 		mes "- Algo sigue siendo hervido en la olla.";
 		mes "¿Qué voy a hacer?-";
 		next;
-		switch(select("Poner los materiales en él.:Pour el agua en él.:Stirlo. ¡Se acabó!")) {
+		switch(select("Pon los materiales.:Echa el agua.:Revuelve.:Ya terminé.")) {
 			case 1:
 				.@m = select( .@implode$ ) -1;
 				if ((!.@m && .@bat) || (.@m == 1 && .@mush) || (.@m == 2 && .@locker))
@@ -5260,7 +5260,7 @@ mosk_in,221,43,0	script	#bowl	HIDDEN_NPC,{
 	while( .@nankai < 7 ) {
 		mes "- ¿Qué voy a hacer?";
 		next;
-		switch(select("Poner los materiales en él.:Pour el agua en él.:Stirlo. ¡Se acabó!")) {
+		switch(select("Pon los materiales.:Echa el agua.:Revuelve.:Ya terminé.")) {
 		case 1:
 			.@w = 0;
 			.@m = select( implode( .@menu$,":" ) ) -1; 
@@ -5371,7 +5371,7 @@ mosk_in,221,43,0	script	#bowl	HIDDEN_NPC,{
 	while(1) {
 		mes "- ¿Qué voy a hacer?";
 		next;
-		switch(select("Poner los materiales en él.:Pour el agua en él.:Stirlo. ¡Se acabó!")) {
+		switch(select("Pon los materiales.:Echa el agua.:Revuelve.:Ya terminé.")) {
 			case 1:
 				.@w = 0;
 				if (.@nankai != 11) {
@@ -6192,7 +6192,7 @@ OnTouch:
 		mes "el dragón regresó...";
 		next;
 		while(1) {
-			if(select("Lo buscaré.") == 1) {
+			if(select("Lo buscaré.:Lo intentaré la próxima vez.") == 1) {
 				if (BaseClass == Job_Thief) {
 					mes "["+strcharinfo(0)+"]";
 					mes "Aquí está.";
@@ -7770,7 +7770,7 @@ moscovia,213,216,3	script	Ryubaba#rus08	4_F_RUSWOMAN2,{
 			mes "[Ryubaba]";
 			mes "¿Debes ser un aventurero? ¿Qué dirías? ¿Has visto a alguien más hermoso que yo? Lo dudo. ¿Cómo puedes encontrar a alguien más hermoso que yo?";
 			next;
-			if(select("¡Estás loco! Sí, tienes razón.") == 1) {
+			if(select("¡Estás loco!:Sí, tienes razón.") == 1) {
 				mes "["+ strcharinfo(0) +"]";
 				mes "¿Estás loco? ¿No sabes lo ancho que es el mundo y cuánta gente hermosa hay? ¡Estás muy lleno de eso, chica de campo!";
 				next;
@@ -8084,7 +8084,7 @@ moscovia,223,210,3	script	Niño#rus09::Little Boy#rus09	4_M_RUSCHILD,{
 				mes "[Niño]";
 				mes "¿Tienes caramelos o galletas?";
 				next;
-				if(select("Dame un poco.") == 2) {
+				if(select("Dar un poco.:No dar nada.") == 2) {
 					mes "[Niño]";
 					mes "¡Hm! ¡Hmph! ¡Pish!";
 					mes "¡Eres igual que la hermana Ryubaba!";
@@ -9287,7 +9287,7 @@ mosk_fild02,243,270,0	script	Marozka#rus31	4_M_LGTGRAND,{
 			mes "[Marozka]";
 			mes "¿Y? ¿Has decidido?";
 			next;
-			if(select("Necesito más tiempo... ¡Lo tomaré!") == 1) {
+			if(select("Necesito más tiempo...:¡Lo tomaré!") == 1) {
 				mes "[Marozka]";
 				mes "Ok entonces. Vuelve cuando estés listo.";
 				close;
@@ -10591,7 +10591,7 @@ mosk_dun02,57,220,0	script	Jarra fantasma#rus43::House Ghost Jar#rus43	HIDDEN_NP
 		mes "[House Ghost]";
 		mes "Ni siquiera puedo beber mi leche favorita... Ser un fantasma es demasiado inconveniente.";
 		next;
-		if(select("¿Puedo jugar contigo? ¿Qué puedo hacer por ti?") == 1) {
+		if(select("¿Puedo jugar contigo?:¿Qué puedo hacer por ti?") == 1) {
 			mes "[House Ghost]";
 			mes "¿Estás seguro?";
 		} else {
@@ -10829,7 +10829,7 @@ pay_dun04,163,186,0	script	Árbol fantasma#rus45::Ghost Tree#rus45	HIDDEN_NPC,{
 		mes "[Árbol fantasma]";
 		mes "Kuhuhuhu, si lo quieres, ¡debes darme las respuestas correctas a mis preguntas!";
 		next;
-		if(select("¡Pregúntame! ¡No, dámelo!") == 2) {
+		if(select("¡Pregúntame!:¡No, dámelo!") == 2) {
 			mes "[Árbol fantasma]";
 			mes "¿Qué? ¡Eres grosero de preguntar por lo que quieres haciendo nada!";
 			next;
