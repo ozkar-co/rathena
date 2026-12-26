@@ -1,9 +1,10 @@
 //===== OzRo ================================================
 //= Intro Remote Island
 //= Lumin, acólita y marinero. Sin academia.
-//= Quest 70403: 2 Wood (6008) de Willow 3997
+//= Quest 70403: 10 Wood (6008) de Willow 3997
 //= Lumin: 5 Novice Potion (569), una vez
 //= Acólita: heal, espera 180 s
+//= Al zarpar: 5 Warp_Free_Ticket (7060) y 3 Cargo_Free_Ticket (7059)
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
@@ -114,7 +115,7 @@ int_land03,80,99,3	duplicate(Acólita)	Acólita#03	4_F_ACOLYTE
 int_land04,80,99,3	duplicate(Acólita)	Acólita#04	4_F_ACOLYTE
 
 //== Marinero ================================================
-int_land,58,69,5	script	Marinero	4W_SAILOR,{
+int_land,49,57,5	script	Marinero	4W_SAILOR,{
 	if (isbegin_quest(70403) == 2) {
 		mes "[Marinero]";
 		mes "El casco ya está listo.";
@@ -137,15 +138,16 @@ int_land,58,69,5	script	Marinero	4W_SAILOR,{
 		close;
 	}
 
-	if (countitem(6008) < 2) {
+	.@wood = countitem(6008);
+	if (.@wood < 10) {
 		mes "[Marinero]";
 		mes "El casco necesita madera.";
 		mes "Los sauces de la isla la";
-		mes "sueltan. Tráeme 2.";
+		mes "sueltan. Tráeme 10.";
 		close;
 	}
 
-	delitem 6008,2;
+	delitem 6008,.@wood;
 	completequest 70403;
 	mes "[Marinero]";
 	mes "Con esto alcanza.";
@@ -161,14 +163,33 @@ int_land,58,69,5	script	Marinero	4W_SAILOR,{
 	end;
 
 S_Sail:
+	if (!ozro_isla_ticket) {
+		setarray .@tid[0],7060,7059;
+		setarray .@tam[0],5,3;
+		if (!checkweight2(.@tid,.@tam)) {
+			mes "[Marinero]";
+			mes "Llevas demasiado peso.";
+			mes "Deja espacio para los";
+			mes "tickets y vuelve.";
+			close;
+		}
+		getitem 7060,5;
+		getitem 7059,3;
+		ozro_isla_ticket = 1;
+		mes "[Marinero]";
+		mes "Toma: 5 tickets de";
+		mes "transporte y 3 de";
+		mes "almacén.";
+		next;
+	}
 	mes "[Marinero]";
 	mes "Rumbo a Izlude.";
 	close2;
 	.@dest$ = "izlude";
-	if (strnpcinfo(3) == "int_land01") .@dest$ = "izlude_a";
-	else if (strnpcinfo(3) == "int_land02") .@dest$ = "izlude_b";
-	else if (strnpcinfo(3) == "int_land03") .@dest$ = "izlude_c";
-	else if (strnpcinfo(3) == "int_land04") .@dest$ = "izlude_d";
+	if (strnpcinfo(4) == "int_land01") .@dest$ = "izlude_a";
+	else if (strnpcinfo(4) == "int_land02") .@dest$ = "izlude_b";
+	else if (strnpcinfo(4) == "int_land03") .@dest$ = "izlude_c";
+	else if (strnpcinfo(4) == "int_land04") .@dest$ = "izlude_d";
 	warp .@dest$,196,209;
 	savepoint .@dest$,128,142,1,1;
 	return;
@@ -178,7 +199,23 @@ OnInit:
 	end;
 }
 
-int_land01,58,69,5	duplicate(Marinero)	Marinero#01	4W_SAILOR
-int_land02,58,69,5	duplicate(Marinero)	Marinero#02	4W_SAILOR
-int_land03,58,69,5	duplicate(Marinero)	Marinero#03	4W_SAILOR
-int_land04,58,69,5	duplicate(Marinero)	Marinero#04	4W_SAILOR
+int_land01,49,57,5	duplicate(Marinero)	Marinero#01	4W_SAILOR
+int_land02,49,57,5	duplicate(Marinero)	Marinero#02	4W_SAILOR
+int_land03,49,57,5	duplicate(Marinero)	Marinero#03	4W_SAILOR
+int_land04,49,57,5	duplicate(Marinero)	Marinero#04	4W_SAILOR
+
+//== Savepoint: morir en la isla vuelve al barco =============
+-	script	IslaSave#ozro	-1,{
+OnInit:
+	setmapflag "int_land", mf_loadevent;
+	setmapflag "int_land01", mf_loadevent;
+	setmapflag "int_land02", mf_loadevent;
+	setmapflag "int_land03", mf_loadevent;
+	setmapflag "int_land04", mf_loadevent;
+	end;
+
+OnPCLoadMapEvent:
+	.@suffix$ = replacestr(strcharinfo(3), "int_land", "");
+	savepoint "iz_int" + .@suffix$,18,26;
+	end;
+}

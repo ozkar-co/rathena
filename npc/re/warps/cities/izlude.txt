@@ -71,7 +71,7 @@ iz_int,56,15,0	script	#ship_out	WARPNPC,1,1,{
 OnTouch:
 	.@num$ = replacestr( strnpcinfo(2), "ship_out", "" );
 	.@map$ = "int_land" + .@num$;
-	savepoint .@map$,77,101;
+	savepoint "iz_int" + .@num$,18,26;
 	warp .@map$,85,107;
 	end;
 }
@@ -79,28 +79,6 @@ iz_int01,56,15,0	duplicate(#ship_out)	#ship_out01	WARPNPC,1,1
 iz_int02,56,15,0	duplicate(#ship_out)	#ship_out02	WARPNPC,1,1
 iz_int03,56,15,0	duplicate(#ship_out)	#ship_out03	WARPNPC,1,1
 iz_int04,56,15,0	duplicate(#ship_out)	#ship_out04	WARPNPC,1,1
-
-int_land,49,57,0	script	#intro_to_izlude	WARPNPC,2,2,{
-	end;
-OnTouch:
-	if (isbegin_quest(70403) != 2) {
-		mes "[Marinero]";
-		mes "Todavía no zarpamos.";
-		mes "El casco necesita madera.";
-		close;
-	}
-	mes "[Marinero]";
-	mes "Rumbo a Izlude.";
-	close2;
-	.@map$ = "izlude" + replacestr( strnpcinfo(2), "intro_to_izlude", "" );
-	warp .@map$,196,209;
-	savepoint .@map$,128,142,1,1;
-	end;
-}
-int_land01,49,57,0	duplicate(#intro_to_izlude)	#intro_to_izlude_a	WARPNPC,2,2
-int_land02,49,57,0	duplicate(#intro_to_izlude)	#intro_to_izlude_b	WARPNPC,2,2
-int_land03,49,57,0	duplicate(#intro_to_izlude)	#intro_to_izlude_c	WARPNPC,2,2
-int_land04,49,57,0	duplicate(#intro_to_izlude)	#intro_to_izlude_d	WARPNPC,2,2
 
 //= Izlude Academy ===========================================
 izlude,125,257,0	warp	#to_ac01	2,2,iz_ac01,99,29
