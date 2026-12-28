@@ -29,6 +29,7 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 | Archivo | Qué |
 |---------|-----|
 | [ideas-futuras.md](./ideas-futuras.md) | Parking: fishing, minijuegos web, challenges, etc. |
+| [22-othman-sombreros-quests.md](./22-othman-sombreros-quests.md) | Sombreros sacados del gacha de Othman y candidatos para quests custom |
 
 ## Reglas
 
