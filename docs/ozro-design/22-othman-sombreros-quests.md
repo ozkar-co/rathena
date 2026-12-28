@@ -53,7 +53,6 @@ Candidatos de la revisión. Sirven para quests de sombrero, no para volver a met
 | 18533 | Honey Bee Hat | +5% físico y mágico contra insectos, y 5% de resistencia. Nivel 50. |
 | 18827 | Valkyrie Circlet | +3 STR, +10% físico contra demonios y +10% físico contra sombra. |
 | 19047 | Angelring Furhat | 5 SP por kill de ángel. La resistencia llega al refinarlo. |
-| 18656 | Witch's Pumpkin Hat | +2 STR, +2 INT y +15% físico y mágico contra no muertos y demonios. |
 
 No hay un sombrero superior de ángel al nivel de Lunatic Hat. Fallen Angel Blessing, que sí está en el gacha, va en el hueco medio.
 
@@ -61,13 +60,10 @@ No hay un sombrero superior de ángel al nivel de Lunatic Hat. Fallen Angel Bles
 
 | Id | Sombrero | Qué hace |
 |----|----------|----------|
-| 18601 | Red Pom Band | Versión mágica de Cat Ear Beret. |
 | 18528 | Drooping Neko Crew | +2 INT, ignora MDEF y sube MATK al refinar. |
 | 18593 | Fancy Mini Crown | +3% a +5% MATK, -3% de casteo y -3% de coste de SP. |
-| 5506 | Blue Pajamas Hat | +5% ATK y +5% MATK. |
 | 5498 | Wandering Wolf King Helmet | +5 AGI, +10 FLEE e ignora 10% de DEF de demihumanos y brutos. Ocupa superior y medio. |
 | 18506 | Hatta Black | +10% HP y SP. Ocupa los tres huecos. |
-| 19242 | Cat Headdress | +1 a todos los stats, +5% ASPD y +10% de EXP antes del nivel 100. |
 
 ### Con tema para una quest
 
