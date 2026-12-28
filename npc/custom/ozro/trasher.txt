@@ -69,9 +69,7 @@ L_ShowBoard:
 	for (.@i = 0; .@i < #GARRETT_BOARD_SIZE; .@i++) {
 		.@id = #GARRETT_BOARD_ITEM[.@i];
 		if (.@id <= 0) continue;
-		.@base = #GARRETT_BOARD_PRICE[.@i];
-		.@p = #GARRETT_BOARD_P[.@i];
-		.@price = callsub(L_EffectivePrice, .@base, .@p);
+		.@price = callsub(L_EffectivePrice, #GARRETT_BOARD_PRICE[.@i]);
 		mes "- " + callsub(L_MenuItemName, .@id, 22) + " (" + F_InsertComma(.@price) + "z)";
 	}
 	next;
@@ -154,9 +152,7 @@ L_TradeOffers:
 	for (.@i = 0; .@i < #GARRETT_BOARD_SIZE; .@i++) {
 		.@item = #GARRETT_BOARD_ITEM[.@i];
 		if (.@item <= 0) continue;
-		.@base = #GARRETT_BOARD_PRICE[.@i];
-		.@p = #GARRETT_BOARD_P[.@i];
-		.@price = callsub(L_EffectivePrice, .@base, .@p);
+		.@price = callsub(L_EffectivePrice, #GARRETT_BOARD_PRICE[.@i]);
 		.@room_slot = #GARRETT_BOARD_LIMIT[.@i] - #GARRETT_BOARD_BOUGHT[.@i];
 		.@room_cap = (#GARRETT_CAP - #GARRETT_SPENT) / max(.@price,1);
 		if (.@room_slot <= 0 || .@room_cap <= 0) continue;
@@ -225,6 +221,14 @@ L_TradeOffers:
 	}
 	if (.@deal == 2) return;
 
+	.@milestones = (#GARRETT_SPENT + .@total) / .coin_step - #GARRETT_SPENT / .coin_step;
+	if (.@milestones > 0 && !checkweight(35004, .@milestones * 2, 35003, .@milestones)) {
+		mes .npc_name$;
+		mes "Vienes muy cargado.";
+		mes "Haz espacio para tu pago.";
+		return;
+	}
+
 	delitem .@item, .@amount;
 	Zeny += .@total;
 	#GARRETT_SPENT += .@total;
@@ -234,9 +238,24 @@ L_TradeOffers:
 
 	callsub L_LogTrade, "offer", .@item, .@amount, .@price, .@total;
 
+	if (.@milestones > 0) {
+		.@day = (gettimetick(2) - gettimetick(1) + 43200) / 86400;
+		.@chance = .coin_chance;
+		if (#GARRETT_STREAK > 1 && (#GARRETT_STREAK_DAY == .@day || #GARRETT_STREAK_DAY == .@day - 1))
+			.@chance = .@chance * (100 + min(50, (#GARRETT_STREAK - 1) * 10)) / 100;
+		for (.@i = 0; .@i < .@milestones; .@i++) {
+			if (rand(100) >= .@chance) continue;
+			if (rand(100) < 10) .@silver++;
+			else .@bronze += 2;
+		}
+		if (.@silver > 0) getitem "Ozro_Silver_Coin", .@silver;
+		if (.@bronze > 0) getitem "Ozro_Bronze_Coin", .@bronze;
+	}
+
 	mes .npc_name$;
 	mes "Trato cerrado.";
 	mes F_InsertComma(.@total) + " zeny.";
+	if (.@silver > 0 || .@bronze > 0) mes "Y unas monedas de propina.";
 	return;
 
 L_MissionMenu:
@@ -248,6 +267,34 @@ L_MissionMenu:
 	}
 
 	if (#GARRETT_MISSION_ACTIVE == 0) {
+		mes .npc_name$;
+		mes "Tengo varios encargos.";
+		mes "¿Qué tan lejos quieres ir?";
+		next;
+		.@tier = prompt("Sencillo:Interesante:Retador:Muy difícil:Ahora no.");
+		if (.@tier == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@tier == 5) {
+			mes .npc_name$;
+			mes "Como quieras.";
+			mes "Aqui estaré si cambias de idea.";
+			return;
+		}
+		.@t = .@tier - 1;
+		.@m = inarray(.mission_item, #GARRETT_PICK[.@t]);
+		if (.@m < .tier_start[.@t] || .@m >= .tier_start[.@t] + .tier_count[.@t]) {
+			.@m = .tier_start[.@t] + rand(.tier_count[.@t]);
+			#GARRETT_PICK[.@t] = .mission_item[.@m];
+		}
+		#GARRETT_MISSION_TIER = .@tier;
+		#GARRETT_MISSION_ITEM = .mission_item[.@m];
+		#GARRETT_MISSION_QTY = .mission_qty[.@m];
+		#GARRETT_MISSION_PAY = .tier_pay[.@t];
+		#GARRETT_MISSION_UNIT = #GARRETT_MISSION_PAY / #GARRETT_MISSION_QTY;
+		#GARRETT_MISSION_COIN = .mission_coin[.@m];
+
 		mes .npc_name$;
 		mes "Tengo un encargo especial.";
 		mes "Busco " + #GARRETT_MISSION_QTY + "x " + callsub(L_MenuItemName, #GARRETT_MISSION_ITEM, 22) + ".";
@@ -325,6 +372,23 @@ L_MissionMenu:
 		return;
 	}
 
+	if (.@amount == .@remaining) {
+		if (#GARRETT_MISSION_TIER == 4) .@room = checkweight(35004, 10, 35003, 10, 35002, 2);
+		else .@room = checkweight(35004, 15, 35003, 10);
+		if (!.@room) {
+			mes .npc_name$;
+			mes "Vienes muy cargado.";
+			mes "Haz espacio para tu pago.";
+			return;
+		}
+		if (Zeny > MAX_ZENY - #GARRETT_MISSION_PAY) {
+			mes .npc_name$;
+			mes "No te cabe tanto zeny.";
+			mes "Vuelve con la bolsa mas ligera.";
+			return;
+		}
+	}
+
 	delitem #GARRETT_MISSION_ITEM, .@amount;
 	#GARRETT_MISSION_DELIVERED += .@amount;
 	.@piece_total = .@amount * #GARRETT_MISSION_UNIT;
@@ -337,10 +401,55 @@ L_MissionMenu:
 		#GARRETT_MISSIONS_DONE++;
 		#GARRETT_MISSION_EARNED += #GARRETT_MISSION_PAY;
 		if (#GARRETT_MISSION_COIN <= 0) #GARRETT_MISSION_COIN = 1;
-		getitem "Ozro_Bronze_Coin", #GARRETT_MISSION_COIN;
+		.@tier = #GARRETT_MISSION_TIER;
+		.@coin = #GARRETT_MISSION_COIN;
+		.@roll = rand(100);
+		.@lucky = 0;
+		switch (.@tier) {
+		case 1:
+			if (.@roll < 10) { .@silver = 1; .@lucky = 1; }
+			else .@bronze = .@coin;
+			break;
+		case 2:
+			if (.@roll < 3) { .@silver = 2; .@lucky = 1; }
+			else if (.@roll < 18) { .@silver = 1; .@lucky = 1; }
+			else .@bronze = .@coin;
+			break;
+		case 3:
+			.@silver = .@coin;
+			if (.@roll < 10) { .@silver += 2; .@lucky = 1; }
+			break;
+		case 4:
+			if (.@roll < 1) { .@gold = 2; .@lucky = 1; }
+			else if (.@roll < 9) { .@gold = 1; .@lucky = 1; }
+			else .@silver = .@coin;
+			break;
+		default:
+			.@bronze = .@coin;
+			break;
+		}
+
+		// Racha oculta: +10% de las monedas base por dia seguido, tope 50%
+		.@day = (gettimetick(2) - gettimetick(1) + 43200) / 86400;
+		if (#GARRETT_STREAK_DAY == .@day - 1) #GARRETT_STREAK = min(6, #GARRETT_STREAK + 1);
+		else #GARRETT_STREAK = 1;
+		#GARRETT_STREAK_DAY = .@day;
+		if (.@tier > 0 && #GARRETT_STREAK > 1) {
+			.@pct = min(50, (#GARRETT_STREAK - 1) * 10);
+			.@bonus = .@coin * .@pct * ((.@tier >= 3) ? 10 : 1);
+			.@extra = .@bonus / 100;
+			if (rand(100) < .@bonus % 100) .@extra++;
+			.@silver += .@extra / 10;
+			.@bronze += .@extra % 10;
+		}
+
+		if (.@gold > 0) getitem "Ozro_Gold_Coin", .@gold;
+		if (.@silver > 0) getitem "Ozro_Silver_Coin", .@silver;
+		if (.@bronze > 0) getitem "Ozro_Bronze_Coin", .@bronze;
 		mes .npc_name$;
 		mes "Perfecto.";
 		mes "Aqui tienes " + F_InsertComma(#GARRETT_MISSION_PAY) + "z.";
+		if (.@lucky) mes "Hoy estoy de buen humor.";
 		mes "Sin otro encargo hasta mañana.";
 		return;
 	}
@@ -371,16 +480,10 @@ L_Business:
 	return;
 
 L_EffectivePrice:
-	.@base = getarg(0);
-	.@p = getarg(1);
-	.@price = .@base;
+	.@price = getarg(0);
 	if (#GARRETT_HAGGLE_BONUS != 0) {
 		.@price = (.@price * (100 + #GARRETT_HAGGLE_BONUS)) / 100;
 	}
-	.@min = .@p * 2;
-	.@max = .@p * 10;
-	if (.@price < .@min) .@price = .@min;
-	if (.@price > .@max) .@price = .@max;
 	if (.@price < 1) .@price = 1;
 	return .@price;
 
@@ -409,7 +512,7 @@ L_ResetDay:
 	#GARRETT_HAGGLE_BONUS = 0;
 	#GARRETT_HAGGLE_DONE = 0;
 
-	#GARRETT_CAP = (.daily_cap_base * (50 + rand(71))) / 100;
+	#GARRETT_CAP = (.daily_cap_base * (75 + rand(51))) / 100;
 	if (#GARRETT_CAP < 1) #GARRETT_CAP = .daily_cap_base;
 
 	#GARRETT_BOARD_SIZE = 2 + rand(5); // 2..6
@@ -417,7 +520,6 @@ L_ResetDay:
 
 	deletearray #GARRETT_BOARD_ITEM[0], getarraysize(#GARRETT_BOARD_ITEM);
 	deletearray #GARRETT_BOARD_PRICE[0], getarraysize(#GARRETT_BOARD_PRICE);
-	deletearray #GARRETT_BOARD_P[0], getarraysize(#GARRETT_BOARD_P);
 	deletearray #GARRETT_BOARD_LIMIT[0], getarraysize(#GARRETT_BOARD_LIMIT);
 	deletearray #GARRETT_BOARD_BOUGHT[0], getarraysize(#GARRETT_BOARD_BOUGHT);
 
@@ -430,25 +532,14 @@ L_ResetDay:
 		.@idx = .@perm[.@i];
 		#GARRETT_BOARD_ITEM[.@i] = .offer_id[.@idx];
 		#GARRETT_BOARD_PRICE[.@i] = .offer_price[.@idx];
-		#GARRETT_BOARD_P[.@i] = .offer_p[.@idx];
-		if (.offer_price[.@idx] <= 600) .@base_qty = 240;
-		else if (.offer_price[.@idx] <= 1200) .@base_qty = 140;
-		else .@base_qty = 90;
-		#GARRETT_BOARD_LIMIT[.@i] = max(1, (.@base_qty * (50 + rand(71))) / 100);
+		#GARRETT_BOARD_LIMIT[.@i] = max(1, .slot_budget / .offer_price[.@idx]);
 		#GARRETT_BOARD_BOUGHT[.@i] = 0;
 	}
 
-	// mision diaria independiente
-	.@m = rand(.mission_count);
-	#GARRETT_MISSION_ITEM = .mission_item[.@m];
-	#GARRETT_MISSION_UNIT = .mission_unit[.@m];
-	#GARRETT_MISSION_QTY = max(10, (.mission_qty[.@m] * (80 + rand(41))) / 100);
-	#GARRETT_MISSION_PAY = #GARRETT_MISSION_QTY * #GARRETT_MISSION_UNIT;
-	if (#GARRETT_MISSION_PAY > .mission_cap) {
-		#GARRETT_MISSION_QTY = max(10, .mission_cap / max(#GARRETT_MISSION_UNIT,1));
-		#GARRETT_MISSION_PAY = #GARRETT_MISSION_QTY * #GARRETT_MISSION_UNIT;
-	}
-	#GARRETT_MISSION_COIN = .mission_coin[.@m];
+	// un encargo por dificultad, fijo durante el dia
+	for (.@t = 0; .@t < 4; .@t++)
+		#GARRETT_PICK[.@t] = .mission_item[.tier_start[.@t] + rand(.tier_count[.@t])];
+	#GARRETT_MISSION_TIER = 0;
 	#GARRETT_MISSION_ACTIVE = 0;
 	#GARRETT_MISSION_DAY = 0;
 	#GARRETT_MISSION_END = 0;
@@ -457,124 +548,91 @@ L_ResetDay:
 
 OnInit:
 	.npc_name$ = "[ ^0000FFGarrett el Recolector^000000 ]";
-	.daily_cap_base = 500000;
-	.mission_cap = 1500000;
+	.daily_cap_base = 800000;
+	.slot_budget = 500000;
+	.coin_step = 100000;
+	.coin_chance = 30;
 	.mission_seconds = 21600;
 	.haggle_chance = 40;
 
-	setarray .offer_id[0], 507, 508, 511, 512, 515, 516, 519, 705, 902, 907, 909, 914, 915, 916, 917, 919, 921, 935;
-	setarray .offer_id[18], 939, 949, 1067, 1068, 1070, 7033, 7319, 578, 904, 905, 906, 910, 918, 924, 926, 940, 946, 955;
-	setarray .offer_id[36], 1013, 925, 945, 952, 1027, 938, 947, 948, 942, 1026, 513, 911, 931, 964, 7011, 7053, 509, 510;
-	setarray .offer_id[54], 920, 7006, 912, 965, 1025, 913, 957, 1016, 7031, 7065, 7190, 7202, 1012, 517, 528, 928, 941, 1057;
-	setarray .offer_id[72], 7171, 7192, 7201, 7203, 932, 943, 962, 1017, 1018, 1028, 1032, 1040, 1059, 7196, 7198, 7298, 7299, 908;
-	setarray .offer_id[90], 953, 1052, 1056, 1069, 7507, 25284, 25285, 958, 960, 1031, 1055, 715, 959, 961, 1021, 1024, 1041, 7195;
-	setarray .offer_id[108], 954, 7106, 7197, 929, 1043, 1045, 7101, 7110, 7150, 7151, 922, 950, 1023, 1036, 1044, 7120, 7193, 930;
-	setarray .offer_id[126], 1033, 1050, 1062, 901, 956, 1042, 1094, 7186, 549, 716, 963, 7188, 7189, 936, 1053, 7172, 7312, 7325;
-	setarray .offer_id[144], 944, 1022, 7009, 7200, 1020, 6405, 7012, 7063, 521, 951, 1097, 7054, 7115, 7124, 7187, 582, 6732, 7071;
-	setarray .offer_id[162], 7149, 7216, 7264, 7100, 7152, 1034, 1063, 7001, 1019, 7218, 7222, 1035, 7301, 7320, 7007, 25283, 7221, 7267;
-	setarray .offer_id[180], 1060, 7266, 6403, 520, 1061, 7119, 7210, 1095, 601, 1066, 7013, 7214, 7512, 7207, 7004, 7317, 7564, 25276;
-	setarray .offer_id[198], 1015, 7064, 7262, 7005, 7155, 967, 937, 6508, 7762, 532, 7107, 7003, 7121, 7161, 518, 998, 6023, 1051;
-	setarray .offer_id[216], 7220, 23228, 525, 7163, 7069, 22985, 1038, 7209, 25278, 7561, 7164, 553, 576, 1096, 7030, 7038, 7099, 7265;
-	setarray .offer_id[234], 6498, 7156, 6690, 7111, 7167, 997, 7116, 7318, 7215, 7217, 7219, 25257, 1099, 6041, 25279, 7153, 579, 548;
-	setarray .offer_id[252], 550, 7122, 7162, 991, 7165, 7194, 7205, 535, 539, 580, 7066, 7096, 7002, 7158, 1098, 6020, 12624, 1048;
-	setarray .offer_id[270], 6073, 7097, 7123, 903, 25258, 726, 7095, 1010, 6032, 7443, 7225, 7027, 11580, 7112, 7159, 7321, 1064, 7315;
-	setarray .offer_id[288], 7565, 7154, 7511, 7563, 7322, 7326, 6509, 6510, 6511, 7168, 522, 526, 934, 711, 712, 990, 7752, 1002;
-	setarray .offer_id[306], 7753, 7208, 1764, 7041, 7212, 7340, 6325, 6021, 1065, 7263, 25159, 7751, 7047, 7126, 7436, 7437, 7026, 756;
-	setarray .offer_id[324], 985, 7098, 7438, 7439, 966, 7067, 7125, 1054, 7182, 7568, 7938, 7049, 567, 7157, 6753, 7286, 514, 1039;
-	setarray .offer_id[342], 6691, 7032, 7213, 6319, 12020, 747, 7939, 7094, 6558, 7043, 12346, 1769, 6557, 1000, 617, 720, 7567, 992;
-	setarray .offer_id[360], 1037, 587, 6096, 7093, 538, 25157, 25158, 529, 7449, 7117, 6561, 25280, 1003, 6693, 25277, 734, 6265, 6694;
-	setarray .offer_id[378], 6394, 6426, 746, 25282, 6395, 6696, 568, 6089, 6689, 662, 7223, 7068, 7296, 25281, 702, 6086, 7166, 6254;
-	setarray .offer_id[396], 11597, 6496, 6244, 740, 7347, 7316, 6695, 7268, 6217, 757, 25297, 6264, 7206, 1058, 7323, 12700, 6213, 11547;
-	setarray .offer_id[414], 11548, 11549, 11520, 999, 6223, 6560, 6257, 7345, 25266, 25267, 645, 718, 722, 25299, 994, 723, 923, 25298;
-	setarray .offer_id[432], 12736, 6215, 728, 604, 7070, 1011, 7072, 12815, 7933, 7934, 7935, 12196, 629, 6559, 25263, 25265, 12353, 6075;
-	setarray .offer_id[450], 6214, 25264, 6263, 12197, 6216, 11572, 7447, 6256, 1049, 25129, 25130, 7357, 7446, 6245, 7448, 6253, 7445, 7936;
-	setarray .offer_id[468], 12573, 731, 730, 12085, 7270, 995;
-	setarray .offer_price[0], 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420;
-	setarray .offer_price[18], 420, 420, 420, 420, 420, 420, 420, 430, 430, 430, 430, 430, 430, 430, 430, 430, 430, 430;
-	setarray .offer_price[36], 430, 440, 440, 440, 440, 450, 450, 450, 460, 460, 480, 480, 480, 480, 480, 480, 490, 490;
-	setarray .offer_price[54], 490, 490, 500, 500, 500, 510, 510, 510, 510, 510, 510, 510, 520, 530, 530, 530, 530, 530;
-	setarray .offer_price[72], 530, 530, 530, 530, 540, 540, 540, 550, 550, 550, 550, 550, 550, 550, 550, 550, 550, 560;
-	setarray .offer_price[90], 560, 560, 560, 560, 560, 560, 560, 570, 570, 570, 570, 580, 580, 580, 580, 580, 580, 580;
-	setarray .offer_price[108], 590, 600, 600, 610, 610, 610, 610, 610, 610, 610, 620, 620, 620, 620, 620, 620, 620, 630;
-	setarray .offer_price[126], 630, 630, 630, 640, 640, 640, 640, 640, 650, 650, 650, 650, 650, 660, 660, 660, 660, 660;
-	setarray .offer_price[144], 670, 670, 670, 670, 680, 680, 680, 680, 700, 700, 700, 700, 700, 700, 700, 710, 720, 730;
-	setarray .offer_price[162], 730, 730, 730, 740, 740, 750, 750, 750, 760, 760, 760, 770, 770, 770, 780, 780, 790, 790;
-	setarray .offer_price[180], 800, 800, 810, 820, 820, 820, 820, 830, 840, 840, 840, 840, 840, 850, 860, 860, 860, 860;
-	setarray .offer_price[198], 880, 880, 900, 910, 910, 930, 940, 950, 950, 960, 960, 970, 970, 970, 980, 980, 980, 1000;
-	setarray .offer_price[216], 1000, 1000, 606, 606, 612, 612, 618, 618, 618, 624, 630, 636, 636, 636, 642, 642, 642, 642;
-	setarray .offer_price[234], 654, 654, 666, 666, 666, 672, 672, 672, 678, 678, 678, 678, 690, 690, 702, 708, 726, 732;
-	setarray .offer_price[252], 732, 732, 732, 738, 738, 738, 750, 756, 756, 756, 756, 756, 762, 762, 768, 780, 780, 798;
-	setarray .offer_price[270], 816, 816, 816, 828, 828, 834, 834, 840, 840, 840, 846, 858, 858, 870, 870, 870, 882, 900;
-	setarray .offer_price[288], 900, 906, 918, 918, 924, 930, 936, 936, 936, 966, 972, 984, 996, 1002, 1002, 1002, 1002, 1008;
-	setarray .offer_price[306], 1008, 1014, 1020, 1020, 1020, 1020, 1032, 1044, 1050, 1080, 1086, 1116, 1134, 1140, 1158, 1158, 1164, 1170;
-	setarray .offer_price[324], 1170, 1182, 1188, 1188, 1200, 1206, 1212, 1224, 1230, 1260, 1260, 1284, 1314, 1314, 1326, 1332, 1344, 1350;
-	setarray .offer_price[342], 1350, 1356, 1362, 1374, 1374, 1380, 1380, 1386, 1404, 1404, 1404, 1416, 1416, 1422, 1446, 1446, 1464, 1470;
-	setarray .offer_price[360], 1470, 1488, 1488, 1512, 1560, 1566, 1566, 1614, 1626, 1716, 1728, 1734, 1758, 1782, 1204, 1224, 1236, 1240;
-	setarray .offer_price[378], 1248, 1248, 1256, 1280, 1296, 1316, 1328, 1332, 1336, 1352, 1356, 1364, 1364, 1364, 1372, 1380, 1420, 1424;
-	setarray .offer_price[396], 1436, 1456, 1500, 1528, 1552, 1556, 1588, 1604, 1636, 1652, 1680, 1688, 1688, 1712, 1716, 1716, 1728, 1756;
-	setarray .offer_price[414], 1756, 1756, 1772, 1776, 1784, 1792, 1812, 1848, 1856, 1856, 1868, 1872, 1880, 1880, 1900, 1936, 1992, 2000;
-	setarray .offer_price[432], 2052, 2060, 2064, 2092, 2100, 2172, 2184, 2184, 2228, 2228, 2228, 2268, 2304, 2332, 2376, 1518, 1530, 1548;
-	setarray .offer_price[450], 1565, 1585, 1600, 1675, 1718, 1795, 1848, 1890, 1892, 1905, 1942, 1982, 1995, 2010, 2058, 2078, 2102, 2162;
-	setarray .offer_price[468], 2215, 2248, 2255, 2272, 2378, 2410;
-	setarray .offer_p[0], 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42;
-	setarray .offer_p[18], 42, 42, 42, 42, 42, 42, 42, 43, 43, 43, 43, 43, 43, 43, 43, 43, 43, 43;
-	setarray .offer_p[36], 43, 44, 44, 44, 44, 45, 45, 45, 46, 46, 48, 48, 48, 48, 48, 48, 49, 49;
-	setarray .offer_p[54], 49, 49, 50, 50, 50, 51, 51, 51, 51, 51, 51, 51, 52, 53, 53, 53, 53, 53;
-	setarray .offer_p[72], 53, 53, 53, 53, 54, 54, 54, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 56;
-	setarray .offer_p[90], 56, 56, 56, 56, 56, 56, 56, 57, 57, 57, 57, 58, 58, 58, 58, 58, 58, 58;
-	setarray .offer_p[108], 59, 60, 60, 61, 61, 61, 61, 61, 61, 61, 62, 62, 62, 62, 62, 62, 62, 63;
-	setarray .offer_p[126], 63, 63, 63, 64, 64, 64, 64, 64, 65, 65, 65, 65, 65, 66, 66, 66, 66, 66;
-	setarray .offer_p[144], 67, 67, 67, 67, 68, 68, 68, 68, 70, 70, 70, 70, 70, 70, 70, 71, 72, 73;
-	setarray .offer_p[162], 73, 73, 73, 74, 74, 75, 75, 75, 76, 76, 76, 77, 77, 77, 78, 78, 79, 79;
-	setarray .offer_p[180], 80, 80, 81, 82, 82, 82, 82, 83, 84, 84, 84, 84, 84, 85, 86, 86, 86, 86;
-	setarray .offer_p[198], 88, 88, 90, 91, 91, 93, 94, 95, 95, 96, 96, 97, 97, 97, 98, 98, 98, 100;
-	setarray .offer_p[216], 100, 100, 101, 101, 102, 102, 103, 103, 103, 104, 105, 106, 106, 106, 107, 107, 107, 107;
-	setarray .offer_p[234], 109, 109, 111, 111, 111, 112, 112, 112, 113, 113, 113, 113, 115, 115, 117, 118, 121, 122;
-	setarray .offer_p[252], 122, 122, 122, 123, 123, 123, 125, 126, 126, 126, 126, 126, 127, 127, 128, 130, 130, 133;
-	setarray .offer_p[270], 136, 136, 136, 138, 138, 139, 139, 140, 140, 140, 141, 143, 143, 145, 145, 145, 147, 150;
-	setarray .offer_p[288], 150, 151, 153, 153, 154, 155, 156, 156, 156, 161, 162, 164, 166, 167, 167, 167, 167, 168;
-	setarray .offer_p[306], 168, 169, 170, 170, 170, 170, 172, 174, 175, 180, 181, 186, 189, 190, 193, 193, 194, 195;
-	setarray .offer_p[324], 195, 197, 198, 198, 200, 201, 202, 204, 205, 210, 210, 214, 219, 219, 221, 222, 224, 225;
-	setarray .offer_p[342], 225, 226, 227, 229, 229, 230, 230, 231, 234, 234, 234, 236, 236, 237, 241, 241, 244, 245;
-	setarray .offer_p[360], 245, 248, 248, 252, 260, 261, 261, 269, 271, 286, 288, 289, 293, 297, 301, 306, 309, 310;
-	setarray .offer_p[378], 312, 312, 314, 320, 324, 329, 332, 333, 334, 338, 339, 341, 341, 341, 343, 345, 355, 356;
-	setarray .offer_p[396], 359, 364, 375, 382, 388, 389, 397, 401, 409, 413, 420, 422, 422, 428, 429, 429, 432, 439;
-	setarray .offer_p[414], 439, 439, 443, 444, 446, 448, 453, 462, 464, 464, 467, 468, 470, 470, 475, 484, 498, 500;
-	setarray .offer_p[432], 513, 515, 516, 523, 525, 543, 546, 546, 557, 557, 557, 567, 576, 583, 594, 607, 612, 619;
-	setarray .offer_p[450], 626, 634, 640, 670, 687, 718, 739, 756, 757, 762, 777, 793, 798, 804, 823, 831, 841, 865;
-	setarray .offer_p[468], 886, 899, 902, 909, 951, 964;
-	setarray .mission_item[0], 724, 7441, 25618, 7358, 7015, 1001, 6144, 7932, 707, 748, 7356, 6090, 6224, 7440, 25272, 7277, 739, 971;
-	setarray .mission_item[18], 505, 7937, 993, 727, 7359, 6246, 708, 970, 972, 6961, 6962, 25728, 25730, 25313, 733, 621, 7269, 609;
-	setarray .mission_item[36], 6247, 630, 620, 622, 627, 618, 536, 984, 607, 749, 7226, 7295, 9517, 12735, 25311, 996, 6260, 624;
-	setarray .mission_item[54], 704, 574, 7014, 6469, 7016, 703, 7327, 644, 625, 12087, 608, 25809, 25810, 25811, 25812, 25813, 6249, 732;
-	setarray .mission_item[72], 6259, 634, 631, 719, 7435, 7442, 6470, 737, 639, 623, 632, 25312, 637, 628, 642, 633, 640, 11706;
-	setarray .mission_item[90], 710, 11003, 7355, 752, 743, 7352, 7354;
-	setarray .mission_qty[0], 300, 300, 300, 300, 286, 283, 282, 282, 277, 277, 275, 266, 264, 264, 263, 247, 245, 240;
-	setarray .mission_qty[18], 239, 232, 225, 221, 220, 212, 191, 191, 191, 190, 190, 190, 190, 186, 181, 176, 168, 164;
-	setarray .mission_qty[36], 159, 153, 152, 152, 150, 148, 144, 139, 128, 127, 126, 124, 121, 150, 146, 137, 136, 135;
-	setarray .mission_qty[54], 125, 123, 120, 110, 109, 106, 98, 98, 98, 97, 96, 95, 95, 95, 95, 95, 94, 93;
-	setarray .mission_qty[72], 92, 86, 84, 81, 81, 81, 80, 80, 77, 74, 73, 73, 70, 70, 67, 67, 66, 61;
-	setarray .mission_qty[90], 60, 50, 49, 48, 48, 46, 44;
-	setarray .mission_unit[0], 2552, 2585, 2602, 2605, 2802, 2830, 2840, 2840, 2888, 2888, 2905, 3002, 3028, 3030, 3040, 3242, 3268, 3332;
-	setarray .mission_unit[18], 3348, 3452, 3562, 3625, 3642, 3772, 4190, 4190, 4190, 4208, 4208, 4208, 4208, 4290, 4412, 4548, 4768, 4875;
-	setarray .mission_unit[36], 5045, 5245, 5278, 5280, 5342, 5405, 5552, 5752, 6265, 6290, 6370, 6428, 6588, 6990, 7168, 7682, 7722, 7762;
-	setarray .mission_unit[54], 8422, 8512, 8758, 9588, 9595, 9928, 10670, 10728, 10768, 10828, 10992, 11035, 11035, 11035, 11035, 11035, 11220, 11320;
-	setarray .mission_unit[72], 11415, 12150, 12445, 12895, 13028, 13028, 13062, 13065, 13580, 14285, 14378, 14415, 15005, 15035, 15612, 15712, 15820, 17268;
-	setarray .mission_unit[90], 17610, 20798, 21400, 21858, 22085, 22705, 24012;
-	setarray .mission_pay[0], 765600, 775500, 780600, 781500, 801372, 800890, 800880, 800880, 799976, 799976, 798875, 798532, 799392, 799920, 799520, 800774, 800660, 799680;
-	setarray .mission_pay[18], 800172, 800864, 801450, 801125, 801240, 799664, 800290, 800290, 800290, 799520, 799520, 799520, 799520, 797940, 798572, 800448, 801024, 799500;
-	setarray .mission_pay[36], 802155, 802485, 802256, 802560, 801300, 799940, 799488, 799528, 801920, 798830, 802620, 797072, 797148, 1048500, 1046528, 1052434, 1050192, 1047870;
-	setarray .mission_pay[54], 1052750, 1046976, 1050960, 1054680, 1045855, 1052368, 1045660, 1051344, 1055264, 1050316, 1055232, 1048325, 1048325, 1048325, 1048325, 1048325, 1054680, 1052760;
-	setarray .mission_pay[72], 1050180, 1044900, 1045380, 1044495, 1055268, 1055268, 1044960, 1045200, 1045660, 1057090, 1049594, 1052295, 1050350, 1052450, 1046004, 1052704, 1044120, 1053348;
-	setarray .mission_pay[90], 1056600, 1039900, 1048600, 1049184, 1060080, 1044430, 1056528;
-	setarray .mission_coin[0], 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1;
-	setarray .mission_coin[18], 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1;
-	setarray .mission_coin[36], 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2;
-	setarray .mission_coin[54], 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2;
-	setarray .mission_coin[72], 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2;
-	setarray .mission_coin[90], 2, 2, 2, 2, 2, 2, 2;
+	setarray .offer_id[0], 705, 907, 909, 914, 915, 916, 917, 935, 939, 949, 1067, 1068, 7033, 7319, 904, 906, 918, 924;
+	setarray .offer_id[18], 926, 940, 946, 955, 1013, 945, 952, 1027, 938, 947, 948, 942, 1026, 931, 7011, 7053, 920, 7006;
+	setarray .offer_id[36], 913, 957, 1016, 7031, 7065, 7190, 7202, 1012, 928, 941, 1057, 7171, 7192, 7201, 7203, 932, 943, 962;
+	setarray .offer_id[54], 1017, 1018, 1028, 1032, 1040, 1059, 7196, 7198, 7298, 7299, 908, 953, 1056, 7507, 25284, 25285, 958, 960;
+	setarray .offer_id[72], 1031, 1055, 959, 961, 1021, 1024, 1041, 7195, 954, 7197, 929, 1043, 1045, 7101, 7110, 7150, 7151, 922;
+	setarray .offer_id[90], 950, 1023, 1036, 1044, 7120, 7193, 930, 1033, 1050, 901, 956, 1042, 1094, 7186, 963, 7188, 7189, 936;
+	setarray .offer_id[108], 1053, 7172, 7312, 7325, 944, 1022, 7009, 7200, 1020, 6405, 7012, 7063, 951, 1097, 7115, 7124, 7187, 7071;
+	setarray .offer_id[126], 7149, 7216, 7264, 7100, 7152, 1034, 1063, 7001, 1019, 7218, 7222, 1035, 7301, 7320, 7007, 25283, 7221, 7267;
+	setarray .offer_id[144], 1060, 7266, 6403, 1061, 7119, 7210, 1095, 1066, 7013, 7214, 7512, 7207, 7004, 7317, 7564, 25276, 1015, 7064;
+	setarray .offer_id[162], 7262, 7005, 7155, 967, 937, 6508, 7762, 7107, 7003, 7121, 7161, 6023, 1051, 7220, 7163, 7069, 1038, 7209;
+	setarray .offer_id[180], 25278, 7561, 7164, 1096, 7030, 7038, 7099, 7265, 6498, 7156, 6690, 7111, 7167, 7116, 7318, 7215, 7217, 7219;
+	setarray .offer_id[198], 25257, 1099, 6041, 25279, 7153, 7122, 7162, 7165, 7194, 7205, 7066, 7096, 7002, 7158, 1098, 6020, 1048, 6073;
+	setarray .offer_id[216], 7097, 7123, 903, 25258, 7095, 6032, 7225, 7112, 7159, 7321, 1064, 7315, 7565, 7511, 7563, 7322, 7326, 6509;
+	setarray .offer_id[234], 6510, 6511, 7168, 711, 7752, 1002, 7753, 7208, 7041, 7212, 7340, 6325, 6021, 7263, 25159, 7751, 7047, 7126;
+	setarray .offer_id[252], 756, 7098, 966, 7067, 7125, 1054, 7182, 7568, 7157, 6753, 7286, 1039, 6691, 7032, 7213, 6319, 7094, 6558;
+	setarray .offer_id[270], 7043, 6557, 7567, 1037, 6096, 7093, 25157, 25158, 7449, 7117, 6561, 25280, 1003, 6693, 25277, 6265, 6694, 6394;
+	setarray .offer_id[288], 6426, 25282, 6395, 6696, 6089, 6689, 7223, 7068, 25281, 702, 6086, 7166, 6496, 7347, 6695, 7268, 757, 25297;
+	setarray .offer_id[306], 6264, 7206, 1058, 7323, 6560, 7345, 25266, 25267, 718, 722, 25299, 723, 923, 25298, 728, 7070, 7072, 25263;
+	setarray .offer_id[324], 25265, 6075, 25264, 6263, 7447, 1049, 25129, 25130, 7357, 7446, 6245, 7448, 7445, 730, 7270;
+	setarray .offer_price[0], 1260, 1260, 1260, 1260, 1260, 1260, 1260, 1260, 1260, 1260, 1260, 1260, 1260, 1260, 1290, 1290, 1290, 1290;
+	setarray .offer_price[18], 1290, 1290, 1290, 1290, 1290, 1320, 1320, 1320, 1350, 1350, 1350, 1380, 1380, 1440, 1440, 1440, 1470, 1470;
+	setarray .offer_price[36], 1530, 1530, 1530, 1530, 1530, 1530, 1530, 1560, 1590, 1590, 1590, 1590, 1590, 1590, 1590, 1620, 1620, 1620;
+	setarray .offer_price[54], 1650, 1650, 1650, 1650, 1650, 1650, 1650, 1650, 1650, 1650, 1680, 1680, 1680, 1680, 1680, 1680, 1710, 1710;
+	setarray .offer_price[72], 1710, 1710, 1740, 1740, 1740, 1740, 1740, 1740, 1770, 1800, 1830, 1830, 1830, 1830, 1830, 1830, 1830, 1860;
+	setarray .offer_price[90], 1860, 1860, 1860, 1860, 1860, 1860, 1890, 1890, 1890, 1920, 1920, 1920, 1920, 1920, 1950, 1950, 1950, 1980;
+	setarray .offer_price[108], 1980, 1980, 1980, 1980, 2010, 2010, 2010, 2010, 2040, 2040, 2040, 2040, 2100, 2100, 2100, 2100, 2100, 2190;
+	setarray .offer_price[126], 2190, 2190, 2190, 2220, 2220, 2250, 2250, 2250, 2280, 2280, 2280, 2310, 2310, 2310, 2340, 2340, 2370, 2370;
+	setarray .offer_price[144], 2400, 2400, 2430, 2460, 2460, 2460, 2490, 2520, 2520, 2520, 2520, 2550, 2580, 2580, 2580, 2580, 2640, 2640;
+	setarray .offer_price[162], 2700, 2730, 2730, 2790, 2820, 2850, 2850, 2880, 2910, 2910, 2910, 2940, 3000, 3000, 1818, 1836, 1854, 1854;
+	setarray .offer_price[180], 1854, 1872, 1890, 1908, 1926, 1926, 1926, 1926, 1962, 1962, 1998, 1998, 1998, 2016, 2016, 2034, 2034, 2034;
+	setarray .offer_price[198], 2034, 2070, 2070, 2106, 2124, 2196, 2196, 2214, 2214, 2250, 2268, 2268, 2286, 2286, 2304, 2340, 2394, 2448;
+	setarray .offer_price[216], 2448, 2448, 2484, 2484, 2502, 2520, 2538, 2610, 2610, 2610, 2646, 2700, 2700, 2754, 2754, 2772, 2790, 2808;
+	setarray .offer_price[234], 2808, 2808, 2898, 3006, 3006, 3024, 3024, 3042, 3060, 3060, 3060, 3096, 3132, 3240, 3258, 3348, 3402, 3420;
+	setarray .offer_price[252], 3510, 3546, 3600, 3618, 3636, 3672, 3690, 3780, 3942, 3978, 3996, 4050, 4050, 4068, 4086, 4122, 4158, 4212;
+	setarray .offer_price[270], 4212, 4248, 4392, 4410, 4464, 4536, 4698, 4698, 4878, 5148, 5184, 5202, 5274, 5346, 3612, 3708, 3720, 3744;
+	setarray .offer_price[288], 3744, 3840, 3888, 3948, 3996, 4008, 4068, 4092, 4092, 4116, 4140, 4260, 4368, 4656, 4764, 4812, 4956, 5040;
+	setarray .offer_price[306], 5064, 5064, 5136, 5148, 5376, 5544, 5568, 5568, 5616, 5640, 5640, 5808, 5976, 6000, 6192, 6300, 6552, 7128;
+	setarray .offer_price[324], 4554, 4644, 4755, 4800, 5544, 5676, 5715, 5826, 5946, 5985, 6030, 6174, 6306, 6765, 7134;
+	setarray .mission_item[0], 909, 705, 949, 915, 914, 907, 1066, 1067, 1068, 939, 916, 917, 918, 940, 904, 906, 957, 926;
+	setarray .mission_item[18], 937, 946, 955, 1013, 1016, 924, 952, 913, 1027, 7033, 945, 948, 928, 938, 935, 947, 932, 962;
+	setarray .mission_item[36], 942, 1026, 1017, 1018, 908, 1040, 931, 1041, 920, 960, 7053, 959, 1059, 1024, 7006, 943, 961, 7065;
+	setarray .mission_item[54], 966, 1043, 929, 1023, 922, 950, 7031, 1044, 930, 1019, 7190, 7202, 956, 963, 7003, 901, 941, 936;
+	setarray .mission_item[72], 1028, 1094, 7187, 7192, 951, 953, 1057, 1055, 1020, 7201, 7203, 1012, 1031, 7196, 1021, 7100, 7171, 7172;
+	setarray .mission_item[90], 7188, 7197, 7198, 944, 954, 958, 1022, 7111, 7150, 7151, 1032, 1045, 1097, 1042, 7101, 7186, 7193, 7194;
+	setarray .mission_item[108], 1036, 7110, 7121, 7107, 7120, 7267, 1056, 7002, 7124, 7312, 7325, 1061, 7001, 7007, 7038, 7265, 7266, 7004;
+	setarray .mission_item[126], 7115, 7116, 7149, 7264, 7012, 7063, 7013, 1033, 1035, 7119, 7320, 7322, 1095, 7005, 1099, 1060, 7161, 7167;
+	setarray .mission_item[144], 7318, 1098, 7317, 7164, 7319, 1038, 7163, 7168, 7564, 7162, 7321, 7165, 7315, 967, 6498, 7122, 7205, 7220;
+	setarray .mission_item[162], 7225, 7565, 1048, 7030, 7216, 7221, 1037, 6508, 6509, 7123, 1096, 25283, 1034, 6510, 6511, 7066, 7071, 7097;
+	setarray .mission_item[180], 7561, 25276, 6041, 6023, 7093, 7094, 7095, 6032, 7752, 7753, 25297, 6020, 6021, 7511, 25299, 7751, 6319, 6325;
+	setarray .mission_item[198], 7067, 6394, 7345, 7347, 25129, 25130, 25277, 6395, 25281;
+	setarray .mission_qty[0], 200, 200, 200, 180, 190, 200, 120, 200, 200, 200, 180, 180, 200, 200, 190, 180, 110, 190;
+	setarray .mission_qty[18], 100, 170, 140, 200, 140, 190, 200, 140, 200, 160, 140, 200, 140, 190, 200, 200, 130, 140;
+	setarray .mission_qty[36], 180, 200, 140, 140, 120, 110, 200, 150, 190, 130, 190, 90, 140, 110, 150, 50, 130, 190;
+	setarray .mission_qty[54], 60, 150, 140, 120, 120, 110, 200, 120, 140, 120, 200, 200, 110, 110, 120, 110, 150, 140;
+	setarray .mission_qty[72], 190, 90, 130, 140, 130, 190, 190, 200, 140, 110, 110, 190, 130, 140, 110, 150, 120, 110;
+	setarray .mission_qty[90], 150, 160, 60, 90, 180, 140, 90, 110, 140, 140, 150, 150, 170, 200, 200, 170, 180, 120;
+	setarray .mission_qty[108], 190, 150, 120, 160, 110, 130, 200, 90, 200, 180, 180, 60, 170, 130, 70, 70, 90, 100;
+	setarray .mission_qty[126], 200, 160, 130, 130, 160, 50, 150, 200, 190, 160, 180, 120, 170, 90, 100, 90, 100, 90;
+	setarray .mission_qty[144], 130, 80, 160, 110, 90, 120, 130, 110, 190, 110, 110, 140, 90, 110, 110, 80, 90, 100;
+	setarray .mission_qty[162], 90, 180, 130, 190, 130, 120, 70, 120, 100, 70, 120, 130, 160, 70, 70, 130, 70, 170;
+	setarray .mission_qty[180], 140, 110, 170, 130, 110, 110, 140, 80, 190, 190, 50, 100, 90, 100, 50, 140, 140, 160;
+	setarray .mission_qty[198], 130, 110, 50, 50, 50, 50, 110, 80, 90;
+	setarray .mission_coin[0], 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2;
+	setarray .mission_coin[18], 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4;
+	setarray .mission_coin[36], 4, 4, 4, 4, 4, 5, 5, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5;
+	setarray .mission_coin[54], 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 5, 5, 5, 5, 5, 6, 6, 6;
+	setarray .mission_coin[72], 7, 6, 5, 5, 7, 7, 6, 6, 6, 6, 6, 7, 6, 6, 7, 8, 6, 6;
+	setarray .mission_coin[90], 8, 8, 8, 7, 7, 7, 7, 8, 8, 8, 9, 7, 7, 8, 8, 7, 7, 7;
+	setarray .mission_coin[108], 8, 8, 8, 8, 7, 8, 9, 9, 9, 8, 8, 8, 8, 8, 9, 9, 9, 9;
+	setarray .mission_coin[126], 9, 9, 9, 9, 8, 9, 9, 8, 9, 9, 9, 9, 9, 9, 9, 2, 2, 2;
+	setarray .mission_coin[144], 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4;
+	setarray .mission_coin[162], 4, 3, 4, 4, 3, 3, 4, 3, 3, 4, 4, 4, 3, 4, 4, 4, 4, 4;
+	setarray .mission_coin[180], 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 4, 4, 4, 5, 5, 5, 5;
+	setarray .mission_coin[198], 5, 6, 6, 6, 6, 6, 5, 6, 6;
+	setarray .tier_start[0], 0, 54, 141, 183;
+	setarray .tier_count[0], 54, 87, 42, 24;
+	setarray .tier_pay[0], 100000, 200000, 300000, 500000;
 
 	.offer_count = getarraysize(.offer_id);
-	.mission_count = getarraysize(.mission_item);
 	end;
 }
