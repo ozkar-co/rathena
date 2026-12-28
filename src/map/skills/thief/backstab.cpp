@@ -24,7 +24,7 @@ void SkillBackStab::castendDamageId(block_list *src, block_list *target, uint16 
 	map_session_data* sd = BL_CAST( BL_PC, src );
 
 #ifdef RENEWAL
-	uint8 dir = map_calc_dir(src, target->x, target->y);
+	uint8 dir = check_distance_bl(src, target, 0) ? unit_getdir(src) : map_calc_dir(src, target->x, target->y);
 	int16 x, y;
 
 	if (dir > 0 && dir < 4)
