@@ -3,7 +3,7 @@
 //===== By: ==================================================
 //= Euphy / Ozro
 //===== Current Version: =====================================
-//= 2.1
+//= 2.2
 //===== Description: =========================================
 //= Cambia peinado, color de pelo y color de ropa.
 //= Los rangos salen de las paletas reales del cliente.
@@ -12,143 +12,8 @@
 //= 1.3 Ajustes de dialogo y ciclo de estilos.
 //= 2.0 Lore de Vesper, rangos por job y dialogos aleatorios.
 //= 2.1 Rangos de ropa actualizados tras ampliar paletas del cliente.
+//= 2.2 16 colores de ropa y 16 de pelo para todos los jobs.
 //============================================================
-
-function	script	F_StylistClothMax	{
-	set .@job, getarg(0);
-
-	switch (.@job) {
-	case Job_Novice:
-	case Job_Novice_High:
-	case Job_Baby:
-	case Job_Super_Novice:
-	case Job_Super_Novice_E:
-	case Job_Super_Baby:
-	case Job_Super_Baby_E:
-	case Job_Taekwon:
-	case Job_Baby_Taekwon:
-	case Job_Star_Gladiator:
-	case Job_Star_Gladiator2:
-	case Job_Baby_Star_Gladiator:
-	case Job_Baby_Star_Gladiator2:
-	case Job_Soul_Linker:
-	case Job_Baby_Soul_Linker:
-	case Job_Star_Emperor:
-	case Job_Star_Emperor2:
-	case Job_Baby_Star_Emperor:
-	case Job_Baby_Star_Emperor2:
-	case Job_Soul_Reaper:
-	case Job_Baby_Soul_Reaper:
-	case Job_Ninja:
-	case Job_Baby_Ninja:
-	case Job_Kagerou:
-	case Job_Oboro:
-	case Job_Gunslinger:
-	case Job_Baby_Gunslinger:
-	case Job_Rebellion:
-	case Job_Baby_Rebellion:
-	case Job_Rune_Knight:
-	case Job_Rune_Knight2:
-	case Job_Baby_Rune_Knight:
-	case Job_Baby_Rune_Knight2:
-	case Job_Warlock:
-	case Job_Baby_Warlock:
-	case Job_Ranger:
-	case Job_Ranger2:
-	case Job_Baby_Ranger:
-	case Job_Baby_Ranger2:
-	case Job_Arch_Bishop:
-	case Job_Baby_Arch_Bishop:
-	case Job_Mechanic:
-	case Job_Mechanic2:
-	case Job_Baby_Mechanic:
-	case Job_Baby_Mechanic2:
-	case Job_Guillotine_Cross:
-	case Job_Baby_Guillotine_Cross:
-	case Job_Royal_Guard:
-	case Job_Baby_Royal_Guard:
-	case Job_Sorcerer:
-	case Job_Baby_Sorcerer:
-	case Job_Minstrel:
-	case Job_Baby_Minstrel:
-	case Job_Wanderer:
-	case Job_Baby_Wanderer:
-	case Job_Sura:
-	case Job_Baby_Sura:
-	case Job_Genetic:
-	case Job_Baby_Genetic:
-	case Job_Shadow_Chaser:
-	case Job_Baby_Shadow_Chaser:
-	case Job_Dragon_Knight:
-	case Job_Dragon_Knight2:
-	case Job_Meister:
-	case Job_Meister2:
-	case Job_Shadow_Cross:
-	case Job_Arch_Mage:
-	case Job_Cardinal:
-	case Job_Windhawk:
-	case Job_Windhawk2:
-	case Job_Imperial_Guard:
-	case Job_Imperial_Guard2:
-	case Job_Biolo:
-	case Job_Abyss_Chaser:
-	case Job_Elemental_Master:
-	case Job_Inquisitor:
-	case Job_Troubadour:
-	case Job_Trouvere:
-	case Job_Sky_Emperor:
-	case Job_Sky_Emperor2:
-	case Job_Soul_Ascetic:
-	case Job_Shinkiro:
-	case Job_Shiranui:
-	case Job_Night_Watch:
-	case Job_Hyper_Novice:
-	case Job_Spirit_Handler:
-		return 7;
-	}
-
-	switch (.@job) {
-	case Job_Swordman:
-	case Job_Swordman_High:
-	case Job_Baby_Swordman:
-	case Job_Mage:
-	case Job_Mage_High:
-	case Job_Baby_Mage:
-	case Job_Archer:
-	case Job_Archer_High:
-	case Job_Baby_Archer:
-	case Job_Acolyte:
-	case Job_Acolyte_High:
-	case Job_Baby_Acolyte:
-	case Job_Merchant:
-	case Job_Merchant_High:
-	case Job_Baby_Merchant:
-	case Job_Thief:
-	case Job_Thief_High:
-	case Job_Baby_Thief:
-	case Job_Knight:
-	case Job_Baby_Knight:
-	case Job_Wizard:
-	case Job_Baby_Wizard:
-	case Job_Priest:
-	case Job_Baby_Priest:
-	case Job_Hunter:
-	case Job_Baby_Hunter:
-	case Job_Bard:
-	case Job_Baby_Bard:
-	case Job_Dancer:
-	case Job_Baby_Dancer:
-	case Job_Blacksmith:
-	case Job_Baby_Blacksmith:
-	case Job_Alchemist:
-	case Job_Baby_Alchemist:
-	case Job_Assassin:
-	case Job_Baby_Assassin:
-		return 4;
-	}
-
-	return 3;
-}
 
 prontera,170,180,1	script	Vesper#custom_stylist	2_M_DYEINGER,{
 	mes "[Vesper]";
@@ -175,10 +40,9 @@ prontera,170,180,1	script	Vesper#custom_stylist	2_M_DYEINGER,{
 	set .@job, Class;
 	setarray .@Look[1], LOOK_HAIR, LOOK_HAIR_COLOR, LOOK_CLOTHES_COLOR;
 	setarray .@Min[1], 1, 0, 0;
-	setarray .@Max[1], 42, 8, 0;
+	setarray .@Max[1], 42, 15, 15;
 	if (.@job == Job_Summoner || .@job == Job_Baby_Summoner || .@job == Job_Spirit_Handler)
 		set .@Max[1], 10;
-	set .@Max[3], F_StylistClothMax(.@job);
 
 	set .@menu$, " ~ " + .cat_hair$[rand(getarraysize(.cat_hair$))] + ": ~ " + .cat_color$[rand(getarraysize(.cat_color$))] + ": ~ " + .cat_cloth$[rand(getarraysize(.cat_cloth$))];
 	set .@s, prompt(.@menu$);
