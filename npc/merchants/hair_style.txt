@@ -1,383 +1,75 @@
 //===== rAthena Script =======================================
-//= Peluquero
-//===== By: ==================================================
-//= Muad_Dib, Samuray22, Kisuka
-//===== Current Version: =====================================
-//= 1.4
-//===== Compatible With: =====================================
-//= rAthena Project
-//===== Description: =========================================
-//= [Official Conversion]
-//= Allows you to change your hairstyle.
-//===== Additional Comments: =================================
-//= 1.2 Rescripted to the Aegis 10.3 Standards. [Samuray22]
-//= 1.3 Updated to match AEGIS script. [Kisuka]
-//= 1.4 Added Lighthalzen Peluquero. [L0ne_W0lf]
-//= 1.5 Moving NPC Peluquero to Pre-Renewal [JohnnyPlayy]
+//= Alternativos de peluquería: Rui Vishop y el aprendiz de Shami
+//= OzRo: diálogos cortos. Rui conserva el peinado al azar.
 //============================================================
 
-// Roving Peluquero
-// ============================================================
 alberta,33,141,7	script	Peluquero errante::Roving Hair Dresser	87,{
 	mes "[Rui Vishop]";
-	mes "Esa Verónica...";
-	mes "¡Ja! La mejor peluquera, mi trasero.";
-	mes "No es la mejor peluquera...";
-	mes "...";
-	mes "¡Lo soy!";
+	mes "¿Veronica? Ja. Dicen que es la mejor peluquera de Alberta.";
+	mes "Yo digo que todavía no ha visto unas tijeras de verdad.";
 	next;
 	mes "[Rui Vishop]";
-	mes "Yo, Rui Vishop, el hombre a quien";
-	mes "todos los cabellos son lienzos";
-	mes "esperando ser transformados en";
-	mes "obras de arte magníficas~!";
+	mes "Yo, Rui Vishop, no pregunto qué peinado quieres.";
+	mes "El genio decide. El cliente agradece. Así se trabaja.";
 	next;
-	switch(select("¿Quién eres?:¡Péiname, por favor!:.....")) {
+	switch(select("¿Quién eres?:¡Péiname!:No, gracias.")) {
 	case 1:
 		mes "[Rui Vishop]";
-		mes "No sabes que yo, Rui";
-		mes "Vishop, maestro de las tijeras";
-		mes "y el escultor del pelo, soy un";
-		mes "artista muy por delante de su tiempo?!";
-		mes "Bueno, supongo que un aventurero";
-		mes "como tú no lo sabrías...";
+		mes "Ella deja que el cliente elija. ¡Elegir! Como si cualquiera supiera qué le queda bien.";
 		next;
 		mes "[Rui Vishop]";
-		mes "Como escultor del cabello, encuentro alegría";
-		mes "en otorgar a los demás el";
-		mes "supremo favor de peinarlos";
-		mes "a un precio razonable.";
-		next;
-		mes "[Rui Vishop]";
-		mes "Recientemente, sin embargo, me sucedió";
-		mes "que un tiro ha tenido";
-		mes "la audacia de llamarse";
-		mes "de la mano de la mano.";
-		next;
-		mes "[Rui Vishop]";
-		mes "- Sí.";
-		mes "fingiendo ser cliente.";
-		mes "Estaba apalancada a ver el aburrido,";
-		mes "peinados sin vida que ella era";
-		mes "dando a todos sus clientes...";
-		next;
-		mes "[Rui Vishop]";
-		mes "No fue difícil notar que ella";
-		mes "habilidades, o falta de ellas, son";
-		mes "broma. Ella trae vergüenza a la";
-		mes "grande y honorable";
-		mes "profesión de peinado.";
-		mes "¡Una completa desgracia!";
-		next;
-		mes "[Rui Vishop]";
-		mes "Pero la peor parte fue...";
-		mes "los clientes.";
-		mes "elegir un peinado antes de que ella";
-		mes "estilo su pelo!";
-		next;
-		mes "[Rui Vishop]";
-		mes "Eso no es lo talentoso pelo";
-		mes "¡Los peluqueros hacen su trabajo! Ella";
-		mes "debe saber qué estilo de pelo";
-		mes "encaja con un cliente sin nunca";
-		mes "¡Pregúntales!";
-		next;
-		mes "[Rui Vishop]";
-		mes ", por lo que, en el caso, de los hechos, en el caso, de los hechos, de los hechos,";
-		mes "Haz tu pelo, ni siquiera pienses";
-		mes ".";
-		mes "En vez de eso, puede pedir mi";
-		mes "servicios. Te lo aseguro.";
-		mes "Faaaar mejor que ella.";
-		next;
-		mes "[Rui Vishop]";
-		mes "..";
-		mes "que te arruinó el pelo sin necesidad!";
-		mes "Podrías conseguir un Espaciante para hackear";
-		mes "a menos de...";
-		mes "peinado tan horrible!";
-		close;
-	case 2:
-		if(BaseLevel < 60) {
-			mes "[Rui Vishop]";
-			mes "Debo decir, tu corriente";
-			mes "El estilo es lo mejor. Confía en yo, sé lo que estoy diciendo.";
-			close;
-		} else if(Zeny < 199800) {
-			mes "[Rui Vishop]";
-			mes "Ah";
-			mes "reconocer genio cuando es";
-			mes "justo antes de ti. En luz";
-			mes "de tu buen gusto, lo haré";
-			mes "sólo necesito dinero para mi";
-			mes "servicios.";
-			next;
-			mes "[Rui Vishop]";
-			mes "Solo dame el pequeño";
-			mes "tarifa de 199,800 zeny. Debes";
-			mes "Sé que te estoy haciendo un";
-			mes "gran favor por cobrar";
-			mes "una cantidad tan pequeña. Mi";
-			mes "El arte no tiene precio, después de todo.";
-			close;
-		}
-		mes "[Rui Vishop]";
-		mes "Muy bien, voy a tomar mi";
-		mes "199,800 zeny servicio cargo ahora.";
-		next;
-		mes "[Rui Vishop]";
-		mes "Si no quieres hacerlo";
-		mes "esto ahora mismo, aunque no puedo";
-		mes "imagina por qué, puede preguntar que";
-		mes "estúpida peluquera";
-		mes "hacer su trabajo torpe en usted ...";
-		next;
-		if(select("No, por favor haz mi pelo.:Cambié de opinión.") ==1 ) {
-			mes "[Rui Vishop]";
-			mes "O~k~a~y!";
-			mes "¡Ahora, empecemos!";
-			next;
-			mes "[Rui Vishop]";
-			mes "¡Woooo Fernández! ¡Toohh Fernández!";
-			next;
-			mes "[Rui Vishop]";
-			mes "¡Guau!";
-			next;
-			mes "[Rui Vishop]";
-			mes "¡Voila!";
-			next;
-			mes "[Rui Vishop]";
-			mes "¡Genial! ¡Es increíble!";
-			mes "Otra obra maestra de Vishop";
-			mes "Una vez más me he superado.";
-			mes "ctor de la mano de la mano de la manía en la mano !";
-			mes "¡estilo! ¡Sí, soy el mejor! Wooohahahahahahahahaha!";
-			set Zeny, Zeny-199800;
-			setlook 1,rand(1,19);
-			setlook 6,rand(1,8);
-			close;
-		}
-		mes "[Rui Vishop]";
-		mes "¡Bah! ¡Muy bien! Es tu decisión.";
-		mes "¡Pero no me culpes más tarde!";
-		mes "Un día te despertarás, te darás cuenta";
-		mes "Eres feo y lamenta no";
-		mes "tener mi genio forma cada cerradura";
-		mes "de pelo en tu cabeza.";
-		close;
-	case 3:
-		mes "[Rui Vishop]";
-		mes "¿Qué? ¡Qué vergüenza!";
-		mes "¿Dejarás eso... que";
-		mes "¿Hay alguna de las más desvenidas de más de una de las más de una parada de más de una.";
-		mes "¿Tu peinado? Estoy seguro de que";
-		mes "los cielos lloran lágrimas de";
-		mes "piedad de la ignorancia de la humanidad...";
-		close;
-	}
-}
-
-
-lhz_in02,91,155,5	script	Asistente belleza#li::Assistant Beautician#li	862,{
-	mes "[Asistente de belleza]";
-	mes "¿Qué? Dulce Jiminy,";
-	mes "¡Me asustaste!";
-	mes "¿Qué estás haciendo?";
-	emotion ET_HUK;
-	next;
-	mes "[Asistente de belleza]";
-	mes "¡Oh! ¡ Un cliente!";
-	mes "¡H-h-h-h-hola! Can";
-	mes "¿Te ayudo con algo?";
-	next;
-	switch(select("¿Qué haces?:Por favor, cambie mi peinado.:¿Quién es el Príncipe Shammi?")) {
-	case 1:
-		mes "[Asistente de belleza]";
-		mes "¡Oh! ¿Yo...? Yo soy";
-		mes "sólo un asistente";
-		mes "beautico, pero soy";
-		mes "entrenamiento duro diario";
-		mes "para que pueda ser";
-		mes "¡un verdadero profesional!";
-		next;
-		mes "[Asistente de belleza]";
-		mes "Sí, hago todo tipo de";
-		mes "trabajo gruñido para el jefe mientras";
-		mes "Estoy entrenando. A veces...";
-		mes "Me hace trabajar bien.";
-		mes "¡Ello!";
+		mes "Yo miro, corto y listo. Si no te gusta, siempre puedes volver con Veronica, ahí dentro del salón.";
+		mes "Yo no me ofendo. El arte verdadero siempre tiene rivales mediocres.";
 		close;
 	case 2:
 		if (BaseLevel < 60) {
-			mes "[Asistente de belleza]";
-			mes "¿Yo...? Oh no,";
-			mes "¡No! No, de esta forma, de esa forma, de esa manera.";
-			mes "Sigo aquí.";
-			mes "todavía en formación y";
-			mes "No puedo asumir la responsabilidad";
-			mes "si meto en un niño pequeño!";
+			mes "[Rui Vishop]";
+			mes "Todavía no. Tu pelo actual es lo mejor que puedes llevar a tu edad. Confía en mí.";
 			close;
 		}
-		else if ((Zeny < 250000)) {
-			mes "[Asistente de belleza]";
-			mes "Bueno... Sólo soy un";
-			mes "asistente, pero he sido";
-			mes "estudiar peluquería después";
-			mes "trabajo. Si quieres, sólo trae";
-			mes "250.000 zeny e intentaré";
-			mes "...";
-			next;
-			mes "[Asistente de belleza]";
-			mes "Te lo agradecería.";
-			mes "¡Dame esta oportunidad! El";
-			mes "El jefe no cree que esté listo";
-			mes "para estilizar gente real todavía, así que";
-			mes "¡No he tenido mucha práctica!";
-			next;
-			mes "[Asistente de belleza]";
-			mes "Sólo sé que podría";
-			mes "hacer un buen trabajo en su";
-			mes "pequeñito! Solo... Por favor.";
-			mes "entiéndeme si meto.";
-			mes "- Abajo.";
+		if (Zeny < 199800) {
+			mes "[Rui Vishop]";
+			mes "El genio no trabaja por monedas sueltas. Son 199.800 zeny.";
+			mes "Una ganga, considerando que después nadie te va a reconocer.";
 			close;
 		}
-		else {
-			mes "[Asistente de belleza]";
-			mes "Realmente vas a ir";
-			mes "¿Me da la oportunidad de practicar?";
-			mes "Y yo... Y yo...";
-			mes "Necesitaré 250.000 zeny para hacer";
-			mes "para los gastos materiales.";
-			mes "¿Te parece bien?";
-			next;
-			switch(select("Por supuesto.:El segundo pensamiento...")) {
-			case 1:
-				mes "[Asistente de belleza]";
-				mes "¡Genial! Ahora, por favor";
-				mes "elegir un peinado";
-				mes "de ''1' a ''23'.";
-				mes "Um, si necesitas";
-				mes "¿Qué?";
-				next;
-				input .@input;
-				if (.@input == 0) {
-					mes "[Asistente de belleza]";
-					mes "Awwww...";
-					mes "Supongo que no";
-					mes "Confía en mí después de todo...";
-					close;
-				}
-				else if ((.@input < 1) || (.@input > 23)) {
-					mes "[Asistente de belleza]";
-					mes "¿Eh? Pensé que pregunté.";
-					mes "para introducir un número desde";
-					mes "''1' a ''23?' ¿Qué hice?";
-					mes "¿Te equivocas esta vez? Hmmm...";
-					close;
-				}
-				else {
-					mes "[Asistente de belleza]";
-					mes "Así que este es el";
-					mes "estilo que me quieres";
-					mes "¿Intentar hacer por ti?";
-					if (Sex == SEX_MALE) {
-						if (.@input < 10)
-							cutin "hair_m_0"+.@input+".BMP",4;
-						else
-							cutin "hair_m_"+.@input+".BMP",4;
-					}
-					else {
-						if (.@input < 10)
-							cutin "hair_f_0"+.@input+".BMP",4;
-						else
-							cutin "hair_f_"+.@input+".BMP",4;
-					}
-					next;
-					switch(select("Sí, vamos a intentarlo.:Cancelar.")) {
-					case 1:
-						break;
-					case 2:
-						mes "[Asistente de belleza]";
-						mes "...";
-						mes "ser un estilo que";
-						mes "te gusta, ¿verdad? Hmmm...";
-						close3;
-					}
-				}
-				mes "[Asistente de belleza]";
-				mes "Genial.";
-				mes "¡Elegí uno! Qué, qué";
-				mes "¿Otra vez escogiste?";
-				mes "¡Ah, lo encontré, lo encontré!";
-				mes "¡Haha! ¡No hay problema aquí!";
-				mes "¡Ahora es el momento del estilo!";
-				next;
-				nude;
-				mes "[Asistente de belleza]";
-				mes "Bwwwwaaaahhhh!";
-				next;
-				mes "[Asistente de belleza]";
-				mes "¡Yap! Pwwwaaattt!";
-				next;
-				mes "[Asistente de belleza]";
-				mes "¡Waaaah!";
-				mes "¡Mierda!";
-				mes "Espera, puedo...";
-				mes "¡Puedo arreglar esto!";
-				next;
-				set .@style_r,rand(1,23);
-				set .@color_r,rand(1,8);
-				mes "[Asistente de belleza]";
-				mes "^333333@*Pant Pant";
-				next;
-				set Zeny, Zeny-250000;
-				setlook VAR_HEAD,.@style_r;
-				setlook VAR_HEADPALETTE,.@color_r;
-				mes "[Asistente de belleza]";
-				mes "¡Bwahahaha! ¡El éxito!";
-				if (.@input == .@style_r) {
-					mes "Así que... ¿Cómo te gusta?";
-					mes "¿Tu nuevo estilo? ¡Me encanta!";
-				}
-				else {
-					mes "¿Qué...? Esto no es lo que";
-					mes "¿Querías? Uh oh... Um...";
-					mes "Bueno, la próxima vez que sepa que puedo";
-					mes "¡Haz un trabajo mucho mejor! ¡Correcto!";
-				}
-				next;
-				mes "[Asistente de belleza]";
-				mes "Oh, eres un tipo";
-				mes "cariño por ayudar";
-				mes "¡Yo! Gracias por usar";
-				mes "mi servicio y volver";
-				emotion ET_CHUP;
-				close3;
-			case 2:
-				mes "[Asistente de belleza]";
-				mes "¿Eh? Oh no, eres tú.";
-				mes "¿ dejar de fumar? Bueno, supongo.";
-				mes "No podía confiar en mí.";
-				mes "estilo mi pelo tampoco...";
-				mes "Estás... Tienes razón.";
-				close;
-			}
+		mes "[Rui Vishop]";
+		mes "Perfecto. Cierro los ojos, corto, y el destino hace el resto.";
+		mes "Son 199.800 zeny. Si prefieres elegir, Veronica está dentro.";
+		next;
+		if (select("Hazlo, genio.:Mejor no.") == 2) {
+			mes "[Rui Vishop]";
+			mes "Cobarde. Un día vas a despertar con ese peinado y me vas a buscar.";
+			close;
 		}
+		mes "[Rui Vishop]";
+		mes "No mires. El arte no se explica.";
+		next;
+		set Zeny, Zeny - 199800;
+		if (Class == Job_Summoner || Class == Job_Baby_Summoner || Class == Job_Spirit_Handler)
+			setlook LOOK_HAIR, rand(1, 10);
+		else
+			setlook LOOK_HAIR, rand(1, 42);
+		setlook LOOK_HAIR_COLOR, rand(1, 8);
+		mes "[Rui Vishop]";
+		mes "¡Voilà! Otra obra maestra. No me des las gracias. Ya me las cobré.";
+		close;
 	case 3:
-		mes "[Asistente de belleza]";
-		mes "¿Príncipe Shammi?";
-		mes "Sólo es un genio cuando";
-		mes "¡Se trata de peinado!";
-		mes "Sólo soy su aprendiz, pero";
-		mes "Quizás algún día, pueda ser un";
-		mes "fuerza en el mundo de la moda también!";
+		mes "[Rui Vishop]";
+		mes "Como quieras. Veronica te va a dejar elegir, y vas a salir igual de común.";
 		close;
 	}
 }
 
-//===== Old Changelog: =================================
-//= 07/06/05 : Added 1st Version. [Muad_Dib]
-//= Converted to rAthena format by Dr.Evil Fixed typos [Nexon]
-//= 1.1 Removed Duplicates [Silent]
-//============================================================
+lhz_in02,91,155,5	script	Asistente belleza#li::Assistant Beautician#li	862,{
+	mes "[Asistente de belleza]";
+	mes "¡Ah! Perdón, no te oí entrar.";
+	next;
+	mes "[Asistente de belleza]";
+	mes "Yo todavía no atiendo. El Príncipe Shami está en el salón, un poco más al norte.";
+	mes "Con él he aprendido muchísimo: el corte, el color y cómo tratar a cada cliente.";
+	next;
+	mes "[Asistente de belleza]";
+	mes "Si quieres cambiar de look, habla con Shami. Yo sigo practicando a su lado.";
+	close;
+}

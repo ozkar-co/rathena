@@ -1,0 +1,72 @@
+//===== OzRo ================================================
+//= Sombrerero - compra sombreros del gacha de Othman
+//= alberta 108,168
+//= Paga Monedas de Bronce: la mitad del costo en plata, a 10 de bronce por plata
+//= Feria 5, ruta 10, oficio 15, caza 25, campana 40, marcha 50
+//= View: 4_EP18_MERCHANT
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+alberta,108,168,4	script	Sombrerero	4_EP18_MERCHANT,{
+	mes "[Sombrerero]";
+	mes "Los sombreros... ay, los sombreros.";
+	mes "Cada ala, cada cinta, cada copa torcida.";
+	mes "Me paso el día mirándolos.";
+	next;
+
+	setarray .@id[0],5315,5815,18716,5403,5871,2285,5557,18663,18749,5478,18546,5416,19031,5396,5356,18555,5409,18612,18613,5210,5312,5388,5182,5359,5741,5150,5679,5222,5137,5476,5383,5447,18841,5978,18600,18534,5527,18508,5654,5503,5859,18522,18601,5506,18656,19242;
+	setarray .@pay[0],5,5,5,5,5,10,10,10,10,10,10,10,10,10,10,10,15,15,15,15,15,15,15,15,15,15,15,15,15,15,25,25,25,25,25,25,40,40,40,40,40,50,50,50,50,50;
+
+	.@n = 0;
+	for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
+		if (countitem(.@id[.@i]) > 0) {
+			.@have[.@n] = .@id[.@i];
+			.@coin[.@n] = .@pay[.@i];
+			.@n++;
+		}
+	}
+
+	if (.@n == 0) {
+		mes "[Sombrerero]";
+		mes "Hoy no traes ninguno que me quite el sueño.";
+		mes "Si algún día cargas uno, vuelve.";
+		mes "Aquí sigo, mirando cabezas.";
+		close;
+	}
+
+	.@pick = rand(.@n);
+	.@item = .@have[.@pick];
+	.@price = .@coin[.@pick];
+
+	mes "[Sombrerero]";
+	mes "Espera. Ese ^0000FF"+getitemname(.@item)+"^000000.";
+	mes "No me digas que lo llevas ahí, tan cerca.";
+	mes "Te doy ^0000FF"+.@price+" Monedas de Bronce^000000 por él.";
+	next;
+	if (select("Véndeselo:Me lo quedo") == 2) {
+		mes "[Sombrerero]";
+		mes "Como quieras. Pero si cambias de idea, aquí sigo.";
+		mes "Un sombrero así no se olvida fácil.";
+		close;
+	}
+
+	if (countitem(.@item) < 1) {
+		mes "[Sombrerero]";
+		mes "¿Y el sombrero? Ya no lo veo.";
+		mes "Sin él no hay trato.";
+		close;
+	}
+	if (!checkweight(35004,.@price)) {
+		mes "[Sombrerero]";
+		mes "Vas muy cargado. Suelta algo y vuelve.";
+		mes "Las monedas también pesan, aunque sean de bronce.";
+		close;
+	}
+
+	delitem .@item,1;
+	getitem 35004,.@price;
+	mes "[Sombrerero]";
+	mes "Mío. Por fin mío.";
+	mes "Toma tus monedas. Y si aparece otro, ya sabes dónde estoy.";
+	close;
+}
