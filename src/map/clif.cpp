@@ -11164,9 +11164,10 @@ void clif_parse_LoadEndAck(int32 fd,map_session_data *sd)
 		clif_clearunit_area( *sd, CLR_DEAD );
 	else {
 		skill_usave_trigger(sd);
-		if (battle_config.spawn_direction)
+		if (battle_config.spawn_direction || sd->state.warp_dir)
 			clif_changed_dir(*sd, SELF);
 	}
+	sd->state.warp_dir = false;
 
 	// Trigger skill effects if you appear standing on them
 	if(sd->invincible_timer == INVALID_TIMER)
