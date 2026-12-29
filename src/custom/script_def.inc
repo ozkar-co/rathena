@@ -10,3 +10,4 @@
 
 //BUILDIN_DEF(example,""),
 BUILDIN_DEF(setpcdir,"i"),
+BUILDIN_DEF(setequipcard,"iii?"),

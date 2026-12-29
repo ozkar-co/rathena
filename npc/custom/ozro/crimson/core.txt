@@ -1,0 +1,220 @@
+//===== OzRo ================================================
+//= Quest de Marcus y armas Crimson - estado común
+//=
+//= ozro_crimson_quest
+//=   0 sin empezar          1 buscar al mercader
+//=   2 buscar al mago       3 buscar al aprendiz
+//=   4 volver al mago       5 volver al aprendiz
+//=   6 buscar a Marcus      7 Marcus encontrado
+//=   8 avisar a Marcus      9 servicios desbloqueados
+//=
+//= ozro_crimson_case    caso activo (1..6)
+//= ozro_crimson_sus[]   sospechosos del caso (1..12)
+//= ozro_crimson_role[]  1 correcto, 2 ambiguo, 3 ajeno
+//= ozro_crimson_seen    máscara de entrevistas hechas
+//= ozro_crimson_time    inicio de la ronda
+//= ozro_crimson_round   número de ronda
+//= ozro_crimson_accuse  sospechoso señalado, pendiente de resultado
+//= ozro_crimson_news    ronda renovada sin avisar al jugador
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+-	script	OzRo_Crimson	-1,{
+OnInit:
+	setarray .case_weapon[1], 28007, 21015, 16040, 28705, 1680, 28106;
+	.case_alt[5] = 2025;
+	setarray .case_label$[1], "Crimson Katar", "Crimson Two-Handed Sword", "Crimson Mace", "Crimson Dagger", "Crimson Rod o Crimson Two-Handed Staff", "Crimson Two-Handed Axe";
+	setarray .case_city$[1], "Morocc", "Prontera", "Payon", "Aldebaran", "Geffen", "Alberta";
+	setarray .case_text$[1],
+		"En Morocc han aparecido varios cuerpos con cortes finos y profundos. Todo apunta a un katar y a alguien que repite el mismo golpe.",
+		"En Prontera, un caballero abandonó su puesto en plena batalla. Días después, el oficial que lo denunció cayó bajo una espada de dos manos.",
+		"En Payon, un sacerdote entregado a los placeres mundanos dejó a un acreedor malherido con una maza.",
+		"En Aldebaran, un pícaro metido en conspiraciones silenció a un informante con una daga.",
+		"En Geffen, un mago que enseña magias prohibidas atacó con un báculo al inspector que revisaba sus lecciones.",
+		"En Alberta, un herrero que falsifica armas hirió con un hacha a un cliente que descubrió el engaño.";
+	setarray .case_when$[1],
+		"la noche del martes",
+		"la madrugada del jueves",
+		"la tarde del domingo",
+		"la noche del viernes",
+		"la mañana del lunes",
+		"la noche del sábado";
+
+	setarray .sus_name$[1], "Rashid", "Nadia", "Gareth", "Elora", "Anselmo", "Clara", "Vico", "Lira", "Orwen", "Selene", "Bruno", "Hilda";
+	setarray .sus_where$[1],
+		"en el suroeste de Morocc",
+		"en la posada de Morocc",
+		"por los alrededores de la posada del oeste de Prontera",
+		"cerca de la salida este de Prontera",
+		"bajo un árbol al noroeste de Payon",
+		"en la cocina de la posada de Payon",
+		"cerca del Gremio de Alquimistas de Aldebaran",
+		"cerca de la tienda de Aldebaran",
+		"cerca de la tienda de armas de Geffen",
+		"en la posada de Geffen",
+		"en el callejón suroeste de Alberta",
+		"en la posada de Alberta";
+	end;
+}
+
+// 1 si el ítem es un arma Crimson.
+function	script	F_CrimsonIs	{
+	setarray .@w[0], 28705, 13454, 21015, 1443, 1498, 28106, 16040, 1680, 2025, 28604, 18130, 28007, 1839, 1939, 1995, 13127, 13327;
+	return inarray(.@w, getarg(0)) >= 0;
+}
+
+// Nombre en español del elemento de una opción aleatoria.
+function	script	F_CrimsonElem	{
+	switch (getarg(0)) {
+	case 175: return "Neutral";
+	case 176: return "Agua";
+	case 177: return "Tierra";
+	case 178: return "Fuego";
+	case 179: return "Viento";
+	case 180: return "Veneno";
+	case 181: return "Sagrado";
+	case 182: return "Sombra";
+	}
+	return "sin elemento";
+}
+
+// Lista las armas Crimson limpias del inventario.
+// getarg(0) y getarg(1): IDs aceptados; 0 acepta cualquiera.
+// Deja @crimson_idx[], @crimson_id[], @crimson_opt[] y devuelve la cantidad.
+function	script	F_CrimsonClean	{
+	.@a = getarg(0, 0);
+	.@b = getarg(1, 0);
+	deletearray @crimson_idx;
+	deletearray @crimson_id;
+	deletearray @crimson_opt;
+	.@n = 0;
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@id = @inventorylist_id[.@i];
+		if (.@a) {
+			if (.@id != .@a && .@id != .@b) continue;
+		} else if (!callfunc("F_CrimsonIs", .@id))
+			continue;
+		if (@inventorylist_equip[.@i] || @inventorylist_refine[.@i] || @inventorylist_expire[.@i])
+			continue;
+		if (@inventorylist_card1[.@i] || @inventorylist_card2[.@i] || @inventorylist_card3[.@i] || @inventorylist_card4[.@i])
+			continue;
+		if (@inventorylist_option_id2[.@i] || @inventorylist_option_id3[.@i] || @inventorylist_option_id4[.@i] || @inventorylist_option_id5[.@i])
+			continue;
+		.@o = @inventorylist_option_id1[.@i];
+		if (.@o && (.@o < 175 || .@o > 182))
+			continue;
+		@crimson_idx[.@n] = @inventorylist_idx[.@i];
+		@crimson_id[.@n] = .@id;
+		@crimson_opt[.@n] = .@o;
+		.@n++;
+	}
+	return .@n;
+}
+
+// Quita un arma limpia concreta si sigue en su sitio.
+function	script	F_CrimsonTake	{
+	.@idx = getarg(0);
+	.@id = getarg(1);
+	.@n = callfunc("F_CrimsonClean", .@id);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (@crimson_idx[.@i] == .@idx)
+			return delitemidx(.@idx, 1);
+	}
+	return 0;
+}
+
+function	script	F_CrimsonZeny	{
+	return replacestr(F_InsertComma(getarg(0)), ",", ".");
+}
+
+function	script	F_CrimsonName	{
+	return getvariableofnpc(.sus_name$[getarg(0)], "OzRo_Crimson");
+}
+
+function	script	F_CrimsonWhere	{
+	return getvariableofnpc(.sus_where$[getarg(0)], "OzRo_Crimson");
+}
+
+function	script	F_CrimsonWeapon	{
+	return getvariableofnpc(.case_label$[ozro_crimson_case], "OzRo_Crimson");
+}
+
+// Abre una ronda nueva con otro caso.
+function	script	F_CrimsonNewCase	{
+	.@prev = ozro_crimson_case;
+	do {
+		.@c = rand(1, 6);
+	} while (.@c == .@prev);
+	do {
+		.@o = rand(1, 12);
+	} while ((.@o - 1) / 2 + 1 == .@c);
+
+	.@good = rand(2);
+	setarray .@s[0], .@c * 2 - 1, .@c * 2, .@o;
+	setarray .@r[0], 2, 2, 3;
+	.@r[.@good] = 1;
+	for (.@i = 2; .@i > 0; .@i--) {
+		.@j = rand(.@i + 1);
+		.@t = .@s[.@i]; .@s[.@i] = .@s[.@j]; .@s[.@j] = .@t;
+		.@t = .@r[.@i]; .@r[.@i] = .@r[.@j]; .@r[.@j] = .@t;
+	}
+	for (.@i = 0; .@i < 3; .@i++) {
+		ozro_crimson_sus[.@i] = .@s[.@i];
+		ozro_crimson_role[.@i] = .@r[.@i];
+	}
+	ozro_crimson_case = .@c;
+	ozro_crimson_seen = 0;
+	ozro_crimson_accuse = 0;
+	ozro_crimson_time = gettimetick(2);
+	ozro_crimson_round++;
+	return;
+}
+
+// Renueva una ronda abandonada.
+function	script	F_CrimsonCheck	{
+	if (ozro_crimson_quest < 2 || ozro_crimson_quest > 7 || ozro_crimson_accuse)
+		return;
+	if (gettimetick(2) - ozro_crimson_time > 86400) {
+		callfunc "F_CrimsonNewCase";
+		ozro_crimson_news = 1;
+	}
+	return;
+}
+
+// Posición 0..2 del sospechoso en el caso activo, o -1.
+function	script	F_CrimsonSlot	{
+	if (ozro_crimson_quest < 2 || ozro_crimson_quest > 7)
+		return -1;
+	for (.@i = 0; .@i < 3; .@i++) {
+		if (ozro_crimson_sus[.@i] == getarg(0))
+			return .@i;
+	}
+	return -1;
+}
+
+function	script	F_CrimsonClear	{
+	ozro_crimson_case = 0;
+	deletearray ozro_crimson_sus;
+	deletearray ozro_crimson_role;
+	ozro_crimson_seen = 0;
+	ozro_crimson_time = 0;
+	ozro_crimson_accuse = 0;
+	ozro_crimson_news = 0;
+	return;
+}
+
+// Resumen del caso activo.
+function	script	F_CrimsonBrief	{
+	mes getvariableofnpc(.case_text$[ozro_crimson_case], "OzRo_Crimson");
+	mes "Ocurrió " + getvariableofnpc(.case_when$[ozro_crimson_case], "OzRo_Crimson") + ".";
+	return;
+}
+
+function	script	F_CrimsonList	{
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@s = ozro_crimson_sus[.@i];
+		mes "^0000FF" + callfunc("F_CrimsonName", .@s) + "^000000, " + callfunc("F_CrimsonWhere", .@s) + ".";
+	}
+	return;
+}

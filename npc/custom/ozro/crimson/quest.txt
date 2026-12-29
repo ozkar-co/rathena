@@ -1,0 +1,482 @@
+//===== OzRo ================================================
+//= Quest de Marcus - oficial, guardias, mercader y búsqueda
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+alberta_in2,19,136,7	script	Oficial Breno#crimson	4_M_EDEN_GUARDER,{
+	callfunc "F_CrimsonCheck";
+	mes "[Oficial Breno]";
+
+	if (ozro_crimson_quest == 0) {
+		mes "Llevo el caso de las armas Crimson. Donde aparece una de esas hojas rojas, aparece también un crimen.";
+		next;
+		mes "[Oficial Breno]";
+		mes "La gente culpa a Marcus, el herrero que las forjó. Él desapareció y nadie sabe dónde está.";
+		next;
+		if (BaseLevel < 70) {
+			mes "[Oficial Breno]";
+			mes "Es un asunto peligroso. Vuelve cuando tengas al menos nivel 70.";
+			close;
+		}
+		mes "[Oficial Breno]";
+		mes "Me faltan manos. Si quieres ayudar, empieza por Dorian, un mercader del oeste de Alberta. Sospecho que esas armas pasan por sus manos.";
+		next;
+		if (select("Te ayudo con el caso:Ahora no") == 2) {
+			mes "[Oficial Breno]";
+			mes "Como quieras. El caso seguirá aquí.";
+			close;
+		}
+		ozro_crimson_quest = 1;
+		mes "[Oficial Breno]";
+		mes "Bien. Dorian suele estar al oeste de la ciudad, al sur de la posada.";
+		mes "Vuelve aquí cuando quieras repasar lo que falta.";
+		close;
+	}
+
+	if (ozro_crimson_quest == 1) {
+		mes "Dorian es un mercader que anda por el oeste de Alberta, al sur de la posada. Pregúntale por las armas Crimson.";
+		close;
+	}
+
+	if (ozro_crimson_quest == 8) {
+		mes "Marcus ya no figura entre los sospechosos. Ve a Hugel y díselo tú mismo.";
+		close;
+	}
+
+	if (ozro_crimson_quest >= 9) {
+		mes "La investigación sigue abierta. Marcus quedó libre de sospecha, pero todavía buscamos a los responsables.";
+		close;
+	}
+
+	if (ozro_crimson_accuse) {
+		.@a = ozro_crimson_accuse;
+		.@slot = callfunc("F_CrimsonSlot", .@a);
+		if (.@slot >= 0 && ozro_crimson_role[.@slot] == 1) {
+			callfunc "F_CrimsonClear";
+			ozro_crimson_quest = 8;
+			mes "Revisé tus pruebas. El arma y los testimonios encajan, y nada de eso lleva a Marcus.";
+			next;
+			mes "[Oficial Breno]";
+			mes "Desde hoy Marcus deja de ser sospechoso. La investigación sigue abierta; todavía queda mucho por aclarar.";
+			next;
+			mes "[Oficial Breno]";
+			mes "Ve a Hugel y dale la noticia.";
+			close;
+		}
+		callfunc "F_CrimsonNewCase";
+		mes "Revisé tus pruebas y no sostienen esa acusación. El arma se queda en el archivo como evidencia.";
+		next;
+		mes "[Oficial Breno]";
+		mes "Mientras tanto aparecieron nuevos sospechosos.";
+		next;
+		callsub S_Case;
+		close;
+	}
+
+	if (ozro_crimson_news) {
+		ozro_crimson_news = 0;
+		mes "Desde la última vez aparecieron nuevos sospechosos.";
+		next;
+		callsub S_Case;
+		close;
+	}
+
+	mes "¿En qué te ayudo?";
+	next;
+	.@local = 0;
+	for (.@i = 0; .@i < 3; .@i++)
+		if (ozro_crimson_sus[.@i] >= 11) .@local = 1;
+	.@menu$ = "¿Qué me falta?:Repasar el caso:";
+	if (.@local)
+		.@menu$ += "¿Qué sabes de los sospechosos de Alberta?:";
+	else
+		.@menu$ += ":";
+	.@menu$ += "Entregar pruebas:Nada más";
+	switch (select(.@menu$)) {
+	case 1:
+		mes "[Oficial Breno]";
+		switch (ozro_crimson_quest) {
+		case 2: mes "Dorian te habló de Aldric, un mago de Geffen. Búscalo en el segundo piso de la torre de Geffen."; break;
+		case 3: mes "Aldric te mandó con su aprendiz Tobias. Anda por el monte Mjolnir, cerca de la entrada de Dead Pit."; break;
+		case 4: mes "Tobias no quiso hablar sin permiso de su maestro. Vuelve con Aldric, en el segundo piso de la torre de Geffen."; break;
+		case 5: mes "Ya tienes el permiso de Aldric. Regresa con Tobias, cerca de la entrada de Dead Pit en el monte Mjolnir."; break;
+		case 6: mes "Marcus se esconde en una casa de Hugel. Habla con él antes de traerme pruebas."; break;
+		case 7: mes "Ya hablaste con Marcus."; break;
+		}
+		next;
+		mes "[Oficial Breno]";
+		.@left = 0;
+		for (.@i = 0; .@i < 3; .@i++) {
+			if (ozro_crimson_seen & (1 << .@i)) continue;
+			.@s = ozro_crimson_sus[.@i];
+			mes "Te falta entrevistar a ^0000FF" + callfunc("F_CrimsonName", .@s) + "^000000, " + callfunc("F_CrimsonWhere", .@s) + ".";
+			.@left++;
+		}
+		if (!.@left)
+			mes "Ya entrevistaste a los tres sospechosos.";
+		next;
+		mes "[Oficial Breno]";
+		mes "Para entregar las pruebas necesito como evidencia un ^0000FF" + callfunc("F_CrimsonWeapon") + "^000000.";
+		mes "De cualquier elemento, sin refinar y sin cartas ni encantamientos.";
+		close;
+	case 2:
+		callsub S_Case;
+		close;
+	case 3:
+		callfunc "F_CrimsonClues", 6, "[Oficial Breno]";
+		close;
+	case 4:
+		callsub S_Deliver;
+		end;
+	}
+	mes "[Oficial Breno]";
+	mes "Aquí estaré.";
+	close;
+
+S_Case:
+	mes "[Oficial Breno]";
+	callfunc "F_CrimsonBrief";
+	next;
+	mes "[Oficial Breno]";
+	mes "Estos son los sospechosos:";
+	callfunc "F_CrimsonList";
+	if (ozro_crimson_round == 1)
+		mes "Y ^0000FFMarcus^000000, el herrero desaparecido.";
+	next;
+	mes "[Oficial Breno]";
+	mes "Los guardias de cada ciudad pueden contarte lo que saben de su gente. De los de Alberta te cuento yo.";
+	mes "Como evidencia necesito un ^0000FF" + callfunc("F_CrimsonWeapon") + "^000000.";
+	return;
+
+S_Deliver:
+	mes "[Oficial Breno]";
+	if (ozro_crimson_quest < 7) {
+		mes "Antes quiero saber qué tiene que decir Marcus. Encuéntralo y habla con él.";
+		close;
+	}
+	if (ozro_crimson_seen != 7) {
+		mes "Todavía no has hablado con todos los sospechosos. Entrevista a los tres y vuelve.";
+		close;
+	}
+	.@w = getvariableofnpc(.case_weapon[ozro_crimson_case], "OzRo_Crimson");
+	.@alt = getvariableofnpc(.case_alt[ozro_crimson_case], "OzRo_Crimson");
+	.@n = callfunc("F_CrimsonClean", .@w, .@alt);
+	if (!.@n) {
+		mes "Necesito como evidencia un ^0000FF" + callfunc("F_CrimsonWeapon") + "^000000.";
+		mes "Tráelo en el inventario, sin equipar, sin refinar y sin cartas ni encantamientos.";
+		close;
+	}
+	mes "¿Contra quién apuntan tus pruebas?";
+	next;
+	.@menu$ = "";
+	for (.@i = 0; .@i < 3; .@i++)
+		.@menu$ += callfunc("F_CrimsonName", ozro_crimson_sus[.@i]) + ":";
+	if (ozro_crimson_round == 1)
+		.@menu$ += "Marcus:";
+	else
+		.@menu$ += ":";
+	.@menu$ += "Todavía no";
+	.@sel = select(.@menu$);
+	if (.@sel == 5) {
+		mes "[Oficial Breno]";
+		mes "Piénsalo bien.";
+		close;
+	}
+	if (.@sel == 4) {
+		.@a = 13;
+		.@who$ = "Marcus";
+	} else {
+		.@a = ozro_crimson_sus[.@sel - 1];
+		.@who$ = callfunc("F_CrimsonName", .@a);
+	}
+	.@n = callfunc("F_CrimsonClean", .@w, .@alt);
+	if (!.@n) close;
+	.@k = 0;
+	if (.@n > 1) {
+		mes "[Oficial Breno]";
+		mes "¿Cuál de estas armas dejas como evidencia?";
+		next;
+		.@menu$ = "";
+		for (.@i = 0; .@i < .@n; .@i++)
+			.@menu$ += getitemname(@crimson_id[.@i]) + " (" + callfunc("F_CrimsonElem", @crimson_opt[.@i]) + "):";
+		.@menu$ += "Ninguna";
+		.@k = select(.@menu$) - 1;
+		if (.@k >= .@n) {
+			mes "[Oficial Breno]";
+			mes "Piénsalo bien.";
+			close;
+		}
+	}
+	.@idx = @crimson_idx[.@k];
+	.@id = @crimson_id[.@k];
+	mes "[Oficial Breno]";
+	mes "Señalas a " + .@who$ + " y dejas un " + getitemname(.@id) + " (" + callfunc("F_CrimsonElem", @crimson_opt[.@k]) + ") como evidencia.";
+	mes "El arma se quedará en el archivo.";
+	next;
+	if (select("Entregar:Todavía no") == 2) {
+		mes "[Oficial Breno]";
+		mes "Piénsalo bien.";
+		close;
+	}
+	if (!callfunc("F_CrimsonTake", .@idx, .@id)) {
+		mes "[Oficial Breno]";
+		mes "No veo el arma. Revisa tu inventario.";
+		close;
+	}
+	ozro_crimson_accuse = .@a;
+	mes "[Oficial Breno]";
+	mes "Déjame revisar todo esto con calma. Vuelve a hablarme en un momento.";
+	close;
+}
+
+-	script	::CrimsonGuard	-1,{
+	callfunc "F_CrimsonCheck";
+	.@city = atoi(delchar(strnpcinfo(2), 0));
+	mes "[Guardia]";
+	if (ozro_crimson_quest == 0) {
+		mes "¿Has oído lo de las armas Crimson? Cada semana hay otro crimen con una de esas.";
+		next;
+		mes "[Guardia]";
+		mes "Dicen que el herrero que las forjó, un tal Marcus, tiene algo que ver. El caso lo lleva la oficina de investigación de Alberta, al sureste de la ciudad.";
+		close;
+	}
+	if (ozro_crimson_quest >= 8) {
+		mes "Me contaron que Marcus ya no es sospechoso. La investigación sigue, pero al menos eso quedó claro.";
+		close;
+	}
+	if (ozro_crimson_quest == 1) {
+		mes "Así que ayudas a la oficina de Alberta. Suerte con ese mercader.";
+		close;
+	}
+	if (ozro_crimson_news) {
+		ozro_crimson_news = 0;
+		mes "Llegó aviso de Alberta: aparecieron nuevos sospechosos.";
+		next;
+		mes "[Guardia]";
+		callfunc "F_CrimsonBrief";
+		next;
+		mes "[Guardia]";
+		callfunc "F_CrimsonList";
+		next;
+		mes "[Guardia]";
+	}
+	if (ozro_crimson_accuse) {
+		mes "El oficial Breno está revisando tus pruebas en la oficina de Alberta.";
+		close;
+	}
+	.@local = 0;
+	if (.@city) {
+		for (.@i = 0; .@i < 3; .@i++)
+			if ((ozro_crimson_sus[.@i] - 1) / 2 + 1 == .@city) .@local = 1;
+	}
+	if (!.@local) {
+		mes "Por aquí no conozco a ninguno de tus sospechosos. Pregunta a los guardias de sus ciudades.";
+		close;
+	}
+	mes "¿Vienes por el caso de las Crimson?";
+	next;
+	if (select("¿Qué sabes de los sospechosos de aquí?:Solo pasaba") == 2) {
+		mes "[Guardia]";
+		mes "Que tengas buen día.";
+		close;
+	}
+	callfunc "F_CrimsonClues", .@city, "[Guardia]";
+	close;
+}
+prontera,146,233,3	duplicate(CrimsonGuard)	Guardia#c2	8W_SOLDIER
+izlude,147,142,7	duplicate(CrimsonGuard)	Guardia#c0	8W_SOLDIER
+geffen,148,126,5	duplicate(CrimsonGuard)	Guardia#c5	4_M_GEF_SOLDIER
+payon,157,140,6	duplicate(CrimsonGuard)	Guardia#c3	4_M_PAY_SOLDIER
+morocc,168,72,5	duplicate(CrimsonGuard)	Guardia#c1	4_M_MOC_SOLDIER
+aldebaran,133,106,5	duplicate(CrimsonGuard)	Guardia#c4	8W_SOLDIER
+
+alberta,45,186,4	script	Dorian#crimson	1_M_MERCHANT,{
+	callfunc "F_CrimsonCheck";
+	mes "[Dorian]";
+	if (ozro_crimson_quest == 0 || ozro_crimson_quest >= 8) {
+		mes "Compro y vendo. Lo que cada quien haga con lo que compra no es asunto mío.";
+		close;
+	}
+	if (ozro_crimson_quest == 1) {
+		mes "¿Armas Crimson? No sé de qué me hablas.";
+		next;
+		select "Sé que pasan por tus manos.";
+		mes "[Dorian]";
+		mes "Baja la voz. Mi memoria es cara: 100.000 zeny y te cuento lo que sé.";
+		next;
+		if (select("Pagar 100.000 zeny:No voy a pagar") == 2) {
+			mes "[Dorian]";
+			mes "Entonces no hay nada que recordar.";
+			close;
+		}
+		if (Zeny < 100000) {
+			mes "[Dorian]";
+			mes "Te falta zeny. Vuelve con los 100.000.";
+			close;
+		}
+		Zeny -= 100000;
+		ozro_crimson_quest = 2;
+		callfunc "F_CrimsonNewCase";
+		mes "[Dorian]";
+		mes "Está bien. Vendí una de esas armas. No pregunto para qué la quieren.";
+		next;
+		mes "[Dorian]";
+		callfunc "F_CrimsonBrief";
+		next;
+		mes "[Dorian]";
+		mes "Esa semana pasaron por aquí tres clientes que me dejaron mal sabor:";
+		callfunc "F_CrimsonList";
+		next;
+		mes "[Dorian]";
+		mes "Si buscas a Marcus, yo no sé dónde está. Pero Aldric, un mago de Geffen, trabajó con él.";
+		mes "Lo encuentras en el segundo piso de la torre de Geffen.";
+		close;
+	}
+	if (ozro_crimson_accuse) {
+		mes "Ya te dije todo lo que sé. Ve con el oficial.";
+		close;
+	}
+	if (ozro_crimson_news) {
+		ozro_crimson_news = 0;
+		mes "Otra de mis armas terminó en un lío. Aparecieron nuevos sospechosos.";
+		next;
+		mes "[Dorian]";
+	}
+	callfunc "F_CrimsonBrief";
+	next;
+	mes "[Dorian]";
+	mes "Los clientes que recuerdo son estos:";
+	callfunc "F_CrimsonList";
+	close;
+}
+
+gef_tower,52,76,1	script	Aldric#crimson	1_M_WIZARD,{
+	mes "[Aldric]";
+	switch (ozro_crimson_quest) {
+	case 2:
+		mes "¿Marcus? Hace años que no pronuncio ese nombre. Juntos creamos las armas Crimson.";
+		next;
+		mes "[Aldric]";
+		mes "Él les dio forma y yo les di su elemento. Ahora se avergüenza de ellas y quiere destruirlas.";
+		next;
+		mes "[Aldric]";
+		mes "Yo no pienso igual. Un arma no elige la mano que la empuña.";
+		next;
+		select "Necesito encontrarlo.";
+		mes "[Aldric]";
+		mes "No sé dónde se esconde. Mi aprendiz Tobias fue el último en verlo.";
+		mes "Anda por el monte Mjolnir, cerca de la entrada de Dead Pit.";
+		ozro_crimson_quest = 3;
+		close;
+	case 3:
+		mes "Tobias está en el monte Mjolnir, cerca de la entrada de Dead Pit.";
+		close;
+	case 4:
+		mes "¿Tobias te mandó de vuelta? Bien hecho. Le enseñé a no confiar en cualquiera.";
+		next;
+		select "Solo quiero limpiar el nombre de Marcus.";
+		mes "[Aldric]";
+		mes "Marcus y yo discutimos mucho, pero no es ningún criminal.";
+		mes "Dile a Tobias que tienes mi permiso. Él te dirá dónde está.";
+		ozro_crimson_quest = 5;
+		close;
+	case 5:
+		mes "Vuelve con Tobias. Ya sabes que tienes mi permiso.";
+		close;
+	case 6:
+	case 7:
+	case 8:
+		mes "Espero que Marcus salga bien de todo esto.";
+		close;
+	case 9:
+		callfunc "F_CrimsonElement";
+		end;
+	}
+	mes "Estoy ocupado. La magia no espera.";
+	close;
+}
+
+mjolnir_02,72,348,5	script	Tobias#crimson	4_M_SAGE_C,{
+	mes "[Tobias]";
+	switch (ozro_crimson_quest) {
+	case 3:
+		mes "¿Te manda el maestro Aldric? Entonces sabrás que aquí estudio las armas Crimson.";
+		next;
+		mes "[Tobias]";
+		mes "Marcus quiere romperlas todas. Yo creo que todavía pueden mejorar. Aquí abajo hay cosas que me enseñan cómo.";
+		next;
+		select "¿Dónde está Marcus?";
+		mes "[Tobias]";
+		mes "Le prometí guardar el secreto. Si el maestro Aldric te da permiso, te lo diré.";
+		ozro_crimson_quest = 4;
+		close;
+	case 4:
+		mes "Sin el permiso del maestro Aldric no puedo decirte nada.";
+		close;
+	case 5:
+		mes "Así que el maestro confía en ti.";
+		next;
+		mes "[Tobias]";
+		mes "Marcus vive escondido en una casa de Hugel. Trátalo con cuidado; carga con mucha culpa.";
+		ozro_crimson_quest = 6;
+		close;
+	case 6:
+		mes "Marcus está en una casa de Hugel.";
+		close;
+	case 7:
+	case 8:
+		mes "¿Cómo está Marcus? Ojalá todo termine pronto.";
+		close;
+	case 9:
+		callfunc "F_CrimsonEnchant";
+		end;
+	}
+	mes "Cuidado por aquí. Dead Pit no es lugar para pasear.";
+	close;
+}
+
+hu_in01,276,238,3	script	Marcus#crimson	2_M_OLDBLSMITH,{
+	mes "[Marcus]";
+	switch (ozro_crimson_quest) {
+	case 6:
+		mes "¿Quién te dijo que estaba aquí? ...Tobias, seguro.";
+		next;
+		select "Vengo por la investigación de las armas Crimson.";
+		mes "[Marcus]";
+		mes "Yo las forjé. Aldric les dio su poder. Creí que hacía algo hermoso.";
+		next;
+		mes "[Marcus]";
+		mes "Luego empezaron a aparecer en crímenes. Cada muerte con una de mis armas me pesa como si fuera mía.";
+		next;
+		mes "[Marcus]";
+		mes "Por eso me fui. No hice daño a nadie, pero tampoco puedo mirar a la gente a la cara.";
+		next;
+		mes "[Marcus]";
+		mes "Si de verdad quieres ayudar, lleva la verdad a esa oficina. Yo solo quiero que esas armas desaparezcan.";
+		ozro_crimson_quest = 7;
+		close;
+	case 7:
+		mes "Haz lo que tengas que hacer. Yo esperaré aquí.";
+		close;
+	case 8:
+		select "Ya no eres sospechoso.";
+		mes "[Marcus]";
+		mes "¿De verdad? ...Gracias. No sabes cuánto pesaba eso.";
+		next;
+		mes "[Marcus]";
+		mes "Aunque sigan buscando a los culpables, al menos puedo respirar.";
+		next;
+		mes "[Marcus]";
+		mes "Si tienes armas Crimson que no uses, tráemelas. Las romperé yo mismo.";
+		next;
+		mes "[Marcus]";
+		mes "Aldric y Tobias siguen empeñados en mejorarlas. Supongo que sabrán qué hacer con los fragmentos.";
+		ozro_crimson_quest = 9;
+		close;
+	case 9:
+		callfunc "F_CrimsonBreak";
+		end;
+	}
+	mes "Déjame en paz. No quiero visitas.";
+	close;
+}

@@ -1,0 +1,281 @@
+//===== OzRo ================================================
+//= Servicios Crimson: romper, cambiar elemento y encantar
+//= Fragmento Carmesí: 35016
+//= Encantamientos en las ranuras internas 3 y 4 (índices 2 y 3)
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+// Muestra y cobra un costo. Los materiales van en @crimson_cost[] (id, cantidad, ...).
+// Devuelve 1 si se cobró.
+function	script	F_CrimsonPay	{
+	.@h$ = getarg(0);
+	.@zeny = getarg(1);
+	.@n = getarraysize(@crimson_cost);
+	mes .@h$;
+	mes "Necesito:";
+	for (.@i = 0; .@i < .@n; .@i += 2)
+		mes @crimson_cost[.@i + 1] + " " + callfunc("F_CrimsonItem", @crimson_cost[.@i]);
+	mes callfunc("F_CrimsonZeny", .@zeny) + " zeny";
+	next;
+	if (select("Hazlo:Mejor no") == 2) {
+		mes .@h$;
+		mes "Cuando quieras.";
+		close;
+	}
+	for (.@i = 0; .@i < .@n; .@i += 2) {
+		if (countitem(@crimson_cost[.@i]) < @crimson_cost[.@i + 1]) {
+			mes .@h$;
+			mes "Te faltan materiales.";
+			close;
+		}
+	}
+	if (Zeny < .@zeny) {
+		mes .@h$;
+		mes "Te falta zeny.";
+		close;
+	}
+	if (getequipid(EQI_HAND_R) != @crimson_eq || getequipuniqueid(EQI_HAND_R) != @crimson_uid$) {
+		mes .@h$;
+		mes "Esa ya no es el arma que tenía en mente.";
+		close;
+	}
+	for (.@i = 0; .@i < .@n; .@i += 2)
+		delitem @crimson_cost[.@i], @crimson_cost[.@i + 1];
+	Zeny -= .@zeny;
+	deletearray @crimson_cost;
+	return 1;
+}
+
+function	script	F_CrimsonItem	{
+	if (getarg(0) == 35016) return "Fragmento Carmesí";
+	return getitemname(getarg(0));
+}
+
+// Marcus rompe armas Crimson.
+function	script	F_CrimsonBreak	{
+	mes "¿Traes alguna de esas armas? Prefiero verlas hechas pedazos.";
+	next;
+	if (select("Romper armas Crimson:Solo pasaba") == 2) {
+		mes "[Marcus]";
+		mes "Cuídate.";
+		close;
+	}
+	.@n = callfunc("F_CrimsonClean");
+	if (!.@n) {
+		mes "[Marcus]";
+		mes "Solo rompo armas Crimson sin equipar, sin refinar y sin cartas ni encantamientos.";
+		close;
+	}
+	mes "[Marcus]";
+	mes "Por cada arma te doy un Fragmento Carmesí. Por un arco, dos.";
+	next;
+	.@max = .@n > 40 ? 40 : .@n;
+	.@menu$ = "Romper todas (" + .@n + "):";
+	for (.@i = 0; .@i < .@max; .@i++)
+		.@menu$ += getitemname(@crimson_id[.@i]) + " (" + callfunc("F_CrimsonElem", @crimson_opt[.@i]) + "):";
+	.@menu$ += "Ninguna";
+	.@sel = select(.@menu$);
+	if (.@sel > .@max + 1) {
+		mes "[Marcus]";
+		mes "Como quieras.";
+		close;
+	}
+	if (.@sel == 1) {
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@idx[.@i] = @crimson_idx[.@i];
+			.@id[.@i] = @crimson_id[.@i];
+		}
+		.@cnt = .@n;
+	} else {
+		.@idx[0] = @crimson_idx[.@sel - 2];
+		.@id[0] = @crimson_id[.@sel - 2];
+		.@cnt = 1;
+	}
+	for (.@i = 0; .@i < .@cnt; .@i++)
+		.@frag += .@id[.@i] == 18130 ? 2 : 1;
+	mes "[Marcus]";
+	mes "Voy a romper " + .@cnt + (.@cnt == 1 ? " arma" : " armas") + " y te daré " + .@frag + (.@frag == 1 ? " Fragmento Carmesí." : " Fragmentos Carmesí.");
+	next;
+	if (select("Adelante:Mejor no") == 2) {
+		mes "[Marcus]";
+		mes "Como quieras.";
+		close;
+	}
+	if (!checkweight(35016, .@frag)) {
+		mes "[Marcus]";
+		mes "Haz espacio en tu inventario.";
+		close;
+	}
+	.@got = 0;
+	for (.@i = 0; .@i < .@cnt; .@i++) {
+		if (callfunc("F_CrimsonTake", .@idx[.@i], .@id[.@i]))
+			.@got += .@id[.@i] == 18130 ? 2 : 1;
+	}
+	if (!.@got) {
+		mes "[Marcus]";
+		mes "No veo esas armas. Revisa tu inventario.";
+		close;
+	}
+	getitem 35016, .@got;
+	mes "[Marcus]";
+	mes "Listo. Toma los fragmentos.";
+	close;
+}
+
+// Aldric cambia el elemento del arma equipada.
+function	script	F_CrimsonElement	{
+	mes "Marcus rompe y yo arreglo. Puedo cambiar el elemento de tu arma Crimson.";
+	next;
+	if (select("Cambiar el elemento:Solo pasaba") == 2) {
+		mes "[Aldric]";
+		mes "Hasta pronto.";
+		close;
+	}
+	.@id = getequipid(EQI_HAND_R);
+	if (.@id <= 0 || !callfunc("F_CrimsonIs", .@id)) {
+		mes "[Aldric]";
+		mes "Equípate el arma Crimson que quieres cambiar.";
+		close;
+	}
+	@crimson_eq = .@id;
+	@crimson_uid$ = getequipuniqueid(EQI_HAND_R);
+	setarray .@opt[0], 175, 176, 177, 178, 179, 181, 182;
+	setarray .@mat[0], 728, 7066, 7264, 7097, 7116, 6023, 1038;
+	setarray .@amt[0], 10, 30, 60, 50, 40, 100, 100;
+	.@cur = getequiprandomoption(EQI_HAND_R, 0, ROA_ID);
+	mes "[Aldric]";
+	mes "Tu " + getitemname(.@id) + " ahora es de elemento " + callfunc("F_CrimsonElem", .@cur) + ".";
+	mes "El refinado y las cartas se quedan como están.";
+	next;
+	.@menu$ = "";
+	for (.@i = 0; .@i < 7; .@i++) {
+		if (.@opt[.@i] != .@cur)
+			.@menu$ += callfunc("F_CrimsonElem", .@opt[.@i]);
+		.@menu$ += ":";
+	}
+	.@menu$ += "Ninguno";
+	.@e = select(.@menu$) - 1;
+	if (.@e >= 7) {
+		mes "[Aldric]";
+		mes "Cuando quieras.";
+		close;
+	}
+	deletearray @crimson_cost;
+	if (.@e >= 5) {
+		setarray @crimson_cost[0], 35016, 20, 984, 6, .@mat[.@e], .@amt[.@e];
+		.@zeny = 150000;
+	} else {
+		setarray @crimson_cost[0], 35016, 10, 984, 3, .@mat[.@e], .@amt[.@e];
+		.@zeny = 50000;
+	}
+	callfunc "F_CrimsonPay", "[Aldric]", .@zeny;
+	setrandomoption EQI_HAND_R, 0, .@opt[.@e], 0, 0;
+	mes "[Aldric]";
+	mes "Listo. Tu arma ahora es de elemento " + callfunc("F_CrimsonElem", .@opt[.@e]) + ".";
+	close;
+}
+
+// Tobias encanta las ranuras ocultas del arma equipada.
+function	script	F_CrimsonEnchant	{
+	mes "Las armas Crimson guardan espacio para más poder. Yo sé cómo despertarlo.";
+	next;
+	if (select("Encantar mi arma:Solo pasaba") == 2) {
+		mes "[Tobias]";
+		mes "Nos vemos.";
+		close;
+	}
+	.@id = getequipid(EQI_HAND_R);
+	if (.@id <= 0 || !callfunc("F_CrimsonIs", .@id)) {
+		mes "[Tobias]";
+		mes "Equípate el arma Crimson que quieres encantar.";
+		close;
+	}
+	@crimson_eq = .@id;
+	@crimson_uid$ = getequipuniqueid(EQI_HAND_R);
+	.@ref = getequiprefinerycnt(EQI_HAND_R);
+	.@e1 = getequipcardid(EQI_HAND_R, 2);
+	.@e2 = getequipcardid(EQI_HAND_R, 3);
+	mes "[Tobias]";
+	mes "Primer encantamiento: " + (.@e1 ? getitemname(.@e1) : "ninguno") + ".";
+	mes "Segundo encantamiento: " + (.@e2 ? getitemname(.@e2) : "ninguno") + ".";
+	next;
+	.@menu$ = (.@e1 ? "Cambiar el primer encantamiento" : "Abrir el primer encantamiento") + ":";
+	.@menu$ += (.@e2 ? "Cambiar el segundo encantamiento" : "Abrir el segundo encantamiento") + ":Ninguno";
+	.@s = select(.@menu$);
+	if (.@s == 3) {
+		mes "[Tobias]";
+		mes "Cuando quieras.";
+		close;
+	}
+	deletearray @crimson_cost;
+	if (.@s == 1) {
+		.@slot = 2;
+		.@old = .@e1;
+		if (.@ref < 7) {
+			mes "[Tobias]";
+			mes "Para el primer encantamiento el arma debe estar refinada a +7 o más.";
+			close;
+		}
+		if (.@old)
+			setarray @crimson_cost[0], 35016, 25, 984, 5, 730, 5;
+		else
+			setarray @crimson_cost[0], 35016, 50, 984, 15, 730, 20, 35005, 3;
+		.@zeny = 500000;
+	} else {
+		.@slot = 3;
+		.@old = .@e2;
+		if (.@ref < 9) {
+			mes "[Tobias]";
+			mes "Para el segundo encantamiento el arma debe estar refinada a +9 o más.";
+			close;
+		}
+		if (!.@old && !.@e1) {
+			mes "[Tobias]";
+			mes "Primero hay que abrir el primer encantamiento.";
+			close;
+		}
+		if (.@old)
+			setarray @crimson_cost[0], 35016, 50, 6224, 5, 7563, 20;
+		else
+			setarray @crimson_cost[0], 35016, 100, 6224, 15, 7563, 100, 35005, 6;
+		.@zeny = 1500000;
+	}
+	mes "[Tobias]";
+	if (.@old)
+		mes "El nuevo encantamiento será al azar. A veces el poder se escapa y ese espacio queda vacío.";
+	else
+		mes "El encantamiento que despierte será al azar.";
+	next;
+	callfunc "F_CrimsonPay", "[Tobias]", .@zeny;
+	if (.@old && rand(100) < 10) {
+		setequipcard EQI_HAND_R, .@slot, 0;
+		mes "[Tobias]";
+		mes "Lo siento. El poder se escapó y ese espacio quedó vacío.";
+		close;
+	}
+	.@new = callfunc("F_CrimsonRoll", .@id);
+	setequipcard EQI_HAND_R, .@slot, .@new;
+	mes "[Tobias]";
+	mes "Listo. Tu arma ahora tiene " + getitemname(.@new) + ".";
+	close;
+}
+
+// Sortea un encantamiento según el tipo de arma.
+function	script	F_CrimsonRoll	{
+	.@id = getarg(0);
+	if (.@id == 1680 || .@id == 2025 || .@id == 28604)
+		setarray .@pool[0], 4710, 4720, 4740, 4730, 4750, 4815;
+	else
+		setarray .@pool[0], 4700, 4730, 4740, 4720, 4750, 4811, 4818;
+	.@base = .@pool[rand(getarraysize(.@pool))];
+	.@r = rand(100);
+	if (.@base >= 4800) {
+		if (.@r < 60) return .@base;
+		if (.@r < 90) return .@base - 1;
+		return .@base - 2;
+	}
+	if (.@r < 50) return .@base;
+	if (.@r < 80) return .@base + 1;
+	if (.@r < 95) return .@base + 2;
+	return .@base + 3;
+}

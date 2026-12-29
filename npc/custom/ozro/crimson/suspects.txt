@@ -1,0 +1,435 @@
+//===== OzRo ================================================
+//= Quest de Marcus - sospechosos y pistas de los guardias
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+-	script	::CrimsonSuspect	-1,{
+	callfunc "F_CrimsonCheck";
+	.@s = atoi(delchar(strnpcinfo(2), 0));
+	.@h$ = "[" + callfunc("F_CrimsonName", .@s) + "]";
+	.@slot = callfunc("F_CrimsonSlot", .@s);
+	mes .@h$;
+	if (.@slot < 0 || ozro_crimson_accuse) {
+		callsub S_Idle, .@s;
+		close;
+	}
+	callsub S_Intro, .@s;
+	next;
+	if (select("¿Dónde estabas " + getvariableofnpc(.case_when$[ozro_crimson_case], "OzRo_Crimson") + "?:Nada, disculpa") == 2) {
+		mes .@h$;
+		mes "Eso pensé.";
+		close;
+	}
+	mes .@h$;
+	callsub S_Version, .@s, ozro_crimson_role[.@slot];
+	ozro_crimson_seen |= 1 << .@slot;
+	close;
+
+S_Idle:
+	switch (getarg(0)) {
+	case 1: mes "El desierto guarda muchos secretos. Yo también."; break;
+	case 2: mes "Si vienes a beber, siéntate. Si vienes a preguntar, vete."; break;
+	case 3: mes "La caballería ya no es lo que era."; break;
+	case 4: mes "Aquí el aire es más fresco que en el cuartel."; break;
+	case 5: mes "La sombra de este árbol es lo mejor de Payon."; break;
+	case 6: mes "Aquí huele mejor que en el templo."; break;
+	case 7: mes "En esta ciudad todos escuchan. Habla bajo."; break;
+	case 8: mes "Las tiendas son el mejor lugar para oír rumores."; break;
+	case 9: mes "La magia que prohíben suele ser la más interesante."; break;
+	case 10: mes "Los libros viejos huelen a poder."; break;
+	case 11: mes "Aquí nadie me molesta mientras trabajo."; break;
+	case 12: mes "Un buen herrero también necesita descansar."; break;
+	}
+	return;
+
+S_Intro:
+	switch (getarg(0)) {
+	case 1: mes "Soy Rashid. Fui asesino del gremio. Ahora trabajo por mi cuenta."; break;
+	case 2: mes "Nadia. Aprendí a usar el katar antes que a leer."; break;
+	case 3: mes "Soy Gareth. Serví como caballero durante diez años."; break;
+	case 4: mes "Me llamo Elora. Fui caballero de Prontera."; break;
+	case 5: mes "Soy Anselmo. Todavía llevo el hábito, aunque ya no rezo tanto."; break;
+	case 6: mes "Me llamo Clara. Fui sacerdotisa. Ahora disfruto de otras cosas."; break;
+	case 7: mes "Vico. Hago encargos discretos."; break;
+	case 8: mes "Soy Lira. Vendo información, a veces."; break;
+	case 9: mes "Soy Orwen. Enseño magia a quien quiera aprender."; break;
+	case 10: mes "Me llamo Selene. Estudio lo que otros temen."; break;
+	case 11: mes "Soy Bruno. Herrero. Hago buenas armas a buen precio."; break;
+	case 12: mes "Me llamo Hilda. Trabajo el metal desde niña."; break;
+	}
+	return;
+
+S_Version:
+	.@r = getarg(1);
+	switch (getarg(0)) {
+	case 1:
+		if (.@r == 1) {
+			mes "No recuerdo bien dónde estaba. Salí a caminar solo, como siempre.";
+			mes "Tengo un katar, como cualquier asesino. No veo qué tiene de raro.";
+		}
+		else if (.@r == 2) {
+			mes "Estaba en las ruinas, practicando. No había nadie más.";
+			mes "Compré un katar hace poco, sí. Lo uso para entrenar.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve ayudando a descargar una caravana en la puerta norte.";
+			mes "Me pagaron mal, como siempre.";
+		}
+		break;
+	case 2:
+		if (.@r == 1) {
+			mes "Me quedé en mi cuarto. No me gusta que me molesten.";
+			mes "No me gusta que me sigan. Prefiero que me dejen tranquila.";
+		}
+		else if (.@r == 2) {
+			mes "Estuve en la posada casi todo el rato. Salí un momento a tomar aire.";
+			mes "Tengo un katar, claro. ¿Quién no lleva uno en Morocc?";
+		}
+		else if (.@r == 3) {
+			mes "Estuve jugando a los dados en la taberna. Perdí bastante.";
+			mes "Pregunta al tabernero si quieres reírte de mí.";
+		}
+		break;
+	case 3:
+		if (.@r == 1) {
+			mes "Estaba solo en casa. No tengo por qué dar cuentas a nadie.";
+			mes "Ya tuve bastantes problemas con mis antiguos superiores.";
+		}
+		else if (.@r == 2) {
+			mes "Fui a entrenar fuera de las murallas. Volví tarde.";
+			mes "Uso espada de dos manos. Es lo único que sé hacer bien.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve en la enfermería del santuario por una herida vieja.";
+			mes "Pasé ahí horas, rodeado de acólitos.";
+		}
+		break;
+	case 4:
+		if (.@r == 1) {
+			mes "No estaba en la ciudad. Fui a ver a un viejo compañero.";
+			mes "No te diré su nombre. Él no tiene nada que ver.";
+		}
+		else if (.@r == 2) {
+			mes "Estuve limpiando mi equipo en el establo.";
+			mes "Compré una espada nueva. La anterior ya no servía.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve escoltando a un grupo de novatos hasta Izlude.";
+			mes "Fue un viaje largo y aburrido.";
+		}
+		break;
+	case 5:
+		if (.@r == 1) {
+			mes "Estaba bebiendo. No recuerdo con quién.";
+			mes "Debo algo de dinero, como cualquiera. Eso no me hace un criminal.";
+		}
+		else if (.@r == 2) {
+			mes "Pasé el rato en el bosque, meditando. O durmiendo.";
+			mes "Llevo una maza por costumbre. Los sacerdotes también nos defendemos.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve en la fiesta de la aldea, bendiciendo a los recién casados.";
+			mes "Me quedé hasta que se acabó la comida.";
+		}
+		break;
+	case 6:
+		if (.@r == 1) {
+			mes "Estuve en mi habitación. Sola.";
+			mes "La gente me juzga por gastar. Yo no le debo explicaciones a nadie.";
+		}
+		else if (.@r == 2) {
+			mes "Salí a comprar telas al mercado. Tardé en volver.";
+			mes "Tengo una maza desde mis tiempos en el templo.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve cocinando para el banquete del jefe de la aldea.";
+			mes "No salí de esta cocina en ningún momento.";
+		}
+		break;
+	case 7:
+		if (.@r == 1) {
+			mes "Estaba ocupado con asuntos privados.";
+			mes "No hablo de mis clientes. Ni de los que ya no están.";
+		}
+		else if (.@r == 2) {
+			mes "Andaba por los canales. Me gusta caminar solo.";
+			mes "Una daga es una herramienta. Todos los pícaros tenemos una.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve detenido en el cuartel por una pelea.";
+			mes "Me soltaron al día siguiente. Qué vergüenza.";
+		}
+		break;
+	case 8:
+		if (.@r == 1) {
+			mes "No recuerdo. Estuve por ahí.";
+			mes "Conocía a mucha gente que hablaba de más. Es mi trabajo.";
+		}
+		else if (.@r == 2) {
+			mes "Estuve revisando mercancía en el almacén.";
+			mes "Compré una daga nueva. La mía estaba mellada.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve ayudando al tendero con el inventario.";
+			mes "Contamos cada poción. Fue eterno.";
+		}
+		break;
+	case 9:
+		if (.@r == 1) {
+			mes "Estaba estudiando en mi taller.";
+			mes "La academia y yo nunca nos hemos entendido.";
+		}
+		else if (.@r == 2) {
+			mes "Fui a la biblioteca a buscar unos libros.";
+			mes "Uso un báculo, como todo mago.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve dando una conferencia en la academia.";
+			mes "Había más de cincuenta alumnos. Pregúntales.";
+		}
+		break;
+	case 10:
+		if (.@r == 1) {
+			mes "Estuve leyendo en mi cuarto.";
+			mes "Hay conocimientos que no deberían estar encerrados. Eso pienso.";
+		}
+		else if (.@r == 2) {
+			mes "Salí a recoger hierbas para un ritual.";
+			mes "Mi báculo es de buena calidad. Me costó bastante.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve en el hospital de Geffen cuidando a mi hermano.";
+			mes "Las enfermeras me vieron ahí todo ese rato.";
+		}
+		break;
+	case 11:
+		if (.@r == 1) {
+			mes "Estaba en mi forja, solo.";
+			mes "Algunos clientes se quejan por cualquier cosa.";
+		}
+		else if (.@r == 2) {
+			mes "Fui al puerto a recoger mineral.";
+			mes "Tengo un hacha. Es mi herramienta favorita.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve reparando el ancla de un barco mercante.";
+			mes "Toda la tripulación me estuvo mirando.";
+		}
+		break;
+	case 12:
+		if (.@r == 1) {
+			mes "Estuve en mi cuarto descansando.";
+			mes "Mis armas son buenas, digan lo que digan.";
+		}
+		else if (.@r == 2) {
+			mes "Salí a entregar un pedido.";
+			mes "Uso hacha desde siempre. Es lo más práctico.";
+		}
+		else if (.@r == 3) {
+			mes "Estuve en la subasta del gremio de mercaderes.";
+			mes "Pujé por un yunque y lo perdí.";
+		}
+		break;
+	}
+	return;
+}
+morocc,105,84,5	duplicate(CrimsonSuspect)	Persona Sospechosa#s1	4_M_JOB_ASSASSIN
+morocc_in,42,102,4	duplicate(CrimsonSuspect)	Persona Sospechosa#s2	4_F_JOB_ASSASSIN
+prontera,114,190,4	duplicate(CrimsonSuspect)	Persona Sospechosa#s3	4_M_JOB_KNIGHT1
+prontera,261,193,0	duplicate(CrimsonSuspect)	Persona Sospechosa#s4	4_F_JOB_KNIGHT
+payon,125,230,5	duplicate(CrimsonSuspect)	Persona Sospechosa#s5	110
+payon_in01,190,36,2	duplicate(CrimsonSuspect)	Persona Sospechosa#s6	1_F_PRIEST
+aldebaran,72,68,5	duplicate(CrimsonSuspect)	Persona Sospechosa#s7	4_M_ROGUE
+aldebaran,191,75,4	duplicate(CrimsonSuspect)	Persona Sospechosa#s8	4_F_ROGUE
+geffen,90,135,5	duplicate(CrimsonSuspect)	Persona Sospechosa#s9	4_M_JOB_WIZARD
+geffen_in,80,56,3	duplicate(CrimsonSuspect)	Persona Sospechosa#s10	2_F_MAGICMASTER
+alberta,79,32,0	duplicate(CrimsonSuspect)	Persona Sospechosa#s11	4_M_JOB_BLACKSMITH
+alberta_in,11,179,7	duplicate(CrimsonSuspect)	Persona Sospechosa#s12	4_F_JOB_BLACKSMITH
+
+// Pistas de los sospechosos activos de una ciudad.
+function	script	F_CrimsonClues	{
+	.@city = getarg(0);
+	.@h$ = getarg(1);
+	.@first = 1;
+	.@when$ = getvariableofnpc(.case_when$[ozro_crimson_case], "OzRo_Crimson");
+	.@when$ = "L" + delchar(.@when$, 0);
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@s = ozro_crimson_sus[.@i];
+		if ((.@s - 1) / 2 + 1 != .@city) continue;
+		if (!.@first) next;
+		.@first = 0;
+		.@r = ozro_crimson_role[.@i];
+		mes .@h$;
+		switch (.@s) {
+		case 1:
+			if (.@r == 1) {
+				mes "Rashid dejó el gremio de asesinos hace tiempo. Nadie sabe de qué vive.";
+				mes .@when$ + ", no lo vimos por donde suele andar. Al día siguiente llevaba vendas nuevas en las manos.";
+			}
+			else if (.@r == 2) {
+				mes "Rashid es callado y anda armado. La gente le tiene miedo.";
+				mes "Un vecino dice que lo oyó salir tarde, pero no está seguro de la hora.";
+			}
+			else if (.@r == 3) {
+				mes "Rashid es de pocas palabras y siempre lleva algo afilado encima.";
+				mes .@when$ + ", lo vimos descargando una caravana en la puerta norte. No se movió de ahí.";
+			}
+			break;
+		case 2:
+			if (.@r == 1) {
+				mes "Nadia se aloja en la posada desde hace un mes. Paga en efectivo y no da explicaciones.";
+				mes "La posadera dice que " + getvariableofnpc(.case_when$[ozro_crimson_case], "OzRo_Crimson") + " su cuarto estaba en silencio y la ventana abierta.";
+			}
+			else if (.@r == 2) {
+				mes "Nadia es una asesina retirada. Se dice que todavía acepta encargos.";
+				mes "Salió de la posada " + getvariableofnpc(.case_when$[ozro_crimson_case], "OzRo_Crimson") + " y volvió con la ropa llena de arena.";
+			}
+			else if (.@r == 3) {
+				mes "Nadia tiene fama de peligrosa.";
+				mes .@when$ + ", perdió una fortuna a los dados en la taberna. El tabernero no la dejó ir hasta que pagó.";
+			}
+			break;
+		case 3:
+			if (.@r == 1) {
+				mes "Gareth fue expulsado de la caballería tras una campaña en el norte.";
+				mes .@when$ + ", no apareció en la taberna donde suele beber.";
+			}
+			else if (.@r == 2) {
+				mes "Gareth dejó la caballería de mala manera.";
+				mes .@when$ + ", lo vieron salir por la puerta sur con su espada al hombro.";
+			}
+			else if (.@r == 3) {
+				mes "Gareth es un ex caballero con mal carácter.";
+				mes .@when$ + ", estuvo en la enfermería del santuario. Los acólitos lo atendieron durante horas.";
+			}
+			break;
+		case 4:
+			if (.@r == 1) {
+				mes "Elora abandonó la caballería sin dar explicaciones.";
+				mes .@when$ + ", nadie la vio en su puesto de siempre. Volvió con la armadura abollada.";
+			}
+			else if (.@r == 2) {
+				mes "Elora es reservada y no se lleva bien con los oficiales.";
+				mes .@when$ + ", pasó por el establo, aunque nadie sabe cuánto tiempo se quedó.";
+			}
+			else if (.@r == 3) {
+				mes "Elora tiene un pasado turbio en la caballería.";
+				mes .@when$ + ", escoltó a unos novatos hasta Izlude. Los guardias de allá la registraron al llegar.";
+			}
+			break;
+		case 5:
+			if (.@r == 1) {
+				mes "Anselmo dejó el templo por el vino y las apuestas.";
+				mes "Tiene deudas con medio pueblo. " + .@when$ + ", desapareció de la taberna antes de lo habitual.";
+			}
+			else if (.@r == 2) {
+				mes "Anselmo es un sacerdote que prefiere el vino a las plegarias.";
+				mes .@when$ + ", lo vieron ir hacia el bosque con una botella y su maza.";
+			}
+			else if (.@r == 3) {
+				mes "Anselmo es un sacerdote poco ejemplar.";
+				mes .@when$ + ", bendijo una boda en la aldea y se quedó en la fiesta hasta el final.";
+			}
+			break;
+		case 6:
+			if (.@r == 1) {
+				mes "Clara gasta más de lo que gana. Joyas, perfumes, vino caro.";
+				mes .@when$ + ", pidió que no la molestaran. La cocinera jura que oyó la puerta trasera.";
+			}
+			else if (.@r == 2) {
+				mes "Clara cambió el templo por los lujos.";
+				mes .@when$ + ", salió de la posada y volvió mucho después, sin las telas que decía buscar.";
+			}
+			else if (.@r == 3) {
+				mes "Clara lleva una vida bastante mundana para ser sacerdotisa.";
+				mes .@when$ + ", cocinó para el banquete del jefe de la aldea. No salió de la cocina en ningún momento.";
+			}
+			break;
+		case 7:
+			if (.@r == 1) {
+				mes "Vico se reúne con gente extraña cerca del gremio de alquimistas.";
+				mes .@when$ + ", se perdió de vista. Al día siguiente quemó unos papeles en el canal.";
+			}
+			else if (.@r == 2) {
+				mes "Vico tiene contactos en lugares poco recomendables.";
+				mes .@when$ + ", lo vieron rondando los canales con la capucha puesta.";
+			}
+			else if (.@r == 3) {
+				mes "Vico es un pícaro con malas compañías.";
+				mes .@when$ + ", lo tuvimos encerrado en el cuartel por una pelea. Lo soltamos al día siguiente.";
+			}
+			break;
+		case 8:
+			if (.@r == 1) {
+				mes "Lira vende secretos al mejor postor.";
+				mes .@when$ + ", recibió una carta sin remitente y salió de prisa.";
+			}
+			else if (.@r == 2) {
+				mes "Lira sabe demasiado de todos.";
+				mes .@when$ + ", entró al almacén de la tienda y nadie la vio salir.";
+			}
+			else if (.@r == 3) {
+				mes "Lira trafica con rumores.";
+				mes .@when$ + ", ayudó al tendero con el inventario. Estuvieron contando pociones durante horas.";
+			}
+			break;
+		case 9:
+			if (.@r == 1) {
+				mes "Orwen da clases privadas que la academia no aprueba.";
+				mes .@when$ + ", su taller estaba cerrado y con las cortinas echadas.";
+			}
+			else if (.@r == 2) {
+				mes "Orwen tiene fama de enseñar hechizos prohibidos.";
+				mes .@when$ + ", pasó por la biblioteca, pero el bibliotecario no recuerda cuándo se fue.";
+			}
+			else if (.@r == 3) {
+				mes "Orwen es un mago de ideas peligrosas.";
+				mes .@when$ + ", dio una conferencia en la academia ante más de cincuenta alumnos.";
+			}
+			break;
+		case 10:
+			if (.@r == 1) {
+				mes "Selene guarda grimorios que nadie más se atreve a abrir.";
+				mes .@when$ + ", se vio una luz extraña en su ventana y luego silencio.";
+			}
+			else if (.@r == 2) {
+				mes "Selene practica magia poco ortodoxa.";
+				mes .@when$ + ", salió de la posada con su báculo y volvió agitada.";
+			}
+			else if (.@r == 3) {
+				mes "Selene es conocida por sus estudios oscuros.";
+				mes .@when$ + ", cuidó a su hermano en el hospital. Las enfermeras la vieron ahí todo ese rato.";
+			}
+			break;
+		case 11:
+			if (.@r == 1) {
+				mes "Bruno vende armas que parecen mejores de lo que son.";
+				mes .@when$ + ", su forja estaba apagada, aunque él dice que trabajaba.";
+			}
+			else if (.@r == 2) {
+				mes "Bruno tiene varias denuncias por armas falsas.";
+				mes .@when$ + ", fue al puerto, pero ningún marinero recuerda haberle entregado mineral.";
+			}
+			else if (.@r == 3) {
+				mes "Bruno tiene mala fama como herrero.";
+				mes .@when$ + ", reparó el ancla de un barco mercante delante de toda la tripulación.";
+			}
+			break;
+		case 12:
+			if (.@r == 1) {
+				mes "Hilda vende armas con marcas de otros herreros.";
+				mes .@when$ + ", no se la vio en la posada. El posadero encontró limaduras de metal en el pasillo.";
+			}
+			else if (.@r == 2) {
+				mes "Hilda tiene clientes que prefieren no dar su nombre.";
+				mes .@when$ + ", salió con un paquete largo y volvió sin él.";
+			}
+			else if (.@r == 3) {
+				mes "Hilda es una herrera de reputación dudosa.";
+				mes .@when$ + ", estuvo en la subasta del gremio de mercaderes. Su nombre quedó en el registro de pujas.";
+			}
+			break;
+		}
+	}
+	return;
+}

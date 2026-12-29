@@ -1,0 +1,45 @@
+//===== OzRo ================================================
+//= Oficina de investigación de Alberta (alberta_in2)
+//= Clon aislado de un cuarto de alberta_in.
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+alberta_in2	mapflag	noteleport
+alberta_in2	mapflag	nomemo
+alberta_in2	mapflag	nobranch
+alberta_in2	mapflag	nopenalty
+alberta_in2	mapflag	pvp	off
+
+alberta,151,56,0	warp	crimson_office_in	1,1,alberta_in2,18,141
+alberta_in2,14,141,0	warp	crimson_office_out	1,1,alberta,148,57
+
+alberta_in2,32,142,2	script	Recepcionista#crimson	4_F_EDEN_OFFICER,{
+	mes "[Recepcionista]";
+	mes "Bienvenido a la oficina de investigación de los guardias de Alberta.";
+	next;
+	mes "[Recepcionista]";
+	mes "Aquí cada oficial lleva un caso distinto. Si vienes por un asunto en particular, habla con el oficial que lo tiene a su cargo.";
+	close;
+}
+
+alberta_in2,26,145,5	script	Guardia#crimson_o1	8W_SOLDIER,{
+	mes "[Guardia]";
+	switch (strnpcinfo(2)) {
+	case "crimson_o1":
+		mes "Buenas. Pasa, la oficina está abierta.";
+		break;
+	case "crimson_o2":
+		mes "Bienvenido. Aquí se trabaja con calma, así que no hay prisa.";
+		break;
+	case "crimson_o3":
+		mes "Hola. Si buscas a alguien, la recepcionista te orienta.";
+		break;
+	default:
+		mes "Adelante. Los oficiales atienden a quien traiga algo útil.";
+		break;
+	}
+	close;
+}
+alberta_in2,29,145,5	duplicate(Guardia#crimson_o1)	Guardia#crimson_o2	8W_SOLDIER
+alberta_in2,26,137,1	duplicate(Guardia#crimson_o1)	Guardia#crimson_o3	8W_SOLDIER
+alberta_in2,29,137,1	duplicate(Guardia#crimson_o1)	Guardia#crimson_o4	8W_SOLDIER
