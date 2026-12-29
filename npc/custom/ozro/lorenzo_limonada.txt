@@ -2,7 +2,7 @@
 //= Lorenzo - limonada en Comodo
 //= comodo 166,291, sureste
 //= Quest 70404: traer 1 Caja de Azucar (35018) desde Alberta
-//= 2 Lemon + 1 Empty Bottle -> 1 Limonada (35017), hasta 100 por tanda
+//= 2 Lemon + 1 Empty Bottle + 10z -> 1 Limonada (35017), hasta 100 por tanda
 //= Cada caja alcanza para 1000 limonadas (ozro_lemonade_left)
 //=
 //= Bartolomeo - marinero en el puerto de Alberta
@@ -50,7 +50,7 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 		mes "Con esta caja tengo para preparar 1.000 limonadas.";
 		next;
 		mes "[Lorenzo]";
-		mes "Por cada limonada necesito 2 Lemon y 1 Empty Bottle.";
+		mes "Por cada limonada necesito 2 Lemon y 1 Empty Bottle, y cobro 10 zeny por prepararla.";
 		next;
 		mes "[Lorenzo]";
 	}
@@ -77,7 +77,7 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 	}
 
 	mes "¿Preparamos limonada?";
-	mes "Cada una lleva 2 Lemon y 1 Empty Bottle.";
+	mes "Cada una lleva 2 Lemon y 1 Empty Bottle, y cobro 10 zeny por prepararla.";
 	mes "Me queda azúcar para " + F_InsertComma(ozro_lemonade_left) + ".";
 	next;
 	if (select("Preparar limonada:Ahora no") == 2) {
@@ -86,11 +86,11 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 		close;
 	}
 
-	.@max = min(countitem(568) / 2, countitem(713), .max_batch, ozro_lemonade_left);
+	.@max = min(countitem(568) / 2, countitem(713), Zeny / .fee, .max_batch, ozro_lemonade_left);
 	mes "[Lorenzo]";
 	if (.@max < 1) {
-		mes "Te faltan ingredientes.";
-		mes "Necesito al menos 2 Lemon y 1 Empty Bottle.";
+		mes "Te falta algo para prepararla.";
+		mes "Necesito al menos 2 Lemon, 1 Empty Bottle y 10 zeny.";
 		close;
 	}
 	mes "¿Cuántas preparo? Puedo hacer hasta " + .@max + ".";
@@ -102,11 +102,14 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 		close;
 	}
 
+	.@cost = .@n * .fee;
+	Zeny -= .@cost;
 	delitem 568, .@n * 2;
 	delitem 713, .@n;
 	if (!checkweight(35017, .@n)) {
 		getitem 568, .@n * 2;
 		getitem 713, .@n;
+		Zeny += .@cost;
 		mes "[Lorenzo]";
 		mes "No tienes espacio para las limonadas. Libera algo y vuelve.";
 		close;
@@ -122,6 +125,7 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 
 OnInit:
 	.max_batch = 100;
+	.fee = 10;
 	.per_box = 1000;
 	end;
 }
