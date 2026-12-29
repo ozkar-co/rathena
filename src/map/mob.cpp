@@ -2578,8 +2578,9 @@ static TIMER_FUNC(mob_delay_item_drop) {
  * Also performs logging and autoloot if enabled.
  * rate is the drop-rate of the item, required for autoloot.
  * flag : Killed only by homunculus/mercenary?
+ * Returns the player who received the item via autoloot, or nullptr if it was queued to drop.
  *------------------------------------------*/
-static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist, std::shared_ptr<s_item_drop>& ditem, int32 loot, int32 drop_rate, bool flag)
+static map_session_data* mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist, std::shared_ptr<s_item_drop>& ditem, int32 loot, int32 drop_rate, bool flag)
 {
 	TBL_PC* sd;
 	bool test_autoloot;
@@ -2605,14 +2606,16 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 			)
 			intif_broadcast_obtain_special_item(sd, ditem->item_data.nameid, md->mob_id, ITEMOBTAIN_TYPE_MONSTER_ITEM);
 
+		map_session_data* receiver = nullptr;
 		if (party_share_loot(party_search(sd->status.party_id),
-			sd, &ditem->item_data, sd->status.char_id) == 0
+			sd, &ditem->item_data, sd->status.char_id, &receiver) == 0
 		) {
-			return;
+			return receiver;
 		}
 	}
 
 	dlist->items.push_back( ditem );
+	return nullptr;
 }
 
 TIMER_FUNC(mob_timer_delete){
@@ -3342,16 +3345,17 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 
 			std::shared_ptr<s_item_drop> ditem = mob_setdropitem(entry, 1, md->mob_id);
 
+			// By popular demand, use base drop rate for autoloot code. [Skotlex]
+			map_session_data* receiver = mob_item_drop(md, dlist, ditem, 0, battle_config.autoloot_adjust ? drop_rate : entry->rate, homkillonly || merckillonly);
+
 			//A Rare Drop Global Announce by Lupus
 			if (first_sd != nullptr && entry->rate <= battle_config.rare_drop_announce) {
 				char message[128];
-				sprintf(message, msg_txt(nullptr, 541), first_sd->status.name, md->name, it->ename.c_str(), (float)drop_rate / 100);
+				map_session_data* owner = receiver != nullptr ? receiver : first_sd;
+				sprintf(message, msg_txt(nullptr, 541), owner->status.name, md->name, it->ename.c_str(), (float)drop_rate / 100);
 				//MSG: "'%s' won %s's %s (chance: %0.02f%%)"
 				intif_broadcast(message, strlen(message) + 1, BC_DEFAULT);
 			}
-			// Announce first, or else ditem will be freed. [Lance]
-			// By popular demand, use base drop rate for autoloot code. [Skotlex]
-			mob_item_drop(md, dlist, ditem, 0, battle_config.autoloot_adjust ? drop_rate : entry->rate, homkillonly || merckillonly);
 		}
 
 		// Ore Discovery (triggers if owner has loot priority, does not require to be the killer)

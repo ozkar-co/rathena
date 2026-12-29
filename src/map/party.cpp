@@ -1295,7 +1295,7 @@ void party_exp_share(struct party_data* p, block_list* src, t_exp base_exp, t_ex
 }
 
 //Does party loot. first_charid holds the charid of the player who has time priority to take the item.
-int32 party_share_loot(struct party_data* p, map_session_data* sd, struct item* item, int32 first_charid)
+int32 party_share_loot(struct party_data* p, map_session_data* sd, struct item* item, int32 first_charid, map_session_data** receiver)
 {
 	TBL_PC* target = nullptr;
 	int32 i;
@@ -1358,6 +1358,9 @@ int32 party_share_loot(struct party_data* p, map_session_data* sd, struct item* 
 
 	if( p && battle_config.party_show_share_picker && battle_config.show_picker_item_type&(1<<itemdb_type(item->nameid)) )
 		clif_party_show_picker(target, item);
+
+	if (receiver != nullptr)
+		*receiver = target;
 
 	return 0;
 }
