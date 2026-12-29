@@ -312,6 +312,7 @@ L_Enter:
 			setquest 60200;
 			setquest 60201;
 		}
+		callfunc "F_ET_LogEnter";
 		//warp "1@tower",52,354;
 		if (getarg(0) == 0) close;
 		else end;
@@ -1203,6 +1204,7 @@ function	script	F_Tower_Warp	{
 		close;
 	}
 	delitem 6000,.@i; //Dark_Ashes
+	callfunc "F_ET_LogSkip",.@i*25+1;
 	mapannounce instance_mapname("1@tower"), strcharinfo(0)+". Serás transportado a la"+.@level$[.@i]+"Nivel.",bc_map,"0x00ff99";
 	warp instance_mapname(.@map$[.@i]),52,354;
 	close;
@@ -1231,6 +1233,7 @@ OnMyMobDead:
 	set .@map$, instance_mapname("1@tower");
 	set .@mob_dead_num,mobcount(.@map$,instance_npcname("#1F Controller")+"::OnMyMobDead");
 	if (.@mob_dead_num < 1) {
+		callfunc "F_ET_LogFloor",1;
 		initnpctimer;
 		//SetItemPartyInMap in_102floor 1
 	} else
@@ -1270,6 +1273,7 @@ OnMyMobDead:
 	set .@level, atoi(replacestr(strnpcinfo(0),"FGate102tower","")) + 1;
 	set .@mob_dead_num,mobcount(.@map$,instance_npcname(strnpcinfo(0))+"::OnMyMobDead");
 	if (.@mob_dead_num < 1) {
+		callfunc "F_ET_LogFloor",.@level;
 		initnpctimer;
 		//SetItemPartyInMap in_102floor .@level
 	} else
@@ -1401,6 +1405,7 @@ OnMyMobDead:
 	set .@map$, instance_mapname("2@tower");
 	set .@mob_dead_num,mobcount(.@map$,instance_npcname("Immortal Furnace#1")+"::OnMyMobDead");
 	if (.@mob_dead_num < 1) {
+		callfunc "F_ET_LogFloor",26;
 		initnpctimer;
 		//SetItemPartyInMap in_102floor 26
 	}
@@ -1517,6 +1522,7 @@ OnMyMobDead:
 	set .@map$, instance_mapname("3@tower");
 	set .@mob_dead_num,mobcount(.@map$,instance_npcname("Immortal Furnace#2")+"::OnMyMobDead");
 	if (.@mob_dead_num < 1) {
+		callfunc "F_ET_LogFloor",51;
 		initnpctimer;
 		//SetItemPartyInMap in_102floor 51
 	}
@@ -1633,6 +1639,7 @@ OnMyMobDead:
 	set .@map$, instance_mapname("4@tower");
 	set .@mob_dead_num,mobcount(.@map$,instance_npcname("Immortal Furnace#3")+"::OnMyMobDead");
 	if (.@mob_dead_num < 1) {
+		callfunc "F_ET_LogFloor",76;
 		initnpctimer;
 		//SetItemPartyInMap in_102floor 76
 	}
@@ -1847,6 +1854,7 @@ OnMyMobDead:
 		mapannounce .@map$, "Voz Misteriosa: ¿Quién eres para atreverte a irrumpir en mi santuario?!",bc_map,"0xffff00";
 		donpcevent instance_npcname("#102FShadowDust")+"::OnDisable";
 		donpcevent instance_npcname("Lucid Crystal#102")+"::OnEnable";
+		callfunc "F_ET_LogFloor",100;
 		//SetItemPartyInMap in_102floor 100
 	}
 	end;
@@ -2110,6 +2118,7 @@ OnTimer10500:
 	end;
 
 OnMyMobDead:
+	callfunc "F_ET_LogFloor",101;
 	donpcevent instance_npcname("Lost Soul#102")+"::OnEnable";
 	end;
 }
