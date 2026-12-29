@@ -305,7 +305,7 @@ L_Enter:
 		mes "Puedes entrar en la mazmorra después de formar el grupo.";
 		close;
 	case IE_OK:
-		mapannounce "torre_e", strcharinfo(0) +"del grupo,"+ getpartyname( getcharid(1) ) +", está entrando en la mazmorra, Torre Infinita.",bc_map,"0x00ff99",FW_NORMAL,12;
+		mapannounce "e_tower", strcharinfo(0) +"del grupo,"+ getpartyname( getcharid(1) ) +", está entrando en la mazmorra, Torre Infinita.",bc_map,"0x00ff99",FW_NORMAL,12;
 		if (getarg(1)) {
 			set etower_timer,gettimetick(2);
 			set etower_partyid, getcharid(1);
@@ -321,7 +321,7 @@ L_Enter:
 e_tower,30,30,2	script	Huge Vortex	844,2,2,{
 	end;
 OnTouch:
-	mapannounce "torre_e","[ " + strcharinfo(0) + "], parece estar envuelto por un enorme vórtice",bc_map,"0x00ff99",FW_NORMAL,12;
+	mapannounce "e_tower","[ " + strcharinfo(0) + "], parece estar envuelto por un enorme vórtice",bc_map,"0x00ff99",FW_NORMAL,12;
 	warp "alberta",223,36;
 	end;
 }
@@ -376,7 +376,7 @@ OnTimer1000:
 	end;
 
 OnTimer1740000:
-	mapannounce "torre_e", "La Piedra de Purificación será destruida en un minuto.",bc_map,"0x00ff99";
+	mapannounce "e_tower", "La Piedra de Purificación será destruida en un minuto.",bc_map,"0x00ff99";
 	end;
 
 OnTimer1800000:
@@ -1203,7 +1203,7 @@ function	script	F_Tower_Warp	{
 		close;
 	}
 	delitem 6000,.@i; //Dark_Ashes
-	mapannounce instance_mapname("1@torre"), strcharinfo(0)+". Serás transportado a la"+.@level$[.@i]+"Nivel.",bc_map,"0x00ff99";
+	mapannounce instance_mapname("1@tower"), strcharinfo(0)+". Serás transportado a la"+.@level$[.@i]+"Nivel.",bc_map,"0x00ff99";
 	warp instance_mapname(.@map$[.@i]),52,354;
 	close;
 
@@ -1212,7 +1212,7 @@ OnInstanceInit:
 	end;
 
 OnTimer10000:
-	mapannounce instance_mapname("1@torre"), "Aviso: Domar a un monstruo no cuenta para derrotarlo.",bc_map,"0xff0000";
+	mapannounce instance_mapname("1@tower"), "Aviso: Domar a un monstruo no cuenta para derrotarlo.",bc_map,"0xff0000";
 	stopnpctimer;
 	end;
 }
@@ -1238,7 +1238,7 @@ OnMyMobDead:
 	end;
 
 OnTimer5000:
-	mapannounce instance_mapname("1@torre"), "Todos los monstruos del primer nivel han sido derrotados.",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@tower"), "Todos los monstruos del primer nivel han sido derrotados.",bc_map,"0xffff00";
 	donpcevent instance_npcname("1FGate102tower")+"::OnEnable";
 	stopnpctimer;
 	end;
@@ -1273,12 +1273,12 @@ OnMyMobDead:
 		initnpctimer;
 		//SetItemPartyInMap in_102floor .@level
 	} else
-		mapannounce .@map$, "Monstruos restantes en el"+callfunc("F_ObtenerNumSufijo",.@level)+"Nivel -"+.@mob_dead_num,bc_map,"0x00ff99";
+		mapannounce .@map$, "Monstruos restantes en el"+callfunc("F_GetNumSuffix",.@level)+"Nivel -"+.@mob_dead_num,bc_map,"0x00ff99";
 	end;
 
 OnTimer5000:
 	set .@level, atoi(replacestr(strnpcinfo(0),"FGate102tower","")) + 1;
-	mapannounce strnpcinfo(4), "Todos los monstruos en el"+callfunc("F_ObtenerNumSufijo",.@level)+"El nivel ha sido derrotado.",bc_map,"0xffff00";
+	mapannounce strnpcinfo(4), "Todos los monstruos en el"+callfunc("F_GetNumSuffix",.@level)+"El nivel ha sido derrotado.",bc_map,"0xffff00";
 	donpcevent instance_npcname(.@level+"FGate102tower")+"::OnEnable";
 	stopnpctimer;
 	end;
@@ -1356,10 +1356,10 @@ OnInstanceInit:
 
 OnTimer15000:
 OnTimer60000:
-	mapannounce instance_mapname("1@torre"), "Aviso: ¡En cualquier situación anormal en la que derrotes a un monstruo, no puedes avanzar al siguiente nivel!",bc_map,"0xff0000";
+	mapannounce instance_mapname("1@tower"), "Aviso: ¡En cualquier situación anormal en la que derrotes a un monstruo, no puedes avanzar al siguiente nivel!",bc_map,"0xff0000";
 	end;
 OnTimer120000:
-	mapannounce instance_mapname("1@torre"), "Aviso: ¡En cualquier situación anormal en la que derrotes a un monstruo, no puedes avanzar al siguiente nivel!",bc_map,"0xff0000";
+	mapannounce instance_mapname("1@tower"), "Aviso: ¡En cualquier situación anormal en la que derrotes a un monstruo, no puedes avanzar al siguiente nivel!",bc_map,"0xff0000";
 	stopnpctimer;
 	end;
 }
@@ -1409,7 +1409,7 @@ OnMyMobDead:
 	end;
 
 OnTimer5000:
-	mapannounce instance_mapname("2@torre"), "Todos los monstruos del nivel 26 han sido derrotados.",bc_map,"0xffff00";
+	mapannounce instance_mapname("2@tower"), "Todos los monstruos del nivel 26 han sido derrotados.",bc_map,"0xffff00";
 	donpcevent instance_npcname("26FGate102tower")+"::OnEnable";
 	stopnpctimer;
 	end;
@@ -1525,7 +1525,7 @@ OnMyMobDead:
 	end;
 
 OnTimer5000:
-	mapannounce instance_mapname("3@torre"), "Todos los monstruos del nivel 51 han sido derrotados.",bc_map,"0xffff00";
+	mapannounce instance_mapname("3@tower"), "Todos los monstruos del nivel 51 han sido derrotados.",bc_map,"0xffff00";
 	donpcevent instance_npcname("51FGate102tower")+"::OnEnable";
 	stopnpctimer;
 	end;
@@ -1641,7 +1641,7 @@ OnMyMobDead:
 	end;
 
 OnTimer5000:
-	mapannounce instance_mapname("4@torre"),"Todos los monstruos del nivel 76 han sido derrotados.",bc_map,"0xffff00";
+	mapannounce instance_mapname("4@tower"),"Todos los monstruos del nivel 76 han sido derrotados.",bc_map,"0xffff00";
 	donpcevent instance_npcname("76FGate102tower")+"::OnEnable";
 	stopnpctimer;
 	end;
@@ -1982,19 +1982,19 @@ OnEnable:
 	end;
 
 OnTimer500:
-	mapannounce instance_mapname("6@torre"),"¿Invitados, eh? Espero que hayan venido aquí sabiendo que serán enterrados en este lugar. Si no lo sabían, bueno... ¡es demasiado tarde!",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"¿Invitados, eh? Espero que hayan venido aquí sabiendo que serán enterrados en este lugar. Si no lo sabían, bueno... ¡es demasiado tarde!",bc_map,"0x00ffcc";
 	end;
 
 OnTimer5500:
-	mapannounce instance_mapname("6@torre"),"Por eso ustedes, los aventureros, siempre terminan muertos.",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"Por eso ustedes, los aventureros, siempre terminan muertos.",bc_map,"0x00ffcc";
 	end;
 
 OnTimer10500:
-	mapannounce instance_mapname("6@torre"),"Puede que te aplauda por tu valentía... Por supuesto, primero tengo la intención de jugar un poco contigo.",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"Puede que te aplauda por tu valentía... Por supuesto, primero tengo la intención de jugar un poco contigo.",bc_map,"0x00ffcc";
 	end;
 
 OnTimer15500:
-	mapannounce instance_mapname("6@torre"),"Sabes, me gusta ver a los humanos correr con miedo.",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"Sabes, me gusta ver a los humanos correr con miedo.",bc_map,"0x00ffcc";
 	end;
 
 OnTimer20500:
@@ -2025,11 +2025,11 @@ OnEnable:
 	end;
 
 OnTimer500:
-	mapannounce instance_mapname("6@torre"),"Bueno, supongo que no son demasiado desafiantes para ti.",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"Bueno, supongo que no son demasiado desafiantes para ti.",bc_map,"0x00ffcc";
 	end;
 
 OnTimer5500:
-	mapannounce instance_mapname("6@torre"),"Vamos a acelerar un poco, ¿de acuerdo?",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"Vamos a acelerar un poco, ¿de acuerdo?",bc_map,"0x00ffcc";
 	end;
 
 OnTimer10500:
@@ -2060,11 +2060,11 @@ OnEnable:
 	end;
 
 OnTimer500:
-	mapannounce instance_mapname("6@torre"),"¡Sí, esto se está poniendo emocionante!",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"¡Sí, esto se está poniendo emocionante!",bc_map,"0x00ffcc";
 	end;
 
 OnTimer5500:
-	mapannounce instance_mapname("6@torre"),"Te recordaré como uno de los pocos que han logrado entretenerme.",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"Te recordaré como uno de los pocos que han logrado entretenerme.",bc_map,"0x00ffcc";
 	end;
 
 OnTimer10500:
@@ -2095,11 +2095,11 @@ OnEnable:
 	end;
 
 OnTimer500:
-	mapannounce instance_mapname("6@torre"),"¡Está bien, ha llegado el momento de hacer mi aparición!",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"¡Está bien, ha llegado el momento de hacer mi aparición!",bc_map,"0x00ffcc";
 	end;
 
 OnTimer5500:
-	mapannounce instance_mapname("6@torre"),"¿Quieres saber quién soy?",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"¿Quieres saber quién soy?",bc_map,"0x00ffcc";
 	end;
 
 OnTimer10500:
@@ -2181,15 +2181,15 @@ OnEnable:
 	end;
 
 OnTimer500:
-	mapannounce instance_mapname("6@torre"),"¡Esto... Esto no puede estar pasando! ¡No puedo ser derrotado!",bc_map,"0xffff00";
+	mapannounce instance_mapname("6@tower"),"¡Esto... Esto no puede estar pasando! ¡No puedo ser derrotado!",bc_map,"0xffff00";
 	end;
 
 OnTimer5500:
-	mapannounce instance_mapname("6@torre"),"¡Nooo! Mi alma... Mi caparazón... ¡Nooo~!",bc_map,"0xffff00";
+	mapannounce instance_mapname("6@tower"),"¡Nooo! Mi alma... Mi caparazón... ¡Nooo~!",bc_map,"0xffff00";
 	end;
 
 OnTimer10500:
-	mapannounce instance_mapname("6@torre"),"El cuerpo de Naght Sieger se ha convertido en cenizas oscuras que se esparcieron en el viento.",bc_map,"0x00ffcc";
+	mapannounce instance_mapname("6@tower"),"El cuerpo de Naght Sieger se ha convertido en cenizas oscuras que se esparcieron en el viento.",bc_map,"0x00ffcc";
 	stopnpctimer;
 	end;
 }
