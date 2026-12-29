@@ -1,7 +1,7 @@
 //===== OzRo ================================================
 //= Mirei - arquera de Payon, pastel gigante de fresas
 //= pay_arche 105,112
-//= Quest 70402: 100 Spore, 100 Boa, 100 Yoyo + 1000 Strawberry
+//= Quest 70402: 100 Spore, 100 Boa, 100 Yoyo + 1000 Strawberry + 1 Caja de Azucar (35018)
 //= Recompensa: Strawberry Hat (18589), una vez
 //= Sprite: arquera con Strawberry Hat (mob 3996 / mob_avail)
 //= Encoding: Latin-1 (ISO-8859-1)
@@ -24,7 +24,8 @@ pay_arche,105,112,4	script	Mirei	3996,{
 		next;
 		mes "[Mirei]";
 		mes "Caza 100 Spore, 100 Boa y 100 Yoyo.";
-		mes "Y tráeme 1000 fresas. Sin eso no hay sombrero ni pastel.";
+		mes "Y tráeme 1000 fresas y una Caja de Azúcar. Sin eso no hay sombrero ni pastel.";
+		mes "El azúcar la vende Bartolomeo, un marinero del puerto de Alberta.";
 		next;
 		mes "[Mirei]";
 		mes "Ah, y si te faltan fresas... cerca de la aldea de los monjes, en los campos de Prontera, hay un macaco.";
@@ -44,16 +45,20 @@ pay_arche,105,112,4	script	Mirei	3996,{
 
 	.@spore = checkquest(70402, HUNTING);
 	.@fresas = countitem(578);
+	.@azucar = countitem(35018);
 	mes "¿Cómo va la caza? El horno no se enciende solo.";
 	mes "Fresas: " + .@fresas + " / 1000.";
+	mes "Caja de Azúcar: " + .@azucar + " / 1.";
 	next;
 
-	if (.@spore != 2 || .@fresas < 1000) {
+	if (.@spore != 2 || .@fresas < 1000 || .@azucar < 1) {
 		mes "[Mirei]";
 		if (.@spore != 2)
 			mes "Todavía faltan Spore, Boas o Yoyo. Revisa el registro de la misión.";
 		if (.@fresas < 1000)
 			mes "Y las fresas no llegan a mil. El macaco de los monjes puede sacarte de apuro.";
+		if (.@azucar < 1)
+			mes "Sin azúcar no hay pastel. Bartolomeo la vende en el puerto de Alberta.";
 		close;
 	}
 
@@ -64,6 +69,7 @@ pay_arche,105,112,4	script	Mirei	3996,{
 	}
 
 	delitem 578, 1000;
+	delitem 35018, 1;
 	getitem 18589, 1;
 	completequest 70402;
 	ozro_mirei_hat = 1;

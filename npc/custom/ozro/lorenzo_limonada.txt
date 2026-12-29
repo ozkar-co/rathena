@@ -1,0 +1,165 @@
+//===== OzRo ================================================
+//= Lorenzo - limonada en Comodo
+//= comodo 166,291, sureste
+//= Quest 70404: traer 1 Caja de Azucar (35018) desde Alberta
+//= 2 Lemon + 1 Empty Bottle -> 1 Limonada (35017), hasta 100 por tanda
+//= Cada caja alcanza para 1000 limonadas (ozro_lemonade_left)
+//=
+//= Bartolomeo - marinero en el puerto de Alberta
+//= alberta 185,81, sur
+//= Vende Caja de Azucar a 15000z, de una en una
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
+	disable_items;
+
+	mes "[Lorenzo]";
+	if (isbegin_quest(70404) == 0) {
+		mes "Con este calor, en Comodo todos quieren algo fresco.";
+		mes "Yo preparo la mejor limonada de la costa, pero me falta lo principal.";
+		next;
+		mes "[Lorenzo]";
+		mes "Se me acabó el azúcar. Aquí no consigo de la buena.";
+		mes "En el puerto de Alberta hay un marinero, Bartolomeo, que la trae de lejos.";
+		next;
+		mes "[Lorenzo]";
+		mes "Si me traes una ^0000FFCaja de Azúcar^000000, te preparo limonada con tus limones.";
+		next;
+		if (select("Yo te la traigo:Ahora no") == 2) {
+			mes "[Lorenzo]";
+			mes "Está bien. Seguiré esperando bajo este sol.";
+			close;
+		}
+		setquest 70404;
+		mes "[Lorenzo]";
+		mes "Gracias. Busca a Bartolomeo en los muelles de Alberta.";
+		close;
+	}
+
+	if (isbegin_quest(70404) == 1) {
+		if (countitem(35018) < 1) {
+			mes "¿Todavía sin azúcar?";
+			mes "Bartolomeo está en el puerto de Alberta. Él te venderá una caja.";
+			close;
+		}
+		delitem 35018, 1;
+		completequest 70404;
+		ozro_lemonade_left = .per_box;
+		mes "¡Esa es! Azúcar de la buena.";
+		mes "Con esta caja tengo para preparar 1.000 limonadas.";
+		next;
+		mes "[Lorenzo]";
+		mes "Por cada limonada necesito 2 Lemon y 1 Empty Bottle.";
+		next;
+		mes "[Lorenzo]";
+	}
+
+	if (ozro_lemonade_left < 1) {
+		mes "Se acabó el azúcar de la última caja.";
+		if (countitem(35018) < 1) {
+			mes "Tráeme otra ^0000FFCaja de Azúcar^000000 de Bartolomeo, en el puerto de Alberta, y seguimos.";
+			close;
+		}
+		mes "Veo que traes otra caja. ¿Me la dejas?";
+		next;
+		if (select("Entregar la caja:Ahora no") == 2) {
+			mes "[Lorenzo]";
+			mes "Como quieras. Aquí estaré.";
+			close;
+		}
+		delitem 35018, 1;
+		ozro_lemonade_left = .per_box;
+		mes "[Lorenzo]";
+		mes "Perfecto. Con esta tengo para otras 1.000 limonadas.";
+		next;
+		mes "[Lorenzo]";
+	}
+
+	mes "¿Preparamos limonada?";
+	mes "Cada una lleva 2 Lemon y 1 Empty Bottle.";
+	mes "Me queda azúcar para " + F_InsertComma(ozro_lemonade_left) + ".";
+	next;
+	if (select("Preparar limonada:Ahora no") == 2) {
+		mes "[Lorenzo]";
+		mes "Vuelve cuando tengas sed.";
+		close;
+	}
+
+	.@max = min(countitem(568) / 2, countitem(713), .max_batch, ozro_lemonade_left);
+	mes "[Lorenzo]";
+	if (.@max < 1) {
+		mes "Te faltan ingredientes.";
+		mes "Necesito al menos 2 Lemon y 1 Empty Bottle.";
+		close;
+	}
+	mes "¿Cuántas preparo? Puedo hacer hasta " + .@max + ".";
+	next;
+	.@ok = input(.@n, 1, .@max);
+	if (.@ok != 0 || .@n < 1 || .@n > .@max) {
+		mes "[Lorenzo]";
+		mes "Dime una cantidad entre 1 y " + .@max + ".";
+		close;
+	}
+
+	delitem 568, .@n * 2;
+	delitem 713, .@n;
+	if (!checkweight(35017, .@n)) {
+		getitem 568, .@n * 2;
+		getitem 713, .@n;
+		mes "[Lorenzo]";
+		mes "No tienes espacio para las limonadas. Libera algo y vuelve.";
+		close;
+	}
+	getitem 35017, .@n;
+	ozro_lemonade_left -= .@n;
+
+	mes "[Lorenzo]";
+	mes "Listo. Preparé " + .@n + ((.@n == 1) ? " limonada bien fría." : " limonadas bien frías.");
+	if (ozro_lemonade_left < 1)
+		mes "Y con esto se acabó el azúcar. La próxima vez tráeme otra caja.";
+	close;
+
+OnInit:
+	.max_batch = 100;
+	.per_box = 1000;
+	end;
+}
+
+alberta,185,81,4	script	Bartolomeo#ozro_sugar	4_M_SEAMAN,{
+	disable_items;
+
+	mes "[Bartolomeo]";
+	mes "Saludos. Acabo de desembarcar después de semanas en alta mar.";
+	next;
+	mes "[Bartolomeo]";
+	mes "Traigo azúcar de unas islas lejanas, donde el sol no descansa y la caña crece más alta que un hombre.";
+	next;
+	mes "[Bartolomeo]";
+	mes "Es un viaje largo y caro, así que no la vendo por puñados.";
+	mes "Solo trabajo por cajas. Puedo dejarte una por ^FF000015.000 zeny^000000.";
+	next;
+	if (select("Comprar una caja:No, gracias") == 2) {
+		mes "[Bartolomeo]";
+		mes "Como gustes. El barco no zarpa todavía.";
+		close;
+	}
+
+	mes "[Bartolomeo]";
+	if (Zeny < .price) {
+		mes "No te alcanza. La caja cuesta 15.000 zeny.";
+		close;
+	}
+	if (!checkweight(35018, 1)) {
+		mes "Vas muy cargado. Esta caja pesa lo suyo.";
+		close;
+	}
+	Zeny -= .price;
+	getitem 35018, 1;
+	mes "Aquí la tienes. Cuídala de la humedad.";
+	close;
+
+OnInit:
+	.price = 15000;
+	end;
+}
