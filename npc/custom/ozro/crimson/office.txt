@@ -18,23 +18,23 @@ alberta_in2,32,142,2	script	Recepcionista#crimson	4_F_EDEN_OFFICER,{
 	mes "Bienvenido a la oficina de investigación de los guardias de Alberta.";
 	next;
 	mes "[Recepcionista]";
-	mes "Aquí cada oficial lleva un caso distinto. Si vienes por un asunto en particular, habla con el oficial que lo tiene a su cargo.";
+	mes "Aquí cada investigador lleva un caso distinto. Si vienes por un asunto en particular, habla con quien lo tiene a su cargo.";
 	close;
 }
 
-alberta_in2,26,145,5	script	Guardia#crimson_o1	8W_SOLDIER,{
-	mes "[Guardia]";
-	.@g$ = strnpcinfo(2);
-	if (.@g$ == "crimson_o1")
-		mes "Buenas. Pasa, la oficina está abierta.";
-	else if (.@g$ == "crimson_o2")
-		mes "Bienvenido. Aquí se trabaja con calma, así que no hay prisa.";
-	else if (.@g$ == "crimson_o3")
-		mes "Hola. Si buscas a alguien, la recepcionista te orienta.";
-	else
-		mes "Adelante. Los oficiales atienden a quien traiga algo útil.";
+-	script	::CrimsonOffice	-1,{
+	mes "[" + strnpcinfo(1) + "]";
+	switch (atoi(delchar(strnpcinfo(2), 0))) {
+	case 1: mes "Buenas. Pasa, la oficina está abierta."; break;
+	case 2: mes "Bienvenido. Aquí se trabaja con calma, así que no hay prisa."; break;
+	case 3: mes "Hola. Si buscas a alguien, la recepcionista te orienta."; break;
+	case 4: mes "Adelante. Aquí atendemos a quien traiga algo útil."; break;
+	default: mes "Bienvenido. Disculpa el desorden, tenemos varios casos abiertos."; break;
+	}
 	close;
 }
-alberta_in2,29,145,5	duplicate(Guardia#crimson_o1)	Guardia#crimson_o2	8W_SOLDIER
-alberta_in2,26,137,1	duplicate(Guardia#crimson_o1)	Guardia#crimson_o3	8W_SOLDIER
-alberta_in2,29,137,1	duplicate(Guardia#crimson_o1)	Guardia#crimson_o4	8W_SOLDIER
+alberta_in2,25,146,4	duplicate(CrimsonOffice)	Agente Rivas#o1	8W_SOLDIER
+alberta_in2,30,144,3	duplicate(CrimsonOffice)	Oficial Mena#o2	8W_SOLDIER
+alberta_in2,24,138,6	duplicate(CrimsonOffice)	Inspector Soto#o3	8W_SOLDIER
+alberta_in2,31,136,2	duplicate(CrimsonOffice)	Agente Paz#o4	8W_SOLDIER
+alberta_in2,20,148,5	duplicate(CrimsonOffice)	Sargento Luna#o5	8W_SOLDIER
