@@ -985,7 +985,7 @@ job3_arch01,29,34,3	script	Valkyrie#arch	403,{
 	end;
 OnBc:
 	set $@archbs,0;
-	mapannounce "trabajo3_arch01","Valquiria: Creo que alguien se cayó en el santuario. Puedo escuchar la risa desagradable del diablo.",bc_map,"0xFFCE00";
+	mapannounce "job3_arch01","Valquiria: Creo que alguien se cayó en el santuario. Puedo escuchar la risa desagradable del diablo.",bc_map,"0xFFCE00";
 	hideoffnpc "Valkyrie#arch";
 	end;
 }
@@ -994,7 +994,7 @@ job3_arch02,119,49,0	script	#arch_1_start	139,6,6,{
 OnTouch:
 	if (countitem(12381) == 0)
 		getitem 12381,1; //ValkyrieA_Scroll
-	mapannounce "","Susurro de una personificación: ¡Me siento pesado! ¡Libérame!",bc_map,"0xFFCE00";
+	mapannounce "job3_arch02","Susurro de una personificación: ¡Me siento pesado! ¡Libérame!",bc_map,"0xFFCE00";
 	disablenpc "#arch_1_start";
 	end;
 }
@@ -1009,12 +1009,12 @@ OnTouch:
 			viewpoint 1,113,327,1,0xFF9900;
 		set .@randht, rand(1,10);
 		if (.@randht < 8)
-			mapannounce "","Susurro de una personificación: ¡Puedo sentir los espíritus del diablo! ¡Ten cuidado!",bc_map,"0xFFCE00";
+			mapannounce "job3_arch02","Susurro de una personificación: ¡Puedo sentir los espíritus del diablo! ¡Ten cuidado!",bc_map,"0xFFCE00";
 		else if ((.@randht == 8) || (.@randht == 9))
-			mapannounce "","Susurro de una personificación: ¡Ya vienen!",bc_map,"0xFFCE00";
+			mapannounce "job3_arch02","Susurro de una personificación: ¡Ya vienen!",bc_map,"0xFFCE00";
 		end;
 	}
-	mapannounce "","Susurro de una suplantación: ¡No puedes hacer nada solo! ¡Volvamos!",bc_map,"0xFFCE00";
+	mapannounce "job3_arch02","Susurro de una suplantación: ¡No puedes hacer nada solo! ¡Volvamos!",bc_map,"0xFFCE00";
 	mapwarp "job3_arch02","job3_arch01",29,29;
 	end;
 }
@@ -1037,11 +1037,11 @@ OnTouch:
 		delitem 12381,1; //ValkyrieA_Scroll
 		// fall through
 	} else if (getmercinfo(1) == 2037) {
-		mapannounce "","",bc_map,"0xFF0000";
+		mapannounce "job3_arch02","",bc_map,"0xFF0000";
 		donpcevent "mob#arch_1::OnKill";
 		end;
 	}
-	mapannounce "","Susurro de una suplantación: ¡No puedes hacer nada solo! ¡Volvamos!",bc_map,"0xFFCE00";
+	mapannounce "job3_arch02","Susurro de una suplantación: ¡No puedes hacer nada solo! ¡Volvamos!",bc_map,"0xFFCE00";
 	mapwarp "job3_arch02","job3_arch01",29,29;
 	end;
 }
@@ -1069,7 +1069,7 @@ OnEnable:
 OnMyMobDead:
 	if (mobcount("job3_arch02","#arch_val01::OnMyMobDead") < 1) {
 		donpcevent "#arch_redcell::OnGreen";
-		mapannounce "","Valkyrie's Nightmare: ¡Tu victoria es solo una imagen falsa! jajajaja!",bc_map,"0xFF0000";
+		mapannounce "job3_arch02","Valkyrie's Nightmare: ¡Tu victoria es solo una imagen falsa! jajajaja!",bc_map,"0xFF0000";
 		hideoffnpc "Valkyrie#arch_01";
 		disablenpc "#arch_1_start";
 		disablenpc "#arch_1_01";
@@ -1099,7 +1099,7 @@ OnEnable:
 	end;
 OnMyMobDead:
 	if (mobcount("job3_arch02","#arch_val02::OnMyMobDead") < 1) {
-		mapannounce "","Pesadilla de Valkyrie: Eres tan infantil. Te invito a una fiesta del diablo. ¡Me aseguraré de que te diviertas!",bc_map,"0xFF0000";
+		mapannounce "job3_arch02","Pesadilla de Valkyrie: Eres tan infantil. Te invito a una fiesta del diablo. ¡Me aseguraré de que te diviertas!",bc_map,"0xFF0000";
 		hideoffnpc "Valkyrie#arch_02";
 		disablenpc "#arch_2_boss";
 		viewpoint 1,279,234,1,0xFFFF99;
@@ -1344,7 +1344,7 @@ job3_arch02,132,323,0	script	#arch_2_01	139,5,5,{
 	end;
 OnTouch:
 	if (countitem(12382))
-		mapannounce "","Susurros de Valquiria: ¡Veo un nuevo pergamino antiguo!",bc_map;
+		mapannounce "job3_arch02","Susurros de Valquiria: ¡Veo un nuevo pergamino antiguo!",bc_map;
 	end;
 }
 
@@ -1356,14 +1356,14 @@ OnTouch:
 	} else if (getmercinfo(1) == 2038) {
 		set .@randht, rand(1,10);
 		if (.@randht < 8)
-			mapannounce "","Susurro de una personificación: puedo sentir los espíritus del diablo. ¿Puedes oír? El sonido de la multitud reunida.",bc_map,"0xFFCE00";
+			mapannounce "job3_arch02","Susurro de una personificación: puedo sentir los espíritus del diablo. ¿Puedes oír? El sonido de la multitud reunida.",bc_map,"0xFFCE00";
 		else if ((.@randht == 8) || (.@randht == 9))
-			mapannounce "","Susurro de una personificación: ¡Preparación para el combate!",bc_map,"0xFFCE00";
+			mapannounce "job3_arch02","Susurro de una personificación: ¡Preparación para el combate!",bc_map,"0xFFCE00";
 		else
-			mapannounce "","Susurro de una suplantación: no puedo dejarte. ¡Morir!",bc_map,"0xFFCE00";
+			mapannounce "job3_arch02","Susurro de una suplantación: no puedo dejarte. ¡Morir!",bc_map,"0xFFCE00";
 		end;
 	}
-	mapannounce "","Susurro de una suplantación: ¡No puedes hacer nada solo! ¡Volvamos!",bc_map,"0xFFCE00";
+	mapannounce "job3_arch02","Susurro de una suplantación: ¡No puedes hacer nada solo! ¡Volvamos!",bc_map,"0xFFCE00";
 	mapwarp "job3_arch02","job3_arch01",29,29;
 	end;
 }
@@ -1382,13 +1382,13 @@ job3_arch02,190,146,0	duplicate(archbjcq2)	#arch_2_11	139,5,5
 // Not in official script.
 job3_arch02,252,267,0	script	#arch_2_12	139,5,5,{
 OnTouch:
-	mapannounce "","Susurro de una suplantación: Es una encrucijada. Vayamos al lado izquierdo. Tengo que encontrar mi pipa.",bc_map,"0xFFCE00";
+	mapannounce "job3_arch02","Susurro de una suplantación: Es una encrucijada. Vayamos al lado izquierdo. Tengo que encontrar mi pipa.",bc_map,"0xFFCE00";
 	end;
 }
 
 job3_arch02,250,290,0	script	#arch_2_13	139,5,5,{
 OnTouch:
-	mapannounce "","Susurro de una personificación: Puedo ver un santuario en ruinas. Descansa ahí dentro.",bc_map,"0xFFCE00";
+	mapannounce "job3_arch02","Susurro de una personificación: Puedo ver un santuario en ruinas. Descansa ahí dentro.",bc_map,"0xFFCE00";
 	end;
 }
 */
@@ -1399,10 +1399,10 @@ OnTouch:
 		delitem 12382,1; //ValkyrieB_Scroll
 		// fall through
 	} else if (getmercinfo(1) == 2038) {
-		mapannounce "","Un grito del diablo: Eres tan infantil. Te invito una fiesta del diablo. ¡Te haré divertirte!",bc_map,"0xFF0000";
+		mapannounce "job3_arch02","Un grito del diablo: Eres tan infantil. Te invito una fiesta del diablo. ¡Te haré divertirte!",bc_map,"0xFF0000";
 		end;
 	}
-	mapannounce "","Susurro de una suplantación: ¡No puedes hacer nada solo! ¡Volvamos!",bc_map,"0xFFCE00";
+	mapannounce "job3_arch02","Susurro de una suplantación: ¡No puedes hacer nada solo! ¡Volvamos!",bc_map,"0xFFCE00";
 	mapwarp "job3_arch02","job3_arch01",29,29;
 	end;
 }
@@ -1410,7 +1410,7 @@ OnTouch:
 job3_arch02,284,159,0	script	#arch_3_01	139,20,20,{
 OnTouch:
 	if (Class != Job_Priest) {
-		mapannounce "","Frus: ¿Quieres ver a Dios? Está bien, ¡te enviaré yo solo a la tierra de los muertos!",bc_map,"0xFF0000";
+		mapannounce "job3_arch02","Frus: ¿Quieres ver a Dios? Está bien, ¡te enviaré yo solo a la tierra de los muertos!",bc_map,"0xFF0000";
 		areamonster "job3_arch02",239,41,249,51,"Frus",1762,1,"#arch_3_01::OnMyMobDead";
 	}
 	disablenpc "#arch_3_01";
@@ -1428,7 +1428,7 @@ OnKill:
 job3_arch02,307,200,0	script	#arch_3_02	139,5,5,{
 OnTouch:
 	if (BaseJob == Job_Priest) {
-		mapannounce "","Skogul: ¡Eres mi invitado!",bc_map,"0xFF0000";
+		mapannounce "job3_arch02","Skogul: ¡Eres mi invitado!",bc_map,"0xFF0000";
 		areamonster "job3_arch02",306,199,308,201,"Skogul",1761,1,"#arch_3_02::OnMyMobDead";
 	}
 	disablenpc "#arch_3_02";
@@ -1445,7 +1445,7 @@ OnKill:
 
 job3_arch02,296,216,0	script	#arch_3_03	139,5,5,{
 OnTouch:
-	mapannounce "","",bc_map,"0xFF0000";
+	mapannounce "job3_arch02","",bc_map,"0xFF0000";
 	areamonster "job3_arch02",295,215,297,217,"Frus",1762,1,"#arch_3_03::OnMyMobDead";
 	disablenpc "#arch_3_03";
 	end;
@@ -1581,10 +1581,10 @@ OnTimer540000:
 	}
 	end;
 OnTimer600000:
-	mapannounce "","La pesadilla de Valquiria: ¡No aguanto más!",bc_map,"0xFF0000";
+	mapannounce "job3_arch02","La pesadilla de Valquiria: ¡No aguanto más!",bc_map,"0xFF0000";
 	end;
 OnTimer605000:
-	mapannounce "","Susurro de Valquiria: ¡De ninguna manera! No puedo dejar que ustedes hagan eso. ¡Volver!",bc_map,"0xFFCE00";
+	mapannounce "job3_arch02","Susurro de Valquiria: ¡De ninguna manera! No puedo dejar que ustedes hagan eso. ¡Volver!",bc_map,"0xFFCE00";
 	mapwarp "job3_arch02","job3_arch01",29,29;
 	donpcevent "Valkyrie#arch::OnBc";
 	stopnpctimer;

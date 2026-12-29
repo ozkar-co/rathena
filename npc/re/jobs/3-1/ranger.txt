@@ -830,23 +830,23 @@ OnStart:
 	disablenpc "Test Supervisor#jr_04";
 	end;
 OnTimer3000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: Bienvenido a la prueba de cambio de trabajo Ranger. Soy supervisor de pruebas, aviso.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso: Bienvenido a la prueba de cambio de trabajo Ranger. Soy supervisor de pruebas, aviso.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer6000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: La primera prueba es para evaluar su vista y precisión.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso: La primera prueba es para evaluar su vista y precisión.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer9000:
-	mapannounce "trabajo3_rang02","Supervisor de prueba, Aviso: El método de prueba es matar monstruos llamados 'Poring' entre los monstruos generados aleatoriamente en 8 ubicaciones.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de prueba, Aviso: El método de prueba es matar monstruos llamados 'Poring' entre los monstruos generados aleatoriamente en 8 ubicaciones.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer12000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, aviso: como quiera que parezca, debes matar al monstruo llamado 'Poring' para obtener un punto, y si matas a otros perderás puntos, así que ten cuidado.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, aviso: como quiera que parezca, debes matar al monstruo llamado 'Poring' para obtener un punto, y si matas a otros perderás puntos, así que ten cuidado.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer15000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: El tiempo de progresión de la prueba sería de unos 3 minutos. Debe obtener 15 puntos o más para calificar para la próxima prueba.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso: El tiempo de progresión de la prueba sería de unos 3 minutos. Debe obtener 15 puntos o más para calificar para la próxima prueba.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer18000:
 	stopnpctimer;
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: Entonces comencemos la prueba. Buena suerte.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso: Entonces comencemos la prueba. Buena suerte.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	donpcevent "Test Supervisor#jr_04::OnStart";
 	end;
 }
@@ -912,28 +912,28 @@ OnTimer122000:
 OnTimer129000:
 OnTimer136000:
 	set $@job_rang_text01,$@job_rang_text01+1;
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso:"+.text$[$@job_rang_text01]+"¡Ola! ¡Mata al Poring!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso:"+.text$[$@job_rang_text01]+"¡Ola! ¡Mata al Poring!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	donpcevent "CallCorrectAnswer#jr::OnStart";
 	end;
 OnTimer143000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: ¡Bien hecho! ¡Ahora el resultado de tu prueba!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso: ¡Bien hecho! ¡Ahora el resultado de tu prueba!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer146000:
 	if ($@job_rang_point01 < 1)
 		set $@job_rang_point01,0;
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: anunciaré el resultado de la prueba. El número de Porings que mataste de 20 es..." + $@job_rang_point01 + "!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso: anunciaré el resultado de la prueba. El número de Porings que mataste de 20 es..." + $@job_rang_point01 + "!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer149000:
 	if ($@job_rang_point01 > 14) {
-		mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: ¡Felicitaciones! has matado" + $@job_rang_point01 + "de 20 Porings en total, por lo que pasaste la primera prueba. Te enviaré al segundo campo de prueba.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rang02","Supervisor de pruebas, Aviso: ¡Felicitaciones! has matado" + $@job_rang_point01 + "de 20 Porings en total, por lo que pasaste la primera prueba. Te enviaré al segundo campo de prueba.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 		mapwarp "job3_rang02","job3_rang02",113,58;
 		donpcevent "Second Test Timer#jr_08::OnEnable";
 		stopnpctimer;
 	} else
-		mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: No pudiste matar a 15 Porings o más en un total de 20, por lo que no pasaste la primera prueba... Lo siento, pero inténtalo de nuevo.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rang02","Supervisor de pruebas, Aviso: No pudiste matar a 15 Porings o más en un total de 20, por lo que no pasaste la primera prueba... Lo siento, pero inténtalo de nuevo.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer151000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: la primera prueba del aventurero termina ahora. Por favor, hazte más capaz. Adiós.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso: la primera prueba del aventurero termina ahora. Por favor, hazte más capaz. Adiós.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer154000:
@@ -975,7 +975,7 @@ OnReset:
 OnMyMobDead:
 	specialeffect2 EF_POTION_CON;
 	set $@job_rang_point01, $@job_rang_point01+1;
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: ¡Objetivo correcto! ¡Tienes muy buena vista!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso: ¡Objetivo correcto! ¡Tienes muy buena vista!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 }
 
@@ -1065,7 +1065,7 @@ OnReset:
 OnMyMobDead:
 	specialeffect2 EF_DEVIL;
 	set $@job_rang_point01, $@job_rang_point01-1;
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Aviso: ¡Objetivo equivocado! ¡Contrólate!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Aviso: ¡Objetivo equivocado! ¡Contrólate!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 }
 
@@ -1089,81 +1089,81 @@ OnStop:
 	stopnpctimer;
 	end;
 OnTimer3000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Sí. Felicitaciones por aprobar el primer examen práctico. Soy el segundo supervisor de pruebas prácticas. Precaución.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: Sí. Felicitaciones por aprobar el primer examen práctico. Soy el segundo supervisor de pruebas prácticas. Precaución.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer6000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: La segunda prueba trata sobre la capacidad de rendimiento de las pruebas y el uso eficaz de las trampas.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: La segunda prueba trata sobre la capacidad de rendimiento de las pruebas y el uso eficaz de las trampas.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer9000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: cuando comience la prueba, recibirás 'Bombardeo de Caspule' de un miembro del personal cercano a ti y matarás a los monstruos en tu camino.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: cuando comience la prueba, recibirás 'Bombardeo de Caspule' de un miembro del personal cercano a ti y matarás a los monstruos en tu camino.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer11000:
-	mapannounce "trabajo3_rang02","",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer14000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: El alcance explosivo del Bombring es una celda de 5x5 alrededor del Bombring, así que tenga cuidado de no quedar atrapado en la explosión.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: El alcance explosivo del Bombring es una celda de 5x5 alrededor del Bombring, así que tenga cuidado de no quedar atrapado en la explosión.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer17000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Mientras progresas, si completas la misión asignada por un miembro del personal, ven a verme y ¡pasarás la segunda prueba práctica!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: Mientras progresas, si completas la misión asignada por un miembro del personal, ven a verme y ¡pasarás la segunda prueba práctica!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer20000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Oh! Cuando vengas a verme, todas las 'Cápsulas Bombardera' se habrán agotado.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡Oh! Cuando vengas a verme, todas las 'Cápsulas Bombardera' se habrán agotado.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer23000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡El período de prueba durará 3 minutos en total! ¡Completa la misión en 3 minutos y mantente con vida! ¡Entonces ven a verme!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡El período de prueba durará 3 minutos en total! ¡Completa la misión en 3 minutos y mantente con vida! ¡Entonces ven a verme!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer26000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Bueno, la prueba comienza ahora! ¡¡¡Empieza a ir!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡Bueno, la prueba comienza ahora! ¡¡¡Empieza a ir!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	donpcevent "Staff Rust#jr_09::OnEnable";
 	end;
 OnTimer80000:
-	mapannounce "trabajo3_rang02","Supervisor de prueba, Precaución: ha pasado 1 minuto. Vienes a verme, ¿verdad?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de prueba, Precaución: ha pasado 1 minuto. Vienes a verme, ¿verdad?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer83000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: No seas demasiado valiente para apresurarte y dejar que te maten, sé lento y cuidadoso.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: No seas demasiado valiente para apresurarte y dejar que te maten, sé lento y cuidadoso.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer140000:
-	mapannounce "trabajo3_rang02","Supervisor de prueba, Precaución: Han pasado 2 minutos. Llegar a tiempo debería ser su principal prioridad.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de prueba, Precaución: Han pasado 2 minutos. Llegar a tiempo debería ser su principal prioridad.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer143000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Sin embargo, debes estar vivo para poder cumplir el límite de tiempo, ¿verdad? Por favor ten cuidado.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: Sin embargo, debes estar vivo para poder cumplir el límite de tiempo, ¿verdad? Por favor ten cuidado.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer170000:
-	mapannounce "trabajo3_rang02","Supervisor de prueba, Precaución: Han pasado 2 minutos y 30 segundos. ¡No queda mucho tiempo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de prueba, Precaución: Han pasado 2 minutos y 30 segundos. ¡No queda mucho tiempo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer173000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Date prisa! ¡Apresúrate! Vamos.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡Date prisa! ¡Apresúrate! Vamos.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer200000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Han pasado 3 minutos! 3 Minutos!!!! ¡¡¡Seré un poco indulgente contigo, así que date prisa!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡Han pasado 3 minutos! 3 Minutos!!!! ¡¡¡Seré un poco indulgente contigo, así que date prisa!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer205000:
-	mapannounce "trabajo3_rang02","",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer206000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡¡Quedan 4 segundos!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡¡Quedan 4 segundos!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer207000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡¡Quedan 3 segundos!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡¡Quedan 3 segundos!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer208000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡¡Quedan 2 segundos!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡¡Quedan 2 segundos!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer209000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡¡Queda 1 segundo!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡¡Queda 1 segundo!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer210000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Ugh... ¿Qué estás haciendo? ¡Se acabó tu tiempo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: Ugh... ¿Qué estás haciendo? ¡Se acabó tu tiempo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer213000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: No pudiste llegar a tiempo, por lo tanto, ¡la segunda prueba práctica termina aquí!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: No pudiste llegar a tiempo, por lo tanto, ¡la segunda prueba práctica termina aquí!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer217000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer220000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	donpcevent "Staff Rust#jr_09::OnDisable";
 	donpcevent "Summon Monster#jr_10::OnDisable";
@@ -1264,7 +1264,7 @@ OnDisable:
 OnTouch_:
 	percentheal 10,0;
 	specialeffect2 EF_ABSORBSPIRITS;
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Lo estás haciendo bien! Si te acercas un poco más, deberías poder verme.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡Lo estás haciendo bien! Si te acercas un poco más, deberías poder verme.",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnMyMobDead:
 	end;
@@ -1341,23 +1341,23 @@ OnTouch_:
 	mes "¡Recógelo rápido!";
 	close;
 OnTimer60000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Ven aquí, no tienes que apresurarte en tu prueba, pero ¿por qué estás retrasando la prueba?",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: Ven aquí, no tienes que apresurarte en tu prueba, pero ¿por qué estás retrasando la prueba?",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer63000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Odio a la gente que me hace esperar! Si no me hablas en 30 segundos para continuar la prueba, ¡terminaré el progreso de tu prueba!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡Odio a la gente que me hace esperar! Si no me hablas en 30 segundos para continuar la prueba, ¡terminaré el progreso de tu prueba!",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer93000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: ¡Date prisa! ¡Apresúrate! Vamos.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: ¡Date prisa! ¡Apresúrate! Vamos.",bc_map,"0xffb6c1"; //FW_NORMAL 12 0 0
 	end;
 OnTimer96000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: No pudiste llegar a tiempo, por lo tanto, ¡la segunda prueba práctica termina aquí!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: No pudiste llegar a tiempo, por lo tanto, ¡la segunda prueba práctica termina aquí!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer99000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer102000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Precaución: Si quiere culpar a algo, ¡culpe a su propia estupidez! ¡Empieza desde el principio! ¡Tonto!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	donpcevent "Staff Rust#jr_09::OnDisable";
 	donpcevent "Summon Monster#jr_10::OnDisable";
@@ -1384,16 +1384,16 @@ OnDisable:
 	disablenpc "Third Test Timer#jr_12";
 	end;
 OnTimer3000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Bueno, ¡entonces comencemos la tercera prueba práctica! ¿Estás listo?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: Bueno, ¡entonces comencemos la tercera prueba práctica! ¿Estás listo?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer6000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡A partir de ahora, cada 3 segundos aparecerá una 'Bomba de huevo'! ¡Míralo con atención y haz que tu lobo ataque la bomba de huevo para desmantelarla!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡A partir de ahora, cada 3 segundos aparecerá una 'Bomba de huevo'! ¡Míralo con atención y haz que tu lobo ataque la bomba de huevo para desmantelarla!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer9000:
-	mapannounce "trabajo3_rang02","Supervisor de prueba, Freeze: puedes controlar al lobo presionando la tecla Alt y haciendo clic izquierdo en la superficie, ¡el lobo luego se mueve a ese punto! Luego apuntas a la bomba y haces clic más tiempo, ¡luego la atacará!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de prueba, Freeze: puedes controlar al lobo presionando la tecla Alt y haciendo clic izquierdo en la superficie, ¡el lobo luego se mueve a ese punto! Luego apuntas a la bomba y haces clic más tiempo, ¡luego la atacará!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer12000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Las 'Bombas de huevo' aparecerán 20 veces! ¡Cada vez que desmanteles uno con éxito, obtendrás 1 punto! Si obtienes 10 o más puntos, pasas el examen práctico, ¡así que adelante! Entonces empiezo!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡Las 'Bombas de huevo' aparecerán 20 veces! ¡Cada vez que desmanteles uno con éxito, obtendrás 1 punto! Si obtienes 10 o más puntos, pasas el examen práctico, ¡así que adelante! Entonces empiezo!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	set .n,14;
 	end;
 OnTimer15000:
@@ -1421,30 +1421,30 @@ OnTimer110000:
 	else set .n,.n+3;
 	end;
 OnTimer113000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡¡¡La prueba es ooooooooooooooveeeeerrr!!!!!!!!!!!!!!!!!!!!!!!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡¡¡La prueba es ooooooooooooooveeeeerrr!!!!!!!!!!!!!!!!!!!!!!!!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	for(set .@i,14; .@i<=28; set .@i,.@i+1)
 		donpcevent "Egg Bomb#"+.@i+"::OnDisable";
 	set .n,0;
 	end;
 OnTimer116000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Bueno, ¿veamos el resultado?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: Bueno, ¿veamos el resultado?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer119000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Tu puntuación es..." + $@job_rang_point03 + "de 20!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: Tu puntuación es..." + $@job_rang_point03 + "de 20!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer121000:
 	if ($@job_rang_point03 > 9) {
-		mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Has tenido éxito hasta ahora! ¡Has superado todas las pruebas prácticas! ¡¡¡Pasemos a la sala de espera!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡Has tenido éxito hasta ahora! ¡Has superado todas las pruebas prácticas! ¡¡¡Pasemos a la sala de espera!!!!!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 		mapwarp "job3_rang02","job3_rang01",89,38;
 	} else
-		mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero no pudiste pasar los 10 puntos, así que reprobaste!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero no pudiste pasar los 10 puntos, así que reprobaste!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer124000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero tendrás que volver a realizar la prueba desde el principio! ¡Por favor regresa!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero tendrás que volver a realizar la prueba desde el principio! ¡Por favor regresa!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer127000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero tendrás que volver a realizar la prueba desde el principio! ¡Por favor regresa!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero tendrás que volver a realizar la prueba desde el principio! ¡Por favor regresa!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	set $@job_rang_point03,0;
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	donpcevent "Test Supervisor#jr_13::OnDisable";
@@ -1539,33 +1539,33 @@ OnDisable:
 	disablenpc "Test Supervisor#jr_13";
 	end;
 OnTimer3000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Bienvenido al tercer campo de pruebas prácticas! ¡Soy el tercer supervisor de pruebas prácticas Freeze!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡Bienvenido al tercer campo de pruebas prácticas! ¡Soy el tercer supervisor de pruebas prácticas Freeze!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer6000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Para que los demás evaluadores avancen sin problemas en las pruebas, si no vuelve a hablarme en 2 minutos para comenzar la tercera prueba, ¡la prueba finalizará!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: Para que los demás evaluadores avancen sin problemas en las pruebas, si no vuelve a hablarme en 2 minutos para comenzar la tercera prueba, ¡la prueba finalizará!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer9000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡No lo dudes y comencemos!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡No lo dudes y comencemos!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer60000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: Para que los demás evaluadores avancen sin problemas en las pruebas, si no vuelve a hablarme en 1 minuto para comenzar la tercera prueba, ¡la prueba finalizará!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: Para que los demás evaluadores avancen sin problemas en las pruebas, si no vuelve a hablarme en 1 minuto para comenzar la tercera prueba, ¡la prueba finalizará!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer63000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡No lo dudes y comencemos!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡No lo dudes y comencemos!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer120000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¿Por qué no inicias la prueba?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¿Por qué no inicias la prueba?",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer123000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡No llegaste a tiempo para la prueba, así que voy a finalizar la tercera prueba práctica!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡No llegaste a tiempo para la prueba, así que voy a finalizar la tercera prueba práctica!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnTimer127000:
 	set $@job_rang_point03,0;
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero inténtalo de nuevo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero inténtalo de nuevo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer130000:
-	mapannounce "trabajo3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero inténtalo de nuevo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Supervisor de pruebas, Freeze: ¡Es una lástima, pero inténtalo de nuevo!",bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	mapwarp "job3_rang02","tur_dun01",93,165;
 	end;
 OnTimer133000:
@@ -1590,7 +1590,7 @@ OnEnable:
 		case 1: set .@str$,"I... no, I can't stand anymore!!"; break;
 		case 2: set .@str$,"I am almost done now... Don't stop me."; break;
 	}
-	mapannounce "trabajo3_rang02","Bomba de huevo:"+.@str$,bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Bomba de huevo:"+.@str$,bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	end;
 OnDisable:
 	stopnpctimer;
@@ -1604,11 +1604,11 @@ OnMyMobDead:
 		case 1: set .@str$,"Don't be relieved. Misery always comes from carelessness."; break;
 		case 2: set .@str$,"Alas, it was only a dream for a short time..."; break;
 	}
-	mapannounce "trabajo3_rang02","Bomba de huevo:"+.@str$,bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Bomba de huevo:"+.@str$,bc_map,"0x87ceeb"; //FW_NORMAL 12 0 0
 	donpcevent strnpcinfo(0)+"::OnDisable";
 	end;
 OnTimer10000:
-	mapannounce "trabajo3_rang02","Huevo bomba: ¡¡¡Ughhhhhhhhhhhhhh!!! Entonces que dije!!",bc_map,"0xFF9900"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rang02","Huevo bomba: ¡¡¡Ughhhhhhhhhhhhhh!!! Entonces que dije!!",bc_map,"0xFF9900"; //FW_NORMAL 12 0 0
 	donpcevent strnpcinfo(0)+"::OnDisable";
 	end;
 }

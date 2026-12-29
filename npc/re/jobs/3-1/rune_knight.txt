@@ -1612,16 +1612,16 @@ OnDisable:
 	disablenpc "job_rune_edq#1st_tb";
 	end;
 OnTimer5000:
-	mapannounce "trabajo3_rune02","Comenzaré la primera prueba del cambio de trabajo Rune Knight.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Comenzaré la primera prueba del cambio de trabajo Rune Knight.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	end;
 OnTimer8000:
-	mapannounce "trabajo3_rune02","El contenido de la prueba es deshacerte de todos los monstruos durante 5 minutos y sobrevivir.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","El contenido de la prueba es deshacerte de todos los monstruos durante 5 minutos y sobrevivir.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	end;
 OnTimer11000:
-	mapannounce "trabajo3_rune02","Si no logras sobrevivir o no puedes deshacerte de todos los monstruos dentro del límite de tiempo, lo consideraré un fracaso.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Si no logras sobrevivir o no puedes deshacerte de todos los monstruos dentro del límite de tiempo, lo consideraré un fracaso.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	end;
 OnTimer14000:
-	mapannounce "trabajo3_rune02","Ahora comencemos la prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Ahora comencemos la prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	donpcevent "job_rune_edq#1st_tc::OnEnable";
 	donpcevent "job_rune_edq#1st_tb::OnDisable";
 	end;
@@ -1644,7 +1644,7 @@ OnDisable:
 	end;
 OnTimer300000:
 	killmonster "job3_rune02","job_rune_edq#1st_tc::OnMyMobDead";
-	mapannounce "trabajo3_rune02","Llegaste al tiempo límite, así que consideraré la prueba como un fracaso.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Llegaste al tiempo límite, así que consideraré la prueba como un fracaso.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	end;
 OnTimer305000:
 	donpcevent "#RK Test Hidden Portal 1::OnDisable";
@@ -1751,7 +1751,7 @@ OnMyMobDead:
 		set job_rune_edq,5;
 		erasequest 3220;
 		killmonster "job3_rune02","job_rune_edq#1st_tcmc2::OnMyMobDead";
-		mapannounce "trabajo3_rune02","Felicidades. Has pasado la primera prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Felicidades. Has pasado la primera prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		mapwarp "job3_rune02","job3_rune01",80,65;
 		donpcevent "job_rune_edq#1st_tb::OnDisable";
 		donpcevent "job_rune_edq#1st_tc::OnDisable";
@@ -1785,7 +1785,7 @@ OnDisable:
 	disablenpc "job_rune_edq#1st_tcnc";
 	end;
 OnUse:
-	mapannounce "trabajo3_rune02","Capitán Tigris: Señores, veamos la prueba un rato.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Capitán Tigris: Señores, veamos la prueba un rato.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	stopnpctimer;
 	set $@job_rune_test2,0;
 	donpcevent "Captain Tigris#jrt1::OnDisable";
@@ -1795,14 +1795,14 @@ OnUse:
 	donpcevent "job_rune_edq#1st_tcnc::OnEnable";
 	end;
 OnTimer30000:
-	mapannounce "trabajo3_rune02","Capitán Tigris: Rune Knight Candidatos... Si quieres tomar prestado nuestro poder, habla con uno de nosotros.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Capitán Tigris: Rune Knight Candidatos... Si quieres tomar prestado nuestro poder, habla con uno de nosotros.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	donpcevent "Captain Tigris#jrt1::OnEnable";
 	donpcevent "Rune Knight Lunarea#jrt1::OnEnable";
 	donpcevent "Rune Knight Renoa#jrt1::OnEnable";
 	donpcevent "Rune Knight Velpino#jrt1::OnEnable";
 	end;
 OnTimer60000:
-	mapannounce "trabajo3_rune02","Capitán Tigris: Parece que no necesitas nuestra ayuda... Veamos la prueba por un momento.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Capitán Tigris: Parece que no necesitas nuestra ayuda... Veamos la prueba por un momento.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	stopnpctimer;
 	donpcevent "Captain Tigris#jrt1::OnDisable";
 	donpcevent "Rune Knight Lunarea#jrt1::OnDisable";
@@ -1819,25 +1819,25 @@ job3_rune02,34,46,5	script	Capitán Tigris#jrt1::Captain Tigris#jrt1	470,2,2,{
 	}
 	switch(rand(6)) {
 	case 0:
-		mapannounce "trabajo3_rune02","Capitán Tigris: ¡Que Beljeve te bendiga!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Capitán Tigris: ¡Que Beljeve te bendiga!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_BLESSING",1,0,0;
 		break;
 	case 1:
 	case 2:
-		mapannounce "trabajo3_rune02","Capitán Tigris: La chispa de la vida... puede volver a arder.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Capitán Tigris: La chispa de la vida... puede volver a arder.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_HEAL",8,70,99;
 		break;
 	case 3:
-		mapannounce "trabajo3_rune02","Capitán Tigris: ¡Demonios malvados! ¡Os enviaré de vuelta a vuestras tumbas!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Capitán Tigris: ¡Demonios malvados! ¡Os enviaré de vuelta a vuestras tumbas!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		specialeffect2 EF_METEORSTORM;
 		donpcevent "job_rune_edq#1st_tcmc::OnReset";
 		break;
 	case 4:
-		mapannounce "trabajo3_rune02","Capitán Tigris: ¡Para un Rune Knight, este tipo de experiencia no es nada!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Capitán Tigris: ¡Para un Rune Knight, este tipo de experiencia no es nada!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		sc_start SC_STUN,10000,0;
 		break;
 	case 5:
-		mapannounce "trabajo3_rune02","Capitán Tigris: ¡Para un Rune Knight, este tipo de experiencia no es nada!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Capitán Tigris: ¡Para un Rune Knight, este tipo de experiencia no es nada!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		sc_start SC_BLEEDING,10000,0;
 		break;
 	}
@@ -1865,24 +1865,24 @@ job3_rune02,43,46,3	script	Rune Knight Lunarea#jrt1	469,2,2,{
 	}
 	switch(rand(6)) {
 	case 0:
-		mapannounce "trabajo3_rune02","Rune Knight Lunarea: Rápido... ¡encuentra y ataca la debilidad del enemigo!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Lunarea: Rápido... ¡encuentra y ataca la debilidad del enemigo!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_INCAGI",1,0,0;
 		break;
 	case 1:
 	case 2:
-		mapannounce "trabajo3_rune02","Rune Knight Lunarea: No ha terminado... necesitas más poder...",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Lunarea: No ha terminado... necesitas más poder...",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_HEAL",8,60,90;
 		break;
 	case 3:
-		mapannounce "trabajo3_rune02","Rune Knight Lunarea: ¡Todo empieza desde el principio!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Lunarea: ¡Todo empieza desde el principio!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_CURE",1,0,0;
 		break;
 	case 4:
-		mapannounce "trabajo3_rune02","Rune Knight Lunarea: No puede haber crecimiento sin una prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Lunarea: No puede haber crecimiento sin una prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		sc_start SC_POISON,30000,0;
 		break;
 	case 5:
-		mapannounce "trabajo3_rune02","Rune Knight Lunarea: No puede haber crecimiento sin una prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Lunarea: No puede haber crecimiento sin una prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		sc_start SC_CURSE,30000,0;
 		break;
 	}
@@ -1910,25 +1910,25 @@ job3_rune02,43,34,1	script	Rune Knight Renoa#jrt1	469,2,2,{
 	}
 	switch(rand(6)) {
 	case 0:
-		mapannounce "trabajo3_rune02","Rune Knight Renoa: ¡La runa del viento! ¡Que te dé fuerzas!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Renoa: ¡La runa del viento! ¡Que te dé fuerzas!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_INCAGI",1,0,0;
 		break;
 	case 1:
 	case 2:
-		mapannounce "trabajo3_rune02","Rune Knight Renoa: ¡La runa del nacimiento! ¡Puede darte el poder de la vida!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Renoa: ¡La runa del nacimiento! ¡Puede darte el poder de la vida!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_HEAL",8,60,90;
 		break;
 	case 3:
-		mapannounce "trabajo3_rune02","Rune Knight Renoa: ¡Soy más rápido que todos ellos! ¡Diferentes a los demás!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Renoa: ¡Soy más rápido que todos ellos! ¡Diferentes a los demás!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		specialeffect2 EF_PIERCESELF;
 		donpcevent "job_rune_edq#1st_tcmc::OnReset";
 		break;
 	case 4:
-		mapannounce "trabajo3_rune02","Rune Knight Renoa: ¡Para un Rune Knight, este tipo de experiencia no es nada!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Renoa: ¡Para un Rune Knight, este tipo de experiencia no es nada!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		sc_start SC_POISON,30000,0;
 		break;
 	case 5:
-		mapannounce "trabajo3_rune02","Rune Knight Renoa: ¡Para un Rune Knight, este tipo de experiencia no es nada!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Renoa: ¡Para un Rune Knight, este tipo de experiencia no es nada!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		sc_start SC_CURSE,30000,0;
 		break;
 	}
@@ -1956,24 +1956,24 @@ job3_rune02,34,34,7	script	Rune Knight Velpino#jrt1	468,2,2,{
 	}
 	switch(rand(6)) {
 	case 0:
-		mapannounce "trabajo3_rune02","Rune Knight Velpino: No eres de los que se caen en este tipo de lugar.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Velpino: No eres de los que se caen en este tipo de lugar.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_HEAL",8,60,90;
 		break;
 	case 1:
 	case 2:
-		mapannounce "trabajo3_rune02","Rune Knight Velpino: ¡Adelante! Hay obstáculos que superar.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Velpino: ¡Adelante! Hay obstáculos que superar.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_INCAGI",1,0,0;
 		break;
 	case 3:
-		mapannounce "trabajo3_rune02","Rune Knight Velpino: No estás solo. Estamos a tu lado.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Velpino: No estás solo. Estamos a tu lado.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		npcskill "AL_BLESSING",1,0,0;
 		break;
 	case 4:
-		mapannounce "trabajo3_rune02","Rune Knight Velpino: ¡Lucha y gana! ¡No te rindas ante el dolor!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Velpino: ¡Lucha y gana! ¡No te rindas ante el dolor!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		sc_start SC_FREEZE,10000,0;
 		break;
 	case 5:
-		mapannounce "trabajo3_rune02","Rune Knight Velpino: ¡No es una gran prueba para un verdadero Rune Knight!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Rune Knight Velpino: ¡No es una gran prueba para un verdadero Rune Knight!",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		sc_start SC_SLEEP,10000,0;
 		break;
 	}
@@ -2008,16 +2008,16 @@ OnDisable:
 	disablenpc "job_rune_edq#3rd_tb";
 	end;
 OnTimer5000:
-	mapannounce "trabajo3_rune02","Comenzaré la última prueba del cambio de trabajo Rune Knight.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Comenzaré la última prueba del cambio de trabajo Rune Knight.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	end;
 OnTimer8000:
-	mapannounce "trabajo3_rune02","Deshazte de los monstruos que aparecen aquí en 8 minutos usando las piedras rúnicas proporcionadas.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Deshazte de los monstruos que aparecen aquí en 8 minutos usando las piedras rúnicas proporcionadas.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	end;
 OnTimer11000:
-	mapannounce "trabajo3_rune02","Si mueres o no puedes deshacerte de todos los monstruos dentro del límite de tiempo, consideraré el intento como un fracaso.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Si mueres o no puedes deshacerte de todos los monstruos dentro del límite de tiempo, consideraré el intento como un fracaso.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	end;
 OnTimer14000:
-	mapannounce "trabajo3_rune02","Ahora comenzaré la prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Ahora comenzaré la prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	donpcevent "job_rune_edq#3rd_tc::OnEnable";
 	donpcevent "job_rune_edq#3rd_tb::OnDisable";
 	end;
@@ -2042,7 +2042,7 @@ OnDisable:
 	end;
 OnTimer480000:
 	killmonster "job3_rune02","job_rune_edq#3rd_tc::OnMyMobDead";
-	mapannounce "trabajo3_rune02","Llegaste al tiempo límite, así que consideraré la prueba como un fracaso.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+	mapannounce "job3_rune02","Llegaste al tiempo límite, así que consideraré la prueba como un fracaso.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 	end;
 OnTimer482000:
 	mapwarp "job3_rune02","job3_rune01",80,65;
@@ -2127,7 +2127,7 @@ OnMyMobDead:
 		changequest 3217,3218;
 		erasequest 3220;
 		killmonster "job3_rune02","job_rune_edq#3rd_tc3::OnMyMobDead";
-		mapannounce "trabajo3_rune02","Felicidades. Has pasado la prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
+		mapannounce "job3_rune02","Felicidades. Has pasado la prueba.",bc_map,"0xFFFF00"; //FW_NORMAL 12 0 0
 		mapwarp "job3_rune02","job3_rune01",80,65;
 		donpcevent "job_rune_edq#1st_tb::OnDisable";
 		donpcevent "job_rune_edq#1st_tc::OnDisable";
@@ -2154,7 +2154,7 @@ sec_in02,34,167,3	script	Gestor de clase R.Knight::R.Knight Job Manager	470,1,1,
 		switch(select("Comprobación de GlobalVar:Modificación de un solo disparo de GlobalVar")) {
 		case 1:
 			mes "Rune Knight Cambio de trabajo GlobalVar en este momento es" + $@job_rune_test1 + ".";
-			mes "El número del campo de prueba Rune Knight en este momento es..." + getmapusers("trabajo3_rune02") + ".";
+			mes "El número del campo de prueba Rune Knight en este momento es..." + getmapusers("job3_rune02") + ".";
 			close;
 		case 2:
 			set $@job_rune_test1,0;

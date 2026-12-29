@@ -477,7 +477,7 @@ L_Enter:
 			close;
 		}
 		set 'party_id,getcharid(1);
-		mapannounce instance_mapname("1@bomba"),"¡Faltante: Muévete hacia la dirección de las 3 en punto y espera mi próxima orden!",bc_map,"0xff88ff",FW_NORMAL,15;
+		mapannounce instance_mapname("1@pump"),"¡Faltante: Muévete hacia la dirección de las 3 en punto y espera mi próxima orden!",bc_map,"0xff88ff",FW_NORMAL,15;
 		disablenpc instance_npcname("Missing, the Cleaner#0");
 		enablenpc instance_npcname("Missing Limpiador#n");
 		close;
@@ -499,7 +499,7 @@ L_Enter:
 			close;
 		}
 		set 'party_id,getcharid(1);
-		mapannounce instance_mapname("1@bomba"),"Missing: ¡Iré primero, así que sígueme! ¡Abriré una puerta en la dirección de las 3 en punto!",bc_map,"0xff88ff",FW_NORMAL,15;
+		mapannounce instance_mapname("1@pump"),"Missing: ¡Iré primero, así que sígueme! ¡Abriré una puerta en la dirección de las 3 en punto!",bc_map,"0xff88ff",FW_NORMAL,15;
 		disablenpc instance_npcname("Missing, the Cleaner#0");
 		enablenpc instance_npcname("Culvert Entrance#i");
 		close;
@@ -639,10 +639,10 @@ OnFail:
 	disablenpc instance_npcname("Missing Limpiador#n");
 	end;
 OnTimer100:
-	mapannounce instance_mapname("1@bomba"),"El primer conducto se abrirá en 5 segundos. El limpiador puede encontrar el desagüe abierto y hacer clic para comenzar a limpiar.",bc_map,"0x00ffcc",FW_NORMAL,15;
+	mapannounce instance_mapname("1@pump"),"El primer conducto se abrirá en 5 segundos. El limpiador puede encontrar el desagüe abierto y hacer clic para comenzar a limpiar.",bc_map,"0x00ffcc",FW_NORMAL,15;
 	end;
 OnTimer5500:
-	mapannounce instance_mapname("1@bomba"),"El que está a cargo de limpiar la alcantarilla no puede moverse ni ser atacado hasta que termine el lanzamiento.",bc_map,"0x00ffcc",FW_NORMAL,15;
+	mapannounce instance_mapname("1@pump"),"El que está a cargo de limpiar la alcantarilla no puede moverse ni ser atacado hasta que termine el lanzamiento.",bc_map,"0x00ffcc",FW_NORMAL,15;
 	donpcevent instance_npcname("Monster Hole#n")+"::OnSpawn";
 	end;
 OnTimer45000:
@@ -654,7 +654,7 @@ OnTimer295000:
 OnTimer345000:
 OnTimer395000:
 OnTimer445000:
-	mapannounce instance_mapname("1@bomba"),"El próximo alcantarilla se abrirá en 5 segundos. Por favor, apresúrate y encuentra la posición del próximo alcantarilla.",bc_map,"0x00ffcc",FW_NORMAL,15;
+	mapannounce instance_mapname("1@pump"),"El próximo alcantarilla se abrirá en 5 segundos. Por favor, apresúrate y encuentra la posición del próximo alcantarilla.",bc_map,"0x00ffcc",FW_NORMAL,15;
 	end;
 OnTimer50000:
 OnTimer100000:
@@ -782,9 +782,9 @@ OnEnable:
 OnTimer100:
 	set .@i$, charat(strnpcinfo(2),0);
 	if (.@i$ == "n")
-		mapannounce instance_mapname("1@bomba"),"¡Hmm! ¡Eso no estuvo tan mal!",bc_map,"0xff88ff",FW_NORMAL,15;
+		mapannounce instance_mapname("1@pump"),"¡Hmm! ¡Eso no estuvo tan mal!",bc_map,"0xff88ff",FW_NORMAL,15;
 	else if (.@i$ == "h")
-		mapannounce instance_mapname("2@bomba"),"¡Hmm! ¡Ustedes son bastante buenos!",bc_map,"0xff88ff",FW_NORMAL,15;
+		mapannounce instance_mapname("2@pump"),"¡Hmm! ¡Ustedes son bastante buenos!",bc_map,"0xff88ff",FW_NORMAL,15;
 	end;
 OnTimer5000:
 	mapannounce strnpcinfo(4),"Vamos a empacar y salir... ¿¡QUÉ!!?",bc_map,"0xff88ff",FW_NORMAL,15;
@@ -922,10 +922,10 @@ OnFail:
 	disablenpc instance_npcname("Missing Limpiador#h");
 	end;
 OnTimer100:
-	mapannounce instance_mapname("2@bomba"),"El primer conducto se abrirá en 5 segundos. El limpiador puede encontrar el desagüe abierto y hacer clic para comenzar a limpiar.",bc_map,"0x00ffcc",FW_NORMAL,15;
+	mapannounce instance_mapname("2@pump"),"El primer conducto se abrirá en 5 segundos. El limpiador puede encontrar el desagüe abierto y hacer clic para comenzar a limpiar.",bc_map,"0x00ffcc",FW_NORMAL,15;
 	end;
 OnTimer5500:
-	mapannounce instance_mapname("2@bomba"),"El que está a cargo de limpiar la alcantarilla no puede moverse ni ser atacado hasta que termine el lanzamiento.",bc_map,"0x00ffcc",FW_NORMAL,15;
+	mapannounce instance_mapname("2@pump"),"El que está a cargo de limpiar la alcantarilla no puede moverse ni ser atacado hasta que termine el lanzamiento.",bc_map,"0x00ffcc",FW_NORMAL,15;
 	donpcevent instance_npcname("Monster Hole#h")+"::OnSpawn";
 	end;
 OnTimer35000:
@@ -937,7 +937,7 @@ OnTimer235000:
 OnTimer275000:
 OnTimer315000:
 OnTimer355000:
-	mapannounce instance_mapname("2@bomba"),"El próximo alcantarilla se abrirá en 5 segundos. Por favor, apresúrate y encuentra la posición del próximo alcantarilla.",bc_map,"0x00ffcc",FW_NORMAL,15;
+	mapannounce instance_mapname("2@pump"),"El próximo alcantarilla se abrirá en 5 segundos. Por favor, apresúrate y encuentra la posición del próximo alcantarilla.",bc_map,"0x00ffcc",FW_NORMAL,15;
 	end;
 OnTimer40000:
 OnTimer80000:
@@ -957,7 +957,7 @@ OnTimer360000:
 		donpcevent instance_npcname("Monster Hole#h")+"::OnSpawn";
 	end;
 OnTimer420000:
-	mapannounce instance_mapname("2@bomba"),"Parece que Missing vendrá pronto a inspeccionar los resultados de la limpieza. ¿Deberíamos limpiar el desorden por aquí?",bc_map,"0xff3333",FW_NORMAL,20;
+	mapannounce instance_mapname("2@pump"),"Parece que Missing vendrá pronto a inspeccionar los resultados de la limpieza. ¿Deberíamos limpiar el desorden por aquí?",bc_map,"0xff3333",FW_NORMAL,20;
 	end;
 OnTimer425000:
 	stopnpctimer;
