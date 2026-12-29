@@ -24,20 +24,15 @@ alberta_in2,32,142,2	script	Recepcionista#crimson	4_F_EDEN_OFFICER,{
 
 alberta_in2,26,145,5	script	Guardia#crimson_o1	8W_SOLDIER,{
 	mes "[Guardia]";
-	switch (strnpcinfo(2)) {
-	case "crimson_o1":
+	.@g$ = strnpcinfo(2);
+	if (.@g$ == "crimson_o1")
 		mes "Buenas. Pasa, la oficina está abierta.";
-		break;
-	case "crimson_o2":
+	else if (.@g$ == "crimson_o2")
 		mes "Bienvenido. Aquí se trabaja con calma, así que no hay prisa.";
-		break;
-	case "crimson_o3":
+	else if (.@g$ == "crimson_o3")
 		mes "Hola. Si buscas a alguien, la recepcionista te orienta.";
-		break;
-	default:
+	else
 		mes "Adelante. Los oficiales atienden a quien traiga algo útil.";
-		break;
-	}
 	close;
 }
 alberta_in2,29,145,5	duplicate(Guardia#crimson_o1)	Guardia#crimson_o2	8W_SOLDIER
