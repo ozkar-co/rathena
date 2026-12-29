@@ -1,0 +1,67 @@
+//===== OzRo Script ==========================================
+//= Endless Tower Log
+//===== Description: =========================================
+//= Guarda en SQL cada partida de la Torre Infinita y sus participantes.
+//= Tablas: endless_tower_log.sql
+//= floor_cleared: ultimo piso limpiado. 101 = Naght Sieger derrotado.
+//= elapsed_sec: segundos desde la primera entrada hasta floor_cleared.
+//= skip_floor: piso mas alto al que saltaron con Dark Ashes (0 = ninguno).
+//============================================================
+
+// Llamar desde L_Enter al entrar un personaje.
+function	script	F_ET_LogEnter	{
+	.@iid = instance_id(IM_PARTY);
+	.@run = getinstancevar('et_run, .@iid);
+
+	if (!.@run) {
+		.@party = getcharid(1);
+		.@now = gettimetick(2);
+		if (query_sql("INSERT INTO `endless_tower_run` (`party_id`,`party_name`,`leader_char_id`,`leader_name`,`started_at`) VALUES ("
+			+ .@party + ",'" + escape_sql(getpartyname(.@party)) + "',"
+			+ getpartyleader(.@party,2) + ",'" + escape_sql(getpartyleader(.@party)) + "',FROM_UNIXTIME(" + .@now + "))") < 0)
+			return;
+		query_sql "SELECT LAST_INSERT_ID()", .@run;
+		setinstancevar 'et_run, .@run, .@iid;
+		setinstancevar 'et_start, .@now, .@iid;
+	}
+
+	.@gid = getcharid(2);
+	if (.@gid)
+		.@gname$ = getguildname(.@gid);
+
+	query_sql "INSERT IGNORE INTO `endless_tower_member` (`run_id`,`char_id`,`account_id`,`char_name`,`class`,`base_level`,`job_level`,`guild_id`,`guild_name`,`joined_at`) VALUES ("
+		+ .@run + "," + getcharid(0) + "," + getcharid(3) + ",'" + escape_sql(strcharinfo(0)) + "',"
+		+ Class + "," + BaseLevel + "," + JobLevel + "," + .@gid + ",'" + escape_sql(.@gname$) + "',NOW())";
+	return;
+}
+
+// Llamar desde un NPC de la instancia al limpiar un piso.
+function	script	F_ET_LogFloor	{
+	.@floor = getarg(0);
+	if (!'et_run || .@floor <= 'et_floor)
+		return;
+	'et_floor = .@floor;
+	.@completed = (.@floor == 101) ? 1 : 0;
+	query_sql "UPDATE `endless_tower_run` SET `floor_cleared` = " + .@floor
+		+ ", `elapsed_sec` = " + (gettimetick(2) - 'et_start)
+		+ ", `completed` = " + .@completed
+		+ " WHERE `id` = " + 'et_run;
+	return;
+}
+
+// Llamar desde el brasero al saltar con Dark Ashes.
+function	script	F_ET_LogSkip	{
+	.@floor = getarg(0);
+	if (!'et_run || .@floor <= 'et_skip)
+		return;
+	'et_skip = .@floor;
+	query_sql "UPDATE `endless_tower_run` SET `skip_floor` = " + .@floor + " WHERE `id` = " + 'et_run;
+	return;
+}
+
+1@tower,1,1,0	script	#ET_Log	-1,{
+OnInstanceDestroy:
+	if ('et_run)
+		query_sql "UPDATE `endless_tower_run` SET `ended_at` = NOW() WHERE `id` = " + 'et_run;
+	end;
+}
