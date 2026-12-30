@@ -1,6 +1,8 @@
 //===== OzRo ================================================
 //= Custodio de ramas - Niflheim
-//= Gate: 3 Almas de MVP (35005). Quest 70405.
+//= Lore: astillas y ramas caidas de las raices de Yggdrasil.
+//= Las 3 Almas de MVP (35005) son la prueba de fuerza que cobra el Custodio.
+//= Quest 70405.
 //= Receta: 2 Elder Branch (7939) + 50 Dead Branch (604)
 //=        + 10 Animal Gore (702) + 1 Gold (969)
 //= Exito 70%. Si falla, se consumen los materiales.
@@ -13,22 +15,26 @@ niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
 
 	if (strcharinfo(3) != "niflheim") {
 		mes "[Custodio de ramas]";
-		mes "Este pacto solo se sella en Niflheim.";
+		mes "Este trabajo solo se hace en Niflheim.";
 		close;
 	}
 
 	mes "[Custodio de ramas]";
-	mes "Las ramas muertas de este mundo ya no recuerdan nada.";
-	mes "Para despertar una Bloody Branch hace falta un pacto, no un simple montón de leña.";
+	mes "Bajo esta ciudad llegan raíces de Yggdrasil.";
+	mes "De ellas caen astillas y ramas. Aunque estén muertas, todavía guardan algo de esa vida.";
+	next;
+	mes "[Custodio de ramas]";
+	mes "Una Dead Branch llama a una criatura cualquiera.";
+	mes "Una Bloody Branch lleva un contrato escrito en sangre sobre la corteza, y llama a algo más fuerte.";
 	next;
 
 	if (ozro_rama_pacto < 1) {
 		if (isbegin_quest(70405) == 0) {
 			mes "[Custodio de ramas]";
-			mes "Los MVP dejan un alma cuando caen. No es un trofeo: es peso.";
-			mes "Tráeme 3 Almas de MVP y abriré el pacto. Sin eso, la rama no bebe.";
+			mes "No preparo una Bloody Branch para cualquiera.";
+			mes "Tráeme 3 Almas de MVP. Es la prueba de que puedes enfrentar lo que esa rama despierte.";
 			next;
-			if (select("Acepto el pacto:Ahora no") == 2) {
+			if (select("Traeré las almas:Ahora no") == 2) {
 				mes "[Custodio de ramas]";
 				mes "La ciudad puede esperar. Las ramas también.";
 				close;
@@ -40,7 +46,7 @@ niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
 		}
 
 		mes "[Custodio de ramas]";
-		mes "El pacto pide 3 Almas de MVP.";
+		mes "Para probar tu fuerza necesito 3 Almas de MVP.";
 		mes "Tienes " + countitem(35005) + ".";
 		next;
 		if (countitem(35005) < 3) {
@@ -50,15 +56,15 @@ niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
 		}
 		if (select("Entregar 3 Almas de MVP:Todavía no") == 2) {
 			mes "[Custodio de ramas]";
-			mes "Guárdalas, entonces. El pacto no se abre solo.";
+			mes "Guárdalas, entonces. Sin esa prueba no sigo.";
 			close;
 		}
 		delitem 35005, 3;
 		completequest 70405;
 		ozro_rama_pacto = 1;
 		mes "[Custodio de ramas]";
-		mes "Las almas quedan aquí. El pacto está sellado.";
-		mes "Cuando quieras, puedo intentar despertar una Bloody Branch.";
+		mes "Las almas quedan aquí. Ya demostraste tu fuerza.";
+		mes "Cuando quieras, puedo preparar una Bloody Branch.";
 		next;
 	}
 
@@ -66,6 +72,10 @@ niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
 	mes "Para una Bloody Branch necesito:";
 	mes "2 Elder Branch, 50 Dead Branch,";
 	mes "10 Animal Gore y 1 Gold.";
+	mes "La Elder Branch viene de un árbol viejo de un lugar sagrado.";
+	mes "Con ella ato las astillas, y la sangre escribe el contrato.";
+	next;
+	mes "[Custodio de ramas]";
 	mes "El trabajo sale bien un 70% de las veces.";
 	mes "Si falla, los materiales se pierden.";
 	next;
@@ -77,7 +87,7 @@ niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
 	mes "Gold: " + countitem(969) + "/1";
 	next;
 
-	if (select("Despertar una Bloody Branch:Ahora no") == 2) {
+	if (select("Preparar una Bloody Branch:Ahora no") == 2) {
 		mes "[Custodio de ramas]";
 		mes "Vuelve cuando la ciudad esté en silencio y tú, listo.";
 		close;
@@ -102,14 +112,14 @@ niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
 	if (rand(100) < 70) {
 		getitem 12103, 1;
 		mes "[Custodio de ramas]";
-		mes "La rama se oscurece y late una vez.";
+		mes "La sangre prende en la corteza. El contrato queda escrito.";
 		mes "Toma la Bloody Branch. Úsala lejos de quien no quieras despertar.";
 		close;
 	}
 
 	mes "[Custodio de ramas]";
 	mes "La sangre no prendió. La rama se quiebra y los materiales se pierden.";
-	mes "El pacto sigue en pie. Puedes intentarlo otra vez.";
+	mes "Tu prueba sigue en pie. Puedes intentarlo otra vez.";
 	close;
 
 OnInit:
