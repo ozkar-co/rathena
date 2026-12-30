@@ -1,0 +1,118 @@
+//===== OzRo ================================================
+//= Custodio de ramas - Niflheim
+//= Gate: 3 Almas de MVP (35005). Quest 70405.
+//= Receta: 2 Elder Branch (7939) + 50 Dead Branch (604)
+//=        + 10 Animal Gore (702) + 1 Gold (969)
+//= Exito 70%. Si falla, se consumen los materiales.
+//= Solo se trabaja en la ciudad de Niflheim.
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
+	disable_items;
+
+	if (strcharinfo(3) != "niflheim") {
+		mes "[Custodio de ramas]";
+		mes "Este pacto solo se sella en Niflheim.";
+		close;
+	}
+
+	mes "[Custodio de ramas]";
+	mes "Las ramas muertas de este mundo ya no recuerdan nada.";
+	mes "Para despertar una Bloody Branch hace falta un pacto, no un simple montón de leña.";
+	next;
+
+	if (ozro_rama_pacto < 1) {
+		if (isbegin_quest(70405) == 0) {
+			mes "[Custodio de ramas]";
+			mes "Los MVP dejan un alma cuando caen. No es un trofeo: es peso.";
+			mes "Tráeme 3 Almas de MVP y abriré el pacto. Sin eso, la rama no bebe.";
+			next;
+			if (select("Acepto el pacto:Ahora no") == 2) {
+				mes "[Custodio de ramas]";
+				mes "La ciudad puede esperar. Las ramas también.";
+				close;
+			}
+			setquest 70405;
+			mes "[Custodio de ramas]";
+			mes "Tres almas. Ni una menos. Vuelve cuando las tengas.";
+			close;
+		}
+
+		mes "[Custodio de ramas]";
+		mes "El pacto pide 3 Almas de MVP.";
+		mes "Tienes " + countitem(35005) + ".";
+		next;
+		if (countitem(35005) < 3) {
+			mes "[Custodio de ramas]";
+			mes "Todavía faltan almas. Caza MVP y vuelve.";
+			close;
+		}
+		if (select("Entregar 3 Almas de MVP:Todavía no") == 2) {
+			mes "[Custodio de ramas]";
+			mes "Guárdalas, entonces. El pacto no se abre solo.";
+			close;
+		}
+		delitem 35005, 3;
+		completequest 70405;
+		ozro_rama_pacto = 1;
+		mes "[Custodio de ramas]";
+		mes "Las almas quedan aquí. El pacto está sellado.";
+		mes "Cuando quieras, puedo intentar despertar una Bloody Branch.";
+		next;
+	}
+
+	mes "[Custodio de ramas]";
+	mes "Para una Bloody Branch necesito:";
+	mes "2 Elder Branch, 50 Dead Branch,";
+	mes "10 Animal Gore y 1 Gold.";
+	mes "El trabajo sale bien un 70% de las veces.";
+	mes "Si falla, los materiales se pierden.";
+	next;
+	mes "[Custodio de ramas]";
+	mes "Tienes:";
+	mes "Elder Branch: " + countitem(7939) + "/2";
+	mes "Dead Branch: " + countitem(604) + "/50";
+	mes "Animal Gore: " + countitem(702) + "/10";
+	mes "Gold: " + countitem(969) + "/1";
+	next;
+
+	if (select("Despertar una Bloody Branch:Ahora no") == 2) {
+		mes "[Custodio de ramas]";
+		mes "Vuelve cuando la ciudad esté en silencio y tú, listo.";
+		close;
+	}
+
+	if (countitem(7939) < 2 || countitem(604) < 50 || countitem(702) < 10 || countitem(969) < 1) {
+		mes "[Custodio de ramas]";
+		mes "Faltan materiales. No voy a empezar a medias.";
+		close;
+	}
+	if (!checkweight(12103, 1)) {
+		mes "[Custodio de ramas]";
+		mes "No puedes cargar otra rama. Aligera el peso y vuelve.";
+		close;
+	}
+
+	delitem 7939, 2;
+	delitem 604, 50;
+	delitem 702, 10;
+	delitem 969, 1;
+
+	if (rand(100) < 70) {
+		getitem 12103, 1;
+		mes "[Custodio de ramas]";
+		mes "La rama se oscurece y late una vez.";
+		mes "Toma la Bloody Branch. Úsala lejos de quien no quieras despertar.";
+		close;
+	}
+
+	mes "[Custodio de ramas]";
+	mes "La sangre no prendió. La rama se quiebra y los materiales se pierden.";
+	mes "El pacto sigue en pie. Puedes intentarlo otra vez.";
+	close;
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "ozro_rama_pacto < 1" );
+	end;
+}
