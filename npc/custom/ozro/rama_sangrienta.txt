@@ -1,0 +1,142 @@
+//===== OzRo ================================================
+//= Custodio de ramas - Niflheim
+//= Lore: astillas y ramas caidas de las raices de Yggdrasil.
+//= Las 3 Almas de MVP (35005) son la prueba de fuerza que cobra el Custodio.
+//= Quest 70405.
+//= Receta: 2 Elder Branch (7939) + 50 Dead Branch (604)
+//=        + 10 Animal Gore (702) + 1 Moneda de Oro OzRo (35002)
+//= Exito 70%. Si falla, se consumen los materiales.
+//= Solo se trabaja en la ciudad de Niflheim.
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
+	disable_items;
+
+	if (strcharinfo(3) != "niflheim") {
+		mes "[Custodio de ramas]";
+		mes "Este trabajo solo se hace en Niflheim.";
+		close;
+	}
+
+	mes "[Custodio de ramas]";
+	mes "Bajo esta ciudad llegan raíces de Yggdrasil.";
+	mes "De ellas caen astillas y ramas. Aunque estén muertas, todavía guardan algo del poder del árbol del mundo.";
+	next;
+	mes "[Custodio de ramas]";
+	mes "Las Dead Branch llaman criaturas cualquiera.";
+	mes "Pero la Bloody Branch, sellada con sangre, tiene la capacidad de llamar criaturas más fuertes.";
+	next;
+
+	if (ozro_rama_pacto < 1) {
+		if (isbegin_quest(70405) == 0) {
+			mes "[Custodio de ramas]";
+			mes "No preparo una Bloody Branch para cualquiera.";
+			mes "Tráeme 3 Almas de MVP. Es la prueba de que puedes enfrentar lo que esa rama despierte.";
+			next;
+			if (select("Traeré las almas:Ahora no") == 2) {
+				mes "[Custodio de ramas]";
+				mes "Así como la muerte aguarda a todos, yo te puedo esperar.";
+				close;
+			}
+			setquest 70405;
+			mes "[Custodio de ramas]";
+			mes "Tres almas. Ni una menos. Vuelve cuando las tengas.";
+			close;
+		}
+
+		mes "[Custodio de ramas]";
+		mes "Para probar tu fuerza necesito 3 Almas de MVP.";
+		mes "Tienes " + countitem(35005) + ".";
+		next;
+		if (countitem(35005) < 3) {
+			mes "[Custodio de ramas]";
+			mes "Todavía faltan almas. Caza MVP y vuelve.";
+			close;
+		}
+		if (select("Entregar 3 Almas de MVP:Todavía no") == 2) {
+			mes "[Custodio de ramas]";
+			mes "Si no quieres pagar el precio, entonces piérdete.";
+			close;
+		}
+		delitem 35005, 3;
+		completequest 70405;
+		ozro_rama_pacto = 1;
+		mes "[Custodio de ramas]";
+		mes "El poder de estas almas es lo que me permite seguir aquí, en medio de vivos y muertos.";
+		mes "Y la fuerza de Hel me permite sellar con sangre estas ramas. Cuando quieras crear una, ven a buscarme.";
+		next;
+	}
+
+	mes "[Custodio de ramas]";
+	mes "La Elder Branch de un viejo árbol sagrado tiene la fuerza concentrada durante eones.";
+	next;
+	mes "[Custodio de ramas]";
+	mes "Las astillas de Yggdrasil portan la chispa de vida de todos los mundos.";
+	next;
+	mes "[Custodio de ramas]";
+	mes "La sangre de los monstruos de Midgard permite sellar un hechizo tan poderoso.";
+	next;
+	mes "[Custodio de ramas]";
+	mes "Y la moneda, símbolo de riqueza, no hace falta para el hechizo.";
+	mes "Es la cuota de vuestro humilde servidor.";
+	next;
+	mes "[Custodio de ramas]";
+	mes "Para una Bloody Branch necesito:";
+	mes "2 Elder Branch, 50 Dead Branch,";
+	mes "10 Animal Gore y 1 moneda de oro.";
+	next;
+	mes "[Custodio de ramas]";
+	mes "Tienes:";
+	mes "Elder Branch: " + countitem(7939) + "/2";
+	mes "Dead Branch: " + countitem(604) + "/50";
+	mes "Animal Gore: " + countitem(702) + "/10";
+	mes "moneda de oro: " + countitem(35002) + "/1";
+	next;
+
+	if (select("Preparar una Bloody Branch:Ahora no") == 2) {
+		mes "[Custodio de ramas]";
+		mes "Vuelve cuando la ciudad esté en silencio y tú, listo.";
+		close;
+	}
+
+	if (countitem(7939) < 2 || countitem(604) < 50 || countitem(702) < 10 || countitem(35002) < 1) {
+		mes "[Custodio de ramas]";
+		mes "Faltan materiales. No voy a empezar a medias.";
+		close;
+	}
+	if (!checkweight(12103, 1)) {
+		mes "[Custodio de ramas]";
+		mes "No puedes cargar otra rama. Aligera el peso y vuelve.";
+		close;
+	}
+
+	delitem 7939, 2;
+	delitem 604, 50;
+	delitem 702, 10;
+	delitem 35002, 1;
+
+	if (rand(100) < 70) {
+		getitem 12103, 1;
+		mes "[Custodio de ramas]";
+		mes "La sangre impregna la corteza. El sello está creado.";
+		mes "Rómpelo bajo tu propio riesgo, y que las Valkirias salvaguarden tu alma.";
+		next;
+		mes "[Custodio de ramas]";
+		mes "Mi parte ha terminado. Ahora esta rama te pertenece.";
+		mes "Úsala lejos de aquí. Yo no me hago responsable de lo que llames con eso.";
+		close;
+	}
+
+	mes "[Custodio de ramas]";
+	mes "Algo salió mal. La oscuridad se ha apoderado de esta rama, se ha salido de control y tuve que detener el hechizo.";
+	mes "Creo que un espíritu maligno se había aferrado a ella, pero no te preocupes: el fuego de Loge lo purifica todo.";
+	next;
+	mes "[Custodio de ramas]";
+	mes "Lastimosamente los materiales se han perdido, pero puedes intentarlo otra vez.";
+	close;
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "ozro_rama_pacto < 1" );
+	end;
+}

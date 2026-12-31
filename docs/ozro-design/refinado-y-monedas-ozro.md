@@ -7,7 +7,8 @@ Aquí solo lo que falta.
 | Pieza | Qué falta |
 | --- | --- |
 | **Enriched** | Faucet in-game (farm y/o craft). Hoy se vende en cash shop (`Enriched_Elunium` 7619, `Enriched_Oridecon` 7620) |
-| **HD** | Faucet in-game barato opcional (soft fail −1). Hoy también está en cash shop. No se usa junto con Blessing |
 | **Ascua** | Ítem físico de cliente (hoy es progreso por var) — opcional |
+
+HD ya sale del fundidor de Einbech (mina de vetas). Enriched sigue pendiente.
 
 Sin tickets por tramo, sin +N garantizado, sin cooldown de refine.
