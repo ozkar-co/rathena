@@ -23,6 +23,7 @@ alberta_in2,32,142,2	script	Recepcionista#crimson	4_F_EDEN_OFFICER,{
 }
 
 -	script	::CrimsonOffice	-1,{
+	cutin "prt_soldier",2;
 	mes "[" + strnpcinfo(1) + "]";
 	switch (atoi(delchar(strnpcinfo(2), 0))) {
 	case 1: mes "Buenas. Pasa, la oficina está abierta."; break;
@@ -31,7 +32,9 @@ alberta_in2,32,142,2	script	Recepcionista#crimson	4_F_EDEN_OFFICER,{
 	case 4: mes "Adelante. Aquí atendemos a quien traiga algo útil."; break;
 	default: mes "Bienvenido. Disculpa el desorden, tenemos varios casos abiertos."; break;
 	}
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
 alberta_in2,25,146,4	duplicate(CrimsonOffice)	Agente Rivas#o1	8W_SOLDIER
 alberta_in2,30,144,3	duplicate(CrimsonOffice)	Oficial Mena#o2	8W_SOLDIER

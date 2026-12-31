@@ -1,11 +1,13 @@
 //===== OzRo ================================================
 //= Quest de Marcus - oficial, guardias, mercader y búsqueda
 //= Cutin Marcus: ozro_marcus
+//= Cutins oficiales: prt_soldier, gef_soldier, pay_soldier, moc_soldier
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
 alberta_in2,21,135,7	script	Oficial Breno#o0	8W_SOLDIER,{
 	callfunc "F_CrimsonCheck";
+	cutin "prt_soldier",2;
 	mes "[Oficial Breno]";
 
 	if (ozro_crimson_quest == 0) {
@@ -17,36 +19,53 @@ alberta_in2,21,135,7	script	Oficial Breno#o0	8W_SOLDIER,{
 		if (BaseLevel < 70) {
 			mes "[Oficial Breno]";
 			mes "Es un asunto peligroso. Vuelve cuando tengas al menos nivel 70.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		mes "[Oficial Breno]";
 		mes "Me faltan manos. Si quieres ayudar, empieza por Dorian, un mercader del oeste de Alberta. Sospecho que esas armas pasan por sus manos.";
 		next;
-		if (select("Te ayudo con el caso:Ahora no") == 2) {
+		.@choice = prompt("Te ayudo con el caso:Ahora no");
+		if (.@choice == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@choice == 2) {
 			mes "[Oficial Breno]";
 			mes "Como quieras. El caso seguirá aquí.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		ozro_crimson_quest = 1;
 		mes "[Oficial Breno]";
 		mes "Bien. Dorian suele estar al oeste de la ciudad, al sur de la posada.";
 		mes "Vuelve aquí cuando quieras repasar lo que falta.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (ozro_crimson_quest == 1) {
 		mes "Dorian es un mercader que anda por el oeste de Alberta, al sur de la posada. Pregúntale por las armas Crimson.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (ozro_crimson_quest == 8) {
 		mes "Marcus ya no figura entre los sospechosos. Ve a Hugel y díselo tú mismo.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (ozro_crimson_quest >= 9) {
 		mes "La investigación sigue abierta. Marcus quedó libre de sospecha, pero todavía buscamos a los responsables.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (ozro_crimson_accuse) {
@@ -62,7 +81,9 @@ alberta_in2,21,135,7	script	Oficial Breno#o0	8W_SOLDIER,{
 			next;
 			mes "[Oficial Breno]";
 			mes "Ve a Hugel y dale la noticia.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		callfunc "F_CrimsonNewCase";
 		mes "Revisé tus pruebas y no sostienen esa acusación. El arma se queda en el archivo como evidencia.";
@@ -71,7 +92,9 @@ alberta_in2,21,135,7	script	Oficial Breno#o0	8W_SOLDIER,{
 		mes "Mientras tanto aparecieron nuevos sospechosos.";
 		next;
 		callsub S_Case;
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (ozro_crimson_news) {
@@ -79,7 +102,9 @@ alberta_in2,21,135,7	script	Oficial Breno#o0	8W_SOLDIER,{
 		mes "Desde la última vez aparecieron nuevos sospechosos.";
 		next;
 		callsub S_Case;
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	mes "¿En qué te ayudo?";
@@ -93,7 +118,12 @@ alberta_in2,21,135,7	script	Oficial Breno#o0	8W_SOLDIER,{
 	else
 		.@menu$ += ":";
 	.@menu$ += "Entregar pruebas:Nada más";
-	switch (select(.@menu$)) {
+	.@choice = prompt(.@menu$);
+	if (.@choice == 255) {
+		cutin "",255;
+		end;
+	}
+	switch (.@choice) {
 	case 1:
 		mes "[Oficial Breno]";
 		switch (ozro_crimson_quest) {
@@ -119,20 +149,28 @@ alberta_in2,21,135,7	script	Oficial Breno#o0	8W_SOLDIER,{
 		mes "[Oficial Breno]";
 		mes "Para entregar las pruebas necesito como evidencia un ^0000FF" + callfunc("F_CrimsonWeapon") + "^000000.";
 		mes "De cualquier elemento, sin refinar y sin cartas ni encantamientos.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	case 2:
 		callsub S_Case;
-		close;
+		close2;
+		cutin "",255;
+		end;
 	case 3:
 		callfunc "F_CrimsonClues", 6, "[Oficial Breno]";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	case 4:
 		callsub S_Deliver;
 		end;
 	}
 	mes "[Oficial Breno]";
 	mes "Aquí estaré.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 
 S_Case:
 	mes "[Oficial Breno]";
@@ -153,11 +191,15 @@ S_Deliver:
 	mes "[Oficial Breno]";
 	if (ozro_crimson_quest < 7) {
 		mes "Antes quiero saber qué tiene que decir Marcus. Encuéntralo y habla con él.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	if (ozro_crimson_seen != 7) {
 		mes "Todavía no has hablado con todos los sospechosos. Entrevista a los tres y vuelve.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	.@w = getvariableofnpc(.case_weapon[ozro_crimson_case], "OzRo_Crimson");
 	.@alt = getvariableofnpc(.case_alt[ozro_crimson_case], "OzRo_Crimson");
@@ -165,7 +207,9 @@ S_Deliver:
 	if (!.@n) {
 		mes "Necesito como evidencia un ^0000FF" + callfunc("F_CrimsonWeapon") + "^000000.";
 		mes "Tráelo en el inventario, sin equipar, sin refinar y sin cartas ni encantamientos.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	mes "¿Contra quién apuntan tus pruebas?";
 	next;
@@ -177,11 +221,17 @@ S_Deliver:
 	else
 		.@menu$ += ":";
 	.@menu$ += "Todavía no";
-	.@sel = select(.@menu$);
+	.@sel = prompt(.@menu$);
+	if (.@sel == 255) {
+		cutin "",255;
+		end;
+	}
 	if (.@sel == 5) {
 		mes "[Oficial Breno]";
 		mes "Piénsalo bien.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	if (.@sel == 4) {
 		.@a = 13;
@@ -191,7 +241,10 @@ S_Deliver:
 		.@who$ = callfunc("F_CrimsonName", .@a);
 	}
 	.@n = callfunc("F_CrimsonClean", .@w, .@alt);
-	if (!.@n) close;
+	if (!.@n) {
+		cutin "",255;
+		end;
+	}
 	.@k = 0;
 	if (.@n > 1) {
 		mes "[Oficial Breno]";
@@ -201,11 +254,18 @@ S_Deliver:
 		for (.@i = 0; .@i < .@n; .@i++)
 			.@menu$ += getitemname(@crimson_id[.@i]) + " (" + callfunc("F_CrimsonElem", @crimson_opt[.@i]) + "):";
 		.@menu$ += "Ninguna";
-		.@k = select(.@menu$) - 1;
+		.@pick = prompt(.@menu$);
+		if (.@pick == 255) {
+			cutin "",255;
+			end;
+		}
+		.@k = .@pick - 1;
 		if (.@k >= .@n) {
 			mes "[Oficial Breno]";
 			mes "Piénsalo bien.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 	}
 	.@idx = @crimson_idx[.@k];
@@ -214,40 +274,63 @@ S_Deliver:
 	mes "Señalas a " + .@who$ + " y dejas un " + getitemname(.@id) + " (" + callfunc("F_CrimsonElem", @crimson_opt[.@k]) + ") como evidencia.";
 	mes "El arma se quedará en el archivo.";
 	next;
-	if (select("Entregar:Todavía no") == 2) {
+	.@choice = prompt("Entregar:Todavía no");
+	if (.@choice == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@choice == 2) {
 		mes "[Oficial Breno]";
 		mes "Piénsalo bien.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	if (!callfunc("F_CrimsonTake", .@idx, .@id)) {
 		mes "[Oficial Breno]";
 		mes "No veo el arma. Revisa tu inventario.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	ozro_crimson_accuse = .@a;
 	mes "[Oficial Breno]";
 	mes "Déjame revisar todo esto con calma. Vuelve a hablarme en un momento.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
 
 -	script	::CrimsonGuard	-1,{
 	callfunc "F_CrimsonCheck";
 	.@city = atoi(delchar(strnpcinfo(2), 0));
+	switch (.@city) {
+	case 1: cutin "moc_soldier",2; break;
+	case 3: cutin "pay_soldier",2; break;
+	case 5: cutin "gef_soldier",2; break;
+	default: cutin "prt_soldier",2; break;
+	}
 	mes "[Guardia]";
 	if (ozro_crimson_quest == 0) {
 		mes "¿Has oído lo de las armas Crimson? Cada semana hay otro crimen con una de esas.";
 		next;
 		mes "[Guardia]";
 		mes "Dicen que el herrero que las forjó, un tal Marcus, tiene algo que ver. El caso lo lleva la oficina de investigación de Alberta, al sureste de la ciudad.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	if (ozro_crimson_quest >= 8) {
 		mes "Me contaron que Marcus ya no es sospechoso. La investigación sigue, pero al menos eso quedó claro.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	if (ozro_crimson_quest == 1) {
 		mes "Así que ayudas a la oficina de Alberta. Suerte con ese mercader.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	if (ozro_crimson_news) {
 		ozro_crimson_news = 0;
@@ -263,7 +346,9 @@ S_Deliver:
 	}
 	if (ozro_crimson_accuse) {
 		mes "El oficial Breno está revisando tus pruebas en la oficina de Alberta.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	.@local = 0;
 	if (.@city) {
@@ -272,18 +357,30 @@ S_Deliver:
 	}
 	if (!.@local) {
 		mes "Por aquí no conozco a ninguno de tus sospechosos. Pregunta a los guardias de sus ciudades.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	mes "¿Vienes por el caso de las Crimson?";
 	next;
-	if (select("¿Qué sabes de los sospechosos de aquí?:Solo pasaba") == 2) {
+	.@choice = prompt("¿Qué sabes de los sospechosos de aquí?:Solo pasaba");
+	if (.@choice == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@choice == 2) {
 		mes "[Guardia]";
 		mes "Que tengas buen día.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	callfunc "F_CrimsonClues", .@city, "[Guardia]";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
+
 prontera,146,233,3	duplicate(CrimsonGuard)	Guardia#c2	8W_SOLDIER
 izlude,147,142,7	duplicate(CrimsonGuard)	Guardia#c0	8W_SOLDIER
 geffen,148,126,5	duplicate(CrimsonGuard)	Guardia#c5	4_M_GEF_SOLDIER

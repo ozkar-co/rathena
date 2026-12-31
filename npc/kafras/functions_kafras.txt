@@ -311,8 +311,13 @@ function	script	F_KafTele	{
 	}
 	cutin "", 255;
 	if (@wrpD$[.@j] == "Aeropuerto") {
-		warp "yuno",53,211;
-		setpcdir DIR_NORTH;
+		if (strnpcinfo(4) == "yuno") {
+			warp "yuno",53,211;
+			setpcdir DIR_NORTH;
+		} else {
+			warp "lighthalzen",267,73;
+			setpcdir DIR_NORTH;
+		}
 		end;
 	}
 	else if (@wrpD$[.@j] == "Al De Baran") warp "aldebaran",168,112;
@@ -659,6 +664,9 @@ function	script	F_KafSet	{
 		setarray @wrpP[0], 1200, 800;
 		setarray @viewpX[0], 328, 278, 153, 0;
 		setarray @viewpY[0], 108, 221, 187, 0;
+	} else if (.@map$ == "lighthalzen" || .@map$ == "lhz_in02") {
+		setarray @wrpD$[0], "Aeropuerto";
+		setarray @wrpP[0], 800;
 	} else if (.@map$ == "job3_rune01") {
 		setarray @wrpD$[0], "Izlude", "Geffen", "Payon", "Morocc", "Alberta";
 		setarray @wrpP[0], 600, 1200, 1200, 1200, 1800;

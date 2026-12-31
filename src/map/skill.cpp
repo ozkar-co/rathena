@@ -13625,6 +13625,20 @@ int32 skill_castend_pos2(block_list* src, int32 x, int32 y, uint16 skill_id, uin
 				clif_skill_fail( *sd, skill_id );
 				break;
 			}
+
+			// Each skill level gives a 10% chance to keep the Embryo.
+			if (rnd()%100 >= skill_lv * 10) {
+				struct s_skill_condition require = skill_get_requirement(sd, skill_id, skill_lv);
+
+				for (int32 i = 0; i < MAX_SKILL_ITEM_REQUIRE; ++i) {
+					int32 n;
+
+					if (!require.itemid[i])
+						continue;
+					if ((n = pc_search_inventory(sd, require.itemid[i])) >= 0)
+						pc_delitem(sd, n, require.amount[i], 0, 1, LOG_TYPE_CONSUME);
+				}
+			}
 		}
 		break;
 
@@ -18478,6 +18492,9 @@ void skill_consume_requirement(map_session_data *sd, uint16 skill_id, uint16 ski
 				continue; //Gemstones are checked, but not substracted from inventory.
 
 			switch( skill_id ){
+				case AM_RESURRECTHOMUN:
+					// Embryo is checked as a requirement, then consumed only after a successful revive.
+					continue;
 				case SA_SEISMICWEAPON:
 					if( sc && sc->getSCE(SC_UPHEAVAL_OPTION) && rnd()%100 < 50 )
 						continue;
