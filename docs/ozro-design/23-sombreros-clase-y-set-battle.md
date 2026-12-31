@@ -9,6 +9,8 @@ En este servidor el refinado es fácil y el equipo se rompe poco, así que el mu
 
 Hoy ningún script ni drop entrega estos IDs.
 
+La vía de obtención de abajo (quest larga por clase, estilo Mirei) queda como primer borrador. El criterio de pruebas, castigo y progreso parcial se está repensando en [24](./24-diseno-quests-pruebas.md).
+
 ---
 
 ## 1. Sombreros de clase
