@@ -30,6 +30,7 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 |---------|-----|
 | [ideas-futuras.md](./ideas-futuras.md) | Parking: fishing, minijuegos web, challenges, etc. |
 | [22-othman-sombreros-quests.md](./22-othman-sombreros-quests.md) | Sombreros sacados del gacha de Othman y candidatos para quests custom |
+| [23-sombreros-clase-y-set-battle.md](./23-sombreros-clase-y-set-battle.md) | Sombreros de clase third y set Battle: obtención difícil porque el refine es fácil |
 
 ## Reglas
 
