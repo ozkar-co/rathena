@@ -22,13 +22,7 @@ einbech,1,1,0	script	OzroMinaReloj	-1,{
 OnClock0700:
 OnClock1300:
 OnClock2100:
-	announce "La mina profunda de Einbech abre sus vetas durante 45 minutos.", bc_all, 0xC4A35A;
-	end;
-
-OnClock0745:
-OnClock1345:
-OnClock2145:
-	announce "Las vetas de la mina de Einbech se cierran hasta la próxima ventana.", bc_all, 0xC4A35A;
+	announce "En la mina profunda de Einbech, la piedra ha vuelto a abrirse.", bc_all, 0xC4A35A;
 	end;
 }
 
@@ -36,14 +30,11 @@ einbech,132,246,4	script	Capataz de la mina	4_M_EINOLD,{
 	mes "[Capataz de la mina]";
 	if (!F_OzroMinaOpen()) {
 		mes "La galería profunda está cerrada.";
-		mes "Abre a las 07:00, 13:00 y 21:00, y solo por 45 minutos.";
-		mes "El fundidor de al lado trabaja a cualquier hora.";
 		close;
 	}
 
-	mes "Las vetas están abiertas. Dentro hay mineral, y también cosas que no les gusta que piquen.";
-	mes "Si te golpean mientras minas, el trabajo se corta.";
-	mes "Los bichos de ahí no sueltan nada: solo molestan.";
+	mes "Las vetas están abiertas.";
+	mes "Abajo la piedra guarda lo suyo, y no le gusta que la despierten.";
 	next;
 
 	.@mode = IM_CHAR;
@@ -59,27 +50,27 @@ einbech,132,246,4	script	Capataz de la mina	4_M_EINOLD,{
 		.@res = instance_enter("Mina de Einbech", -1, -1, getcharid(0), .@iid);
 		if (.@res != IE_OK) {
 			mes "[Capataz de la mina]";
-			mes "La galería no te dejó pasar. Avisa a un GM.";
+			mes "La galería no te dejó pasar.";
 		}
 		close;
 	}
 
 	if (select("Bajar a la mina:Ahora no") == 2) {
 		mes "[Capataz de la mina]";
-		mes "Cuando quieras. La ventana no dura todo el día.";
+		mes "Como quieras.";
 		close;
 	}
 
 	.@iid = instance_create("Mina de Einbech", .@mode);
 	if (.@iid < 0) {
 		mes "[Capataz de la mina]";
-		mes "No pude abrir la galería. Avisa a un GM.";
+		mes "No pude abrir la galería.";
 		close;
 	}
 	.@res = instance_enter("Mina de Einbech", -1, -1, getcharid(0), .@iid);
 	if (.@res != IE_OK) {
 		mes "[Capataz de la mina]";
-		mes "La galería se abrió, pero no pudiste entrar. Avisa a un GM.";
+		mes "La galería se abrió, pero no pudiste entrar.";
 	}
 	close;
 }
@@ -87,11 +78,11 @@ einbech,132,246,4	script	Capataz de la mina	4_M_EINOLD,{
 einbech,142,250,4	script	Fundidor de vetas	4_M_EINMAN,{
 	disable_items;
 	mes "[Fundidor de vetas]";
-	mes "Lo que sale de la mina viene sucio. Yo lo fundo, pero el fuego no siempre obedece.";
-	mes "Si el trabajo falla, el material se pierde.";
+	mes "Lo que sale de la mina viene sucio.";
+	mes "Yo lo pongo al fuego y veo qué queda.";
 	next;
 
-	.@sel = select("3 Rough Oridecon -> Oridecon (65%):3 Rough Elunium -> Elunium (65%):1 Iron Ore + 1 Coal -> Iron (75%):2 Iron + 1 Coal -> Steel (70%):Forjar HD Oridecon (40%):Forjar HD Elunium (40%):Ahora no");
+	.@sel = select("Fundir Oridecon:Fundir Elunium:Fundir Iron:Fundir Steel:Forjar HD Oridecon:Forjar HD Elunium:Ahora no");
 	if (.@sel == 7) {
 		mes "[Fundidor de vetas]";
 		mes "El horno sigue caliente.";
@@ -101,29 +92,31 @@ einbech,142,250,4	script	Fundidor de vetas	4_M_EINMAN,{
 	if (.@sel == 1) {
 		.@need1 = 756; .@qty1 = 3; .@need2 = 0; .@qty2 = 0; .@need3 = 0; .@qty3 = 0;
 		.@out = 984; .@rate = 65; .@label$ = "Oridecon";
+		.@ask$ = "Para un Oridecon necesito 3 Rough Oridecon.";
 	} else if (.@sel == 2) {
 		.@need1 = 757; .@qty1 = 3; .@need2 = 0; .@qty2 = 0; .@need3 = 0; .@qty3 = 0;
 		.@out = 985; .@rate = 65; .@label$ = "Elunium";
+		.@ask$ = "Para un Elunium necesito 3 Rough Elunium.";
 	} else if (.@sel == 3) {
 		.@need1 = 1002; .@qty1 = 1; .@need2 = 1003; .@qty2 = 1; .@need3 = 0; .@qty3 = 0;
 		.@out = 998; .@rate = 75; .@label$ = "Iron";
+		.@ask$ = "Para un Iron necesito 1 Iron Ore y 1 Coal.";
 	} else if (.@sel == 4) {
 		.@need1 = 998; .@qty1 = 2; .@need2 = 1003; .@qty2 = 1; .@need3 = 0; .@qty3 = 0;
 		.@out = 999; .@rate = 70; .@label$ = "Steel";
+		.@ask$ = "Para un Steel necesito 2 Iron y 1 Coal.";
 	} else if (.@sel == 5) {
 		.@need1 = 984; .@qty1 = 5; .@need2 = 999; .@qty2 = 3; .@need3 = 1003; .@qty3 = 1;
 		.@out = 6240; .@rate = 40; .@label$ = "HD Oridecon";
+		.@ask$ = "Para un HD Oridecon necesito 5 Oridecon, 3 Steel y 1 Coal.";
 	} else {
 		.@need1 = 985; .@qty1 = 5; .@need2 = 999; .@qty2 = 3; .@need3 = 1003; .@qty3 = 1;
 		.@out = 6241; .@rate = 40; .@label$ = "HD Elunium";
+		.@ask$ = "Para un HD Elunium necesito 5 Elunium, 3 Steel y 1 Coal.";
 	}
 
 	mes "[Fundidor de vetas]";
-	mes "Voy a intentar sacar " + .@label$ + ".";
-	mes "Éxito: " + .@rate + "%. Si falla, se consume todo.";
-	if (.@sel >= 5) {
-		mes "El HD no se puede comerciar. Sirve para refinar con fallo suave.";
-	}
+	mes .@ask$;
 	next;
 	if (select("Fundir:Mejor no") == 2) {
 		mes "[Fundidor de vetas]";
@@ -175,8 +168,7 @@ OnInstanceInit:
 ein_dun02,274,280,4	script	Guía de vetas#ozmina	1_SHADOW_NPC,{
 	mes "[Guía de vetas]";
 	mes "Las vetas están repartidas por la galería.";
-	mes "Habla con una, espera a que la barra se llene y no dejes que te golpeen.";
-	mes "Cada veta da mineral en bruto o material de refinado, una sola vez por visita.";
+	mes "La piedra cede si la tratas con calma.";
 	close;
 OnInit:
 	if (instance_id() < 1)
@@ -195,7 +187,7 @@ OnInstanceInit:
 	}
 	if (!F_OzroMinaOpen()) {
 		mes "[Veta de minerales]";
-		mes "La veta ya no responde. La ventana se cerró.";
+		mes "La veta ya no responde.";
 		close;
 	}
 
@@ -218,7 +210,7 @@ OnInstanceInit:
 	}
 	if (.@bit && (ozro_mina_mask & .@bit)) {
 		mes "[Veta de minerales]";
-		mes "Esta veta ya está agotada en esta visita.";
+		mes "Esta veta ya dio lo que tenía.";
 		close;
 	}
 	if (!checkweight(756, 2) || !checkweight(757, 2) || !checkweight(1010, 1)) {
@@ -228,7 +220,7 @@ OnInstanceInit:
 	}
 
 	mes "[Veta de minerales]";
-	mes "La piedra cede. Si te golpean, el picado se corta.";
+	mes "La piedra cede.";
 	close2;
 	.@hp = readparam(Hp);
 	progressbar "C4A35A", 8;
@@ -330,7 +322,7 @@ OnTimer15000:
 	.@iid = instance_id();
 	if (.@iid < 1) end;
 	if (!F_OzroMinaOpen()) {
-		mapannounce instance_mapname("ein_dun02"), "La ventana de la mina se cerró. La galería se derrumba.", bc_map, 0xC4A35A;
+		mapannounce instance_mapname("ein_dun02"), "La galería se derrumba.", bc_map, 0xC4A35A;
 		instance_warpall "einbech", 138, 249, .@iid;
 		instance_destroy .@iid;
 		end;
