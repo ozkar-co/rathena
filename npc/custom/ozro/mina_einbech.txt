@@ -1,0 +1,403 @@
+//===== OzRo ================================================
+//= Mina de vetas - Einbech / ein_dun02
+//= Ventanas: 07:00-07:45, 13:00-13:45, 21:00-21:45 (hora del servidor)
+//= Instancia 10003. Party si hay grupo; si no, personal.
+//= Vetas: barra de 8s. Un golpe la interrumpe. Una vez por veta y por visita.
+//= Mobs de mina: fuertes, agresivos, sin EXP ni drop.
+//= Fundidor, fuera de la mina, refina con probabilidad.
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+function	script	F_OzroMinaOpen	{
+	.@t = gettime(DT_HOUR) * 60 + gettime(DT_MINUTE);
+	if (.@t >= 420 && .@t < 465) return 1;
+	if (.@t >= 780 && .@t < 825) return 1;
+	if (.@t >= 1260 && .@t < 1305) return 1;
+	return 0;
+}
+
+einbech,1,1,0	script	OzroMinaReloj	-1,{
+	end;
+
+OnClock0700:
+OnClock1300:
+OnClock2100:
+	announce "En la mina profunda de Einbech, la piedra ha vuelto a abrirse.", bc_all, 0xC4A35A;
+	end;
+}
+
+einbech,132,246,4	script	Capataz de la mina	4_M_EINOLD,{
+	mes "[Capataz de la mina]";
+	if (!F_OzroMinaOpen()) {
+		mes "La galería profunda está cerrada.";
+		close;
+	}
+
+	mes "Las vetas están abiertas.";
+	mes "Abajo la piedra guarda lo suyo, y no le gusta que la despierten.";
+	next;
+
+	.@mode = IM_CHAR;
+	if (getcharid(1))
+		.@mode = IM_PARTY;
+
+	.@iid = instance_id(.@mode);
+	if (.@iid > 0) {
+		mes "[Capataz de la mina]";
+		mes "Tu grupo ya tiene una galería abierta.";
+		next;
+		if (select("Entrar:Ahora no") == 2) close;
+		.@res = instance_enter("Mina de Einbech", -1, -1, getcharid(0), .@iid);
+		if (.@res != IE_OK) {
+			mes "[Capataz de la mina]";
+			mes "La galería no te dejó pasar.";
+		}
+		close;
+	}
+
+	if (select("Bajar a la mina:Ahora no") == 2) {
+		mes "[Capataz de la mina]";
+		mes "Como quieras.";
+		close;
+	}
+
+	.@iid = instance_create("Mina de Einbech", .@mode);
+	if (.@iid < 0) {
+		mes "[Capataz de la mina]";
+		mes "No pude abrir la galería.";
+		close;
+	}
+	.@res = instance_enter("Mina de Einbech", -1, -1, getcharid(0), .@iid);
+	if (.@res != IE_OK) {
+		mes "[Capataz de la mina]";
+		mes "La galería se abrió, pero no pudiste entrar.";
+	}
+	close;
+}
+
+einbech,142,250,4	script	Fundidor de vetas	4_M_EINMAN,{
+	disable_items;
+	mes "[Fundidor de vetas]";
+	mes "Lo que sale de la mina viene sucio.";
+	mes "Yo lo pongo al fuego y veo qué queda.";
+	next;
+
+	.@sel = select("Fundir Oridecon:Fundir Elunium:Fundir Iron:Fundir Steel:Forjar HD Oridecon:Forjar HD Elunium:Ahora no");
+	if (.@sel == 7) {
+		mes "[Fundidor de vetas]";
+		mes "El horno sigue caliente.";
+		close;
+	}
+
+	if (.@sel == 1) {
+		.@need1 = 756; .@qty1 = 3; .@need2 = 0; .@qty2 = 0; .@need3 = 0; .@qty3 = 0;
+		.@out = 984; .@rate = 65; .@label$ = "Oridecon";
+		.@ask$ = "Para un Oridecon necesito 3 Rough Oridecon.";
+	} else if (.@sel == 2) {
+		.@need1 = 757; .@qty1 = 3; .@need2 = 0; .@qty2 = 0; .@need3 = 0; .@qty3 = 0;
+		.@out = 985; .@rate = 65; .@label$ = "Elunium";
+		.@ask$ = "Para un Elunium necesito 3 Rough Elunium.";
+	} else if (.@sel == 3) {
+		.@need1 = 1002; .@qty1 = 1; .@need2 = 1003; .@qty2 = 1; .@need3 = 0; .@qty3 = 0;
+		.@out = 998; .@rate = 75; .@label$ = "Iron";
+		.@ask$ = "Para un Iron necesito 1 Iron Ore y 1 Coal.";
+	} else if (.@sel == 4) {
+		.@need1 = 998; .@qty1 = 2; .@need2 = 1003; .@qty2 = 1; .@need3 = 0; .@qty3 = 0;
+		.@out = 999; .@rate = 70; .@label$ = "Steel";
+		.@ask$ = "Para un Steel necesito 2 Iron y 1 Coal.";
+	} else if (.@sel == 5) {
+		.@need1 = 984; .@qty1 = 5; .@need2 = 999; .@qty2 = 3; .@need3 = 1003; .@qty3 = 1;
+		.@out = 6240; .@rate = 40; .@label$ = "HD Oridecon";
+		.@ask$ = "Para un HD Oridecon necesito 5 Oridecon, 3 Steel y 1 Coal.";
+	} else {
+		.@need1 = 985; .@qty1 = 5; .@need2 = 999; .@qty2 = 3; .@need3 = 1003; .@qty3 = 1;
+		.@out = 6241; .@rate = 40; .@label$ = "HD Elunium";
+		.@ask$ = "Para un HD Elunium necesito 5 Elunium, 3 Steel y 1 Coal.";
+	}
+
+	mes "[Fundidor de vetas]";
+	mes .@ask$;
+	next;
+	if (select("Fundir:Mejor no") == 2) {
+		mes "[Fundidor de vetas]";
+		mes "Como quieras.";
+		close;
+	}
+
+	if (countitem(.@need1) < .@qty1 || (.@need2 && countitem(.@need2) < .@qty2) || (.@need3 && countitem(.@need3) < .@qty3)) {
+		mes "[Fundidor de vetas]";
+		mes "Te falta material.";
+		close;
+	}
+	if (!checkweight(.@out, 1)) {
+		mes "[Fundidor de vetas]";
+		mes "No puedes cargar el resultado.";
+		close;
+	}
+
+	delitem .@need1, .@qty1;
+	if (.@need2) delitem .@need2, .@qty2;
+	if (.@need3) delitem .@need3, .@qty3;
+
+	if (rand(100) < .@rate) {
+		getitem .@out, 1;
+		mes "[Fundidor de vetas]";
+		mes "Salió bien. Toma tu " + .@label$ + ".";
+		close;
+	}
+	mes "[Fundidor de vetas]";
+	mes "El fuego se comió el material. No quedó nada usable.";
+	close;
+}
+
+ein_dun02,278,286,4	script	Salida de la mina#ozmina	WARPNPC,1,1,{
+	end;
+OnTouch:
+	if (instance_id() < 1) end;
+	warp "einbech", 138, 249;
+	end;
+OnInit:
+	if (instance_id() < 1)
+		disablenpc strnpcinfo(3);
+	end;
+OnInstanceInit:
+	enablenpc strnpcinfo(3);
+	end;
+}
+
+ein_dun02,274,280,4	script	Guía de vetas#ozmina	1_SHADOW_NPC,{
+	mes "[Guía de vetas]";
+	mes "Las vetas están repartidas por la galería.";
+	mes "La piedra cede si la tratas con calma.";
+	close;
+OnInit:
+	if (instance_id() < 1)
+		disablenpc strnpcinfo(3);
+	end;
+OnInstanceInit:
+	enablenpc strnpcinfo(3);
+	end;
+}
+
+-	script	VetaBase	-1,{
+	if (instance_id() < 1) {
+		mes "[Veta de minerales]";
+		mes "La roca está cerrada.";
+		close;
+	}
+	if (!F_OzroMinaOpen()) {
+		mes "[Veta de minerales]";
+		mes "La veta ya no responde.";
+		close;
+	}
+
+	.@bit = 0;
+	.@name$ = strnpcinfo(2);
+	if (.@name$ == "ozm1") .@bit = 1;
+	else if (.@name$ == "ozm2") .@bit = 2;
+	else if (.@name$ == "ozm3") .@bit = 4;
+	else if (.@name$ == "ozm4") .@bit = 8;
+	else if (.@name$ == "ozm5") .@bit = 16;
+	else if (.@name$ == "ozm6") .@bit = 32;
+	else if (.@name$ == "ozm7") .@bit = 64;
+	else if (.@name$ == "ozm8") .@bit = 128;
+	else if (.@name$ == "ozm9") .@bit = 256;
+	else if (.@name$ == "ozm10") .@bit = 512;
+
+	if (ozro_mina_iid != instance_id()) {
+		ozro_mina_iid = instance_id();
+		ozro_mina_mask = 0;
+	}
+	if (.@bit && (ozro_mina_mask & .@bit)) {
+		mes "[Veta de minerales]";
+		mes "Esta veta ya dio lo que tenía.";
+		close;
+	}
+	if (!checkweight(756, 2) || !checkweight(757, 2) || !checkweight(1010, 1)) {
+		mes "[Veta de minerales]";
+		mes "Llevas demasiado peso para picar.";
+		close;
+	}
+
+	mes "[Veta de minerales]";
+	mes "La piedra cede.";
+	close2;
+	.@hp = readparam(Hp);
+	progressbar "C4A35A", 8;
+	if (readparam(Hp) < .@hp || !F_OzroMinaOpen() || instance_id() < 1) {
+		dispbottom "El picado se interrumpió.";
+		end;
+	}
+
+	ozro_mina_mask = ozro_mina_mask | .@bit;
+	.@roll = rand(100);
+	if (.@roll < 34) {
+		getitem 756, 1 + rand(2);
+		dispbottom "Sacaste Rough Oridecon de la veta.";
+	} else if (.@roll < 68) {
+		getitem 757, 1 + rand(2);
+		dispbottom "Sacaste Rough Elunium de la veta.";
+	} else if (.@roll < 82) {
+		.@mat = rand(4);
+		if (.@mat == 0) getitem 1010, 1;
+		else if (.@mat == 1) getitem 1011, 1;
+		else if (.@mat == 2) getitem 1003, 1 + rand(2);
+		else getitem 1002, 1 + rand(2);
+		dispbottom "Sacaste material de refinado de la veta.";
+	} else if (.@roll < 94) {
+		if (rand(2)) getitem 756, 1;
+		else getitem 757, 1;
+		getitem 1003, 1;
+		dispbottom "La veta dio mineral en bruto y carbón.";
+	} else if (.@roll < 98) {
+		getitem 999, 1;
+		dispbottom "Entre la piedra había Steel.";
+	} else {
+		if (rand(2)) getitem 984, 1;
+		else getitem 985, 1;
+		dispbottom "La veta soltó un mineral ya limpio.";
+	}
+	end;
+
+OnInit:
+	if (instance_id() < 1)
+		disablenpc strnpcinfo(3);
+	end;
+OnInstanceInit:
+	enablenpc strnpcinfo(3);
+	end;
+}
+
+ein_dun02,28,28,4	duplicate(VetaBase)	Veta de minerales#ozm1	1_SHADOW_NPC,2,2
+ein_dun02,237,286,4	duplicate(VetaBase)	Veta de minerales#ozm2	1_SHADOW_NPC,2,2
+ein_dun02,287,21,4	duplicate(VetaBase)	Veta de minerales#ozm3	1_SHADOW_NPC,2,2
+ein_dun02,17,259,4	duplicate(VetaBase)	Veta de minerales#ozm4	1_SHADOW_NPC,2,2
+ein_dun02,152,141,4	duplicate(VetaBase)	Veta de minerales#ozm5	1_SHADOW_NPC,2,2
+ein_dun02,286,159,4	duplicate(VetaBase)	Veta de minerales#ozm6	1_SHADOW_NPC,2,2
+ein_dun02,31,148,4	duplicate(VetaBase)	Veta de minerales#ozm7	1_SHADOW_NPC,2,2
+ein_dun02,129,261,4	duplicate(VetaBase)	Veta de minerales#ozm8	1_SHADOW_NPC,2,2
+ein_dun02,131,31,4	duplicate(VetaBase)	Veta de minerales#ozm9	1_SHADOW_NPC,2,2
+ein_dun02,226,87,4	duplicate(VetaBase)	Veta de minerales#ozm10	1_SHADOW_NPC,2,2
+
+ein_dun02,1,1,0	script	OzroMinaCtrl	-1,{
+	end;
+
+OnInit:
+	if (instance_id() < 1) end;
+	donpcevent strnpcinfo(3) + "::OnInstanceInit";
+	end;
+
+OnInstanceInit:
+	.@iid = instance_id();
+	if (.@iid < 1) end;
+	if (getinstancevar('mina_ready, .@iid)) end;
+	setinstancevar 'mina_ready, 1, .@iid;
+
+	.@map$ = instance_mapname("ein_dun02");
+	setmapflag .@map$, mf_nobaseexp;
+	setmapflag .@map$, mf_nojobexp;
+	setmapflag .@map$, mf_nomobloot;
+	setmapflag .@map$, mf_nobranch;
+	setmapflag .@map$, mf_nomemo;
+	setmapflagnosave .@map$, "einbech", 138, 249;
+
+	callsub S_HideWarp, "ein012a";
+	callsub S_HideWarp, "EinCave01A_EinCave01B";
+	callsub S_HideWarp, "EinCave02A_EinCave02B";
+	callsub S_HideWarp, "EinCave01B_EinCave01A";
+	callsub S_HideWarp, "EinCave02B_EinCave02A";
+	callsub S_HideWarp, "enter_ein_dun03";
+
+	setarray .@xy[0], 209,204, 93,99, 74,206, 225,16, 286,93, 29,88, 132,197, 168,81, 218,143, 264,212, 184,272, 81,155, 254,51, 165,232, 173,179, 94,56, 215,245, 244,177;
+	setarray .@mob[0], 1614, 1615, 1616, 1278, 1976, 20021;
+	for (.@i = 0; .@i < 33; .@i++) {
+		.@p = .@i % 18;
+		monster .@map$, .@xy[.@p*2], .@xy[.@p*2+1], "--ja--", .@mob[.@i % 6], 1;
+	}
+	monster .@map$, 209, 204, "--ja--", 2024, 1;
+	monster .@map$, 93, 99, "--ja--", 2024, 1;
+	monster .@map$, 152, 141, "--ja--", 2024, 1;
+	callsub S_BuffMobs, .@map$;
+	initnpctimer;
+	end;
+
+OnTimer5000:
+	.@iid = instance_id();
+	if (.@iid < 1) end;
+	.@map$ = instance_mapname("ein_dun02");
+	callsub S_BuffMobs, .@map$;
+	.@pulse = getinstancevar('mina_pulse, .@iid) + 1;
+	setinstancevar 'mina_pulse, .@pulse, .@iid;
+	if (.@pulse % 3) {
+		stopnpctimer;
+		initnpctimer;
+		end;
+	}
+	if (!F_OzroMinaOpen()) {
+		mapannounce .@map$, "La galería se derrumba.", bc_map, 0xC4A35A;
+		instance_warpall "einbech", 138, 249, .@iid;
+		instance_destroy .@iid;
+		end;
+	}
+	.@alive = getmapunits(BL_MOB, .@map$, .@gid);
+	.@bradium = 0;
+	for (.@i = 0; .@i < .@alive; .@i++) {
+		if (getunitdata(.@gid[.@i], .@u) < 0) continue;
+		if (.@u[UMOB_CLASS] == 2024) .@bradium++;
+	}
+	if (.@alive < 36) {
+		setarray .@xy[0], 209,204, 93,99, 74,206, 225,16, 286,93, 29,88, 132,197, 168,81, 218,143, 264,212, 184,272, 81,155, 254,51, 165,232, 173,179, 94,56, 215,245, 244,177;
+		setarray .@mob[0], 1614, 1615, 1616, 1278, 1976, 20021;
+		.@need = 36 - .@alive;
+		if (.@need > 4) .@need = 4;
+		for (.@i = 0; .@i < .@need; .@i++) {
+			.@p = rand(18);
+			if (.@bradium < 3) {
+				monster .@map$, .@xy[.@p*2], .@xy[.@p*2+1], "--ja--", 2024, 1;
+				.@bradium++;
+			} else {
+				monster .@map$, .@xy[.@p*2], .@xy[.@p*2+1], "--ja--", .@mob[rand(6)], 1;
+			}
+		}
+		callsub S_BuffMobs, .@map$;
+	}
+	stopnpctimer;
+	initnpctimer;
+	end;
+
+S_HideWarp:
+	.@npc$ = instance_npcname(getarg(0));
+	if (getnpcid(0, .@npc$))
+		disablenpc .@npc$;
+	return;
+
+S_BuffMobs:
+	.@map$ = getarg(0);
+	.@rate = getbattleflag("monster_hp_rate");
+	if (.@rate < 1) .@rate = 100;
+	.@n = getmapunits(BL_MOB, .@map$, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (getunitdata(.@gid[.@i], .@u) < 0) continue;
+		if (!(.@u[UMOB_MODE] & MD_AGGRESSIVE))
+			setunitdata .@gid[.@i], UMOB_MODE, .@u[UMOB_MODE] | MD_AGGRESSIVE;
+		.@base = 0;
+		switch (.@u[UMOB_CLASS]) {
+		case 1614: .@base = 7959; break;
+		case 1615: .@base = 8492; break;
+		case 1616: .@base = 6717; break;
+		case 1278: .@base = 2817; break;
+		case 1976: .@base = 18092; break;
+		case 2024: .@base = 45739; break;
+		case 20021: .@base = 7200; break;
+		}
+		if (.@base < 1) continue;
+		.@spawn = .@base * .@rate / 100;
+		if (.@u[UMOB_MAXHP] > .@spawn + 10) continue;
+		.@hp = .@u[UMOB_MAXHP] * 2;
+		setunitdata .@gid[.@i], UMOB_MAXHP, .@hp;
+		setunitdata .@gid[.@i], UMOB_HP, .@hp;
+		setunitdata .@gid[.@i], UMOB_ATKMIN, .@u[UMOB_ATKMIN] * 3 / 2;
+		setunitdata .@gid[.@i], UMOB_ATKMAX, .@u[UMOB_ATKMAX] * 3 / 2;
+	}
+	return;
+}

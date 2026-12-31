@@ -11,7 +11,7 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 |---------|-----|
 | [20-npc-cutins.md](./20-npc-cutins.md) | Cutin en **todos** los NPCs custom (playbook) |
 | [21-balance-misiones-caza.md](./21-balance-misiones-caza.md) | Curva EXP de caza; estabilización suave y variación Eden por dificultad hechas; alineación global a la curva no aplicada |
-| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Pendiente: Enriched / HD in-game; Ascua física |
+| [refinado-y-monedas-ozro.md](./refinado-y-monedas-ozro.md) | Pendiente: Enriched in-game; Ascua física |
 | [traduccion-npc.md](./traduccion-npc.md) | Voz ES + residuales de la oleada de traducción |
 
 ## Ideas grandes (desarrolladas, no arrancadas)
