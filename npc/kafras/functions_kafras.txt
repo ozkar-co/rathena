@@ -310,7 +310,12 @@ function	script	F_KafTele	{
 		RESRVPTS += (@wrpP[.@j]/16);
 	}
 	cutin "", 255;
-	if (@wrpD$[.@j] == "Al De Baran") warp "aldebaran",168,112;
+	if (@wrpD$[.@j] == "Aeropuerto") {
+		warp "yuno",53,211;
+		setpcdir DIR_NORTH;
+		end;
+	}
+	else if (@wrpD$[.@j] == "Al De Baran") warp "aldebaran",168,112;
 	else if (@wrpD$[.@j] == "Alberta") warp "alberta", 117, 56;
 	else if (@wrpD$[.@j] == "Comodo") warp "comodo", 209, 143;
 	else if (@wrpD$[.@j] == "Faro Pharos de Comodo") warp "cmd_fild07", 127, 134;
@@ -650,8 +655,8 @@ function	script	F_KafSet	{
 		setarray @wrpD$[0], "Prontera", "Alberta", "Morocc";
 		setarray @wrpP[0], 1200, 1200, 1200;
 	} else if (.@map$ == "yuno") {
-		setarray @wrpD$[0], "Al De Baran";
-		setarray @wrpP[0], 1200;
+		setarray @wrpD$[0], "Al De Baran", "Aeropuerto";
+		setarray @wrpP[0], 1200, 800;
 		setarray @viewpX[0], 328, 278, 153, 0;
 		setarray @viewpY[0], 108, 221, 187, 0;
 	} else if (.@map$ == "job3_rune01") {
