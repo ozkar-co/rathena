@@ -1,13 +1,13 @@
 //===== OzRo ================================================
-//= Logi - imp del Volcan de Thor; quiz Volundr -> ascua
+//= Logeson - imp del Volcan de Thor; quiz Volundr -> ascua
 //= Fallo: cooldown ozro_brasa_cd (1 hora) - var legacy
 //= Cutin: ozro_logi
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
-thor_v01,49,137,4	script	Logi#ozro	1837,{
+thor_v01,49,137,4	script	Logeson#ozro	1837,{
 	cutin "ozro_logi",2;
-	mes "[Logi]";
+	mes "[Logeson]";
 	if (ozro_volund >= 2) {
 		mes "Ya llevas mi ascua, amigo de Volundr.";
 		mes "No quiero volver a verte. Al menos... no por ahora.";
@@ -38,14 +38,14 @@ thor_v01,49,137,4	script	Logi#ozro	1837,{
 		end;
 	}
 	if (.@m == 2) {
-		mes "[Logi]";
+		mes "[Logeson]";
 		mes "Huye, entonces, como la humareda ante el viento. El fuego no espera cobardes.";
 		close2;
 		cutin "",255;
 		end;
 	}
 	.@ok = 0;
-	mes "[Logi]";
+	mes "[Logeson]";
 	mes "Uno: ¿Quién encadenó a Volundr y lo forzó a trabajar?";
 	next;
 	.@a = prompt("El rey Nidud:El dios Odín:Un dragón de Mjolnir:El gremio de Geffen");
@@ -54,7 +54,7 @@ thor_v01,49,137,4	script	Logi#ozro	1837,{
 		end;
 	}
 	if (.@a == 1) .@ok += 1;
-	mes "[Logi]";
+	mes "[Logeson]";
 	mes "Dos: ¿Cómo escapó de su prisión en la isla?";
 	next;
 	.@a = prompt("Sobornó a los guardias:Se hizo alas y voló:Invocó a Thor:Nadó hasta Alberta");
@@ -63,7 +63,7 @@ thor_v01,49,137,4	script	Logi#ozro	1837,{
 		end;
 	}
 	if (.@a == 2) .@ok += 1;
-	mes "[Logi]";
+	mes "[Logeson]";
 	mes "Tres: ¿Qué oficio lo hizo leyenda en Midgard?";
 	next;
 	.@a = prompt("Pescador de sirenas:Bardo de Niflheim:Maestro herrero:Minero de gemas");
@@ -75,7 +75,7 @@ thor_v01,49,137,4	script	Logi#ozro	1837,{
 
 	if (.@ok < 3) {
 		ozro_brasa_cd = gettimetick(2) + 3600;
-		mes "[Logi]";
+		mes "[Logeson]";
 		mes "¡Cómo te atreves a mentirme!";
 		mes "Más te vale huir de aquí antes de que este cráter te trague entero.";
 		close2;
@@ -84,11 +84,11 @@ thor_v01,49,137,4	script	Logi#ozro	1837,{
 	}
 	ozro_volund = 2;
 	ozro_brasa_cd = 0;
-	mes "[Logi]";
+	mes "[Logeson]";
 	mes "Lleva esta ascua cerca de tu corazón.";
 	mes "Que la voluntad de Volundr te acompañe.";
 	next;
-	mes "[Logi]";
+	mes "[Logeson]";
 	mes "Lárgate antes de que yo mismo te arroje dentro del volcán.";
 	close2;
 	cutin "",255;
