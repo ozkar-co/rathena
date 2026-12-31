@@ -3,7 +3,7 @@
 //= Ventanas: 07:00-07:45, 13:00-13:45, 21:00-21:45 (hora del servidor)
 //= Instancia 10003. Party si hay grupo; si no, personal.
 //= Vetas: barra de 8s. Un golpe la interrumpe. Una vez por veta y por visita.
-//= Mobs de mina: fuertes, sin EXP ni drop.
+//= Mobs de mina: fuertes, agresivos, sin EXP ni drop.
 //= Fundidor, fuera de la mina, refina con probabilidad.
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
@@ -309,34 +309,55 @@ OnInstanceInit:
 	callsub S_HideWarp, "enter_ein_dun03";
 
 	setarray .@xy[0], 209,204, 93,99, 74,206, 225,16, 286,93, 29,88, 132,197, 168,81, 218,143, 264,212, 184,272, 81,155, 254,51, 165,232, 173,179, 94,56, 215,245, 244,177;
-	setarray .@mob[0], 1614, 1615, 1616, 1617, 1622;
-	for (.@i = 0; .@i < 18; .@i++) {
-		.@id = .@mob[.@i % 5];
-		monster .@map$, .@xy[.@i*2], .@xy[.@i*2+1], "--ja--", .@id, 2;
+	setarray .@mob[0], 1614, 1615, 1616, 1278, 1976, 20021;
+	for (.@i = 0; .@i < 33; .@i++) {
+		.@p = .@i % 18;
+		monster .@map$, .@xy[.@p*2], .@xy[.@p*2+1], "--ja--", .@mob[.@i % 6], 1;
 	}
+	monster .@map$, 209, 204, "--ja--", 2024, 1;
+	monster .@map$, 93, 99, "--ja--", 2024, 1;
+	monster .@map$, 152, 141, "--ja--", 2024, 1;
 	callsub S_BuffMobs, .@map$;
 	initnpctimer;
 	end;
 
-OnTimer15000:
+OnTimer5000:
 	.@iid = instance_id();
 	if (.@iid < 1) end;
+	.@map$ = instance_mapname("ein_dun02");
+	callsub S_BuffMobs, .@map$;
+	.@pulse = getinstancevar('mina_pulse, .@iid) + 1;
+	setinstancevar 'mina_pulse, .@pulse, .@iid;
+	if (.@pulse % 3) {
+		stopnpctimer;
+		initnpctimer;
+		end;
+	}
 	if (!F_OzroMinaOpen()) {
-		mapannounce instance_mapname("ein_dun02"), "La galería se derrumba.", bc_map, 0xC4A35A;
+		mapannounce .@map$, "La galería se derrumba.", bc_map, 0xC4A35A;
 		instance_warpall "einbech", 138, 249, .@iid;
 		instance_destroy .@iid;
 		end;
 	}
-	.@map$ = instance_mapname("ein_dun02");
 	.@alive = getmapunits(BL_MOB, .@map$, .@gid);
+	.@bradium = 0;
+	for (.@i = 0; .@i < .@alive; .@i++) {
+		if (getunitdata(.@gid[.@i], .@u) < 0) continue;
+		if (.@u[UMOB_CLASS] == 2024) .@bradium++;
+	}
 	if (.@alive < 36) {
 		setarray .@xy[0], 209,204, 93,99, 74,206, 225,16, 286,93, 29,88, 132,197, 168,81, 218,143, 264,212, 184,272, 81,155, 254,51, 165,232, 173,179, 94,56, 215,245, 244,177;
-		setarray .@mob[0], 1614, 1615, 1616, 1617, 1622;
+		setarray .@mob[0], 1614, 1615, 1616, 1278, 1976, 20021;
 		.@need = 36 - .@alive;
 		if (.@need > 4) .@need = 4;
 		for (.@i = 0; .@i < .@need; .@i++) {
 			.@p = rand(18);
-			monster .@map$, .@xy[.@p*2], .@xy[.@p*2+1], "--ja--", .@mob[rand(5)], 1;
+			if (.@bradium < 3) {
+				monster .@map$, .@xy[.@p*2], .@xy[.@p*2+1], "--ja--", 2024, 1;
+				.@bradium++;
+			} else {
+				monster .@map$, .@xy[.@p*2], .@xy[.@p*2+1], "--ja--", .@mob[rand(6)], 1;
+			}
 		}
 		callsub S_BuffMobs, .@map$;
 	}
@@ -357,13 +378,17 @@ S_BuffMobs:
 	.@n = getmapunits(BL_MOB, .@map$, .@gid);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		if (getunitdata(.@gid[.@i], .@u) < 0) continue;
+		if (!(.@u[UMOB_MODE] & MD_AGGRESSIVE))
+			setunitdata .@gid[.@i], UMOB_MODE, .@u[UMOB_MODE] | MD_AGGRESSIVE;
 		.@base = 0;
 		switch (.@u[UMOB_CLASS]) {
 		case 1614: .@base = 7959; break;
 		case 1615: .@base = 8492; break;
 		case 1616: .@base = 6717; break;
-		case 1617: .@base = 7780; break;
-		case 1622: .@base = 6284; break;
+		case 1278: .@base = 2817; break;
+		case 1976: .@base = 18092; break;
+		case 2024: .@base = 45739; break;
+		case 20021: .@base = 7200; break;
 		}
 		if (.@base < 1) continue;
 		.@spawn = .@base * .@rate / 100;
