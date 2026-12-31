@@ -4,7 +4,7 @@
 //= Las 3 Almas de MVP (35005) son la prueba de fuerza que cobra el Custodio.
 //= Quest 70405.
 //= Receta: 2 Elder Branch (7939) + 50 Dead Branch (604)
-//=        + 10 Animal Gore (702) + 1 Gold Coin (7517)
+//=        + 10 Animal Gore (702) + 1 Moneda de Oro OzRo (35002)
 //= Exito 70%. Si falla, se consumen los materiales.
 //= Solo se trabaja en la ciudad de Niflheim.
 //= Encoding: Latin-1 (ISO-8859-1)
@@ -84,14 +84,14 @@ niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
 	mes "[Custodio de ramas]";
 	mes "Para una Bloody Branch necesito:";
 	mes "2 Elder Branch, 50 Dead Branch,";
-	mes "10 Animal Gore y 1 Gold Coin.";
+	mes "10 Animal Gore y 1 Moneda de Oro OzRo.";
 	next;
 	mes "[Custodio de ramas]";
 	mes "Tienes:";
 	mes "Elder Branch: " + countitem(7939) + "/2";
 	mes "Dead Branch: " + countitem(604) + "/50";
 	mes "Animal Gore: " + countitem(702) + "/10";
-	mes "Gold Coin: " + countitem(7517) + "/1";
+	mes "Moneda de Oro OzRo: " + countitem(35002) + "/1";
 	next;
 
 	if (select("Preparar una Bloody Branch:Ahora no") == 2) {
@@ -100,7 +100,7 @@ niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
 		close;
 	}
 
-	if (countitem(7939) < 2 || countitem(604) < 50 || countitem(702) < 10 || countitem(7517) < 1) {
+	if (countitem(7939) < 2 || countitem(604) < 50 || countitem(702) < 10 || countitem(35002) < 1) {
 		mes "[Custodio de ramas]";
 		mes "Faltan materiales. No voy a empezar a medias.";
 		close;
@@ -114,7 +114,7 @@ niflheim,180,168,4	script	Custodio de ramas	4_M_NFDEADMAN,{
 	delitem 7939, 2;
 	delitem 604, 50;
 	delitem 702, 10;
-	delitem 7517, 1;
+	delitem 35002, 1;
 
 	if (rand(100) < 70) {
 		getitem 12103, 1;
