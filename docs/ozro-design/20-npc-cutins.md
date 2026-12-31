@@ -5,7 +5,7 @@ Hoy tienen cutin: Garrett, Liora/Othman, Kael, Logi, Sigrid, Maretta, Lorenz/Ren
 
 Playbook: generar el BMP → meterlo en el cliente → cablear el NPC sin dejar el cutin pegado ni romper acentos.
 
-Referencia viva: Garrett (`npc/custom/ozro/trasher.txt`) + BMP `ozro_garrett` en `ozro-cli/patch/ozro_cutins.grf`.
+Referencia viva: Garrett (`npc/custom/ozro/trasher.txt`) + BMP `ozro_garrett` en `ozro-cli/patch/data/texture/À¯ÀúÀÎÅÍÆäÀÌ½º/illust/`.
 
 ---
 
@@ -93,19 +93,19 @@ python3 scripts/pack_pregenerated_cutin.py \
 
 Overrides útiles del script: `--matte alpha|flat`, `--key-tolerance N`, `--split-x COL`.
 
-Después del BMP: mismo empaque GRF / cableado NPC que abajo (§2–§3).
+Después del BMP: misma copia al parche / cableado NPC que abajo (§2–§3).
 
 ---
 
-## 2. Empaquetar (ozro-cli)
+## 2. Agregar al parche (ozro-cli)
 
-### Path en el GRF
+### Path
 
 ```
 data/texture/유저인터페이스/illust/<stem>.bmp
 ```
 
-El cliente resuelve cutins bajo `illust/`. Paths coreanos van en **CP949** dentro del GRF; `ozro-cli/tools/grf_pack.py` normaliza componentes.
+El cliente resuelve cutins bajo `illust/`. En disco esa carpeta se llama `À¯ÀúÀÎÅÍÆäÀÌ½º`; `ozro-cli/tools/loose_data.py` traduce las rutas.
 
 ### Formato BMP (obligatorio)
 
@@ -119,36 +119,18 @@ El Ragexe 2019 **no** carga BMP con header V4/V5 (GIMP/Photoshop/Pillow reciente
 | offset píxeles | **54** |
 | tamaño 320×480 | **460854** bytes |
 
-Si el archivo pesa `460938` (u otro) con DIB 124/`BGRs`, el cliente tira `Resource File Loading fail` aunque el path en el GRF sea correcto. Tras retocar en un editor, **re-guardar vía** `genkit` (`ro_cutin_bmp` / `pack_pregenerated_cutin.py`) o convertir a BMP clásico antes de empaquetar.
+Si el archivo pesa `460938` (u otro) con DIB 124/`BGRs`, el cliente tira `Resource File Loading fail` aunque el path sea correcto. Tras retocar en un editor, **re-guardar vía** `genkit` (`ro_cutin_bmp` / `pack_pregenerated_cutin.py`) o convertir a BMP clásico antes de copiarlo.
 
-`@reloadscript` solo recarga el NPC en el server: hay que **actualizar `ozro_cutins.grf` en el cliente** (y reiniciar el cliente si ya estaba abierto).
+`@reloadscript` solo recarga el NPC en el server: hay que **actualizar el BMP en el cliente** (y reiniciar el cliente si ya estaba abierto).
 
-### Stack first-wins
-
-`ozro-cli/patch/data.ini` (clave menor gana):
-
-```ini
-[Data]
-1=ozro_cutins.grf
-2=ozro.grf
-3=data.grf
-```
-
-Los cutins van en **`ozro_cutins.grf`** (overlay chico). No hinchar `ozro.grf` ni revivir un `ozro_fix.grf` redundante.
-
-### Empaque
+### Copiar al parche
 
 ```bash
-mkdir -p /tmp/cutin_stage/data/texture/유저인터페이스/illust
 cp /tmp/ozro_garrett.bmp \
-  /tmp/cutin_stage/data/texture/유저인터페이스/illust/ozro_garrett.bmp
-
-cd /home/oz/Code/ozro-cli
-python3 tools/grf_pack.py --out patch/ozro_cutins.grf \
-  --root data=/tmp/cutin_stage/data
+  "/home/oz/Code/ozro-cli/patch/data/texture/À¯ÀúÀÎÅÍÆäÀÌ½º/illust/ozro_garrett.bmp"
 ```
 
-Si el GRF ya tiene otros cutins, mergeá sobre un extracto previo o re-empaquetá el set completo. Repartí el GRF (o el `dist/patch.zip`) a los clientes.
+Para probar, copiá el contenido de `patch/` a la carpeta del cliente.
 
 Más contexto: `ozro-cli/docs/ragexe-internals.md`, `ozro-cli/README.md`.
 
@@ -230,7 +212,7 @@ python3 tools/npc_textwidth.py npc/custom/ozro/trasher.txt
 
 1. Origen: ¿Flux (`ro-npc-cutin`) o pregenerado (`ro-cutin-pregen` / `pack_pregenerated_cutin.py`)? No mezclar paths.
 2. Revisar BMP 320×480: fondo **exacto** `#FF00FF`, reborde sólido, sin halo rosa ni restos de blanco/gris.
-3. Meter en `illust/<stem>.bmp` → `ozro_cutins.grf` → clave 1 en `data.ini`.
+3. Copiar a `ozro-cli/patch/data/texture/À¯ÀúÀÎÅÍÆäÀÌ½º/illust/<stem>.bmp`.
 4. NPC: `cutin "<stem>",2` al abrir.
 5. Menús con `prompt` + cancel → `cutin "",255; end;`.
 6. Salida: `close2; cutin "",255; end;` (no confiar solo en `close3` / `select`).
@@ -249,5 +231,5 @@ python3 tools/npc_textwidth.py npc/custom/ozro/trasher.txt
 | LoRA meta | `genkit/data/loras/rocutin-flux.yaml` |
 | Post Genkit | `ro_cutin_bmp` (`edge_mode` chroma\|hard) |
 | Catálogo perfiles | `genkit/docs/usage.md` |
-| GRF / stack | `ozro-cli/patch/data.ini`, `ozro-cli/tools/grf_pack.py` |
+| Parche | `ozro-cli/patch/data/`, `ozro-cli/tools/loose_data.py` |
 | Ejemplo | `npc/custom/ozro/trasher.txt` |
