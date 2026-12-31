@@ -5,6 +5,7 @@
 //= Vetas: barra de 8s. Un golpe la interrumpe. Una vez por veta y por visita.
 //= Mobs de mina: fuertes, agresivos, sin EXP ni drop.
 //= Fundidor, fuera de la mina, refina con probabilidad.
+//= Cutin: ozro_capataz
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
@@ -27,10 +28,13 @@ OnClock2100:
 }
 
 einbech,132,246,4	script	Capataz de la mina	4_M_EINOLD,{
+	cutin "ozro_capataz",2;
 	mes "[Capataz de la mina]";
 	if (!F_OzroMinaOpen()) {
 		mes "La galería profunda está cerrada.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	mes "Las vetas están abiertas.";
@@ -46,33 +50,55 @@ einbech,132,246,4	script	Capataz de la mina	4_M_EINOLD,{
 		mes "[Capataz de la mina]";
 		mes "Tu grupo ya tiene una galería abierta.";
 		next;
-		if (select("Entrar:Ahora no") == 2) close;
+		.@choice = prompt("Entrar:Ahora no");
+		if (.@choice == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@choice == 2) {
+			close2;
+			cutin "",255;
+			end;
+		}
 		.@res = instance_enter("Mina de Einbech", -1, -1, getcharid(0), .@iid);
 		if (.@res != IE_OK) {
 			mes "[Capataz de la mina]";
 			mes "La galería no te dejó pasar.";
 		}
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
-	if (select("Bajar a la mina:Ahora no") == 2) {
+	.@choice = prompt("Bajar a la mina:Ahora no");
+	if (.@choice == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@choice == 2) {
 		mes "[Capataz de la mina]";
 		mes "Como quieras.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	.@iid = instance_create("Mina de Einbech", .@mode);
 	if (.@iid < 0) {
 		mes "[Capataz de la mina]";
 		mes "No pude abrir la galería.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	.@res = instance_enter("Mina de Einbech", -1, -1, getcharid(0), .@iid);
 	if (.@res != IE_OK) {
 		mes "[Capataz de la mina]";
 		mes "La galería se abrió, pero no pudiste entrar.";
 	}
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
 
 einbech,142,250,4	script	Fundidor de vetas	4_M_EINMAN,{

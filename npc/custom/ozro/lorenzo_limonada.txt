@@ -4,15 +4,18 @@
 //= Quest 70404: traer 1 Caja de Azucar (35018) desde Alberta
 //= 2 Lemon + 1 Empty Bottle + 10z -> 1 Limonada (35017), hasta 100 por tanda
 //= Cada caja alcanza para 1000 limonadas (ozro_lemonade_left)
+//= Cutin: ozro_lorenzo
 //=
 //= Bartolomeo - marinero en el puerto de Alberta
 //= alberta 185,81, sur
 //= Vende Caja de Azucar a 15000z, de una en una
+//= Cutin: ozro_bartolomeo
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
 comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 	disable_items;
+	cutin "ozro_lorenzo",2;
 
 	mes "[Lorenzo]";
 	if (isbegin_quest(70404) == 0) {
@@ -26,22 +29,33 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 		mes "[Lorenzo]";
 		mes "Si me traes una ^0000FFCaja de Azúcar^000000, te preparo limonada con tus limones.";
 		next;
-		if (select("Yo te la traigo:Ahora no") == 2) {
+		.@choice = prompt("Yo te la traigo:Ahora no");
+		if (.@choice == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@choice == 2) {
 			mes "[Lorenzo]";
 			mes "Está bien. Seguiré esperando bajo este sol.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		setquest 70404;
 		mes "[Lorenzo]";
 		mes "Gracias. Busca a Bartolomeo en los muelles de Alberta.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (isbegin_quest(70404) == 1) {
 		if (countitem(35018) < 1) {
 			mes "¿Todavía sin azúcar?";
 			mes "Bartolomeo está en el puerto de Alberta. Él te venderá una caja.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		delitem 35018, 1;
 		completequest 70404;
@@ -59,14 +73,23 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 		mes "Se acabó el azúcar de la última caja.";
 		if (countitem(35018) < 1) {
 			mes "Tráeme otra ^0000FFCaja de Azúcar^000000 de Bartolomeo, en el puerto de Alberta, y seguimos.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		mes "Veo que traes otra caja. ¿Me la dejas?";
 		next;
-		if (select("Entregar la caja:Ahora no") == 2) {
+		.@choice = prompt("Entregar la caja:Ahora no");
+		if (.@choice == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@choice == 2) {
 			mes "[Lorenzo]";
 			mes "Como quieras. Aquí estaré.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		delitem 35018, 1;
 		ozro_lemonade_left = .per_box;
@@ -80,10 +103,17 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 	mes "Cada una lleva 2 Lemon y 1 Empty Bottle, y cobro 10 zeny por prepararla.";
 	mes "Me queda azúcar para " + F_InsertComma(ozro_lemonade_left) + ".";
 	next;
-	if (select("Preparar limonada:Ahora no") == 2) {
+	.@choice = prompt("Preparar limonada:Ahora no");
+	if (.@choice == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@choice == 2) {
 		mes "[Lorenzo]";
 		mes "Vuelve cuando tengas sed.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	.@max = min(countitem(568) / 2, countitem(713), Zeny / .fee, .max_batch, ozro_lemonade_left);
@@ -91,7 +121,9 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 	if (.@max < 1) {
 		mes "Te falta algo para prepararla.";
 		mes "Necesito al menos 2 Lemon, 1 Empty Bottle y 10 zeny.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	mes "¿Cuántas preparo? Puedo hacer hasta " + .@max + ".";
 	next;
@@ -99,7 +131,9 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 	if (.@ok != 0 || .@n < 1 || .@n > .@max) {
 		mes "[Lorenzo]";
 		mes "Dime una cantidad entre 1 y " + .@max + ".";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	.@cost = .@n * .fee;
@@ -112,7 +146,9 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 		Zeny += .@cost;
 		mes "[Lorenzo]";
 		mes "No tienes espacio para las limonadas. Libera algo y vuelve.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	getitem 35017, .@n;
 	ozro_lemonade_left -= .@n;
@@ -121,7 +157,9 @@ comodo,166,291,5	script	Lorenzo#ozro_lemonade	4_M_CASMAN1,{
 	mes "Listo. Preparé " + .@n + ((.@n == 1) ? " limonada bien fría." : " limonadas bien frías.");
 	if (ozro_lemonade_left < 1)
 		mes "Y con esto se acabó el azúcar. La próxima vez tráeme otra caja.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 
 OnInit:
 	.max_batch = 100;
@@ -132,6 +170,7 @@ OnInit:
 
 alberta,185,81,4	script	Bartolomeo#ozro_sugar	4_M_SEAMAN,{
 	disable_items;
+	cutin "ozro_bartolomeo",2;
 
 	mes "[Bartolomeo]";
 	mes "Saludos. Acabo de desembarcar después de semanas en alta mar.";
@@ -143,25 +182,38 @@ alberta,185,81,4	script	Bartolomeo#ozro_sugar	4_M_SEAMAN,{
 	mes "Es un viaje largo y caro, así que no la vendo por puñados.";
 	mes "Solo trabajo por cajas. Puedo dejarte una por ^FF000015.000 zeny^000000.";
 	next;
-	if (select("Comprar una caja:No, gracias") == 2) {
+	.@choice = prompt("Comprar una caja:No, gracias");
+	if (.@choice == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@choice == 2) {
 		mes "[Bartolomeo]";
 		mes "Como gustes. El barco no zarpa todavía.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	mes "[Bartolomeo]";
 	if (Zeny < .price) {
 		mes "No te alcanza. La caja cuesta 15.000 zeny.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	if (!checkweight(35018, 1)) {
 		mes "Vas muy cargado. Esta caja pesa lo suyo.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	Zeny -= .price;
 	getitem 35018, 1;
 	mes "Aquí la tienes. Cuídala de la humedad.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 
 OnInit:
 	.price = 15000;

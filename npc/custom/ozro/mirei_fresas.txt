@@ -4,15 +4,19 @@
 //= Quest 70402: 100 Spore, 100 Boa, 100 Yoyo + 1000 Strawberry + 1 Caja de Azucar (35018)
 //= Recompensa: Strawberry Hat (18589), una vez
 //= Sprite: arquera con Strawberry Hat (mob 3996 / mob_avail)
+//= Cutin: ozro_mirei
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
 pay_arche,105,112,4	script	Mirei	3996,{
+	cutin "ozro_mirei",2;
 	mes "[Mirei]";
 	if (ozro_mirei_hat) {
 		mes "El pastel ya está en el horno. Todavía huele a fresa por toda la aldea.";
 		mes "Si ves al macaco de los monjes, no le robes las frutas. Bastante hizo.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (checkquest(70402) == -1) {
@@ -31,16 +35,25 @@ pay_arche,105,112,4	script	Mirei	3996,{
 		mes "Ah, y si te faltan fresas... cerca de la aldea de los monjes, en los campos de Prontera, hay un macaco.";
 		mes "Cambia frutas por frutas. A veces se pone generoso y suelta fresas.";
 		next;
-		if (select("Te ayudo:Ahora no") == 2) {
+		.@choice = prompt("Te ayudo:Ahora no");
+		if (.@choice == 255) {
+			cutin "",255;
+			end;
+		}
+		if (.@choice == 2) {
 			mes "[Mirei]";
 			mes "Como quieras. El horno espera.";
-			close;
+			close2;
+			cutin "",255;
+			end;
 		}
 		setquest 70402;
 		mes "[Mirei]";
 		mes "Bien. Spore y Boas andan por los bosques de Payon. Los Yoyo, por esos campos de Prontera.";
 		mes "No vuelvas con las manos vacías.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	.@spore = checkquest(70402, HUNTING);
@@ -59,13 +72,17 @@ pay_arche,105,112,4	script	Mirei	3996,{
 			mes "Y las fresas no llegan a mil. El macaco de los monjes puede sacarte de apuro.";
 		if (.@azucar < 1)
 			mes "Sin azúcar no hay pastel. Bartolomeo la vende en el puerto de Alberta.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (!checkweight(18589, 1)) {
 		mes "[Mirei]";
 		mes "Traes demasiado peso. Deja espacio y vuelve por el sombrero.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	delitem 578, 1000;
@@ -76,5 +93,7 @@ pay_arche,105,112,4	script	Mirei	3996,{
 	mes "[Mirei]";
 	mes "¡Mil! Y la caza hecha. Toma este sombrero. Lo tejí entre tanda y tanda.";
 	mes "Ahora sí: el pastel más grande de Payon.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }

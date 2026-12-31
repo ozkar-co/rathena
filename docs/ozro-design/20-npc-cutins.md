@@ -1,7 +1,7 @@
 # Cutins de diálogo NPC
 
 **Estado:** `en progreso` — objetivo: **todos** los NPCs custom de `npc/custom/ozro/` con cutin.  
-Hoy tienen cutin: Garrett, Liora/Othman, Kael, Logeson, Sigrid, Maretta, Lorenz/Renato, Banquero. El resto de custom (Einar, Ludovico, Heraldo, cambistas, caja, etc.) todavía habla sin retrato.
+Hoy tienen cutin: Garrett, Liora/Othman, Kael, Logeson, Sigrid, Maretta, Lorenz/Renato, Banquero, Sombrerero, Capataz de la mina, Marcus, Mirei, Lorenzo, Bartolomeo. El resto de custom (Einar, Ludovico, Heraldo, cambistas, caja, Fundidor, guardias Crimson, etc.) todavía habla sin retrato.
 
 Playbook: generar el BMP → meterlo en el cliente → cablear el NPC sin dejar el cutin pegado ni romper acentos.
 

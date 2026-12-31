@@ -4,10 +4,12 @@
 //= Paga Monedas de Bronce: la mitad del costo en plata, a 10 de bronce por plata
 //= Feria 5, ruta 10, oficio 15, caza 25, campana 40, marcha 50
 //= View: 4_EP18_MERCHANT
+//= Cutin: ozro_sombrerero
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
 alberta,108,168,4	script	Sombrerero	4_EP18_MERCHANT,{
+	cutin "ozro_sombrerero",2;
 	mes "[Sombrerero]";
 	mes "Los sombreros... ay, los sombreros.";
 	mes "Cada ala, cada cinta, cada copa torcida.";
@@ -31,7 +33,9 @@ alberta,108,168,4	script	Sombrerero	4_EP18_MERCHANT,{
 		mes "Hoy no traes ninguno que me quite el sueño.";
 		mes "Si algún día cargas uno, vuelve.";
 		mes "Aquí sigo, mirando cabezas.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	.@pick = rand(.@n);
@@ -43,24 +47,35 @@ alberta,108,168,4	script	Sombrerero	4_EP18_MERCHANT,{
 	mes "No me digas que lo llevas ahí, tan cerca.";
 	mes "Te doy ^0000FF"+.@price+" Monedas de Bronce^000000 por él.";
 	next;
-	if (select("Véndeselo:Me lo quedo") == 2) {
+	.@choice = prompt("Véndeselo:Me lo quedo");
+	if (.@choice == 255) {
+		cutin "",255;
+		end;
+	}
+	if (.@choice == 2) {
 		mes "[Sombrerero]";
 		mes "Como quieras. Pero si cambias de idea, aquí sigo.";
 		mes "Un sombrero así no se olvida fácil.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	if (countitem(.@item) < 1) {
 		mes "[Sombrerero]";
 		mes "¿Y el sombrero? Ya no lo veo.";
 		mes "Sin él no hay trato.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 	if (!checkweight(35004,.@price)) {
 		mes "[Sombrerero]";
 		mes "Vas muy cargado. Suelta algo y vuelve.";
 		mes "Las monedas también pesan, aunque sean de bronce.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	}
 
 	delitem .@item,1;
@@ -68,5 +83,7 @@ alberta,108,168,4	script	Sombrerero	4_EP18_MERCHANT,{
 	mes "[Sombrerero]";
 	mes "Mío. Por fin mío.";
 	mes "Toma tus monedas. Y si aparece otro, ya sabes dónde estoy.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }

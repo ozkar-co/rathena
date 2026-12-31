@@ -1,5 +1,6 @@
 //===== OzRo ================================================
 //= Quest de Marcus - oficial, guardias, mercader y búsqueda
+//= Cutin Marcus: ozro_marcus
 //= Encoding: Latin-1 (ISO-8859-1)
 //============================================================
 
@@ -436,12 +437,17 @@ mjolnir_02,72,348,5	script	Tobias#crimson	4_M_SAGE_C,{
 }
 
 hu_in01,276,238,3	script	Marcus#crimson	2_M_OLDBLSMITH,{
+	cutin "ozro_marcus",2;
 	mes "[Marcus]";
 	switch (ozro_crimson_quest) {
 	case 6:
 		mes "¿Quién te dijo que estaba aquí? ...Tobias, seguro.";
 		next;
-		select "Vengo por la investigación de las armas Crimson.";
+		.@choice = prompt("Vengo por la investigación de las armas Crimson.");
+		if (.@choice == 255) {
+			cutin "",255;
+			end;
+		}
 		mes "[Marcus]";
 		mes "Yo las forjé. Aldric les dio su poder. Creí que hacía algo hermoso.";
 		next;
@@ -454,12 +460,20 @@ hu_in01,276,238,3	script	Marcus#crimson	2_M_OLDBLSMITH,{
 		mes "[Marcus]";
 		mes "Si de verdad quieres ayudar, lleva la verdad a esa oficina. Yo solo quiero que esas armas desaparezcan.";
 		ozro_crimson_quest = 7;
-		close;
+		close2;
+		cutin "",255;
+		end;
 	case 7:
 		mes "Haz lo que tengas que hacer. Yo esperaré aquí.";
-		close;
+		close2;
+		cutin "",255;
+		end;
 	case 8:
-		select "Ya no eres sospechoso.";
+		.@choice = prompt("Ya no eres sospechoso.");
+		if (.@choice == 255) {
+			cutin "",255;
+			end;
+		}
 		mes "[Marcus]";
 		mes "¿De verdad? ...Gracias. No sabes cuánto pesaba eso.";
 		next;
@@ -472,11 +486,15 @@ hu_in01,276,238,3	script	Marcus#crimson	2_M_OLDBLSMITH,{
 		mes "[Marcus]";
 		mes "Aldric y Tobias siguen empeñados en mejorarlas. Supongo que sabrán qué hacer con los fragmentos.";
 		ozro_crimson_quest = 9;
-		close;
+		close2;
+		cutin "",255;
+		end;
 	case 9:
 		callfunc "F_CrimsonBreak";
 		end;
 	}
 	mes "Déjame en paz. No quiero visitas.";
-	close;
+	close2;
+	cutin "",255;
+	end;
 }
