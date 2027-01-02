@@ -50,7 +50,7 @@ nif_fild01,332,327,4	script	Deadman	795,{
 		}
 		mes "[Deadman]";
 		mes "Increíble, lo hiciste con rapidez.";
-		getexp 140600,95800;
+		getexp 200000,140000;
 		erasequest 60173;
 		close;
 	}
@@ -92,7 +92,7 @@ nif_fild01,332,327,4	script	Deadman	795,{
 		erasequest 60176;
 		close;
 	}
-	if ((BaseLevel > 59) && (BaseLevel < 99)) {
+	if ((BaseLevel > 94) && (BaseLevel < 111)) {
 		mes "[Deadman]";
 		mes "¡Genial!";
 		mes "Estás aquí para ayudarme, ¿verdad?";
@@ -110,7 +110,7 @@ nif_fild01,332,327,4	script	Deadman	795,{
 			next;
 			switch(select("Disguise:Loli Ruri:Cancelar")) {
 			case 1:
-				if (BaseLevel > 90) {
+				if (BaseLevel > 105) {
 					mes "[Deadman]";
 					mes "¡Gracias por tu gran ayuda con los Disguise!";
 					mes "Actualmente la situación es estable y ya no necesito tu ayuda para matarlos.";
@@ -121,7 +121,13 @@ nif_fild01,332,327,4	script	Deadman	795,{
 				setquest 60173;
 				close;
 			case 2:
-				if (BaseLevel > 98) {
+				if (BaseLevel < 100) {
+					mes "[Deadman]";
+					mes "Todavía no estás listo para cazar Loli Ruri.";
+					mes "Vuelve cuando seas un poco más fuerte.";
+					close;
+				}
+				if (BaseLevel > 110) {
 					mes "[Deadman]";
 					mes "¡Gracias por tu gran ayuda con los Loli Ruri!";
 					mes "Actualmente la situación es estable y ya no necesito tu ayuda para matarlos.";

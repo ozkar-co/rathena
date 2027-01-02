@@ -86,7 +86,7 @@ Cada dungeon de la ruta tiene un NPC dentro, adecuado al lore. Puede ser humano 
 
 Puede haber dos, en sitios distintos del mismo dungeon. Eso no se anuncia: sirve para que sea más fácil encontrar a alguien y para dar más lore.
 
-El NPC habla, hace un par de preguntas y comparte la reliquia, la bendición, el alma o lo que el lore de ese lugar pida. No entrega un objeto. El personaje recibe un diálogo y una actualización de la ventana de quests.
+El NPC habla, hace **una** pregunta y comparte la reliquia. No entrega un objeto. El personaje recibe un diálogo y una actualización de la ventana de quests. En Thor se reutiliza a Logeson.
 
 Basta con poder entrar al dungeon. Si el mapa está cerrado por quest, llave o permiso, hay que poder pisarlo. La quest de acceso no se pide como trámite extra de esta ruta.
 
@@ -151,42 +151,42 @@ Clock Tower se parte en dos: los pisos abiertos van a fácil; la zona de la llav
 
 | Lugar | Mapas | Reliquia | NPC | Por qué encaja |
 |---|---|---|---|---|
-| Cueva de Payon | `pay_dun00`–`pay_dun03` | Un nombre dicho en voz baja | Un espíritu que todavía ronda el osario | El sombrero tiene que recordar a quién pertenece. En Payon los muertos no terminan de irse. |
-| Esfinge | `in_sphinx1`–`in_sphinx5` | La respuesta que no se anota | Un sacerdote o una esfinge menor | El oficio pide memoria. Quien cose un sombrero de alma tiene que guardar lo que oyó. |
-| Pirámide | `moc_pryd01`–`moc_pryd04` | Un pliegue de lino funerario | Un saqueador arrepentido o un guardia de tumba | El lino cubría a alguien. El sombrero también cubre y nombra. |
-| Byalan | `iz_dun00`–`iz_dun02` | El rumor de la marea | Un buzo o una marina varada | El agua gasta la tela y la vuelve a dejar. Sirve para asentar la primera forma. |
-| Mazmorra orca | `orcsdun01`–`orcsdun02` | Una marca de clan | Un orco viejo o un herrero cautivo | Los orcos marcan lo que es suyo. El sombrero de clase también marca un oficio. |
-| Torre de Geffen | `gef_dun00`–`gef_dun01` | Un resto de conjuro que aún zumba | Un aprendiz o un mago escondido | Geffen vive de magia mal cerrada. Un hilo así despierta la pieza inicial. |
-| Torre del Reloj, pisos abiertos | `c_tower1`–`c_tower3`, `alde_dun01` | El tictac que no se oye arriba | Un aprendiz relojero o un maniquí | El sombrero tiene que latir al mismo tiempo que quien lo lleva. |
-| Mina de Einbroch | `ein_dun01` | Hollín de un turno entero | Un minero o un Pitman que aún habla | Einbroch entiende de oficio sucio. El hollín prueba que la pieza se trabajó. |
-| Santuario de Ayothaya | `ayo_dun01` | Una hoja del laberinto | Un monje o un Leaf Cat manso | El santuario pide respeto al entrar. El sombrero se hace igual: sin prisa. |
-| Foso de Mjolnir | `mjo_dun01`–`mjo_dun02` | Una veta tibia | Un minero perdido | Bajo la montaña el metal guarda calor. El sombrero también tiene que guardar algo. |
-| Barco hundido | `treasure01`–`treasure02` | El último rumbo | Un marinero ahogado o un pirata | Alberta vive del mar. Un rumbo sirve para que el sombrero sepa volver a su dueño. |
-| Isla Tortuga | `tur_dun01` | Un año de caparazón | Un ermitaño o un soldado de la isla | La isla crece despacio. El imperfecto también es una pieza a medio crecer. |
+| Cueva de Payon | `pay_dun00`–`pay_dun04` | La memoria de un nombre olvidado | Un espíritu del osario | El sombrero tiene que recordar a quién pertenece. |
+| Esfinge | `in_sphinx1`–`in_sphinx5` | Un secreto tallado en la roca | Un sacerdote o una esfinge menor | El oficio pide guardar lo que la piedra ya sabía. |
+| Pirámide | `moc_pryd01`–`moc_pryd04` | Un trozo de un antiguo lino funerario | Un saqueador o un guardia de tumba | El lino cubría a alguien. El sombrero también cubre. |
+| Byalan | `iz_dun00`–`iz_dun02` | Un extraño huevo de una criatura marina | Un buzo o una marina | El huevo guarda una vida que todavía no sale. |
+| Mazmorra orca | `orcsdun01`–`orcsdun02` | El emblema que solo se da a los más bravos guerreros | Un orco viejo | Los orcos marcan al que resiste. El sombrero de clase también marca. |
+| Torre de Geffen | `gef_dun00`–`gef_dun01` | Una reliquia muy antigua | Un aprendiz o un mago escondido | Geffen guarda magia vieja bajo la torre. |
+| Torre del Reloj, pisos abiertos | `c_tower1`–`c_tower3`, `alde_dun01` | Un antiguo artefacto mecánico | Un aprendiz relojero | El sombrero tiene que latir con quien lo lleva. |
+| Mina de Einbroch | `ein_dun01`–`ein_dun02` | Un extraño mineral brillante | Un minero o un Pitman | Einbroch entiende de oficio sucio. El mineral prueba que la pieza se trabajó. |
+| Santuario de Ayothaya | `ayo_dun01`–`ayo_dun02` | Una flor que no se marchita | Un monje o un Leaf Cat | El santuario pide respeto. La flor no se rinde. |
+| Foso de Mjolnir | `mjo_dun01`–`mjo_dun03` | Un extraño y fino polvo | Un minero perdido | Bajo la montaña queda lo que el pico no se llevó. |
+| Barco hundido | `treasure01`–`treasure02` | Una extraña moneda oxidada | Un marinero o un pirata | Alberta vive del mar. La moneda todavía pesa. |
+| Isla Tortuga | `tur_dun01`–`tur_dun02` | Una brillante escama del caparazón de una tortuga | Un ermitaño o un soldado | La isla crece despacio. La escama también. |
 
 ### Pool difícil
 
 | Lugar | Mapas | Reliquia | NPC | Por qué encaja |
 |---|---|---|---|---|
-| Cueva de hielo | `ice_dun01`–`ice_dun03` | Un silencio que no se derrite | Un Siroma o un explorador helado | El frío detiene el tiempo. Un sombrero así no se deforma con el uso. |
-| Cascada de Brasilis | `bra_dun01`–`bra_dun02` | El agua que no moja la tela | Un guía o un espíritu del río | Brasilis esconde el interior detrás del agua. El sombrero definitivo también esconde su oficio. |
-| Torre del Reloj, zona de llave | `c_tower4`, `alde_dun04` | Una hora que nadie dio | El portero de adentro o un administrador | Hace falta la llave para pisar el mapa. Ahí el tiempo se guarda, no se mira. |
-| Glast Heim | `glast_01`, `gl_cas01`, `gl_knt01` | Un juramento de caballero | Un caballero o un criado que no murió del todo | Glast Heim es lealtad rota. El sombrero de clase es un juramento de oficio. |
-| Santuario de Gonryun | `gon_dun01`–`gon_dun03` | Un hilo del sello | Una sacerdotisa o una ninfa que ya no obedece | Gonryun sella lo que no debe salir. El hilo cierra la pieza. |
-| Juperos | `jupe_core`, `juperos_01` | Una orden que la máquina aún espera | Un robot o un investigador | Juperos obedece una voz que ya no está. El sombrero tiene que obedecer al alma. |
-| Cueva de Louyang | `lou_dun01`–`lou_dun03` | El sello de un rey dormido | Un monje o un soldado de terracota | Louyang guarda un linaje. El sombrero guarda una línea de job. |
-| Torre de Thanatos | `tha_t01`–`tha_t05` | Un peso de memoria | Un recuerdo o un encargado de piso | Thanatos junta dolor y destino. Encaja con cerrar el sombrero. |
-| Lago del Abismo | `abyss_01` | Una escama que el lago no devolvió | Un Ferus herido o un vigía de Hugel | El acceso ya es un rito. Lo que el lago guarda puede terminar una pieza. |
-| Santuario de Rachel | `ra_san01`–`ra_san04` | Una bendición de tela sagrada | Un sacerdote o un fiel atrapado | El sombrero se consagra al cerrarse. |
-| Fábrica de Kiel | `kh_dun01`–`kh_dun02` | Un molde hecho a mano | Un robot o un técnico | Kiel es fábrica y oficio. Un molde enseña la forma final. |
-| Abadía de Nameless | `abbey01`–`abbey02` | Un voto de silencio | Una monja o un monje | La abadía pide un voto. El sombrero pide lo mismo: no presumir el oficio. |
-| Palacio de Amatsu | `ama_dun01`–`ama_dun03` | Un hilo de muñeca Miyabi | Una muñeca o un sirviente | Amatsu es papel, tela y oficio. Un hilo del palacio termina una prenda. |
-| Bosque de Moscovia | `mosk_dun01`–`mosk_dun02` | Un rito de piel y madera | Un cazador o un espíritu del bosque | Moscovia habla de rito, no de laboratorio. |
-| Mazmorra de magma | `mag_dun01`–`mag_dun02` | Una brasa que no quema la tela | Un herrero o un Deleter manso | El fuego prueba la pieza. Si aguanta, puede ser definitiva. |
-| Volcán de Thor | `thor_v01`–`thor_v02` | Un juramento de fuego | Un enano o un vigilante | Thor pide prueba. El paso a definitivo también. |
-| Templo de Odin | `odin_tem01` | Una pluma que no es de este mundo | Un Skeggiold o un cuervo | Odin mira desde arriba. Una pluma así corona el trabajo. |
+| Cueva de hielo | `ice_dun01`–`ice_dun03` | Un copo de nieve que no se derrite | Un Siroma o un explorador | El frío detiene el tiempo. |
+| Cascada de Brasilis | `bra_dun01`–`bra_dun02` | Una botella con un agua extrañamente ligera | Un guía, un ermitaño o una Iara | Brasilis esconde el interior detrás del agua. |
+| Torre del Reloj, zona de llave | `c_tower4`, `alde_dun04` | Una extraña cajita mecánica que hace tic-tac | El portero de adentro o un administrador | Hace falta la llave para pisar el mapa. |
+| Glast Heim | `glast_01`, `gl_cas01`, `gl_knt01` | Artilugios antiguos de una ciudad olvidada | Un caballero o un criado | Glast Heim es una ciudad que no terminó de morir. |
+| Santuario de Gonryun | `gon_dun01`–`gon_dun03` | Un misterioso hilo rojo | Una sacerdotisa o una ninfa | Gonryun sella. El hilo cierra. |
+| Juperos | `juperos_01`, `jupe_core` | Una pieza metálica con runas talladas | Un robot o un investigador | Juperos todavía espera una orden. |
+| Cueva de Louyang | `lou_dun01`–`lou_dun03` | Un trozo de papel con un ritual escrito | Un monje o un soldado | Louyang guarda un linaje. |
+| Torre de Thanatos | `tha_t01`–`tha_t05` | Una extraña gema trapezoidal con un brillo negro | Un recuerdo o un encargado de piso | Thanatos junta dolor y destino. |
+| Lago del Abismo | `abyss_01` | Una escama de un dragón primigenio | Un Ferus o un vigía | El lago guarda lo que no devolvió. |
+| Santuario de Rachel | `ra_san01`–`ra_san05` | Un trozo de tela manchado de sangre | Un sacerdote o un fiel | El sombrero se consagra al cerrarse. |
+| Fábrica de Kiel | `kh_dun01`–`kh_dun02` | Una bonita marioneta que parece moverse cuando nadie la ve | Un robot o un técnico | Kiel es fábrica y oficio. |
+| Abadía de Nameless | `abbey01`–`abbey03` | Una reliquia corrompida | Una monja o un monje | La abadía pide un voto. |
+| Palacio de Amatsu | `ama_dun01`–`ama_dun03` | El corazón de una muñeca Miyabi | Una muñeca o un sirviente | Amatsu es papel, tela y oficio. |
+| Bosque de Moscovia | `mosk_dun01`–`mosk_dun02` | Un antiguo peine de madera con una inscripción | Un cazador o un espíritu | Moscovia habla de rito. |
+| Mazmorra de magma | `mag_dun01`–`mag_dun02` | Un trozo de carbón que arde pero no se consume | Un herrero o un Deleter | El fuego prueba la pieza. |
+| Volcán de Thor | `thor_v01`–`thor_v02` | La chispa del hijo de Loge | Logeson, en `thor_v01 49,137` | Se reutiliza el NPC que ya está. |
+| Templo de Odin | `odin_tem01`–`odin_tem02` | Una brillante pluma extrañamente ligera | Un Skeggiold o un cuervo | Odin mira desde arriba. |
 
-Las dos preguntas de cada NPC quedan por escribir. Tienen que salir del lore de esa fila.
+La pregunta de cada NPC queda por escribir. Es una sola, y sale de la reliquia de esa fila.
 
 ### Sorteo por intento
 
@@ -377,7 +377,8 @@ Los doce originales (`5898`–`5907`, `18791`, `18793`) ya no tienen restricció
 ### Dungeons
 
 - Cerrar o ajustar los pools propuestos.
-- Las dos preguntas de cada NPC de dungeon.
+- La pregunta de cada NPC de dungeon.
+- Coordenada final de cada NPC, después de evaluar los `@warp` de prueba.
 - Ajustar las chances si el diálogo resulta demasiado duro o demasiado blando.
 
 ### Etapas e ítems
@@ -393,6 +394,6 @@ La quest es una fabricación individual en tres etapas: **Inicial → Imperfecto
 
 A nivel 100 el sombrerero de Alberta enseña a hacer un sombrero que resuene con el alma. El artesano de Hugel fabrica los Materiales de Costura: 100.000z el común, 200.000z el avanzado. Cada intento es un diálogo: el sombrerero explica, el personaje repite. Un error se tolera. Más errores suben el fallo. El inicial puede fallar.
 
-Las mejoras sortean dungeons. Hace falta al menos una reliquia. Más reliquias ayudan, y eso no se dice.
+Las mejoras sortean dungeons. Hace falta al menos una reliquia. Cada NPC de dungeon hace una sola pregunta. Más reliquias ayudan, y eso no se dice.
 
 El inicial da un efecto chico, sin refine ni slot. El imperfecto da casi todo, se refina y no tiene slot. El definitivo es el ítem original.

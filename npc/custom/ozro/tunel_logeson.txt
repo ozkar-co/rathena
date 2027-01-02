@@ -1,0 +1,41 @@
+//===== OzRo ================================================
+//= Tunel detras de los arbustos: atajo hacia Logeson
+//= Sprite HIDDEN_NPC, sin nombre visible
+//= Click como la reja: HIDDEN_NPC,2,2
+//= ve_fild03 315,261 -> thor_v01 49,90
+//= 315,269 es acantilado; el click queda en el sendero frente a los arbustos
+//= Encoding: Latin-1 (ISO-8859-1)
+//============================================================
+
+ve_fild03,315,261,4	script	#tunel_logeson	HIDDEN_NPC,2,2,{
+	mes "[???]";
+	mes "Detrás de los arbustos hay un";
+	mes "túnel estrecho. De él emana";
+	mes "una corriente de aire caliente.";
+	next;
+
+	if (select("Arrastrarse por el pasadizo:Ignorarlo") != 1)
+		close;
+
+	.@need = rand(1,5);
+	.@step = 0;
+
+	while (1) {
+		percentheal -rand(3,8),0;
+		.@step++;
+		mes "[???]";
+		mes "Las filosas rocas te lastiman.";
+		if (.@step >= .@need) {
+			close2;
+			warp "thor_v01",49,90;
+			end;
+		}
+		next;
+		if (select("Continuar:Salir") != 1) {
+			mes "[???]";
+			mes "Te retiras aliviado y no te";
+			mes "gustaría volver a intentarlo.";
+			close;
+		}
+	}
+}

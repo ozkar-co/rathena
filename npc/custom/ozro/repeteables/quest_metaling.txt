@@ -1,0 +1,205 @@
+//===== rAthena Script =======================================
+//= OzRo Repeatable EXP Quests.
+//===== Description: =========================================
+//= Repeatable EXP Quest (Flexible Tubes)
+//============================================================
+
+ein_fild06,82,171,0	script	Investigador#Metaling_Hunt	877,{
+	if (checkquest(60194) != -1) {
+		if (checkquest(60194,HUNTING) != 2 ) {
+			mes "[Investigador]";
+			mes "¿Has terminado de cazar los 50 Metalings?";
+			next;
+			switch(select("Sí:No:Quiero renunciar")) {
+			case 1:
+				mes "[Investigador]";
+				mes "Mmm, no creo que hayas cazado 50 todavía...";
+				close;
+			case 2:
+				mes "[Investigador]";
+				mes "Recuerda, necesito ayuda para cazar Metalings, así que ve y caza 50 de ellos.";
+				close;
+			case 3:
+				mes "[Investigador]";
+				mes "¿Estás seguro de que quieres dejar de cazar?";
+				mes "Cualquier progreso que hayas hecho se borrará";
+				next;
+				switch(select("Sí:No")) {
+				case 1:
+					mes "[Investigador]";
+					mes "Está bien, vuelve aquí si cambias de opinión.";
+					erasequest 60194;
+					close;
+				case 2:
+					mes "[Investigador]";
+					mes "Por favor, mata 50 Metalings.";
+					close;
+				}
+			}
+		}
+		else {
+			mes "[Investigador]";
+			mes "Increíble, lo hiciste con rapidez.";
+			getexp 160000,100000;
+			erasequest 60194;
+			close;
+		}
+	}
+	if (checkquest(60195) != -1) {
+		if (checkquest(60195,HUNTING) != 2 ) {
+			mes "[Investigador]";
+			mes "¿Has terminado de cazar los 100 Metalings?";
+			next;
+			switch(select("Sí:No:Quiero renunciar")) {
+			case 1:
+				mes "[Investigador]";
+				mes "Mmm, no creo que hayas cazado 100 todavía...";
+				close;
+			case 2:
+				mes "[Investigador]";
+				mes "Recuerda, necesito ayuda para cazar Metalings, así que ve y caza 100 de ellos.";
+				close;
+			case 3:
+				mes "[Investigador]";
+				mes "¿Estás seguro de que quieres dejar de cazar?";
+				mes "Cualquier progreso que hayas hecho se borrará";
+				next;
+				switch(select("Sí:No")) {
+				case 1:
+					mes "[Investigador]";
+					mes "Está bien, vuelve aquí si cambias de opinión.";
+					erasequest 60195;
+					close;
+				case 2:
+					mes "[Investigador]";
+					mes "Por favor, mata 100 Metalings.";
+					close;
+				}
+			}
+		}
+		else {
+			mes "[Investigador]";
+			mes "Increíble, lo hiciste con rapidez.";
+			getexp 160000,100000;
+			getexp 160000,100000;
+			erasequest 60195;
+			close;
+		}
+	}
+	if (checkquest(60196) != -1) {
+		if (checkquest(60196,HUNTING) != 2 ) {
+			mes "[Investigador]";
+			mes "¿Ya terminaste de cazar los 150 Metalings?";
+			next;
+			switch(select("Sí:No:Quiero renunciar")) {
+			case 1:
+				mes "[Investigador]";
+				mes "Mmm, no creo que hayas cazado 150 todavía...";
+				close;
+			case 2:
+				mes "[Investigador]";
+				mes "Recuerda, necesito ayuda para cazar Metalings, así que ve y caza 150 de ellos.";
+				close;
+			case 3:
+				mes "[Investigador]";
+				mes "¿Estás seguro de que quieres dejar de cazar?";
+				mes "Cualquier progreso que hayas hecho se borrará";
+				next;
+				switch(select("Sí:No")) {
+				case 1:
+					mes "[Investigador]";
+					mes "Está bien, vuelve aquí si cambias de opinión.";
+					erasequest 60196;
+					close;
+				case 2:
+					mes "[Investigador]";
+					mes "Por favor, mata 150 Metalings.";
+					close;
+				}
+			}
+		}
+		else {
+			mes "[Investigador]";
+			mes "Increíble, lo hiciste con rapidez.";
+			getexp 160000,100000;
+			getexp 160000,100000;
+			getexp 160000,100000;
+			erasequest 60196;
+			close;
+		}
+	}
+	if (BaseLevel > 69) {
+		if (BaseLevel < 91) {
+			mes "[Investigador]";
+			mes "Los Metalings de este campo se están volviendo un problema.";
+			next;
+			switch(select("Claro:No")) {
+			case 1:
+				mes "[Investigador]";
+				mes "Necesito Flexible Tubes, o que caces Metalings.";
+				next;
+				switch(select("Reunir objetos:Cazar Metalings:Cancelar")) {
+				case 1:
+					switch(select("Tengo algunos Flexible Tubes:¿Qué necesitabas?")) {
+					case 1:
+						if (countitem(7325) > 24) {
+							mes "[Investigador]";
+							mes "Oye, gracias.";
+							delitem 7325,25; //Flexible Tubes
+							getexp 160000,100000;
+							close;
+						}
+						else {
+							mes "[Investigador]";
+							mes "Necesito ^FF000025 Flexible Tubes^000000.";
+							close;
+						}
+					case 2:
+						mes "[Investigador]";
+						mes "Necesito ^FF000025 Flexible Tubes^000000.";
+						close;
+					}
+				case 2:
+					mes "[Investigador]";
+					mes "¿Cuántos quieres cazar?";
+					next;
+					switch(select("50 Metalings:100 Metalings:150 Metalings")) {
+					case 1:
+						mes "[Investigador]";
+						mes "Vuelve cuando hayas terminado tu tarea y te daré una pequeña recompensa.";
+						setquest 60194;
+						close;
+					case 2:
+						mes "[Investigador]";
+						mes "Vuelve cuando hayas terminado tu tarea y te daré una pequeña recompensa.";
+						setquest 60195;
+						close;
+					case 3:
+						mes "[Investigador]";
+						mes "Vuelve cuando hayas terminado tu tarea y te daré una pequeña recompensa.";
+						setquest 60196;
+						close;
+					}
+				case 3:
+					mes "[Investigador]";
+					mes "Si cambias de opinión, vuelve, por favor.";
+					close;
+				}
+			case 2:
+				mes "[Investigador]";
+				mes "Si cambias de opinión, vuelve, por favor.";
+				close;
+			}
+		}
+		else {
+			mes "[Investigador]";
+			mes "Gracias, pero ya no necesito más ayuda con los Metalings.";
+			close;
+		}
+	}
+	else {
+		mes "[Investigador]";
+		mes "Este trabajo es demasiado peligroso para ti todavía.";
+		close;
+	}
+}

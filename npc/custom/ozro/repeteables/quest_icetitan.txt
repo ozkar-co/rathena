@@ -1,0 +1,205 @@
+//===== rAthena Script =======================================
+//= OzRo Repeatable EXP Quests.
+//===== Description: =========================================
+//= Repeatable EXP Quest (Cold Ice)
+//============================================================
+
+ice_dun03,149,277,4	script	Explorador#IceTitan_Hunt	947,{
+	if (checkquest(60170) != -1) {
+		if (checkquest(60170,HUNTING) != 2 ) {
+			mes "[Explorador]";
+			mes "¿Has terminado de cazar los 50 Ice Titans?";
+			next;
+			switch(select("Sí:No:Quiero renunciar")) {
+			case 1:
+				mes "[Explorador]";
+				mes "Mmm, no creo que hayas cazado 50 todavía...";
+				close;
+			case 2:
+				mes "[Explorador]";
+				mes "Recuerda, necesito ayuda para cazar Ice Titans, así que ve y caza 50 de ellos.";
+				close;
+			case 3:
+				mes "[Explorador]";
+				mes "¿Estás seguro de que quieres dejar de cazar?";
+				mes "Cualquier progreso que hayas hecho se borrará";
+				next;
+				switch(select("Sí:No")) {
+				case 1:
+					mes "[Explorador]";
+					mes "Está bien, vuelve aquí si cambias de opinión.";
+					erasequest 60170;
+					close;
+				case 2:
+					mes "[Explorador]";
+					mes "Por favor, mata 50 Ice Titans.";
+					close;
+				}
+			}
+		}
+		else {
+			mes "[Explorador]";
+			mes "Increíble, lo hiciste con rapidez.";
+			getexp 420000,300000;
+			erasequest 60170;
+			close;
+		}
+	}
+	if (checkquest(60171) != -1) {
+		if (checkquest(60171,HUNTING) != 2 ) {
+			mes "[Explorador]";
+			mes "¿Has terminado de cazar los 100 Ice Titans?";
+			next;
+			switch(select("Sí:No:Quiero renunciar")) {
+			case 1:
+				mes "[Explorador]";
+				mes "Mmm, no creo que hayas cazado 100 todavía...";
+				close;
+			case 2:
+				mes "[Explorador]";
+				mes "Recuerda, necesito ayuda para cazar Ice Titans, así que ve y caza 100 de ellos.";
+				close;
+			case 3:
+				mes "[Explorador]";
+				mes "¿Estás seguro de que quieres dejar de cazar?";
+				mes "Cualquier progreso que hayas hecho se borrará";
+				next;
+				switch(select("Sí:No")) {
+				case 1:
+					mes "[Explorador]";
+					mes "Está bien, vuelve aquí si cambias de opinión.";
+					erasequest 60171;
+					close;
+				case 2:
+					mes "[Explorador]";
+					mes "Por favor, mata 100 Ice Titans.";
+					close;
+				}
+			}
+		}
+		else {
+			mes "[Explorador]";
+			mes "Increíble, lo hiciste con rapidez.";
+			getexp 420000,300000;
+			getexp 420000,300000;
+			erasequest 60171;
+			close;
+		}
+	}
+	if (checkquest(60172) != -1) {
+		if (checkquest(60172,HUNTING) != 2 ) {
+			mes "[Explorador]";
+			mes "¿Ya terminaste de cazar los 150 Ice Titans?";
+			next;
+			switch(select("Sí:No:Quiero renunciar")) {
+			case 1:
+				mes "[Explorador]";
+				mes "Mmm, no creo que hayas cazado 150 todavía...";
+				close;
+			case 2:
+				mes "[Explorador]";
+				mes "Recuerda, necesito ayuda para cazar Ice Titans, así que ve y caza 150 de ellos.";
+				close;
+			case 3:
+				mes "[Explorador]";
+				mes "¿Estás seguro de que quieres dejar de cazar?";
+				mes "Cualquier progreso que hayas hecho se borrará";
+				next;
+				switch(select("Sí:No")) {
+				case 1:
+					mes "[Explorador]";
+					mes "Está bien, vuelve aquí si cambias de opinión.";
+					erasequest 60172;
+					close;
+				case 2:
+					mes "[Explorador]";
+					mes "Por favor, mata 150 Ice Titans.";
+					close;
+				}
+			}
+		}
+		else {
+			mes "[Explorador]";
+			mes "Increíble, lo hiciste con rapidez.";
+			getexp 420000,300000;
+			getexp 420000,300000;
+			getexp 420000,300000;
+			erasequest 60172;
+			close;
+		}
+	}
+	if (BaseLevel > 104) {
+		if (BaseLevel < 121) {
+			mes "[Explorador]";
+			mes "Los Ice Titans bloquean el fondo de la cueva.";
+			next;
+			switch(select("Claro:No")) {
+			case 1:
+				mes "[Explorador]";
+				mes "Necesito Cold Ice, o que caces Ice Titans.";
+				next;
+				switch(select("Reunir objetos:Cazar Ice Titans:Cancelar")) {
+				case 1:
+					switch(select("Tengo algunos Cold Ice:¿Qué necesitabas?")) {
+					case 1:
+						if (countitem(6253) > 24) {
+							mes "[Explorador]";
+							mes "Oye, gracias.";
+							delitem 6253,25; //Cold Ice
+							getexp 420000,300000;
+							close;
+						}
+						else {
+							mes "[Explorador]";
+							mes "Necesito ^FF000025 Cold Ice^000000.";
+							close;
+						}
+					case 2:
+						mes "[Explorador]";
+						mes "Necesito ^FF000025 Cold Ice^000000.";
+						close;
+					}
+				case 2:
+					mes "[Explorador]";
+					mes "¿Cuántos quieres cazar?";
+					next;
+					switch(select("50 Ice Titans:100 Ice Titans:150 Ice Titans")) {
+					case 1:
+						mes "[Explorador]";
+						mes "Vuelve cuando hayas terminado tu tarea y te daré una pequeña recompensa.";
+						setquest 60170;
+						close;
+					case 2:
+						mes "[Explorador]";
+						mes "Vuelve cuando hayas terminado tu tarea y te daré una pequeña recompensa.";
+						setquest 60171;
+						close;
+					case 3:
+						mes "[Explorador]";
+						mes "Vuelve cuando hayas terminado tu tarea y te daré una pequeña recompensa.";
+						setquest 60172;
+						close;
+					}
+				case 3:
+					mes "[Explorador]";
+					mes "Si cambias de opinión, vuelve, por favor.";
+					close;
+				}
+			case 2:
+				mes "[Explorador]";
+				mes "Si cambias de opinión, vuelve, por favor.";
+				close;
+			}
+		}
+		else {
+			mes "[Explorador]";
+			mes "Gracias, pero ya no necesito más ayuda con los Ice Titans.";
+			close;
+		}
+	}
+	else {
+		mes "[Explorador]";
+		mes "Este piso es demasiado peligroso para ti todavía.";
+		close;
+	}
+}

@@ -1,0 +1,205 @@
+//===== rAthena Script =======================================
+//= OzRo Repeatable EXP Quests.
+//===== Description: =========================================
+//= Repeatable EXP Quest (Burning Hearts)
+//============================================================
+
+ve_fild03,329,110,1	script	Minero#Magmaring_Hunt	945,{
+	if (checkquest(60197) != -1) {
+		if (checkquest(60197,HUNTING) != 2 ) {
+			mes "[Minero]";
+			mes "¿Has terminado de cazar los 50 Magmarings?";
+			next;
+			switch(select("Sí:No:Quiero renunciar")) {
+			case 1:
+				mes "[Minero]";
+				mes "Mmm, no creo que hayas cazado 50 todavía...";
+				close;
+			case 2:
+				mes "[Minero]";
+				mes "Recuerda, necesito ayuda para cazar Magmarings, así que ve y caza 50 de ellos.";
+				close;
+			case 3:
+				mes "[Minero]";
+				mes "¿Estás seguro de que quieres dejar de cazar?";
+				mes "Cualquier progreso que hayas hecho se borrará";
+				next;
+				switch(select("Sí:No")) {
+				case 1:
+					mes "[Minero]";
+					mes "Está bien, vuelve aquí si cambias de opinión.";
+					erasequest 60197;
+					close;
+				case 2:
+					mes "[Minero]";
+					mes "Por favor, mata 50 Magmarings.";
+					close;
+				}
+			}
+		}
+		else {
+			mes "[Minero]";
+			mes "Increíble, lo hiciste con rapidez.";
+			getexp 420000,300000;
+			erasequest 60197;
+			close;
+		}
+	}
+	if (checkquest(60198) != -1) {
+		if (checkquest(60198,HUNTING) != 2 ) {
+			mes "[Minero]";
+			mes "¿Has terminado de cazar los 100 Magmarings?";
+			next;
+			switch(select("Sí:No:Quiero renunciar")) {
+			case 1:
+				mes "[Minero]";
+				mes "Mmm, no creo que hayas cazado 100 todavía...";
+				close;
+			case 2:
+				mes "[Minero]";
+				mes "Recuerda, necesito ayuda para cazar Magmarings, así que ve y caza 100 de ellos.";
+				close;
+			case 3:
+				mes "[Minero]";
+				mes "¿Estás seguro de que quieres dejar de cazar?";
+				mes "Cualquier progreso que hayas hecho se borrará";
+				next;
+				switch(select("Sí:No")) {
+				case 1:
+					mes "[Minero]";
+					mes "Está bien, vuelve aquí si cambias de opinión.";
+					erasequest 60198;
+					close;
+				case 2:
+					mes "[Minero]";
+					mes "Por favor, mata 100 Magmarings.";
+					close;
+				}
+			}
+		}
+		else {
+			mes "[Minero]";
+			mes "Increíble, lo hiciste con rapidez.";
+			getexp 420000,300000;
+			getexp 420000,300000;
+			erasequest 60198;
+			close;
+		}
+	}
+	if (checkquest(60199) != -1) {
+		if (checkquest(60199,HUNTING) != 2 ) {
+			mes "[Minero]";
+			mes "¿Ya terminaste de cazar los 150 Magmarings?";
+			next;
+			switch(select("Sí:No:Quiero renunciar")) {
+			case 1:
+				mes "[Minero]";
+				mes "Mmm, no creo que hayas cazado 150 todavía...";
+				close;
+			case 2:
+				mes "[Minero]";
+				mes "Recuerda, necesito ayuda para cazar Magmarings, así que ve y caza 150 de ellos.";
+				close;
+			case 3:
+				mes "[Minero]";
+				mes "¿Estás seguro de que quieres dejar de cazar?";
+				mes "Cualquier progreso que hayas hecho se borrará";
+				next;
+				switch(select("Sí:No")) {
+				case 1:
+					mes "[Minero]";
+					mes "Está bien, vuelve aquí si cambias de opinión.";
+					erasequest 60199;
+					close;
+				case 2:
+					mes "[Minero]";
+					mes "Por favor, mata 150 Magmarings.";
+					close;
+				}
+			}
+		}
+		else {
+			mes "[Minero]";
+			mes "Increíble, lo hiciste con rapidez.";
+			getexp 420000,300000;
+			getexp 420000,300000;
+			getexp 420000,300000;
+			erasequest 60199;
+			close;
+		}
+	}
+	if (BaseLevel > 104) {
+		if (BaseLevel < 121) {
+			mes "[Minero]";
+			mes "Los Magmarings cubren este campo.";
+			next;
+			switch(select("Claro:No")) {
+			case 1:
+				mes "[Minero]";
+				mes "Necesito Burning Hearts, o que caces Magmarings.";
+				next;
+				switch(select("Reunir objetos:Cazar Magmarings:Cancelar")) {
+				case 1:
+					switch(select("Tengo algunos Burning Hearts:¿Qué necesitabas?")) {
+					case 1:
+						if (countitem(7097) > 49) {
+							mes "[Minero]";
+							mes "Oye, gracias.";
+							delitem 7097,50; //Burning Hearts
+							getexp 420000,300000;
+							close;
+						}
+						else {
+							mes "[Minero]";
+							mes "Necesito ^FF000050 Burning Hearts^000000.";
+							close;
+						}
+					case 2:
+						mes "[Minero]";
+						mes "Necesito ^FF000050 Burning Hearts^000000.";
+						close;
+					}
+				case 2:
+					mes "[Minero]";
+					mes "¿Cuántos quieres cazar?";
+					next;
+					switch(select("50 Magmarings:100 Magmarings:150 Magmarings")) {
+					case 1:
+						mes "[Minero]";
+						mes "Vuelve cuando hayas terminado tu tarea y te daré una pequeña recompensa.";
+						setquest 60197;
+						close;
+					case 2:
+						mes "[Minero]";
+						mes "Vuelve cuando hayas terminado tu tarea y te daré una pequeña recompensa.";
+						setquest 60198;
+						close;
+					case 3:
+						mes "[Minero]";
+						mes "Vuelve cuando hayas terminado tu tarea y te daré una pequeña recompensa.";
+						setquest 60199;
+						close;
+					}
+				case 3:
+					mes "[Minero]";
+					mes "Si cambias de opinión, vuelve, por favor.";
+					close;
+				}
+			case 2:
+				mes "[Minero]";
+				mes "Si cambias de opinión, vuelve, por favor.";
+				close;
+			}
+		}
+		else {
+			mes "[Minero]";
+			mes "Gracias, pero ya no necesito más ayuda con los Magmarings.";
+			close;
+		}
+	}
+	else {
+		mes "[Minero]";
+		mes "El calor de este campo te vencería todavía.";
+		close;
+	}
+}
