@@ -9,7 +9,7 @@ En este servidor el refinado es fácil y el equipo se rompe poco, así que el mu
 
 Hoy ningún script ni drop entrega estos IDs.
 
-La vía de obtención de abajo (quest larga por clase, estilo Mirei) queda como primer borrador. El criterio de pruebas, castigo y progreso parcial se está repensando en [24](./24-diseno-quests-pruebas.md).
+La vía de obtención de abajo (quest larga por clase, estilo Mirei) queda como primer borrador. El diseño vigente de los sombreros está en [25](./25-quest-sombreros-clase.md): fabricación en tres etapas, reliquias de dungeon, Materiales de Costura. El marco general está en [24](./24-diseno-quests.md).
 
 ---
 
@@ -41,7 +41,7 @@ Fuera de esta idea:
 | 18794 | Plain Black Magician Hat | En el cliente (Warlock); **no está** en `item_db` |
 | 18795 | Night Sparrow Hat | En el cliente (Wanderer); **no está** en `item_db`. Lyrica pide género mujer |
 
-`5898`, `5899`, `18791` y `18793` hoy se pueden comerciar. El resto de la serie ya viene atado.
+Los doce sombreros de la serie se pueden comerciar. A `5900`–`5907` se les quitó el atado en el `item_db`.
 
 ---
 
@@ -61,19 +61,20 @@ El set de 3 baja 10% el daño de demi-humanos y de jugadores, y suma un bono de 
 
 ## Cómo obtenerlos
 
-Criterio: una pieza por personaje; entrega a `+0`; sin tienda, sin drop suelto, sin gacha, sin viajero ni tickets. El tiempo de juego es el costo.
+El muro es obtener la pieza: sin tienda, sin drop suelto, sin gacha, sin viajero ni tickets. Los sombreros siguen [25](./25-quest-sombreros-clase.md). El set Battle sigue atado y de a una pieza por personaje.
 
-### Sombreros: una quest por clase
+### Sombreros: fabricación en tres etapas
 
-Al estilo de Mirei: caza y materiales del mismo tema, pedido por el NPC de la clase o por un maestro que recorra el oficio.
+El diseño vigente está en [25](./25-quest-sombreros-clase.md). Resumen:
 
-- Gate: job 3rd de esa línea y nv. 100.
-- Un capítulo largo (varios días de farm solo), no un recado de una hora.
-- El material clave no se compra. Si hace falta un drop raro, tasa baja y el resto de la quest sigue pidiendo trabajo, para que el RNG no sea el único muro.
-- Entrega atada al personaje (`getitembound`), también en los cuatro que hoy se comercian.
-- Si el sombrero se pierde, no se vuelve a entregar en caliente: hay que repetir la quest o un recado más corto definido al implementar. Hasta decidir eso, no se reentrega.
+- Gate: job 3rd de esa línea y nv. 100. El sombrerero de Alberta no abre el diálogo por debajo de 100.
+- El personaje fabrica un sombrero inicial, lo mejora a imperfecto y cierra en el ítem original.
+- Las reliquias salen de hablar con NPCs dentro de dungeons sorteados. No son ítems.
+- Materiales de Costura: etc. comerciable, se gasta en cada intento.
+- Se pueden fabricar varios y venderlos. Si se pierde el sombrero, se empieza de nuevo.
+- Un evento no entrega el sombrero.
 
-Un evento semanal **puede** dar un token atado, con tope por cuenta, que acorta un paso de la quest. El token no entrega el sombrero.
+El borrador Mirei (una quest de caza por clase, entrega atada, una pieza) queda sustituido.
 
 ### Set Battle: quest por piezas, más larga que el sombrero
 
@@ -95,13 +96,13 @@ Un evento **no** da piezas del set. Como mucho, un token atado que sustituye un 
 
 | Palanca | Sombreros | Set Battle |
 |---------|-----------|------------|
-| Refine | Muchos saltan en `+7`/`+9`. En OzRo eso se alcanza. El costo es la quest. | Armadura y botas escalan casi todo el tramo. El set completo con refine alto es late. |
-| Piezas | Una. | Tres, y el combo de 3 es el premio. |
-| Comercio | Atar al entregar. | Atar al entregar (hoy las 23 piezas se comercian). |
-| Alts | Quest por personaje. Token de evento, si existe, por cuenta. | Igual. |
-| Atajo | Sin zeny, cash, tickets ni gacha. | Igual. Tampoco las tres piezas de un saque. |
-| Evento diario ([16](./16-eventos-automaticos.md)) | Premio chico o token parcial. | Ni pieza ni set. |
+| Refine | El inicial no se refina. El imperfecto sí. El definitivo es el original, y muchos saltan en `+7`/`+9`. El costo es fabricar y recorrer dungeons. | Armadura y botas escalan casi todo el tramo. El set completo con refine alto es late. |
+| Piezas | Tres etapas. Se pueden fabricar varios. | Tres, y el combo de 3 es el premio. |
+| Comercio | Materiales y sombreros se pueden comerciar. Los doce originales ya no están atados. | Atar al entregar (hoy las 23 piezas se comercian). |
+| Alts | Quest por personaje. | Igual. |
+| Atajo | Sin zeny de tienda, cash, tickets ni gacha. Los materiales sí se pueden comprar a otro jugador. | Sin zeny, cash, tickets ni gacha. Tampoco las tres piezas de un saque. |
+| Evento diario ([16](./16-eventos-automaticos.md)) | Premio chico. No entrega el sombrero. | Ni pieza ni set. |
 
-Con pocos jugadores no hay mercado que frene el precio: el freno es el tiempo y el atado.
+Con pocos jugadores el mercado no frena solo. En los sombreros el freno es el recorrido y el riesgo de fallo. En el set Battle, el tiempo y el atado.
 
 Fuera de alcance por ahora: meter `18794`/`18795` al DB, Cylinder Hairband y el resto de headgear third posterior, y armar los NPC.

@@ -26,7 +26,7 @@ Si una idea crece, se mueve a su propio archivo y se borra de aquí.
 | Piedra que bloquea EXP | Controlar nivel / farmers |
 | Champion mobs → gemas | Encantamiento |
 | Hungry / armas que evolucionan | Reformular si algún día interesa |
-| Sombreros de clase third | Serie `5898`–`5907`, `18791`, `18793` (el 5902 sí; Cylinder Hairband 19125 no). Hoy no hay vía. El refine es fácil, así que obtenerlos tiene que costar. Catálogo en [23](./23-sombreros-clase-y-set-battle.md); pruebas y castigo en [24](./24-diseno-quests-pruebas.md). |
+| Sombreros de clase third | Serie `5898`–`5907`, `18791`, `18793` (el 5902 sí; Cylinder Hairband 19125 no). Hoy no hay vía. Fabricación en tres etapas, dungeons sorteados y Materiales de Costura: [25](./25-quest-sombreros-clase.md). Catálogo en [23](./23-sombreros-clase-y-set-battle.md). |
 | Set Battle third | Armaduras `15075`–`15085`, Cape `20719`, botas `22020`–`22030`. Hoy no hay vía. Quest por piezas, más larga que el sombrero; el set completo no sale de un evento. Detalle en [23](./23-sombreros-clase-y-set-battle.md). |
 
 ---

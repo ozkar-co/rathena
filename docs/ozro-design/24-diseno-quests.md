@@ -644,9 +644,9 @@ Un “no” no siempre invalida una idea. Sí debe quedar registrado como decisi
 
 Este documento es la referencia general para la arquitectura de progresión y la función del contenido. Debe complementarse con documentos específicos:
 
-- [`24-diseno-quests-pruebas.md`](./24-diseno-quests-pruebas.md): familias de gates, castigos, pruebas, herramientas de rAthena, aventuras conversacionales y criterios para retos y recompensas.
 - [`ideas-futuras.md`](./ideas-futuras.md): parking de ideas todavía no priorizadas ni aprobadas.
-- [`23-sombreros-clase-y-set-battle.md`](./23-sombreros-clase-y-set-battle.md): catálogo y dirección de diseño específica para esos equipos.
+- [`23-sombreros-clase-y-set-battle.md`](./23-sombreros-clase-y-set-battle.md): catálogo de sombreros de clase y set Battle.
+- [`25-quest-sombreros-clase.md`](./25-quest-sombreros-clase.md): diseño de la quest de fabricación de sombreros de clase.
 
 Cuando una idea pase de concepto a diseño concreto, debe tener su propia ficha o documento. Actualizar este documento solo cuando cambie un principio general, una regla de progresión o un criterio compartido.
 

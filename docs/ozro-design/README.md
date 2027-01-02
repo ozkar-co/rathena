@@ -31,7 +31,8 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 | [ideas-futuras.md](./ideas-futuras.md) | Parking: fishing, minijuegos web, challenges, etc. |
 | [22-othman-sombreros-quests.md](./22-othman-sombreros-quests.md) | Sombreros sacados del gacha de Othman y candidatos para quests custom |
 | [23-sombreros-clase-y-set-battle.md](./23-sombreros-clase-y-set-battle.md) | Sombreros de clase third y set Battle: obtención difícil porque el refine es fácil |
-| [24-diseno-quests-pruebas.md](./24-diseno-quests-pruebas.md) | Insumo: gates, castigo, pruebas de destreza/texto, capas de ítem. Preguntas abiertas |
+| [24-diseno-quests.md](./24-diseno-quests.md) | Marco de progresión, quests, dungeons, fallo y recompensas |
+| [25-quest-sombreros-clase.md](./25-quest-sombreros-clase.md) | Sombreros de clase: fabricación en tres etapas, pools de dungeon, reliquias de diálogo, Materiales de Costura |
 
 ## Reglas
 
