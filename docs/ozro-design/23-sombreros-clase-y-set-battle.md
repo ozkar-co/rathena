@@ -70,7 +70,7 @@ El diseño vigente está en [25](./25-quest-sombreros-clase.md). Resumen:
 - Gate: job 3rd de esa línea y nv. 100. El sombrerero de Alberta no abre el diálogo por debajo de 100.
 - El personaje fabrica un sombrero inicial, lo mejora a imperfecto y cierra en el ítem original.
 - Las reliquias salen de hablar con NPCs dentro de dungeons sorteados. No son ítems.
-- Materiales de Costura: etc. comerciable, se gasta en cada intento.
+- Materiales de Costura: etc. comerciable, se gasta en cada intento. El común cuesta 100.000z; el avanzado, 200.000z.
 - Se pueden fabricar varios y venderlos. Si se pierde el sombrero, se empieza de nuevo.
 - Un evento no entrega el sombrero.
 

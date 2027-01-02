@@ -12,7 +12,7 @@ Diseñar una vía de obtención para los sombreros de clase third que convierta 
 
 El sombrerero enseña al personaje a hacer un sombrero que resuene con su alma. El jugador no recibe el sombrero definitivo como premio de una quest, tienda, drop o gacha. Fabrica una pieza inicial, recorre dungeons para reunir reliquias y mejora el sombrero con materiales de costura.
 
-La dificultad está en recorrer el contenido y reunir lo pedido. No hay prueba final independiente.
+La dificultad está en recorrer el contenido, reunir lo pedido y repetir bien el oficio. No hay prueba final independiente.
 
 La quest es individual, por personaje.
 
@@ -70,13 +70,13 @@ Un solo NPC para todas las clases: el sombrerero que ya está en Alberta (`alber
 
 Hoy ese NPC compra sombreros del gacha. La quest de clase se suma a ese diálogo, sin reemplazar la compra.
 
-Ruta de lore: el sombrerero le enseña al personaje a hacer un sombrero que resuene con su alma. El sombrerero guía, pide las reliquias y hace la incrustación. El personaje reúne materiales y recorre los dungeons.
+Ruta de lore: el sombrerero le enseña al personaje a hacer un sombrero que resuene con su alma. Cada fabricación o incrustación es un diálogo: él explica los pasos, el personaje los repite. El sombrerero guía, pide las reliquias y hace el trabajo. El personaje reúne materiales y recorre los dungeons.
 
 ### Fabricante de materiales
 
 Está en **Hugel**. Es un artesano / talabartero: prepara cuero y otros restos de monstruo para oficios. Trabaja pieles, plumas, escamas y lo mismo de ese tipo.
 
-Fabrica los **Materiales de Costura**. El curtido forma parte de esa receta: el personaje lleva las materias primas y el NPC entrega el kit ya armado. No hay una cadena aparte de subrecetas.
+Fabrica los **Materiales de Costura**. El curtido forma parte de esa receta: el personaje lleva las materias primas y el zeny, y el NPC entrega el kit ya armado.
 
 El nombre, el sprite y la coordenada exacta en Hugel quedan por elegir. No se implementa todavía.
 
@@ -88,127 +88,116 @@ Puede haber dos, en sitios distintos del mismo dungeon. Eso no se anuncia: sirve
 
 El NPC habla, hace un par de preguntas y comparte la reliquia, la bendición, el alma o lo que el lore de ese lugar pida. No entrega un objeto. El personaje recibe un diálogo y una actualización de la ventana de quests.
 
-Basta con poder entrar al dungeon. La quest de acceso oficial, la llave o el permiso no son requisito de esta ruta, salvo que sin ellos el mapa no se pueda pisar.
+Basta con poder entrar al dungeon. Si el mapa está cerrado por quest, llave o permiso, hay que poder pisarlo. La quest de acceso no se pide como trámite extra de esta ruta.
 
 ## 5. Materiales de Costura
 
-El kit ya no es una herramienta reusable. Se llama **Materiales de Costura**. Es un etc. Se gasta en cada intento: fabricar el inicial, incrustar la primera mejora e incrustar la definitiva.
+Es un etc. Se gasta en cada intento: fabricar el inicial, incrustar la primera mejora e incrustar la definitiva.
 
 Hay dos tipos:
 
-| Tipo | Uso |
-|---|---|
-| Común | Sombrero inicial y paso a imperfecto |
-| Avanzado | Paso a definitivo |
+| Tipo | Uso | Zeny del artesano |
+|---|---|---|
+| Común | Sombrero inicial y paso a imperfecto | 100.000 |
+| Avanzado | Paso a definitivo | 200.000 |
 
 Se pueden fabricar varios. Se pueden comerciar.
 
-El curtido lo hace el artesano de Hugel, dentro de la receta del kit. No es una cadena aparte de subrecetas.
+El curtido lo hace el artesano de Hugel, dentro de la receta del kit.
 
 No se usan accesorios temporales de drop para este sistema.
 
 ### Criterio de la receta
 
-El personaje de nivel 100 que empieza esto todavía tiene poco equipo. En OzRo los drops comunes van a 5x y los monstruos tienen el doble de HP. Una receta de pieles de lobo o de Savage se llena casi sola: en este servidor esas pieles caen siempre. El muro tiene que estar en materiales que, con el 5x, sigan sin caer en cada kill, en mapas abiertos o dungeons que un 100 mal equipado pueda aguantar.
+El personaje de nivel 100 que empieza esto todavía tiene poco equipo. En OzRo los drops comunes van a 5x y los monstruos tienen el doble de HP.
 
-Objetivo de tiempo, a ojo, para ese personaje:
+Animal Skin entra en cantidad alta a propósito: en este servidor cae siempre de Wolf, Roween y otros. Cien pieles son cien kills, un tramo molesto y simple. El resto de la receta pide materiales que, con el 5x, siguen sin caer en cada kill.
 
-- Kit común: unas 2 horas la primera vez, contando viaje entre mapas.
-- Kit avanzado: unas 3 horas. Duele si falla el paso a definitivo, y aun así se puede repetir en otra sesión.
-- Un reintento no debería pedir otra tarde entera si ya conoce los mapas.
+### Materiales de Costura comunes
 
-Las cantidades de abajo son **propuesta**. No están cerradas.
+| Material | Id | Cant. | De dónde sale |
+|---|---|---|---|
+| Animal Skin | 919 | 100 | Wolf, Roween y otros que sueltan piel |
+| Antelope Skin | 7107 | 35 | Goat, campos de Juno |
+| Anolian Skin | 7003 | 25 | Alligator, `cmd_fild03` |
+| Snake Scale | 926 | 20 | Anacondaq, campos de Rachel |
+| Zeny | — | 100.000 | Artesano de Hugel |
 
-### Propuesta: Materiales de Costura comunes
+### Materiales de Costura avanzados
 
-| Material | Id | Cant. | De dónde sale | Drop OzRo | Kills aprox. |
-|---|---|---|---|---|---|
-| Antelope Skin | 7107 | 35 | Goat, campos de Juno | 62.5% | ~56 |
-| Anolian Skin | 7003 | 25 | Alligator, `cmd_fild03` | 50% | ~50 |
-| Snake Scale | 926 | 20 | Anacondaq, campos de Rachel | 37.5% | ~53 |
+| Material | Id | Cant. | De dónde sale |
+|---|---|---|---|
+| Animal Skin | 919 | 100 | Wolf, Roween y otros que sueltan piel |
+| Soft Silk | 7166 | 35 | Evil Nymph, `gon_dun03` |
+| Soft Feather | 7063 | 25 | Owl Duke: Glast Heim, Clock Tower con llave, Thanatos |
+| Dragon Scale | 1036 | 20 | Novus, campos de Hugel y orilla del Abismo |
+| Zeny | — | 200.000 | Artesano de Hugel |
 
-Tres mapas abiertos. Ninguno pide quest. El Anacondaq es el tramo más pesado para un 100 con poco equipo: nivel 100 y HP alto con el doble del servidor. Si ese tramo resulta demasiado, se baja a 15 escamas antes de tocar los otros dos.
+La seda va en 35 porque el drop es el más alto de los tres materiales duros. La escama de dragón va en 20 porque cae poco y el mapa está al lado del artesano.
 
-Zeny del curtido: pendiente. Un costo chico, del orden de unos miles, alcanza para que no sea solo drop.
-
-### Propuesta: Materiales de Costura avanzados
-
-| Material | Id | Cant. | De dónde sale | Drop OzRo | Kills aprox. |
-|---|---|---|---|---|---|
-| Dragon Scale | 1036 | 15 | Novus, campos de Hugel y orilla del Abismo | 14.8% | ~101 |
-| Soft Feather | 7063 | 12 | Owl Duke: Glast Heim (`gl_cas01`), Clock Tower con llave, Thanatos | 37.5% | ~32 |
-| Soft Silk | 7166 | 12 | Evil Nymph, `gon_dun03` | 34.5% | ~35 |
-
-La escama de dragón es el cuello de botella y queda al lado del artesano. El jugador puede farmear en Hugel sin otra quest. Owl Duke y Evil Nymph piden entrar a contenido más duro, sin pedir la reliquia de esos dungeons: son solo materia prima.
-
-No usar Ferus ni Acidus del Abismo para el kit. Esos mapas piden la columna y un 100 mal equipado no los limpia bien.
-
-Tampoco usar drops que en OzRo ya caen al 100% (Animal Skin de Wolf, Mane de Savage, Soft Feather de Cendrawasih). Subir la cantidad de esos solo alarga el clic.
-
-### Lo que el kit no debe pedir
-
-- Drops de MVP.
-- Materiales de tienda como único muro.
-- Cantidades de 80 o 100 de un drop que ya cae siempre.
-- Mapas que un third 100 con equipo pobre no pueda recorrer, aunque sea lento.
+No usar Ferus ni Acidus del Abismo para el kit.
 
 ## 6. Dungeons y reliquias
 
 Las reliquias no son ítems. Son diálogo y quest log.
 
-La ruta usa los dungeons con lore usable de la lista anterior y también dungeons que no piden quest de acceso, si son lejanos o retadores. Biolaboratorio de Lighthalzen sigue fuera: el lugar habla de experimentos, no de oficio de sombrero.
+Un dungeon entra solo si su historia puede explicar lo que el NPC comparte. Biolaboratorio de Lighthalzen sigue fuera.
 
-### Pools
+Los pools de abajo son propuesta. Fácil: un third 100 con poco equipo puede entrar y salir. Difícil: lejos, cerrado, o con monstruos que ya pegan de verdad.
 
-Hay dos pools: **fáciles** y **difíciles**.
+Clock Tower se parte en dos: los pisos abiertos van a fácil; la zona de la llave va a difícil.
 
-| Pool | Quién entra | Estado |
-|---|---|---|
-| Difícil | Lejanos o retadores: Ice Cave, Brasilis, Clock Tower en la parte que pide la llave, Glast Heim, Gonryou, Juperos, Lou Yang, y el mismo criterio para el resto | Parcial. Falta cerrar la lista |
-| Difícil o fácil | Rachel, Kiel, Moscovia, Nameless, Amatsu, Lago del Abismo, Thanatos | Entran a la ruta. Falta asignar pool |
-| Fácil | Dungeons más cercanos o menos duros, con lore de reliquia | Lista por armar |
+### Pool fácil
 
-Clock Tower, en esta ruta, es la zona que pide `Key of Clock Tower` / `Key of Underground` (`c_tower4` y `alde_dun04`), no el piso abierto de la torre.
+| Lugar | Mapas | Reliquia | NPC | Por qué encaja |
+|---|---|---|---|---|
+| Cueva de Payon | `pay_dun00`–`pay_dun03` | Un nombre dicho en voz baja | Un espíritu que todavía ronda el osario | El sombrero tiene que recordar a quién pertenece. En Payon los muertos no terminan de irse. |
+| Esfinge | `in_sphinx1`–`in_sphinx5` | La respuesta que no se anota | Un sacerdote o una esfinge menor | El oficio pide memoria. Quien cose un sombrero de alma tiene que guardar lo que oyó. |
+| Pirámide | `moc_pryd01`–`moc_pryd04` | Un pliegue de lino funerario | Un saqueador arrepentido o un guardia de tumba | El lino cubría a alguien. El sombrero también cubre y nombra. |
+| Byalan | `iz_dun00`–`iz_dun02` | El rumor de la marea | Un buzo o una marina varada | El agua gasta la tela y la vuelve a dejar. Sirve para asentar la primera forma. |
+| Mazmorra orca | `orcsdun01`–`orcsdun02` | Una marca de clan | Un orco viejo o un herrero cautivo | Los orcos marcan lo que es suyo. El sombrero de clase también marca un oficio. |
+| Torre de Geffen | `gef_dun00`–`gef_dun01` | Un resto de conjuro que aún zumba | Un aprendiz o un mago escondido | Geffen vive de magia mal cerrada. Un hilo así despierta la pieza inicial. |
+| Torre del Reloj, pisos abiertos | `c_tower1`–`c_tower3`, `alde_dun01` | El tictac que no se oye arriba | Un aprendiz relojero o un maniquí | El sombrero tiene que latir al mismo tiempo que quien lo lleva. |
+| Mina de Einbroch | `ein_dun01` | Hollín de un turno entero | Un minero o un Pitman que aún habla | Einbroch entiende de oficio sucio. El hollín prueba que la pieza se trabajó. |
+| Santuario de Ayothaya | `ayo_dun01` | Una hoja del laberinto | Un monje o un Leaf Cat manso | El santuario pide respeto al entrar. El sombrero se hace igual: sin prisa. |
+| Foso de Mjolnir | `mjo_dun01`–`mjo_dun02` | Una veta tibia | Un minero perdido | Bajo la montaña el metal guarda calor. El sombrero también tiene que guardar algo. |
+| Barco hundido | `treasure01`–`treasure02` | El último rumbo | Un marinero ahogado o un pirata | Alberta vive del mar. Un rumbo sirve para que el sombrero sepa volver a su dueño. |
+| Isla Tortuga | `tur_dun01` | Un año de caparazón | Un ermitaño o un soldado de la isla | La isla crece despacio. El imperfecto también es una pieza a medio crecer. |
 
-La asignación fácil/difícil de cada dungeon queda pendiente. Un dungeon entra solo si su historia puede explicar la reliquia.
+### Pool difícil
+
+| Lugar | Mapas | Reliquia | NPC | Por qué encaja |
+|---|---|---|---|---|
+| Cueva de hielo | `ice_dun01`–`ice_dun03` | Un silencio que no se derrite | Un Siroma o un explorador helado | El frío detiene el tiempo. Un sombrero así no se deforma con el uso. |
+| Cascada de Brasilis | `bra_dun01`–`bra_dun02` | El agua que no moja la tela | Un guía o un espíritu del río | Brasilis esconde el interior detrás del agua. El sombrero definitivo también esconde su oficio. |
+| Torre del Reloj, zona de llave | `c_tower4`, `alde_dun04` | Una hora que nadie dio | El portero de adentro o un administrador | Hace falta la llave para pisar el mapa. Ahí el tiempo se guarda, no se mira. |
+| Glast Heim | `glast_01`, `gl_cas01`, `gl_knt01` | Un juramento de caballero | Un caballero o un criado que no murió del todo | Glast Heim es lealtad rota. El sombrero de clase es un juramento de oficio. |
+| Santuario de Gonryun | `gon_dun01`–`gon_dun03` | Un hilo del sello | Una sacerdotisa o una ninfa que ya no obedece | Gonryun sella lo que no debe salir. El hilo cierra la pieza. |
+| Juperos | `jupe_core`, `juperos_01` | Una orden que la máquina aún espera | Un robot o un investigador | Juperos obedece una voz que ya no está. El sombrero tiene que obedecer al alma. |
+| Cueva de Louyang | `lou_dun01`–`lou_dun03` | El sello de un rey dormido | Un monje o un soldado de terracota | Louyang guarda un linaje. El sombrero guarda una línea de job. |
+| Torre de Thanatos | `tha_t01`–`tha_t05` | Un peso de memoria | Un recuerdo o un encargado de piso | Thanatos junta dolor y destino. Encaja con cerrar el sombrero. |
+| Lago del Abismo | `abyss_01` | Una escama que el lago no devolvió | Un Ferus herido o un vigía de Hugel | El acceso ya es un rito. Lo que el lago guarda puede terminar una pieza. |
+| Santuario de Rachel | `ra_san01`–`ra_san04` | Una bendición de tela sagrada | Un sacerdote o un fiel atrapado | El sombrero se consagra al cerrarse. |
+| Fábrica de Kiel | `kh_dun01`–`kh_dun02` | Un molde hecho a mano | Un robot o un técnico | Kiel es fábrica y oficio. Un molde enseña la forma final. |
+| Abadía de Nameless | `abbey01`–`abbey02` | Un voto de silencio | Una monja o un monje | La abadía pide un voto. El sombrero pide lo mismo: no presumir el oficio. |
+| Palacio de Amatsu | `ama_dun01`–`ama_dun03` | Un hilo de muñeca Miyabi | Una muñeca o un sirviente | Amatsu es papel, tela y oficio. Un hilo del palacio termina una prenda. |
+| Bosque de Moscovia | `mosk_dun01`–`mosk_dun02` | Un rito de piel y madera | Un cazador o un espíritu del bosque | Moscovia habla de rito, no de laboratorio. |
+| Mazmorra de magma | `mag_dun01`–`mag_dun02` | Una brasa que no quema la tela | Un herrero o un Deleter manso | El fuego prueba la pieza. Si aguanta, puede ser definitiva. |
+| Volcán de Thor | `thor_v01`–`thor_v02` | Un juramento de fuego | Un enano o un vigilante | Thor pide prueba. El paso a definitivo también. |
+| Templo de Odin | `odin_tem01` | Una pluma que no es de este mundo | Un Skeggiold o un cuervo | Odin mira desde arriba. Una pluma así corona el trabajo. |
+
+Las dos preguntas de cada NPC quedan por escribir. Tienen que salir del lore de esa fila.
 
 ### Sorteo por intento
-
-Cada vez que el personaje va a mejorar el sombrero, se sortean dungeons:
 
 | Paso | Sorteo |
 |---|---|
 | Inicial → Imperfecto | 2 fáciles y 1 difícil, al azar |
 | Imperfecto → Definitivo | 3 difíciles, al azar |
 
-En el paso a definitivo hay que traer **al menos una** reliquia de esos tres. Bonus interno, no se dice: cuantas más reliquias lleve, mayor chance de éxito.
-
-El mínimo de reliquias del primer paso no quedó dicho. Mientras no se decida otra cosa, se usa la misma regla: al menos una de las tres, y más reliquias suben la chance. Eso es lectura de diseño, no una frase del usuario.
+En ambos pasos hay que traer **al menos una** reliquia de los tres dungeons sorteados. Bonus interno, no se dice: cuantas más reliquias lleve, mayor chance de éxito.
 
 Tras un fallo hay que conseguir reliquias nuevas. Las marcas de quest de ese intento se limpian.
-
-El sorteo de dungeons es lo único que cambia entre intentos, además del sombrero de la clase.
-
-### Lore de candidatos ya mirados
-
-| Lugar | Acceso en OzRo | Por qué puede dar una reliquia |
-|---|---|---|
-| Santuario de Rachel | Quest del templo; llave pequeña y puerta del suelo santo | Tela, sello o resto de un recinto sagrado |
-| Academia de Kiel | Quest de Kiel Hyre; fábrica | Oficio, mecanismos, un objeto hecho a mano |
-| Moscovia | Quest de Moscovia; bosque y cueva | Piel, amuleto o resto de un rito del bosque |
-| Isla Nameless | Quest de acceso a la isla y al monasterio | Tela o reliquia de un monasterio |
-| Calabozo de Amatsu | Permiso del señor; puerta de Jyuro | Hilo, papel ritual o resto de las muñecas Miyabi |
-| Lago del Abismo | Columna en Hugel | Escama, fragmento o algo que el lago guardó |
-| Torre de Thanatos | Gatei, cuota y pisos altos | Piedra de encanto o resto de esa magia |
-| Ice Cave | Entrada abierta, lejos | Hielo, silencio, un resto del frío |
-| Brasilis | Viaje a Brasilis | Reliquia de la cascada o del interior |
-| Clock Tower (llave) | Llave del piso alto o del sótano | Engranaje, tiempo, un resto del mecanismo |
-| Glast Heim | Entrada abierta, contenido duro | Reliquia de la abadía o de los caballeros |
-| Gonryou | Viaje | Reliquia del palacio o del sello |
-| Juperos | Viaje, robots | Pieza o memoria de la máquina |
-| Lou Yang | Viaje | Reliquia del interior o del sello |
-
-El nombre concreto de cada reliquia, el NPC y sus preguntas quedan por escribir.
 
 ### Lo que oye el jugador
 
@@ -218,7 +207,23 @@ Puede advertir en el mundo: el hilo puede ceder, la reliquia a veces se resiste.
 
 Tampoco se le dice que puede reintentar apenas junte otra vez los materiales. Simplemente puede.
 
-## 7. Flujo
+Tampoco se le dice cuántos errores tolera el sombrerero.
+
+## 7. El oficio: explicar y repetir
+
+Cada fabricación o incrustación ocurre en diálogo con el sombrerero.
+
+1. El sombrerero explica los pasos, en orden, con lenguaje de oficio.
+2. El personaje tiene que repetir esos pasos, también en diálogo, eligiendo qué va primero, qué va después, cómo se tensa el hilo, cuándo se asienta la reliquia.
+3. Hay tolerancia: un error se puede corregir. El sombrerero lo marca en el mundo (“así no, vuelve a tensar”) sin hablar de chances.
+4. Cuantas más equivocaciones, mayor la probabilidad de fallo.
+5. Si el intento falla, el siguiente vuelve a ser explicar y repetir.
+
+Los pasos cambian según la etapa. El inicial enseña el oficio. Las incrustaciones reutilizan esos pasos y suman la reliquia.
+
+El diálogo concreto se escribe al implementar. Esta sección fija la regla.
+
+## 8. Flujo
 
 ```text
 Nivel 100 + job third
@@ -227,70 +232,113 @@ Nivel 100 + job third
 Hablar con el sombrerero ("háblame de tu arte")
         |
         v
-Fabricar Materiales de Costura comunes
+Artesano de Hugel: Materiales de Costura comunes (100.000z)
         |
         v
-Fabricar sombrero inicial
+Sombrerero explica el oficio; el personaje repite
+        |
+        +-- éxito --> Sombrero inicial
+        +-- fallo --> se pierden los materiales; no hay sombrero
         |
         v
 Sorteo: 2 dungeons fáciles + 1 difícil
         |
         v
-Entrar, hablar con el NPC del dungeon, anotar la reliquia
+Al menos una reliquia (más reliquias, más chance; no se dice)
         |
         v
-Incrustar con materiales comunes
+Materiales comunes otra vez + diálogo de incrustar
         |
         +-- éxito --> Imperfecto
-        +-- fallo normal --> se pierden reliquias y materiales; el inicial sigue
+        +-- fallo normal --> inicial sigue; reliquias y materiales se pierden
         +-- catastrófico --> se pierde el sombrero inicial
         |
         v
 Sorteo: 3 dungeons difíciles
         |
         v
-Traer al menos una reliquia (más reliquias, más chance; no se dice)
+Al menos una reliquia
         |
         v
-Incrustar con materiales avanzados
+Materiales avanzados (200.000z) + diálogo de incrustar
         |
         +-- éxito --> Definitivo (ítem original)
-        +-- fallo --> reliquias nuevas; ver sección 8
+        +-- fallo normal --> imperfecto sigue
+        +-- catastrófico --> vuelve al inicial
 ```
 
-Si el sombrero se pierde, se vende o se quiere otro, se habla otra vez con el sombrerero y se empieza el mismo flujo. No hay reentrega. Un personaje puede fabricar todos los que quiera. Los sombreros se pueden vender.
+Si el sombrero se pierde, se vende o se quiere otro, se habla otra vez con el sombrerero y se empieza el mismo flujo. Un personaje puede fabricar todos los que quiera. Los sombreros se pueden vender.
 
-## 8. Fallos
+## 9. Chances propuestas
 
-Dos resultados:
+Números internos. No van al diálogo.
 
-- **Fallo normal:** el sombrero conserva su etapa. Se pierden la reliquia (las marcas de quest de ese intento) y los Materiales de Costura.
-- **Fallo catastrófico:** muy poco frecuente.
+Hay tolerancia de **un** error. El primero no baja la chance. Desde el segundo, cada error resta.
+
+### Chance de éxito, con 0 o 1 error y una sola reliquia
+
+| Intento | Éxito |
+|---|---|
+| Fabricar inicial | 80% |
+| Inicial → Imperfecto | 65% |
+| Imperfecto → Definitivo | 50% |
+
+### Reliquias extra
+
+| Reliquias traídas | Suma al éxito |
+|---|---|
+| 1 | +0 |
+| 2 | +10 |
+| 3 | +20 |
+
+Tope de éxito: 90%. Aunque traiga las tres y no se equivoque, puede fallar.
+
+### Errores al repetir
+
+| Errores | Efecto |
+|---|---|
+| 0 | Chance de la tabla |
+| 1 | Igual: entra en la tolerancia |
+| 2 | −15 |
+| 3 | −30 |
+| 4 o más | El intento falla |
+
+### Catastrófico
+
+Solo existe cuando ya hay sombrero.
+
+| Intento | Si el intento falla, chance de que sea catastrófico |
+|---|---|
+| Fabricar inicial | 0. El fallo pierde materiales. |
+| Inicial → Imperfecto | 8%. Se pierde el sombrero inicial. |
+| Imperfecto → Definitivo | 8%. Vuelve al inicial. |
+
+Un catastrófico del paso a definitivo se lleva el refine del imperfecto.
+
+Siempre que se falla hay que conseguir reliquias nuevas, salvo el fallo del inicial, que todavía no pide reliquia.
+
+No hay tope diario.
+
+## 10. Fallos, qué se pierde
 
 | Operación | Fallo normal | Fallo catastrófico |
 |---|---|---|
-| Fabricar inicial | Pendiente si la primera fabricación puede fallar | No aplica como pérdida de sombrero previo |
-| Inicial → Imperfecto | Conserva el inicial. Pierde reliquias y materiales | Se pierde el sombrero inicial |
-| Imperfecto → Definitivo | Conserva el imperfecto. Pierde reliquias y materiales | El diseño anterior decía volver una etapa. Esta ronda no lo reconfirmó |
-
-Siempre que se falla hay que conseguir una reliquia nueva.
-
-No hay tope diario. Se reintenta cuando hay materiales otra vez. Eso no se anuncia.
+| Fabricar inicial | No hay sombrero. Se pierden los Materiales de Costura comunes. | No aplica |
+| Inicial → Imperfecto | Conserva el inicial. Pierde reliquias y materiales comunes. | Se pierde el sombrero inicial |
+| Imperfecto → Definitivo | Conserva el imperfecto. Pierde reliquias y materiales avanzados. | Vuelve al inicial |
 
 El NPC advierte el riesgo con lenguaje de oficio, sin porcentajes.
 
-El refine del imperfecto se pierde si un catastrófico destruye o baja esa pieza. No hay cartas en inicial ni en imperfecto.
-
-## 9. Comercio, pérdida y varios sombreros
+## 11. Comercio, pérdida y varios sombreros
 
 - Materiales de Costura: se fabrican varios y se comercian.
 - Sombreros fabricados: se pueden vender. Un personaje puede tener o hacer más de uno.
-- Perder el sombrero equivale a fabricar uno nuevo: hablar con el sombrerero y repetir el flujo.
+- Perder el sombrero equivale a fabricar uno nuevo.
 - Completar la quest con un personaje no desbloquea el sombrero de otro.
 
-Los doce originales (`5898`–`5907`, `18791`, `18793`) ya no tienen restricción de comercio en el `item_db`. El definitivo es ese ítem, y se puede vender. Inicial e imperfecto, cuando existan, también se podrán vender.
+Los doce originales (`5898`–`5907`, `18791`, `18793`) ya no tienen restricción de comercio en el `item_db`. Inicial e imperfecto, cuando existan, también se podrán vender.
 
-## 10. Alcance por personaje
+## 12. Alcance por personaje
 
 - Cada personaje inicia y desarrolla su fabricación.
 - Materiales, reliquias de quest log y etapa pertenecen a ese personaje.
@@ -298,61 +346,53 @@ Los doce originales (`5898`–`5907`, `18791`, `18793`) ya no tienen restricció
 - No se comparte el progreso de fabricación en la cuenta.
 - El acceso a un dungeon, si otro personaje de la cuenta ya lo abrió, no se exige de nuevo: basta poder entrar.
 
-## 11. Reglas de diseño
+## 13. Reglas de diseño
 
-1. La dificultad es recorrer dungeons y reunir materiales, no una rutina de kills.
+1. La dificultad es recorrer dungeons, reunir materiales y repetir el oficio.
 2. Basta poder entrar al dungeon. La reliquia sale de hablar con un NPC de adentro.
 3. La reliquia es diálogo y quest log, no un objeto.
 4. Un solo sombrerero enseña a hacer un sombrero que resuene con el alma.
-5. Materiales de Costura: etc., se gasta en cada intento, dos tipos.
-6. Todos siguen la misma ruta. Varía el sombrero y el sorteo de dungeons.
-7. No hay prueba final.
-8. El fallo normal conserva la etapa y pierde reliquias y materiales.
-9. El catastrófico del paso inicial destruye el sombrero inicial.
-10. Inicial: sin refine y sin slot. Imperfecto: refine, sin slot. Definitivo: ítem original.
-11. Perder el sombrero o querer otro es empezar de nuevo.
-12. Se puede vender. Se pueden fabricar varios.
-13. Nivel 100 desde el primer diálogo.
-14. Un dungeon entra solo si su lore explica la reliquia.
-15. Al jugador se le habla del mundo. Chances, pools y bonus secreto quedan fuera del diálogo.
+5. El sombrerero explica, el personaje repite. Más errores, más fallo.
+6. Materiales de Costura: etc., se gasta en cada intento, dos tipos.
+7. Todos siguen la misma ruta. Varía el sombrero y el sorteo de dungeons.
+8. Ambos pasos de mejora piden al menos una reliquia.
+9. El inicial puede fallar. El fallo pierde los materiales.
+10. El catastrófico del paso inicial destruye el sombrero inicial.
+11. Inicial: sin refine y sin slot. Imperfecto: refine, sin slot. Definitivo: ítem original.
+12. Perder el sombrero o querer otro es empezar de nuevo.
+13. Se puede vender. Se pueden fabricar varios.
+14. Nivel 100 desde el primer diálogo.
+15. Un dungeon entra solo si su lore explica la reliquia.
+16. Al jugador se le habla del mundo. Chances, pools y bonus secreto quedan fuera del diálogo.
 
-## 12. Pendiente antes de implementar
+## 14. Pendiente antes de implementar
 
 ### Recetas y NPCs
 
 - Nombre, sprite y coordenada del artesano en Hugel.
-- Cerrar o ajustar la receta propuesta de materiales comunes y avanzados.
-- Zeny del curtido.
-- Si la primera fabricación del sombrero puede fallar.
-- Diálogo de “háblame de tu arte” y el resto de la guía del sombrerero.
+- Diálogo de “háblame de tu arte”.
+- Los pasos de cada etapa y las opciones para repetirlos.
 - Diálogo del artesano.
 
 ### Dungeons
 
-- Lista cerrada del pool fácil.
-- Lista cerrada del pool difícil, más allá de los ejemplos dados.
-- Pool de Rachel, Kiel, Moscovia, Nameless, Amatsu, Abismo y Thanatos.
-- Nombre de cada reliquia, NPC (o pareja de NPCs) y las dos preguntas.
-- Mínimo de reliquias en el paso a imperfecto, si no se usa la misma regla que el definitivo.
-- Fórmula interna del bonus por reliquias extra.
-- Probabilidades de fallo normal y catastrófico.
+- Cerrar o ajustar los pools propuestos.
+- Las dos preguntas de cada NPC de dungeon.
+- Ajustar las chances si el diálogo resulta demasiado duro o demasiado blando.
 
 ### Etapas e ítems
 
 - Efectos exactos de inicial e imperfecto para los doce sombreros.
 - IDs custom de inicial e imperfecto, comerciables.
-- Fallo catastrófico del paso a definitivo.
 - Transferencia de refine al crear el original.
 - Inventario lleno, desconexión y pérdida o duplicado.
 
-## 13. Resumen
+## 15. Resumen
 
 La quest es una fabricación individual en tres etapas: **Inicial → Imperfecto → Definitivo.**
 
-A nivel 100 el sombrerero de Alberta enseña a hacer un sombrero que resuene con el alma. El artesano de Hugel fabrica los Materiales de Costura. El personaje crea el sombrero inicial y recorre dungeons sorteados. Adentro habla con un NPC del lugar y anota la reliquia en el quest log. Luego incrusta.
+A nivel 100 el sombrerero de Alberta enseña a hacer un sombrero que resuene con el alma. El artesano de Hugel fabrica los Materiales de Costura: 100.000z el común, 200.000z el avanzado. Cada intento es un diálogo: el sombrerero explica, el personaje repite. Un error se tolera. Más errores suben el fallo. El inicial puede fallar.
 
-La primera mejora sortea dos dungeons fáciles y uno difícil. El paso a definitivo sortea tres difíciles y pide al menos una reliquia. Más reliquias ayudan, y eso no se dice.
+Las mejoras sortean dungeons. Hace falta al menos una reliquia. Más reliquias ayudan, y eso no se dice.
 
 El inicial da un efecto chico, sin refine ni slot. El imperfecto da casi todo, se refina y no tiene slot. El definitivo es el ítem original.
-
-Un fallo normal pierde reliquias y materiales. Un catastrófico al mejorar el inicial pierde el sombrero. Se puede reintentar al juntar materiales, fabricar varios y venderlos. Si se pierde el sombrero, se empieza de nuevo.

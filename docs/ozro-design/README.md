@@ -32,7 +32,7 @@ Cuando no quede nada pendiente, **esta carpeta desaparece**.
 | [22-othman-sombreros-quests.md](./22-othman-sombreros-quests.md) | Sombreros sacados del gacha de Othman y candidatos para quests custom |
 | [23-sombreros-clase-y-set-battle.md](./23-sombreros-clase-y-set-battle.md) | Sombreros de clase third y set Battle: obtención difícil porque el refine es fácil |
 | [24-diseno-quests.md](./24-diseno-quests.md) | Marco de progresión, quests, dungeons, fallo y recompensas |
-| [25-quest-sombreros-clase.md](./25-quest-sombreros-clase.md) | Sombreros de clase: fabricación en tres etapas, pools de dungeon, reliquias de diálogo, Materiales de Costura |
+| [25-quest-sombreros-clase.md](./25-quest-sombreros-clase.md) | Sombreros de clase: fabricación, pools de dungeon, reliquias de diálogo, Materiales de Costura y chances |
 
 ## Reglas
 
