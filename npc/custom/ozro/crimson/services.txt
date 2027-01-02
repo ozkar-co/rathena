@@ -131,9 +131,14 @@ function	script	F_CrimsonBreak	{
 		end;
 	}
 	.@got = 0;
+	.@extra = 0;
 	for (.@i = 0; .@i < .@cnt; .@i++) {
-		if (callfunc("F_CrimsonTake", .@idx[.@i], .@id[.@i]))
+		if (callfunc("F_CrimsonTake", .@idx[.@i], .@id[.@i])) {
 			.@got += .@id[.@i] == 18130 ? 2 : 1;
+			// 5% por arma rota, sin avisar.
+			if (rand(100) < 5)
+				.@extra++;
+		}
 	}
 	if (!.@got) {
 		mes "[Marcus]";
@@ -142,7 +147,9 @@ function	script	F_CrimsonBreak	{
 		cutin "",255;
 		end;
 	}
-	getitem 35016, .@got;
+	if (.@extra && !checkweight(35016, .@got + .@extra))
+		.@extra = 0;
+	getitem 35016, .@got + .@extra;
 	mes "[Marcus]";
 	mes "Listo. Toma los fragmentos.";
 	close2;
