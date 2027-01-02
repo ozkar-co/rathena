@@ -1,7 +1,7 @@
 # Sombreros de clase: fabricación y evolución
 
 **Estado:** diseño en curso. No implementado.  
-**Fecha:** 2027-01-01  
+**Fecha:** 2027-01-02  
 **Relacionado con:** [23-sombreros-clase-y-set-battle.md](./23-sombreros-clase-y-set-battle.md), [24-diseno-quests.md](./24-diseno-quests.md)
 
 ---
@@ -187,6 +187,53 @@ Clock Tower se parte en dos: los pisos abiertos van a fácil; la zona de la llav
 | Templo de Odin | `odin_tem01`–`odin_tem02` | Una brillante pluma extrañamente ligera | Un Skeggiold o un cuervo | Odin mira desde arriba. |
 
 La pregunta de cada NPC queda por escribir. Es una sola, y sale de la reliquia de esa fila.
+
+`O` oeste, `E` este, `N` norte, `S` sur. Diagonales: `NE`, `NO`, `SE`, `SO`.
+
+### NPC fáciles, ubicaciones definidas
+
+| Mapa | Coord | Mira | Sprite / nota |
+|---|---|---|---|
+| `pay_dun03` | 221, 221 | S | Espiritista |
+| `in_sphinx5` | 113, 73 | N | Arqueólogo |
+| `moc_pryd03` | 181, 84 | O | Arqueólogo |
+| `iz_dun03` | 265, 208 | O | Marina sphere. La pregunta es cómo agarrar el huevo sin romperlo. |
+| `orcsdun01` | 74, 31 | NE | Orco guerrero muerto. La pregunta es qué tomar del cuerpo. |
+| `gef_dun03` | 179, 77 | O | Sacerdote que mira al vacío |
+| `c_tower3` | 118, 96 | S | Montón de piezas y engranajes. La pregunta es qué piezas tomar. |
+| `ein_dun02` | 177, 207 | S | Minero |
+| `ayo_dun02` | 150, 238 | S | Místico o sacerdote |
+| `mjo_dun03` | 86, 220 | S | Minero |
+| `treasure02` | 21, 146 | N | Invisible, sobre un cofre. La pregunta es un minijuego para abrir el cofre. |
+| `tur_dun04` | 99, 111 | S | Arqueólogo Leiphen |
+
+### NPC difíciles, ubicaciones definidas
+
+| Mapa | Coord | Mira | Sprite / nota |
+|---|---|---|---|
+| `ice_dun03` | 269, 35 | NO | NPC o personaje con efecto Frost Diver permanente, si se puede. |
+| `bra_dun02` | 30, 91 | NE | Alquimista |
+| `c_tower4` | 118, 111 | — | Técnico o mecánico. Mira sin definir. |
+| `gl_cas02` | 105, 180 | — | Invisible, sobre la silla del rey. Diálogo corto: se activa un mecanismo y se encuentra un compartimento secreto detrás de la silla. |
+| `gon_dun03` | 124, 272 | SO | Taoist Hermit. Pregunta filosófica taoísta; cualquier respuesta es correcta. |
+| `jupe_core` | 150, 130 | S | Arqueólogo o sabio de Juno |
+| `lou_dun03` | 32, 256 | S | `4_M_CHNMONK` |
+| `tha_t12` | 164, 86 | SO | `PURPLESTONE` recoloreado a gris o negro |
+| `abyss_03` | 55, 140 | SE | `4_M_CRU_CRUA`, experto en dragones |
+| `ra_san05` | 156, 156 | S | `4_F_MASK1`, cultista sospechoso |
+| `kh_dun02` | 226, 145 | — | Artesano. Mira sin definir. |
+| `abbey03` | 78, 155 | N | Dark Priest |
+| `ama_dun03` | 120, 178 | S | Muñeca Miyabi |
+| `mosk_dun02` | 202, 162 | O | Niño de Moscovia. Cuenta la casa ambulante de Baba Yaga y pregunta si quiere ver lo que se encontró allá. |
+| `mag_dun02` | 247, 63 | — | Mismo sprite que el guardia cercano, `4_M_EIN_SOLDIER`. Mira sin definir. |
+| `thor_v01` | 49, 137 | S | Se reutiliza Logeson. El diálogo de la chispa se suma al que ya tiene. |
+| `odin_tem03` | 277, 26 | S | Valkiria. Habla del Valhalla y del renacer; al reconocer que el personaje pasó por allá, da una de sus plumas. |
+
+El efecto de Frost Diver en la cueva de hielo: el destello del skill no queda fijo. El cuerpo congelado sí se puede dejar permanente en un NPC con sprite de persona. Falta probar en el cliente que se pueda hablar con él.
+
+`PURPLESTONE` es sprite de monstruo. El color de ropa del servidor pinta jobs de jugador. Gris o negro en esa piedra pide paleta en el cliente.
+
+Clock Tower difícil queda en `c_tower4`. Moscovia queda en `mosk_dun02`. Magma queda en `mag_dun02`. Thor sigue en Logeson, en el primer piso.
 
 ### Sorteo por intento
 
@@ -377,8 +424,9 @@ Los doce originales (`5898`–`5907`, `18791`, `18793`) ya no tienen restricció
 ### Dungeons
 
 - Cerrar o ajustar los pools propuestos.
-- La pregunta de cada NPC de dungeon.
-- Coordenada final de cada NPC, después de evaluar los `@warp` de prueba.
+- La pregunta de cada NPC de dungeon. Algunas ya tienen el tipo de pregunta.
+- Mira de `c_tower4`, `gl_cas02`, `kh_dun02` y `mag_dun02`.
+- Probar en el cliente el NPC congelado de `ice_dun03` y el recolor de `PURPLESTONE`.
 - Ajustar las chances si el diálogo resulta demasiado duro o demasiado blando.
 
 ### Etapas e ítems
